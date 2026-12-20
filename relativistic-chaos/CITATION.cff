@@ -7,7 +7,8 @@ authors:
     affiliation: "Ruwad, Paris, France"
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
-doi: "10.5281/zenodo.25458202"
+doi: "10.5281/zenodo.25459508"
+version: "v2"
 date-released: "2026-12-20"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/paper-relativistic-chaos"
@@ -21,4 +22,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0005-2774-8718"
   year: 2026
   notes: "arXiv: to be added"
-  doi: "10.5281/zenodo.25458202"
+  doi: "10.5281/zenodo.25459508"

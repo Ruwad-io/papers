@@ -46,17 +46,16 @@ a Hořava--Lifshitz Mixmaster universe and a charged particle\\ around a magneti
 \begin{document}
 
 \begin{abstract}
-Chaos in general relativity is mostly known from numerical experiments or from perturbative Melnikov arguments with
-no explicit threshold. We prove it, with computer assistance and at explicit parameters, in two systems. (A) For the
-spatially homogeneous Bianchi~IX cosmology of Hořava--Lifshitz gravity with parameter $v=0$, at fixed volume
-$N_1N_2N_3=c$ with $\Delta=3c^{2/3}\in\{1,3\}$, the return map reduced by the symmetry group $D_3$ realises every
-admissible sequence of a graph on four sets; the flow has infinitely many periodic orbits and positive topological
-entropy on a compact invariant set. (B) For a charged particle around a Schwarzschild black hole of mass $1$ in Wald's
-uniform magnetic field, with $qB/2=1$, angular momentum $L=10$ and energy $E^2=31/50$, the first-return map to the
-equatorial plane has a periodic point, its ninth iterate has chaotic dynamics on two symbols, and the topological
-entropy of the return map on a compact invariant set is at least $(\log 2)/9$. Both proofs use covering relations
-along a homoclinic orbit, checked by rigorous integration with the CAPD library. The certificate files re-run in about a minute
-(Section~\ref{sec:repro}).
+We prove positive topological entropy at explicit parameter values in two relativistic models.
+For the Bianchi~IX cosmology of Hořava--Lifshitz gravity at $v=0$, we fix $N_1N_2N_3=c$ with
+$\Delta=3c^{2/3}\in\{1,3\}$. Two loops of the symmetry-reduced return map take $2$ and $28$ returns.
+Their concatenations give an entropy lower bound of $\log \rho$ per return on a compact invariant set, where
+$\rho>1$ solves $\rho^{-2}+\rho^{-28}=1$. The flow has positive topological entropy and infinitely many
+periodic orbits. For a charged particle around a Schwarzschild black hole of mass $1$ in Wald's uniform
+magnetic field, we take $qB/2=1$, angular momentum $L=10$ and energy $E^2=31/50$. The reduced return map to
+the upward equatorial section has a fixed point. Its ninth iterate admits the full two-shift as a factor
+on a compact invariant set, giving an entropy lower bound of $(\log 2)/9$ per return. Both proofs use covering
+relations verified by interval integration with CAPD.
 \end{abstract}
 
 \maketitle
@@ -74,7 +73,7 @@ magnetic case the first-order Melnikov integral vanishes, so the conclusion rest
 not established \cite{SC02}. For the Mixmaster universe of general relativity the chaos is asymptotic, through the
 Kasner map near the singularity.
 
-We give two proofs of chaos at explicit parameter values, with all hypotheses checked by interval arithmetic.
+We give two proofs of chaos at explicit parameter values, using interval arithmetic to verify the covering relations.
 
 \subsection{Main results}
 
@@ -87,37 +86,39 @@ N_0\overset{P^2}{\Longrightarrow}N_0,\quad N_0\overset{P^2}{\Longrightarrow}N_1,
 N_1\overset{P^{12}}{\Longrightarrow}M,\quad M\overset{P^{12}}{\Longrightarrow}N_2,\quad
 N_2\overset{P^2}{\Longrightarrow}N_0
 \]
-between four pairwise disjoint sets. Hence every admissible sequence of this graph is realised by an orbit of $P$,
-$P$ has infinitely many periodic orbits, $\htop(P)\ge\log\rho\approx0.0718$ on a compact invariant set, where
-$\rho^{-2}+\rho^{-28}=1$, and the Hořava--Lifshitz flow at fixed $\Delta$ has infinitely many periodic orbits and positive
-topological entropy on a compact invariant set.
+between four pairwise disjoint sets. Every admissible itinerary is realised at the times specified by these
+edges. The two loops based at $N_0$ take $2$ and $28$ returns. On a compact invariant set $\hat\Lambda$,
+$P$ has infinitely many periodic orbits and $\htop(P|_{\hat\Lambda})\ge\log\rho\approx0.0718$, where
+$\rho>1$ solves $\rho^{-2}+\rho^{-28}=1$. The Hořava--Lifshitz flow at fixed $\Delta$ has infinitely many
+periodic orbits and positive topological entropy on a compact invariant set.
 \end{theoremA}
 
 \begin{theoremB}[\cref{thm:wald}]
 Consider a charged particle around a Schwarzschild black hole of mass $M=1$ in Wald's uniform magnetic field
-\cite{Wal74}, with $b=qB/2=1$, $L=10$ and $E^2=31/50$, and let $P$ be the first-return map to
+\cite{Wal74}, with $b=qB/2=1$, $L=10$ and $E^2=31/50$, and let $P$ be the reduced first-return map to
 $\Sigma^+=\{\theta=\pi/2,\ p_\theta>0\}$. Then
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
-\item $P$ has a fixed point: the particle has a bound periodic orbit that leaves the equatorial plane;
-\item $F=P^9$ has chaotic dynamics on two symbols in the sense of Pireddu and Zanolin \cite{PZ07}: there are disjoint
+\item $P$ has a fixed point, giving a bound periodic orbit of the reduced dynamics that leaves the equatorial plane.
+\item $F=P^9$ has chaotic dynamics on two symbols in the sense of Pireddu and Zanolin \cite{PZ07}. There are disjoint
 compact sets $H_1,H_2$ such that every sequence in $\{1,2\}^{\Z}$ is realised by an orbit of $F$, every periodic sequence
-by a periodic point, and $F$ is semi-conjugate to the full shift on a compact invariant set $\Lambda$;
-\item $\htop(P|_{\Lambda'})\ge(\log2)/9\approx0.077$ on the compact set $\Lambda'=\bigcup_{i<9}P^i(\Lambda)$, and $P$
+by a periodic point, and $F$ is semi-conjugate to the full shift on a compact invariant set $\Lambda$.
+\item $\htop(P|_{\Lambda'})\ge(\log2)/9\approx0.077$ on the compact set $\Lambda'=\bigcup_{i=0}^8P^i(\Lambda)$, and $P$
 has periodic orbits of unbounded periods.
 \end{enumerate}
 \end{theoremB}
 
-Numerically, the periodic orbit of Theorem~B(1) has proper time about $37.47$, stays between $r\approx2.93$ and
-$r\approx5.15$, and reaches $\theta\approx\pi/2-0.62$ and $\pi/2+0.92$; its multipliers are about $50.93$ and $0.0196$.
+The reduction fixes $E$ and $L$ and removes the azimuthal coordinate. The lifted trajectory can precess
+in azimuth. Numerically, the fixed point near the box of Theorem~B(1) gives a proper-time period of about
+$37.47$. The numerical orbit ranges from $r\approx2.93$ to $r\approx5.15$ and from
+$\theta\approx\pi/2-0.62$ to $\pi/2+0.92$. The estimated multipliers are $50.93$ and $0.0196$.
 
 \subsection{The method in one paragraph}
-In both systems a hyperbolic periodic point of a two-dimensional return map has a transverse homoclinic orbit
-(numerically). We place small parallelograms around the periodic point and along the homoclinic orbit and prove, by
-rigorous integration with CAPD \cite{CAPD21}, that each is mapped across the next one: the image of the unstable sides
-falls on the two opposite sides of the target, and the image of the whole set stays inside the target's stable width.
-These are covering relations \cite{ZG04}, or stretching along paths \cite{PZ07}; chained along the homoclinic loop they
-give symbolic dynamics. The reductions are the only system-specific part: the quotient by $D_3$ and two first
-integrals for Mixmaster, the energy level and an affine correction of the return time for the black hole.
+Numerical searches suggest a transverse homoclinic orbit in each system. We use these candidates to
+place small parallelograms in a two-dimensional section. Rigorous integration with CAPD \cite{CAPD21}
+checks that the two distinguished sides map to opposite sides of the target and that the image stays
+within its transverse width wherever the longitudinal coordinate is in range. The resulting covering
+relations \cite{ZG04} and stretching along paths \cite{PZ07} give the symbolic dynamics directly.
+The proofs require no assumption of hyperbolicity or homoclinic intersection.
 
 \subsection{What is new}
 To our knowledge, no proof of chaos for the Hořava--Lifshitz Bianchi~IX flow at fixed volume was available;
@@ -131,12 +132,10 @@ Manko--Novikov spacetime has recently been announced \cite{Pal26}; it treats a d
 
 \subsection{Scope}
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-\item \emph{Parameters.} Each theorem holds at the stated values. The same programs prove a new value in about a
-minute; a whole interval of parameters needs larger sets.
-\item \emph{What is described.} The theorems give a horseshoe, hence positive entropy on a compact invariant set; they
-do not describe the measure of the chaotic region seen in phase portraits.
-\item \emph{Checks.} The programs were recompiled and every certificate re-run by independent checks, including
-negative tests.
+\item \emph{Parameters.} The assertions hold at the stated values. Additional parameter values need new checks.
+\item \emph{Scope of the dynamics.} The conclusions concern invariant sets and their topological entropy.
+The measure of the chaotic region and uniform hyperbolicity remain open here.
+\item \emph{Checks.} The certificate computations were repeated with the checks described in \cref{sec:verif}.
 \end{enumerate}
 
 \subsection{Plan}
@@ -147,7 +146,7 @@ negative tests.
 \section{Covering relations and stretching along paths}\label{sec:tools}
 %======================================================================
 
-Both proofs work in a two-dimensional section, with one expanding and one contracting direction.
+Both proofs work in a two-dimensional section with two distinguished coordinate directions.
 
 \begin{definition}
 An \emph{h-set} is a parallelogram $X=\{c+M(x,y):(x,y)\in[-1,1]^2\}$ of a plane, $M$ invertible; $x$ is its
@@ -181,15 +180,15 @@ in \cite{ZG04}.
 \begin{theorem}[\cite{ZG04}]\label{thm:zg}
 Let $X_0\Rightarrow X_1\Rightarrow\dots\Rightarrow X_k$ be covering relations by maps $f_i$. There is $p\in X_0$ with
 $f_{i-1}\circ\dots\circ f_0(p)\in X_i$ for all $i$. If $X_k=X_0$, there is such a $p$ with $f_{k-1}\circ\dots\circ
-f_0(p)=p$. The same holds for bi-infinite chains.
+f_0(p)=p$. For a bi-infinite chain there is an orbit $(p_i)_{i\in\Z}$ with $p_i\in X_i$ and $p_{i+1}=f_i(p_i)$.
 \end{theorem}
 
 \begin{theorem}[\cite{PZ07}, Theorem 5.3 and Lemma 5.1]\label{thm:pz}
-Let $N$ be an h-set and $F$ continuous on two disjoint compact sets $H_1,H_2\subset N$. Assume that for $i=1,2$ every
+Let $N$ be an h-set and $F$ continuous and injective on the union of two disjoint compact sets $H_1,H_2\subset N$. Assume that for $i=1,2$ every
 path crossing $N$ contains a subpath $\sigma\subset H_i$ such that $F(\sigma)$ crosses $N$. Then $F$ has chaotic dynamics
-on two symbols: every sequence in $\{1,2\}^{\Z}$ is realised by an orbit visiting $H_{s_j}$ at time $j$, every periodic
+on two symbols. Every sequence in $\{1,2\}^{\Z}$ is realised by an orbit visiting $H_{s_j}$ at time $j$, every periodic
 sequence by a periodic point, and there is a compact invariant $\Lambda\subset H_1\cup H_2$ on which $F$ is
-semi-conjugate to the Bernoulli shift; in particular $\htop(F|_\Lambda)\ge\log2$. If only one $H_1$ is given, $F$ has a
+semi-conjugate to the two-sided full shift. In particular $\htop(F|_\Lambda)\ge\log2$. If only one $H_1$ is given, $F$ has a
 fixed point in $N$ \cite[Theorem~5.1]{PZ07}.
 \end{theorem}
 
@@ -233,13 +232,16 @@ transversally. We use the coordinates $(s,u)$ on $\Pi$:
 N_2=N_3=e^s,\quad N_1=c\,e^{-2s},\quad \Sigma_+=Ru,\quad \Sigma_-=R\sqrt{1-u^2},\quad
 R=\sqrt{1-(N_1^2-4N_1e^s)}.
 \]
-For $z\in\Pi$, $P(z)$ follows the orbit of $z$ to its first crossing of one of the three planes $N_i=N_j$ (the start
-at time $0$ does not count) and applies the element of $D_3$ that maps this plane onto $\Pi$. Thus $P$ is the first
-return of the quotient flow $L_c/D_3$ to the image of the three planes. It preserves area and is reversible:
-$P\circ\rho\circ P=\rho$ with $\rho(s,u)=(s,-u)$.
+At an isolated crossing of a single plane $N_i=N_j$ with nonzero normal velocity, there is a unique
+representative in $\Pi$ under $D_3$. The choice of the equal pair fixes the plane and the sign of
+$\Sigma_-$ fixes the remaining reflection. We follow the orbit to the next crossing of any of the
+three planes and take this representative. This defines the reduced map $P$ at points for which these
+conditions hold. It is the first return of the quotient flow on $L_c/D_3$ to the corresponding section.
+It is injective there, since the preceding crossing is recovered by following the quotient orbit
+backwards. The computations below exclude simultaneous and tangential crossings on every leg used.
 
 \begin{observation}\label{obs:hl}
-For $\Delta=3$, $P$ has a period-two orbit $\{(0.316151692,0),(-0.47055437,0)\}$ with multipliers of $P^2$ about
+For $\Delta=3$, numerical iteration suggests a period-two orbit near $(0.316151692,0)$ and $(-0.47055437,0)$ with multipliers of $P^2$ about
 $-2.894$ and $-0.3455$, and a symmetric homoclinic point near $(-0.383301377,0)$, where the unstable and stable curves
 meet at about $12^\circ$. For $\Delta=1$, the period-two orbit is $\{(-0.19405237,0),(-1.08804822,0)\}$, with
 multipliers $-2.980$ and $-0.3355$, and the symmetric homoclinic point is near $(-0.998469475,0)$, with angle about
@@ -250,7 +252,7 @@ $11.8^\circ$. These values are numerical (\cref{fig:hl}).
 \centering
 \includegraphics[width=0.62\textwidth]{figs/fig1-mixmaster.pdf}
 \caption{Numerical phase portrait of the reduced return map $P$ of the Hořava--Lifshitz Bianchi~IX model at $\Delta=3$,
-in the coordinates $(s,u)$ of $\Pi$, with the period-two orbit and the symmetric homoclinic point used in the proof.}
+in the coordinates $(s,u)$ of $\Pi$, with the numerical candidates used to locate the four sets.}
 \label{fig:hl}
 \end{figure}
 
@@ -263,56 +265,109 @@ N_0\overset{P^2}{\Longrightarrow}N_0,\quad N_0\overset{P^2}{\Longrightarrow}N_1,
 N_1\overset{P^{12}}{\Longrightarrow}M,\quad M\overset{P^{12}}{\Longrightarrow}N_2,\quad
 N_2\overset{P^2}{\Longrightarrow}N_0 .
 \]
-$N_0$ surrounds a point of the period-two orbit, $M$ the symmetric homoclinic point, and $N_1$, $N_2$ two points of the
-homoclinic orbit on its unstable and stable sides.
+The precise parallelograms are specified in \cref{sec:repro}. Their placement is guided by \cref{obs:hl}.
 \end{theorem}
 
 \begin{proof}
-Each relation is checked by \cref{lem:cover}, with $f$ the stated iterate of $P$; the computation is described in
-\cref{sec:verif-hl}. $P^K$ is continuous on each h-set: on each box of the subdivision the crossings are transverse and
-the plane of the $j$-th crossing depends only on the point, so the pieces agree. Disjointness is checked exactly on
-the parallelograms.
+Each relation is checked by \cref{lem:cover} as detailed in \cref{sec:verif-hl}. The crossings up to the
+indicated iterate are transverse and avoid the other planes. Hence their times and locations vary
+continuously by the implicit function theorem, and the symmetry used at each crossing is locally
+constant. The local maps agree on overlaps because the first crossing is unique. This gives
+continuity of all the intermediate iterates on each source set. Disjointness is checked by exact
+arithmetic on the parallelograms.
 \end{proof}
 
 \begin{corollary}\label{cor:hl}
-Let $G$ be the graph with edges $N_0\to N_0$ (two steps of $P$), $N_0\to N_1$ (two), $N_1\to M$ (twelve), $M\to N_2$
-(twelve), $N_2\to N_0$ (two), and let $\rho>1$ solve $\rho^{-2}+\rho^{-28}=1$, so $\log\rho\approx0.07183$.
+Read the relations of \cref{thm:hl} as a directed graph $G$, with each edge taking the indicated
+number of iterates of $P$. The two loops from $N_0$ to its next prescribed visit are
+\[
+ A=(N_0,N_0),\qquad B=(N_0,N_1,M,N_2,N_0),\qquad
+ \ell(A)=2,\quad \ell(B)=28.
+\]
+Let $\rho>1$ solve $\rho^{-2}+\rho^{-28}=1$, so $\log\rho\approx0.07183$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
-\item Every admissible finite, infinite or periodic sequence of $G$ is realised by an orbit of $P$, and every periodic
-one by a periodic point. Two distinct sequences that start at $N_0$ are realised by distinct points.
-\item $P$ has infinitely many distinct periodic orbits, and the number of points with $P^nx=x$ grows at least like
-$\rho^n$ along even $n$.
-\item Let $\Lambda_0\subset N_0$ be the set of points that realise a bi-infinite admissible sequence and
-$\hat\Lambda=\bigcup_jP^j(\Lambda_0)$, with $j$ below the length of the current edge. Then $\hat\Lambda$ is compact and
-invariant, $P$ is continuous on it, and $\htop(P|_{\hat\Lambda})\ge\log\rho$.
-\item The Hořava--Lifshitz flow on $L_c$ has infinitely many geometrically distinct periodic orbits, and positive
-topological entropy on the compact invariant set swept by the orbits of $\hat\Lambda$.
+\item Every admissible finite or infinite itinerary is realised at its prescribed times, and periodic
+itineraries have periodic realisations. Two itineraries starting at $N_0$ that differ at a vertex
+index defined in both cannot be realised by the same point at time zero.
+\item On a compact invariant set $\hat\Lambda$, the number of fixed points of $P^n$ is at least
+$\rho^{n-26}$ for even $n\ge2$. In particular $P$ has infinitely many distinct periodic orbits.
+\item The restriction of $P$ to $\hat\Lambda$ is continuous and
+$\htop(P|_{\hat\Lambda})\ge\log\rho$.
+\item The Hořava--Lifshitz flow on $L_c$ has infinitely many geometrically distinct periodic
+orbits and positive topological entropy on a compact invariant set.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-(a) follows from \cref{thm:zg} applied to the chains of $G$. For distinctness: the only edges into $N_0$ ($N_0\to N_0$
-and $N_2\to N_0$) both take two steps, so two sequences from $N_0$ first differ at the same time, in two disjoint sets.
+(a) Apply \cref{thm:zg} to each chain, extending a one-sided itinerary backwards if needed.
+At a first forward divergence the two paths leave $N_0$ simultaneously. Two steps later one is in
+$N_0$ and the other in $N_1$. These sets are disjoint. For a first divergence backwards the two
+incoming edges at $N_0$ also have equal duration, and the predecessors are in the disjoint sets
+$N_0,N_2$. Here we use uniqueness of the preceding return. A finite path and an extension of it
+can share a realisation.
 
-(b) Let $A$ be the loop $N_0\to N_0$ and $B$ the loop through $N_1,M,N_2$, of $28$ steps. The words $A^kB$, $k\ge0$,
-give periodic points; a single periodic orbit cannot realise infinitely many of them, since its even iterates would
-all lie in $N_0$, while it visits $M$ and $M\cap N_0=\emptyset$. Counting the closed words of length $n$ gives the growth
-rate $\rho$, the largest root of the characteristic equation of $G$ with edge lengths, which is $\rho^{-2}+\rho^{-28}=1$.
+\smallskip
+\noindent\emph{The invariant set for (b) and (c).}
+Consider all bi-infinite sequences $(X_i,z_i)_{i\in\Z}$ of vertices and points $z_i\in X_i$
+such that each edge $X_i\to X_{i+1}$ exists and $z_{i+1}=P^{k_i}z_i$, with $k_i$ its duration.
+These sequences form a closed subset of a compact product, since the vertex set is finite and
+each edge map is continuous on its entire source. For $C=A,B$, let $\Lambda_C\subset N_0$
+be the projection to $z_0$ of the sequences whose vertices beginning at index zero form $C$.
+These are compact sets, since the specified finite block is a closed condition. Put
+\[
+ \hat\Lambda=
+ \bigcup_{j=0}^{1} P^j(\Lambda_A)
+ \ \cup\
+ \bigcup_{j=0}^{27} P^j(\Lambda_B).
+\]
+In particular the long loop prescribes visits to $N_1,M,N_2,N_0$ at times $2,14,26,28$.
+Every intermediate iterate is continuous on the corresponding base by the crossing checks above.
+Thus $\hat\Lambda$ is compact and $P$ is continuous on it. At the end of each loop the sequence
+continues at the base of another loop. Conversely each base point has a preceding loop in its
+bi-infinite realisation. This proves $P(\hat\Lambda)=\hat\Lambda$.
 
-(c) Distinct words of length $n$ give points that are $(n,\varepsilon)$-separated, with $\varepsilon$ the least distance
-between the h-sets; hence $\htop(P|_{\hat\Lambda})\ge\log\rho$.
+\smallskip
+\noindent(b) Let $a_n$ count ordered words of complete loops of total duration $n$, with $a_0=1$
+and $a_n=0$ for $n<0$. Splitting by the first loop gives $a_n=a_{n-2}+a_{n-28}$ for $n>0$.
+For even $0\le n\le26$ we have $a_n=1\ge\rho^{n-26}$. The defining equation of $\rho$ gives
+the same bound for all even $n$ by induction. Each nonempty word closes at $N_0$, so
+\cref{thm:zg} gives a fixed point of $P^n$ in $\hat\Lambda$ by periodic repetition.
+Distinct words of equal duration cannot be proper prefixes of each other and therefore give
+distinct points by (a). Finitely many periodic orbits could contain only finitely many such points.
 
-(d) A periodic orbit of the quotient flow lifts to a periodic orbit of the flow, with period multiplied by at most $3$,
-the largest order of an element of $D_3$. The return time is continuous and bounded below by a positive constant on
-the compact set $\hat\Lambda$ (numerically between $0.15$ and $0.46$ per crossing), so Abramov's formula transfers
-positive entropy from $P|_{\hat\Lambda}$ to the flow on the swept compact set. A continuous positive change of time
-preserves positivity of entropy on a compact set, so this holds in Wainwright--Hsu time and in physical time.
+\smallskip
+\noindent(c) Fix $0<\varepsilon<\operatorname{dist}(N_0,N_1)$. Two different words of duration $n$
+share an initial block of duration $t$ and then take different loops. One takes the long loop,
+so $t+28\le n$. At time $t+2<n$ the two points lie in $N_0$ and $N_1$ in some order.
+Thus the $a_n$ chosen points are $(n,\varepsilon)$-separated. Taking the upper limit along even $n$
+in the definition of topological entropy gives
+\[
+ \htop(P|_{\hat\Lambda})\ge
+ \limsup_{\substack{n\to\infty\\ n\ \mathrm{even}}}\frac{\log a_n}{n}\ge\log\rho .
+\]
+
+\noindent(d) Take all $D_3$-translates of $\hat\Lambda$ on the three planes. Their union $S$ is a
+compact section for the unreduced flow on the set swept out between these crossings.
+The first return $R$ to $S$ projects onto $P|_{\hat\Lambda}$ by symmetry reduction.
+Indeed the next crossing belongs to $S$ by invariance, and the representative map is continuous
+on $S$ by transversality and the absence of simultaneous crossings. Thus $R$ has positive
+topological entropy by the factor inequality \cite{Wal82}. A periodic point of the reduced map
+lifts to a point that returns to a group translate of its initial position. Equivariance and the fact that every
+element of $D_3$ has order at most three give a periodic lift. Distinct periodic orbits of the reduced map
+give distinct orbits of the flow, since a flow orbit determines a single reduced return orbit.
+
+The return time $\tau$ on $S$ is positive and continuous, hence bounded above and bounded away
+from zero. The swept set is the compact suspension of $R$ with roof $\tau$, since there are no
+intervening section hits. By the variational principle \cite{Wal82}, some $R$-invariant probability
+$\mu$ has positive entropy. Abramov's formula gives the suspension measure entropy
+$h_\mu(R)/\int_S\tau\,d\mu>0$ per unit time. This also applies under any continuous positive
+change of time on this compact set, by replacing the roof with the corresponding return time.
 \end{proof}
 
 \begin{remark}
-Statement (c) concerns $P$ itself on the tower $\hat\Lambda$. A semi-conjugacy of $P$ to a shift on the alphabet
-$\{N_0,N_1,M,N_2\}$ would need the intermediate iterates along each edge to avoid the h-sets; numerically they stay at
-distance at least $4.9$ (in units of $N_0$), and this is not used.
+The coding uses visits at the prescribed times. Intermediate iterates may also enter the four
+parallelograms. The proof needs neither a unique decomposition into loops at every point of the
+tower nor a shift coding by the four sets at each single iterate of $P$.
 \end{remark}
 
 %======================================================================
@@ -354,7 +409,7 @@ values are numerical and are not used in the proof.
 \centering
 \includegraphics[width=\textwidth]{figs/fig2-wald.png}
 \caption{Charged particle in Wald's field, $b=1$, $L=10$, $E^2=31/50$ (numerical). (a) Section $\Sigma^+$. (b) The
-homoclinic orbit in the eigen-coordinates of the fixed point. (c) The periodic orbit of Theorem~B(1) in the meridian
+homoclinic orbit in the eigen-coordinates of the fixed point. (c) The numerically computed periodic orbit in the meridian
 plane.}
 \label{fig:wald}
 \end{figure}
@@ -378,16 +433,24 @@ H_2=\{x\in N_0:\ P(x)\in A_0,\dots,P^8(x)\in A_7,\ P^9(x)\in N_0\}.
 \end{gather*}
 They are compact, and disjoint since $P(H_1)\subset N_0$, $P(H_2)\subset A_0$. By the composition rule of
 \cref{sec:tools} applied to the two loops of length nine, $F$ stretches $N_0$ along paths onto itself with crossing sets
-$H_1$ and $H_2$, and $F$ is continuous on $H_1\cup H_2$. \Cref{thm:pz} gives Theorem~B(2). The relation $N_0\Rightarrow
-N_0$ alone gives a fixed point of $P$ in $N_0$, which is (1); the corresponding orbit leaves the plane because it
-crosses it transversally. For (3), $\Lambda'=\bigcup_{i<9}P^i(\Lambda)$ is compact, $P$ is continuous on it and
-$P(\Lambda')\subset\Lambda'$; since $\htop(T^m)=m\,\htop(T)$ and entropy is monotone under restriction \cite{Wal82},
-$\htop(P|_{\Lambda'})=\tfrac19\htop(P^9|_{\Lambda'})\ge\tfrac19\htop(F|_\Lambda)\ge\tfrac19\log2$. A periodic sequence of
-minimal period $n$ gives a periodic point of $F$ of minimal period $n$, hence a periodic point of $P$ of period at least
-$n$.
+$H_1$ and $H_2$. The map $F$ is continuous on $H_1\cup H_2$ and injective by uniqueness of the
+preceding upward crossing. \Cref{thm:pz} gives Theorem~B(2). In detail, the full orbits in $H_1\cup H_2$
+form a compact set of sequences by closedness of the graph of $F$. Projection to the point at time
+zero is a homeomorphism onto its image $\Lambda$ by injectivity and compactness. Reading the labels
+of the two disjoint sets is continuous and gives the required factor map. The relation
+$N_0\Rightarrow N_0$ alone gives a fixed point of $P$ in $N_0$ by \cref{thm:zg}. Its orbit crosses
+the plane transversally, giving (1). For (3), $\Lambda'=\bigcup_{i=0}^8P^i(\Lambda)$ is compact, $P$ is continuous on it and
+$P(\Lambda')=\Lambda'$. Since $\htop(T^m)=m\,\htop(T)$ and entropy is monotone under restriction \cite{Wal82},
+\[
+ \htop(P|_{\Lambda'})=\tfrac19\htop(P^9|_{\Lambda'})\ge\tfrac19\htop(F|_\Lambda)\ge\tfrac19\log2 .
+\]
+A periodic sequence of minimal period $n$ has a periodic realisation. Its least period under $F$
+is a multiple of $n$ by disjointness of the labels. Its least period under $P$ is therefore at least $n$.
 \end{proof}
 
-The orbits of Theorem~B are bound: they return to $\Sigma^+$ near $r\approx3$ forever. This is the regime of bound
+The coded orbits remain bound. The successive section points lie in a finite union of compact
+sets on which the transverse return times are continuous and bounded. Sweeping these sets along
+the flow up to their next returns gives a compact set of trajectory segments. This is the regime of bound
 chaotic motion observed in \cite{KKKS10,KST15}.
 
 %======================================================================
@@ -410,15 +473,16 @@ $10^{-6}$). A window opens when a gap contains $0$ and closes when the whole set
 start of a step lies in the step enclosure, every point crosses each plane at most once inside a window and exactly
 once when it closes; when the $(K-1)$-th crossing is complete, every point has made exactly $K-1$ crossings in the same
 order.
-\item \emph{The $K$-th crossing.} A CAPD Poincaré map onto the plane of the open window, in affine coordinates centred
-on the plane, gives the image; the symmetry to $\Pi$ and the target coordinates are applied by the mean-value form. The
-return times of this map must lie strictly inside the crossing window, and the image must stay away from the two other
-planes.
+\item \emph{The $K$-th crossing.} A CAPD Poincaré map gives the crossing in affine coordinates
+centred at a numerical estimate of the image. The symmetry to $\Pi$ and the target coordinates are
+applied by the mean-value form on a hull containing both the centre and the image. Both enclosures of
+the return time must lie within the verified crossing window, and the image must stay away from
+the two other planes.
 \end{enumerate}
-The h-sets of $N_1$ and $M$ have sides of order $10^{-5}$ and $4\cdot10^{-6}$. For $\Delta=3$ the relation
+The first frame vectors of $N_1$ and $M$ at $\Delta=3$ have lengths about $10^{-5}$ and $4\cdot10^{-6}$. For $\Delta=3$ the relation
 $N_1\Rightarrow M$ needs $1\,373$ boxes, for $\Delta=1$ it needs $1\,405$. Each full chain re-runs in about $30$ seconds.
-An independent referee recompiled the verifier, re-ran both chains, compared $48$ point evaluations with an
-independently written integrator, and checked the first integrals and the $D_3$ symmetry to $10^{-14}$.
+The supplementary scripts compare $48$ point evaluations with a separate integrator and check
+the first integrals and the $D_3$ symmetry numerically.
 
 \subsection{Black hole}\label{sec:verif-wald}
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
@@ -435,7 +499,7 @@ uncertainty of the return time: the enclosures in $V$ become $25$ to $40$ times 
 $N_0$ is a square of half-side $2\cdot10^{-8}$ in the eigenframe of $p$; $A_1,\dots,A_7$ have half-sides $10^{-7}$
 (unstable) and $2\cdot10^{-8}$ (stable). \Cref{tab:wald} gives the result.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lrcc}
 \toprule
@@ -455,23 +519,23 @@ $A_7\Rightarrow N_0$ & 54 & $1.81\cdot10^{-8}$ & $4.8\cdot10^{-6}$\\
 \end{tabular}
 \caption{The ten relations of \cref{thm:wald} (Taylor order $20$, $C^0$; $33$ seconds on four cores). ``Boxes''
 counts the boxes for (C1) and the side segments for (C2). The subdivision stops as soon as a box passes, so $\max|V|$
-reflects the largest accepted box rather than the geometry.}
+depends on the subdivision. The last two columns report rounded diagnostics. The verifier
+uses the full interval endpoints.}
 \label{tab:wald}
 \end{table}
 
-The chain also passes at Taylor order $25$ and with $C^1$ sets. An independent referee checked the equations of
-motion, wrote a separate checker (initial grid $7\times5$, sides cut in $9$, exact rational comparisons, disjointness
-by a separating axis), and confirmed that all ten relations pass; its negative tests (a shifted target band, a widened
-target, a false relation $A_0\Rightarrow A_2$, an $A_0$ that overlaps $N_0$) are all rejected.
+The chain also passes at Taylor order $25$ and with $C^1$ sets. A separate checker uses an initial
+$7\times5$ grid, nine subdivisions per side and exact rational comparisons. It confirms all ten
+relations and checks disjointness by a separating axis. Negative tests include a shifted target
+band, a widened target, the false relation $A_0\Rightarrow A_2$ and an $A_0$ overlapping $N_0$.
 
 \section{Conclusion}\label{sec:conclusion}
-Two relativistic systems are chaotic at explicit parameters: the Bianchi~IX cosmology of Hořava--Lifshitz gravity at
-$v=0$ and $\Delta\in\{1,3\}$, and a charged particle around a Schwarzschild black hole in Wald's magnetic field at
-$qB/2=1$, $L=10$, $E^2=31/50$. In both cases covering relations along a homoclinic orbit give a horseshoe and positive
-topological entropy on a compact invariant set. The proofs hold at the stated values only (\cref{sec:repro} re-runs them
-in about a minute). Three questions remain: to cover whole intervals of parameters, which needs larger sets; to
-measure the chaotic region seen in phase portraits, which a horseshoe does not do; and to apply the method to other
-values of $v$ and to other relativistic systems.
+For Hořava--Lifshitz Bianchi~IX at $v=0$ and $\Delta\in\{1,3\}$, two loops of lengths $2$ and $28$
+give $\htop(P|_{\hat\Lambda})\ge\log\rho$ per reduced return and positive entropy for the flow.
+For the charged particle at $qB/2=1$, $L=10$ and $E^2=31/50$, two loops of length nine give
+a lower bound of $(\log2)/9$ per reduced equatorial return. Both arguments yield infinitely many
+periodic orbits of the respective return maps. Extending the parameter ranges and estimating
+the measure of the chaotic sets remain open questions.
 
 %======================================================================
 \section{Certificates and how to re-run them}\label{sec:repro}
@@ -479,19 +543,20 @@ values of $v$ and to other relativistic systems.
 
 All files are in the folder \texttt{code/} of this paper's repository,
 \url{https://github.com/Ruwad-io/paper-relativistic-chaos}.
-{\sloppy
+{\raggedright
 \begin{itemize}[leftmargin=*]
 \item Mixmaster, \texttt{code/mixmaster/}: verifier \texttt{code/couvre.cpp}, driver \texttt{code/verifier\_chaine.py},
 certificates \texttt{certificats/certif\_c1} ($\Delta=3$) and \texttt{certificats/certif\_delta1} ($\Delta=1$), each with
-the exact h-sets in \texttt{resume.json} and the enclosures of every box; last run \texttt{rejeu\_durci.log}; independent
-check scripts in \texttt{independent-check/}.
+the exact h-sets in \texttt{resume.json} and the per-relation log files.
+Additional check scripts are in \texttt{independent-check/}.
 \item Black hole, \texttt{code/black-hole/}: verifier \texttt{capd/wald\_seg.cpp}, driver \texttt{verif\_chaine.py},
 certificate \texttt{certificat/chaine\_fp4.json} (doubles in hexadecimal), logs \texttt{certificat/journal\_o20\_c0.json},
 \texttt{journal\_o25\_c0.json}, \texttt{journal\_o20\_c1.json}; numerical construction
 \texttt{certificat/construction\_numerique.json}; independent checker \texttt{independent-check/rap\_verif.py}.
 \end{itemize}}
-With CAPD~6 compiled (\url{https://github.com/CAPDGroup/CAPD}), each verifier is built by
-\texttt{g++ -O2 -std=c++17 <file>.cpp \$(pkg-config --cflags --libs capd)}; each chain re-runs in under a minute.
+The README gives the commands to compile both verifiers with CAPD~6
+(\url{https://github.com/CAPDGroup/CAPD}) and to run the drivers. Check the printed verdict for each
+Mixmaster chain, since an unsuccessful check can still return a zero process exit status.
 
 \subsection*{Acknowledgements}
 The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
