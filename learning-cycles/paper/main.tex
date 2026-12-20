@@ -60,17 +60,18 @@ certified cycles of learning in games}
 When players learn by best response or by the replicator dynamics, play often settles into a cycle of pure
 profiles. Biggar and Papadimitriou characterised the stable cycles through a Poincaré matrix and conjectured that, in
 two-player games, every stable cycle alternates between the players. We exhibit a $3\times3$ game with integer payoffs
-in which a cycle of length seven, where the column player deviates twice in a row, is stable; play slows down by a
-factor $\lambda\approx21.51$ per tour, the largest root of $4\lambda^3-85\lambda^2-22\lambda-4$. The proof is an exact
-certificate: a rational cone that one tour of the dynamics maps strictly into itself. The same certificates settle the
-zero-sum/coordination triangle of Nagarajan, Mohamed and Piliouras, whose cycles were observed only in simulation: in the
-invariant plane of the symmetric game, every orbit is drawn to a heteroclinic cycle on the boundary when the coordination
-weight satisfies $0<k\le1$, and to a pure equilibrium when $k>1$; generic perturbations carry stable six-cycles of the
-boundary. Finally, we prove that the learning dynamics of Sato, Akiyama and Farmer, the founding example of chaos in learning
-a two-person game, has a topological horseshoe: for the zero-sum rock--paper--scissors game with tie payoff $\frac12$, the
-first-return map on an energy level is semi-conjugate on a compact invariant set to a subshift of finite type, with
-topological entropy at least $0.193$ and periodic orbits of every period
-$n\ge9$. This is a computer-assisted proof by covering relations along a homoclinic orbit.
+with a stable seven-cycle in which the column player deviates twice in a row. The limiting ratio of successive
+tour durations is $\lambda\approx21.51$, the largest root of $4\lambda^3-85\lambda^2-22\lambda-4$. The proof is an exact
+certificate based on a rational cone that one tour of the dynamics maps strictly into itself. We also analyse the
+zero-sum/coordination triangle of Nagarajan, Mohamed and Piliouras. On the invariant square of the symmetric game,
+every interior replicator orbit except the equilibrium approaches the heteroclinic boundary cycle for $0<k\le1$.
+For $k>1$ two pure equilibria each attract an open set, while some interior orbits approach mixed boundary equilibria.
+We certify stable six-cycles for explicit perturbations and nearby parameters.
+Finally, we prove that the learning dynamics of Sato, Akiyama and Farmer has a topological horseshoe.
+For zero-sum rock--paper--scissors with tie payoffs $\frac12$ and $-\frac12$, the first-return map on
+an energy level is semi-conjugate on a compact invariant set to a subshift of finite type. Covering relations
+give a lower bound of $0.193$ on the topological entropy of this return map and periodic orbits of every
+minimal period $n\ge9$.
 \end{abstract}
 
 \maketitle
@@ -111,8 +112,8 @@ B=\begin{pmatrix}4&8&7\\5&1&0\\4&7&8\end{pmatrix}\ \text{(column player)}.
 \]
 The closed walk $c:(1,2)\to(2,2)\to(2,1)\to(3,1)\to(3,2)\to(3,3)\to(1,3)\to(1,2)$ of its preference graph, in which
 the column player moves twice in a row, is a stable cycle of the best-response dynamics, with expansion factor
-$\lambda=21.5078\ldots$ per tour. The same holds for every game in a neighbourhood of $G_0$, and, by the equivalence
-theorem of Biggar and Papadimitriou, for the replicator dynamics. In particular, stable cycles of two-player games need
+$\lambda=21.5078\ldots$ per tour. Stability persists in a neighbourhood of $G_0$ and extends to the replicator
+dynamics by the equivalence theorem of Biggar and Papadimitriou. In particular, stable cycles of two-player games need
 not alternate.
 \end{theoremA}}}
 \end{center}
@@ -180,8 +181,8 @@ are strict Nash equilibria and attract an open set.
 For the perturbed triangle game with payoff offsets $e=(\tfrac1{10},\tfrac1{20},-\tfrac1{20})$ and
 $k\in\{\tfrac14,\tfrac12,\tfrac34\}$, the six-cycle of pure profiles
 $(0,0,0)\to(0,1,0)\to(0,1,1)\to(1,1,1)\to(1,1,0)\to(1,0,0)\to(0,0,0)$ is a stable cycle of the best-response
-dynamics, with expansion factor $2.498$, $7.893$ and $39.35$ per tour; the same holds near these parameters, and for the
-replicator dynamics.
+dynamics, with expansion factors approximately $2.498$, $7.893$ and $39.35$ per tour, respectively.
+Stability persists near these parameters and extends to the replicator dynamics.
 \end{theoremC}}}
 \end{center}
 
@@ -204,11 +205,10 @@ periodic orbits on this energy level.
 \subsection{The method in one paragraph}
 Along a cycle $c$ of pure profiles, the best-response dynamics is affine on each arc in payoff space, so one tour of $c$
 acts on a transversal section $H$ as a linear map $M_c$, the Poincaré matrix of \cite{BP26}. We certify stability by a
-\emph{cone} $K\subset H$ spanned by rational vectors, such that (i) from every generator of $K$ the dynamics follows $c$
-for one full tour, which is a finite list of strict linear inequalities, and (ii) $M_c$ maps each generator to a
-combination of the generators with strictly positive coefficients. Then $K$ is mapped into its own interior, points of
-$K$ follow $c$ for ever, and the Perron--Frobenius theorem gives a single limit direction (\cref{thm:cone}). All checks
-are exact computations with rational numbers.
+\emph{cone} in the quotient of $H$ by the payoff gauge, spanned by rational vectors. We check the one-tour
+inequalities on each generator, positivity of the return matrix in this basis, and strict dominance of its
+expanding Perron root in the full matrix $M_c$. Every nonzero point of the cone returns to its interior,
+and the normalised successive returns have a common limiting direction (\cref{thm:cone}).
 
 \subsection{What is new}
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
@@ -216,7 +216,7 @@ are exact computations with rational numbers.
 \item Exact, self-contained stability certificates for cycles of the best-response dynamics (\cref{thm:cone}); they do
 not rely on the spectral criterion of \cite{BP26}, and they come with a short independent checker.
 \item A proof of the boundary cycle of the z-z-c triangle game in its invariant plane, with the exact threshold $k=1$
-(Theorem~B), and certified stable boundary cycles for its generic perturbations (Theorem~C).
+(Theorem~B), and certified stable boundary cycles for an open set of perturbations (Theorem~C).
 \item A proof of chaos for the learning dynamics of Sato, Akiyama and Farmer \cite{SAF02}, observed only numerically
 since 2002: a topological horseshoe (semi-conjugacy to a subshift of finite type) for the first-return map on an
 energy level, with positive topological entropy (\cref{thm:saf}), obtained by covering relations along a homoclinic
@@ -294,15 +294,19 @@ hyperplane of the tie at which the last arc $a_L$ enters $p_0$ (for a switch of 
 $H=\{w^i_s=w^i_{s'}\}$). $H$ is invariant under the gauge $G$, and we write $\bar H=H/G$.
 
 \begin{definition}[One-tour conditions]\label{def:onetour}
-For $w\in H$ put $w_0=w$ and $w_k=M_{a_k}w_{k-1}$. The \emph{one-tour conditions} at $w$ are: for each $k=1,\dots,L$,
-(a) the dwell time $\tau_k=c_{a_k}^{\mathsf T}w_{k-1}$ is $>0$; (b) at $w_{k-1}$, every player other than the one that
-moves at $a_k$ has a unique best strategy, and the mover's current strategy is a best one; (c) every other switch that
-the dynamics at $p_{k-1}$ could make (a strategy whose payoff rate exceeds that of the current one) would happen at a
-time $>\tau_k$.
+For $w\in H$ put $w_0=w$, $w_k=M_{a_k}w_{k-1}$ for $1\le k\le L$, and $a_0=a_L$.
+The \emph{one-tour conditions} require positive dwell times $\tau_k=c_{a_k}^{\mathsf T}w_{k-1}$ for $1\le k\le L$.
+At each $w_k$, $0\le k\le L$, the two strategies of the switch $a_k$ must tie for first place, strictly above
+the mover's other strategies. Every other player must have the strategy in $p_k$ as unique maximiser.
 \end{definition}
 
-Each condition is a strict linear inequality in $w$, because the dwell times are linear in $w$ along a fixed sequence
-of profiles. They are gauge invariant, so they are conditions on $\bar w\in\bar H$.
+The required ties hold identically by the definition of $H$ and of the arc matrices. All remaining conditions
+are strict linear inequalities in $w$, invariant under the gauge. On the open segment from $w_{k-1}$ to $w_k$,
+every payoff gap favouring the prescribed profile $p_{k-1}$ is positive by linear interpolation. Indeed it is
+nonnegative at both ends, and a tie at entry breaks strictly in favour of the incoming strategy by the
+preference inequality for $a_{k-1}$. Equivalently, after checking the initial maximisers one can check at
+each step that the prescribed switch occurs at a positive time strictly before any competing event.
+Only a strategy with a higher payoff rate can close a positive gap.
 
 \begin{theorem}[Cone certificate]\label{thm:cone}
 Let $g_1,\dots,g_m\in H$ be such that their classes form a basis of $\bar H$ and let $K=\mathrm{cone}(\bar g_1,\dots,
@@ -313,7 +317,8 @@ Let $g_1,\dots,g_m\in H$ be such that their classes form a basis of $\bar H$ and
 \item\label{c3} the Perron root $\lambda$ of $\alpha=(\alpha_{kl})$ is $>1$, and it is a simple eigenvalue of
 $M_c$ on $W$ of strictly largest modulus.
 \end{enumerate}
-Then $c$ is a stable cycle of the best-response dynamics, and the dwell times grow by the factor $\lambda$ per tour.
+Then $c$ is a stable cycle of the best-response dynamics, and corresponding dwell times on successive tours have
+limiting ratio $\lambda$.
 Moreover the same conclusion holds for every game whose payoffs are close enough to those of the given game.
 \end{theorem}
 
@@ -324,7 +329,7 @@ $w\in H$ with $\bar w\in K\setminus\{0\}$ the dynamics follows $c$ for ever, and
 $M_c^nw$.
 
 \emph{Uniqueness of solutions.} Along such a trajectory, at each switching time exactly one player has a tie, between
-its current strategy and the next one, by (b) and (c); the other players have unique best strategies, so
+its current strategy and the next one. The other players have unique best strategies, so
 $\dot w$ is single-valued on both sides, and the tie is crossed transversally because the next strategy earns strictly
 more. Hence the inclusion has a unique solution through these points.
 
@@ -344,7 +349,8 @@ which is strictly positive. Hence $M_c^nw/\lVert M_c^nw\rVert\to\hat v/\lVert\ha
 $K^\circ$, in particular for every $w\in U$. Between two returns the trajectory is the polygonal path through
 $M_c^nw, M_{a_1}M_c^nw,\dots$, so $w(t)/\lVert w(t)\rVert$ accumulates exactly on the closed spherical polygon through
 the normalised points $\hat v, M_{a_1}\hat v, M_{a_2}M_{a_1}\hat v,\dots$, the same for all $w\in U$. The dwell
-times are linear in $w$, so they grow by the factor $\lambda$ per tour.
+times are linear in $w$ and positive on the limiting eigenvector, so the ratio of corresponding dwell times
+on successive tours tends to $\lambda$.
 
 \emph{Open set of games.} The section $H$, the generators and the combinatorics of $c$ do not depend on the payoffs. The
 quantities in \ref{c1}--\ref{c3} are continuous functions of the payoffs near the given game (rational functions with
@@ -379,7 +385,7 @@ g_2=\Bigl(-\tfrac{5233}{10280},-\tfrac{487477}{4338650},1,1\Bigr),\quad
 g_3=\Bigl(-\tfrac{27193}{51400},-\tfrac{661023}{4338650},1,1\Bigr)
 \]
 in the coordinates $q$. Then \ref{c1}--\ref{c3} hold for $c$. Consequently $c$ is a stable cycle of the best-response
-dynamics of $G_0$ and of every game near $G_0$. Its expansion factor per tour is the largest root
+dynamics of $G_0$ and of every game near $G_0$. For $G_0$ the expansion factor per tour is the largest root
 $\lambda=21.50788195\ldots$ of $4\lambda^3-85\lambda^2-22\lambda-4$, and
 \[
 \det(\lambda I-M_c)=\tfrac14\,\lambda(\lambda-1)^2\bigl(4\lambda^3-85\lambda^2-22\lambda-4\bigr).
@@ -387,11 +393,14 @@ $\lambda=21.50788195\ldots$ of $4\lambda^3-85\lambda^2-22\lambda-4$, and
 \end{theorem}
 
 \begin{proof}
-The one-tour conditions at $g_1,g_2,g_3$ form $56$ strict linear inequalities; evaluated exactly, the smallest
-margin is $0.112$ (in the units of $q$). The matrix $\alpha$ of \ref{c2} has rational entries between $6.71$ and $7.63$
+Each displayed generator has $q_1,q_2<0$ and $q_3=q_4=1$, so row $1$ uniquely maximises and columns
+$2,3$ tie above column $1$. Starting from each generator, exact rational event comparisons verify the seven
+successive switches with positive dwell times and no simultaneous event (\cref{sec:repro}).
+The matrix $\alpha$ of \ref{c2} has rational entries between $6.71$ and $7.82$
 (they are listed in the certificate file, \cref{sec:repro}); its characteristic polynomial is
 $\frac14(4\lambda^3-85\lambda^2-22\lambda-4)$. The cubic has one real root $21.50788\ldots$ and two complex roots of
-modulus $0.216$; the remaining eigenvalues of $M_c$ are $1$ (twice, on the gauge directions) and $0$. This gives
+modulus $1/\sqrt{\lambda}$, approximately $0.216$, by the product of the roots.
+The remaining eigenvalues of $M_c$ are $1$ (twice, on the gauge directions) and $0$. This gives
 \ref{c3}, and \cref{thm:cone} applies.
 \end{proof}
 
@@ -568,6 +577,17 @@ $x_2=\frac{k+1}{2k}\in(0,1)$.
 (e) $\frac{d}{dt}(z_2-z_3)=\Delta_2-\Delta_3=-4k(x_2-x_3)$, which has the sign opposite to $z_2-z_3$.
 \end{proof}
 
+\begin{remark}[Interior orbits approaching mixed equilibria]
+For $k>1$, put $x=x_1$, $y=x_2=x_3$ and $a=(k-1)/(2k)$. On the invariant square the equations are
+\[
+ \dot x=x(1-x)(8y-4),\qquad \dot y=y(1-y)(2-4x+k(4y-2)).
+\]
+At $(0,a)$ the Jacobian is lower triangular with diagonal entries $-4/k$ and $4ka(1-a)$.
+The stable eigendirection is transverse to $x=0$. By the stable manifold theorem one local stable branch enters
+the open square, so interior orbits on it converge to the mixed equilibrium $(0,a,a)$.
+The symmetry $(x,y)\mapsto(1-x,1-y)$ gives the same conclusion at $(1,1-a,1-a)$.
+\end{remark}
+
 \Cref{fig:plane} shows the two regimes. The threshold $k=1$ makes precise the observation of \cite[\S4.4]{NMP18} that a
 strong enough coordination edge breaks the cycle.
 
@@ -589,7 +609,7 @@ random interior starting points all end on the boundary cycle with $z_2-z_3\to0$
 corner; with $k=5$ all six converge to $(0,0,0)$ or $(1,1,1)$.
 \end{remark}
 
-\subsection{Generic perturbations}
+\subsection{Stable six-cycles under perturbations}
 The symmetric game is degenerate: $\Delta_1=0$ on the edges $\{x_2\neq x_3\}$ of the cube where one of agents $2,3$
 plays $0$ and the other $1$, which are lines of equilibria. Adding small payoff offsets $e_i$ for playing $1$ removes
 the degeneracy; then the best-response dynamics in payoff space moves the differences $d_i=w^i_1-w^i_0$ at the rates
@@ -605,16 +625,19 @@ dynamics, with expansion factor per tour the largest root of
 62939961\lambda^2-504759922\lambda+62939961,\\
 921153519\lambda^2-36266627038\lambda+921153519
 \end{gather*}
-for $k=\frac14,\frac12,\frac34$ respectively ($\lambda\approx2.498$, $7.893$, $39.35$). The same holds for all
-parameters near these, and, by \cite[Thm.~3.1]{BP26}, for the replicator dynamics.
+for $k=\frac14,\frac12,\frac34$ respectively ($\lambda\approx2.498$, $7.893$, $39.35$). Stability persists for
+nearby parameters and extends to the replicator dynamics by \cite[Thm.~3.1]{BP26}.
 \end{proposition}
 
 \begin{proof}
-For each $k$ the cone has two generators in the two-dimensional section; the one-tour conditions ($24$ inequalities)
-hold with smallest margins $0.056$, $0.041$ and $0.031$; the matrices $\alpha$ are positive, with smallest entries
-$1.025$, $3.801$ and $19.25$, and their characteristic polynomials are the reciprocal quadratics above, whose roots are
+For each $k$ both generators in the certificate have $d_1=0$ and $d_2,d_3<0$. Player $1$ enters profile
+$(0,0,0)$ with $\Delta_1+e_1=-4+1/10<0$. The exact event comparisons give the prescribed six switches with
+positive dwell times and no simultaneous event. The matrices $\alpha$ are positive, with smallest entries
+approximately $1.025$, $3.801$ and $19.25$, and their characteristic polynomials are the monic normalisations
+of the reciprocal quadratics above, whose roots are
 $\lambda$ and $1/\lambda$ (volume preservation). The remaining eigenvalues of $M_c$ are $1$ on the gauge and $0$, so
-\cref{thm:cone} applies.
+\cref{thm:cone} applies. The finitely many strict inequalities persist by continuity for nearby payoff
+parameters, with the same cones.
 \end{proof}
 
 In the replicator dynamics, stability of this cycle means that an open set of interior initial conditions is drawn
@@ -727,10 +750,10 @@ V_c=V-c\,(\mathcal H-h_0)\nabla\mathcal H,\qquad c=\tfrac12,
 \]
 whose first-return map $P_c$ to $\Sigma$ (same crossing direction) is defined on open sets of $\Sigma$.
 This is the field used in all the computations below, with $\mathcal H$ the first integral of \cref{prop:saf}(a) written in
-the coordinates $w$. A polynomial variant, $V-c\,(G-g)\,N$ with $G=e^{\mathcal H}=x_1x_2x_3y_1y_2y_3$ and $N$ the gradient of
-$\mathcal H$ in the Shahshahani metric, has the same properties and suits Bernstein-type checks; we do not use it here. The
-proof does not use any symmetry of $V_c$: the reverser $\psi$ of \cref{prop:saf}(b) maps $V_c$ to the field with $-c$,
-not to $-V_c$, and the two fields agree only on the level $\mathcal H=h_0$.
+the coordinates $w$. The proof uses reversibility only for the original system. In the log-ratio coordinates,
+the swap of strategies $2$ and $3$ acts on each pair by $(u,v)\mapsto(u-v,-v)$. This map is not orthogonal,
+so invariance of $\mathcal H$ under $\psi$ alone does not give equivariance of its Euclidean gradient.
+The following argument uses the evolution of $\mathcal H$ directly.
 
 \begin{lemma}\label{lem:saf-level}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
@@ -831,11 +854,13 @@ coordinates (DOP853, relative tolerance $10^{-10}$, up to $t=3000$).}
 \end{figure}
 
 \section{Conclusion}\label{sec:conclusion}
-Exact cone certificates answer three questions about cycles in learning. A $3\times3$ game has a stable seven-cycle in
-which one player moves twice in a row, so stable cycles need not alternate. In the invariant plane of the
-zero-sum/coordination triangle, orbits go to a heteroclinic cycle for $0<k\le1$ and to a pure equilibrium for $k>1$.
-The Sato--Akiyama--Farmer dynamics of rock--paper--scissors has a horseshoe, with topological entropy at least $0.193$.
-Each statement is a finite computation that can be re-run (\cref{sec:repro}). The questions left open are listed in
+A rational cone certifies a stable seven-cycle in a $3\times3$ game in which one player moves twice in a row.
+In the invariant square of the symmetric zero-sum/coordination triangle, every interior orbit except the equilibrium
+approaches the heteroclinic boundary cycle for $0<k\le1$. For $k>1$, two pure equilibria have open basins,
+and stable branches of mixed boundary saddles enter the interior.
+The first-return map in the Sato--Akiyama--Farmer example has topological entropy at least $0.193$ on the
+compact invariant set of \cref{thm:saf}. The computational checks can be re-run (\cref{sec:repro}).
+The questions left open are listed in
 \cref{sec:next}: which closed walks can be stable, whether stable cycles can be found in polynomial time, and whether
 the attraction to the invariant plane holds in the full dynamics.
 
@@ -849,8 +874,9 @@ the attraction to the invariant plane holds in the full dynamics.
 matrix $\alpha$ and the characteristic polynomial of \cref{thm:counter};
 \item \texttt{certificates/zzc\_certificats\_zzc.json}: the same data for \cref{prop:generic};
 \item \texttt{tests/check\_certificates.py}: an independent checker that runs the best-response dynamics event by event
-in exact rational arithmetic from each generator, checks the one-tour conditions, recomputes $\alpha$ and compares it
-with the certificate, and recomputes $M_c$ from the arc matrices and its characteristic polynomial (output in
+in exact rational arithmetic from each generator, checks the order and times of events, recomputes $\alpha$ and
+compares it with the certificate. For the seven-cycle it also recomputes $M_c$ from the arc matrices and its
+characteristic polynomial (output in
 \texttt{tests/OUTPUT-check\_certificates.txt}; it runs in under a second);
 \item \texttt{certificates/saf/}: the data of \cref{thm:saf} (\texttt{resume.json}: centres and matrices of the
 nine parallelepipeds as exact binary numbers, and the ten relations; \texttt{params.txt}: $w_s$, $\nu$, $h_0$, $c$ and
