@@ -25,14 +25,7 @@ costs more, and pins down by how much.
 
 ## Technical summary
 
-For a matroid $\mathcal{M}$ let $f_{\mathcal{M}}(w)$ be the maximum weight of a basis. For graphs, tropical circuits computing the maximum
-spanning tree have size $2^{\Theta(\operatorname{tw})}$ up to a logarithmic factor in the exponent. We show that for matroids
-representable over a finite field the qualitative picture is the same but the quantitative one is not. A minor-closed class
-either has bounded branch-width, and then a dynamic program over subspaces gives tropical circuits of linear size, or it
-contains all grids and needs $2^{\Omega(\sqrt m)}$ additions, even with scalar gates. But the exponent in the branch-width is
-quadratic, not linear: the binary projective geometry of rank $r$, of branch-width at most $r$, needs $2^{2r^2/9-O(r)}$ additions
-without scalar gates, while $2^{r^2/2+O(r)}$ suffice. The lower bound rests on a new inequality for families of pairwise
-complementary subspaces, $|\mathcal S| |\mathcal T|<(q/(q-1))^2q^{de+\min(d,e)}$, which is tight up to the last factor.
+For a matroid $`\mathcal{M}`$ let $`f_{\mathcal{M}}(w)`$ be the maximum weight of a basis. For graphs, tropical circuits computing the maximum spanning tree have size $`2^{\Theta(\operatorname{tw})}`$ up to a logarithmic factor in the exponent. We show that for matroids representable over a finite field the qualitative picture is the same but the quantitative one is not. A minor-closed class either has bounded branch-width, and then a dynamic program over subspaces gives tropical circuits of linear size, or it contains all grids and needs $`2^{\Omega(\sqrt m)}`$ additions, even with scalar gates. But the exponent in the branch-width is quadratic, not linear: the binary projective geometry of rank $`r`$, of branch-width at most $`r`$, needs $`2^{2r^2/9-O(r)}`$ additions without scalar gates, while $`2^{r^2/2+O(r)}`$ suffice. The lower bound rests on a new inequality for families of pairwise complementary subspaces, $`|\mathcal S| |\mathcal T|<(q/(q-1))^2q^{de+\min(d,e)}`$, which is tight up to the last factor.
 
 ## Contents
 
