@@ -1,0 +1,5 @@
+it 1: lignes actives 60000, delta 2.0000, min sur toutes les lignes 1.8100, violées 436
+it 2: lignes actives 60436, delta 2.0000, min sur toutes les lignes 1.9821, violées 36
+it 3: lignes actives 60472, delta 2.0000, min sur toutes les lignes 1.9365, violées 241
+it 4: lignes actives 60713, delta 2.0000, min sur toutes les lignes 1.9568, violées 51
+it 5: lignes actives 60764, delta 2.0000, min sur toutes les lignes 1.9759, violées 12

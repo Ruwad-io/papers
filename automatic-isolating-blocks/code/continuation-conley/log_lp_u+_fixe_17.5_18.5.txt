@@ -1,0 +1,1 @@
+{"face": "u+", "degre": 4, "mode": "fixe", "r1": 17.5, "r2": 18.5, "inconnues": 35, "lignes": 1002000, "statut": 0, "delta": -2.623349826788274, "t": 97.7}

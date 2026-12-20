@@ -1,0 +1,13 @@
+{
+ "paires_testees": 919624,
+ "separees_sans_sommet_commun": 511124,
+ "par_sommets_communs": {
+  "1": 291000,
+  "2": 89500,
+  "3": 28000
+ },
+ "echecs": 0,
+ "echecs_exemples": [],
+ "echecs_types": [],
+ "t": 3.4
+}

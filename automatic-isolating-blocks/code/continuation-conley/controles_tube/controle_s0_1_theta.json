@@ -1,0 +1,11 @@
+{
+ "s": "0/1",
+ "r": "18/1",
+ "tache": "theta",
+ "resultat": {
+  "tetraedres": 15000,
+  "theta_point_min": 33.35571725458078,
+  "coefficients_non_positifs": 0,
+  "ok": true
+ }
+}

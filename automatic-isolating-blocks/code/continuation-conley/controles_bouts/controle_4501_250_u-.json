@@ -1,0 +1,18 @@
+{
+ "r": "4501/250",
+ "tache": "u-",
+ "resultat": {
+  "face": "u-",
+  "degre": 4,
+  "tetraedres_zone": 6000,
+  "coefficients_L": 336000,
+  "marge_L": 0.03947629909380415,
+  "tetraedres_interieurs": 9000,
+  "marge_signe_interieur": 0.16365202798115466,
+  "triangles_exterieurs": 1000,
+  "marge_signe_exterieur": 0.050000000056319105,
+  "ok": true,
+  "t_L": 169.1,
+  "t": 231.7
+ }
+}

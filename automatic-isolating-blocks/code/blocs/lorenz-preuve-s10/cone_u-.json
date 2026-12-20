@@ -1,0 +1,15 @@
+{
+ "face": "u-",
+ "tetraedres_zone": 6000,
+ "tetraedres_rencontres": 3035,
+ "m_min": 5.562928962737053,
+ "pente_locale_max": 0.08455685115655763,
+ "pente_locale_max_exacte": "21782733423401158814535379678194357098540312834/257610508497652876203162056534880699606773925399",
+ "tetraedre_pire": 1082,
+ "cellule_pire": [
+  7,
+  1,
+  0
+ ],
+ "t": 153.4
+}

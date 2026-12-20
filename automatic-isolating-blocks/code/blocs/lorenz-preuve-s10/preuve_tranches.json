@@ -1,0 +1,53 @@
+{
+ "tranches": {
+  "0": {
+   "coplanaire": true,
+   "T_min_normalise": 48.55809034705908,
+   "T_positif": true,
+   "sommets_testes": 600,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "25": {
+   "coplanaire": true,
+   "T_min_normalise": 30.913387740241227,
+   "T_positif": true,
+   "sommets_testes": 600,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "34": {
+   "coplanaire": true,
+   "T_min_normalise": 63.94007927138287,
+   "T_positif": true,
+   "sommets_testes": 600,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "50": {
+   "coplanaire": true,
+   "T_min_normalise": 113.00476940028963,
+   "T_positif": true,
+   "sommets_testes": 600,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "67": {
+   "coplanaire": true,
+   "T_min_normalise": 105.38675809398235,
+   "T_positif": true,
+   "sommets_testes": 600,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "75": {
+   "coplanaire": true,
+   "T_min_normalise": 97.89558147040117,
+   "T_positif": true,
+   "sommets_testes": 600,
+   "cotes_ok": true,
+   "ok": true
+  }
+ },
+ "ok": true
+}
