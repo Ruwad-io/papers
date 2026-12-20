@@ -1,0 +1,4 @@
+27 champs contrôlés par développement. Chaque degré est N+1.
+Concaténation des quatre polynômes contrôlée de 0 à 49.
+Vérifications modulaires de la représentation compacte 48 jusqu’à N = 2^128.
+Deux coordonnées rationnelles supplémentaires. Identité quadratique pour N symbolique.

@@ -1,0 +1,1213 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\crefname{question}{Question}{Questions}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Rp}{\R_{\ge0}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+
+\begin{document}
+
+\title[Kinetic realizations on polytopes]{Kinetic realizations of polynomial vector fields on polytopes:\\ a three-level classification, and its cost in degree}
+
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 20, 2026}
+
+\subjclass[2020]{Primary 92C42; Secondary 34C14, 52B11, 14P10, 68Q17}
+\keywords{chemical reaction network, mass-action kinetics, kinetic differential equation, conservation law, invariant polytope, hyperplane arrangement, Handelman representation, degree lower bound}
+
+\begin{abstract}
+Let $P=\{x\in\R^n: g(x)=b+Gx\ge0\}$ be a rational polytope with $m$ facets and let $F$ be a polynomial vector field
+that passes the natural local test on each facet. When can the slack dynamics $\dot y=GF$ be written as a mass-action
+(kinetic) system in the $m$ slacks whose every reaction conserves \emph{all} linear relations among the slacks? We prove a
+three-level answer. Every admissible field has such a realization (i) by catalysed single-species conversions iff $P$ is
+affinely a product of simplices; (ii) without auxiliary species iff the arrangement of facet hyperplanes is simple,
+intersections outside $P$ included; (iii) with auxiliary species iff $P$ is a simple polytope, and then one auxiliary
+species suffices. We also measure the cost: the degree of a realization without auxiliary species is bounded below by the
+inverse distance of a nearby exterior intersection of facet hyperplanes, and above by a sum of such inverse distances. On a
+family of trapezoids it is exactly $N+1$, exponential in the bit size, while one auxiliary species brings it down to $3$.
+As an application, the invariant region of a known trap of the Ercsey-Ravasz--Toroczkai SAT solver is a conversion network
+with $22$ channels on $16$ slacks, and (ii) explains why this certificate is specific to the field.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Chemical reaction networks (CRNs) with mass-action kinetics are polynomial
+differential equations of a special form: by the lemma of H\'ars and
+T\'oth~\cite{HarsToth79,CJSTTY20}, a polynomial system $\dot y=W(y)$ is the
+mass-action system of some network if and only if every monomial with a negative
+coefficient in $W_i$ contains $y_i$. Such systems leave the orthant $\Rp^m$
+invariant. Compilers from polynomial ODEs to CRNs~\cite{FLBP17,HFS20,HH22,CH26}
+use this fact, together with encodings of signed values and degree reduction.
+
+Many systems of interest live on a polytope rather than on an orthant: probability
+vectors, bounded concentrations, and the invariant boxes used in computer-assisted
+proofs about analog solvers (\cref{sec:trap}). Write
+\[
+P=\{x\in\R^n:\ g(x)=b+Gx\ge 0\},
+\]
+with one rational inequality per facet. The slacks $y=g(x)$ live on the affine
+space $Y=b+\im G$ of dimension $n$ in $\R^m$, and the linear relations
+$\ell y=\ell b$ with $\ell G=0$ hold on $Y$. A field $F$ on $P$ gives the slack
+dynamics $\dot y=GF$. The natural question is:
+
+\begin{quote}
+\emph{When can $\dot y=GF$ be extended off $Y$ to a mass-action system in which
+every linear relation of the slacks is a conservation law, from every initial
+state, and at what cost?}
+\end{quote}
+
+Global conservation is what distinguishes the question from a simple simulation:
+a mass-action network whose reaction vectors lie in $V=\im G$ conserves every
+$\ell y$ as an exact consequence of its stoichiometry, whatever the rate constants
+and the initial state are. This robustness is lost if one only asks the extension
+to agree with $GF$ on $Y$; that weaker problem is solvable whenever the local test
+below holds, at the degree of the facet certificates (\cref{lem:local}).
+
+\subsection{Results}
+A field \emph{passes the local test} if on each facet the facet derivative $G_iF$ is
+a polynomial with nonnegative coefficients in the other slacks
+(\cref{def:local}). By Handelman's theorem this holds whenever $G_iF$ is strictly
+positive or identically zero on each facet. It is necessary for every
+representation below.
+
+\begin{theorem}[classification]\label{thm:main}
+Let $P$ be a full-dimensional rational polytope given by its facet inequalities.
+\begin{enumerate}
+\item[(a)] Every field passing the local test is the slack dynamics of a network of
+catalysed single-species conversions conserving all slack relations if and only if
+$P$ is affinely equivalent to a product of simplices. This is decidable by one
+Gaussian elimination. \emph{(\cref{thm:conv})}
+\item[(b)] Every such field has a globally conservative kinetic realization on the
+$m$ slacks, without auxiliary species, if and only if the affine arrangement of
+facet hyperplanes is simple: at every point of $\R^n$, inside or outside $P$, the
+normals of the facet hyperplanes through it are linearly independent.
+\emph{(\cref{thm:noaux})}
+\item[(c)] Every such field has a globally conservative kinetic realization with
+auxiliary species started at positive, locally bounded values if and only if $P$
+is a simple polytope. In that case one auxiliary species suffices; the physical clock is
+preserved exactly and the equations are computed by signed arithmetic circuits
+of size polynomial in the data. \emph{(\cref{thm:aux,thm:auxnec})}
+\end{enumerate}
+The three classes are strictly nested.
+\end{theorem}
+
+Thus the minimal number of auxiliary species needed for a universal realization is
+$0$, $1$ or impossible, according to whether the facet arrangement is simple,
+whether only the polytope is simple, or neither. The gap between (b) and (c) comes
+from intersections of facet hyperplanes \emph{outside} $P$: a truncated pyramid is
+simple, but its four lateral planes meet at the apex of the full pyramid, and this
+exterior point forbids a universal realization without auxiliary species.
+
+Part (c) rests on an identity that may be of independent interest
+(\cref{lem:det}). Put $w_J=(\det G_J)^2\prod_{i\notin J}y_i$ for every set $J$ of
+$n$ rows. Then
+\[
+\chi(y)=\sum_J w_J=(-1)^n\det\begin{pmatrix}\operatorname{diag}(y)&G\\ G^\top&0\end{pmatrix},
+\qquad K(y)=\sum_J w_J\,GG_J^{-1}E_J,
+\]
+and $K/\chi$ is the orthogonal projection onto $\im G$ for the inner product
+$\sum_iu_iv_i/y_i$. The polynomial matrix $K$ maps kinetic fields to kinetic
+fields with values in $\im G$, and $\chi>0$ on $g(P)$ exactly when $P$ is simple.
+
+The second group of results concerns the cost of realizations.
+
+\begin{theorem}[degree]\label{thm:degintro}
+\leavevmode
+\begin{enumerate}
+\item[(a)] (Edge-ratio bound, \cref{thm:edge}.) Let $a$ be a simple vertex of $P$,
+and let $e,u$ be directions of two edges at $a$, the edge along $u$ having length
+$\ell$. Suppose a facet hyperplane that decreases along $e$ meets the line
+$a+\R u$ behind $a$ at distance $\tau$. Then every realization as in
+\cref{thm:main}(b) of the edge field pointing to the other end of the $e$-edge has
+degree at least $1+\ell/\tau$; several such hyperplanes add up
+(\cref{cor:edgefield}).
+\item[(b)] (Upper bound, \cref{thm:upper}.) If the facet arrangement is simple, every
+field passing the local test with a kinetic extension of degree $\delta_0$
+(\cref{lem:local}) has a realization as in \cref{thm:main}(b) of degree at most
+$\delta_0+D_P$, where $D_P$ is the sum of the $m-n$ largest of the numbers
+$\lceil B_L\rceil+1$, $L$ running over the circuits of facet normals, and
+$B_L\ge0$ is defined in \eqref{eq:BL}; thus $D_P\le(m-n)(\lceil\max_LB_L\rceil+1)$.
+For the circuit containing the hyperplane in (a), $B_L\ge\ell/\tau$.
+\item[(c)] (Exactness, \cref{prop:trap}.) On the trapezoid $0\le x\le 1$,
+$0\le z\le x+1/N$ with $N\ge2$, the field $(0,1-Nz)$ has minimal degree exactly
+$N+1$ in \cref{thm:main}(b), and (b) gives $N+3$. The realization of degree
+$N+1$ is computed by $O(\log N)$ arithmetic gates. With one auxiliary species,
+started at a positive value, the degree drops to $3$, and no number of auxiliary
+species started at positive values gives degree $2$; two auxiliary species started
+at nonnegative values do.
+\end{enumerate}
+\end{theorem}
+
+For $N=2^k$ the data have $O(k)$ bits while the degree is $2^k+1$. The degree
+measures the molecularity of the reactions. An auxiliary species is thus worth an
+exponential amount of molecularity.
+
+Finally, in \cref{sec:trap} we revisit the invariant region used in
+paper~B~\cite{PaperB} to prove that the continuous-time SAT solver of
+Ercsey-Ravasz and Toroczkai can be trapped. Its $8$-dimensional polytope has
+$16$ facets; it is simple, but its facet arrangement is not. The trap field
+nevertheless admits a conversion network with $22$ channels and rates with
+nonnegative coefficients in the slacks. By \cref{thm:main}(b), such a certificate
+cannot come from the geometry alone; it uses relations specific to the field.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw[rounded corners,fill=gray!8] (0,0) rectangle (13,3.3);
+\node[anchor=north west,align=left] at (0.2,3.2) {(iii) $P$ simple polytope: one auxiliary species (determinantal projection)};
+\draw[rounded corners,fill=cyan!12] (0.5,0.25) rectangle (12.5,2.5);
+\node[anchor=north west,align=left] at (0.7,2.4) {(ii) facet arrangement simple, also outside $P$: no auxiliary species};
+\draw[rounded corners,fill=orange!20] (1,0.45) rectangle (12,1.6);
+\node[anchor=north west,align=left] at (1.2,1.5) {(i) $P$ affinely a product of simplices:\\ catalysed single-species conversions};
+\end{tikzpicture}
+\caption{The three levels of \cref{thm:main}: every admissible field on $P$ has a conservative kinetic realization of the
+given kind if and only if $P$ lies in the corresponding class. The classes are nested.}
+\label{fig:levels}
+\end{figure}
+
+\subsection{What is missing}
+\begin{itemize}
+\item The degree bounds are linear in the inverse circuit distances, but the upper bound has a product where a sum may suffice
+(\cref{sec:open}).
+\item Which polytopes admit universal \emph{conversion} networks with auxiliary species (\cref{q:convaux}).
+\item With integer stoichiometry: the minimal molecularity and number of reactions of a universal lift.
+\end{itemize}
+
+\subsection{What is new and what is not}
+The kinetic condition is classical~\cite{HarsToth79,CJSTTY20}, and so is the
+distinction between the kinetic and the stoichiometric subspace of a
+network~\cite{FeinbergHorn77}. Mass-conserving realizations of a given kinetic
+equation, that is, realizations with one positive linear conservation law of the
+network, are discussed in the supplementary material of~\cite{CJSTTY20}; here every
+linear relation of the slacks must be conserved, and the equation is only
+prescribed on the affine space $Y$. Certificates of polytope invariance by positivity
+on facets go back to Nagumo's tangent condition; linear-programming certificates
+with Bernstein or Handelman bases are used in verification~\cite{BSG12}. The
+geometric side of \cref{thm:main}(a) is close to Handelman's characterization of
+products of simplices~\cite[Thm.~II.5]{Handelman88}: a compact polytope is affinely
+a product of simplices iff it is simple and faces with empty intersection have
+affine spans with empty intersection, iff the polynomial ring, ordered by the cone of polynomials with nonnegative
+coefficients in the facet forms, has Riesz interpolation~\cite[\S II]{Handelman88}. Products
+of simplices are also exactly the polytopes with polynomial barycentric
+coordinates, by the recent classification of Baumbach and Winter~\cite[Thm.~1.2]{WB26}.
+Our contribution in (a) is the equivalence with conversion networks, together
+with the one-line recognition test \eqref{eq:test}. The condition in (b) is a simplicity condition on the \emph{affine}
+facet arrangement. Kohn and Ranestad~\cite{KR19} use the related projective
+notion and the residual arrangement to describe the adjoint polynomial of a
+polytope. We know of no previous characterization of universal kinetic
+realizations with global conservation, and none of the degree bounds
+of \cref{thm:degintro}. The closest recent item we found is a preprint of
+Alekseev~\cite{Ale26} on mass-action realizations with prescribed limit cycles under
+conservation laws. Its criterion of chemical interpretability (Theorem~1 there) is a
+sufficient condition stated equation by equation: in $\dot x_i=F_i(x)$, the monomials of lowest
+degree in $x_i$ have positive coefficients, in the spirit of the absence of negative cross-effects of
+H\'ars and T\'oth~\cite{HarsToth79}; its Proposition~1 lowers the degree of each dependent variable to one on the
+polytope. It does not classify polytopes and gives no degree bounds, so it does not overlap with
+\cref{thm:main} or \cref{thm:degintro}. The determinantal formula for $\chi$ and the expression of
+$K/\chi$ as a weighted least-squares projection are classical in other
+guises~\cite{BTT90,DW17}; what we add is that clearing the denominator preserves
+the kinetic form.
+
+The motivation of the companion notes, namely the length of trajectories in the
+sense of Bournez, Gra\c{c}a and Pouly~\cite{BGP17}, is now largely covered by
+the work of Chen and Huang~\cite{CH26}. They compile polynomial ODEs into systems
+with bounded variables whose physical time is polynomial in the arc length and time
+of the original system, and they use that length is at most a constant times
+time on a compact domain~\cite[Lemma~4.1]{CH26}; the reverse inequality needs a
+non-degeneracy hypothesis that they do not assume (ibid., after Lemma~4.1). Their
+constructions do not involve invariant polytopes, conservation of slack relations,
+or degree lower bounds; they do exhibit a family of bounded systems of degree $n+1$
+computing the constant $1$ with time modulus $\Theta(r^n)$~\cite[Thm.~5.1]{CH26},
+a different trade-off involving degree. We therefore only record that our
+constructions preserve the clock exactly (\cref{prop:constants}). Nothing in this
+paper bears on the complexity of SAT.
+
+\subsection{Organisation}
+\Cref{sec:setup} fixes definitions. \Cref{sec:noaux} proves (b),
+\cref{sec:aux} proves (c), \cref{sec:degree} treats degrees,
+\cref{sec:conv} proves (a), \cref{sec:trap} is the application to paper~B, and
+\cref{sec:open} lists open questions. Exact and numerical checks of the
+statements on small cases are described in \cref{sec:checks}.
+
+\section{Setting}\label{sec:setup}
+
+Throughout, $P=\{x\in\R^n:g(x)=b+Gx\ge0\}$ is a compact polytope of dimension
+$n\ge1$, $b\in\Q^m$, $G\in\Q^{m\times n}$, with exactly one inequality per facet
+and no other inequality. Write $G_i$ for row $i$, $V=\im G$, $Y=b+V$, $d=m-n$,
+and $\Lambda=\{\ell\in\R^{1\times m}:\ell G=0\}$, a space of dimension $d$.
+Compactness forces $\rank G=n$, so $g$ is an affine bijection $\R^n\to Y$ and
+$g(P)=Y\cap\Rp^m$. There is $\lambda\in\Lambda$ with all $\lambda_i>0$ and
+$\lambda b=1$: otherwise, by Gordan's alternative, some $u\ne0$ would satisfy
+$Gu\ge0$ and $P$ would contain a half-line. For $J\subseteq[m]$ with $|J|=n$,
+$G_J$ is the submatrix of rows in $J$ and $E_J$ the $n\times m$ matrix extracting
+these coordinates; $J$ is a \emph{basis} if $\det G_J\ne0$. A \emph{circuit} is a
+minimal set of rows of $G$ that is linearly dependent.
+
+The relative interior of facet $i$ consists of points with $g_i=0$ and $g_j>0$ for
+$j\ne i$. We write $\cH$ for the set of polynomials in $x$ of the form $p(g(x))$
+with $p\in\Rp[y_1,\dots,y_m]$. It is closed under sums and products.
+
+\begin{definition}\label{def:kin}
+A polynomial map $W:\R^N\to\R^N$ is \emph{kinetic} if
+$W_i=P_i-y_iQ_i$ with $P_i,Q_i\in\Rp[y_1,\dots,y_N]$, that is, every monomial
+with a negative coefficient in $W_i$ contains $y_i$.
+\end{definition}
+
+By the H\'ars--T\'oth lemma~\cite{HarsToth79}, \cite[Lemma~1]{CJSTTY20},
+kinetic systems are exactly the mass-action systems of reaction networks.
+
+\begin{definition}\label{def:local}
+A polynomial field $F$ on $\R^n$ \emph{passes the local test} on $P$ if for every
+$i$ there is $p_i\in\Rp[y_j:j\ne i]$ with $G_iF(x)=p_i(g(x))$ for all $x$ with
+$g_i(x)=0$.
+\end{definition}
+
+Since $g_j\ge0$ on $P$, the local test implies $G_iF\ge0$ on facet $i$, hence
+forward invariance of $P$. Conversely, if $G_iF$ is either identically zero or
+strictly positive on facet $i$, Handelman's theorem~\cite[Thm.~I.3]{Handelman88},
+applied to the facet in its affine hull with the restrictions of the other
+$g_j$, gives the local test. Invariance alone is not enough: on $[0,1]^2$ the
+field $((1-x)(z-\tfrac12)^2,0)$ preserves the square, but its trace on $x=0$
+vanishes at one point only, which no nonzero polynomial with nonnegative
+coefficients in the slacks $z,1-z,1-x$ can do on that facet.
+
+\begin{lemma}\label{lem:local}
+$F$ passes the local test if and only if there is a kinetic $\widetilde W:\R^m\to\R^m$
+with $\widetilde W(g(x))=GF(x)$ for all $x$. One can take $\deg\widetilde W\le\max(\deg F,\deg p_i)$.
+\end{lemma}
+
+\begin{proof}
+If $\widetilde W_i=P_i-y_iQ_i$, setting $y_i=0$ gives the local test with
+$p_i=P_i|_{y_i=0}$. Conversely, $G_iF-p_i\circ g$ vanishes on the hyperplane
+$g_i=0$, hence equals $g_iq_i$ for a polynomial $q_i$. Fix a rational left
+inverse $L$ of $G$; then $q_i(x)=\hat q_i(g(x))$ with
+$\hat q_i(y)=q_i(L(y-b))$. Split $\hat q_i=q_i^+-q_i^-$ by the signs of its
+coefficients and put $\widetilde W_i=p_i+y_iq_i^+-y_iq_i^-$.
+\end{proof}
+
+The map $\widetilde W$ need not take values in $V$ off $Y$. The object of this
+paper is the stronger notion below.
+
+\begin{definition}\label{def:lift}
+Let $k\ge0$. A \emph{conservative kinetic lift of $F$ with $k$ auxiliary species}
+consists of polynomial maps $W:\R^{m+k}\to\R^m$ and $U:\R^{m+k}\to\R^k$ such that
+\begin{enumerate}
+\item[(K)] $(W,U)$ is kinetic on $\R^{m+k}$;
+\item[(C)] $W(y,w)\in V$ for all $(y,w)\in\R^{m+k}$;
+\item[(E)] there is $\varphi:P\to\Rp^k$ such that for every $x_0\in P$ the solution of
+$\dot y=W,\ \dot w=U$ from $(g(x_0),\varphi(x_0))$ satisfies $y(t)=g(x(t))$ on some
+interval $[0,\varepsilon)$, where $x(t)$ solves $\dot x=F(x)$, $x(0)=x_0$.
+\end{enumerate}
+The initialization is \emph{admissible} if $\varphi$ is locally bounded and
+$\varphi>0$ componentwise on $P$. $P$ admits a \emph{universal} lift of a given
+kind if every field passing the local test has one.
+\end{definition}
+
+For $k=0$, (E) reads $W(g(x))=GF(x)$ on $P$, hence for all $x\in\R^n$, and
+(C)+(E) say exactly that $W=\sum_\alpha y^\alpha Gv_\alpha$ with vectors
+$v_\alpha\in\R^n$, where (K) becomes
+\begin{equation}\label{eq:rep}
+F(x)=\sum_{\alpha}g(x)^\alpha v_\alpha,\qquad
+G_iv_\alpha\ge0\ \text{ whenever }\alpha_i=0 .
+\end{equation}
+The degree of the lift is $\max\{|\alpha|:v_\alpha\ne0\}$.
+
+\begin{remark}[reaction networks]\label{rem:crn}
+Write a lift without auxiliary species as $W=\sum_\alpha y^\alpha c_\alpha$, with
+$c_\alpha\in V$. For $s>0$ large, the reaction
+$\alpha\to\alpha+c_\alpha/s$ with rate constant $s$ has a nonnegative product
+complex and contributes $y^\alpha c_\alpha$. So a conservative kinetic lift is the
+mass-action system of a network, with real stoichiometric coefficients, whose
+stoichiometric subspace lies in $V$. Every $\ell\in\Lambda$ is then a conservation
+law of the network itself, not only of the ODE~\cite{FeinbergHorn77}. Integer
+stoichiometry may require rescaling the slacks and higher molecularity; we do not
+pursue this.
+
+These networks are in general not weakly reversible: the reaction $\alpha\to\alpha+c_\alpha/s$
+need not lie on a cycle of reactions. This is unavoidable. An AI-generated manuscript in OpenAI's
+public repository~\cite{OAI149} claims that every finite weakly reversible mass-action system with
+fixed positive rates is permanent: on each positive stoichiometric class, all positive
+trajectories eventually stay in one compact set of positive concentrations. If that statement
+holds for real stoichiometric coefficients (we have not checked this, nor its proof), an
+admissible field with a trajectory from the interior of $P$ that tends to a facet, for instance an
+attracting equilibrium on a facet, has no weakly reversible realization in the slacks.
+\end{remark}
+
+\section{No auxiliary species: simple facet arrangements}\label{sec:noaux}
+
+\begin{theorem}\label{thm:noaux}
+Every field passing the local test admits a conservative kinetic lift without
+auxiliary species if and only if no circuit of rows of $G$ has a common zero of the
+corresponding $g_i$ in $\R^n$. Equivalently, the affine arrangement
+$\{g_i=0\}_{i\le m}$ is simple: at every point of $\R^n$ the normals of the
+hyperplanes through it are linearly independent.
+\end{theorem}
+
+The equivalence of the two formulations is immediate, since a dependent set of
+rows contains a circuit.
+
+\begin{proof}[Proof of necessity]
+Let $L$ be a circuit and $x_0$ a common zero of $g_L$; $x_0$ can be taken rational.
+Put $\Pi(x)=\prod_{j:g_j(x_0)\ne0}g_j(x)$ and $F(x)=(x-x_0)\Pi(x)$. For
+$g_i(x_0)=0$ we get $G_iF=g_i\Pi$, and for $g_j(x_0)\ne0$ the factor $g_j$
+divides $\Pi$. So every facet trace is zero, and $F$ passes the local test.
+
+Suppose \eqref{eq:rep} holds. Let $\alpha_i=0$ and let $x$ be in the relative
+interior of facet $i$. The terms of $0=G_iF(x)=\sum_\alpha g(x)^\alpha G_iv_\alpha$
+with $\alpha_i\ge1$ vanish, and the others are products of a positive monomial and
+$G_iv_\alpha\ge0$. Hence
+\begin{equation}\label{eq:zero}
+G_iv_\alpha=0\qquad\text{whenever }\alpha_i=0 .
+\end{equation}
+If $\supp\alpha$ meets $L$ in at most one index $k$, then \eqref{eq:zero} gives
+$G_jv_\alpha=0$ for $j\in L\setminus\{k\}$, and $G_k$ is a combination of these
+rows by minimality of $L$, so $G_iv_\alpha=0$ for all $i\in L$. The remaining
+terms contain two factors $g_k,g_{k'}$ with $k,k'\in L$, which vanish at $x_0$.
+Hence for $i\in L$ the polynomial $G_iF$ vanishes to second order at $x_0$. But its
+differential at $x_0$ is $\Pi(x_0)G_i\ne0$. The identity \eqref{eq:rep} is
+polynomial, so this computation at a point outside $P$ is legitimate.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency]
+\emph{Step 1: a partition of unity.} We show
+\begin{equation}\label{eq:pou}
+1=\sum_{J\text{ basis}}h_J\prod_{i\notin J}g_i,\qquad h_J\in\cH.
+\end{equation}
+For each circuit $L$ the rows of $G_L$ satisfy a unique relation
+$\sum_{i\in L}\mu_iG_i=0$ up to scaling, and the system $g_L=0$ is consistent iff
+$\sum_{i\in L}\mu_ib_i=0$. By hypothesis this constant is nonzero, so after
+scaling $\sum_{i\in L}\nu_{L,i}g_i=1$ identically. Multiplying these identities
+over all circuits and expanding, we get $1=A-B$ with $A,B\in\cH$, where every
+monomial $g^\gamma$ written in $A$ or $B$ has a support meeting every circuit.
+
+Put $\chi_0=A+B$. Homogenize its expression in the slacks to a degree $D$ using
+$\lambda g=1$; since $(\lambda y)^D$ has all coefficients of degree $D$ positive,
+there is an integer $M$ with $R:=1-\chi_0/M\in\cH$. Let
+$p=M^{-1}\sum_{j=0}^{M-1}R^j$. Then $\chi_0p=1-R^M$, so
+\[
+1=\chi_0p+R^M(A-B)=A(p+R^M)+B(p-R^M),\qquad
+p-R^M=\frac1M\sum_{j=0}^{M-1}R^j(1-R^{M-j})\in\cH,
+\]
+because $1-R^k=(\chi_0/M)(1+R+\dots+R^{k-1})\in\cH$. Each monomial in the
+expansion of the right-hand side contains a monomial of $A$ or $B$, so its support
+$S$ meets every circuit; thus $[m]\setminus S$ is independent and extends to a
+basis $J$ with $J^c\subseteq S$. Grouping monomials accordingly gives
+\eqref{eq:pou}.
+
+\emph{Step 2: the lift.} Let $\widetilde W$ be given by \cref{lem:local}, and lift
+each $h_J$ to $\hat h_J\in\Rp[y]$. Define
+\[
+W(y)=\sum_J\hat h_J(y)\Bigl(\prod_{i\notin J}y_i\Bigr)GG_J^{-1}E_J\widetilde W(y).
+\]
+Each term lies in $V$. In a row $i\in J$, the matrix $GG_J^{-1}E_J$ has row $e_i^\top$,
+so the term contributes $\hat h_J\prod_{i'\notin J}y_{i'}\cdot\widetilde W_i$,
+which is kinetic in coordinate $i$; in a row $i\notin J$ the factor $y_i$ is
+present. On $Y$, $G_J^{-1}E_J\widetilde W(g(x))=G_J^{-1}G_JF(x)=F(x)$, and
+\eqref{eq:pou} gives $W(g(x))=GF(x)$.
+\end{proof}
+
+\begin{example}\label{ex:pyr}
+The truncated pyramid $T=\{|x_1|\le x_3,\ |x_2|\le x_3,\ 1\le x_3\le2\}$ is a simple
+polytope, but its four lateral planes pass through the origin, where their normals
+have rank $3$. By the proof, the field $x(x_3-1)(2-x_3)$ has no conservative kinetic
+lift without auxiliary species. Linear programming confirms that no lift of degree
+at most $6$ exists (\cref{sec:checks}).
+\end{example}
+
+\begin{remark}
+A simple facet arrangement is a Zariski-open condition on $b$ for fixed $G$:
+generic offsets give universal lifts. The degree produced by the proof is large and
+depends on the numerical data through $M$. \Cref{thm:upper} replaces it by an
+explicit bound, linear in inverse circuit distances, and \cref{sec:degree} shows
+that some dependence on the numerical data is unavoidable.
+\end{remark}
+
+\section{One auxiliary species: the determinantal projection}\label{sec:aux}
+
+\subsection{An identity}
+Let $D_y=\operatorname{diag}(y)$ and define, for $y\in\R^m$,
+\begin{equation}\label{eq:defK}
+w_J=(\det G_J)^2\prod_{i\notin J}y_i,\qquad
+\chi=\sum_Jw_J,\qquad K=\sum_Jw_J\,GG_J^{-1}E_J,
+\end{equation}
+the sums running over bases, and the bordered matrix
+$S=\begin{pmatrix}D_y&G\\G^\top&0\end{pmatrix}$ of size $m+n$.
+
+\begin{lemma}\label{lem:det}
+As polynomial identities in $y$:
+\begin{enumerate}
+\item $\chi=(-1)^n\det S$ and $K=(-1)^nG\,[\adj S]_{21}$, where the block $21$ has $n$
+rows and $m$ columns;
+\item $KG=\chi G$ and $\im K\subseteq V$;
+\item for $y>0$, $K=\chi\,G(G^\top D_y^{-1}G)^{-1}G^\top D_y^{-1}$, so $K/\chi$ is the
+orthogonal projection onto $V$ for the inner product $\langle u,v\rangle_y=\sum_iu_iv_i/y_i$;
+\item for $x\in P$, $\chi(g(x))>0$ iff the normals of the facets active at $x$ are
+independent; hence $\chi>0$ on $g(P)$ iff $P$ is simple.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All entries are polynomial, so it suffices to prove (1)--(3) for $y>0$. Let
+$\Sigma=G^\top D_y^{-1}G$. By Cauchy--Binet,
+$\det\Sigma=\sum_J(\det G_J)^2\prod_{i\in J}y_i^{-1}$, and the Schur complement gives
+$\det S=\det D_y\det(-\Sigma)=(-1)^n\chi$. For $u\in\R^m$, Cramer's rule and
+Cauchy--Binet applied to $G^\top D_y^{-1}\cdot G^{(j\leftarrow u)}$, where column $j$
+of $G$ is replaced by $u$, give
+\[
+\bigl(\adj(\Sigma)G^\top D_y^{-1}u\bigr)_j
+=\sum_J\det G_J\Bigl(\prod_{i\in J}y_i^{-1}\Bigr)\det G^{(j\leftarrow u)}_J
+=\sum_J(\det G_J)^2\Bigl(\prod_{i\in J}y_i^{-1}\Bigr)(G_J^{-1}E_Ju)_j .
+\]
+Multiplying by $\prod_iy_i$ yields $\chi\,\Sigma^{-1}G^\top D_y^{-1}=\sum_Jw_JG_J^{-1}E_J$,
+which is (3). The block inverse of $S$ has $[S^{-1}]_{21}=\Sigma^{-1}G^\top D_y^{-1}$, and
+$\adj S=\det S\cdot S^{-1}$ gives (1). (2) follows from (3), or directly from
+$G_J^{-1}E_JG=I$. For (4): if the active set $A$ at $x$ is independent, it extends to a
+basis $J\supseteq A$, and $w_J(g(x))>0$ because every $i\notin J$ lies outside $A$, so
+$g_i(x)>0$; if $A$ is dependent, every basis misses some $i\in A$, and $w_J(g(x))=0$.
+\end{proof}
+
+The weights $w_J$ are those of volume sampling~\cite{DW17}, and (3) is the
+representation of a weighted least-squares solution as an average of basic
+solutions~\cite{BTT90}. By the proof of (4), only the bases that are active sets of
+vertices matter on $g(P)$: for \cref{thm:aux} one could replace $\chi$ and $K$ by
+$\sum_Jc_J\prod_{i\notin J}y_i$ and $\sum_Jc_J\prod_{i\notin J}y_i\,GG_J^{-1}E_J$ with
+any positive weights $c_J$ on the vertex bases, for instance those of the adjoint
+polynomial of a simple polytope~\cite{KR19,WB26}. The choice of $\chi$ is what
+gives the determinantal formula (1) and the projection (3).
+For a flow polytope $\{y\ge0:By=b\}$ of a graph, with $G$ a fundamental-cycle basis of
+$\ker B$, every basis has $\det G_J=\pm1$ and its complement is a spanning tree, so $\chi$
+is the spanning tree polynomial; the companion paper~\cite[Section~8]{PaperA} shows that on a
+transport polytope with $2n$ vertices the least degree of a denominator of this kind computed by
+polynomial-size monotone circuits (without subtraction) is $\Theta(n\log n)$, whereas $\chi$ has
+degree $2n-1$.
+
+\begin{lemma}\label{lem:Kkin}
+If $\widetilde W:\R^{m+k}\to\R^m$ is kinetic in the $y$-coordinates, then
+$K(y)\widetilde W(y,w)$ is kinetic in the $y$-coordinates and takes values in $V$.
+\end{lemma}
+
+\begin{proof}
+In row $i$, a term with $i\in J$ equals $w_J\widetilde W_i$, and $w_J$ has
+nonnegative coefficients; a term with $i\notin J$ is divisible by $y_i$.
+\end{proof}
+
+\subsection{The lift}
+\begin{theorem}\label{thm:aux}
+Let $P$ be a simple polytope and $F$ a field passing the local test, with kinetic
+$\widetilde W$ from \cref{lem:local}. Let $\theta>0$ be rational and $V(y)=K(y)\widetilde W(y)$. The system
+\begin{equation}\label{eq:aux}
+\dot y=\frac z\theta\,V(y),\qquad \dot z=-\frac{z^3}{\theta^2}\,\nabla\chi(y)\cdot V(y),
+\qquad z(0)=\frac{\theta}{\chi(y(0))}
+\end{equation}
+is a conservative kinetic lift of $F$ with one auxiliary species and an admissible
+initialization. Along the lifted trajectory, $y(t)=g(x(t))$ and
+$z(t)=\theta/\chi(g(x(t)))$ for all $t\ge0$, with the same time variable. Its degree
+is at most $1+d+\deg\widetilde W$ in the $y$-equations and
+$2+2d+\deg\widetilde W$ in the $z$-equation.
+\end{theorem}
+
+\begin{proof}
+Kinetic: the $y$-part by \cref{lem:Kkin}, and every monomial of $\dot z$ contains $z$.
+Conservative: $\dot y\in V$ by \cref{lem:det}(2). The initialization is positive and
+continuous on $P$ by \cref{lem:det}(4). Let $x(t)$ solve $\dot x=F$ from $x_0\in P$;
+it stays in $P$ because $F$ passes the local test. Put $y=g(x)$ and
+$z=\theta/\chi(y)$. Then $\dot y=GF(x)=V(y)/\chi(y)=(z/\theta)V(y)$ by
+$\widetilde W(g(x))=GF(x)$ and \cref{lem:det}(2), and
+$\dot z=-\theta\nabla\chi\cdot\dot y/\chi^2=-(z^3/\theta^2)\nabla\chi\cdot V$. By
+uniqueness for polynomial ODEs this is the solution of \eqref{eq:aux}. The degree
+count uses $\deg w_J=d$.
+\end{proof}
+
+\begin{remark}
+The relation $z\chi(y)=\theta$ is invariant: with $E=z\chi-\theta$ one finds
+$\dot E=-(z^2\nabla\chi\cdot V/\theta^2)E$. The relation depends on the
+initialization, while the relations $\ell y$ with $\ell\in\Lambda$ are conserved from
+every state. The degrees in \cref{thm:aux} do not depend on the numerical size of
+$b$ and $G$, in contrast with \cref{sec:degree}.
+\end{remark}
+
+\begin{proposition}[clock, length, circuits]\label{prop:constants}
+Assume $b,G$ integral with entries bounded by $H\ge1$ in absolute value. Put
+$D=n!H^n$, $R=H(1+nD)$, $\mu=((n+1)D)^{-d}$, $U=d\binom mnD^2R^{d-1}$. On $g(P)$,
+$\chi\ge\mu$ and $\|\nabla\chi\|_1\le U$. If $\theta\le\mu^2/U$, then along the
+lifted trajectory $|\dot z|\le\|\dot y\|_\infty$, so the full state
+$(y,z)$ has the same $\ell^\infty$ speed, and the same length on every interval, as
+$y$. All constants have bit size polynomial in $m,n,\log H$, and the entries of
+$\chi$ and $K$ are computed by division-free signed arithmetic circuits of size
+polynomial in $m+n$ and $\log H$.
+\end{proposition}
+
+\begin{proof}
+Vertices satisfy $\|v\|_\infty\le D$ by Cramer's rule, and a positive slack at a
+vertex is at least $1/D$. A point of $P$ is a convex combination of at most $n+1$
+vertices, one of them, $v$, with weight at least $1/(n+1)$. The active set $J$ of the
+vertex $v$ is a basis since $P$ is simple; for $i\notin J$ the slack at the point is
+at least $g_i(v)/(n+1)\ge1/((n+1)D)$, and $(\det G_J)^2\ge1$, so
+$w_J\ge((n+1)D)^{-d}$ at the point. Slacks are at most $R$, and
+$\|\nabla\chi\|_1\le\sum_J|J^c|(\det G_J)^2R^{d-1}$. Then
+$|\dot z|=\theta|\nabla\chi\cdot\dot y|/\chi^2\le(\theta U/\mu^2)\|\dot y\|_\infty$. For
+the circuits, compute the characteristic polynomial of $S$ by Newton's identities
+(divisions by integer constants only) and $\adj S$ by the Cayley--Hamilton
+theorem, then apply \cref{lem:det}(1).
+\end{proof}
+
+\subsection{Necessity of simplicity}
+\begin{theorem}\label{thm:auxnec}
+If $P$ is not simple, there is a field passing the local test that has no
+conservative kinetic lift with any number of auxiliary species and an admissible
+initialization.
+\end{theorem}
+
+\begin{proof}
+Some $x_0\in P$ has dependent active normals, so a circuit $L$ of active facets
+satisfies $g_L(x_0)=0$. Take $F$ and $\Pi$ as in the proof of necessity of
+\cref{thm:noaux}. Suppose a lift exists. Differentiating $y(t)=g(x(t))$ at $t=0$ gives
+\[
+W(g(x),\varphi(x))=GF(x)\qquad(x\in P).
+\]
+Write $W=\sum_{\alpha,\beta}y^\alpha w^\beta Gv_{\alpha\beta}$, by (C), where
+$G_iv_{\alpha\beta}\ge0$ when $\alpha_i=0$, by (K). At a relative interior point of
+facet $i$, all $g_j$ ($j\ne i$) and all $\varphi_r$ are positive, so the argument
+of \eqref{eq:zero} gives $G_iv_{\alpha\beta}=0$ whenever $\alpha_i=0$. As before,
+$G_iv_{\alpha\beta}=0$ for $i\in L$ unless $\supp\alpha$ meets $L$ twice. Let $c$
+be an interior point and $x_s=x_0+s(c-x_0)$ for $s\in(0,1]$. For $i\in L$,
+$g_k(x_s)=sg_k(c)$ for every $k\in L$, so the right-hand sum is $O(s^2)$, because
+$\varphi$ is bounded near $x_0$ and $g$ is bounded on $P$. The left-hand side is
+$G_iF(x_s)=sg_i(c)\Pi(x_s)$ with $\Pi(x_s)\to\Pi(x_0)\ne0$. This is a
+contradiction for small $s$.
+\end{proof}
+
+The same proof works if (E) allows a time change $y(t)=g(x(\tau(t)))$ with
+$\tau'$ bounded below near $x_0$. Positivity of $\varphi$ matters: an auxiliary
+species started at zero on a facet could hide the obstruction.
+
+\section{Degree}\label{sec:degree}
+
+We now bound the degree of lifts without auxiliary species from below.
+
+\begin{theorem}[edge-ratio bound]\label{thm:edge}
+Let $a$ be a vertex of $P$ with exactly $n$ active facets $A$. Let $k\ne k'$ in $A$.
+Let $e$ be the edge direction at $a$ with $G_ie=0$ for $i\in A\setminus\{k\}$ and
+$G_ke=1$, and $u$ the edge direction with $G_iu=0$ for $i\in A\setminus\{k'\}$ and
+$G_{k'}u>0$, scaled so that $a+u$ is the other end of that edge. Let
+$J_-=\{j:G_je<0\}$ and $r_j=G_ju/g_j(a)$ for $j\in J_-$. Let $F$ have a lift
+\eqref{eq:rep} of degree at most $D$, with $F(a)=ce$ for some $c>0$, and put
+$\rho=G_kDF(a)u/c$. Then
+\[
+D\ \ge\ |J_-|+\sum_{j\in J_-}r_j-\rho .
+\]
+Each summand $1+r_j$ is nonnegative. In particular, if $G_ju>0$ for some $j\in J_-$
+and $\tau_j=g_j(a)/G_ju$, then $D\ge1+1/\tau_j-\rho$.
+\end{theorem}
+
+Geometrically, $a-\tau_ju$ is the point where the line $a+\R u$ crosses the
+hyperplane $H_j$ behind $a$. That point lies on the $n$ hyperplanes
+$A\setminus\{k'\}$ and $H_j$, so a small $\tau_j$ means an almost non-simple
+arrangement near $a$, which in general lies outside $P$. (An earlier version of
+this statement assumed $G_ju>0$ for all $j\in J_-$ and kept only the largest
+$\tau_j$.)
+
+\begin{proof}
+Let $\Phi(t)=G_kF(a+tu)$ for $t\in[0,1]$, a segment on facet $k$. By
+\eqref{eq:rep}, $\Phi(t)=\sum_{\alpha_k=0}g(a+tu)^\alpha G_kv_\alpha$, a sum of
+terms that are nonnegative on $[0,1]$.
+
+\emph{Terms not vanishing at $a$.} These have $\alpha_i=0$ for all $i\in A$, hence
+$G_Av_\alpha\ge0$. Their sum is $F(a)=ce$, so for $i\in A\setminus\{k\}$ we get
+$\sum g(a)^\alpha G_iv_\alpha=0$ with nonnegative summands, and $G_iv_\alpha=0$.
+Hence $v_\alpha=c_\alpha e$ with $c_\alpha\ge0$. If $c_\alpha>0$ then
+$G_jv_\alpha<0$ for every $j\in J_-$, and the sign condition forces $\alpha_j\ge1$ for
+every $j\in J_-$. Note that $J_-\cap A=\emptyset$, since $G_ie\ge0$ for $i\in A$.
+
+\emph{Logarithmic derivatives.} For $j\notin A$ put $r_j=G_ju/g_j(a)$. Since
+$g_j(a+u)\ge0$, $r_j\ge-1$. A term with $c_\alpha>0$ has $\alpha_A=0$, and its
+derivative at $0$ equals its value times
+\[
+\sum_j\alpha_jr_j\ \ge\ \sum_{j\in J_-}r_j-(D-|J_-|),
+\]
+because one unit of $\alpha$ sits at each $j\in J_-$ and the at most $D-|J_-|$
+remaining units contribute at least $-1$ each. A term vanishing at $a$ is
+nonnegative on $[0,1]$, so its right derivative at $0$ is nonnegative.
+
+Summing, $\Phi'(0)\ge\Phi(0)\bigl(\sum_{J_-}r_j-D+|J_-|\bigr)$. Since $\Phi(0)=c>0$ and
+$\Phi'(0)=c\rho$, the claim follows. Finally $1+r_j\ge0$, and $r_j=1/\tau_j$ when
+$G_ju>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:edgefield}
+In the setting of \cref{thm:edge}, let $a'$ be the other end of the edge from $a$
+in direction $e$. The \emph{edge field} $F(x)=a'-x$ passes the local test, and
+every conservative kinetic lift of it without auxiliary species has degree at
+least $|J_-|+\sum_{j\in J_-}r_j$, hence at least $1+1/\tau_j$ for every $j\in J_-$
+with $G_ju>0$.
+\end{corollary}
+
+\begin{proof}
+The trace of $G_iF$ on facet $i$ is the constant $g_i(a')\ge0$. Here $F(a)=a'-a$ is
+a positive multiple of $e$ and $G_kDF(a)u=-G_ku=0$, so $\rho=0$.
+\end{proof}
+
+Edge fields are the simplest fields with an invariant polytope. The corollary says
+that their realization without auxiliary species is as expensive as the
+arrangement is close to degenerate.
+
+\subsection{An upper bound}
+Assume the facet arrangement is simple. For a circuit $L$ the relation
+$\sum_{i\in L}\mu_iG_i=0$ is unique up to scaling and $\sum_{i\in L}\mu_ib_i\ne0$
+(proof of \cref{thm:noaux}), so there is a unique $\nu_L$ with
+$\sum_{i\in L}\nu_{L,i}g_i=1$ identically. Put
+\begin{equation}\label{eq:BL}
+a_L=\sum_{\nu_{L,i}>0}\nu_{L,i}g_i,\qquad b_L=\sum_{\nu_{L,i}<0}|\nu_{L,i}|\,g_i,
+\qquad B_L=\max_{x\in P}b_L(x)\ \ge0 ,
+\end{equation}
+so that $a_L-b_L=1$. The number $B_L$ is $0$ when all coefficients are
+nonnegative, and it grows like $1/|\sum_{i\in L}\mu_ib_i|$ as the hyperplanes of $L$
+approach a common point.
+
+\begin{theorem}[upper bound]\label{thm:upper}
+Assume that the facet arrangement of $P$ is simple. Put
+$\beta_L=\lceil B_L\rceil+1$ for every circuit $L$, and let
+\[
+D_P=\max\Bigl\{\sum_{L\in\cL}\beta_L:\ \cL\ \text{a set of at most $d=m-n$ circuits}\Bigr\}
+\]
+be the sum of the $d$ largest of the numbers $\beta_L$. Then \eqref{eq:pou} holds
+with every term $h_J\prod_{i\notin J}g_i$ of degree at most $D_P$. Consequently
+every field passing the local test, with a kinetic extension $\widetilde W$ of
+degree $\delta_0$ as in \cref{lem:local}, has a conservative kinetic lift without
+auxiliary species of degree at most
+\[
+\delta_0+D_P\ \le\ \delta_0+\min\Bigl\{d\,\bigl(\lceil\max_LB_L\rceil+1\bigr),\
+\sum_{L\ \text{circuit}}\bigl(\lceil B_L\rceil+1\bigr)\Bigr\}.
+\]
+\end{theorem}
+
+The last sum, over all circuits, is the bound given by multiplying one identity per
+circuit, as in Step~1 of the proof of \cref{thm:noaux}; it can have $\binom{m}{n+1}$
+summands. The point of the proof below is that along each branch of the expansion
+only $d$ circuits are needed. Every partition of unity \eqref{eq:pou} has degree
+at least $d$, since $\prod_{i\notin J}g_i$ has degree $d$.
+
+\begin{proof}
+\emph{Step 1: one circuit.} Fix a circuit $L$. If $b_L=0$, put $\Theta_L=a_L$, which equals $1$ and has degree
+$1$. Otherwise $B_L>0$, because $b_L$ is a nonzero nonnegative combination of
+slacks, none of which vanishes identically on $P$. Let $K=\lceil B_L\rceil$. The
+affine function $B_L-b_L$ is nonnegative on $P$, so by the affine Farkas lemma it
+equals $c_0+\sum_i\pi_ig_i$ with $c_0,\pi_i\ge0$. Hence $r=(B_L-b_L)/B_L$ and
+$s=b_L/B_L$ lie in $\cH$, have degree at most $1$, and $r+s=1$; moreover
+$a_L=1+B_Ls$. Put
+\[
+\Theta_L=a_Lr^K+(K-B_L)\,s\,r^K+\sum_{j=2}^{K+1}\binom{K+1}{j}s^jr^{K+1-j}\ \in\cH .
+\]
+Using $a_L=1+B_Ls$,
+\[
+\Theta_L=r^K+Ksr^K+\sum_{j\ge2}\binom{K+1}{j}s^jr^{K+1-j}
+=(r+s)^{K+1}+r^K(1-r-s)=1 .
+\]
+Each term of $\Theta_L$ has degree at most $K+1$ and contains the factor $a_L$ or
+$s$. Writing $a_L$, $r$ and $s$ with $y_i$ in place of $g_i$ and expanding, we get
+a polynomial $\hat\Theta_L\in\Rp[y]$ of degree at most $\beta_L$ such that
+$\hat\Theta_L(g(x))=1$ identically and every monomial of $\hat\Theta_L$ contains
+some $y_i$ with $i\in L$.
+
+\emph{Step 2: at most $d$ circuits on each branch.} For $C\subseteq[m]$ let
+$\nu(C)=|C|-\rank G_C$ be the nullity of the rows in $C$, and let $\sigma(C)$ be
+the largest value of $\sum_{L\in\cL}\beta_L$ over sets $\cL$ of at most $\nu(C)$
+circuits contained in $C$. We claim that there is $\Psi_C\in\Rp[y]$ of degree at
+most $\sigma(C)$ with $\Psi_C(g(x))=1$ identically and such that $C\setminus\supp\gamma$
+is independent for every monomial $y^\gamma$ of $\Psi_C$. The proof is by induction on
+$\nu(C)$. If $\nu(C)=0$, take $\Psi_C=1$. Otherwise $C$ contains a circuit $L$. For
+a monomial $y^\gamma$ of $\hat\Theta_L$ put $C_\gamma=C\setminus\supp\gamma$, and
+choose $i\in L\cap\supp\gamma$. Since $G_i$ is a combination of the rows in
+$L\setminus\{i\}\subseteq C\setminus\{i\}$, removing $i$ from $C$ does not change the
+rank, so $\nu(C\setminus\{i\})=\nu(C)-1$; removing further elements never increases
+the nullity. Hence $\nu(C_\gamma)\le\nu(C)-1$. Moreover the circuits contained in
+$C_\gamma$ are circuits contained in $C$ and different from $L$, because
+$i\in L\setminus C_\gamma$; therefore $\beta_L+\sigma(C_\gamma)\le\sigma(C)$. Put
+\[
+\Psi_C=\sum_{\gamma}c_\gamma\,y^\gamma\,\Psi_{C_\gamma},\qquad\text{where }
+\hat\Theta_L=\sum_\gamma c_\gamma y^\gamma .
+\]
+Then $\Psi_C\in\Rp[y]$, $\Psi_C(g(x))=\hat\Theta_L(g(x))=1$, the degree is at most
+$\beta_L+\max_\gamma\sigma(C_\gamma)\le\sigma(C)$, and for a monomial
+$y^{\gamma}y^{\gamma'}$ of $\Psi_C$, with $y^{\gamma'}$ a monomial of
+$\Psi_{C_\gamma}$, the set $C\setminus\supp(\gamma+\gamma')=C_\gamma\setminus\supp\gamma'$
+is independent.
+
+\emph{Step 3: conclusion.} For $C=[m]$ we have $\nu(C)=d$ and $\sigma(C)=D_P$. Every
+monomial $y^\gamma$ of $\Psi_{[m]}$ has an independent set $[m]\setminus\supp\gamma$,
+which extends to a basis $J$ with $J^c\subseteq\supp\gamma$. Grouping the monomials
+accordingly and substituting $y=g(x)$ gives \eqref{eq:pou} with every term of degree
+at most $D_P$, and Step~2 of the proof of \cref{thm:noaux} gives the lift, of degree
+at most $\delta_0+D_P$. Finally $D_P$ is a sum of at most $d$ of the numbers
+$\beta_L$, taken over distinct circuits, which gives the two upper bounds for $D_P$.
+\end{proof}
+
+\begin{remark}\label{rem:adaptive}
+In Step~2 the circuit $L\subseteq C$ is arbitrary, so it may be chosen as a function
+of $C$, for instance with $\beta_L$ minimal among the circuits contained in $C$. The
+degree obtained is then the value of a game in which we choose the circuit and the
+expansion chooses the monomial; $D_P$ is the bound valid for every strategy. We do
+not know a closed formula for the optimal value.
+\end{remark}
+
+The two bounds are governed by the same kind of quantity. In the setting of
+\cref{thm:edge}, let $j\in J_-$ with $G_ju>0$. Write
+$G_j=\sum_{i\in A}c_iG_i$; then $c_k=G_je<0$ and $c_{k'}=G_ju/G_{k'}u>0$, and the
+unique circuit $L\subseteq A\cup\{j\}$ consists of $j$ and the $i\in A$ with
+$c_i\ne0$. Evaluating at $a$ gives $g_j-\sum_ic_ig_i=g_j(a)$, so $k'$ carries the
+negative coefficient $-c_{k'}/g_j(a)$ in $\nu_L$, and at the vertex $a+u$
+\[
+B_L\ \ge\ b_L(a+u)\ \ge\ \frac{c_{k'}\,g_{k'}(a+u)}{g_j(a)}=\frac{G_ju}{g_j(a)}=\frac1{\tau_j}.
+\]
+Thus the lower bound $1+1/\tau_j$ of \cref{cor:edgefield} and the upper bound
+$1+D_P$ for the same edge field are both linear in inverse circuit distances. The gap
+comes from the other circuits, at most $d-1$ of which enter $D_P$, and from the
+difference between the local quantity $1/\tau_j$ and the global maximum $B_L$.
+
+\subsection{An exact example}
+\begin{proposition}\label{prop:trap}
+Let $N\ge2$, $\delta=1/N$, and let $T_N$ be the trapezoid with slacks
+$x,\ X=1-x,\ z,\ w=\delta+x-z$. Its facet arrangement is simple.
+\begin{enumerate}
+\item The field $F=(0,1-Nz)$ has conservative kinetic lifts without auxiliary
+species, and their minimal degree is exactly $N+1$.
+\item A lift of degree $N+1$ exists whose rates are computed by an arithmetic
+circuit with $O(\log N)$ gates and nonnegative constants of $O(\log N)$ bits; any
+circuit computing a lift has multiplicative depth at least $\log_2(N+1)$.
+\item With one auxiliary species $p=1/(1+Nx)$, the system
+$\dot x=\dot X=\dot p=0$, $\dot z=Npw-N^2xpz$, $\dot w=-\dot z$ is a conservative
+kinetic lift of degree $3$ with an admissible initialization. With two auxiliary
+species $p$ and $q=Nx/(1+Nx)$, the system $\dot x=\dot X=\dot p=\dot q=0$,
+$\dot z=N(pw-qz)$, $\dot w=-\dot z$ is a conservative kinetic lift of degree $2$,
+whose initialization is nonnegative but vanishes on the facet $x=0$.
+(\Cref{thm:aux} gives degrees at most $4$ and $7$.)
+\item Let $(W,U)$ be a conservative kinetic lift of $F$ with any number of auxiliary
+species and an initialization $\varphi$ that is positive on $T_N$; local boundedness
+is not required. Then $\deg W\ge3$. Hence the least degree of a lift of $F$ with an
+admissible initialization is exactly $3$, it is attained with one auxiliary species,
+and in a lift of degree $2$ some auxiliary species must start at $0$ somewhere, as
+$q$ does in (3).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+No three of the four lines are concurrent. For the lower bound in (1), apply
+\cref{thm:edge} at $a=0$ with $k$ the facet $z=0$ and $k'$ the facet $x=0$:
+$e=(0,1)$, $u=(1,0)$, $J_-=\{w\}$, $\tau=\delta$, $F(0)=e$ and $\rho=0$. This gives
+$D\ge N+1$.
+
+For the upper bound, write directions in slack coordinates as
+$V(\alpha,\beta)=(\alpha,-\alpha,\beta,\alpha-\beta)$ in the order $(x,X,z,w)$; each
+lies in $V$. Put $\kappa=N/(N+1)$ and
+\[
+A=NX^N+\kappa x^2,\quad B=\kappa+\sum_{j=1}^{N-1}(j+1)X^{j-1},\quad
+C=N-\kappa+\sum_{j=1}^{N-1}(N-j-1)X^j,
+\]
+all with nonnegative coefficients. The six terms
+\[
+wA\,V(0,1),\ \ x^2XB\,V(1,1),\ \ \delta xXB\,V(1,0),\ \ xXwB\,V(-1,0),\ \
+xXzB\,V(-1,-1),\ \ xzC\,V(0,-1)
+\]
+are kinetic, because each rate contains every slack that its direction decreases,
+and they have degree at most $N+1$. Their sum has $x$-component
+$xXB(x+\delta-w-z)$, which vanishes on $Y$, and $z$-component
+$wA+x^2XB-xz(C+XB)$. On $Y$ it suffices to check
+$(\delta+x)A+x^2XB=1$ and $A+x(C+XB)=N$. The second follows from
+$C+XB=N\sum_{j<N}X^j-\kappa x$ and $x\sum_{j<N}X^j=1-X^N$. For the first,
+$\kappa(1+\delta)=1$ reduces the left side to
+$(1+Nx)X^N+x^2\sum_{j<N}(j+1)X^j$, which equals $1$ by the identity
+$x^2\sum_{j<N}(j+1)X^j=1-X^N(1+Nx)$, obtained by differentiating the geometric sum.
+
+(2) With $P_m=X^m$, $S_m=\sum_{i<m}X^i$, $F_m=\sum_{i<m}(i+1)X^i$,
+$J_m=\sum_{i<m}(m-i)X^i$ one has $P_{m+n}=P_mP_n$, $S_{m+n}=S_m+P_mS_n$,
+$F_{m+n}=F_m+P_m(F_n+mS_n)$ and $J_{m+n}=J_m+nS_m+P_mJ_n$, so binary splitting
+computes $X^N$, $B=\kappa+F_{N-1}+S_{N-1}$ and $C=N-\kappa+XJ_{N-2}$ with $O(\log N)$
+gates. A product gate at most doubles the degree, which gives the depth bound.
+
+(3) In both systems every negative term of $\dot z,\dot w$ contains $z$ or $w$
+respectively, and $\dot y\in\R(0,0,1,-1)\subset V$. Along the flow $x$ is constant,
+so are the auxiliary species, and on compatible data
+$Np(\delta+x-z)-N^2xpz=1-Nzp(1+Nx)=1-Nz$ and
+$N(pw-qz)=N(p(\delta+x)-z)=1-Nz$. The initialization $p=1/(1+Nx)\in[1/(N+1),1]$ is
+positive and bounded.
+
+(4) Let $k$ be the number of auxiliary species, written $p_1,\dots,p_k$, and suppose
+$\deg W\le2$. As in the proof of \cref{thm:auxnec}, (E) gives
+$W(g(\xi),\varphi(\xi))=GF(\xi)$ for $\xi\in T_N$, and by (C) and (K) we can write
+$W=\sum_{\alpha,\beta}y^\alpha p^\beta Gv_{\alpha\beta}$ with $|\alpha|+|\beta|\le2$,
+$v_{\alpha\beta}\in\R^2$ and $G_iv_{\alpha\beta}\ge0$ whenever $\alpha_i=0$. Let
+$v^1_{\alpha\beta}$ be the first coordinate of $v_{\alpha\beta}$; it is the entry of
+$Gv_{\alpha\beta}$ for the slack $x$, and its opposite is the entry for the slack
+$X$. So $v^1_{\alpha\beta}\ge0$ if $\alpha_x=0$ and $v^1_{\alpha\beta}\le0$ if
+$\alpha_X=0$; in particular $v^1_{\alpha\beta}=0$ if the monomial contains neither
+$x$ nor $X$. Collecting terms, the $x$-entry of $W$ is
+\[
+W_x=c\,xX+X\,A_1-x\,A_2 ,
+\]
+where $c\in\R$ and $A_1$ (resp.\ $A_2$) is a polynomial of degree at most $1$ with
+nonnegative coefficients in $X,z,w,p$ (resp.\ in $x,z,w,p$). The $x$-entry of $GF$ is
+$0$. At a point of the relative interior of the facet $x=0$ the term $XA_1$ is the
+only one that survives, and $X,z,w$ and all $\varphi_r$ are positive there; so every
+coefficient of $A_1$ vanishes. The facet $X=0$ gives $A_2=0$ in the same way, and
+then $c\,xX=0$ in the interior gives $c=0$. Hence $v^1_{\alpha\beta}=0$ for all
+$\alpha,\beta$, and
+\[
+W=R\cdot(0,0,1,-1),\qquad R=\sum_{\alpha,\beta}c_{\alpha\beta}\,y^\alpha p^\beta ,
+\]
+where by (K) a monomial with $c_{\alpha\beta}>0$ contains $w$ and a monomial with
+$c_{\alpha\beta}<0$ contains $z$. Thus $R=wA-zB$, where $A,B$ have nonnegative
+coefficients and degree at most $1$ in $(y,p)$. On the facet $w=0$, that is at the
+points $(x,\delta+x)$ with $0\le x\le1$, the identity $R=1-Nz$ reads
+$-(\delta+x)B=-Nx$, so
+\[
+B\bigl(g(x,\delta+x),\varphi(x,\delta+x)\bigr)=\frac{Nx}{\delta+x}\qquad(0\le x\le1).
+\]
+At the vertex $(0,\delta)$ the slacks are $(x,X,z,w)=(0,1,\delta,0)$ and
+$\varphi>0$, and $B$ vanishes; so the constant term of $B$ and its coefficients of
+$X$, $z$ and of every $p_r$ are zero, and $B=b_xx+b_ww$. On the facet $w=0$ this
+gives $b_x=N/(\delta+x)$ for all $x\in(0,1]$, which is absurd. So $\deg W\ge3$, and
+(3) gives the rest.
+\end{proof}
+
+For $N=2^k$ the data have $O(k)$ bits and the minimal degree is $2^k+1$. Linear
+programming gives the minimal degree $N+1$ for $2\le N\le7$, and also for the
+edge field towards $(0,\delta)$ (\cref{sec:checks}). For $T_N$, \cref{thm:upper} gives degree at most $N+3$: the
+circuits are $\{x,X\}$ and $\{X,z,w\}$, with nonnegative relations and $\beta_L=1$, and
+$\{x,z,w\}$, with $N(z+w)-Nx=1$, $B_L=N$ and $\beta_L=N+1$; here $d=2$, so
+$D_P=N+2$ and $\delta_0=1$. (The sum over all three circuits gives $N+4$.) Part (4)
+answers a question left open in an earlier version: degree $2$ cannot be reached
+with admissible auxiliary species, whatever their number. It also makes the remark
+after \cref{thm:auxnec} quantitative on an example: auxiliary species that are
+allowed to start at zero on a facet can do strictly more than positive ones.
+
+\section{Conversion networks: products of simplices}\label{sec:conv}
+
+\begin{definition}
+A \emph{conversion representation} of $F$ is
+\begin{equation}\label{eq:conv}
+W(y)=\sum_ar_a(y)(M_a-I)y,\qquad W(g(x))=GF(x),
+\end{equation}
+with $r_a\in\Rp[y]$, entrywise nonnegative matrices $M_a$, and $\ell M_a=\ell$ for
+every $\ell\in\Lambda$.
+\end{definition}
+
+Expanding columns, \eqref{eq:conv} is a sum of terms $y^\beta y_jv$ with $v\in V$
+whose only possibly negative entry is $v_j$. In chemical terms, each reaction
+consumes one unit of a single species $Y_j$, catalysed by the species of $y^\beta$,
+and every reaction conserves all slack relations. Such a $W$ is a conservative
+kinetic lift.
+
+\begin{theorem}\label{thm:conv}
+Every field passing the local test has a conversion representation if and only if
+$P$ is affinely equivalent to a product of simplices. Moreover, for any basis $J$,
+$P$ is such a product if and only if
+\begin{equation}\label{eq:test}
+G_{J^c}G_J^{-1}\ \text{has exactly one nonzero entry in each column, and it is negative.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Let $a,a'$ be adjacent vertices and $F=a'-x$, which passes the local
+test. Evaluate \eqref{eq:conv} at $g(a)$ and expand by columns. A column term
+$y^\beta y_jv$ that is nonzero at $g(a)$ has $g_j(a)>0$, so $j\notin A(a)$ and
+$v=Gu$ with $u$ in the tangent cone $\{u:G_{A(a)}u\ge0\}$. These $u$ add up to a
+multiple of $a'-a$, which spans an extreme ray of the tangent cone; so each is a
+nonnegative multiple of $a'-a$, and one is nonzero. Thus $G(a'-a)$ has at most one
+negative entry. Exchanging $a$ and $a'$, it has at most one positive entry, and since
+$\lambda G=0$ with $\lambda>0$ it has exactly one of each. With $z_i=\lambda_ig_i$,
+every edge direction is therefore a multiple of $e_i-e_j$ in $z$-coordinates. Let
+$\Gamma$ be the graph on $[m]$ with these pairs as edges. Edge directions of $P$
+span $\R^n$, so $\lambda\circ V$ is spanned by the vectors $e_i-e_j$ along $\Gamma$, which
+span exactly the vectors with zero sum on each connected component $C$. Hence
+$\{z\in\lambda\circ Y\}$ is defined by $\sum_{i\in C}z_i=b_C$, with $b_C>0$ by an
+interior point, and $P\cong\prod_C\{z_C\ge0,\ \sum_Cz_i=b_C\}$.
+
+\emph{Sufficiency.} After positive rescaling and permutation of the slacks,
+$Y=\{\sum_{i\in C}y_i=1\ \forall C\}$ for a partition into blocks, and
+$V=\{\sum_Cv_i=0\}$. Take $\widetilde W_i=P_i-y_iQ_i$ from \cref{lem:local}. For a
+block $C$ put $H_C=\sum_{i\in C}Q_i$ and $p_i=P_i+y_i(H_C-Q_i)\in\Rp[y]$. For
+$i\ne j$ in $C$, use the conversion $y\mapsto y+y_j(e_i-e_j)$ at rate $p_i$. The
+$i$-th component of the total is $p_i\sum_Cy_j-y_i\sum_Cp_j$. On $Y$,
+$\sum_Cy_j=1$ and $\sum_Cp_j=\sum_C\widetilde W_j+H_C=H_C$, since
+$\sum_{j\in C}G_j=0$. So the component equals $\widetilde W_i$.
+
+\emph{Recognition.} In a product of simplices a basis omits exactly one facet per
+factor, and the omitted slack is a constant minus a positive combination of the
+others of its block, which is \eqref{eq:test}. Conversely, in the coordinates
+$u=g_J(x)\ge0$, \eqref{eq:test} says that each remaining slack is a constant minus a
+positive combination of the $u_j$ in a block, with disjoint blocks covering $J$.
+No block is empty, since a facet row is nonzero, and the constants are positive
+because $P$ has interior points.
+\end{proof}
+
+\begin{remark}
+The geometric part, a characterization of products of simplices, is close to
+Handelman~\cite[Thm.~II.5]{Handelman88}, who characterizes them through the way
+affine spans of faces meet. The new content is the equivalence with conversion
+networks. We do not know which polytopes admit universal conversion networks once
+auxiliary species are allowed (\cref{q:convaux}).
+\end{remark}
+
+\section{Application: the trap of paper B}\label{sec:trap}
+
+Paper~B~\cite[Thm.~1.1]{PaperB} proves that for the four clauses of
+$x_1\oplus x_2\oplus x_3=1$ the solver of Ercsey-Ravasz and Toroczkai has an open
+set of initial conditions from which the spins tend to $0$. The proof rescales time
+to $x=e^{t/8}$ and uses coordinates $X=(v,q,d,B)\in\R^8$ with $v=1/x$ in which a
+polytope $P_B$ with $16$ facets is invariant~\cite[Lemma~2.3, Prop.~3.4]{PaperB}.
+With $\epsilon=1/64$ and $\Delta=75\epsilon^2$, its slacks are
+\[
+v,\ 1-v,\ q_i,\ 2\epsilon-q_i,\ L_j=u_j-l_j+\Delta(1-v),\ U_j=h_j-u_j+\Delta(1-v),
+\]
+where $u=(d_1,d_2,d_3,B)$, $l=(\tfrac54\epsilon,\tfrac54\epsilon,\tfrac54\epsilon,\tfrac72)$
+and $h=(\tfrac74\epsilon,\tfrac74\epsilon,\tfrac74\epsilon,\tfrac92)$.
+
+\begin{proposition}\label{prop:B}
+\leavevmode
+\begin{enumerate}
+\item $P_B$ is a simple polytope, but its facet arrangement is not simple: for
+$i\ne j$ in $\{1,2,3\}$ the four hyperplanes $L_i,U_i,L_j,U_j$ meet at
+$v=1+(h_i-l_i)/(2\Delta)>1$, where their normals have rank $3$. Hence $P_B$ admits
+no universal conservative kinetic lift without auxiliary species
+(\cref{thm:noaux}), and no universal conversion network (\cref{thm:conv}). It
+admits a universal lift with one auxiliary species (\cref{thm:aux}).
+\item The trap field, written as in~\cite[(2.4)--(2.9)]{PaperB}, nevertheless has a
+conversion representation: there are $22$ entrywise nonnegative $16\times16$
+matrices $M$, each conserving the $8$ linear relations of the slacks, and rates
+$r_M$ with nonnegative coefficients in the slacks and $\sum_Mr_M<14$ on $P_B$, such
+that $W(y)=\sum_Mr_M(y)(M-I)y$ equals the slack dynamics on $Y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof and status]
+(1) $P_B$ is the product of a cube in $q$ and of a $5$-dimensional polytope in
+$(v,u)$ combinatorially equivalent to a cube, hence simple. The circuit statement is
+a direct computation. Both are checked exactly (\cref{sec:checks}).
+(2) This is the content of note~362 of the project notebook. Six maps replace one
+$q_i$ by $0$ or $2\epsilon$; sixteen maps, indexed by $\sigma\in\{\pm1\}^4$, set $v$
+to $0$ and move $u_j$ by $\sigma_j\Delta v$. The rates are
+$\gamma_i^\pm$ and $\rho_\sigma=v\prod_j(\Delta+\sigma_jW_j)/(2\Delta)$, where the
+$W_j$ and the forces are the polynomials of~\cite[§2]{PaperB}. Nonnegativity of the
+coefficients uses the bounds of~\cite[Lemmas~3.1--3.2]{PaperB} and a certificate by
+pairs $(A,C-A)$ of positive circuits with $CD-AB=A(D-B)+D(C-A)$. An exact rational
+verifier checks the identity, the nonnegativity of the $22$ matrices, the $8$
+conserved relations and the $22$ rate certificates (a shared positive circuit with
+$624$ nodes).
+\end{proof}
+
+The representation gives a second proof of invariance and of strict positivity of
+all slacks, by the following elementary lemma.
+
+\begin{lemma}\label{lem:avg}
+Let $F(x)=\sum_ar_a(x)(M_a(x)-x)$ on $P$, with affine maps $M_a(P)\subseteq P$ and
+continuous $r_a\ge0$ satisfying $\sum_ar_a\le\Lambda_0$. Then $P$ is forward
+invariant under the flow of $F$, and $\psi(x(t))\ge e^{-\Lambda_0t}\psi(x(0))$ for
+every affine $\psi\ge0$ on $P$.
+\end{lemma}
+
+\begin{proof}
+$F(x)$ is a nonnegative combination of the feasible directions $M_a(x)-x$, hence lies
+in the tangent cone of $P$ at $x$, and Nagumo's theorem gives invariance. Then
+$\frac{d}{dt}\psi(x)=\sum_ar_a(\psi(M_ax)-\psi(x))\ge-\Lambda_0\psi(x)$.
+\end{proof}
+
+\begin{remark}[equalities versus inequalities]
+The affine maps in \cref{prop:B}(2) form an affine program in the sense of
+Hrushovski, Ouaknine, Pouly and Worrell~\cite{HOPW18}, whose Zariski closures of
+reachable sets are computable. That closure does not see the continuous dynamics.
+From the centre of $P_B$ the $22$ idempotent maps generate $459$ points; replacing
+each map $M$ by $(I+M)/2$ and each rate $r_M$ by $2r_M$ leaves $F$ unchanged, but
+the closure becomes an $8$-dimensional affine space (note~362). Averages of
+branches keep affine inequalities, not polynomial equalities: a variable with
+values in $\{0,1\}$ satisfies $X^2=X$, its mean need not.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+\Cref{thm:upper} bounds the degree by
+$\delta_0+(m-n)(\lceil\max_LB_L\rceil+1)$, linear in the inverse circuit distances
+$B_L$ and with a number of summands that does not depend on the number of
+circuits. Can the product be replaced by a sum, for instance
+$\delta_0+O(m)+\max_LB_L$? What is the value of the game of \cref{rem:adaptive}?
+Can $B_L$, a maximum over $P$, be replaced by local quantities such as the
+$1/\tau_j$ of \cref{thm:edge}? On $T_N$ the two bounds differ by $2$. On random
+polygons the minimal degree of edge fields is usually within $3$ of the lower
+bound of \cref{cor:edgefield}, but at two vertices of one pentagon it exceeds $7$
+while that bound is below $3$ and the sum over all circuits gives $27$
+(\cref{sec:checks}): the bound at a single vertex can be far from the truth.
+\end{question}
+
+\begin{question}\label{q:convaux}
+Which polytopes admit universal conversion networks with auxiliary species? The
+determinantal lift is not of conversion type.
+\end{question}
+
+\begin{question}
+With integer stoichiometry, what is the minimal molecularity, and what is the
+minimal number of reactions, of a universal lift?
+\end{question}
+
+\section{Verification}\label{sec:checks}
+The directory \texttt{tests/} contains Python scripts, each with its recorded output.
+\begin{itemize}
+\item \texttt{test\_hierarchy.py}: exact classification of eight examples, including
+$P_B$, into the three classes of \cref{thm:main}.
+\item \texttt{test\_trapezoid\_degree.py}, \texttt{test\_edge\_ratio\_polygons.py}:
+linear programs (HiGHS, floating point) for the minimal degree of \eqref{eq:rep}; they
+give $N+1$ on $T_N$ for $2\le N\le7$ and respect \cref{cor:edgefield} on further
+polygons.
+\item \texttt{test\_aux\_lift.py}: the obstruction of \cref{ex:pyr} up to degree $6$
+(LP), and the lift of \cref{thm:aux} on the truncated pyramid: symbolic checks of
+(K), (C), (E), and numerical integration (error $2\cdot10^{-10}$).
+\item \texttt{test\_determinant.py}: \cref{lem:det} symbolically for random
+integer $G$ with $(m,n)$ up to $(6,3)$.
+\item \texttt{test\_conversion.py}: the construction of \cref{thm:conv} on
+$\Delta_2\times\Delta_1$, and LP infeasibility of a conversion representation of an
+edge field on a trapezoid up to degree $6$.
+\item \texttt{trapezoid\_constructions\_367.py}, \texttt{trap\_affine\_certificate\_362.py}:
+the constructions of \cref{prop:trap} and \cref{prop:B}(2), in exact arithmetic.
+\item \texttt{test\_upper\_bound.py} (with \texttt{upper\_bound.py}): the partition of
+unity of \cref{thm:upper} and the resulting lift, checked exactly ((K), (C), (E),
+degree) on $T_N$, $2\le N\le5$, and on three further quadrilaterals.
+\item \texttt{test\_referee\_checks.py}: the six-term lift of \cref{prop:trap} exactly
+for $2\le N\le14$; the one-species lift of degree $3$; the sharpened bound of
+\cref{thm:edge} against LP minimal degrees of edge fields on random polygons,
+including cases where some $G_ju\le0$.
+\item \texttt{test\_adaptive\_upper\_bound.py}: the recursive partition of unity of
+\cref{thm:upper} (Steps~1--3) and the resulting lift, checked exactly ((K), (C), (E),
+independence of the complements, degree at most $D_P$) on $T_N$, $2\le N\le6$, on
+eight random polygons with four or five edges, and on two three-dimensional
+polytopes, for two different rules of choice of the circuit.
+\item \texttt{test\_aux\_degree3.py}: for \cref{prop:trap}(4), linear programs
+looking for a lift of degree $2$ on $T_N$ with one to three auxiliary species
+taking random positive values at grid points (none found), with the controls of
+\cref{prop:trap}(3).
+\end{itemize}
+The LP computations are numerical sanity checks; the proofs are the ones in the
+text.
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-kinetic-representations} (files \texttt{KineticRepresentations/F*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} Theorem~\ref{thm:edge}, Corollary~\ref{cor:edgefield}, Theorem~\ref{thm:auxnec}, Lemma~\ref{lem:Kkin}; Theorem~\ref{thm:degintro} (part (a)); Lemma~\ref{lem:det} (parts (2) and (4)); Proposition~\ref{prop:trap} (parts (1), (3), (4); in particular the exact minimal degree $N+1$).
+\item \emph{Partly checked:} Theorem~\ref{thm:noaux}, Theorem~\ref{thm:main} (the necessity directions); Theorem~\ref{thm:aux} (the construction, given $\widetilde W$; not the degree bounds); Lemma~\ref{lem:local} (one direction); Proposition~\ref{prop:trap} (part (2): the splitting identities and the depth bound).
+\end{itemize}
+The other statements are proved in the text only.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\bibliographystyle{amsplain}
+\begin{thebibliography}{99}
+
+\bibitem{Ale26} B. V. Alekseev, \emph{On the realization of prescribed phase portraits
+and limit cycles in polynomial kinetic systems with conservation laws}, preprint,
+Zenodo, 12 December 2026, doi:10.5281/zenodo.25136090.
+
+\bibitem{BTT90} A. Ben-Tal and M. Teboulle, \emph{A geometric property of the least
+squares solution of linear equations}, Linear Algebra Appl. 139 (1990), 165--170,
+doi:10.1016/0024-3795(90)90395-S.
+
+\bibitem{BSG12} M. A. Ben Sassi and A. Girard, \emph{Computation of polytopic
+invariants for polynomial dynamical systems using linear programming},
+Automatica 48 (2012), 3114--3121, doi:10.1016/j.automatica.2012.08.014;
+arXiv:1012.1256.
+
+\bibitem{BGP17} O. Bournez, D. S. Gra\c{c}a and A. Pouly, \emph{Polynomial time
+corresponds to solutions of polynomial ordinary differential equations of
+polynomial length}, J. ACM 64 (2017), no.~6, doi:10.1145/3127496;
+arXiv:1609.08059.
+
+\bibitem{CH26} H.-L. Chen and X. Huang, \emph{Bounded analog complexity}, in DNA 32,
+LIPIcs 387 (2026), 14:1--14:22, doi:10.4230/LIPIcs.DNA.32.14; arXiv:2607.12234.
+
+\bibitem{CJSTTY20} G. Craciun, M. D. Johnston, G. Szederk\'enyi, E. Tonello, J. T\'oth and
+P. Y. Yu, \emph{Realizations of kinetic differential equations}, Math. Biosci. Eng.
+17 (2020), 862--892, doi:10.3934/mbe.2020046; arXiv:1907.07266.
+
+\bibitem{DW17} M. Derezi\'nski and M. K. Warmuth, \emph{Unbiased estimates for linear
+regression via volume sampling}, arXiv:1705.06908.
+
+\bibitem{FLBP17} F. Fages, G. Le Guludec, O. Bournez and A. Pouly, \emph{Strong Turing
+completeness of continuous chemical reaction networks and compilation of mixed
+analog-digital programs}, CMSB 2017, LNCS 10545, Springer, 2017, 108--127,
+doi:10.1007/978-3-319-67471-1\_7.
+
+\bibitem{FeinbergHorn77} M. Feinberg and F. J. M. Horn, \emph{Chemical mechanism
+structure and the coincidence of the stoichiometric and kinetic subspaces}, Arch.
+Rational Mech. Anal. 66 (1977), 83--97, doi:10.1007/BF00250853.
+
+\bibitem{Handelman88} D. Handelman, \emph{Representing polynomials by positive linear
+functions on compact convex polyhedra}, Pacific J. Math. 132 (1988), 35--62.
+
+\bibitem{HarsToth79} V. H\'ars and J. T\'oth, \emph{On the inverse problem of reaction
+kinetics}, in: Qualitative Theory of Differential Equations, Colloq. Math. Soc. J\'anos
+Bolyai, 1979, 363--379 (bibliographic data as given by Nagy and T\'oth,
+arXiv:1307.7957; we have not seen the original).
+
+\bibitem{HFS20} M. Hemery, F. Fages and S. Soliman, \emph{On the complexity of
+quadratization for polynomial differential equations}, CMSB 2020; arXiv:2007.08910.
+
+\bibitem{HOPW18} E. Hrushovski, J. Ouaknine, A. Pouly and J. Worrell, \emph{Polynomial
+invariants for affine programs}, LICS 2018; arXiv:1802.01810.
+
+\bibitem{HH22} X. Huang and R. N. Huls, \emph{Computing real numbers with large-population
+protocols having a continuum of equilibria}, DNA 28, LIPIcs 238 (2022), 7:1--7:22,
+doi:10.4230/LIPIcs.DNA.28.7; arXiv:2206.06594.
+
+\bibitem{KR19} K. Kohn and K. Ranestad, \emph{Projective geometry of Wachspress
+coordinates}, Found. Comput. Math. 20 (2020), 1135--1173,
+doi:10.1007/s10208-019-09441-z; arXiv:1904.02123.
+
+\bibitem{PaperA} S.~Mohamed, \emph{Approximating spanning trees and matchings with tropical circuits}, manuscript, 2026.
+
+\bibitem{PaperB} S.~Mohamed, \emph{Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai}, manuscript, 2026.
+
+\bibitem{WB26} T. Baumbach and M. Winter, \emph{Rational barycentric coordinates and low
+degree adjoints}, arXiv:2611.02110 (2026).
+
+\bibitem{OAI149} OpenAI, \emph{Uniform permanence in weakly reversible mass-action systems},
+AI-generated manuscript, repository \texttt{github.com/openai/math}, folder \texttt{preprints}, item Uniform-Permanence-in-Weakly-Reversible-Mass-Action-Systems-October-5-2026, 5 October 2026.
+(Abstract read; proof not checked.)
+
+\end{thebibliography}
+\end{document}

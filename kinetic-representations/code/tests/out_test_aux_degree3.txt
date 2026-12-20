@@ -1,0 +1,17 @@
+(a) identities of prop:trap(3): OK
+(b) N=2 k=1 degree 2, random positive aux values: feasible in 0/40 trials
+(b) N=2 k=2 degree 2, random positive aux values: feasible in 0/40 trials
+(b) N=2 k=3 degree 2, random positive aux values: feasible in 0/40 trials
+    N=2 p=1/(1+Nx): degree 2 feasible=False, degree 3 feasible=True
+    N=2 control (p,q) with q=0 on x=0: degree 2 feasible=True
+(b) N=3 k=1 degree 2, random positive aux values: feasible in 0/40 trials
+(b) N=3 k=2 degree 2, random positive aux values: feasible in 0/40 trials
+(b) N=3 k=3 degree 2, random positive aux values: feasible in 0/40 trials
+    N=3 p=1/(1+Nx): degree 2 feasible=False, degree 3 feasible=True
+    N=3 control (p,q) with q=0 on x=0: degree 2 feasible=True
+(b) N=5 k=1 degree 2, random positive aux values: feasible in 0/40 trials
+(b) N=5 k=2 degree 2, random positive aux values: feasible in 0/40 trials
+(b) N=5 k=3 degree 2, random positive aux values: feasible in 0/40 trials
+    N=5 p=1/(1+Nx): degree 2 feasible=False, degree 3 feasible=True
+    N=5 control (p,q) with q=0 on x=0: degree 2 feasible=True
+ALL CHECKS PASSED

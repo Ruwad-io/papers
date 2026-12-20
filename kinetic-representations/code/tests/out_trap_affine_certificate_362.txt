@@ -1,0 +1,4 @@
+22 taux vérifiés. Circuit positif partagé de 624 nœuds, constante de majoration 14.
+Masse affine conservée 1159/512
+22 matrices positives au sens large. 8 relations conservées. 459 produits avec l’identité.
+459 points distincts depuis le centre choisi. 8 + 128 = 136 sommets pour leur enveloppe.
