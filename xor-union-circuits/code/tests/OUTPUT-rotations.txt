@@ -1,0 +1,4 @@
+PASS union/wire-map circuit produces R(s) exactly (q=6,9, 60 random instances)
+PASS cell (x,y,1): middle 1 reachable iff x or y, output (x,1,y)
+PASS three rotations: equal-weight words on a triple form one orbit
+ALL PASS

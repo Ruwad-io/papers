@@ -1,0 +1,7 @@
+PG(2,2): q=r=7, |T|=21, Sidon=True, circuit with singleton leaves: 41 nodes; 2|T|-1=41; lower bound 2ceil(|T|/2)-1=21; ratio nodes/|T|=1.952
+PG(2,3): q=r=13, |T|=52, Sidon=True, circuit with singleton leaves: 90 nodes; 2|T|-1=103; lower bound 2ceil(|T|/2)-1=51; ratio nodes/|T|=1.731
+PG(2,5): q=r=31, |T|=186, Sidon=True, circuit with singleton leaves: 278 nodes; 2|T|-1=371; lower bound 2ceil(|T|/2)-1=185; ratio nodes/|T|=1.495
+PG(2,7): q=r=57, |T|=456, Sidon=True, circuit with singleton leaves: 626 nodes; 2|T|-1=911; lower bound 2ceil(|T|/2)-1=455; ratio nodes/|T|=1.373
+random C4-free graphs checked: 2000
+4-cycle Sidon? False
+ALL CHECKS PASSED
