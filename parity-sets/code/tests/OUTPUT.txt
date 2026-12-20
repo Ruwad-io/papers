@@ -1,0 +1,86 @@
+=== t1_reductions.py
+PASS all labelled graphs n=1: 0 (graph,bias,vertex) triples, 0 reducible pairs checked
+PASS all labelled graphs n=2: 8 (graph,bias,vertex) triples, 6 reducible pairs checked
+PASS all labelled graphs n=3: 144 (graph,bias,vertex) triples, 48 reducible pairs checked
+PASS all labelled graphs n=4: 3584 (graph,bias,vertex) triples, 912 reducible pairs checked
+PASS all labelled graphs n=5: 153600 (graph,bias,vertex) triples, 28160 reducible pairs checked
+PASS 60 random graphs n=6: 20736 (graph,bias,vertex) triples, 2752 reducible pairs checked
+PASS 8 random graphs n=7 (no isolated): 7168 (graph,bias,vertex) triples, 1536 reducible pairs checked
+ALL PASS t1
+=== t2_equality.py
+PASS n=2: 1 graphs, 4 (G,h) pairs; bound holds; EXT == (N==F(n)) for all; extremal graphs 1, extremal (G,h) pairs 3
+PASS n=3: 2 graphs, 16 (G,h) pairs; bound holds; EXT == (N==F(n)) for all; extremal graphs 2, extremal (G,h) pairs 12
+PASS n=4: 7 graphs, 112 (G,h) pairs; bound holds; EXT == (N==F(n)) for all; extremal graphs 7, extremal (G,h) pairs 37
+PASS n=5: 23 graphs, 736 (G,h) pairs; bound holds; EXT == (N==F(n)) for all; extremal graphs 23, extremal (G,h) pairs 231
+PASS n=6: 122 graphs, 7808 (G,h) pairs; bound holds; EXT == (N==F(n)) for all; extremal graphs 35, extremal (G,h) pairs 383
+PASS n=7: 888 graphs, 113664 (G,h) pairs; bound holds; EXT == (N==F(n)) for all; extremal graphs 223, extremal (G,h) pairs 4905
+ALL PASS t2
+=== t2c_count_parity (C): bound N >= F(n) and extremal counts, all graphs n<=9 (no line COUNTEREXAMPLE = pass)
+n=2 graphs=1  min_h N=2  F(n)=2  min N(A,0)=3  min N(A,1)=2  graphs attaining F=1 (pairs (G,h): 3)
+n=3 graphs=2  min_h N=3  F(n)=3  min N(A,0)=5  min N(A,1)=3  graphs attaining F=2 (pairs (G,h): 12)
+n=4 graphs=7  min_h N=4  F(n)=4  min N(A,0)=8  min N(A,1)=4  graphs attaining F=7 (pairs (G,h): 37)
+n=5 graphs=23  min_h N=6  F(n)=6  min N(A,0)=12  min N(A,1)=6  graphs attaining F=23 (pairs (G,h): 231)
+n=6 graphs=122  min_h N=8  F(n)=8  min N(A,0)=18  min N(A,1)=8  graphs attaining F=35 (pairs (G,h): 383)
+n=7 graphs=888  min_h N=12  F(n)=12  min N(A,0)=29  min N(A,1)=12  graphs attaining F=223 (pairs (G,h): 4905)
+n=8 graphs=11302  min_h N=16  F(n)=16  min N(A,0)=44  min N(A,1)=16  graphs attaining F=257 (pairs (G,h): 5525)
+n=9 graphs=262322  min_h N=24  F(n)=24  min N(A,0)=68  min N(A,1)=24  graphs attaining F=3238 (pairs (G,h): 134975)
+=== t3_cutrank_identity.py
+PASS n=1: (a),(b),(f) for all 1 labelled graphs and all h; (c),(d) checked; average e(G) = 2 = 2(3/2)^n - 1
+PASS n=2: (a),(b),(f) for all 2 labelled graphs and all h; (c),(d) checked; average e(G) = 7/2 = 2(3/2)^n - 1
+PASS n=3: (a),(b),(f) for all 8 labelled graphs and all h; (c),(d) checked; average e(G) = 23/4 = 2(3/2)^n - 1
+PASS n=4: (a),(b),(f) for all 64 labelled graphs and all h; (c),(d) checked; average e(G) = 73/8 = 2(3/2)^n - 1
+PASS n=5: (a),(b),(f) for all 1024 labelled graphs and all h; average e(G) = 227/16 = 2(3/2)^n - 1
+PASS n=6: (a),(b),(f) on random graphs, all h
+PASS n=7: (a),(b),(f) on random graphs, all h
+PASS n=8: (a),(b),(f) on random graphs, all h
+PASS n=9: (a),(b),(f) on random graphs, all h
+example Q(G;4) = 416  2^n e(G) = 416
+ALL PASS t3
+=== t4_lc_sigma.py
+PASS n=1: LC acts coordinatewise (1 (graph,vertex) pairs); c(G,sigma) >= F(n) for all sigma; min over XYZ = min over XY
+PASS n=2: LC acts coordinatewise (4 (graph,vertex) pairs); c(G,sigma) >= F(n) for all sigma; min over XYZ = min over XY
+PASS n=3: LC acts coordinatewise (24 (graph,vertex) pairs); c(G,sigma) >= F(n) for all sigma; min over XYZ = min over XY
+PASS n=4: LC acts coordinatewise (256 (graph,vertex) pairs); c(G,sigma) >= F(n) for all sigma; min over XYZ = min over XY
+PASS n=5: LC acts coordinatewise (5120 (graph,vertex) pairs); c(G,sigma) >= F(n) for all sigma; min over XYZ = min over XY
+ALL PASS t4
+=== t4c_sigma_min (C): min over sigma in {X,Y,Z}^n vs {X,Y}^n, n<=7
+n=2 graphs=1  min over {X,Y}^n=2  min over {X,Y,Z}^n=2  graphs where the two minima differ=0
+n=3 graphs=2  min over {X,Y}^n=3  min over {X,Y,Z}^n=3  graphs where the two minima differ=0
+n=4 graphs=7  min over {X,Y}^n=4  min over {X,Y,Z}^n=4  graphs where the two minima differ=0
+n=5 graphs=23  min over {X,Y}^n=6  min over {X,Y,Z}^n=6  graphs where the two minima differ=0
+n=6 graphs=122  min over {X,Y}^n=8  min over {X,Y,Z}^n=8  graphs where the two minima differ=0
+n=7 graphs=888  min over {X,Y}^n=12  min over {X,Y,Z}^n=12  graphs where the two minima differ=0
+=== t5_algorithms.py
+PASS n=2: listing of F(n) distinct admissible sets and sampler max-prob <= 1/F(n), 4 (G,h) pairs
+PASS n=3: listing of F(n) distinct admissible sets and sampler max-prob <= 1/F(n), 32 (G,h) pairs
+PASS n=4: listing of F(n) distinct admissible sets and sampler max-prob <= 1/F(n), 656 (G,h) pairs
+PASS n=5: listing of F(n) distinct admissible sets and sampler max-prob <= 1/F(n), 24576 (G,h) pairs
+PASS n=12: listed 64 distinct admissible sets on 3 random instances (incl. all-ones labelling)
+PASS n=20: listed 300 distinct admissible sets on 3 random instances (incl. all-ones labelling)
+PASS n=30: listed 300 distinct admissible sets on 3 random instances (incl. all-ones labelling)
+PASS n=40: listed 300 distinct admissible sets on 3 random instances (incl. all-ones labelling)
+PASS star K_1,7: N = F(n) = 16 and the listing recovers all of S
+PASS star K_1,9: N = F(n) = 32 and the listing recovers all of S
+PASS star K_1,10: N = F(n) = 48 and the listing recovers all of S
+ALL PASS t5
+=== t6_even_min (C): min e(G)=Q(G;4)/2^n vs L(n), n<=10 (no line VIOLATION = pass)
+n=2 graphs=1  min e(G)=3 (attained by 1 graphs, e.g. A_)  L(n)=3.0000  (3/2)^n=2.2500  graphs with e=L(n): 1
+n=3 graphs=2  min e(G)=5 (attained by 2 graphs, e.g. BW)  L(n)=5.0000  (3/2)^n=3.3750  graphs with e=L(n): 2
+n=4 graphs=7  min e(G)=8 (attained by 4 graphs, e.g. CU)  L(n)=7.5000  (3/2)^n=5.0625  graphs with e=L(n): 0
+n=5 graphs=23  min e(G)=12 (attained by 3 graphs, e.g. DUW)  L(n)=12.0000  (3/2)^n=7.5938  graphs with e=L(n): 3
+n=6 graphs=122  min e(G)=18 (attained by 2 graphs, e.g. EUZw)  L(n)=18.0000  (3/2)^n=11.3906  graphs with e=L(n): 2
+n=7 graphs=888  min e(G)=29 (attained by 46 graphs, e.g. FCptO)  L(n)=28.2500  (3/2)^n=17.0859  graphs with e=L(n): 0
+n=8 graphs=11302  min e(G)=44 (attained by 79 graphs, e.g. G?zTbo)  L(n)=42.3750  (3/2)^n=25.6289  graphs with e=L(n): 0
+n=9 graphs=262322  min e(G)=68 (attained by 2405 graphs, e.g. H?qa`r~)  L(n)=65.7500  (3/2)^n=38.4434  graphs with e=L(n): 0
+n=10 graphs=11730500  min e(G)=104 (attained by 77233 graphs, e.g. I?Bedp{rw)  L(n)=98.6250  (3/2)^n=57.6650  graphs with e=L(n): 0
+=== t7_entropy.py
+alpha0 = H^-1(1/2) = 0.110028
+H^-1(log2(3)/4) = 0.078322   (counting route with the 3^(n/4) bound, unweighted)
+PASS: sum_(j<ceil(alpha0 n)) C(n,j) < F(n) for all 2 <= n <= 2000 (failures: 0)
+=== t8_weighted.py (exploration, Question 8.3)
+n=2: x=0.25: min=1.0625 match=1.0625 [A_,h=11] | x=0.5: min=1.2500 match=1.2500 [A_,h=11] | x=0.75: min=1.5625 match=1.5625 [A_,h=11] | x=1.0: min=2.0000 match=2.0000 [A_,h=1] | x=1.5: min=2.5000 match=2.5000 [A_,h=1] | x=2.0: min=3.0000 match=3.0000 [A_,h=1] | x=3.0: min=4.0000 match=4.0000 [A_,h=1]
+n=3: x=0.25: min=1.1250 [BW,h=111] | x=0.5: min=1.5000 [BW,h=111] | x=0.75: min=2.1250 [BW,h=111] | x=1.0: min=3.0000 [BW,h=1] | x=1.5: min=4.0000 [BW,h=1] | x=2.0: min=5.0000 [BW,h=1] | x=3.0: min=7.0000 [BW,h=1]
+n=4: x=0.25: min=1.1289 match=1.1289 [CQ,h=1111] | x=0.5: min=1.5625 match=1.5625 [CQ,h=1111] | x=0.75: min=2.4414 match=2.4414 [CQ,h=1111] | x=1.0: min=4.0000 match=4.0000 [CF,h=11] | x=1.5: min=6.2500 match=6.2500 [CQ,h=11] | x=2.0: min=9.0000 match=9.0000 [CQ,h=11] | x=3.0: min=16.0000 match=16.0000 [CQ,h=11]
+n=5: x=0.25: min=1.1953 [DCW,h=11111] | x=0.5: min=1.8750 [DCW,h=11111] | x=0.75: min=3.3203 [DCW,h=11111] | x=1.0: min=6.0000 [D?{,h=11] | x=1.5: min=10.0000 [DCW,h=11] | x=2.0: min=15.0000 [DCW,h=11] | x=3.0: min=28.0000 [DCW,h=11]
+n=6: x=0.25: min=1.1995 match=1.1995 [ECO_,h=111111] | x=0.5: min=1.9531 match=1.9531 [ECO_,h=111111] | x=0.75: min=3.8147 match=3.8147 [ECO_,h=111111] | x=1.0: min=8.0000 match=8.0000 [E?Bw,h=111] | x=1.5: min=15.6250 match=15.6250 [E?~o,h=10011] | x=2.0: min=25.0000 match=27.0000 [E?oo,h=101] | x=3.0: min=49.0000 match=64.0000 [E?oo,h=101]
+n=7: x=0.25: min=1.2700 [F?`@_,h=1111111] | x=0.5: min=2.3438 [F?`@_,h=1111111] | x=0.75: min=5.1880 [F?`@_,h=1111111] | x=1.0: min=12.0000 [F??Fw,h=111] | x=1.5: min=25.0000 [F?B~o,h=100011] | x=2.0: min=45.0000 [F?B~o,h=100011] | x=3.0: min=112.0000 [F?B~o,h=100011]

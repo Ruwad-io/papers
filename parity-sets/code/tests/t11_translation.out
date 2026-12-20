@@ -1,0 +1,15 @@
+(T) n=1: (G,sigma) tested=3 mismatches=0
+(T) n=2: (G,sigma) tested=18 mismatches=0
+(T) n=3: (G,sigma) tested=216 mismatches=0
+(T) n=4: (G,sigma) tested=5184 mismatches=0
+(T) n=5: (G,sigma) tested=248832 mismatches=0
+(LC) n=1: (G,i,l) tested=2 mismatches=0
+(LC) n=2: (G,i,l) tested=16 mismatches=0
+(LC) n=3: (G,i,l) tested=192 mismatches=0
+(LC) n=4: (G,i,l) tested=4096 mismatches=0
+(LC) n=5: (G,i,l) tested=163840 mismatches=0
+(LC) n=6 random: (G,i,l) tested=1536 mismatches=0
+(LC) n=7 random: (G,i,l) tested=3072 mismatches=0
+(LC) n=8 random: (G,i,l) tested=6144 mismatches=0
+(LC) n=9 random: (G,i,l) tested=4096 mismatches=0
+(J) (G,x) tested=240 violations=0; min Q(G;x)/lower bound for 2<x<3 = 1.0045

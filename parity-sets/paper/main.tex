@@ -1,0 +1,1223 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation (computational)}
+\crefname{observation}{Observation}{Observations}
+\crefname{question}{Question}{Questions}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cS}{\mathcal{S}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\nul}{null}
+\allowdisplaybreaks[1]
+\emergencystretch=1.5em
+
+\title[Prescribed induced-degree parities]{Vertex sets with prescribed induced-degree parities:\\ the optimal lower bound $2^{n/2}$}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 20, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a graph on $n$ vertices without isolated vertices and let $\ell\colon V(G)\to\{0,1\}$ prescribe a parity at
+every vertex. A set $S\subseteq V(G)$ is $\ell$-admissible if every $v\in S$ has $\deg_{G[S]}(v)\equiv\ell(v)\pmod 2$. We
+prove that the number $N_\ell(G)$ of $\ell$-admissible sets (the empty set included) is at least $2^{n/2}$ for even $n$ and
+$3\cdot2^{(n-3)/2}$ for odd $n$, for every $\ell$. The bound is attained by stars and by perfect matchings, improves the bound
+$3^{n/4}$ of Gutin, Hao and Zhou (2026), and is optimal. The proof is a three-term recursion (deletion, local
+complementation, pivot); it also characterises the extremal pairs $(G,\ell)$ recursively and gives a polynomial-time
+algorithm that outputs an admissible set outside any given list of fewer than $2^{n/2}$ sets. We also show
+$N_\ell(G)\le2^{n-1}+1$, that the multiset $\{N_\ell(G)\}_\ell$ is invariant under local complementation, and, through a
+cut-rank formula for $N_\ell(G)$, that the Aigner--van der Holst interlace polynomial satisfies $\min Q(G;4)=(2+o(1))\,3^n$
+over graphs on $n$ vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. For a graph $G=(V,E)$ with $n=|V|$ vertices let $A$ be its adjacency matrix over
+$\F_2$. A \emph{prescription} (or labelling) is a vector $\ell\in\F_2^V$. Following Ai, Guo, Gutin, Hao
+and Yeo~\cite{AGGHY} and Gutin, Hao and Zhou~\cite{GHZ}, a set $S\subseteq V$ is \emph{$\ell$-admissible} if
+\[
+  \deg_{G[S]}(v)\equiv \ell_v \pmod 2\qquad\text{for every } v\in S .
+\]
+Identifying $S$ with its indicator vector $x\in\F_2^V$, this reads
+\begin{equation}\label{eq:system}
+  x_v\,\bigl((Ax)_v+\ell_v\bigr)=0\qquad(v\in V).
+\end{equation}
+Write $\cS_\ell(G)$ for the set of solutions (the empty set is always one) and $N_\ell(G)=|\cS_\ell(G)|$. For
+$\ell\equiv0$ the admissible sets are the vertex sets of the induced subgraphs with all degrees even (induced
+Eulerian subgraphs, in the terminology of~\cite{Morse}). For $\ell\equiv1$ they are the sets inducing subgraphs with
+all degrees odd, the object of the conjecture of Caro proved by Ferber and Krivelevich~\cite{FK}.
+
+An isolated vertex $v$ contributes a factor $2$ (if $\ell_v=0$) or $1$ (if $\ell_v=1$) to $N_\ell(G)$, so the
+natural class is that of graphs without isolated vertices. Define
+\[
+  F(0)=1,\qquad F(n)=\begin{cases}2^{n/2}& n\ge2 \text{ even},\\ 3\cdot2^{(n-3)/2}& n\ge3\text{ odd}.\end{cases}
+\]
+Note that $F(n)\ge2^{n/2}$ for all $n\ne1$.
+
+\begin{theorem}[main bound]\label{thm:main}
+Let $G$ be a graph on $n$ vertices without isolated vertices. Then $N_\ell(G)\ge F(n)$ for every $\ell\in\F_2^V$.
+The bound is attained for every $n\ne1$:
+\begin{enumerate}[label=(\alph*)]
+\item by the star $K_{1,n-1}$, with $\ell=0$ at the centre and $\ell=1$ on exactly $\lfloor n/2\rfloor$ leaves;
+\item by the all-ones prescription $\ell\equiv1$ on a perfect matching (if $n$ is even), or on the disjoint union
+of $(n-3)/2$ edges and one path with three vertices (if $n$ is odd).
+\end{enumerate}
+\end{theorem}
+
+For the star with centre $c$, $p$ leaves of label $1$ and $q=n-1-p$ leaves of label $0$, an admissible set either
+avoids $c$, and then it is any set of label-$0$ leaves, or contains $c$, and then its other elements are label-$1$
+leaves, of even number. Hence $N_\ell=2^q+2^{p-1}$, which equals $F(n)$ when $p=\lfloor n/2\rfloor$. For~(b), an
+edge with $\ell\equiv1$ has the two admissible sets $\emptyset$ and the edge itself; the path $abc$ with $\ell\equiv1$
+has $\emptyset,\{a,b\},\{b,c\}$; and $N_\ell$ is multiplicative over components.
+\Cref{fig:extremal} shows the three extremal shapes for small $n$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,minimum size=9pt,inner sep=0pt},
+  one/.style={v,fill=black!70}, zero/.style={v,fill=white}, scale=0.95]
+  % (a) star on 6 vertices
+  \node[zero] (c) at (0,0) {};
+  \foreach \a/\t [count=\i] in {90/one,162/one,234/one,306/zero,18/zero}
+    {\node[\t] (l\i) at (\a:1.1) {}; \draw (c)--(l\i);}
+  \node[align=center] at (0,-1.85) {(a) star, $n=6$\\ $N_\ell=2^2+2^2=8$};
+  % (b) perfect matching
+  \begin{scope}[xshift=4.3cm]
+    \foreach \y in {0.8,0,-0.8} {\node[one] (x) at (-0.5,\y) {}; \node[one] (y) at (0.5,\y) {}; \draw (x)--(y);}
+    \node[align=center] at (0,-1.85) {(b) matching, $n=6$\\ $N_\ell=2^3=8$};
+  \end{scope}
+  % (c) odd n
+  \begin{scope}[xshift=8.6cm]
+    \node[one] (a) at (-0.9,0.4) {}; \node[one] (b) at (0,0.4) {}; \node[one] (cc) at (0.9,0.4) {};
+    \draw (a)--(b)--(cc);
+    \node[one] (d) at (-0.45,-0.5) {}; \node[one] (e) at (0.45,-0.5) {}; \draw (d)--(e);
+    \node[align=center] at (0,-1.85) {(c) $P_3\cup K_2$, $n=5$\\ $N_\ell=3\cdot2=6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Extremal pairs $(G,\ell)$ of \cref{thm:main}. Black vertices have $\ell_v=1$, white vertices $\ell_v=0$.
+In each case $N_\ell(G)=F(n)$.}
+\label{fig:extremal}
+\end{figure}
+
+\begin{corollary}\label{cor:odd}
+Every graph on $n$ vertices without isolated vertices has at least $F(n)\ge2^{n/2}$ vertex sets inducing a subgraph
+with all degrees odd (the empty set included), and this is tight. More generally, for every $\ell$ and every
+$\alpha<\alpha_0:=H^{-1}(1/2)=0.11002\ldots$ (where $H$ is the binary entropy) there are at least
+$F(n)-2^{H(\alpha)n}=(1-o(1))F(n)$ admissible sets of size at least $\alpha n$; in particular some admissible set has
+size at least $\lceil\alpha_0 n\rceil$.
+\end{corollary}
+
+The second part is the counting route of~\cite{GHZ} with \cref{thm:main} in place of $3^{n/4}$. It improves the
+constant obtained this way by~\cite{GHZ} for the unweighted count, but not the best known bounds on the largest
+admissible set: $2n/11$ for every $\ell$~\cite{GGHSZZ} and $n/5$ for $\ell\equiv1$~\cite{Zeng}
+(see~\cref{sec:related}).
+
+The proof of \cref{thm:main} (\cref{sec:proof}) rests on a three-term identity, \cref{lem:three}: for a
+non-isolated vertex $i$,
+\[
+  2N_\ell(G)=N_{\ell_X}(G-i)+N_{\ell_D}(G*i-i)+N_{\ell_Y}(G^{ij}-i),
+\]
+where $G*i$ is the local complement at $i$, $G^{ij}$ is the pivot on an edge $ij$, and the new prescriptions are
+explicit. For $\ell=0$ this is, after multiplication by $2^{n-1}$, the recursion of Aigner and van der Holst for
+the interlace polynomial $Q$ at $x=4$~\cite{Morse}. (Here the pivot exchanges the neighbourhoods of $i$ and $j$, so
+that in $G^{ij}-i$ the vertex $j$ is adjacent to $N(i)\setminus\{j\}$; if the pivot is taken without this
+exchange, the third graph is written $G^{ij}-j$, as in the form $Q(G\setminus a)+Q(G*a\setminus a)+Q(G^{ab}\setminus b)$
+quoted in~\cite{Morse}. The graph $G_Y$ of \cref{lem:three} is defined explicitly, so no convention matters below.) New isolated vertices may appear in the three graphs, and the
+case analysis handles them. The same analysis gives the equality cases.
+
+\begin{theorem}[equality]\label{thm:eq-intro}
+The pairs $(G,\ell)$ with $N_\ell(G)=F(n)$ admit the recursive description of \cref{thm:equality}. In particular,
+if $n$ is even and $N_\ell(G)=2^{n/2}$, then $G$ has a vertex of degree one and label $1$, or two vertices with the
+same neighbourhood outside the pair and different labels. The number of graphs (up to isomorphism, without
+isolated vertices) admitting some extremal $\ell$ is $1,2,7,23,35,223,257,3238$ for $n=2,\dots,9$.
+\end{theorem}
+
+For the all-ones prescription and even $n$ the recursion can be solved. Recall that the \emph{corona} $H\circ K_1$
+of a graph $H$ is obtained by attaching one new pendant vertex to every vertex of $H$.
+
+\begin{theorem}[odd subgraphs, equality]\label{thm:corona-intro}
+Let $n$ be even and let $G$ be a graph on $n$ vertices without isolated vertices. Then $G$ has exactly $2^{n/2}$
+vertex sets inducing a subgraph with all degrees odd (the empty set included) if and only if $G=H\circ K_1$ for
+some graph $H$ on $n/2$ vertices.
+\end{theorem}
+
+This is \cref{thm:corona}; it is non-recursive and gives a linear-time recognition of these graphs. For odd $n$
+we give a sufficient family built from coronas (\cref{prop:oddfamily}), to which $C_5$ has to be added; for $n\le7$ it contains all extremal graphs, and we do not know whether this persists (\cref{q:oddone}).
+In the other direction, \cref{prop:upper} gives the matching upper bounds: if $G$ has no isolated vertex, then
+$N_0(G)\le2^{n-1}+1$ and $N_\ell(G)\le2^{n-1}$ for $\ell\ne0$, with equality exactly for complete graphs and stars
+(and $2K_2$), with explicit prescriptions.
+
+\Cref{sec:patterns} extends \cref{thm:main} to forbidden ``patterns''. For $S\subseteq V$ and $v\in V$, let the
+pattern of $v$ be the pair $(\one[v\in S],\ |N(v)\cap S|\bmod 2)$. An $\ell$-admissible set is one in which no
+$v$ has pattern $(1,1-\ell_v)$.
+
+\begin{theorem}[three patterns]\label{thm:patterns-intro}
+Let $G$ have no isolated vertex, and choose at every vertex $v$ one forbidden pattern
+$f_v\in\{(1,0),(1,1),(0,1)\}$. Then at least $F(n)$ sets $S\subseteq V$ give no vertex its forbidden pattern.
+\end{theorem}
+
+The proof reduces to \cref{thm:main} by local complementation. Local complementation acts on patterns vertex by
+vertex (\cref{lem:lc}). This is the graph-state, or isotropic-system, symmetry behind the interlace polynomials. In
+that language, $N_\ell(G)$ counts the elements of the stabiliser group of the graph state $|G\rangle$ that avoid a
+prescribed non-identity Pauli matrix at each qubit (\cref{rem:pauli}). In fact the three-pattern counts are not
+new numbers: a translation of the sets (\cref{prop:translate}) shows that each of them equals $N_\ell(G)$ for an
+explicit $\ell$. Together with \cref{lem:lc} this gives the following.
+
+\begin{theorem}[local complementation]\label{thm:lc-intro}
+For every graph $G$, every vertex $i$ and every $\ell\in\F_2^V$,
+\[
+  N_\ell(G*i)=N_{\ell+\ell_i\one_{N(i)}}(G).
+\]
+Hence the multiset $\{N_\ell(G):\ell\in\F_2^V\}$, and in particular $\min_\ell N_\ell(G)$ and the number of
+extremal prescriptions, are invariant under local complementation and pivoting.
+\end{theorem}
+
+This is \cref{cor:lcspec}. It settles a question left open in an earlier version of this paper, where the
+invariance of $\min_\ell N_\ell(G)$ was only observed for $n\le7$.
+
+\begin{theorem}[algorithms]\label{thm:alg-intro}
+Given $G$ without isolated vertices, $\ell$, and a list $L$ of fewer than $F(n)$ vertex sets, an $\ell$-admissible set
+not in $L$ can be found deterministically in time $O(n^4+n^3|L|)$. Consequently, $K\le F(n)$ distinct admissible
+sets can be listed in time $O(Kn^4+K^2n^3)$. There is also a randomised algorithm, running in expected
+polynomial time, whose output is an admissible set and takes each value with probability at most $1/F(n)$.
+\end{theorem}
+
+\subsection*{The interlace polynomial at $4$}
+
+The global interlace polynomial of Aigner and van der Holst can be written
+$Q(G;x)=\sum_{T\subseteq V}\sum_{R\subseteq T}(x-2)^{\nul((A+I_R)[T])}$, where $I_R$ is the diagonal matrix with ones
+on $R$ and $\nul$ is the nullity over $\F_2$~\cite{Morse}. It satisfies $Q(G;3)=3^n$, and $Q(G;4)=2^nN_0(G)$,
+that is, $2^n$ times the number of induced Eulerian subgraphs~\cite[Thm.~7]{Morse}. Since $N_0(G)\ge F(n)$, it is
+tempting to read \cref{thm:main} as an optimal lower bound for $Q(G;4)$. It is not one. The bound
+$Q(G;4)\ge2^{3n/2}$ that it gives is weaker than the trivial $Q(G;4)\ge3^n$ (keep only the term $v=0$ of
+\eqref{eq:Q4sum} below). The extremal configurations of \cref{thm:main} need $\ell\neq0$. The relevant statement
+for $\ell=0$ is the following.
+
+\begin{theorem}\label{thm:Q4-intro}
+For every graph $G$ and every $\ell$,
+\begin{equation}\label{eq:cutrank-intro}
+  N_\ell(G)=\sum_{T\subseteq V}2^{-\rho_G(T)}\,\bigl[\ell_T\in\im A[T,V\setminus T]\bigr],
+  \qquad \rho_G(T)=\rk_{\F_2}A[T,V\setminus T].
+\end{equation}
+Consequently $N_\ell(G)\le N_0(G)=2^{-n}Q(G;4)$ and $\sum_{\ell}N_\ell(G)=3^n$. Moreover
+\[
+  \min_{|V(G)|=n}Q(G;4)=(2+o(1))\,3^n ,
+\]
+whether or not isolated vertices are allowed. More precisely, every graph satisfies
+$Q(G;4)\ge2^n\sum_{k}\binom nk2^{-\min(k,n-k)}$, with equality if and only if every cut has full cut-rank. For every
+fixed $x\ge3$ we have $\min_{|V(G)|=n,\ \delta(G)\ge1}Q(G;x)=\Theta_x(3^n)$.
+\end{theorem}
+
+So, for fixed $G$, the minimum of $N_\ell(G)$ over $\ell$ is at least $F(n)\approx2^{n/2}$, the average is exactly
+$(3/2)^n$, and the maximum is $N_0(G)=Q(G;4)/2^n\ge(2-o(1))(3/2)^n$. The maximum is strict: if $\ell_v=1$, then
+$N_0(G)-N_\ell(G)\ge(3/2)^{\,n-1-\deg v}$ (\cref{prop:upper}). If $G$ has no isolated vertex, then
+$N_0(G)\le2^{n-1}+1$, that is, $Q(G;4)\le2^n(2^{n-1}+1)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,v/.style={circle,draw,inner sep=1.8pt},inS/.style={circle,draw,fill=orange!45,inner sep=1.8pt}]
+\node[inS,label=above:{$1$}] (a) at (0,0) {}; \node[inS,label=above:{$0$}] (b) at (1.2,0) {};
+\node[inS,label=above:{$1$}] (c) at (2.4,0) {}; \node[v] (d) at (3.6,0) {};
+\draw[very thick] (a)--(b)--(c); \draw (c)--(d);
+\node[align=center,font=\footnotesize] at (1.8,-0.8) {$S$ = filled vertices; labels = degree in $G[S]$ mod $2$,\\ which must equal $\ell(v)$};
+\node at (-0.6,0.6) {(a)};
+\begin{scope}[xshift=6.2cm]
+\node at (-0.6,0.6) {(b)};
+\foreach \i in {0,1,2}{\node[v] (u\i) at (\i*1.1,0) {}; \node[v] (w\i) at (\i*1.1,-1.0) {}; \draw (u\i)--(w\i);}
+\node[align=left,font=\footnotesize,anchor=west] at (3.0,-0.5) {$\ell\equiv1$: a vertex of $S$ needs\\ its partner, so $S$ is a union\\ of edges: $2^{n/2}=8$ sets};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) An $\ell$-admissible set on a path, with $\ell=(1,0,1,\ast)$. (b) A perfect matching on $n=6$ vertices has
+exactly $2^{n/2}$ sets with all induced degrees odd; \cref{thm:main} says no graph without isolated vertices has fewer
+admissible sets, for any prescription $\ell$.}\label{fig:parity}
+\end{figure}
+
+\subsection{What is missing}
+\begin{itemize}
+\item A polynomial-time test for extremality, and a non-recursive description of the extremal pairs (\cref{q:recognise}).
+\item For odd $n$, whether the known extremal graphs are the only ones (\cref{q:oddone}), and weighted versions of the bound (\cref{q:weighted}).
+\item The exact value of $\min Q(G;4)$, known only up to a factor $2+o(1)$.
+\end{itemize}
+
+\subsection{Related work}\label{sec:related}
+
+\emph{Prescribed parities.} Gallai's theorem (see~\cite{FK}) partitions the vertex set of any graph into two sets
+inducing subgraphs with all degrees even, or into one such set and one inducing all degrees odd. Caro's conjecture,
+that every graph without isolated vertices has an induced subgraph with all degrees odd on a linear number of
+vertices, was proved by Ferber and Krivelevich~\cite{FK} with the constant $10^{-4}$. Scott~\cite{Scott} studied
+partitions and covers by such sets. Ai, Guo, Gutin, Hao and Yeo~\cite{AGGHY} introduced the largest order
+$h_\ell(G)$ of an induced subgraph with degree parities prescribed by an arbitrary $\ell$, and the parameter
+$f_{\mathrm{oe}}(G)=\min_\ell h_\ell(G)$, and gave the first linear lower bound for it. In July 2026 Gutin, Hao
+and Zhou~\cite{GHZ} counted $\ell$-admissible sets. They proved a weighted counting identity: for $x\in(0,2)$ and $G$
+without isolated vertices, $M_{\ell,x}(G)=\sum_{S}x^{|S|}>x^{n/2}(4-x^2)^{n/4}$, and they deduced that some
+$\ell$-admissible set has more than $2n/21$ vertices. At $x=1$ their bound is $N_\ell(G)>3^{n/4}\approx2^{0.396n}$.
+\Cref{thm:main} replaces it with the optimal $F(n)\ge2^{n/2}$. The size bound was improved to $2n/11$ for every
+$\ell$ by Guo, Gutin, Hao, Shi, Zhang and Zhou~\cite{GGHSZZ}, and to $n/5$ for $\ell\equiv1$ by
+Zeng~\cite{Zeng}; neither paper counts admissible sets, nor does the follow-up of Liu~\cite{Liu} on the
+number of edges. We know of no earlier lower bound on the \emph{number} of admissible sets other
+than~\cite{GHZ} (literature checked up to December 2026).
+
+\emph{Within this project.} Paper I~\cite{MohI} reads the adjacency matrix over $\mathbb R$ instead of $\F_2$: it studies
+Ising ground states and Max-Cut on graphs whose smallest adjacency eigenvalue is close to $-2$. The two papers share the
+object, not the methods.
+
+\emph{Interlace polynomials.} Arratia, Bollob\'as and Sorkin~\cite{ABS} introduced the vertex-nullity interlace
+polynomial $q(G;x)$. They proved, among other things, that $q(G;1)\ge n$ when $G$ has no isolated vertices, with
+equality only for stars and $2K_2$~\cite[Prop.~50]{ABS}. The stars appear here too. Aigner and van der Holst
+defined the global polynomial $Q$, with the three-term recursion and the evaluations
+$Q(G;3)=3^n$, $Q(G;4)=2^n\cdot\#\{\text{induced Eulerian subgraphs}\}$; we use the survey of Morse~\cite{Morse}
+as our reference for these facts. Danielsen and Parker~\cite{DP} note that $Q(G;4)/2^n$ is invariant under local
+complementation, relate $Q(G;4)$ to the ``Clifford merit factor'' (CMF) of the associated graph state, give an
+upper bound on $Q(G;4)$ in terms of the minimum distance of the associated self-dual quantum code, and tabulate
+the exact range of $Q(G;4)/2^n$ for $n\le12$ (their Table~5; the minima $3,5,8,12,18,29,44,68,104$ for
+$n=2,\dots,10$ agree with \cref{tab:comp}, and they continue with $156$ and $234$ for $n=11,12$; the maxima in
+that table are $2^{n-1}+1$ for every $n\le12$, in agreement with \cref{prop:upper}). Parker showed
+that the expected value of $1/\mathrm{CMF}$ for a random graph state tends to $1$ (as reported
+in~\cite[\S6]{RJP}); by \cref{rem:cmf} this is the asymptotic form of \cref{thm:Q4}(c). The cut-rank function is
+Oum's~\cite{Oum,OumThesis}; it is invariant under local complementation. Under the dictionary between graphs and
+stabiliser states~\cite{HEB}, the reduced state of $|G\rangle$ on $T$ has purity $2^{-\rho_G(T)}$
+(\cite{HEB}, see also~\cite{FCYBC}), so \eqref{eq:cutrank-intro} at $\ell=0$ is the statement that $N_0(G)$ is
+the sum of the purities of all reduced states of $|G\rangle$; and the bound of \cref{thm:Q4}(a) is the graph-state
+case of the elementary bound $\operatorname{tr}\rho_T^2\ge2^{-\min(|T|,n-|T|)}$, whose equality case defines
+``absolutely maximally entangled'' states~\cite{Scott04,HGS}; for qubits these exist only for few $n$. Thus, for
+$\ell=0$, \cref{thm:Q4} is a direct translation of known facts, and we claim no priority for it: we only record
+the consequence $\min Q(G;4)=(2+o(1))3^n$, which we have not found stated. We have not found
+\eqref{eq:cutrank-intro} stated for general $\ell$.
+
+\emph{Complexity.} Bl\"aser and Hoffmann~\cite{BH} proved that evaluating the two-variable interlace polynomial is
+\#P-hard almost everywhere. We do not know the complexity of computing $N_\ell(G)$ exactly. The algorithms of
+\cref{thm:alg-intro} avoid that question: they never compute $N_\ell(G)$.
+
+\subsection*{Organisation} \Cref{sec:prelim} collects arithmetic facts about $F$. \Cref{sec:reductions} proves the
+reduction lemmas. \Cref{sec:proof} proves \cref{thm:main} and the equality characterisation. \Cref{sec:Q} treats the
+cut-rank identity and the interlace polynomial. \Cref{sec:patterns} covers patterns and local complementation,
+\cref{sec:alg} the algorithms, and \cref{sec:comp} the computations and open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We extend $F$ by the auxiliary value $F(1)=3/2$, which never counts anything.
+
+\begin{lemma}\label{lem:F}
+For all integers $a,b\ge0$ and $n\ge2$:
+\begin{enumerate}[label=(\roman*)]
+\item $F(a)F(b)\ge F(a+b)$, with equality if and only if $a$ or $b$ is even;
+\item $F(n)=2F(n-2)$;
+\item $F(n)\le\frac32F(n-1)$, with equality if and only if $n$ is odd;
+\item $\min_{0\le u\le b}(2^u+2^{b-u})=2F(b)$, attained exactly for $u\in\{\lfloor b/2\rfloor,\lceil b/2\rceil\}$;
+\item if $m\ne1$ and $k\ge1$, then $2^kF(m)>F(m+k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $F(m)=2^{m/2}\gamma_m$ with $\gamma_m=1$ for even $m$ and $\gamma_m=3/2^{3/2}$ for odd $m$ (this also holds for
+$m=1$). Then (i) says $\gamma_a\gamma_b\ge\gamma_{a+b}$. If one of $a,b$ is even this is an equality. If both are
+odd it reads $9/8>1$. (ii) is immediate. (iii): $F(n)/F(n-1)=\sqrt2\,\gamma_n/\gamma_{n-1}$ equals $3/2$ for odd $n$
+and $4/3$ for even $n$. (iv): the function $u\mapsto2^u+2^{b-u}$ is strictly convex and symmetric about $b/2$; its
+value at $u=\lfloor b/2\rfloor$ is $2\cdot2^{b/2}$ for even $b$ and $3\cdot2^{(b-1)/2}=2F(b)$ for odd $b$ (for
+$b=1$: $3=2F(1)$). (v): if $m=0$, then $F(k)<2^k$ for $k\ge1$. If $m\ge2$, (iii) gives
+$F(m+k)\le(3/2)^kF(m)<2^kF(m)$.
+\end{proof}
+
+\begin{lemma}\label{lem:isolated}
+Let $I$ be the set of isolated vertices of $G$ and $I_0=\{v\in I:\ell_v=0\}$. Then
+$N_\ell(G)=2^{|I_0|}N_\ell(G-I)$, where $\ell$ is restricted to $V\setminus I$. In particular, if $G-I$ has $m$
+vertices, then $N_\ell(G)\ge2^{|I_0|}F(m)$, and this is tight.
+\end{lemma}
+
+\begin{proof}
+For $v\in I$ the equation \eqref{eq:system} at $v$ reads $x_v\ell_v=0$, and $x_v$ appears in no other equation.
+\end{proof}
+
+\section{Three branches and a pair step}\label{sec:reductions}
+
+Throughout, $y=Ax+\ell$, so that \eqref{eq:system} says $x_vy_v=0$ for every $v$. At a vertex $i$ the pair
+$(x_i,y_i)$ of a solution lies in $\{00,01,10\}$. Consider the three conditions
+\[
+  X:\ x_i=0,\qquad Y:\ y_i=0,\qquad D:\ x_i+y_i=1 .
+\]
+Each of $00,01,10$ satisfies exactly two of them and $11$ satisfies none. Hence, writing $\cS_\ell^{C}(G)$ for the
+solutions satisfying condition $C$,
+\begin{equation}\label{eq:twoN}
+  2N_\ell(G)=|\cS^X_\ell(G)|+|\cS^Y_\ell(G)|+|\cS^D_\ell(G)|.
+\end{equation}
+For $u\in\F_2^V$ and $W\subseteq V$ write $u_W$ for the restriction. Let $a=\one_{N(i)}$.
+
+\begin{lemma}[three branches]\label{lem:three}
+Let $i$ be a non-isolated vertex of $G$ and $j\in N(i)$. Put $R=V\setminus\{i\}$ and $R'=V\setminus\{i,j\}$.
+\begin{enumerate}[label=(\alph*)]
+\item ($X$) $x\mapsto x_R$ is a bijection from $\cS^X_\ell(G)$ onto $\cS_{\ell_R}(G-i)$.
+\item ($D$) Let $G_D=G*i-i$, where $G*i$ is obtained by complementing the edges inside $N(i)$, and let
+$\ell_D=(\ell+\ell_i a)_R$. Then $x\mapsto x_R$ is a bijection from $\cS^D_\ell(G)$ onto $\cS_{\ell_D}(G_D)$. The
+inverse sets $x_i=1+\ell_i+a^\top x_R$.
+\item ($Y$) Let $a'=\one_{N(i)\setminus\{j\}}$ and $b'=\one_{N(j)\setminus\{i\}}$, both supported on $R'$. Let $G_Y$
+be the graph on $R=\{j\}\cup R'$ in which $j$ is adjacent to exactly $N(i)\setminus\{j\}$, and $k,m\in R'$ are
+adjacent iff $A_{km}+a'_kb'_m+b'_ka'_m=1$. Put $\ell_Y(j)=\ell_i$ and
+$\ell_Y(k)=\ell_k+a'_k\ell_j+b'_k\ell_i$ for $k\in R'$. Then
+$x\mapsto(y_j,x_{R'})$ is a bijection from $\cS^Y_\ell(G)$ onto $\cS_{\ell_Y}(G_Y)$. The inverse sets
+$x_j=\ell_i+a'^\top x_{R'}$ and $x_i=u+\ell_j+b'^\top x_{R'}$, where $u$ is the coordinate at $j$.
+\end{enumerate}
+In particular
+$2N_\ell(G)=N_{\ell_R}(G-i)+N_{\ell_D}(G_D)+N_{\ell_Y}(G_Y)$. Up to renaming $j$ as $i$, $G_Y$ is the pivot
+$G^{ij}$ with $i$ deleted, and all three inverse maps are affine and injective on $\F_2^{R}$.
+\end{lemma}
+
+\begin{proof}
+On each branch the equation at $i$ holds automatically: on $X$ and $Y$ one factor vanishes, and on $D$ exactly one
+of $x_i,y_i$ is $1$. We must rewrite the equations at the other vertices.
+
+(a) With $x_i=0$, $(Ax)_k=(A_{RR}x_R)_k$ for $k\in R$.
+
+(b) On $D$, $x_i=1+y_i=1+\ell_i+a^\top x_R$. For $k\in R$,
+$(Ax)_k=(A_{RR}x_R)_k+a_kx_i=(A_{RR}x_R)_k+a_k(1+\ell_i)+a_k\sum_{m\in R}a_mx_m$. Multiplying by $x_k$ and using
+$x_k^2=x_k$ gives $x_ka_k\sum_ma_mx_m=x_k\bigl(a_k\sum_{m\ne k}a_mx_m+a_k\bigr)$. Hence
+\[x_k\bigl((Ax)_k+\ell_k\bigr)=x_k\Bigl(\bigl((A_{RR}+aa^\top+\operatorname{diag}a)x\bigr)_k+\ell_k+a_k\ell_i\Bigr).\]
+The matrix $A_{RR}+aa^\top+\operatorname{diag}(a)$ has zero diagonal and is the adjacency matrix of $G*i-i$.
+Conversely, for any $x_R\in\cS_{\ell_D}(G_D)$ the vector with $x_i=1+\ell_i+a^\top x_R$ lies in $\cS^D_\ell(G)$.
+
+(c) On $Y$, $a^\top x_R=\ell_i$, that is, $x_j=\ell_i+a'^\top x_{R'}$. Let $u:=y_j=x_i+b'^\top x_{R'}+\ell_j$; then
+$x_i=u+\ell_j+b'^\top x_{R'}$. The map $x\mapsto(u,x_{R'})$ is a bijection from $\{x:y_i=0\}$ onto $\F_2^{R}$,
+with the stated inverse. The equation at $j$ is $x_jy_j=0$, that is,
+$u\cdot(a'^\top x_{R'}+\ell_i)=0$: this is the equation of $G_Y$ at $j$, because $j$ has neighbourhood
+$\supp a'$ and label $\ell_i$ in $G_Y$. For $k\in R'$, with $A_{ki}=a'_k$ and $A_{kj}=b'_k$,
+\[
+  (Ax)_k=(A_{R'R'}x_{R'})_k+a'_k\bigl(u+\ell_j+b'^\top x_{R'}\bigr)+b'_k\bigl(\ell_i+a'^\top x_{R'}\bigr).
+\]
+After multiplication by $x_k$ the diagonal contributions $a'_kb'_kx_k$ of the two products cancel. What remains is
+$x_k$ times the $k$-th entry of
+$(A_{R'R'}+a'b'^\top+b'a'^\top)x_{R'}+a'_ku+a'_k\ell_j+b'_k\ell_i$. Adding $\ell_k$, this is the equation of $G_Y$
+at $k$. Finally $y_i=a'^\top x_{R'}+x_j+\ell_i=0$ holds for every preimage, so the inverse maps
+$\cS_{\ell_Y}(G_Y)$ into $\cS^Y_\ell(G)$.
+
+The pivot $G^{ij}$ toggles the adjacency between vertices of $R'$ lying in different classes among
+$N(i)\setminus N[j]$, $N(j)\setminus N[i]$ and $N(i)\cap N(j)$, and then exchanges the names of $i$ and $j$. The
+indicator of ``different classes'' is $a'_kb'_m+b'_ka'_m$. In $G^{ij}$ the vertex named $j$ has the former
+neighbourhood of $i$ with $j$ replaced by $i$; after deleting $i$ it is adjacent to exactly $N(i)\setminus\{j\}$.
+\end{proof}
+
+\begin{lemma}[new isolated vertices]\label{lem:newiso}
+Let $G$ have no isolated vertex, and let $i,j$ be as in \cref{lem:three}.
+\begin{enumerate}[label=(\alph*)]
+\item The isolated vertices of $G-i$ are the leaves $k$ with $N(k)=\{i\}$; their labels are $\ell_k$.
+\item The isolated vertices of $G_D$ are the true twins of $i$, that is, the $k$ with $N[k]=N[i]$; their labels are
+$\ell_k+\ell_i$.
+\item The isolated vertices of $G_Y$ are $j$ if $N(i)=\{j\}$, with label $\ell_i$, and the false twins of $i$, that
+is, the $k\notin N(i)$ with $N(k)=N(i)$; their labels are $\ell_k+\ell_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is clear. (b) In $G*i$ a vertex $k\notin N[i]$ keeps its neighbourhood, which is non-empty and does not
+contain $i$. A vertex $k\in N(i)$ gets the neighbourhood $N(k)\,\triangle\,(N(i)\setminus\{k\})$, so it is isolated
+after deleting $i$ iff $N(k)\setminus\{i\}=N(i)\setminus\{k\}$, that is, $N[k]=N[i]$. Its label is
+$\ell_k+a_k\ell_i=\ell_k+\ell_i$. (c) The vertex $j$ of $G_Y$ has neighbourhood $N(i)\setminus\{j\}$. A vertex
+$k\in R'$ with $a'_k=1$ is adjacent to $j$. If $a'_k=0$, the row of $k$ in $G_Y$ is
+$A_{k,R'}+b'_ka'^\top$. If moreover $b'_k=0$, then $k$ is not adjacent to $i$ or $j$, so $A_{k,R'}\ne0$ and $k$ is
+not isolated. If $b'_k=1$, then $k$ is isolated iff $N(k)\cap R'=N(i)\cap R'$. Since $k\sim j$ and $k\not\sim i$,
+this means $N(k)=N(i)$. The label is $\ell_k+a'_k\ell_j+b'_k\ell_i=\ell_k+\ell_i$.
+\end{proof}
+
+\begin{definition}\label{def:reducible}
+A \emph{reducible pair} of $(G,\ell)$ is an ordered pair $(i,j)$ of distinct vertices such that either
+(leaf type) $N(i)=\{j\}$ and $\ell_i=1$, or (twin type) $N(i)\setminus\{j\}=N(j)\setminus\{i\}$ and
+$\ell_i\neq\ell_j$.
+\end{definition}
+
+\begin{corollary}\label{cor:free}
+If $G$ has no isolated vertex and $(G,\ell)$ has no reducible pair, then for every choice of $i$ and $j$ all isolated
+vertices of $G-i$, $G_D$ and $G_Y$ have label $0$.
+\end{corollary}
+
+\begin{proof}
+In \cref{lem:newiso}, a label-$1$ isolated vertex arises in the following cases. In (a) it is a leaf $k$ with
+$\ell_k=1$, and then $(k,i)$ is a reducible pair. In (b) or (c) it is a twin $k$ of $i$ with $\ell_k\ne\ell_i$, and
+then $(i,k)$ is reducible. In (c) it can also be $j$ when $N(i)=\{j\}$ and $\ell_i=1$, and then $(i,j)$ is
+reducible.
+\end{proof}
+
+\begin{lemma}[pair step]\label{lem:pair}
+Let $(i,j)$ be a reducible pair, $R=V\setminus\{i,j\}$, and let $c\in\F_2^R$ be the indicator of
+$N(j)\setminus\{i\}$ (leaf type) or of $N(i)\setminus\{j\}$ (twin type). Then
+\[
+  N_\ell(G)=N_{\ell_R}(G[R])+N_{\ell_R+c}(G[R]).
+\]
+The first term counts the solutions with $x_i=x_j=0$, by restriction. The second counts the solutions with $x_j=1$
+(leaf type), respectively $x_i+x_j=1$ (twin type), by restriction, and the inverse map is affine. If $G$ has no
+isolated vertex, every isolated vertex $k$ of $G[R]$ has $c_k=1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Leaf type.} If $x_j=0$, the equation at $i$ forces $x_i=0$, since $i$ would have degree $0\ne\ell_i$. The
+remaining equations are those of $(G[R],\ell_R)$. If $x_j=1$, the equation at $i$ holds for both values of $x_i$
+($i$ has degree $1=\ell_i$). The equation at $j$ forces $x_i=\ell_j+c^\top x_R$. For $k\in R$, $(Ax)_k$ equals
+$(A_{RR}x_R)_k+c_k$, since $i$ has no neighbour in $R$. So the remaining equations are those of
+$(G[R],\ell_R+c)$.
+
+\emph{Twin type.} Let $\varepsilon=A_{ij}$. If $x_i=x_j=1$, both $i$ and $j$ have degree $c^\top x_R+\varepsilon$,
+which cannot match the two different labels. If $x_i=x_j=0$ we get $(G[R],\ell_R)$. If exactly one of $x_i,x_j$ is
+$1$, the active vertex has degree $c^\top x_R$. Exactly one of $i,j$ has a label equal to $c^\top x_R$, so $x_R$
+determines which of them is active. For $k\in R$, $(Ax)_k=(A_{RR}x_R)_k+c_k(x_i+x_j)=(A_{RR}x_R)_k+c_k$.
+
+Finally, an isolated vertex $k$ of $G[R]$ is adjacent in $G$ to $i$ or $j$. In the leaf type, $k$ is not adjacent to
+$i$ (as $N(i)=\{j\}$), so $k\in N(j)$ and $c_k=1$. In the twin type, $k$ is adjacent to both, hence $c_k=1$.
+\end{proof}
+
+\section{Proof of the main bound and the equality cases}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+We use induction on $n$; the case $n=0$ is $N=1=F(0)$, and there is no graph on one vertex without isolated
+vertices. Let $n\ge2$ and let $G$ have no isolated vertex.
+
+\emph{Case 1: $(G,\ell)$ has a reducible pair $(i,j)$.} Use \cref{lem:pair}. Let $I$ be the set of isolated vertices
+of $G[R]$, $b=|I|$, $R'=R\setminus I$ and $c'=|R'|=n-2-b$; then $c'\ne1$. Since $c_k=1$ on $I$, the labels on $I$
+in the two terms are complementary. If $u$ vertices of $I$ have label $0$ in the first term, then $b-u$ do in the
+second. By \cref{lem:isolated} and induction,
+\begin{equation}\label{eq:case1}
+\begin{split}
+  N_\ell(G)&=2^uN_{\ell_{R'}}(G[R'])+2^{b-u}N_{\ell_{R'}+c_{R'}}(G[R'])\\
+  &\ge(2^u+2^{b-u})F(c')\ \ge\ 2F(b)F(c')\ \ge\ 2F(n-2)=F(n),
+\end{split}
+\end{equation}
+by \cref{lem:F}(iv), (i) and (ii).
+
+\emph{Case 2: no reducible pair.} Choose any non-isolated $i$ and $j\in N(i)$ and apply \cref{lem:three}. By
+\cref{cor:free}, each of the three graphs on $n-1$ vertices has only label-$0$ isolated vertices, say $k$ of them,
+and $n-1-k\ne1$ non-isolated ones. By \cref{lem:isolated}, induction and \cref{lem:F}(v), each term is at least
+$2^kF(n-1-k)\ge F(n-1)$. (For $n=2$, each branch is a single label-$0$ vertex with $2>F(1)$ solutions.) Hence
+$2N_\ell(G)\ge3F(n-1)$ and $N_\ell(G)\ge\frac32F(n-1)\ge F(n)$ by \cref{lem:F}(iii).
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:odd}]
+The first sentence is \cref{thm:main} with $\ell\equiv1$, and \cref{thm:main}(b) shows tightness. For $0<\beta\le1/2$
+we have $\sum_{j\le\beta n}\binom nj\le2^{H(\beta)n}$. If $\alpha<\alpha_0$, the sets of size less than $\alpha n$
+number at most $2^{H(\alpha)n}$, and $2^{H(\alpha)n}=o(2^{n/2})$. For $k=\lceil\alpha_0n\rceil$ we have
+$(k-1)/n<\alpha_0$, so fewer than $2^{n/2}\le F(n)$ sets have size less than $k$.
+\end{proof}
+
+\begin{theorem}[equality]\label{thm:equality}
+Let $G$ have $n\ge2$ vertices and no isolated vertex.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose $(G,\ell)$ has a reducible pair $(i,j)$, and define $R,c,I,b,u,R',c'$ as in Case~1. Then
+$N_\ell(G)=F(n)$ if and only if (1) $b$ or $c'$ is even, (2) $u\in\{\lfloor b/2\rfloor,\lceil b/2\rceil\}$, and (3)
+both $(G[R'],\ell_{R'})$ and $(G[R'],\ell_{R'}+c_{R'})$ are extremal. Here a pair on $0$ vertices counts as
+extremal.
+\item Suppose $(G,\ell)$ has no reducible pair. Then $N_\ell(G)=F(n)$ if and only if $n$ is odd and, for some
+(equivalently, for every) non-isolated $i$ and $j\in N(i)$, the three graphs $G-i$, $G_D$, $G_Y$ of
+\cref{lem:three} have no isolated vertices and, with their labels, are extremal.
+\end{enumerate}
+In particular, for even $n$, $(G,\ell)$ is extremal iff it has a reducible pair, with $b$ even, $u=b/2$, and both
+pairs in (3) extremal. The conditions in (a) then hold for every reducible pair.
+\end{theorem}
+
+\begin{proof}
+(a) The identity in \eqref{eq:case1} holds for every reducible pair. Equality throughout \eqref{eq:case1} holds iff
+both counts equal $F(c')$, $2^u+2^{b-u}=2F(b)$, and $F(b)F(c')=F(b+c')$. These are (3), (2) and, by
+\cref{lem:F}(i), (1). If the conditions hold for one reducible pair, then $N_\ell(G)=F(n)$, and the chain for any
+other reducible pair is then tight as well.
+
+(b) With no reducible pair, $2N_\ell(G)$ is the sum of three terms, each at least $F(n-1)$. If one of the three
+graphs has $k\ge1$ isolated vertices, its term is at least $2^kF(n-1-k)>F(n-1)$ by \cref{lem:F}(v). So
+$N_\ell(G)=F(n)$ forces $F(n)\ge\frac32F(n-1)$, hence $n$ odd by \cref{lem:F}(iii). It also forces every term to
+equal $F(n-1)$, with no new isolated vertices. Conversely, if $n$ is odd and the three terms equal $F(n-1)$, then
+$N_\ell(G)=\frac32F(n-1)=F(n)$. Since $N_\ell(G)$ does not depend on the choice of $i$ and $j$, ``some'' and
+``every'' are equivalent.
+
+For even $n$ only (a) applies. There $b+c'=n-2$ is even, so (1) says that $b$ is even, and then (2) says $u=b/2$.
+\end{proof}
+
+\begin{corollary}\label{cor:union}
+If $G=G_1\sqcup G_2$ with $|V(G_t)|=n_t\ge2$ and no isolated vertices, then $(G,\ell)$ is extremal iff both
+$(G_t,\ell|_{G_t})$ are extremal and $n_1$ or $n_2$ is even.
+\end{corollary}
+
+\begin{proof}
+$N_\ell(G)=N_{\ell_1}(G_1)N_{\ell_2}(G_2)\ge F(n_1)F(n_2)\ge F(n)$, and \cref{lem:F}(i) gives the equality condition.
+\end{proof}
+
+\begin{remark}\label{rem:eq-examples}
+The extremal pairs are numerous; \cref{tab:comp} lists them for $n\le9$. For instance, for $n=4$ all seven graphs
+without isolated vertices admit an extremal $\ell$. For $n=6$ the $35$ graphs that do include $K_{1,5}$, its local complement $K_6$, the graph $3K_2$, and many
+connected graphs that are neither stars nor complete. (By \cref{cor:lcspec} the set of graphs admitting an extremal
+prescription is closed under local complementation.) \Cref{thm:equality} yields a recognition algorithm whose running time is
+$2^{n/2}n^{O(1)}$, because of the two subproblems in (a)(3). We do not know a polynomial one in general
+(\cref{q:recognise}); for $\ell\equiv1$ and even $n$, \cref{thm:corona} gives one.
+\end{remark}
+
+\subsection*{Induced subgraphs with all degrees odd}
+
+For $\ell\equiv1$ the recursion of \cref{thm:equality} can be solved when $n$ is even. A graph $G$ is a
+\emph{corona} if $V(G)=C\sqcup L$ and there is a bijection $\lambda\colon C\to L$ with $N_G(\lambda(u))=\{u\}$
+for every $u\in C$. We call $C$ a \emph{core}; $G$ is then $H\circ K_1$ with $H=G[C]$. A corona has no isolated
+vertex and an even number of vertices. The core is unique up to exchanging the two ends of components
+isomorphic to $K_2$. The graph on $0$ vertices is a corona.
+
+\begin{lemma}\label{lem:coronacount}
+Let $G$ be a corona with core $C$ and bijection $\lambda$, let $\ell\in\F_2^V$, and put
+$Z=\{u\in C:\ell_{\lambda(u)}=0\}$. Then
+\[
+  N_\ell(G)=\sum_{U\subseteq C}2^{|Z\setminus U|}\,
+  \bigl[\deg_{G[U]}(u)\equiv\ell_u\ \text{for every }u\in U\cap Z\bigr].
+\]
+Consequently $N_\ell(G)\ge2^{|C|}=F(|V|)$, with equality if and only if every $z\in Z$ has $\ell_z=1$ and no
+neighbour in $C$.
+\end{lemma}
+
+\begin{proof}
+Let $S\subseteq V$, $U=S\cap C$, and $t_u=[\lambda(u)\in S]$ for $u\in C$. The vertex $\lambda(u)$, if it lies in
+$S$, has degree $[u\in U]$ in $G[S]$, and a vertex $u\in U$ has degree $\deg_{G[U]}(u)+t_u$. So $S$ is
+$\ell$-admissible if and only if: (1) for $u\notin U$, $t_u=1$ only if $\ell_{\lambda(u)}=0$, that is, only if
+$u\in Z$; (2) for $u\in U$, $t_u=\ell_u+\deg_{G[U]}(u)$, and $t_u=1$ only if $\ell_{\lambda(u)}=1$, that is, only
+if $u\notin Z$. For a fixed $U$, (1) leaves $2^{|Z\setminus U|}$ choices for $(t_u)_{u\notin U}$. Condition (2)
+determines $(t_u)_{u\in U}$, and it can be met if and only if $\ell_u+\deg_{G[U]}(u)=0$ for every $u\in U\cap Z$.
+This is the formula.
+
+The sets $U$ with $U\cap Z=\emptyset$ contribute $2^{|Z|}\cdot2^{|C|-|Z|}=2^{|C|}$, so $N_\ell(G)\ge2^{|C|}$,
+with equality if and only if the bracket vanishes for every $U$ that meets $Z$. If equality holds and $z\in Z$,
+then $U=\{z\}$ gives $\ell_z\ne0$, so $\ell_z=1$. If moreover $z$ had a neighbour $w\in C$, the bracket for
+$U=\{z,w\}$ would be $1$: the vertex $z$ has degree $1=\ell_z$ in $G[U]$, and if $w\in Z$ the same holds for $w$.
+Conversely, if every $z\in Z$ has $\ell_z=1$ and no neighbour in $C$, then for every $U$ meeting $Z$ a vertex
+$z\in U\cap Z$ has degree $0\ne\ell_z$ in $G[U]$, and the bracket vanishes.
+\end{proof}
+
+\begin{theorem}[odd subgraphs, equality]\label{thm:corona}
+Let $G$ be a graph on an even number $n$ of vertices, without isolated vertices. Then $N_{\one}(G)=2^{n/2}$
+(for the all-ones prescription $\one$) if and only if $G$ is a corona.
+\end{theorem}
+
+\begin{proof}
+If $G$ is a corona, then $Z=\emptyset$ in \cref{lem:coronacount} for $\ell=\one$, and $N_{\one}(G)=2^{|C|}=2^{n/2}$.
+
+Conversely, let $N_{\one}(G)=2^{n/2}$; we use induction on $n$, the case $n=0$ being trivial. By
+\cref{thm:equality}, $(G,\one)$ has a reducible pair $(i,j)$. It is of leaf type, since all labels are equal:
+$N(i)=\{j\}$. In the notation of Case~1, the first term of \cref{lem:pair} carries the labels $\one_R$, so no
+isolated vertex of $G[R]$ has label $0$ there: $u=0$. By \cref{thm:equality}, $b$ is even and $u=b/2$, hence
+$b=0$. So $G'=G[R]$, where $R=V\setminus\{i,j\}$, has no isolated vertex, and both $(G',\one)$ and
+$(G',\one+c)$ are extremal, where $c$ is the indicator of $N(j)\setminus\{i\}$. By induction $G'$ is a corona,
+with core $C$ and bijection $\lambda$. Apply \cref{lem:coronacount} to $(G',\one+c)$. Here
+$Z=\{u\in C:\lambda(u)\in N(j)\}$, and extremality says that every $z\in Z$ has label $1$, that is,
+$z\notin N(j)$, and has no neighbour in $C$. Such a $z$ satisfies $N_G(z)=\{\lambda(z)\}$: its neighbours in
+$G'$ lie in $C\cup\{\lambda(z)\}$, and it is adjacent neither to $j$ nor to $i$. Now put
+\[
+  C^*=(C\setminus Z)\cup\lambda(Z)\cup\{j\},\qquad \lambda^*(j)=i,\quad \lambda^*(\lambda(z))=z\ (z\in Z),\quad
+  \lambda^*(u)=\lambda(u)\ (u\in C\setminus Z).
+\]
+Then $\lambda^*$ is a bijection from $C^*$ onto $V\setminus C^*$, and $N_G(\lambda^*(w))=\{w\}$ for every
+$w\in C^*$: for $w=j$ because $N(i)=\{j\}$; for $w=\lambda(z)$ by the above; and for $w=u\in C\setminus Z$
+because $N_{G'}(\lambda(u))=\{u\}$, $\lambda(u)\notin N(j)$ (as $u\notin Z$) and $\lambda(u)\notin N(i)$. Hence
+$G$ is a corona with core $C^*$.
+\end{proof}
+
+For odd $n$ the picture is less clean.
+
+\begin{proposition}\label{prop:oddfamily}
+Let $G$ be a graph on an odd number $n\ge3$ of vertices. Suppose that for some vertex $w$ the graph $G-w$ is a
+corona with a core $C$ such that $\emptyset\ne N(w)\subseteq C$. Then $N_{\one}(G)=F(n)$. The same holds for the
+disjoint union of $C_5$ and a corona.
+\end{proposition}
+
+\begin{proof}
+The admissible sets avoiding $w$ are those of $(G-w,\one)$; there are $2^{|C|}$ of them by
+\cref{lem:coronacount}. Let $S\ni w$, $U=S\cap C$ and $t_u=[\lambda(u)\in S]$. As in the proof of
+\cref{lem:coronacount}, $S$ is admissible if and only if $t_u=0$ for $u\notin U$,
+$t_u=1+\deg_{G[U]}(u)+[u\in N(w)]$ for $u\in U$, and $|U\cap N(w)|$ is odd (the condition at $w$). Since
+$N(w)\ne\emptyset$, exactly $2^{|C|-1}$ sets $U$ qualify. So $N_{\one}(G)=3\cdot2^{|C|-1}=F(n)$, as $n=2|C|+1$.
+For the last sentence, $N_{\one}(C_5)=6=F(5)$ (the empty set and the five edges), and \cref{cor:union} applies.
+\end{proof}
+
+With $|N(w)|=1$ this family contains the coronas in which one core vertex gets a second pendant vertex, for
+instance $P_3$ and the graph of \cref{thm:main}(b). For $n\le7$ an exhaustive search over all labelled graphs
+shows that \cref{prop:oddfamily} lists \emph{all} graphs with $N_{\one}(G)=F(n)$: the family of the first
+sentence, together with $C_5$ ($n=5$) and $C_5\sqcup K_2$ ($n=7$). We do not know whether this persists
+(\cref{q:oddone}).
+
+\section{The cut-rank identity and the interlace polynomial}\label{sec:Q}
+
+For $T\subseteq V$ let $\rho_G(T)=\rk_{\F_2}A[T,V\setminus T]$ be the cut-rank. For $\beta\in\F_2^V$ let
+$w(\beta)=|\supp\beta\cup\supp A\beta|$.
+
+\begin{proposition}\label{prop:cutrank}
+For every graph $G$ and $\ell\in\F_2^V$,
+\begin{align}
+ N_\ell(G)&=2^{-n}\sum_{\beta\in\F_2^V}(-1)^{\beta\cdot\ell}\,3^{\,n-w(\beta)}\label{eq:walsh}\\
+          &=\sum_{T\subseteq V}2^{-\rho_G(T)}\bigl[\ell_T\in\im A[T,V\setminus T]\bigr].\label{eq:cutrank}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For $p,q\in\F_2$ we have $[pq=0]=\frac14\bigl(3+(-1)^p+(-1)^q-(-1)^{p+q}\bigr)$. Put $\omega(0,0)=3$,
+$\omega(1,0)=\omega(0,1)=1$, $\omega(1,1)=-1$. Then
+\[
+ N_\ell(G)=\sum_x\prod_v[x_v((Ax)_v+\ell_v)=0]
+ =4^{-n}\sum_{\alpha,\beta}\prod_v\omega(\alpha_v,\beta_v)\,(-1)^{\beta\cdot\ell}\sum_x(-1)^{\alpha\cdot x+\beta\cdot Ax}.
+\]
+As $A$ is symmetric, $\beta\cdot Ax=(A\beta)\cdot x$, and the inner sum is $2^n[\alpha=A\beta]$. The number of $v$
+with $\beta_v=(A\beta)_v=1$ is $\beta^\top A\beta\equiv0\pmod 2$, because $A$ is symmetric with zero diagonal. So
+$\prod_v\omega((A\beta)_v,\beta_v)=3^{n-w(\beta)}$, which gives \eqref{eq:walsh}. Next,
+$2^{-n}3^{n-w}=\sum_{T\supseteq W}2^{-|T|}$ for any $W$ with $|W|=w$, since the right side is
+$2^{-w}(3/2)^{n-w}$. Taking $W=\supp\beta\cup\supp A\beta$ and exchanging the sums,
+\[
+ N_\ell(G)=\sum_T2^{-|T|}\sum_{\beta\in K_T}(-1)^{\beta\cdot\ell},\qquad
+ K_T=\{\beta:\supp\beta\subseteq T,\ (A\beta)_{V\setminus T}=0\}\cong\ker A[V\setminus T,T].
+\]
+$K_T$ has dimension $|T|-\rho_G(T)$. The character sum is $|K_T|$ if $\ell_T\perp K_T$ and $0$ otherwise. Finally
+$K_T^\perp$ is the row space of $A[V\setminus T,T]$, which is the column space of $A[T,V\setminus T]$.
+\end{proof}
+
+Gutin, Hao and Zhou~\cite{GHZ} proved a different identity, without signs. At weight $x=1$ it reads
+$N_\ell(G)=2^{-n}\sum_{R\subseteq V}3^{z_\ell(R)}$, where $z_\ell(R)$ is the number of $u\notin R$ with
+$|N(u)\cap R|\equiv\ell_u$ (we checked it numerically for $n\le5$). Expanding $3^{z}=\sum2^{|T|}$ over subsets $T$
+of the vertices counted by $z_\ell(R)$ and summing over $R$ gives \eqref{eq:cutrank} as well. The proof above is
+self-contained.
+
+\begin{corollary}\label{cor:max}
+For every $G$: (i) $N_\ell(G)\le N_0(G)$ for all $\ell$; (ii) $\sum_{\ell}N_\ell(G)=3^n$; (iii)
+$Q(G;4)=2^nN_0(G)$, and in fact
+\begin{equation}\label{eq:Q4sum}
+  Q(G;4)=\sum_{v\in\F_2^V}3^{\,n-w(v)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+(i) holds because every term of \eqref{eq:cutrank} is non-negative and they are all present for $\ell=0$. (ii)
+holds because a set $S$ is admissible for exactly $2^{n-|S|}$ prescriptions. (iii) $Q(G;4)$ counts the triples
+$(T,R,v)$ with $R\subseteq T$, $v\in\F_2^V$ supported in $T$ and $(A+I_R)[T]\,v_T=0$. For $u\in\supp v$ the
+condition reads $[u\in R]=(Av)_u$, which determines $R\cap\supp v$. For $u\in T\setminus\supp v$ it reads
+$(Av)_u=0$, and $u$ may or may not lie in $R$. So a vertex $u\notin\supp v$ contributes $1+2[(Av)_u=0]$, and
+$Q(G;4)=\sum_v3^{n-w(v)}$. This is $2^nN_0(G)$ by \eqref{eq:walsh}.
+\end{proof}
+
+Applied to a looped graph, the closed formula for $Q$ does not depend on the loops, because $R$ runs over all
+subsets of $T$. Thus $N_\ell(G)$ for $\ell\neq0$, the number of induced subgraphs of the looped graph (loops at
+$\ell$, each counted once in the degree) with all degrees even, is \emph{not} an evaluation of $Q$. By
+\cref{cor:max}(i) it is at most $Q(G;4)/2^n$.
+
+The identity \eqref{eq:cutrank} also gives the upper end of the range of $N_\ell$, and makes \cref{cor:max}(i)
+quantitative.
+
+\begin{lemma}\label{lem:rankone}
+Let $G$ be a connected graph on $n\ge2$ vertices. Then $\rho_G(T)=1$ for every $T$ with
+$\emptyset\ne T\ne V$ if and only if $G$ is a complete graph or a star.
+\end{lemma}
+
+\begin{proof}
+A matrix over $\F_2$ has rank at most one iff its non-zero rows are all equal. For $K_n$ every
+$A[T,V\setminus T]$ is the all-ones matrix. For a star with centre $c$, the matrix $A[T,V\setminus T]$ has a
+single non-zero row (if $c\in T$) or a single non-zero column (if $c\notin T$). This proves ``if''.
+
+For ``only if'' we may assume $n\ge3$. Applying the hypothesis to $T=\{u,v\}$ gives, for all distinct $u,v$:
+\begin{equation}\label{eq:twins}
+  \text{if } N(u)\setminus\{v\}\ne\emptyset\ne N(v)\setminus\{u\},\ \text{then } N(u)\setminus\{v\}=N(v)\setminus\{u\}.
+\end{equation}
+Suppose first that $G$ has a vertex $u$ of degree one, with neighbour $c$. Let $v\notin\{u,c\}$. Then
+$N(u)\setminus\{v\}=\{c\}$, and $N(v)\setminus\{u\}=N(v)$ is non-empty because $G$ is connected. By
+\eqref{eq:twins}, $N(v)=\{c\}$. So $G$ is the star with centre $c$. Suppose now that all degrees are at least two.
+Then the hypothesis of \eqref{eq:twins} always holds. Fix an edge $uw$. For $v\notin\{u,w\}$ we get
+$w\in N(u)\setminus\{v\}=N(v)\setminus\{u\}$, so $v\sim w$, and then
+$u\in N(w)\setminus\{v\}=N(v)\setminus\{w\}$, so $v\sim u$. For distinct $v,v'\notin\{u,w\}$ we get
+$v\in N(u)\setminus\{v'\}=N(v')\setminus\{u\}$, so $v\sim v'$. Hence $G$ is complete.
+\end{proof}
+
+\begin{proposition}[upper bounds]\label{prop:upper}
+\begin{enumerate}[label=(\alph*)]
+\item For every graph $G$, every $\ell$ and every vertex $v$ with $\ell_v=1$,
+\[
+  N_0(G)-N_\ell(G)\ \ge\ (3/2)^{\,n-1-\deg v}.
+\]
+In particular $N_\ell(G)<N_0(G)$ for every $\ell\ne0$.
+\item Let $G$ have $n\ge2$ vertices and no isolated vertex. Then $N_0(G)\le2^{n-1}+1$, with equality if and only
+if $G$ is $K_n$, the star $K_{1,n-1}$, or $2K_2$.
+\item Let $G$ have $n\ge2$ vertices and no isolated vertex, and let $\ell\ne0$. Then $N_\ell(G)\le2^{n-1}$, with
+equality if and only if $n=2$, or $G=K_n$ and $\ell\equiv1$, or $G$ is a star and $\ell$ is the indicator of its
+centre.
+\end{enumerate}
+In particular $F(n)\le N_\ell(G)\le2^{n-1}+1$ for every graph without isolated vertices and every $\ell$, and both
+bounds are attained for every $n\ge2$.
+\end{proposition}
+
+\begin{proof}
+(a) By \eqref{eq:cutrank}, $N_0(G)-N_\ell(G)=\sum_T2^{-\rho_G(T)}[\ell_T\notin\im A[T,V\setminus T]]$. Let
+$T\supseteq N[v]$. The row of $v$ in $A[T,V\setminus T]$ is zero, so every vector of the column space vanishes at
+$v$, while $\ell_v=1$. Hence $\ell_T\notin\im A[T,V\setminus T]$. Since $\rho_G(T)\le n-|T|$, these sets contribute
+at least $\sum_{T\supseteq N[v]}2^{-(n-|T|)}=\sum_k\binom{n-1-\deg v}{k}2^{-k}=(3/2)^{n-1-\deg v}$.
+
+(b), (c) for connected $G$. Every $T$ with $\emptyset\ne T\ne V$ has $\rho_G(T)\ge1$, and
+$\rho_G(\emptyset)=\rho_G(V)=0$. So \eqref{eq:cutrank} gives $N_0(G)\le2+(2^n-2)/2=2^{n-1}+1$, with equality iff
+all proper non-empty $T$ have cut-rank one, that is (\cref{lem:rankone}), iff $G$ is complete or a star. For
+$\ell\ne0$ the term $T=V$ vanishes, so $N_\ell(G)\le1+(2^n-2)/2=2^{n-1}$, with equality iff $G$ is complete or a
+star and $\ell_T\in\im A[T,V\setminus T]$ for all proper non-empty $T$. If $n=2$ every such image is $\F_2$ and
+every $\ell$ qualifies. Let $n\ge3$. For $G=K_n$ the image is $\{0,\one_T\}$. If $\ell$ took both values, say
+$\ell_u=0$ and $\ell_v=1$, the set $T=\{u,v\}$ would violate the condition; so $\ell\equiv1$, which satisfies it.
+For the star with centre $c$, the image is $\{0,e_c\}$ if $c\in T$ and $\{0,\one_T\}$ if $c\notin T$. A leaf $v$
+with $\ell_v=1$ would violate the condition for $T=\{c,v\}$; so $\ell=e_c$, which satisfies it.
+
+(b), (c) for disconnected $G$. Let the components have $n_1,\dots,n_r\ge2$ vertices, $r\ge2$; $N_\ell$ is the
+product of the counts of the components. For integers $a,b\ge2$,
+\[
+  (2^{a-1}+1)(2^{b-1}+1)=2^{a+b-1}+1-\bigl((2^{a-1}-1)(2^{b-1}-1)-1\bigr)\le2^{a+b-1}+1,
+\]
+with equality iff $a=b=2$. By induction on $r$ (merging two components into one of at least four vertices),
+$\prod_t(2^{n_t-1}+1)\le2^{n-1}+1$, with equality iff $r=2$ and $n_1=n_2=2$; then $G=2K_2$, and indeed
+$N_0(2K_2)=9$. If $\ell\ne0$, some component carries a non-zero prescription and contributes at most
+$2^{n_s-1}$; the others contribute at most $2^{n_t-1}+1\le\frac34\,2^{n_t}$. So
+$N_\ell(G)\le2^{n-1}(3/4)^{r-1}<2^{n-1}$.
+
+The last sentence: the lower bound is \cref{thm:main}; the upper bound is attained by $(K_n,0)$.
+\end{proof}
+
+The bound in (a) is attained, for instance by $K_2$ with $\ell=(1,0)$. For $\ell\equiv1$ the bound of (c) is
+trivial, since a graph with all degrees odd has an even number of vertices; for other $\ell$ it is not. In terms
+of the interlace polynomial, (b) says that $Q(G;4)\le2^n(2^{n-1}+1)$ for graphs without isolated vertices, with
+equality exactly for $K_n$, $K_{1,n-1}$ and $2K_2$. For $\ell=0$ and connected $G$ this is again a statement
+about purities (the two graphs are the graph-state forms of the GHZ state), and we claim no priority for it; the
+maxima tabulated in~\cite[Table~5]{DP} for $n\le12$ are $2^{n-1}+1$.
+
+\begin{theorem}\label{thm:Q4}
+Let $L(n)=\sum_{k=0}^n\binom nk2^{-\min(k,n-k)}$.
+\begin{enumerate}[label=(\alph*)]
+\item Every graph on $n$ vertices satisfies $Q(G;4)\ge2^nL(n)$, with equality iff
+$\rho_G(T)=\min(|T|,n-|T|)$ for all $T\subseteq V$.
+\item $L(n)\ge2(3/2)^n(1-e^{-n/18})-2^{n/2}$.
+\item The average of $N_0(G)$ over all $2^{\binom n2}$ labelled graphs on $[n]$ is exactly $2(3/2)^n-1$. Hence,
+for $n\ge4$, some graph without isolated vertices has
+$Q(G;4)\le(2\cdot3^n-2^n)/(1-n2^{1-n})$.
+\end{enumerate}
+Consequently $\min Q(G;4)=(2+o(1))3^n$, both over all graphs on $n$ vertices and over those without isolated
+vertices.
+\end{theorem}
+
+\begin{proof}
+(a) Use \eqref{eq:cutrank} with $\ell=0$ and $\rho_G(T)\le\min(|T|,n-|T|)$.
+
+(b) $\sum_{k\le n/2}\binom nk2^{-k}=(3/2)^n\Pr[\mathrm{Bin}(n,1/3)\le n/2]\ge(3/2)^n(1-e^{-n/18})$ by Hoeffding's
+inequality. The same holds for $\sum_{k\ge n/2}\binom nk2^{-(n-k)}$. The two sums share at most the term $k=n/2$,
+which is at most $\binom n{n/2}2^{-n/2}\le2^{n/2}$.
+
+(c) By \eqref{eq:walsh}, $N_0(G)=2^{-n}\sum_v3^{\#\{u\notin\supp v:(Av)_u=0\}}$. For $v\neq0$ and $G=G(n,1/2)$,
+the bits $(Av)_u$, $u\notin\supp v$, are independent and uniform, because they depend on disjoint sets of edges. So
+the expectation of the summand is $2^{n-|v|}$. Summing gives
+$\E N_0=2^{-n}\bigl(3^n+2^n((3/2)^n-1)\bigr)=2(3/2)^n-1$. A uniformly random labelled graph has an isolated vertex
+with probability at most $n2^{1-n}$, so $\E[N_0\mid\delta\ge1]\le\E N_0/(1-n2^{1-n})$.
+\end{proof}
+
+For $n=2,3,5,6$ there are graphs with $\rho_G(T)=\min(|T|,n-|T|)$ for all $T$: $K_2$; $P_3$ and $K_3$; $C_5$ and two
+other graphs on five vertices; the wheel $W_5$ and the complement of $C_6$. For $n=4$ and $7\le n\le10$, an
+exhaustive search finds none (\cref{tab:comp}). In the language of quantum information these are the graph states
+that are absolutely maximally entangled; compare~\cite{HGS}.
+
+\begin{remark}\label{rem:cmf}
+Danielsen and Parker~\cite{DP} give the Clifford merit factor of $G$ as $6^n/(2^nQ(G;4)-6^n)$, that is,
+$1/(Q(G;4)/3^n-1)$. \Cref{thm:Q4} therefore gives $\mathrm{CMF}(G)\le1/(2^nL(n)/3^n-1)=1+o(1)$ for every graph,
+and the bound is asymptotically attained in the sense of (c). The average statement is Parker's: the expected
+value of $1/\mathrm{CMF}$ of a random graph state tends to $1$ (\cite[\S6]{RJP}); (c) gives it exactly,
+$\E[1/\mathrm{CMF}]=1-(2/3)^n$. We did not find the uniform upper bound $\mathrm{CMF}\le1+o(1)$ stated, but it is
+an immediate consequence of the purity bound recalled in \cref{sec:related}.
+\end{remark}
+
+\begin{proposition}\label{prop:Qx}
+Let $x\ge3$ be fixed. Every graph satisfies $Q(G;x)\ge3^n$, and $Q(G;x)\ge3^n\bigl(Q(G;4)/3^n\bigr)^{\log_2(x-2)}$ if
+$x\ge4$. Conversely, with $t=\lceil\log_2(x-2)\rceil$ and $C_x=7\sum_{k\ge0}2^{kt-k(k-1)/2}$, for every $n\ge4$ some
+graph on $n$ vertices without isolated vertices has $Q(G;x)\le C_x3^n$. Hence
+$\min_{\delta(G)\ge1}Q(G;x)=\Theta_x(3^n)$.
+\end{proposition}
+
+\begin{proof}
+Write $Q(G;x)=\sum_{(T,R)}y^{N_{T,R}}$ with $y=x-2\ge1$ and $N_{T,R}=\nul((A+I_R)[T])$; there are $3^n$ pairs
+$(T,R)$ and every term is at least $1$. For $x\ge4$ let $p=\log_2y\ge1$ and let $\E$ be the uniform average over
+the pairs. By Jensen's inequality for the concave map $s\mapsto s^{1/p}$, $\E[2^{N}]=\E[(y^{N})^{1/p}]\le(\E
+y^N)^{1/p}$. Since $\E 2^N=Q(G;4)/3^n$, this is the stated bound.
+
+For the upper bound take $G=G(n,1/2)$ and fix $(T,R)$ with $|T|=s$. The matrix $M=(A+I_R)[T]$ is $D+W$, with $D$
+fixed and diagonal and $W$ a uniformly random symmetric matrix with zero diagonal (an alternating matrix). Since
+$y\le2^t$, we have $y^{\nul M}\le|\ker M|^t=\#\{(v_1,\dots,v_t)\in(\ker M)^t\}$. Group the $t$-tuples by the
+subspace $U$ they span; there are at most $2^{t\dim U}$ of them for each $U$. Fix $U$ of dimension $k$ and choose
+$P\in GL_s(\F_2)$ whose first $k$ columns span $U$. The matrix $P^\top WP$ is again uniformly random alternating.
+The condition $MU=0$ says that the first $k$ columns of $P^\top DP+P^\top WP$ vanish. This prescribes the
+$\binom k2+k(s-k)$ independent uniform entries of $P^\top WP$ in those columns (above or off the $k\times k$ corner),
+so $\Pr[U\subseteq\ker M]\le2^{-\binom k2-k(s-k)}$. The number of $k$-dimensional subspaces of $\F_2^s$ is at most
+$2^{k(s-k)}\prod_{i\ge1}(1-2^{-i})^{-1}<3.47\cdot2^{k(s-k)}$. Hence
+$\E\,y^{\nul M}\le3.47\sum_k2^{kt-\binom k2}$, and $\E Q(G;x)\le3.47\sum_k2^{kt-\binom k2}\cdot3^n$. Conditioning
+on $\delta\ge1$, which has probability at least $1/2$ for $n\ge4$, at most doubles this.
+\end{proof}
+
+\begin{remark}\label{rem:x23}
+For $2<x<3$ trivially $Q(G;x)\le3^n$, and the Jensen argument above runs in the other direction: with
+$y=x-2\in(0,1)$ and $p=\log_2y<0$, the map $s\mapsto s^{p}$ is convex on $(0,\infty)$, so
+$\E[y^N]=\E[(2^N)^p]\ge(\E2^N)^p$, that is,
+\[
+  3^n\bigl(Q(G;4)/3^n\bigr)^{\log_2(x-2)}\ \le\ Q(G;x)\ \le\ 3^n\qquad(2<x<3).
+\]
+With \cref{thm:Q4} this gives $\max_{|V(G)|=n}Q(G;x)\ge(x-2-o(1))\,3^n$, so the maximum is $\Theta_x(3^n)$ in this
+range. (For $3\le x\le4$ the same computation gives the upper bound
+$Q(G;x)\le3^n(Q(G;4)/3^n)^{\log_2(x-2)}$.) We have not studied the minimum for $2<x<3$, nor the range $x<2$.
+\end{remark}
+
+\section{Patterns and local complementation}\label{sec:patterns}
+
+For $S\subseteq V$ (indicator $x$) and $v\in V$ define the pattern $\pi_S(v)=(x_v,(Ax)_v)\in\F_2^2$. Name the four
+values $I=(0,0)$, $X=(1,0)$, $Z=(0,1)$, $Y=(1,1)$. For $\sigma\in\{X,Y,Z\}^V$ let
+\[
+  c_\sigma(G)=\#\{S\subseteq V:\ \pi_S(v)\ne\sigma_v\text{ for all }v\}.
+\]
+If $\sigma\in\{X,Y\}^V$, then $c_\sigma(G)=N_\ell(G)$ with $\ell_v=1$ iff $\sigma_v=X$. Indeed, forbidding $X$
+at $v$ forbids ``$v\in S$ with even degree''.
+
+\begin{lemma}\label{lem:lc}
+Let $i\in V$ and let $G*i$ be the local complement. The map $S\mapsto S'=S\,\triangle\,\{i\}$ if
+$|N(i)\cap S|$ is odd, $S'=S$ otherwise, is an involution of $2^V$. It satisfies
+$\pi^{G*i}_{S'}(v)=\varphi_v(\pi^G_S(v))$ for all $v$, where $\varphi_i$ fixes $I,X$ and swaps $Y,Z$;
+$\varphi_v$ fixes $I,Z$ and swaps $X,Y$ for $v\in N(i)$; and $\varphi_v$ is the identity otherwise.
+\end{lemma}
+
+\begin{proof}
+Let $a=\one_{N(i)}$; the adjacency matrix of $G*i$ is $A'=A+aa^\top+\operatorname{diag}(a)$. Let $x'=x+(a^\top x)e_i$. Since $a_i=0$ we have
+$A'e_i=Ae_i+a(a^\top e_i)+\operatorname{diag}(a)e_i=a$, hence
+$A'x'=A'x+(a^\top x)a=Ax+(a^\top x)a+\operatorname{diag}(a)x+(a^\top x)a=Ax+\operatorname{diag}(a)x$. At $v=i$: $x'_i=x_i+(Ax)_i$ and $(A'x')_i=(Ax)_i$. At
+$v\in N(i)$: $x'_v=x_v$ and $(A'x')_v=(Ax)_v+x_v$. Elsewhere nothing changes. Since $N_{G*i}(i)=N_G(i)$ and
+$i\notin N(i)$, $a^\top x'=a^\top x$, so the map is an involution.
+\end{proof}
+
+\begin{theorem}\label{thm:patterns}
+If $G$ has no isolated vertex, then $c_\sigma(G)\ge F(n)$ for every $\sigma\in\{X,Y,Z\}^V$.
+\end{theorem}
+
+\begin{proof}
+Induction on the number $z$ of vertices with $\sigma_v=Z$; the case $z=0$ is \cref{thm:main}. If $\sigma_i=Z$, apply
+\cref{lem:lc} at $i$: $c_\sigma(G)=c_{\sigma'}(G*i)$ with $\sigma'_v=\varphi_v(\sigma_v)$. Then $\sigma'_i=Y$,
+neighbours of $i$ keep their status (Z stays Z, $X\leftrightarrow Y$), and the others are unchanged, so $\sigma'$
+has $z-1$ entries $Z$. Local complementation creates no isolated vertex: $N_{G*i}(i)=N_G(i)$, vertices outside
+$N[i]$ keep their neighbourhoods, and every $v\in N(i)$ stays adjacent to $i$.
+\end{proof}
+
+The numbers $c_\sigma(G)$ are in fact the numbers $N_\ell(G)$ again. For $W\subseteq V$ write
+$\nu_W(v)=|N(v)\cap W|\bmod2$.
+
+\begin{proposition}[translation]\label{prop:translate}
+Let $G$ be any graph, $\sigma\in\{X,Y,Z\}^V$ and $W=\{v:\sigma_v=Z\}$. Define $\ell\in\F_2^V$ by
+\[
+  \ell_v=\nu_W(v)\ \ (v\in W),\qquad \ell_v=\nu_W(v)+[\sigma_v=X]\ \ (v\notin W).
+\]
+Then $S\mapsto S\,\triangle\,W$ is a bijection from the sets counted by $c_\sigma(G)$ onto $\cS_\ell(G)$. In
+particular $c_\sigma(G)=N_\ell(G)$, and
+$\{c_\sigma(G):\sigma\in\{X,Y,Z\}^V\}=\{N_\ell(G):\ell\in\F_2^V\}$.
+\end{proposition}
+
+\begin{proof}
+Let $x$ be the indicator of $S$ and $x'=x+\one_W$ that of $S'=S\,\triangle\,W$. Since $x\mapsto(x,Ax)$ is linear,
+$\pi_{S'}(v)=\pi_S(v)+(\one_W(v),\nu_W(v))$ for every $v$. Hence $\pi_S(v)\ne\sigma_v$ if and only if
+$\pi_{S'}(v)\ne\sigma_v+(\one_W(v),\nu_W(v))$. For $v\in W$ the right-hand pattern is
+$(0,1)+(1,\nu_W(v))=(1,1+\nu_W(v))$. For $v\notin W$, write $\sigma_v=(1,s_v)$ with $s_v=[\sigma_v=Y]$; the
+right-hand pattern is $(1,s_v+\nu_W(v))$. In both cases it is $(1,1+\ell_v)$, and a set is $\ell$-admissible
+exactly when no vertex has the pattern $(1,1+\ell_v)$. For the last assertion, $c_\sigma=N_\ell$ when
+$\sigma\in\{X,Y\}^V$ and $\ell_v=[\sigma_v=X]$.
+\end{proof}
+
+This gives a second proof of \cref{thm:patterns}, without induction and without local complementation. Combined
+with \cref{lem:lc} it gives the exact behaviour of $N_\ell$ under local complementation.
+
+\begin{corollary}[local complementation]\label{cor:lcspec}
+For every graph $G$, every vertex $i$ and every $\ell\in\F_2^V$, with $a=\one_{N(i)}$,
+\[
+  N_\ell(G*i)=N_{\ell+\ell_ia}(G).
+\]
+The map $\ell\mapsto\ell+\ell_ia$ is an involution of $\F_2^V$. Hence the multiset $\{N_\ell(G):\ell\in\F_2^V\}$ is
+invariant under local complementation, and therefore under pivoting, since $G^{ij}=G*i*j*i$
+(a standard identity, which we also checked on all labelled graphs with $n\le6$). In particular $\min_\ell N_\ell(G)$, the number of $\ell$ with $N_\ell(G)=F(n)$, and the property of
+admitting an extremal prescription are invariant.
+\end{corollary}
+
+\begin{proof}
+Let $\sigma'\in\{X,Y\}^V$ encode $\ell$ on $G*i$, that is, $\sigma'_v=X$ iff $\ell_v=1$. By \cref{lem:lc}, applied
+to $G*i$ (whose local complement at $i$ is $G$), $N_\ell(G*i)=c_{\sigma'}(G*i)=c_{\sigma}(G)$ with
+$\sigma_v=\varphi_v(\sigma'_v)$. If $\ell_i=1$, then $\sigma_i=X$, the letters $X,Y$ are exchanged on $N(i)$ and
+nothing else changes: $\sigma$ encodes $\ell+a$ (recall $a_i=0$). If $\ell_i=0$, then $\sigma'_i=Y$ and
+$\sigma_i=Z$; on $N(i)$ the letters are exchanged, so $\sigma_v=X$ iff $\ell_v=0$ there; elsewhere $\sigma$
+encodes $\ell$. Apply \cref{prop:translate} with $W=\{i\}$, for which $\nu_W=a$: the resulting prescription is
+$0=\ell_i$ at $i$, $1+[\ell_v=0]=\ell_v$ on $N(i)$, and $\ell_v$ elsewhere. So $N_\ell(G*i)=N_\ell(G)$ in this
+case. The map $\ell\mapsto\ell+\ell_ia$ fixes $\ell_i$ because $a_i=0$, so it is an involution.
+\end{proof}
+
+Unwinding the two steps, the bijection behind \cref{cor:lcspec} is the involution
+$x\mapsto x+(a^\top x+\ell_i+1)e_i$ of $\F_2^V$: a set $S$ is replaced by $S\,\triangle\,\{i\}$ when
+$|N(i)\cap S|\equiv\ell_i\pmod2$ and is kept otherwise. It maps $\cS_\ell(G*i)$ onto $\cS_{\ell+\ell_ia}(G)$,
+which can also be verified directly from $A'=A+aa^\top+\operatorname{diag}(a)$.
+
+For example, local complementation of the star $K_{1,n-1}$ at its centre $c$ gives $K_n$, and the corollary
+turns the extremal pairs of \cref{prop:upper}(c) into one another: $N_{\one}(K_n)=N_{\one+a}(K_{1,n-1})=N_{e_c}(K_{1,n-1})$.
+
+\begin{remark}[Pauli language]\label{rem:pauli}
+To $v\in\F_2^V$ associate the Pauli word whose letter at $u$ is $\pi(u)$ for $x=v$. The $2^n$ words form, up to
+signs, the stabiliser group of the graph state $|G\rangle$~\cite{HEB}, and \cref{lem:lc} is the action of the local
+Clifford operation that realises local complementation. \Cref{thm:patterns} then says: if the stabiliser group of a
+stabiliser state on $n$ qubits has no element of weight one, then for any choice of one non-identity Pauli letter
+per qubit, at least $F(n)$ elements avoid the chosen letter at every qubit. (Every stabiliser state is
+local-Clifford equivalent to a graph state~\cite{VDD}, and weight-one elements correspond to isolated vertices.) We use only
+the elementary \cref{lem:lc}. In the same language, \cref{prop:translate} is multiplication of the stabiliser
+group by one of its elements, the one indexed by $\one_W$: at each qubit this permutes the four letters by a
+translation of $\F_2^2$, which sends $Z$ into $\{X,Y\}$ at the qubits of $W$ and preserves $\{X,Y\}$ at the
+others. So in this language \cref{cor:lcspec} is the covariance of these counts under the local Clifford
+operation that realises local complementation, followed, when $\ell_i=0$, by such a multiplication; we claim only the explicit
+form of the prescription, not the principle.
+\end{remark}
+
+\begin{remark}[Gallai]
+If two of the four patterns are allowed at each vertex and the allowed pair is a line of $\F_2^2$ (a coset of a
+one-dimensional subspace), the admissible sets form an affine subspace. Gallai's even--even partition theorem is
+the statement that one such system is consistent: at a vertex of even degree $I,X$ are allowed, and at a vertex of
+odd degree $X,Z$ are allowed. (A set $S$ satisfies these constraints iff $S$ and $V\setminus S$ both induce
+subgraphs with all degrees even.) \Cref{thm:main,thm:patterns} concern the non-linear case of \emph{three}
+allowed patterns, where the solution set is not affine but its size is at least $F(n)$.
+\end{remark}
+
+\begin{corollary}\label{obs:lcmin}
+For every graph $G$, $\min_{\sigma\in\{X,Y,Z\}^V}c_\sigma(G)=\min_\ell N_\ell(G)$, and this number is invariant
+under local complementation.
+\end{corollary}
+
+\begin{proof}
+The first assertion is the last sentence of \cref{prop:translate}; the second is in \cref{cor:lcspec}.
+\end{proof}
+
+An earlier version of this paper recorded this only as a computation for $n\le7$.
+
+\section{Algorithms}\label{sec:alg}
+
+For a pair $(G,\ell)$, possibly with isolated vertices, define the \emph{quota}
+$q(G,\ell)=2^{z_0}F(m)$, where $z_0$ is the number of isolated vertices of label $0$ and $m$ the number of
+non-isolated vertices. By \cref{lem:isolated,thm:main}, $N_\ell(G)\ge q(G,\ell)$.
+
+A \emph{step} replaces $(G,\ell)$ by children $(G_t,\ell_t)$ on fewer vertices, together with injective affine lifts
+$\lambda_t\colon\F_2^{V(G_t)}\to\F_2^V$ that map $\cS_{\ell_t}(G_t)$ into $\cS_\ell(G)$, as follows.
+\begin{itemize}
+\item If $G$ has an isolated vertex $v$: one child $G-v$ (with $x_v=0$) if $\ell_v=1$; two children $G-v$ (with
+$x_v=0$, resp.\ $x_v=1$) if $\ell_v=0$. Multiplicity $\mu=1$.
+\item Otherwise, if $(G,\ell)$ has a reducible pair: the two children of \cref{lem:pair}; $\mu=1$.
+\item Otherwise: the three children of \cref{lem:three} for some $i$ and $j$; $\mu=2$.
+\end{itemize}
+Every solution of $(G,\ell)$ is the lift of a solution of at most $\mu$ children, and of exactly $\mu$ in the
+last two cases. The proof of \cref{thm:main} shows that
+\begin{equation}\label{eq:quota}
+  \textstyle\sum_tq(G_t,\ell_t)\ \ge\ \mu\, q(G,\ell).
+\end{equation}
+For isolated vertices this is an equality. In the pair step it is \eqref{eq:case1}, since the children's quotas are
+$2^uF(c')$ and $2^{b-u}F(c')$. In the three-branch step it follows from \cref{cor:free} and $2^kF(n-1-k)\ge F(n-1)$.
+
+\begin{theorem}\label{thm:avoid}
+There is a deterministic algorithm that, given $(G,\ell)$ and a list $L$ of vertex sets with
+$|L\cap\cS_\ell(G)|<q(G,\ell)$, outputs $S\in\cS_\ell(G)\setminus L$ in $O(n^4+n^3|L|)$ bit operations. In
+particular this holds whenever $G$ has no isolated vertex and $|L|<F(n)$.
+\end{theorem}
+
+\begin{proof}
+Discard from $L$ the sets that are not admissible ($O(n^2)$ each), and let $M=|L|$. If $n=0$, output $\emptyset$;
+it is not in $L$ since $M<1$. Otherwise perform a step and map each $x\in L$ to the children whose lift has $x$ in
+its image. The image of $\lambda_t$ is described by one or two linear equations (\cref{lem:three,lem:pair}), and
+the preimage is obtained by restriction, or for $G_Y$ by computing $y_j$. Each $x$ goes to at most $\mu$ children,
+so the masses $M_t$ satisfy $\sum_tM_t\le\mu M<\mu q\le\sum_tq_t$. Hence some child has $M_t<q_t$; recurse into
+it and output the lift of the result. The lift of a solution not in the child's list is a solution not in $L$,
+because $\lambda_t$ is injective and the child's list contains the preimages of all members of $L$ in the image.
+There are at most $n$ steps. A step costs $O(n^3)$ to find a reducible pair (comparing neighbourhoods) and to build
+the children, plus $O(n^2)$ per list element.
+\end{proof}
+
+\begin{corollary}\label{cor:list}
+For $G$ without isolated vertices and $K\le F(n)$, one can list $K$ distinct $\ell$-admissible sets in time
+$O(Kn^4+K^2n^3)$, by calling \cref{thm:avoid} with the sets already found.
+\end{corollary}
+
+\begin{theorem}\label{thm:sampler}
+Consider the randomised algorithm that performs steps as above and at each step moves to child $t$ with probability
+$q_t/\sum_sq_s$. It outputs an admissible set $S$ with $\Pr[S]\le1/q(G,\ell)$ for every $S$; for $G$ without
+isolated vertices, $\Pr[S]\le1/F(n)\le2^{-n/2}$. The quotas are integers of $O(n)$ bits, so each step can be
+simulated exactly with $O(n)$ uniform random bits in expectation, and the whole algorithm runs in expected
+polynomial time.
+\end{theorem}
+
+\begin{proof}
+By induction on $n$: if $S$ is the lift of solutions of the children $t\in J$, $|J|\le\mu$, then
+$\Pr[S]\le\sum_{t\in J}\frac{q_t}{\sum_sq_s}\cdot\frac1{q_t}\le\frac{\mu}{\sum_sq_s}\le\frac1q$ by
+\eqref{eq:quota}.
+\end{proof}
+
+\section{Computations and open questions}\label{sec:comp}
+
+All statements below were checked by the programs in the directory \texttt{tests/} that accompanies this paper.
+Exhaustive searches over graphs up to isomorphism use \texttt{geng} from nauty. \Cref{tab:comp} summarises the
+results.
+The reduction lemmas (\cref{lem:three,lem:newiso,lem:pair}) were verified on all labelled graphs with $n\le5$,
+all $\ell$, all $i,j$, and on random graphs with $n=6,7$. \Cref{thm:equality} was compared with brute force for all
+$(G,\ell)$ with $n\le7$. \Cref{prop:cutrank} and \cref{cor:max} were checked on all labelled graphs with $n\le5$ and
+on random graphs up to $n=9$. \Cref{lem:lc,thm:patterns} were checked for $n\le5$ (Python) and $n\le7$ (C).
+\Cref{thm:avoid,thm:sampler} were run on all $(G,\ell)$ with $n\le5$ (listing all $F(n)$ sets; exact output
+distribution of the sampler), on random instances up to $n=40$, and on stars, where they list all of $\cS_\ell$.
+\Cref{thm:corona}, \cref{prop:oddfamily} and \cref{prop:upper} (bounds and equality cases) were checked on all
+$1\,915\,547$ labelled graphs without isolated vertices with $2\le n\le7$, for all $\ell$. \Cref{prop:translate}
+was checked for all labelled graphs with $n\le5$ and all $\sigma$, and \cref{cor:lcspec} for all labelled graphs
+with $n\le5$, all $i$ and $\ell$, and on random graphs up to $n=9$; the invariance of $\min_\ell N_\ell$ was also
+tested on about $1.5$ million pairs $(G,G*i)$ with $8\le n\le11$. \Cref{rem:x23} was checked on random graphs
+with $n\le6$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & graphs, $\delta\ge1$ & $\min_{G,\ell}N_\ell$ & $F(n)$ & extremal $G$ & extremal $(G,\ell)$ &
+$\min_GN_0(G)$ & $L(n)$\\
+\midrule
+2 & 1 & 2 & 2 & 1 & 3 & 3 & 3\\
+3 & 2 & 3 & 3 & 2 & 12 & 5 & 5\\
+4 & 7 & 4 & 4 & 7 & 37 & 8 & 7.5\\
+5 & 23 & 6 & 6 & 23 & 231 & 12 & 12\\
+6 & 122 & 8 & 8 & 35 & 383 & 18 & 18\\
+7 & 888 & 12 & 12 & 223 & 4905 & 29 & 28.25\\
+8 & 11302 & 16 & 16 & 257 & 5525 & 44 & 42.375\\
+9 & 262322 & 24 & 24 & 3238 & 134975 & 68 & 65.75\\
+10 & 11730500 & & 32 & & & 104 & 98.625\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive results over graphs without isolated vertices, up to isomorphism; ``extremal $(G,\ell)$''
+counts pairs with $G$ up to isomorphism and $\ell$ labelled. For every $n\le9$ the minimum of $N_\ell$ is also
+attained with $\ell\equiv1$. $N_0(G)=Q(G;4)/2^n$; the last two columns illustrate \cref{thm:Q4}. The column
+$\min_GN_0(G)$ agrees with Table~5 of~\cite{DP}.}
+\label{tab:comp}
+\end{table}
+
+\begin{question}\label{q:recognise}
+Is there a polynomial-time algorithm that decides whether $N_\ell(G)=F(n)$? Is there a non-recursive description
+of the extremal pairs? For $\ell\equiv1$ and even $n$ the answer to both is yes (\cref{thm:corona}). By
+\cref{cor:lcspec} the question is invariant under local complementation, with $\ell$ transformed accordingly.
+\end{question}
+
+\begin{question}\label{q:oddone}
+Let $n$ be odd. Are the graphs of \cref{prop:oddfamily} the only graphs without isolated vertices with exactly
+$F(n)$ induced subgraphs with all degrees odd? This holds for $n\le7$. In particular, is $C_5$ the only graph
+with minimum degree at least two that is extremal for $\ell\equiv1$?
+\end{question}
+
+The question, asked in an earlier version, whether $\min_\ell N_\ell(G)$ is invariant under local complementation
+is answered positively by \cref{cor:lcspec,obs:lcmin}.
+
+\begin{question}[weighted counts]\label{q:weighted}
+For $0<x\le1$, is $M_{\ell,x}(G)=\sum_{S\in\cS_\ell(G)}x^{|S|}$ at least $(1+x^2)^{n/2}$ for even $n$ and
+$(1+x^2)^{(n-3)/2}(1+2x^2)$ for odd $n$, for every $G$ without isolated vertices? These are the values of a
+perfect matching, respectively a matching plus a path $P_3$, with $\ell\equiv1$. They are the minima for $n\le7$ at
+$x\in\{1/4,1/2,3/4,1\}$. For $x\ge2$ other configurations do better (for instance disjoint paths $P_3$), so the
+extremal structure depends on $x$. The recursion of \cref{lem:three} does not preserve $|S|$, and we do not know
+how to handle weights.
+\end{question}
+
+\begin{question}
+Determine $\min_{|V(G)|=n}Q(G;4)$ exactly. By \cref{thm:Q4} it lies between $2^nL(n)$ and $(2+o(1))3^n$, and the
+lower bound is attained only for $n\in\{2,3,5,6\}$ among $n\le10$. Danielsen and Parker~\cite{DP} give the exact
+minimum for $n\le12$, upper bounds for $n\le25$, and conjecture that it is attained in the local-complementation
+orbits that maximise the minimum vertex degree (equivalently, the distance of the associated self-dual
+quantum code).
+\end{question}
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-parity-sets} (files \texttt{ParitySets/H*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} Theorem~\ref{thm:main} (the bound $N_\ell\ge F(n)$ and all equality cases); Theorem~\ref{thm:equality}, Theorem~\ref{thm:corona}, Theorem~\ref{thm:patterns}, Lemma~\ref{lem:lc}, Proposition~\ref{prop:cutrank}, Proposition~\ref{prop:translate}, Corollary~\ref{obs:lcmin}, Lemma~\ref{lem:F}, Lemma~\ref{lem:isolated}, Lemma~\ref{lem:three}, Lemma~\ref{lem:pair}, Corollary~\ref{cor:free}, Corollary~\ref{cor:union}.
+\item \emph{Partly checked:} Corollary~\ref{cor:lcspec}, Theorem~\ref{thm:lc-intro} (local complementation, not the pivot); Corollary~\ref{cor:max} (parts (i), (ii)); Proposition~\ref{prop:upper}, Theorem~\ref{thm:Q4} (part (a)); Lemma~\ref{lem:rankone} (one direction).
+\end{itemize}
+The other statements are proved in the text only.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AGGHY} J.~Ai, Q.~Guo, G.~Gutin, Y.~Hao, A.~Yeo, \emph{Large induced subgraphs with prescribed degree
+parity}, arXiv:\href{https://arxiv.org/abs/2509.01428}{2509.01428} (2025, v2 2026).
+
+\bibitem{ABS} R.~Arratia, B.~Bollob\'as, G.~B.~Sorkin, \emph{The interlace polynomial of a graph}, J. Combin. Theory
+Ser. B 92 (2004); arXiv:\href{https://arxiv.org/abs/math/0209045}{math/0209045}.
+
+\bibitem{BH} M.~Bl\"aser, C.~Hoffmann, \emph{On the complexity of the interlace polynomial}, STACS 2008;
+arXiv:\href{https://arxiv.org/abs/0707.4565}{0707.4565}.
+
+\bibitem{DP} L.~E.~Danielsen, M.~G.~Parker, \emph{Interlace polynomials: enumeration, unimodality and connections to
+codes}, Discrete Appl. Math. (2010), doi:10.1016/j.dam.2009.11.011;
+arXiv:\href{https://arxiv.org/abs/0804.2576}{0804.2576}.
+
+\bibitem{FCYBC} D.~Fattal, T.~S.~Cubitt, Y.~Yamamoto, S.~Bravyi, I.~L.~Chuang, \emph{Entanglement in the
+stabilizer formalism}, arXiv:\href{https://arxiv.org/abs/quant-ph/0406168}{quant-ph/0406168} (2004).
+
+\bibitem{FK} A.~Ferber, M.~Krivelevich, \emph{Every graph contains a linearly sized induced subgraph with all
+degrees odd}, Adv. Math. 406 (2022) 108534; arXiv:\href{https://arxiv.org/abs/2009.05495}{2009.05495}.
+
+\bibitem{GGHSZZ} Q.~Guo, G.~Gutin, Y.~Hao, Y.~Shi, Y.~Zhang, Y.~Zhou, \emph{Bounds on odd and odd-even induced
+subgraphs}, arXiv:\href{https://arxiv.org/abs/2608.02339}{2608.02339} (2026).
+
+\bibitem{GHZ} G.~Gutin, Y.~Hao, Y.~Zhou, \emph{Weighted counting formula and $2n/21$ lower bound for induced
+subgraphs with prescribed degree parities}, arXiv:\href{https://arxiv.org/abs/2607.16424}{2607.16424} (2026).
+
+\bibitem{HEB} M.~Hein, J.~Eisert, H.~J.~Briegel, \emph{Multi-party entanglement in graph states}, Phys. Rev. A 69
+(2004) 062311; arXiv:\href{https://arxiv.org/abs/quant-ph/0307130}{quant-ph/0307130}.
+
+\bibitem{HGS} F.~Huber, O.~G\"uhne, J.~Siewert, \emph{Absolutely maximally entangled states of seven qubits do not
+exist}, Phys. Rev. Lett. 118 (2017) 200502; arXiv:\href{https://arxiv.org/abs/1608.06228}{1608.06228}.
+
+\bibitem{Liu} X.~Liu, \emph{Power-law lower bounds for edges in odd induced subgraphs},
+arXiv:\href{https://arxiv.org/abs/2611.31300}{2611.31300} (2026).
+
+\bibitem{MohI} S.~Mohamed, \emph{Max-Cut and Ising ground states near smallest eigenvalue $-2$: polynomial up to $2.021$, NP-hard beyond $2.086$}, manuscript, 2026.
+
+\bibitem{Morse} A.~Morse, \emph{The interlace polynomial}, survey,
+arXiv:\href{https://arxiv.org/abs/1601.03003}{1601.03003}.
+
+\bibitem{Oum} S.~Oum, \emph{Rank-width and vertex-minors}, J. Combin. Theory Ser. B 95 (2005) 79--100.
+
+\bibitem{OumThesis} S.~Oum, \emph{Graphs of bounded rank-width}, PhD thesis, Princeton University (2005),
+\url{https://mathsci.kaist.ac.kr/~sangil/pdf/thesis.pdf}.
+
+\bibitem{RJP} C.~Riera, S.~Jacob, M.~G.~Parker, \emph{From graph states to two-graph states},
+arXiv:\href{https://arxiv.org/abs/0801.4754}{0801.4754} (2008); \S6 reports the result of M.~G.~Parker,
+\emph{Univariate and multivariate merit factors}, SETA 2004, LNCS 3486.
+
+\bibitem{Scott} A.~D.~Scott, \emph{On induced subgraphs with all degrees odd}, Graphs Combin. 17 (2001),
+doi:10.1007/s003730170028; \url{https://people.maths.ox.ac.uk/scott/Papers/odds2.pdf}.
+
+\bibitem{Scott04} A.~J.~Scott, \emph{Multipartite entanglement, quantum-error-correcting codes, and entangling
+power of quantum evolutions}, Phys. Rev. A 69 (2004) 052330;
+arXiv:\href{https://arxiv.org/abs/quant-ph/0310137}{quant-ph/0310137}.
+
+\bibitem{VDD} M.~Van den Nest, J.~Dehaene, B.~De Moor, \emph{Graphical description of the action of local Clifford
+transformations on graph states}, Phys. Rev. A 69 (2004) 022316;
+arXiv:\href{https://arxiv.org/abs/quant-ph/0308151}{quant-ph/0308151}.
+
+\bibitem{Zeng} Q.~Zeng, \emph{Large odd induced subgraphs via odd cuts},
+arXiv:\href{https://arxiv.org/abs/2607.23266}{2607.23266} (2026).
+
+\end{thebibliography}
+\end{document}

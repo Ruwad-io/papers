@@ -1,0 +1,4 @@
+n=11 random graphs=3000 (m(G)=F(n) for 26 of them) LC pairs tested=31073 mismatches=0
+n=10 random graphs=12000 (m(G)=F(n) for 56 of them) LC pairs tested=111603 mismatches=0
+n=9 random graphs=40000 (m(G)=F(n) for 1441 of them) LC pairs tested=328532 mismatches=0
+n=8 random graphs=150000 (m(G)=F(n) for 3984 of them) LC pairs tested=1065659 mismatches=0

@@ -1,0 +1,5 @@
+n=2: (G,i,j) tested=2 pivot != G*i*j*i: 0; spectrum mismatches (n<=5): 0
+n=3: (G,i,j) tested=24 pivot != G*i*j*i: 0; spectrum mismatches (n<=5): 0
+n=4: (G,i,j) tested=384 pivot != G*i*j*i: 0; spectrum mismatches (n<=5): 0
+n=5: (G,i,j) tested=10240 pivot != G*i*j*i: 0; spectrum mismatches (n<=5): 0
+n=6: (G,i,j) tested=491520 pivot != G*i*j*i: 0; spectrum mismatches (n<=5): 0

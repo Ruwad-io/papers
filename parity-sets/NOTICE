@@ -1,0 +1,6 @@
+Vertex sets with prescribed induced-degree parities: the optimal lower bound 2^(n/2)
+Copyright 2026 Sameh Mohamed (Ruwad, Paris, France).
+
+Code in code/ and lean/ is licensed under the Apache License 2.0 (LICENSE).
+The paper in paper/ is licensed under CC BY 4.0 (LICENSE-TEXT).
+
