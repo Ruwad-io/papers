@@ -1,0 +1,528 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage[no-math]{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Numerical observation}
+\crefname{observation}{Observation}{Observations}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\htop}{h_{\mathrm{top}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\allowdisplaybreaks[1]
+
+\title[Certified chaos in two relativistic systems]{Certified chaos in two relativistic systems:\\
+a Hořava--Lifshitz Mixmaster universe and a charged particle\\ around a magnetised black hole}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 20, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Chaos in general relativity is mostly known from numerical experiments or from perturbative Melnikov arguments with
+no explicit threshold. We prove it, with computer assistance and at explicit parameters, in two systems. (A) For the
+spatially homogeneous Bianchi~IX cosmology of Hořava--Lifshitz gravity with parameter $v=0$, at fixed volume
+$N_1N_2N_3=c$ with $\Delta=3c^{2/3}\in\{1,3\}$, the return map reduced by the symmetry group $D_3$ realises every
+admissible sequence of a graph on four sets; the flow has infinitely many periodic orbits and positive topological
+entropy on a compact invariant set. (B) For a charged particle around a Schwarzschild black hole of mass $1$ in Wald's
+uniform magnetic field, with $qB/2=1$, angular momentum $L=10$ and energy $E^2=31/50$, the first-return map to the
+equatorial plane has a periodic point, its ninth iterate has chaotic dynamics on two symbols, and the topological
+entropy of the return map on a compact invariant set is at least $(\log 2)/9$. Both proofs use covering relations
+along a homoclinic orbit, checked by rigorous integration with the CAPD library. The certificate files re-run in about a minute
+(Section~\ref{sec:repro}).
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The question}
+Many relativistic systems look chaotic in numerical experiments: geodesics around black holes with a halo, a disc or
+an anomalous quadrupole, charged particles in magnetised black hole spacetimes, and homogeneous cosmologies near the
+singularity. Proofs are rare. For black holes perturbed by a wave or by an electromagnetic field, the Melnikov method
+gives a horseshoe when the perturbation is ``small enough'' \cite{SC02}, without an explicit threshold, and in the
+magnetic case the first-order Melnikov integral vanishes, so the conclusion rests on a second-order term whose sign is
+not established \cite{SC02}. For the Mixmaster universe of general relativity the chaos is asymptotic, through the
+Kasner map near the singularity.
+
+We give two proofs of chaos at explicit parameter values, with all hypotheses checked by interval arithmetic.
+
+\subsection{Main results}
+
+\begin{theoremA}[\cref{thm:hl}]
+Consider the Bianchi~IX model of Hořava--Lifshitz gravity with $v=0$ \cite{CHLLS22}, on the invariant set
+$N_1N_2N_3=c$, and let $\Delta=3c^{2/3}$. For $\Delta=3$ and for $\Delta=1$, the return map $P$ to the plane
+$\{N_2=N_3\}$, reduced by the symmetry group $D_3$, has a chain of covering relations
+\[
+N_0\overset{P^2}{\Longrightarrow}N_0,\quad N_0\overset{P^2}{\Longrightarrow}N_1,\quad
+N_1\overset{P^{12}}{\Longrightarrow}M,\quad M\overset{P^{12}}{\Longrightarrow}N_2,\quad
+N_2\overset{P^2}{\Longrightarrow}N_0
+\]
+between four pairwise disjoint sets. Hence every admissible sequence of this graph is realised by an orbit of $P$,
+$P$ has infinitely many periodic orbits, $\htop(P)\ge\log\rho\approx0.0718$ on a compact invariant set, where
+$\rho^{-2}+\rho^{-28}=1$, and the Hořava--Lifshitz flow at fixed $\Delta$ has infinitely many periodic orbits and positive
+topological entropy on a compact invariant set.
+\end{theoremA}
+
+\begin{theoremB}[\cref{thm:wald}]
+Consider a charged particle around a Schwarzschild black hole of mass $M=1$ in Wald's uniform magnetic field
+\cite{Wal74}, with $b=qB/2=1$, $L=10$ and $E^2=31/50$, and let $P$ be the first-return map to
+$\Sigma^+=\{\theta=\pi/2,\ p_\theta>0\}$. Then
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $P$ has a fixed point: the particle has a bound periodic orbit that leaves the equatorial plane;
+\item $F=P^9$ has chaotic dynamics on two symbols in the sense of Pireddu and Zanolin \cite{PZ07}: there are disjoint
+compact sets $H_1,H_2$ such that every sequence in $\{1,2\}^{\Z}$ is realised by an orbit of $F$, every periodic sequence
+by a periodic point, and $F$ is semi-conjugate to the full shift on a compact invariant set $\Lambda$;
+\item $\htop(P|_{\Lambda'})\ge(\log2)/9\approx0.077$ on the compact set $\Lambda'=\bigcup_{i<9}P^i(\Lambda)$, and $P$
+has periodic orbits of unbounded periods.
+\end{enumerate}
+\end{theoremB}
+
+Numerically, the periodic orbit of Theorem~B(1) has proper time about $37.47$, stays between $r\approx2.93$ and
+$r\approx5.15$, and reaches $\theta\approx\pi/2-0.62$ and $\pi/2+0.92$; its multipliers are about $50.93$ and $0.0196$.
+
+\subsection{The method in one paragraph}
+In both systems a hyperbolic periodic point of a two-dimensional return map has a transverse homoclinic orbit
+(numerically). We place small parallelograms around the periodic point and along the homoclinic orbit and prove, by
+rigorous integration with CAPD \cite{CAPD21}, that each is mapped across the next one: the image of the unstable sides
+falls on the two opposite sides of the target, and the image of the whole set stays inside the target's stable width.
+These are covering relations \cite{ZG04}, or stretching along paths \cite{PZ07}; chained along the homoclinic loop they
+give symbolic dynamics. The reductions are the only system-specific part: the quotient by $D_3$ and two first
+integrals for Mixmaster, the energy level and an affine correction of the return time for the black hole.
+
+\subsection{What is new}
+To our knowledge, no proof of chaos for the Hořava--Lifshitz Bianchi~IX flow at fixed volume was available;
+\cite{CHLLS22} proved periodic orbits of this model by computer assistance and asked about its global dynamics.
+Hell, Lappicy and Uggla \cite{HLU22} studied bifurcations and chaos in Hořava--Lifshitz cosmology near the initial
+singularity, where the dynamics is described through a Kasner-type map and its symbolic dynamics. Our theorem is of a
+different kind: it concerns the flow at fixed volume, for $\Delta\in\{1,3\}$, and is proved by covering relations. For a
+charged particle in Wald's field, chaos of bound orbits is well documented numerically \cite{FS10,KKKS10,KST15}, and
+the only proof we know of is the perturbative one of \cite{SC02}. A computer-assisted proof of chaotic geodesics in the
+Manko--Novikov spacetime has recently been announced \cite{Pal26}; it treats a different system.
+
+\subsection{Scope}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Parameters.} Each theorem holds at the stated values. The same programs prove a new value in about a
+minute; a whole interval of parameters needs larger sets.
+\item \emph{What is described.} The theorems give a horseshoe, hence positive entropy on a compact invariant set; they
+do not describe the measure of the chaotic region seen in phase portraits.
+\item \emph{Checks.} The programs were recompiled and every certificate re-run by independent checks, including
+negative tests.
+\end{enumerate}
+
+\subsection{Plan}
+\Cref{sec:tools} states the two topological tools. \Cref{sec:hl} proves Theorem~A and \cref{sec:wald} Theorem~B.
+\Cref{sec:verif} describes the rigorous computations and \cref{sec:repro} the certificate files.
+
+%======================================================================
+\section{Covering relations and stretching along paths}\label{sec:tools}
+%======================================================================
+
+Both proofs work in a two-dimensional section, with one expanding and one contracting direction.
+
+\begin{definition}
+An \emph{h-set} is a parallelogram $X=\{c+M(x,y):(x,y)\in[-1,1]^2\}$ of a plane, $M$ invertible; $x$ is its
+\emph{unstable} coordinate and $\{x=\pm1\}$ are its \emph{sides}. A path in $X$ \emph{crosses} $X$ if it joins the two
+sides.
+\end{definition}
+
+\begin{lemma}[one expanding direction]\label{lem:cover}
+Let $X,Y$ be h-sets, with normalised coordinates $(x,y)$ and $(x',y')$, and let $f$ be continuous on $X$. Assume
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=2.6em]
+\item for every $p\in X$, $f(p)$ lies in $\{x'<-1\}\cup\{x'>1\}\cup\{|x'|\le1,\ |y'|<1\}$;
+\item $f$ maps one side of $X$ into $\{x'<-1\}$ and the other into $\{x'>1\}$.
+\end{enumerate}
+Then $f$ covers $Y$ in the sense of Zgliczyński and Gidea \cite{ZG04}, and every path that crosses $X$ contains a
+subpath $\sigma$ with $f(\sigma)\subset Y$ and $f(\sigma)$ crossing $Y$.
+\end{lemma}
+
+\begin{proof}
+Path form. Let $\gamma$ cross $X$, restricted so that it starts on one side and ends on the other, and let
+$g=x'\circ f\circ\gamma$. By (C2), $g(0)<-1$ and $g(1)>1$ (after reversing $\gamma$ if needed). Let $t_2$ be the first
+time with $g=1$ and $t_1<t_2$ the last time before $t_2$ with $g=-1$. On $[t_1,t_2]$, $|g|\le1$, so $|y'|<1$ by (C1):
+$f(\gamma([t_1,t_2]))\subset Y$, and its ends lie on the two sides of $Y$.
+
+Covering form. The set $U=\{x'<-1\}\cup\{x'>1\}\cup[-1,1]\times(-1,1)$ is open and star-shaped in $y'$. The homotopy
+that first scales the $y'$-component of $f$ to $0$, then the $y$-argument of $f$ to $0$, and finally interpolates
+linearly between $x\mapsto x'(f(x,0))$ and $x\mapsto\pm2x$, stays in $U$ and keeps the images of the sides in
+$\{|x'|>1\}$; it ends at $(x,y)\mapsto(\pm2x,0)$, of degree $\pm1$. This is the definition of a covering relation
+in \cite{ZG04}.
+\end{proof}
+
+\begin{theorem}[\cite{ZG04}]\label{thm:zg}
+Let $X_0\Rightarrow X_1\Rightarrow\dots\Rightarrow X_k$ be covering relations by maps $f_i$. There is $p\in X_0$ with
+$f_{i-1}\circ\dots\circ f_0(p)\in X_i$ for all $i$. If $X_k=X_0$, there is such a $p$ with $f_{k-1}\circ\dots\circ
+f_0(p)=p$. The same holds for bi-infinite chains.
+\end{theorem}
+
+\begin{theorem}[\cite{PZ07}, Theorem 5.3 and Lemma 5.1]\label{thm:pz}
+Let $N$ be an h-set and $F$ continuous on two disjoint compact sets $H_1,H_2\subset N$. Assume that for $i=1,2$ every
+path crossing $N$ contains a subpath $\sigma\subset H_i$ such that $F(\sigma)$ crosses $N$. Then $F$ has chaotic dynamics
+on two symbols: every sequence in $\{1,2\}^{\Z}$ is realised by an orbit visiting $H_{s_j}$ at time $j$, every periodic
+sequence by a periodic point, and there is a compact invariant $\Lambda\subset H_1\cup H_2$ on which $F$ is
+semi-conjugate to the Bernoulli shift; in particular $\htop(F|_\Lambda)\ge\log2$. If only one $H_1$ is given, $F$ has a
+fixed point in $N$ \cite[Theorem~5.1]{PZ07}.
+\end{theorem}
+
+Iterating the path form of \cref{lem:cover} gives the composition rule: if $X_0\Rightarrow\dots\Rightarrow X_k$, every
+path crossing $X_0$ has a subpath $\sigma$ with $f_{i-1}\circ\dots\circ f_0(\sigma)\subset X_i$ for all $i$ and the last
+image crossing $X_k$.
+
+%======================================================================
+\section{The Hořava--Lifshitz Mixmaster model}\label{sec:hl}
+%======================================================================
+
+\subsection{The system}
+In the Wainwright--Hsu variables $(\Sigma_+,\Sigma_-,N_1,N_2,N_3)$, the Bianchi~IX model of Hořava--Lifshitz gravity
+with parameter $v=0$ reads \cite[eq.~(1.7)]{CHLLS22}
+\begin{align*}
+\Sigma_+'&=2\bigl[(N_3-N_2)^2-N_1(2N_1-N_2-N_3)\bigr], &
+\Sigma_-'&=2\sqrt3\,(N_3-N_2)(N_1-N_2-N_3),\\
+N_1'&=4\Sigma_+N_1, & N_2'&=-2(\Sigma_++\sqrt3\Sigma_-)N_2,\\
+ & & N_3'&=-2(\Sigma_+-\sqrt3\Sigma_-)N_3.
+\end{align*}
+It has two first integrals: $\Sigma_+^2+\Sigma_-^2+\Omega_k$, with $\Omega_k=\sum N_i^2-2\sum_{i<j}N_iN_j$, and
+$N_1N_2N_3$. On the level
+\[
+L_c=\{\Sigma_+^2+\Sigma_-^2+\Omega_k=1,\ N_1N_2N_3=c,\ N_i>0\}
+\]
+the flow is that of a particle in the Bianchi~IX potential at fixed volume. We write $\Delta=3c^{2/3}$, so $\Delta=3$ for
+$c=1$ and $\Delta=1$ for $c=3^{-3/2}$. The vector field is homogeneous of degree two but the constraint is not, so
+different values of $c$ give systems that are not conjugate by scaling. In general relativity ($v=1/2$) the product
+$N_1N_2N_3$ is strictly monotone away from equilibria; the value $v=0$ makes it a first integral, and the dynamics at
+fixed $\Delta$ is the object studied in \cite{CHLLS22}.
+
+\subsection{Symmetry and reduced return map}
+The dihedral group $D_3$, permuting $N_1,N_2,N_3$ together with the corresponding rotations and reflections of
+$(\Sigma_+,\Sigma_-)$, leaves the field invariant. On the plane $N_2=N_3$ we have $(N_2-N_3)'=-4\sqrt3\,\Sigma_-N_2$,
+so the flow crosses
+\[
+\Pi=\{N_2=N_3,\ \Sigma_->0\}\cap L_c
+\]
+transversally. We use the coordinates $(s,u)$ on $\Pi$:
+\[
+N_2=N_3=e^s,\quad N_1=c\,e^{-2s},\quad \Sigma_+=Ru,\quad \Sigma_-=R\sqrt{1-u^2},\quad
+R=\sqrt{1-(N_1^2-4N_1e^s)}.
+\]
+For $z\in\Pi$, $P(z)$ follows the orbit of $z$ to its first crossing of one of the three planes $N_i=N_j$ (the start
+at time $0$ does not count) and applies the element of $D_3$ that maps this plane onto $\Pi$. Thus $P$ is the first
+return of the quotient flow $L_c/D_3$ to the image of the three planes. It preserves area and is reversible:
+$P\circ\rho\circ P=\rho$ with $\rho(s,u)=(s,-u)$.
+
+\begin{observation}\label{obs:hl}
+For $\Delta=3$, $P$ has a period-two orbit $\{(0.316151692,0),(-0.47055437,0)\}$ with multipliers of $P^2$ about
+$-2.894$ and $-0.3455$, and a symmetric homoclinic point near $(-0.383301377,0)$, where the unstable and stable curves
+meet at about $12^\circ$. For $\Delta=1$, the period-two orbit is $\{(-0.19405237,0),(-1.08804822,0)\}$, with
+multipliers $-2.980$ and $-0.3355$, and the symmetric homoclinic point is near $(-0.998469475,0)$, with angle about
+$11.8^\circ$. These values are numerical (\cref{fig:hl}).
+\end{observation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig1-mixmaster.pdf}
+\caption{Numerical phase portrait of the reduced return map $P$ of the Hořava--Lifshitz Bianchi~IX model at $\Delta=3$,
+in the coordinates $(s,u)$ of $\Pi$, with the period-two orbit and the symmetric homoclinic point used in the proof.}
+\label{fig:hl}
+\end{figure}
+
+\subsection{The theorem}
+
+\begin{theorem}\label{thm:hl}
+Let $\Delta\in\{1,3\}$. There are four pairwise disjoint h-sets $N_0,N_1,M,N_2\subset\Pi$ such that
+\[
+N_0\overset{P^2}{\Longrightarrow}N_0,\quad N_0\overset{P^2}{\Longrightarrow}N_1,\quad
+N_1\overset{P^{12}}{\Longrightarrow}M,\quad M\overset{P^{12}}{\Longrightarrow}N_2,\quad
+N_2\overset{P^2}{\Longrightarrow}N_0 .
+\]
+$N_0$ surrounds a point of the period-two orbit, $M$ the symmetric homoclinic point, and $N_1$, $N_2$ two points of the
+homoclinic orbit on its unstable and stable sides.
+\end{theorem}
+
+\begin{proof}
+Each relation is checked by \cref{lem:cover}, with $f$ the stated iterate of $P$; the computation is described in
+\cref{sec:verif-hl}. $P^K$ is continuous on each h-set: on each box of the subdivision the crossings are transverse and
+the plane of the $j$-th crossing depends only on the point, so the pieces agree. Disjointness is checked exactly on
+the parallelograms.
+\end{proof}
+
+\begin{corollary}\label{cor:hl}
+Let $G$ be the graph with edges $N_0\to N_0$ (two steps of $P$), $N_0\to N_1$ (two), $N_1\to M$ (twelve), $M\to N_2$
+(twelve), $N_2\to N_0$ (two), and let $\rho>1$ solve $\rho^{-2}+\rho^{-28}=1$, so $\log\rho\approx0.07183$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Every admissible finite, infinite or periodic sequence of $G$ is realised by an orbit of $P$, and every periodic
+one by a periodic point. Two distinct sequences that start at $N_0$ are realised by distinct points.
+\item $P$ has infinitely many distinct periodic orbits, and the number of points with $P^nx=x$ grows at least like
+$\rho^n$ along even $n$.
+\item Let $\Lambda_0\subset N_0$ be the set of points that realise a bi-infinite admissible sequence and
+$\hat\Lambda=\bigcup_jP^j(\Lambda_0)$, with $j$ below the length of the current edge. Then $\hat\Lambda$ is compact and
+invariant, $P$ is continuous on it, and $\htop(P|_{\hat\Lambda})\ge\log\rho$.
+\item The Hořava--Lifshitz flow on $L_c$ has infinitely many geometrically distinct periodic orbits, and positive
+topological entropy on the compact invariant set swept by the orbits of $\hat\Lambda$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) follows from \cref{thm:zg} applied to the chains of $G$. For distinctness: the only edges into $N_0$ ($N_0\to N_0$
+and $N_2\to N_0$) both take two steps, so two sequences from $N_0$ first differ at the same time, in two disjoint sets.
+
+(b) Let $A$ be the loop $N_0\to N_0$ and $B$ the loop through $N_1,M,N_2$, of $28$ steps. The words $A^kB$, $k\ge0$,
+give periodic points; a single periodic orbit cannot realise infinitely many of them, since its even iterates would
+all lie in $N_0$, while it visits $M$ and $M\cap N_0=\emptyset$. Counting the closed words of length $n$ gives the growth
+rate $\rho$, the largest root of the characteristic equation of $G$ with edge lengths, which is $\rho^{-2}+\rho^{-28}=1$.
+
+(c) Distinct words of length $n$ give points that are $(n,\varepsilon)$-separated, with $\varepsilon$ the least distance
+between the h-sets; hence $\htop(P|_{\hat\Lambda})\ge\log\rho$.
+
+(d) A periodic orbit of the quotient flow lifts to a periodic orbit of the flow, with period multiplied by at most $3$,
+the largest order of an element of $D_3$. The return time is continuous and bounded below by a positive constant on
+the compact set $\hat\Lambda$ (numerically between $0.15$ and $0.46$ per crossing), so Abramov's formula transfers
+positive entropy from $P|_{\hat\Lambda}$ to the flow on the swept compact set. A continuous positive change of time
+preserves positivity of entropy on a compact set, so this holds in Wainwright--Hsu time and in physical time.
+\end{proof}
+
+\begin{remark}
+Statement (c) concerns $P$ itself on the tower $\hat\Lambda$. A semi-conjugacy of $P$ to a shift on the alphabet
+$\{N_0,N_1,M,N_2\}$ would need the intermediate iterates along each edge to avoid the h-sets; numerically they stay at
+distance at least $4.9$ (in units of $N_0$), and this is not used.
+\end{remark}
+
+%======================================================================
+\section{A charged particle around a magnetised black hole}\label{sec:wald}
+%======================================================================
+
+\subsection{The system}
+Wald's solution \cite{Wal74} describes a Schwarzschild black hole, here of mass $1$, in a uniform magnetic field with
+potential $A_\varphi=\tfrac B2r^2\sin^2\theta$, $A_t=0$. A particle of unit mass and charge $q$ has conserved energy
+$E=-p_t$ and angular momentum $L=p_\varphi$, and the mass constraint is $H=-\tfrac12$ with
+\[
+H=\tfrac12\Bigl[f\,p_r^2+\frac{p_\theta^2}{r^2}-\frac{E^2}{f}+W^2\Bigr],\qquad f=1-\frac2r,\qquad
+W=\frac{L}{r\sin\theta}-b\,r\sin\theta,\quad b=\frac{qB}2 .
+\]
+In proper time the reduced system on $(r,\theta,p_r,p_\theta)$ is
+\[
+\dot r=f p_r,\quad \dot\theta=\frac{p_\theta}{r^2},\quad
+\dot p_r=-\Bigl[\frac{p_r^2}{r^2}-\frac{p_\theta^2}{r^3}+\frac{E^2}{r^2f^2}+W\partial_rW\Bigr],\quad
+\dot p_\theta=-W\partial_\theta W,
+\]
+with $\partial_rW=-L/(r^2\sin\theta)-b\sin\theta$ and $\partial_\theta W=-L\cos\theta/(r\sin^2\theta)-br\cos\theta$.
+We fix $b=1$, $L=10$, $E^2=31/50$; the programs use these exact rationals in interval arithmetic.
+
+\subsection{Section and return map}
+On $\Sigma^+=\{\theta=\pi/2,\ p_\theta>0\}$ we use the coordinates $(r,p_r)$; there
+$p_\theta=r\sqrt{q(r,p_r)}$ with $q=E^2/f-1-W^2-fp_r^2$. $P(x)$ is the next point where the orbit of $x$ crosses
+$\theta=\pi/2$ with $\theta$ increasing. $P$ preserves $dr\wedge dp_r$ and is reversible: with $S(r,p_r)=(r,-p_r)$,
+$P^{-1}=SPS$.
+
+\begin{observation}\label{obs:wald}
+$P$ has a hyperbolic fixed point $p\approx(2.9971836,\,0.4594004)$ with multipliers $\lambda_u\approx50.926$ and
+$\lambda_s\approx0.01964$, and a transverse homoclinic orbit: starting at $x_0=p+u_0v_u$ with $u_0\approx-4.196\cdot10^{-7}$,
+the unstable direction is stretched by $50.9$, $50.7$, $41.5$, $11.1$, $47.4$ along $x_0,\dots,x_4$, the stable one
+contracted by at most $0.104$, and the two directions keep an angle of at least $51^\circ$ (\cref{fig:wald}). These
+values are numerical and are not used in the proof.
+\end{observation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2-wald.png}
+\caption{Charged particle in Wald's field, $b=1$, $L=10$, $E^2=31/50$ (numerical). (a) Section $\Sigma^+$. (b) The
+homoclinic orbit in the eigen-coordinates of the fixed point. (c) The periodic orbit of Theorem~B(1) in the meridian
+plane.}
+\label{fig:wald}
+\end{figure}
+
+\subsection{The theorem}
+
+\begin{theorem}\label{thm:wald}
+There are nine h-sets $N_0,A_0,\dots,A_7\subset\Sigma^+$, with $N_0\cap A_0=\emptyset$, such that
+\[
+N_0\Rightarrow N_0,\qquad N_0\Rightarrow A_0\Rightarrow A_1\Rightarrow\dots\Rightarrow A_7\Rightarrow N_0,
+\]
+each relation by one step of $P$. Consequently the three statements of Theorem~B hold.
+\end{theorem}
+
+\begin{proof}
+The ten relations are checked by \cref{lem:cover} (\cref{sec:verif-wald}); $P$ is continuous on each h-set, because CAPD
+proves that the crossing of the section is transverse, and the implicit function theorem applies. Let $F=P^9$,
+\begin{gather*}
+H_1=\{x\in N_0:\ P^i(x)\in N_0,\ 1\le i\le9\},\\
+H_2=\{x\in N_0:\ P(x)\in A_0,\dots,P^8(x)\in A_7,\ P^9(x)\in N_0\}.
+\end{gather*}
+They are compact, and disjoint since $P(H_1)\subset N_0$, $P(H_2)\subset A_0$. By the composition rule of
+\cref{sec:tools} applied to the two loops of length nine, $F$ stretches $N_0$ along paths onto itself with crossing sets
+$H_1$ and $H_2$, and $F$ is continuous on $H_1\cup H_2$. \Cref{thm:pz} gives Theorem~B(2). The relation $N_0\Rightarrow
+N_0$ alone gives a fixed point of $P$ in $N_0$, which is (1); the corresponding orbit leaves the plane because it
+crosses it transversally. For (3), $\Lambda'=\bigcup_{i<9}P^i(\Lambda)$ is compact, $P$ is continuous on it and
+$P(\Lambda')\subset\Lambda'$; since $\htop(T^m)=m\,\htop(T)$ and entropy is monotone under restriction \cite{Wal82},
+$\htop(P|_{\Lambda'})=\tfrac19\htop(P^9|_{\Lambda'})\ge\tfrac19\htop(F|_\Lambda)\ge\tfrac19\log2$. A periodic sequence of
+minimal period $n$ gives a periodic point of $F$ of minimal period $n$, hence a periodic point of $P$ of period at least
+$n$.
+\end{proof}
+
+The orbits of Theorem~B are bound: they return to $\Sigma^+$ near $r\approx3$ forever. This is the regime of bound
+chaotic motion observed in \cite{KKKS10,KST15}.
+
+%======================================================================
+\section{The rigorous computations}\label{sec:verif}
+%======================================================================
+
+Both verifiers use the CAPD library \cite{CAPD21}, version 6, with the $C^0$ Lohner method and Taylor order $20$, and
+check (C1)--(C2) of \cref{lem:cover} on a subdivision of each h-set: a box is accepted if its image lies in
+$\{x'>1\}$, in $\{x'<-1\}$, or in $\{|y'|<1\}$; the sides are checked as degenerate segments. All bounds are compared
+with the target without rounding.
+
+\subsection{Mixmaster}\label{sec:verif-hl}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Initial set.} The chart $\varphi:(s,u)\mapsto(\Sigma_+,\Sigma_-,N_1,N_2,N_3)$ is applied to a box by the
+mean-value form around its centre, with $c$ entered as an interval; the centres and half-sides of the boxes are dyadic
+and checked to be exact in double precision.
+\item \emph{Counting crossings.} At each step the enclosure of the step is computed; at most one gap $N_i-N_j$ may
+contain $0$ on it, and its derivative must have a strict sign there (otherwise the step is divided, down to
+$10^{-6}$). A window opens when a gap contains $0$ and closes when the whole set has crossed. Because the set at the
+start of a step lies in the step enclosure, every point crosses each plane at most once inside a window and exactly
+once when it closes; when the $(K-1)$-th crossing is complete, every point has made exactly $K-1$ crossings in the same
+order.
+\item \emph{The $K$-th crossing.} A CAPD Poincaré map onto the plane of the open window, in affine coordinates centred
+on the plane, gives the image; the symmetry to $\Pi$ and the target coordinates are applied by the mean-value form. The
+return times of this map must lie strictly inside the crossing window, and the image must stay away from the two other
+planes.
+\end{enumerate}
+The h-sets of $N_1$ and $M$ have sides of order $10^{-5}$ and $4\cdot10^{-6}$. For $\Delta=3$ the relation
+$N_1\Rightarrow M$ needs $1\,373$ boxes, for $\Delta=1$ it needs $1\,405$. Each full chain re-runs in about $30$ seconds.
+An independent referee recompiled the verifier, re-ran both chains, compared $48$ point evaluations with an
+independently written integrator, and checked the first integrals and the $D_3$ symmetry to $10^{-14}$.
+
+\subsection{Black hole}\label{sec:verif-wald}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Energy level.} On a box $B=c+M([u]\times[v])$ of $\Sigma^+$, $p_\theta=\phi(r,p_r)=r\sqrt q$ is enclosed by
+the mean-value form around $c$, with the gradient enclosed on the hull of $B$ and $c$, and $q>0$ is checked on that
+hull.
+\item \emph{Crossing.} CAPD integrates the set to the first crossing of $\theta=\pi/2$ with $\theta$ increasing and proves
+the crossing transverse.
+\item \emph{Target coordinates.} The image is written $(U,V)=A(P(x)-d)$, $d$ the target centre and $A$ the inverse of
+its frame. We add to $A$ a column in $\theta$ chosen to cancel the component of the vector field at $d$. This does not
+change $(U,V)$ on the true image, where $\theta=\pi/2$ exactly, and it removes to first order the effect of the
+uncertainty of the return time: the enclosures in $V$ become $25$ to $40$ times narrower.
+\end{enumerate}
+$N_0$ is a square of half-side $2\cdot10^{-8}$ in the eigenframe of $p$; $A_1,\dots,A_7$ have half-sides $10^{-7}$
+(unstable) and $2\cdot10^{-8}$ (stable). \Cref{tab:wald} gives the result.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrcc}
+\toprule
+relation & boxes & $\max|V|$ (target $2\cdot10^{-8}$) & least gap in $U$ for (C2)\\
+\midrule
+$N_0\Rightarrow N_0$ & 24 & $8.9\cdot10^{-9}$ & $7.5\cdot10^{-7}$\\
+$N_0\Rightarrow A_0$ & 24 & $8.9\cdot10^{-9}$ & $2.5\cdot10^{-7}$\\
+$A_0\Rightarrow A_1$ & 93 & $1.20\cdot10^{-8}$ & $4.7\cdot10^{-6}$\\
+$A_1\Rightarrow A_2$ & 54 & $1.45\cdot10^{-8}$ & $4.7\cdot10^{-6}$\\
+$A_2\Rightarrow A_3$ & 36 & $1.81\cdot10^{-8}$ & $3.9\cdot10^{-6}$\\
+$A_3\Rightarrow A_4$ & 24 & $1.39\cdot10^{-8}$ & $9.5\cdot10^{-7}$\\
+$A_4\Rightarrow A_5$ & 36 & $1.94\cdot10^{-8}$ & $4.4\cdot10^{-6}$\\
+$A_5\Rightarrow A_6$ & 54 & $1.36\cdot10^{-8}$ & $4.7\cdot10^{-6}$\\
+$A_6\Rightarrow A_7$ & 57 & $1.66\cdot10^{-8}$ & $4.7\cdot10^{-6}$\\
+$A_7\Rightarrow N_0$ & 54 & $1.81\cdot10^{-8}$ & $4.8\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{The ten relations of \cref{thm:wald} (Taylor order $20$, $C^0$; $33$ seconds on four cores). ``Boxes''
+counts the boxes for (C1) and the side segments for (C2). The subdivision stops as soon as a box passes, so $\max|V|$
+reflects the largest accepted box rather than the geometry.}
+\label{tab:wald}
+\end{table}
+
+The chain also passes at Taylor order $25$ and with $C^1$ sets. An independent referee checked the equations of
+motion, wrote a separate checker (initial grid $7\times5$, sides cut in $9$, exact rational comparisons, disjointness
+by a separating axis), and confirmed that all ten relations pass; its negative tests (a shifted target band, a widened
+target, a false relation $A_0\Rightarrow A_2$, an $A_0$ that overlaps $N_0$) are all rejected.
+
+\section{Conclusion}\label{sec:conclusion}
+Two relativistic systems are chaotic at explicit parameters: the Bianchi~IX cosmology of Hořava--Lifshitz gravity at
+$v=0$ and $\Delta\in\{1,3\}$, and a charged particle around a Schwarzschild black hole in Wald's magnetic field at
+$qB/2=1$, $L=10$, $E^2=31/50$. In both cases covering relations along a homoclinic orbit give a horseshoe and positive
+topological entropy on a compact invariant set. The proofs hold at the stated values only (\cref{sec:repro} re-runs them
+in about a minute). Three questions remain: to cover whole intervals of parameters, which needs larger sets; to
+measure the chaotic region seen in phase portraits, which a horseshoe does not do; and to apply the method to other
+values of $v$ and to other relativistic systems.
+
+%======================================================================
+\section{Certificates and how to re-run them}\label{sec:repro}
+%======================================================================
+
+All files are in the folder \texttt{code/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-relativistic-chaos}.
+{\sloppy
+\begin{itemize}[leftmargin=*]
+\item Mixmaster, \texttt{code/mixmaster/}: verifier \texttt{code/couvre.cpp}, driver \texttt{code/verifier\_chaine.py},
+certificates \texttt{certificats/certif\_c1} ($\Delta=3$) and \texttt{certificats/certif\_delta1} ($\Delta=1$), each with
+the exact h-sets in \texttt{resume.json} and the enclosures of every box; last run \texttt{rejeu\_durci.log}; independent
+check scripts in \texttt{independent-check/}.
+\item Black hole, \texttt{code/black-hole/}: verifier \texttt{capd/wald\_seg.cpp}, driver \texttt{verif\_chaine.py},
+certificate \texttt{certificat/chaine\_fp4.json} (doubles in hexadecimal), logs \texttt{certificat/journal\_o20\_c0.json},
+\texttt{journal\_o25\_c0.json}, \texttt{journal\_o20\_c1.json}; numerical construction
+\texttt{certificat/construction\_numerique.json}; independent checker \texttt{independent-check/rap\_verif.py}.
+\end{itemize}}
+With CAPD~6 compiled (\url{https://github.com/CAPDGroup/CAPD}), each verifier is built by
+\texttt{g++ -O2 -std=c++17 <file>.cpp \$(pkg-config --cflags --libs capd)}; each chain re-runs in under a minute.
+
+\subsection*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{CAPD21} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczyński, CAPD::DynSys: a flexible C++ toolbox for rigorous
+numerical analysis of dynamical systems, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 101 (2021), 105578,
+\doi{10.1016/j.cnsns.2020.105578}.
+\bibitem{CHLLS22} K.~Church, O.~Hénot, P.~Lappicy, J.-P.~Lessard, H.~Sprink, Periodic orbits in Hořava--Lifshitz
+cosmologies, Gen.\ Relativ.\ Gravit.\ 55 (2023), \doi{10.1007/s10714-022-03054-8}; \arxiv{2203.03763}.
+\bibitem{FS10} V.~P.~Frolov, A.~A.~Shoom, Motion of charged particles near a weakly magnetized Schwarzschild black
+hole, Phys.\ Rev.\ D 82 (2010), 084034, \doi{10.1103/PhysRevD.82.084034}.
+\bibitem{HLU22} J.~Hell, P.~Lappicy, C.~Uggla, Bifurcations and chaos in Hořava--Lifshitz cosmology, Adv.\ Theor.\
+Math.\ Phys.\ 26 (2022), 2095--2211, \doi{10.4310/ATMP.2022.v26.n7.a4}; \arxiv{2012.07614}.
+\bibitem{KKKS10} O.~Kopáček, V.~Karas, J.~Kovář, Z.~Stuchlík, Transition from regular to chaotic circulation in
+magnetized coronae near compact objects, Astrophys.\ J.\ 722 (2010), 1240--1259, \doi{10.1088/0004-637X/722/2/1240}.
+\bibitem{KST15} M.~Kološ, Z.~Stuchlík, A.~Tursunov, Quasi-harmonic oscillatory motion of charged particles around a
+Schwarzschild black hole immersed in a uniform magnetic field, Class.\ Quantum Grav.\ 32 (2015), 165009,
+\doi{10.1088/0264-9381/32/16/165009}.
+\bibitem{Pal26} S.~Pal, Chaotic geodesics in the Manko--Novikov spacetime: a computer-assisted proof and a Melnikov
+theorem (AI-assisted), Zenodo preprint, November 2026, \doi{10.5281/zenodo.24623275} (version~4 of 4 December 2026:
+\doi{10.5281/zenodo.24817698}).
+\bibitem{PZ07} M.~Pireddu, F.~Zanolin, Cutting surfaces and applications to periodic points and chaotic-like dynamics,
+\arxiv{0704.2328}, 2007.
+\bibitem{SC02} M.~Santoprete, G.~Cicogna, Chaos in black holes surrounded by electromagnetic fields, Gen.\ Relativ.\
+Gravit.\ 34 (2002), 1107--1119, \doi{10.1023/A:1016570106387}.
+\bibitem{Wal74} R.~M.~Wald, Black hole in a uniform magnetic field, Phys.\ Rev.\ D 10 (1974), 1680--1685,
+\doi{10.1103/PhysRevD.10.1680}.
+\bibitem{Wal82} P.~Walters, An Introduction to Ergodic Theory, Graduate Texts in Mathematics 79, Springer, 1982.
+\bibitem{ZG04} P.~Zgliczyński, M.~Gidea, Covering relations for multidimensional dynamical systems, J.\ Differential
+Equations 202 (2004), 32--58, \doi{10.1016/j.jde.2004.03.013}.
+\end{thebibliography}
+
+\end{document}
