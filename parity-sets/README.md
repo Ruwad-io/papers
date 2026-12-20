@@ -24,16 +24,7 @@ such as "Lights Out". The paper gives the exact minimum and the shapes that reac
 
 ## Technical summary
 
-Let $G$ be a graph on $n$ vertices without isolated vertices and let $\ell\colon V(G)\to\{0,1\}$ prescribe a parity at
-every vertex. A set $S\subseteq V(G)$ is $\ell$-admissible if every $v\in S$ has $\deg_{G[S]}(v)\equiv\ell(v)\pmod 2$. We
-prove that the number $N_\ell(G)$ of $\ell$-admissible sets (the empty set included) is at least $2^{n/2}$ for even $n$ and
-$3\cdot2^{(n-3)/2}$ for odd $n$, for every $\ell$. The bound is attained by stars and by perfect matchings, improves the bound
-$3^{n/4}$ of Gutin, Hao and Zhou (2026), and is optimal. The proof is a three-term recursion (deletion, local
-complementation, pivot); it also characterises the extremal pairs $(G,\ell)$ recursively and gives a polynomial-time
-algorithm that outputs an admissible set outside any given list of fewer than $2^{n/2}$ sets. We also show
-$N_\ell(G)\le2^{n-1}+1$, that the multiset $\{N_\ell(G)\}_\ell$ is invariant under local complementation, and, through a
-cut-rank formula for $N_\ell(G)$, that the Aigner–van der Holst interlace polynomial satisfies $\min Q(G;4)=(2+o(1)) 3^n$
-over graphs on $n$ vertices.
+Let $`G`$ be a graph on $`n`$ vertices without isolated vertices and let $`\ell\colon V(G)\to\{0,1\}`$ prescribe a parity at every vertex. A set $`S\subseteq V(G)`$ is $`\ell`$-admissible if every $`v\in S`$ has $`\deg_{G[S]}(v)\equiv\ell(v)\pmod 2`$. We prove that the number $`N_\ell(G)`$ of $`\ell`$-admissible sets (the empty set included) is at least $`2^{n/2}`$ for even $`n`$ and $`3\cdot2^{(n-3)/2}`$ for odd $`n`$, for every $`\ell`$. The bound is attained by stars and by perfect matchings, improves the bound $`3^{n/4}`$ of Gutin, Hao and Zhou (2026), and is optimal. The proof is a three-term recursion (deletion, local complementation, pivot); it also characterises the extremal pairs $`(G,\ell)`$ recursively and gives a polynomial-time algorithm that outputs an admissible set outside any given list of fewer than $`2^{n/2}`$ sets. We also show $`N_\ell(G)\le2^{n-1}+1`$, that the multiset $`\{N_\ell(G)\}_\ell`$ is invariant under local complementation, and, through a cut-rank formula for $`N_\ell(G)`$, that the Aigner–van der Holst interlace polynomial satisfies $`\min Q(G;4)=(2+o(1)) 3^n`$ over graphs on $`n`$ vertices.
 
 ## Contents
 
