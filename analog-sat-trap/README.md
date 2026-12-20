@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25458766](https://doi.org/10.5281/zenodo.25458766).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459494](https://doi.org/10.5281/zenodo.25459494).
 
 ## In plain words
 
@@ -19,13 +19,13 @@ The dials never point to a solution, so the machine never answers. This had been
 computer simulations by Pershin and Nguyen; here it is proved, with exact computer-checked
 arithmetic.
 
-Why it matters: analog solvers are being built in hardware. The paper shows that their
-promise "always finds a solution" is not true as stated. The trapping starting positions
-form a small region, and how large it is remains unknown.
+These starting positions form a nonempty open set. That is enough to rule
+out the claim that the solver succeeds from almost every starting position.
+The size of the full trapping region remains unknown.
 
 ## Technical summary
 
-The continuous-time SAT solver of Ercsey-Ravasz and Toroczkai evolves spins $`s\in[-1,1]^N`$ and positive clause weights $`a`$. It was stated in 2012 to find a solution of every satisfiable formula from almost all initial conditions, and Pershin and Nguyen observed numerically that on $`3`$-XORSAT instances all spins may tend to $`0`$. We prove this phenomenon. Our main result: for the four clauses of $`x_1\oplus x_2\oplus x_3=1`$ there are explicit open sets of initial data from which the spins tend to $`0`$ while the weights diverge, and the sign pattern of the spins is never a solution. For every system of such parity equations, with the customary initial weights $`a_m(0)=1`$, the spins tend to $`0`$ from a small explicit ball; and for the connected $`16`$-clause formula encoding four equations on $`\{1,2,3,4\}`$, with weights exactly $`1`$, there is a non-empty open set of initial spins from which the unique solution is never read. The last result follows from a general theorem whose hypotheses are checked in exact rational and interval arithmetic; we also certify four explicit boxes of initial data with spins up to $`0.6`$. For all four weight laws in use, a spectral condition gives return to the centre from an open set. The trap sets are small, and their measure is not determined.
+The continuous-time SAT solver of Ercsey-Ravasz and Toroczkai evolves spins $`s\in[-1,1]^N`$ and positive clause weights $`a`$. It was stated in 2012 to find a solution of every satisfiable formula from almost all initial conditions, and Pershin and Nguyen observed numerically that on $`3`$-XORSAT instances all spins may tend to $`0`$. We prove this phenomenon. Our main result: for the four clauses of $`x_1\oplus x_2\oplus x_3=1`$ there are explicit open sets of initial data from which the spins tend to $`0`$ while the weights diverge, and the sign pattern of the spins is never a solution. In any system of such parity equations in which each variable occurs at least once, the spins tend to $`0`$ from a small explicit ball when $`a_m(0)=1`$ for every clause. For the connected $`16`$-clause formula encoding four equations on $`\{1,2,3,4\}`$, again with unit initial weights, there is a non-empty open set of initial spins from which the unique solution is never read. The last result follows from a general theorem whose hypotheses are checked in exact rational and interval arithmetic; we also certify four explicit boxes of initial data with spins up to $`0.6`$. For all four weight laws in use, a spectral condition gives return to the centre from an open set. The trap sets are small, and their measure is not determined.
 
 ## Contents
 
@@ -50,11 +50,6 @@ cd code && bash run_all.sh
 
 File names cited in the paper are relative to `code/`.
 
-## Use of AI
-
-The author used generative AI tools in the preparation of this work, including for proofs
-and code, and takes full responsibility for its content.
-
 ## Cite
 
 ```bibtex
@@ -63,7 +58,7 @@ and code, and takes full responsibility for its content.
   title  = {Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25458766},
+  doi    = {10.5281/zenodo.25459494},
   url    = {https://github.com/Ruwad-io/paper-analog-sat-trap}
 }
 ```

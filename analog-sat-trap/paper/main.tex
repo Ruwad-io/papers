@@ -32,6 +32,7 @@
 \newcommand{\hb}{\bar h}
 \DeclareMathOperator{\sgn}{sign}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 
 \title[Traps in the analog SAT solver of Ercsey-Ravasz and Toroczkai]{Rigorous traps for parity formulas\\ in the analog SAT solver of Ercsey-Ravasz and Toroczkai}
@@ -50,9 +51,10 @@ The continuous-time SAT solver of Ercsey-Ravasz and Toroczkai evolves spins $s\i
 was stated in 2012 to find a solution of every satisfiable formula from almost all initial conditions, and Pershin and Nguyen
 observed numerically that on $3$-XORSAT instances all spins may tend to $0$. We prove this phenomenon. Our main result: for the
 four clauses of $x_1\oplus x_2\oplus x_3=1$ there are explicit open sets of initial data from which the spins tend to $0$ while
-the weights diverge, and the sign pattern of the spins is never a solution. For every system of such parity equations, with the
-customary initial weights $a_m(0)=1$, the spins tend to $0$ from a small explicit ball; and for the connected $16$-clause formula
-encoding four equations on $\{1,2,3,4\}$, with weights exactly $1$, there is a non-empty open set of initial spins from which the
+the weights diverge, and the sign pattern of the spins is never a solution. In any system of such parity equations in which
+each variable occurs at least once, the spins tend to $0$ from a small explicit ball when $a_m(0)=1$ for every clause.
+For the connected $16$-clause formula
+encoding four equations on $\{1,2,3,4\}$, again with unit initial weights, there is a non-empty open set of initial spins from which the
 unique solution is never read. The last result follows from a general theorem whose hypotheses are checked in exact rational and
 interval arithmetic; we also certify four explicit boxes of initial data with spins up to $0.6$. For all four weight laws in use,
 a spectral condition gives return to the centre from an open set. The trap sets are small, and their measure is not determined.
@@ -197,8 +199,8 @@ this for four different laws for the weights, among them the law
 \emph{The phenomenon studied in this paper is therefore known numerically.
 What we add are proofs, for the law \eqref{eq:ode}: for a single parity
 equation on three variables, with explicit open sets of initial conditions
-(\cref{thm:main,thm:unit}); for every system of parity equations on three
-variables, at unit weights and for very small initial spins
+(\cref{thm:main,thm:unit}); for every system of three-variable parity
+equations covering all variables, at unit weights and for very small initial spins
 (\cref{thm:A}); and, for one connected system, a solution that is never
 read, at unit weights and from a minute open set of initial spins
 (\cref{thm:C}).}
@@ -270,7 +272,10 @@ variables, with $b_e\in\{0,1\}$.  Its CNF encoding consists, for each
 equation, of the four clauses on $x_i,x_j,x_k$ that are violated exactly by
 the four assignments violating the equation; the formula $F$ is the parity
 system with the single equation $x_1\oplus x_2\oplus x_3=1$.  For a variable
-$i$ let $r_i$ be the number of equations that contain it.
+$i$ let $r_i$ be the number of equations that contain it. Throughout, every
+variable in a parity system occurs in at least one equation. This is
+necessary for convergence of all spins to zero from an open set. If
+$r_i=0$, then $\dot s_i=0$, so $s_i(t)=s_i(0)$ for all $t$.
 
 \begin{theorem}[Unit weights: attraction of the centre]\label{thm:A}
 Let $\cE$ be a parity system with $1\le r_i\le\Delta$ for all $i$, let
@@ -1911,7 +1916,7 @@ $\tilde f_{e,i}=f_{e,i}+2\sigma_e(s_jh_{e,k}+s_kh_{e,j})$.  Then
 \begin{equation}\label{eq:Kmaj}
 \begin{gathered}
  |\tilde f_{e,i}|\le u^2K_f,\qquad |\rho_{e,i}|\le u^2K_\rho,\qquad |g_{e,i}|\le uK_g,\qquad |\beta_e|\le uK_\beta,\\
- K_f=B_mu^3+2B_mu+4B_m+5\eta u^2+8\eta u+6\eta,\qquad
+ K_f=B_mu^3+2B_mu+4B_m+5\eta u^2+8\eta u+6\eta,\\
  K_\rho=B_mu^3+2B_mu+3B_m+5\eta u^2+7\eta u+4\eta,\\
  K_g=B_mu+\eta u^2+2\eta u+2\eta,\qquad K_\beta=B_mu^2+3\eta u+3\eta .
 \end{gathered}
@@ -1951,8 +1956,10 @@ $P$ and use $P^2=I$, so that $P\cdot\frac12NL^{-1}\cdot P=\tilde G$.
 \end{proof}
 
 \subsection{A Hilbert-metric lemma}
-For $Z,w\in(0,\infty)^N$ let $d_w(Z)=\log\max_i(Z_i/w_i)-\log\min_i(Z_i/w_i)$, the Hilbert
-projective distance from $Z$ to $w$.
+For $Z,w\in(0,\infty)^N$, the Hilbert projective distance from $Z$ to $w$ is
+\[
+d_w(Z)=\log\max_i(Z_i/w_i)-\log\min_i(Z_i/w_i).
+\]
 
 \begin{lemma}\label{lem:hilbert}
 Let $Z:[\tau_0,\tau_1)\to(0,\infty)^N$ be $C^1$ with $\dot Z=G(\tau)Z+F(\tau)$, $G,F$
@@ -2107,9 +2114,11 @@ Since $\|N'\|_\infty\le4r|\alpha'|_\infty$, $|R_i'|\le r|B'|_\infty$ and
 $\Lambda_{ii}'=R_i'+2/x^2$, we get $\|L'\|_\infty\le(k_LM+2)/x^2$.  By \eqref{eq:late},
 $|D'|_\infty\le(\frac12\hat nc_qM+\psi_1M^2/x)/x$, and $(L^{-1})'=-L^{-1}L'L^{-1}$, so
 \[
+\begin{gathered}
  \frac{|\Gamma|_\infty}M\le\frac1x\Bigl(\varphi_1M+\frac{\ell^2(k_LM+2)}x+\frac{\ell\psi_1M}x+\tfrac12\ell\hat nc_q\Bigr)
- \le\frac{\gamma_1m(x)+\gamma_0}x,\qquad
+ \le\frac{\gamma_1m(x)+\gamma_0}x,\\
  \frac{|E|_\infty}M\le\psi_1\frac{m(x)}x+\hat n\bar\nu(x)\le\hat e ,
+\end{gathered}
 \]
 the last because $|\frac12N\omega|_\infty\le\frac12\hat n\cdot2\bar\nu M$.
 
@@ -2710,8 +2719,8 @@ $t=8\log1.196\approx1.43$; that is, the sign read-out gives the model.
 \end{proposition}
 \begin{proof}
 Computer-assisted: validated integration in interval arithmetic with outward
-rounding by moving boxes (script \texttt{readout/certify\_read.py}, rerun
-for this paper, output \texttt{readout/certify\_read\_tetra\_rerun.txt});
+rounding by moving boxes (script \path{readout/certify_read.py}, rerun
+for this paper, output \path{readout/certify_read_tetra_rerun.txt});
 at $x=1.196$ the enclosures of the spins are contained in $(0,0.41]$ with lower
 bounds $0.023$, $0.216$, $1.9\cdot10^{-4}$, $0.354$.
 \end{proof}
@@ -2929,7 +2938,8 @@ $\dot a_m=a_mK_m^2$, $\dot a_m=K_m$ and $\dot a_m=K_m^2$, simulated in
 we have not carried out the analysis.
 
 (2) \emph{Larger XORSAT instances.}  \Cref{thm:A} proves convergence to the
-centre for every parity system at unit weights, but only for
+centre for every parity system with $r_i\ge1$ for all $i$, at unit
+weights and for
 $|s_i(0)|\le1/(2\cdot10^6\Delta)$, and \cref{thm:C} proves the never-read
 property for the single formula $\cT$, from the minute set $\cU$.  For the
 instance~(i) of \cref{ss:numerics} nothing about the read-out is proved (and
