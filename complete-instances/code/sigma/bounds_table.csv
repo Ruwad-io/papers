@@ -1,0 +1,13 @@
+gamma,log3_gamma,source,status
+2,0.630930,"trivial ({0,1}^d)",proof
+2.2101,0.721854,"Calderbank-Fishburn 1994",refereed
+2.2173,0.724815,"Edel 2004 (2.2174 in Tyrrell/Tao blog)",refereed
+2.218,0.725102,"Tyrrell, Discrete Anal. 2023",refereed
+2.2202,0.726004,"Romera-Paredes et al. (FunSearch), Nature 2024",refereed
+2.2203,0.726045,"Zhai et al. (X-evolve), arXiv:2508.07932, 2025",preprint
+2.2208,0.726250,"Naslund, announced (cited in arXiv:2401.12802, 2408.02328)",announced
+2.22920646813,0.729689,"Lu, arXiv:2611.30110, Nov 2026",preprint, unrefereed
+2.22967113979,0.729879,"Qian 2026, Tao constants page (replayed 13 Dec 2026)",unrefereed
+2.2297163382,0.729898,"Donahue 2026, Tao constants page (not confirmed)",unrefereed
+2.75510461302,0.922487,"Ellenberg-Gijswijt 2017 upper bound = theta_3",refereed (upper)
+3,1.000000,"trivial upper bound",proof

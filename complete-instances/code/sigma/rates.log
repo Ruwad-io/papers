@@ -1,0 +1,6 @@
+d=1  m3>=1 rate 0.0000   r3=2 rate 0.6309
+d=2  m3>=2 rate 0.3155   r3=4 rate 0.6309
+d=3  m3>=4 rate 0.4206   r3=9 rate 0.6667
+d=4  m3>=9 rate 0.5000   r3=20 rate 0.6817
+d=5  m3>=20 rate 0.5454   r3=45 rate 0.6930
+d=6  m3>=45 rate 0.5775   r3=112 rate 0.7158

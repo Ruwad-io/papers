@@ -1,0 +1,53 @@
+ p   k     n       m               family runs sat unsat conf_med conf_max time_max lw_max lw_mean
+ 2   4    15      35          planted_sat   10  10     0      0.5        2    0.000      -       -
+ 2   4    15      35  random_3cnf_same_nm   10  10     0      0.0        1    0.000      -       -
+ 2   4    15      35         random_signs   10  10     0      0.0        1    0.000      -       -
+ 2   5    31     155          planted_sat   10  10     0     13.5       43    0.000      -       -
+ 2   5    31     155  random_3cnf_same_nm   10   3     7     16.0       26    0.000      6    2.33
+ 2   5    31     155         random_signs   10   3     7     40.5       50    0.000      7    2.98
+ 2   6    63     651          planted_sat   10  10     0     29.5       43    0.000      -       -
+ 2   6    63     651  random_3cnf_same_nm   10   0    10     19.0       24    0.000      6    2.25
+ 2   6    63     651         random_signs   10   0    10     40.5       63    0.000      7    3.08
+ 2   7   127    2667          planted_sat   10  10     0     26.0       63    0.000      -       -
+ 2   7   127    2667  random_3cnf_same_nm   10   0    10     17.0       23    0.000      6     2.3
+ 2   7   127    2667         random_signs   10   0    10     48.5       61    0.000      8    3.12
+ 2   8   255   10795          planted_sat   10  10     0     44.0       56    0.001      -       -
+ 2   8   255   10795  random_3cnf_same_nm   10   0    10     18.5       29    0.000      6    2.47
+ 2   8   255   10795         random_signs   10   0    10     48.0       57    0.000      7    3.14
+ 2   9   511   43435          planted_sat   10  10     0     25.0       53    0.001      -       -
+ 2   9   511   43435  random_3cnf_same_nm   10   0    10     19.0       38    0.001      6    2.35
+ 2   9   511   43435         random_signs   10   0    10     46.5       57    0.001      8    3.11
+ 2  10  1023  174251          planted_sat   10  10     0     32.0       44    0.012      -       -
+ 2  10  1023  174251  random_3cnf_same_nm   10   0    10     17.5       31    0.012      6    2.41
+ 2  10  1023  174251         random_signs   10   0    10     43.0       60    0.007      7    3.08
+ 2  11  2047  698027          planted_sat   10  10     0     34.0       60    0.096      -       -
+ 2  11  2047  698027  random_3cnf_same_nm   10   0    10     20.5       29    0.061      5    2.42
+ 2  11  2047  698027         random_signs   10   0    10     45.0       57    0.029      7    3.18
+ 2  12  4095 2794155          planted_sat    3   3     0       19       47    0.209      -       -
+ 2  12  4095 2794155  random_3cnf_same_nm    3   0     3       23       24    0.123      -       -
+ 2  12  4095 2794155         random_signs    3   0     3       44       45    0.050      -       -
+ 3   2     9      12          planted_sat   10  10     0      0.0        0    0.000      -       -
+ 3   2     9      12  random_3cnf_same_nm   10  10     0      0.0        1    0.000      -       -
+ 3   2     9      12         random_signs   10  10     0      0.0        1    0.000      -       -
+ 3   3    27     117          planted_sat   10  10     0      6.5       54    0.000      -       -
+ 3   3    27     117  random_3cnf_same_nm   10   7     3      9.0       31    0.000      5    2.64
+ 3   3    27     117         random_signs   10   6     4     26.0       50    0.000      7    2.81
+ 3   4    81    1080          planted_sat   10  10     0     35.5       61    0.000      -       -
+ 3   4    81    1080  random_3cnf_same_nm   10   0    10     18.5       37    0.001      6    2.41
+ 3   4    81    1080         random_signs   10   0    10     40.5       52    0.000      8    3.09
+ 3   5   243    9801          planted_sat   10  10     0     36.5       57    0.001      -       -
+ 3   5   243    9801  random_3cnf_same_nm   10   0    10     20.5       30    0.000      6    2.53
+ 3   5   243    9801         random_signs   10   0    10     47.5       59    0.001      8    3.11
+ 3   6   729   88452          planted_sat   10  10     0     24.5       54    0.008      -       -
+ 3   6   729   88452  random_3cnf_same_nm   10   0    10     19.5       32    0.007      6     2.3
+ 3   6   729   88452         random_signs   10   0    10     48.5       64    0.001      7    3.18
+ 3   7  2187  796797          planted_sat    3   3     0       36       47    0.117      -       -
+ 3   7  2187  796797  random_3cnf_same_nm    3   0     3       27       30    0.073      -       -
+ 3   7  2187  796797         random_signs    3   0     3       42       50    0.029      -       -
+
+p=2         random_signs: fitted exponent of median conflicts in n (n>=60, 7 sizes): -0.001
+p=2  random_3cnf_same_nm: fitted exponent of median conflicts in n (n>=60, 7 sizes): +0.046
+p=2          planted_sat: fitted exponent of median conflicts in n (n>=60, 7 sizes): -0.056
+p=3         random_signs: fitted exponent of median conflicts in n (n>=60, 4 sizes): +0.012
+p=3  random_3cnf_same_nm: fitted exponent of median conflicts in n (n>=60, 4 sizes): +0.099
+p=3          planted_sat: fitted exponent of median conflicts in n (n>=60, 4 sizes): -0.032

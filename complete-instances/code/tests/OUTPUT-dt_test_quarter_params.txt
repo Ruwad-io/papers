@@ -1,0 +1,5 @@
+PASS Q1 parameters of Theorem quarter(b) with N^beta > 64u^2 (63 cases) : sample (u,gamma,beta,t): [(4, '1/2', '1/2', 9), (4, '1/2', '1/4', 29), (4, '1/2', '1/10', 89), (4, '2/3', '1/2', 13)]
+PASS Q2 exponent arithmetic of Theorem main(c)
+PASS Q3a binom(d,floor(d/3)) >= 2^(dH)/(d+1) (d<900), dH(j/d) >= bd-2 (12<=d<3000), floor identities
+PASS Q3b eps0/(576(d+1)) 2^(bd-sqrt(16d/3)) >= 2^(bk-3 sqrt k) for all k0 <= k < 200000 : k0 = 8022
+ALL PASS

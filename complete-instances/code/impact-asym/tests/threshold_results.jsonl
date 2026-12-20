@@ -1,0 +1,9 @@
+{"p": 2, "k": 7, "n": 127, "alpha": 3.6, "m": 457, "lines_satfrac": 1.0, "lines_conf_med": 59.5, "lines_conf_max": 747, "r3_satfrac": 1.0, "r3_conf_med": 46.0, "r3_conf_max": 681}
+{"p": 2, "k": 7, "n": 127, "alpha": 3.9, "m": 495, "lines_satfrac": 1.0, "lines_conf_med": 240.0, "lines_conf_max": 1991, "r3_satfrac": 1.0, "r3_conf_med": 165.5, "r3_conf_max": 1503}
+{"p": 2, "k": 7, "n": 127, "alpha": 4.1, "m": 521, "lines_satfrac": 0.9, "lines_conf_med": 692.0, "lines_conf_max": 5947, "r3_satfrac": 0.7666666666666667, "r3_conf_med": 975.0, "r3_conf_max": 3548}
+{"p": 2, "k": 7, "n": 127, "alpha": 4.27, "m": 542, "lines_satfrac": 0.5833333333333334, "lines_conf_med": 2459.5, "lines_conf_max": 6368, "r3_satfrac": 0.5, "r3_conf_med": 1174.0, "r3_conf_max": 3831}
+{"p": 2, "k": 7, "n": 127, "alpha": 4.4, "m": 559, "lines_satfrac": 0.4, "lines_conf_med": 2794.5, "lines_conf_max": 5172, "r3_satfrac": 0.3, "r3_conf_med": 1330.5, "r3_conf_max": 3121}
+{"p": 2, "k": 7, "n": 127, "alpha": 4.6, "m": 584, "lines_satfrac": 0.08333333333333333, "lines_conf_med": 2203.0, "lines_conf_max": 3579, "r3_satfrac": 0.1, "r3_conf_med": 1145.5, "r3_conf_max": 2351}
+{"p": 2, "k": 7, "n": 127, "alpha": 5.0, "m": 635, "lines_satfrac": 0.0, "lines_conf_med": 1590.5, "lines_conf_max": 2756, "r3_satfrac": 0.0, "r3_conf_med": 749.0, "r3_conf_max": 1409}
+{"p": 3, "k": 5, "n": 243, "alpha": 3.6, "m": 875, "lines_satfrac": 1.0, "lines_conf_med": 367.0, "lines_conf_max": 2912, "r3_satfrac": 1.0, "r3_conf_med": 322.0, "r3_conf_max": 3987}
+{"p": 3, "k": 5, "n": 243, "alpha": 3.9, "m": 948, "lines_satfrac": 1.0, "lines_conf_med": 3481.0, "lines_conf_max": 33763, "r3_satfrac": 1.0, "r3_conf_med": 2682.0, "r3_conf_max": 45240}

@@ -1,0 +1,2 @@
+hard/long_p3k3.json: p=3 k=3 n=27 CDCL conflicts=140 exact width w(F)=4 [161597 clauses kept, last step 323s]
+hard/p2k5.json: p=2 k=5 n=31 CDCL conflicts=173 exact width w(F)=4 [288118 clauses kept, last step 748s]

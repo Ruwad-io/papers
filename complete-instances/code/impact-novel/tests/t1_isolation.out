@@ -1,0 +1,6 @@
+Fano, colour cube: |S|=7 |T|=7 D=27 designated=343 maxdeg=108 <= 4D; q=0.0393; mean isolated=0.017 vs bound |des|q^3/2=0.010
+AG(2,3) S=7 pts, Moore cube: |S|=7 |T|=5 D=12 designated=125 maxdeg=87 <= 14D; q=0.0315; mean isolated=0.002 vs bound |des|q^3/2=0.002
+Z_9^1 group cube: |S|=8 |T|=7 D=27 designated=343 maxdeg=224 <= 63D; q=0.0099; mean isolated=0.001 vs bound |des|q^3/2=0.000
+Z_5^1 group cube: |S|=5 |T|=2 D=2 designated=8 maxdeg=61 <= 63D; q=0.0364; mean isolated=0.001 vs bound |des|q^3/2=0.000
+Z_4^2 group cube: |S|=8 |T|=4 D=8 designated=64 maxdeg=32 <= 63D; q=0.0182; mean isolated=0.000 vs bound |des|q^3/2=0.000
+t1 OK

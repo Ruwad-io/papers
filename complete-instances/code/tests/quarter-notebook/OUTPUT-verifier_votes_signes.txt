@@ -1,0 +1,9 @@
+3540 marges vérifiées en arithmétique entière
+1024 extensions vérifiées sur des points renumérotés
+Majorité fausse, témoin retrouvé 511 43435 168 {'essais': 8, 'profondeur': 2, 'parties': 1, 'voie': 'perceptron'}
+Quotient 16 trouvé par le générateur 127 40 34 {'essais': 1, 'profondeur': 0}
+63 bits, 3^16 modèles, un vote exceptionnel traité {'essais': 4, 'profondeur': 1}
+Remplissage 11 2047 224 libres, mots source 7
+Remplissage 15 32767 6144 libres, mots source 0
+Remplissage 14 16383 3808 libres, mots source 7
+exit 0

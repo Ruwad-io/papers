@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pb}[1]{\textup{\textsc{#1}}}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+
+\title[Induced-matching capacity and proof complexity on triple systems]{Induced-matching capacity governs the proof complexity\\ of satisfiability on triple systems}
+\author{Sameh Mohamed}
+\date{Note to paper D (\emph{Satisfiability on the lines of $\F_p^k$}); not refereed.}
+
+\begin{abstract}
+Paper~D \cite{D} (with its addendum \cite{A2}) shows that the worst-case resolution width, polynomial-calculus degree and logarithmic proof size of $3$-\pb{Sat} with one clause on every line of $\F_p^k$ are $N^{\sigma_p\pm o(1)}$, $N=p^k$, where $\sigma_p$ is the tri-coloured sum-free exponent ($p\ne3$) or the cap-set exponent ($p=3$).  Its proofs combine a random-subspace isolation argument of Fox and Lov\'asz, explicit algebraic zero-forcing gadgets, and the search-tree-to-width argument of Ben-Sasson and Wigderson.  We show that neither the subspaces nor the gadgets are needed, and that the phenomenon is a general principle about triple systems.  (i) For \emph{every} linear $3$-uniform hypergraph $H$ (two points on at most one line), every unsatisfiable $3$-CNF with one clause on each line of $H$ has resolution width and polynomial-calculus degree $O(\im(H^{(3)})^{1/3}\log^{10}N)$, where $H^{(3)}$ is the cube of $H$ and $\im$ the induced-matching number; the proof replaces random subspaces by random sampling of the vertices of the cube.  (ii) Conversely, in every triple system in which each point lies on no line or on at least $3M+20\ln(2N)$ lines, an induced matching of $M$ lines whose points are pairwise collinear yields an unsatisfiable signing of degree, width and log-size $\Omega(M)$; the zero-forcing is done by a random signing.  So $c\,\im(H)\lesssim w^*(H)\lesssim\im(H^{(3)})^{1/3}$ up to $\log^{10}N$ for every Steiner triple system, and every Steiner triple system on $N$ points has an unsatisfiable signing of width $\Omega(\sqrt N)$.  (iii) The two sides meet for families with a tensor-power structure, which gives exact exponents for new families: the zero-sum triples of $G^k$ for every finite abelian group $G$ of odd order, and for many groups of even order (all cyclic groups of prime-power order, $\mathbb Z_4^r$, elementary abelian $2$-groups), where the exponent is the tri-coloured sum-free exponent of $G$ (cap-set exponent if $G$ is an elementary abelian $3$-group); for instance $\log_9\Gamma_9=0.93755\ldots$ for $\mathbb Z_9^k$, while for $(\mathbb Z_3^2)^k$, of the same order, it is the cap-set exponent, at most $0.92249$ (for odd order the explicit gadgets of \cite{D} carry over, so that under the hypothesis (H) of \cite{D} the running-time exponent is the same); and the Moore (direct) powers $H^{[n]}$ of every Steiner triple system $H$ on $v$ points, where the exponent is $\log_v$ of the cap capacity of $H$, $\mathrm{AG}(n,3)$ being the case of the trivial system.  This answers, for odd order, problem~3 of \cite{D}, and shows that the conjecture stated there is stronger than needed and false unless the tri-coloured capacity of $\mathbb Z_5\times\mathbb Z_7$ is not multiplicative.
+\end{abstract}
+
+\maketitle
+
+\section{Statements}\label{sec:statements}
+
+\subsection{Setting}
+A \emph{triple system} is a pair $H=(V,\cL)$ of a finite set $V$ of $N$ \emph{points} and a set $\cL$ of $3$-subsets of $V$, the \emph{lines}, such that two points lie on at most one line (a linear $3$-uniform hypergraph).  It is a \emph{Steiner triple system} (STS) if every two points lie on exactly one line.  For $S\subseteq V$, $\cL(S)$ is the set of lines contained in $S$ and $d_S(x)$ the number of lines of $\cL(S)$ through $x$; $d(x)=d_V(x)$.  An \emph{induced matching} is a set of pairwise disjoint lines $\ell_1,\dots,\ell_M$ such that every line contained in $\ell_1\cup\dots\cup\ell_M$ is one of the $\ell_i$; $\im(H)$ is the largest size of an induced matching.  A \emph{signing} $\Phi$ of $H$ is a $3$-CNF on the Boolean variables $v_x$, $x\in V$, with exactly one $3$-clause $C_\ell$ on the variables of every line $\ell$ (signs arbitrary).  This is the setting of \cite[\S6.1]{D} with $(P,\cL)=(V,\cL)$.
+
+For an unsatisfiable CNF $F$ we use, as in \cite{D,A2}, the resolution width $w(F)$, the polynomial-calculus degree $\deg_\K(F)$ over a field $\K$, and the minimum numbers $S(F)$, $S_T(F)$ of clauses in a resolution and a tree-like resolution refutation.  For $\mu\in\{w,\deg_\K,\log_2S,\log_2S_T\}$ put
+\[ \mu^*(H)=\max\{\mu(\Phi):\Phi\text{ an unsatisfiable signing of }H\}. \]
+
+\begin{definition}[Cube]\label{def:cube}
+The \emph{cube} $H^{(3)}$ of a triple system $H=(V,\cL)$ is the triple system on $V^3$ whose lines are the sets $\{Y_1,Y_2,Y_3\}$ such that, for each coordinate $c\in\{1,2,3\}$, $\{Y_{1,c},Y_{2,c},Y_{3,c}\}$ is a line of $H$.  (It is a triple system: two of its points $Y_1\ne Y_2$ on a line differ in every coordinate, and the line through $Y_{1,c},Y_{2,c}$ determines $Y_{3,c}$.)
+\end{definition}
+
+For $S\subseteq V$ and $D_1,D_2,D_3\ge1$ let $T_S(D_1,D_2,D_3)$ be the number of lines of $\cL(S)$ having an ordering $(x,y,z)$ with $d_S(x)\le D_1$, $d_S(y)\le D_2$, $d_S(z)\le D_3$, and
+\[ \kappa(H)=\max_{S,D_1,D_2,D_3}\frac{T_S(D_1,D_2,D_3)}{\sqrt{D_1D_2D_3}}. \]
+If $H$ has a line then $\kappa(H)\ge1$ (take $S$ a line and $D_a=1$).  Let $\tau=\binom{\lfloor\log_2N\rfloor+2}3$.
+
+\subsection{Results}
+
+\begin{theorem}[Upper bound for every triple system]\label{thm:upper}
+Let $H$ be a triple system on $N\ge4$ points with at least one line, and $J=5708\,\kappa(H)\,\tau^3\ln N$.
+\begin{enumerate}
+\item[(a)] $\kappa(H)\le11.3\,\im(H^{(3)})^{1/3}$.
+\item[(b)] Every unsatisfiable signing $\Phi$ of $H$ has $w(\Phi)\le J+3$, $\deg_\K(\Phi)\le J+4$ for every field $\K$, and $\log_2S(\Phi)\le\log_2S_T(\Phi)\le J\log_2(N+1)+\log_2(24N)$.
+\item[(c)] Algorithm~T of \cite[\S6.4]{D} decides signings of $H$ in polynomial space and time $2^{O(\kappa(H)\log^{11}N)}$, and outputs a satisfying assignment when there is one.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Lower bound for dense triple systems]\label{thm:lower}
+There are absolute constants $c>0$ and $M_0$ such that the following holds.  Let $H$ be a triple system on $N$ points and $\ell_1,\dots,\ell_M$, $M\ge M_0$, an induced matching with union $U$ such that
+\begin{enumerate}
+\item[(P)] any two points of $U$ lying on different lines $\ell_i$ lie on a common line of $H$, and
+\item[(D)] every point of $V$ lies on no line or on at least $3M+20\ln(2N)$ lines.
+\end{enumerate}
+Then $H$ has an unsatisfiable signing $\Phi$ with $\deg_\K(\Phi)\ge cM$ for every field $\K$, $w(\Phi)\ge cM-1$, $\log_2S(\Phi)\ge cM$ and $\log_2S_T(\Phi)\ge cM$.  More precisely, for every list $\psi$ of $M$ strict $3$-clauses in which every variable occurs at least three times, $H$ has a signing $\Phi$ whose satisfying assignments correspond bijectively to those of $\psi$, and which is mapped onto $\psi$ by a substitution of variables (\Cref{prop:embedding}).
+\end{theorem}
+
+For a Steiner triple system, (P) holds for every induced matching and (D) reads $(N-1)/2\ge3M+20\ln(2N)$.
+
+\begin{corollary}[Every Steiner triple system]\label{cor:sts}
+Let $H$ be a Steiner triple system on $N$ points.  Then, with $c$ absolute and $\mu\in\{\deg_\K,w+1,\log_2S,\log_2S_T\}$,
+\[ c\,\min\bigl(\im(H),\tfrac N{12}\bigr)\ \le\ \mu^*(H)\ \le\ 2\cdot10^{5}\,\im(H^{(3)})^{1/3}\,\tau^3\ln N\cdot\log_2(N+1) \]
+for $N\ge N_0$, an absolute constant (the factor $\log_2(N+1)$ is needed only for $\mu=\log_2S,\log_2S_T$).  Moreover $\im(H)\ge\sqrt N/4$, so that $w^*(H)\ge c'\sqrt N$ for every Steiner triple system on $N\ge N_0$ points.
+\end{corollary}
+
+For families with a product structure the two sides of \Cref{cor:sts} coincide on the exponential scale.  The first such family consists of abelian groups.  For a finite abelian group $G$ and $k\ge1$ the \emph{lines} of $G^k$ are the $3$-subsets $\{x,y,z\}\subseteq G^k$ with $x+y+z=0$; $m_G(d)$ is the induced-matching number of the lines of $G^d$, $\tc_G(d)$ the largest size of a tri-coloured sum-free family in $G^d$ (as in \cite[\S1.1]{D}), and $G[2]=\{g:2g=0\}$, $2G=\{2g:g\in G\}$.
+
+\begin{theorem}[Abelian groups]\label{thm:groups}
+Let $G$ be a finite abelian group with $|G|\ge2$.  The limit $\sigma_G=\lim_d\frac1d\log_{|G|}m_G(d)$ exists and $\sigma_G\ge\frac12$.  Assume that $|G|$ is odd or that $|2G|\le|G|^{\sigma_G}$; the latter holds if $|G[2]|^2\ge|G|$ (e.g.\ for $\mathbb Z_2^r$ and $\mathbb Z_4^r$) and if $G$ is cyclic of prime-power order.  Then for every $\mu\in\{w,\deg_\K,\log_2S,\log_2S_T\}$ ($\K$ any field) the worst-case value of $\mu$ over unsatisfiable $3$-CNFs with one clause on every line of $G^k$ is $N^{\sigma_G\pm o(1)}$, $N=|G|^k$; such CNFs are decidable in time $2^{N^{\sigma_G+o(1)}}$.  Moreover:
+\begin{enumerate}
+\item[(i)] if $G$ is not an elementary abelian $3$-group, $\sigma_G=\lim_d\frac1d\log_{|G|}\tc_G(d)$, the tri-coloured sum-free exponent of $G$; for $G=\mathbb Z_q$ with $q$ a prime power, $\sigma_G=\log_q\Gamma_q$ with $\Gamma_q=\min_{0<\gamma<1}(1+\gamma+\dots+\gamma^{q-1})\gamma^{-(q-1)/3}$ \cite[Theorems~1.2, 1.3]{LS};
+\item[(ii)] if $G=\mathbb Z_3^r$, $\sigma_G$ is the cap-set exponent $\sigma_3$.
+\end{enumerate}
+\end{theorem}
+
+For $G=\mathbb Z_p$ this is \cite[Corollary~1.3]{D} and \cite[Theorem~C]{A2} (for $p=2$ the point $0$, which lies on no line, is added).  New are, for example:
+\[ \sigma_{\mathbb Z_4}=\log_4\Gamma_4=0.92614\ldots,\qquad \sigma_{\mathbb Z_9}=\log_9\Gamma_9=0.93755\ldots,\qquad \sigma_{\mathbb Z_{25}}=0.95062\ldots \]
+(\texttt{t3\_values.py}).  The groups $\mathbb Z_9^k$ and $(\mathbb Z_3^2)^k=\F_3^{2k}$ have the same order $9^k$; the first has exponent $0.93755\ldots$, the second the cap-set exponent, which is at most $\log_3\Gamma_3=0.92249\ldots$ \cite{EG,BCCGNSU}.  So the worst-case proof complexity of these two families differs by a power of $N$; the reason is that in $\mathbb Z_9$ an element of order $9$ allows the ``rainbow'' lifting of \cite[Lemma~4.2(ii)]{D}, which fails in exponent $3$.
+
+The second family consists of the Moore (direct) powers of Steiner triple systems.
+
+\begin{definition}[Moore powers]\label{def:moore}
+Let $H=(V,\cL)$ be an STS on $v\ge3$ points.  Its $n$-th \emph{Moore power} $H^{[n]}$ has point set $V^n$, and its lines are the $3$-sets $\{Y_1,Y_2,Y_3\}$ of distinct points such that every coordinate $\{Y_{1,c},Y_{2,c},Y_{3,c}\}$ is either a single point or a line of $H$.  It is an STS on $v^n$ points (two distinct points $Y,Y'$ determine the third point coordinatewise: $Y_c$ where $Y_c=Y'_c$, the third point of the line through $Y_c,Y'_c$ otherwise).  A \emph{cap} is a set of points containing no line; $r(H^{[n]})$ is the largest size of a cap.
+\end{definition}
+
+For the trivial STS $L=(\{0,1,2\},\{\{0,1,2\}\})$, $L^{[n]}$ is $\mathrm{AG}(n,3)$: the lines $\{x,x+d,x+2d\}$ of $\F_3^n$ are constant where $d_c=0$ and equal to $\{0,1,2\}$ where $d_c\ne0$.
+
+\begin{theorem}[Moore powers]\label{thm:moore}
+Let $H$ be an STS on $v\ge3$ points.  The limits $c(H)=\lim_n r(H^{[n]})^{1/n}=\lim_n\im(H^{[n]})^{1/n}$ exist and coincide, $2\le c(H)\le v$, and for every $\mu\in\{w,\deg_\K,\log_2S,\log_2S_T\}$
+\[ \mu^*(H^{[n]})=N^{\log_vc(H)\pm o(1)},\qquad N=v^n; \]
+signings of $H^{[n]}$ are decidable in time $2^{N^{\log_vc(H)+o(1)}}$.  For $H=L$ this is \cite[Corollary~1.4(iii)]{D}, with $c(L)$ the cap-set capacity.
+\end{theorem}
+
+For the Fano plane $c(\mathrm{Fano})\ge r(\mathrm{Fano})=4$, so the exponent of its Moore powers is at least $\log_74=0.7124$; a SAT computation gives $r(\mathrm{Fano}^{[2]})=16=4^2$ exactly (\Cref{sec:checks}), so the second power does not improve this.  We know no upper bound below $1$.  By \Cref{thm:moore}, the statement ``$c(H)<v$'' (an analogue of the theorem of Ellenberg and Gijswijt \cite{EG} for the STS $H$) is \emph{equivalent} to ``$w^*(H^{[n]})\le N^{1-\eps}$ for some $\eps>0$ and all large $n$''.
+
+\begin{question}\label{q:eg}
+Is $c(H)<v$ for every Steiner triple system $H$ on $v\ge7$ points?
+\end{question}
+
+\subsection{What is new, and what is not}\label{sec:new}
+The upper bound of \Cref{thm:upper} runs Algorithm~T of \cite{D} unchanged; the new point is that its analysis needs only the \emph{weak counting bound} $T\le\kappa\sqrt{D_1D_2D_3}$, not the counting hypothesis (CL) of \cite[\S6.3]{D}, and that the weak bound follows for every triple system from an isolation argument by random sampling of the \emph{vertices} of the cube (\Cref{lem:iso}), which needs no group structure.  The lower bound of \Cref{thm:lower} replaces the explicit gadgets of \cite[\S5]{D} by a random signing of the lines avoiding the signals, which forces every other point to $0$ (\Cref{prop:embedding}).  Together they show that the worst-case proof complexity of a dense triple system is pinned between its induced-matching number and that of its cube.  The paper's results for $\F_p^k$ are the special cases in which both are $N^{\sigma_p\pm o(1)}$, and \Cref{thm:groups,thm:moore} give two infinite classes of new cases.  The ingredients are elementary; what we claim is new is the principle and its consequences (\Cref{sec:novelty}).
+
+Running time: the conditional lower bounds of \cite[Theorem~1(c)]{D} need polynomial-time reductions, hence explicit gadgets.  For groups of odd order the gadgets of \cite{D} work verbatim (\Cref{prop:time}), so that under hypothesis (H) the running-time exponent is $\sigma_G$; for Moore powers of a general STS we have only the proof-complexity statements.  Abelian groups of even order with $|G[2]|^2<|G|$ (e.g.\ $\mathbb Z_8$, $\mathbb Z_2\times\mathbb Z_5$) are left open (\Cref{rem:even}).  No new bound on caps is obtained (\Cref{rem:caps}).
+
+\section{Isolation by vertex sampling}\label{sec:iso}
+
+A family $\cT$ of $3$-subsets of a finite set $X$ is \emph{linear} if two distinct members share at most one element.  An \emph{induced matching} of $\cT$ is a subfamily $\cM$ of pairwise disjoint members such that every member of $\cT$ contained in $\bigcup\cM$ belongs to $\cM$.
+
+\begin{lemma}[Isolation]\label{lem:iso}
+Let $\cT$ be a linear family of $3$-subsets of a finite set $X$, $\cE\subseteq\cT$, and $\Delta\ge1$ such that every element of every member of $\cE$ lies in at most $\Delta$ members of $\cT$.  Then $\cT$ has an induced matching $\cM\subseteq\cE$ with $|\cM|\ge|\cE|/\bigl(2(6\Delta)^{3/2}\bigr)$.
+\end{lemma}
+\begin{proof}
+Let $q=(6\Delta)^{-1/2}\le1$ and let $R\subseteq X$ contain every element independently with probability $q$.  Call $e\in\cE$ \emph{isolated} if $e\subseteq R$ and no member $f\ne e$ of $\cT$ with $f\subseteq R$ meets $e$.  We have $\Pr[e\subseteq R]=q^3$.  At most $3(\Delta-1)$ members $f\ne e$ of $\cT$ meet $e$; each meets $e$ in exactly one element (linearity), so, given $e\subseteq R$, $f\subseteq R$ has probability $q^2$.  Hence $e$ is isolated with probability at least $q^3(1-3\Delta q^2)=q^3/2$, and the expected number of isolated members is at least $|\cE|q^3/2$.  Two isolated members are disjoint, since each is a member contained in $R$ meeting the other.  If $f\in\cT$ is contained in the union of the isolated members, then $f\subseteq R$ and $f$ meets some isolated $e$, so $f=e$.  Thus the isolated members form an induced matching, and some outcome of $R$ gives one of at least the expected size.
+\end{proof}
+
+\begin{lemma}[Designated triangles]\label{lem:des}
+Let $H=(V,\cL)$ be a triple system, $S\subseteq V$, $D_1,D_2,D_3\ge1$, $D=D_1D_2D_3$, and $\cT_0\subseteq\cL(S)$ a set of lines each with a fixed ordering $(x,y,z)$ such that $d_S(x)\le D_1$, $d_S(y)\le D_2$, $d_S(z)\le D_3$.  For $(\ell,\ell',\ell'')\in\cT_0^3$ with orderings $(x,y,z),(x',y',z'),(x'',y'',z'')$ let
+\[ Q_1=(x,y',z''),\quad Q_2=(y,z',x''),\quad Q_3=(z,x',y'')\in S^3. \]
+Then $Q_1,Q_2,Q_3$ are distinct; for each $c$ the $c$-th coordinates of $Q_1,Q_2,Q_3$ form one of the lines $\ell,\ell',\ell''$; the triple $(Q_1,Q_2,Q_3)$ determines $(\ell,\ell',\ell'')$; and for every $i$ the coordinates $u_1,u_2,u_3$ of $Q_i$ satisfy $1\le d_S(u_c)$ and $d_S(u_1)d_S(u_2)d_S(u_3)\le D$.  Consequently the sets $\{Q_1,Q_2,Q_3\}$, the \emph{designated triangles}, are at least $|\cT_0|^3/6$ in number.
+\end{lemma}
+\begin{proof}
+The first coordinates of $Q_1,Q_2,Q_3$ are $x,y,z$, the second $y',z',x'$, the third $z'',x'',y''$.  This gives the first three claims, and $(Q_1,Q_2,Q_3)$ is recovered from $\{Q_1,Q_2,Q_3\}$ up to the $6$ orderings.  The coordinates of $Q_1$ are $x,y',z''$, of degrees at most $D_1,D_2,D_3$; those of $Q_2$ are $y,z',x''$ (at most $D_2,D_3,D_1$), those of $Q_3$ are $z,x',y''$ (at most $D_3,D_1,D_2$); all are points of lines of $\cL(S)$.
+\end{proof}
+
+\begin{proposition}[Weak counting bounds]\label{prop:wcl}
+In the setting of \Cref{lem:des}:
+\begin{enumerate}
+\item[(a)] \emph{(any triple system)} $|\cT_0|\le11.3\,\sqrt D\,\im(H^{(3)})^{1/3}$;
+\item[(b)] \emph{(Moore powers)} if $H=K^{[n]}$ for an STS $K$, then $|\cT_0|\le21\sqrt D\,\im(K^{[3n]})^{1/3}$;
+\item[(c)] \emph{(groups)} if $V=G^k$ for a finite abelian group $G$, $\cL$ is the set of lines of $G^k$, and every point $u$ lying on a line of $\cT_0$ is such that the equation $2y=-u$ has at most one solution $y\in G^k$, then $|\cT_0|\le45\sqrt D\,m_G(3k)^{1/3}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In each case we apply \Cref{lem:iso} to a linear family $\cT$ of $3$-subsets of $X=S^3$ containing the designated triangles, with $\cE$ the set of designated triangles, and bound the size of an induced matching of $\cT$ by a global quantity.  Then $|\cT_0|^3/6\le|\cE|\le2(6\Delta)^{3/2}\,\im(\cT)$.  Let $Q=(u_1,u_2,u_3)$ be a point of a designated triangle; by \Cref{lem:des}, $\prod_cd_S(u_c)\le D$ and $d_S(u_c)\ge1$.
+
+(a) $\cT$ is the set of lines of $H^{(3)}$ contained in $S^3$; designated triangles belong to it by \Cref{lem:des}.  A line of $\cT$ through $Q$ is given by a line of $\cL(S)$ through each $u_c$ and an assignment of its two other points to the two other members, so there are $\frac12\prod_c2d_S(u_c)\le4D=:\Delta$ of them.  An induced matching of $\cT$ is one of $H^{(3)}$, because every line of $H^{(3)}$ contained in a subset of $S^3$ belongs to $\cT$.  So $|\cT_0|^3\le12(24D)^{3/2}\im(H^{(3)})$, and $12^{1/3}\sqrt{24}<11.3$.
+
+(b) $\cT$ is the set of lines of $K^{[3n]}$ contained in $S^3$, where $S^3\subseteq(V^n)^3=V^{3n}$.  A designated triangle is such a line: in each block of $n$ coordinates its three points form a line of $K^{[n]}$, so each coordinate is constant or a line of $K$.  A line of $K^{[3n]}$ through $Q$ inside $S^3$ is given, block by block, either by the constant choice or by a line of $\cL(S)$ through $u_c$ with an ordering of its two other points; there are at most $\frac12\prod_c(1+2d_S(u_c))\le\frac{27}2D=:\Delta$ of them.  Induced matchings of $\cT$ are induced matchings of $K^{[3n]}$ as in (a).  So $|\cT_0|^3\le12(81D)^{3/2}\im(K^{[3n]})$, and $12^{1/3}\cdot9<21$.
+
+(c) $\cT$ is the set of $3$-subsets $\{Y_1,Y_2,Y_3\}$ of $S^3\subseteq G^{3k}$ with $Y_1+Y_2+Y_3=0$; it is linear, and designated triangles belong to it.  The number of members through $Q$ is at most $\frac12\prod_c\#\{(y,z)\in S^2:u_c+y+z=0\}$.  For $u=u_c$, the pairs with $\{u,y,z\}$ a line number $2d_S(u)$; the others have $y=u$ (then $z=-2u$), or $z=u$ (then $y=-2u$), or $y=z$ (then $2y=-u$, at most one solution by hypothesis); so the factor is at most $2d_S(u)+3\le5d_S(u)$ and $\Delta:=\frac{125}2D$.  Let $\cM$ be an induced matching of $\cT$.  A line of $G^{3k}$ (a zero-sum $3$-subset) contained in $\bigcup\cM\subseteq S^3$ is a member of $\cT$, hence of $\cM$; so $\cM$ is an induced matching of the lines of $G^{3k}$ and $|\cM|\le m_G(3k)$.  So $|\cT_0|^3\le12(375D)^{3/2}m_G(3k)$, and $12^{1/3}\sqrt{375}<45$.
+\end{proof}
+
+\begin{remark}\label{rem:fl}
+In \cite[Lemma~6.1]{D}, following Fox and Lov\'asz \cite[Lemma~5]{FoxLovasz}, the designated triangles are intersected with a random subspace of $\F_p^{3k}$ of codimension about $\log_p(750D)$, randomly shifted; a triangle survives with probability $\theta^2\approx D^{-2}$, but the surviving family lives in a space of dimension $j=3k-\log_p(750D)$ and is bounded by $p^{\sigma j}$.  This gives the stronger bound $T\le CN^\sigma D^{(2-\sigma)/3}$.  Vertex sampling keeps the ambient space and loses the factor $D^{1/2-(2-\sigma)/3}$; it needs no subspaces and so works for every triple system.  For Algorithm~T the weaker bound is enough (\Cref{sec:upper}).
+\end{remark}
+
+\section{The upper bound}\label{sec:upper}
+
+We say that $H$ satisfies the \emph{weak counting bound} with constant $\kappa$ if
+\begin{itemize}
+\item[(WCL)] $T_S(D_1,D_2,D_3)\le\kappa\sqrt{D_1D_2D_3}$ for all $S\subseteq V$ and all real $D_1,D_2,D_3\ge1$;
+\end{itemize}
+by definition (WCL) holds with $\kappa=\kappa(H)$, and \Cref{prop:wcl}(a) applied to all lines of $\cL(S)$ counted by $T_S$ gives \Cref{thm:upper}(a).
+
+\begin{lemma}\label{lem:phaseW}
+Let $H$ satisfy \textup{(WCL)} with constant $\kappa\ge1$.  In Algorithm~T \cite[\S6.4]{D} run on a signing of $H$, every path of a phase tree contains at most $J_0=1+1426\,\kappa\tau^2$ costly children, and every exit that calls \pb{Solve} does so with at most $E(1-\frac1{2\tau})$ lines in its free set.
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma~6.2]{D} with (CL) replaced by (WCL).  Its proof uses the geometry only through the facts (F1), (F2) of \cite[\S6.1]{D}, through $\sum_{x\in S_0}d_{S_0}(x)=3E$ and $d_{S_0}(x)\le(N-1)/2$ (so that there are $\tau$ types), all of which hold in every triple system, and through the counting hypothesis, which is used once, in the last display of the proof, to show $T/\sqrt\Pi\le2\sqrt2\,CN^\sigma$, where $T$ is the number of lines of the chosen type, whose points have degrees $d_{S_0}$ less than $2\Delta_1,2\Delta_2,2\Delta_3$, and $\Pi=\Delta_1\Delta_2\Delta_3$.  Under (WCL), applied with $D_a=2\Delta_a$, $T\le\kappa\sqrt{8\Pi}$, that is $T/\sqrt\Pi\le2\sqrt2\,\kappa$.  The rest of the proof is unchanged, with $CN^\sigma$ replaced by $\kappa$; it gives $1+504\cdot2\sqrt2\,\kappa\tau^2\le J_0$ costly children.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:upper}]
+(a) was shown above.  (b), (c): the proof of \cite[Theorem~2]{D} in \cite[\S6.6]{D}, with \Cref{lem:phaseW} in place of \cite[Lemma~6.2]{D} and $CN^\sigma$ replaced by $\kappa$, shows that the search tree of Algorithm~T has at most $(N+1)^J$ leaves and $(N+8\tau\ln N+1)(N+1)^J$ nodes, each of cost polynomial in $N$, and that every root--leaf path has at most $J=5708\kappa\tau^3\ln N$ costly children; it uses $|\cL|<N^2/6$, valid in every triple system, and $\kappa\tau^2\ge1$.  As $J\log_2(N+1)=O(\kappa\log^{11}N)$, this is (c).  For an unsatisfiable signing the whole tree is explored, and \cite[Lemmas~6.4, 6.5]{D} give $w\le J+3$ and $\deg_\K\le J+4$, as in \cite[\S6.7]{D}; \cite[Lemma~2.1]{A2} gives $S_T\le24N(N+1)^J$.
+\end{proof}
+
+\section{The lower bound: random zero-forcing}\label{sec:lower}
+
+Let $H=(V,\cL)$ be a triple system and $\ell_0,\dots,\ell_{M-1}$ an induced matching with union $U$, each $\ell_i$ with a fixed ordering $(A_i,B_i,C_i)$; the points of $U$ are the \emph{signals}.  Let $\psi=(c_0,\dots,c_{M-1})$ be a list of clauses such that (H1) every clause has three literals on three distinct variables and (H2) every variable occurs in at least three clauses of the list, as in \cite[\S5.2]{D}.  The signals $A_i,B_i,C_i$ \emph{carry} the variables of the first, second, third literal of $c_i$.  By (H1) two signals carrying the same variable lie on different lines $\ell_i$.
+
+\begin{proposition}[Embedding]\label{prop:embedding}
+Assume \textup{(P)} and \textup{(D)} of \Cref{thm:lower}.  There is a signing $\Phi$ of $H$ such that
+\begin{enumerate}
+\item[(i)] in every satisfying assignment of $\Phi$, every point lying on a line and not in $U$ has value $0$, and signals carrying the same variable have equal values; the map sending a satisfying assignment of $\Phi$, restricted to the points on lines, to the common values of the signals is a bijection onto the satisfying assignments of $\psi$;
+\item[(ii)] the substitution $\sigma$: $v_x\mapsto0$ for $x\notin U$, $v_x\mapsto y$ for a signal $x$ carrying $y$, maps every clause of $\Phi$ to a clause of $\psi$ or to a trivially true clause, and maps the polynomial $P_C$ of every clause $C$ of $\Phi$ (in the encoding of \cite[\S5.5]{D}) to $0$, to $\pm(y^2-y)$, or to $P_{c_i}$.
+\end{enumerate}
+Indeed a signing chosen at random as below has these properties with probability at least $1/3$.
+\end{proposition}
+\begin{proof}
+\emph{Construction.}  For each variable $y$ list the signals carrying it as $p_0,\dots,p_{r-1}$ ($r\ge3$ by (H2)).  By (P) the points $p_t,p_{t+1}$ (indices mod $r$) lie on a line $\{p_t,p_{t+1},z_t\}$, the \emph{copy line}; $z_t\notin U$, for otherwise the copy line would be contained in $U$, hence equal to some $\ell_i$, while $p_t,p_{t+1}$ lie on different $\ell_i$.  A copy line contains exactly two signals, which determine it; distinct pairs $\{p_t,p_{t+1}\}$ (for $r\ge3$ the pairs of one circle are distinct, and different variables have disjoint carriers) give distinct copy lines, and copy lines are not among the $\ell_i$.  Put
+\begin{enumerate}
+\item[(E1)] on $\ell_i$: the clause $c_i$, its literals on $A_i,B_i,C_i$ in this order;
+\item[(E4)] on the copy line $\{p_t,p_{t+1},z_t\}$: the clause $(\neg v_{p_t}\vee v_{p_{t+1}}\vee v_{z_t})$;
+\item[(R)] on every other line $\ell$: a clause chosen uniformly at random, independently for different lines, among the clauses on $\ell$ that have a negative literal on at least one point of $\ell\setminus U$.
+\end{enumerate}
+Every line of type (R) meets $V\setminus U$, because the lines contained in $U$ are the $\ell_i$; so (R) is well defined.
+
+\emph{Zero-forcing.}  Let $V'$ be the set of points lying on at least one line and $\cA$ the set of lines disjoint from $U$; all of them are of type (R).  For $\emptyset\ne Z\subseteq V'\setminus U$ let $\lambda(Z)$ be the number of lines of $\cA$ meeting $Z$, and $E_Z$ the event that every line of $\cA$ meeting $Z$ carries a clause satisfied by the assignment $1_Z$ that is $1$ exactly on $Z$.  For $\ell\in\cA$ meeting $Z$, the unique clause on $\ell$ falsified by $1_Z$ has negative literals exactly on $\ell\cap Z\ne\emptyset$, so it is one of the $7$ admissible clauses, and it is chosen with probability $1/7$; so $\Pr[E_Z]=(6/7)^{\lambda(Z)}$.  A point $z\in Z$ lies on at least $3M+20\ln(2N)$ lines by (D), and on at most $|U|=3M$ lines meeting $U$ (each together with one point of $U$); a line contains at most three points of $Z$.  Hence $\lambda(Z)\ge|Z|\cdot\frac{20}3\ln(2N)$ and, with $\beta=(6/7)^{\frac{20}3\ln(2N)}=(2N)^{-\frac{20}3\ln(7/6)}\le(2N)^{-1}$,
+\[ \Pr\Bigl[\bigcup_ZE_Z\Bigr]\le\sum_{t\ge1}\binom Nt\beta^t\le e^{N\beta}-1\le e^{1/2}-1<\tfrac23 . \]
+Fix a signing for which no $E_Z$ occurs.  If $\beta'$ satisfies $\Phi$, let $Z=\{x\in V'\setminus U:\beta'(x)=1\}$; every line of $\cA$ is disjoint from $U$, so on it $\beta'$ coincides with $1_Z$, and all clauses of $\cA$ are satisfied; as $E_Z$ does not occur, $Z=\emptyset$.
+
+\emph{(i).}  Let $\beta'$ satisfy $\Phi$.  It vanishes on $V'\setminus U$, so the clauses (E4) read $v_{p_t}\Rightarrow v_{p_{t+1}}$ around each circle, the carriers of each variable have a common value, and (E1) says that these values satisfy $\psi$.  Conversely, if $x$ satisfies $\psi$, the assignment that is $0$ off $U$ and $x_y$ on the carriers of $y$ satisfies (E1), (E4) (equal values on $p_t,p_{t+1}$) and (R) (a negative literal on a point of $\ell\setminus U$).  The two maps are inverse to each other on $V'$.
+
+\emph{(ii).}  A clause of type (R) has a negative literal $\neg v_z$ with $z\notin U$, which $\sigma$ makes true, and its polynomial has the factor $v_z\mapsto0$.  A clause (E4) becomes $(\neg y\vee y)$, and its polynomial $v_{p_t}(1-v_{p_{t+1}})(1-v_{z_t})\mapsto y(1-y)=-(y^2-y)$.  A clause (E1) becomes $c_i$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:lower}]
+Let $\psi_0$ be the random list of \cite[Lemma~5.8]{D} with $n_0=\lfloor M/18\rfloor$ variables and $6n_0$ clauses, chosen as in \cite[Lemma~2.6]{A2}: for large $n_0$ it is unsatisfiable, $\deg_\K(\psi_0)>\eps_0n_0/4$ over every field ($\eps_0=380^{-4}$), $w(\psi_0)>\eps_0n_0/4-1$, and $S(\psi_0)\ge2^{c_0n_0}$.  Let $\psi$ list every clause of $\psi_0$ three times; it satisfies (H1), (H2), has $18n_0\le M$ clauses and the same axioms as $\psi_0$.  Apply \Cref{prop:embedding} to the first $18n_0$ lines of the matching (a subfamily of an induced matching is one, and (P), (D) are inherited).  By (i), $\Phi$ is unsatisfiable.  By (ii) and the substitution lemma \cite[Lemma~2.4]{A2}, $w(\Phi)\ge w(\psi_0)$, $S(\Phi)\ge S(\psi_0)$, $S_T(\Phi)\ge S_T(\psi_0)\ge S(\psi_0)$; applying the ring homomorphism $\sigma$ to the lines of a polynomial-calculus refutation of $\Phi$ gives, by (ii) and as in \cite[Proposition~5.7]{D}, a refutation of $\psi_0$ of no larger degree, so $\deg_\K(\Phi)\ge\deg_\K(\psi_0)$.  Since $n_0\ge M/19$ for large $M$, we may take $c=\min(\eps_0,c_0)/80$ and $M_0$ large.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:sts}]
+In an STS every two points lie on a line, so (P) holds, and $d(x)=(N-1)/2$.  For the lower bound take an induced matching of size $M=\min(\im(H),\lfloor N/12\rfloor)$; then $3M+20\ln(2N)\le N/4+20\ln(2N)\le(N-1)/2$ for $N\ge N_0$; for $N\ge N_0$ also $M\ge\min(\sqrt N/4,N/12-1)\ge M_0$ by the greedy bound below, and \Cref{thm:lower} applies.  The upper bound is \Cref{thm:upper}(a),(b) with $5708\cdot11.3<2\cdot10^5$, using $J+4\le2J$.
+
+\emph{Greedy matching.}  Let $\ell_1,\dots,\ell_t$ be an induced matching with union $U$, and $Z$ the set of third points of the lines through two points of $U$ not contained in $U$; $|U\cup Z|\le3t+\binom{3t}2\le3t+4.5t^2$.  A line $\ell$ disjoint from $U\cup Z$ can be added: a line contained in $U\cup\ell$ and different from $\ell$ and the $\ell_i$ would contain two points of $U$ and one of $\ell$ (excluded since $\ell\cap Z=\emptyset$), or one point of $U$ and two of $\ell$ (impossible: the line through two points of $\ell$ is $\ell$).  The lines meeting $U\cup Z$ are at most $|U\cup Z|(N-1)/2$, fewer than the $N(N-1)/6$ lines as long as $4.5t^2+3t<N/3$, which holds for $t<\sqrt N/4$ and $N\ge208$.  So $\im(H)\ge\sqrt N/4$, and $w^*(H)\ge c'\sqrt N$.
+\end{proof}
+
+\section{Abelian groups}\label{sec:groups}
+
+Throughout, $G$ is a finite abelian group with $|G|\ge2$.  For $d\ge1$ let $M_G(d)=\tc_G(d)$ if $G$ is not an elementary abelian $3$-group, and $M_G(d)=m_G(d)$ if $G=\mathbb Z_3^r$.
+
+\begin{lemma}\label{lem:groupmatch}
+\begin{enumerate}
+\item[(i)] $m_G(d)\le\tc_G(d)$, and $M_G$ is supermultiplicative.
+\item[(ii)] If $G$ is not an elementary abelian $3$-group, it has an element $g$ whose order is neither $1$ nor $3$; for every tri-coloured sum-free family $(a_i,b_i,c_i)_{i\in I}$ in $G^d$ the lines $\{(g,0,a_i),(0,g,b_i),(-g,-g,c_i)\}$ form an induced matching of the lines of $G^{d+2}$ whose union $\Sigma$ contains no two points $x\ne x'$ with $x'=-2x$.  So $\tc_G(d)\le m_G(d+2)$.
+\item[(iii)] For every integer $q\ge2$, $\Gamma_q\ge\frac23(q-1)$.
+\item[(iv)] $\sigma_G=\lim_d\frac1d\log_{|G|}m_G(d)=\sup_d\frac1d\log_{|G|}M_G(d)$ exists, $m_G(d)\le M_G(d)\le|G|^{\sigma_Gd}$ for all $d$, and $\sigma_G\ge\frac12$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The proof of \cite[Lemma~4.2(i)]{D} uses only that the lines are zero-sum $3$-sets; products of tri-coloured families are tri-coloured as in \cite[Lemma~4.3(i)]{D}; for $\mathbb Z_3^r$, $m_G(d)=m_3(rd)$ and \cite[Lemma~4.3(ii)]{D} applies.
+
+(ii) If all non-zero elements have order $3$, then $G$ is an elementary abelian $3$-group.  The $3|I|$ points are distinct and the lines disjoint, as in \cite[Lemma~4.2(ii)]{D}.  Let three distinct points of $\Sigma$ sum to $0$, with $\alpha,\beta,\gamma$ points of the three kinds.  The first two coordinates give $(\alpha-\gamma)g=(\beta-\gamma)g=0$ with $\alpha+\beta+\gamma=3$.  If the order $m$ of $g$ is at least $4$, then $|\alpha-\gamma|,|\beta-\gamma|\le3<m$ forces $\alpha=\beta=\gamma=1$.  If $m=2$, $\alpha\equiv\beta\equiv\gamma\pmod2$ with sum $3$ again forces $\alpha=\beta=\gamma=1$.  So the points are $(g,0,a_i),(0,g,b_j),(-g,-g,c_l)$ with $a_i+b_j+c_l=0$, and $i=j=l$.  Finally $-2x$ has first two coordinates $(-2g,0)$, $(0,-2g)$ or $(2g,2g)$; none of these is one of $(g,0),(0,g),(-g,-g)$, because $3g\ne0$ and $g\ne0$.
+
+(iii) This is the argument of \cite[Lemma~3.3]{A2}: let $a=(q-1)/3$, $s=\lfloor2a\rfloor\le q-1$ and $0<\gamma<1$.  By the arithmetic--geometric mean inequality over $i=0,\dots,s$, $\sum_{i=0}^{q-1}\gamma^{i-a}\ge(s+1)\gamma^{s/2-a}\ge s+1>2a$, since $s/2-a\le0$.
+
+(iv) Fekete's lemma, with $1\le M_G(d)\le|G|^d$, gives the limit of $\frac1d\log M_G(d)$ and that it is the supremum.  By (i), (ii) (and trivially for $\mathbb Z_3^r$), $M_G(d-2)\le m_G(d)\le M_G(d)$, whence the limit for $m_G$.  The family $((i,0),(0,i),(-i,-i))_{i\in G^s}$ is tri-coloured sum-free in $G^{2s}$, and $\sigma_3\ge\log_32$ \cite[Proposition~4.4]{D}; so $\sigma_G\ge\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:groups}]
+\emph{Upper bound.}  Let $B=2G^k=\{2y:y\in G^k\}$.  If $u\notin B$, then $2y=-u$ has no solution; if $|G|$ is odd, it has exactly one.  If $|G|$ is even, then $|B|=|2G|^k\le|G|^{\sigma_Gk}=N^{\sigma_G}$ by hypothesis.  (If $|G[2]|^2\ge|G|$, then $|2G|=|G|/|G[2]|\le|G|^{1/2}\le|G|^{\sigma_G}$.  If $G=\mathbb Z_{2^j}$, $j\ge2$, then $|2G|=2^{j-1}\le\frac23(2^j-1)\le\Gamma_{2^j}=|G|^{\sigma_G}$ by (iii) and (i) of the theorem; $\mathbb Z_2$ has $|2G|=1$.)  Consider the search tree which first branches, in a fixed order, on the variables of the points of $B$ (only when $|G|$ is even), applying unit propagation at every node and declaring one child of every branching costly, and then runs Algorithm~T on each resulting residual formula.  Algorithm~T only ever works with free sets $S\subseteq G^k\setminus B$ (assigned points stay assigned), and on such sets \Cref{prop:wcl}(c) and \Cref{lem:groupmatch}(iv) give (WCL) with $\kappa=45\,m_G(3k)^{1/3}\le45N^{\sigma_G}$; the proofs of \Cref{lem:phaseW} and \Cref{thm:upper} apply verbatim to the residual formulas.  So every root--leaf path has at most $N^{\sigma_G}+J$ costly nodes with $J=O(N^{\sigma_G}\log^{10}N)$, and \cite[Lemmas~6.4, 6.5]{D} and \cite[Lemma~2.1]{A2} give $w,\deg_\K\le N^{\sigma_G+o(1)}$, $\log_2S_T\le N^{\sigma_G+o(1)}$, and running time $2^{N^{\sigma_G+o(1)}}$.
+
+\emph{Lower bound.}  Let $\eps>0$.  By \Cref{lem:groupmatch}(iv) there is $d_0$ and a family $Q_0$ in $G^{d_0}$ of size $\ge|G|^{(\sigma_G-\eps/2)d_0}$, tri-coloured sum-free (or an induced matching, if $G=\mathbb Z_3^r$); its $t$-fold product has size $|Q_0|^t$, and the lifting of \Cref{lem:groupmatch}(ii) turns it into an induced matching of the lines of $G^{d_0t+2}$ with union $\Sigma$ (for $G=\mathbb Z_3^r$ no lifting is needed: we use the product matching itself, in $G^{d_0t}$, and $\Sigma$ is its union).  Embed $G^{d_0t+2}$ in $G^k$, for $k\ge d_0t+2$, as the points with vanishing last $k-d_0t-2$ coordinates; zero-sum sets are unchanged, so we obtain an induced matching of $G^k$ of every size $M\le|Q_0|^t$, where we take $t$ maximal with $d_0t+2\le k$.  Condition (P): for $x\ne x'$ in $\Sigma$, the point $-x-x'$ differs from $x$ and $x'$ ($x'\ne-2x$ and $x\ne-2x'$ by \Cref{lem:groupmatch}(ii), and trivially for $\mathbb Z_3^r$, where $-2x=x$), so $x,x'$ lie on a line.  Condition (D): a point $x$ lies on $\frac12\#\{y:y\notin\{x,-2x\},\ 2y\ne-x\}\ge\frac12(N-2-|G[2]|^k)$ lines.  If $G[2]\ne G$, then $|G[2]|^k\le N/2^k$ and every point lies on at least $N/5$ lines for $k\ge3$.  If $G=G[2]$ is an elementary abelian $2$-group, the point $0$ lies on no line and every other point on $(N-2)/2$ lines.  Taking $M=\min(|Q_0|^t,\lfloor N/20\rfloor)$, (D) holds for large $k$, and \Cref{thm:lower} gives an unsatisfiable instance with $\mu\ge cM=N^{\sigma_G-\eps-o(1)}$ for every listed $\mu$.
+
+\emph{Values.}  (ii) is \cite[Proposition~4.4]{D}.  For (i), $\sigma_G=\lim\frac1d\log_{|G|}\tc_G(d)$ by \Cref{lem:groupmatch}(iv), and for $G=\mathbb Z_q$, $q$ a prime power, Lov\'asz and Sauermann \cite[Theorems~1.2 and 1.3]{LS} (the upper bound goes back to \cite{BCCGNSU}, the lower bound extends \cite{KSS}) give $\Gamma_q^{d-O(\sqrt d)}\le\tc_{\mathbb Z_q}(d)\le\Gamma_q^d$.
+\end{proof}
+
+\begin{proposition}[Running time for groups of odd order]\label{prop:time}
+Let $G$ be a finite abelian group of odd order, $|G|\ge3$, and let $\pb{Line-Sat}_G$ be $3$-\pb{Sat} with one clause on every line of $G^k$, $N=|G|^k$.  Then $\pb{Line-Sat}_G$ is NP-complete, and for $0<\eps<\sigma_G$: if it is decidable in time $2^{O(N^{\sigma_G-\eps})}$, then $3$-\pb{Sat} with $M$ clauses is decidable in time $2^{O(M^{1-\eps/2})}$.  Hence, under hypothesis \textup{(H)} of \cite[\S1.1]{D}, the exponent of its running time is $\sigma_G$: no algorithm runs in time $2^{O(N^{\sigma_G-\eps})}$, while \Cref{thm:groups} gives time $2^{N^{\sigma_G+o(1)}}$.  In particular, under \textup{(H)}, $\pb{Line-Sat}_{\mathbb Z_9}$ has time exponent $0.93755\ldots$ and $\pb{Line-Sat}_{\mathbb Z_3^2}$ (that is, $\mathrm{AG}(2k,3)$) at most $0.92249\ldots$.
+\end{proposition}
+\begin{proof}
+For $G=\mathbb Z_3^r$ this is \cite[Theorem~1(b),(c)]{D} applied to $\F_3^{rk}$.  Otherwise the proofs of \cite[Proposition~5.6]{D} and of \cite[Theorem~1(b),(c)]{D} in \cite[\S5.4]{D} go through with $\F_p$ replaced by $G$, $M_p$ by $M_G$, and \cite[Lemma~5.5]{D} by \Cref{lem:groupmatch}(ii) (whose union $\Sigma$ avoids $0$, since the first two coordinates of its points are non-zero, and contains no pair $x,-2x$: so it is a signal system in the sense of \cite[\S5.3]{D}).  We list the places where \cite[\S5.3]{D} uses that $p$ is an odd prime; each uses only that $|G|$ is odd.  (1) The gadget \cite[Lemma~5.2]{D} on $G^c$, $|G|^c\ge243$: every point $x$ lies on at least $(q-3)/2$ lines, since $y\notin\{x,-2x,-x/2\}$ is admissible and $x/2$ exists.  (2) In (E3), $D_u$, $D_{-u}$, $W$ are pairwise disjoint because $u\ne0$ and $2u\ne0$, and $-x-y\in W$ for $x\in D_u$, $y\in D_{-u}$; each $D_u$ contains at most one signal.  (3) In (E4), $-p_t-p_{t+1}\ne p_t$ because $p_{t+1}\ne-2p_t$ in a signal system.  (4) Products of tri-coloured families (\Cref{lem:groupmatch}(i)) and an exhaustive search for a family $Q_0$ with $|Q_0|\ge|G|^{(\sigma_G-\eps/2)d_0}$, which takes time depending only on $G$ and $\eps$.  The size computation at the end of \cite[\S5.4]{D} uses only $\sigma_G\le1$.
+\end{proof}
+
+\begin{remark}[Even order]\label{rem:even}
+The hypothesis on $G[2]$ enters only through the points $u\in2G^k$, for which $2y=-u$ has $|G[2]|^k$ solutions: in the cube, a point $Q$ whose coordinates lie in $2G^k$ is on up to $|G[2]|^{3k}$ degenerate triangles, and isolation by vertex sampling (or by random subgroups, where the analogous problem is that elements of order $2$ lie in a random subgroup with probability about $\theta^{1/2}$) breaks down.  We avoid these points by branching on all of them, which is affordable exactly when $|2G|\le|G|^{\sigma_G}$ (e.g.\ $\mathbb Z_8$: $|2G|=4<\Gamma_8=7.0015$).  The condition fails for $G=\mathbb Z_2\times\mathbb Z_p^r$ ($p$ an odd prime) when $r$ is large: $|2G|=p^r$, while slice rank over $\F_p$, in which the $\mathbb Z_2$ factor is diagonalisable, gives $|G|^{\sigma_G}\le2\Gamma_p^r<p^r$.  For such groups both the exponent and the method are open.
+\end{remark}
+
+\begin{remark}[The counting hypothesis of {\cite[\S8, problem 3]{D}}]\label{rem:strongcl}
+Problem~3 of \cite{D} conjectures the \emph{strong} counting hypothesis (CL) $T\le CN^\sigma(D_1D_2D_3)^{(2-\sigma)/3}$ for the lines of $G^k$, $3\nmid|G|$, with $\sigma$ the tri-coloured exponent of $G$, as the missing step towards the algorithm.  \Cref{thm:groups} shows that the weak form suffices and proves it for all odd $|G|$.  The strong form is genuinely stronger: let $G=G_1\times G_2$ and let $\Sigma\subseteq G_2^k$ be the union of an induced matching of size $m=\tc_{G_2}(k-2)=|G_2|^{(\sigma_{G_2}-o(1))k}$ in which no two points satisfy $x'=-2x$ (\Cref{lem:groupmatch}(ii); $G_2$ not of exponent $3$).  In $S=G_1^k\times\Sigma$ the lines are the sets $\{(a,x),(b,y),(-a-b,z)\}$ with $\{x,y,z\}$ a matching line, so every point lies on $|G_1|^k$ lines and $|\cL(S)|=m|G_1|^{2k}$.  Strong (CL) with exponent $\sigma$ then requires $m\le C(|G|/|G_1|)^{\sigma k}=C|G_2|^{\sigma k}$, that is $\sigma\ge\sigma_{G_2}$.  For $G=\mathbb Z_5\times\mathbb Z_7$ this means $\sigma_G\ge\sigma_{\mathbb Z_7}=0.93399$, i.e.\ a tri-coloured capacity $\gamma(\mathbb Z_{35})\ge35^{0.93399}=27.67$, while the product construction gives only $\gamma(\mathbb Z_{35})\ge\Gamma_5\Gamma_7=27.47$ (and slice rank only $\gamma(\mathbb Z_{35})\le\min(7\Gamma_5,5\Gamma_7)=30.78$).  So the conjecture of \cite{D} fails for $\mathbb Z_{35}$ unless the tri-coloured capacity is not multiplicative over coprime factors; the weak form, which is what the algorithm needs, holds.
+\end{remark}
+
+\section{Moore powers of Steiner triple systems}\label{sec:moore}
+
+\begin{lemma}\label{lem:moore}
+Let $H$ be an STS on $v\ge3$ points.
+\begin{enumerate}
+\item[(i)] $\im(H^{[a+b]})\ge\im(H^{[a]})\,\im(H^{[b]})$ and $r(H^{[a+b]})\ge r(H^{[a]})\,r(H^{[b]})$.
+\item[(ii)] $2\,\im(H^{[n]})\le r(H^{[n]})\le\im(H^{[n+1]})$.
+\item[(iii)] $c(H)=\lim_n\im(H^{[n]})^{1/n}=\sup_n\im(H^{[n]})^{1/n}=\lim_nr(H^{[n]})^{1/n}$ exists, $2\le r(H)\le c(H)\le v$, and $\im(H^{[n]})\le c(H)^n$ for all $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Products of caps: a line of $H^{[a+b]}$ in $X\times Y$ has, in the first block, three points of $X$ that are equal or form a line; as $X$ is a cap they are equal, likewise in the second block, so the three points coincide, a contradiction.  Products of induced matchings: this is the proof of \cite[Lemma~4.3(ii)]{D} word for word, with ``three elements of $\F_3^d$ with sum $0$ are pairwise distinct or all equal'' replaced by ``the projections of a line of $H^{[a+b]}$ to a block are all equal or form a line of the corresponding Moore power'', which holds by definition.
+
+(ii) Removing one point from each line of an induced matching leaves a cap.  Conversely let $X$ be a cap of $H^{[n]}$ and $\{\alpha,\beta,\gamma\}$ a line of $H$.  The lines $\{(\alpha,x),(\beta,x),(\gamma,x)\}$, $x\in X$, are disjoint lines of $H^{[n+1]}$.  Let $\{Y_1,Y_2,Y_3\}$ be a line of $H^{[n+1]}$ inside their union.  The first coordinates are equal or form a line of $H$ inside $\{\alpha,\beta,\gamma\}$, i.e.\ are $\alpha,\beta,\gamma$.  In the first case the last $n$ coordinates are three distinct points of $X$ forming a line, impossible.  In the second case let $x_1,x_2,x_3\in X$ be the last $n$ coordinates.  If they are all equal we have one of our lines.  If exactly two are equal, a coordinate in which they differ from the third is neither constant nor a line.  If they are distinct they form a line in $X$.  So the lines form an induced matching.
+
+(iii) Fekete's lemma and (i) give the limit and supremum for $\im$; (ii) gives the same limit for $r$; $r(H)\ge2$ (two points form a cap), and $\im(H^{[n]})\le v^n/3$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:moore}]
+\emph{Upper bound.}  By \Cref{prop:wcl}(b) and \Cref{lem:moore}(iii), $H^{[n]}$ satisfies (WCL) with $\kappa=21\,\im(H^{[3n]})^{1/3}\le21\,c(H)^n=21N^{\log_vc(H)}$, and \Cref{thm:upper}(b),(c) gives $\mu^*\le N^{\log_vc(H)+o(1)}$ and the running time.
+
+\emph{Lower bound.}  $H^{[n]}$ is an STS on $N$ points; by \Cref{lem:moore}(iii) it has an induced matching of size $\im(H^{[n]})=c(H)^{n-o(n)}$, and \Cref{cor:sts} gives $\mu^*\ge c\min(c(H)^{n-o(n)},N/12)=N^{\log_vc(H)-o(1)}$, since $\log_vc(H)\le1$.
+\end{proof}
+
+\begin{remark}\label{rem:mooreAG}
+For $H=L$ (one line on $3$ points) the lines of $\F_3^n$ are those of $L^{[n]}$, caps are cap sets, and \Cref{thm:moore} is \cite[Corollary~1.4(iii)]{D} and \cite[Corollary~1.1]{A2}; $c(L)\le\Gamma_3=2.7551$ is the theorem of Ellenberg and Gijswijt.  The groups $\F_p^k$, $p\ne3$, are not Moore powers: their zero-sum triples include degenerate triples such as $(x,x,-2x)$ in a coordinate.  Both families are instances of the same principle: tensor-power structure makes the induced-matching number of the cube, which controls the upper bound, equal on the exponential scale to that of the system itself, which controls the lower bound.
+\end{remark}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Proof complexity and caps]\label{rem:caps}
+By \Cref{thm:moore} (or \cite[Corollary~1.1]{A2}), any lower bound $\deg_\K(\Phi)\ge N^\gamma$ for an explicit family of unsatisfiable signings of $\mathrm{AG}(n,3)$ would show $c(L)\ge3^\gamma$, i.e.\ the existence of caps of size $3^{(\gamma-o(1))n}$, and any upper bound $N^{\gamma}$ for all signings would give $c(L)\le3^\gamma$; for $\gamma<0.7260$, respectively $\gamma>0.9225$, nothing new.  The sandwich of \Cref{cor:sts} explains why we could not do better: the upper bound passes through induced matchings of the cube, the lower bound through induced matchings of the system, and proof complexity sees exactly their common exponent.  We obtained no new bound on caps.  The equivalence ``\Cref{q:eg} for $H$ $\iff$ $w^*(H^{[n]})\le N^{1-\eps}$'' is, for $H\ne L$, a new instance of the same two-way dictionary.
+\end{remark}
+
+\begin{remark}[One-shot versus cube]\label{rem:oneshot}
+For a general STS the two sides of \Cref{cor:sts} may differ: $\im(H^{(3)})\ge\im(H)^3$, with equality on the exponential scale for the families of \Cref{thm:groups,thm:moore}.  Every STS has $w^*\ge c\sqrt N$; we do not know which STS attain $N^{1/2+o(1)}$ (pseudo-random ones are natural candidates), nor whether some STS has $w^*\ge cN$ (this needs $\im(H)\ge c'N$; always $\im(H)\le N/6$).
+\end{remark}
+
+\section{Novelty check}\label{sec:novelty}
+We searched for the following and report what we found (sources fetched December 2026).
+\begin{itemize}
+\item Isolation arguments for arithmetic triangle removal: Fox--Lov\'asz \cite{FoxLovasz} (random subspaces of $\F_p^n$); Aaronson \cite{Aaronson} adapts it to cyclic groups $\mathbb Z/N\mathbb Z$ using random arithmetic progressions, conditionally on matching bounds.  We found no use of plain vertex sampling of the cube for counting lines with prescribed degrees; for removal lemmas it would lose the exponent, which is why it is not used there; for the width/degree exponent it is lossless (\Cref{rem:fl}).
+\item Values of tri-coloured capacities: \cite{KSS} (lower bound for $\mathbb Z_q$, also non-prime $q$), \cite{LS} (matching bounds for prime powers $q$).  Composite non-prime-power orders are open, consistent with \Cref{rem:strongcl}.
+\item Asymptotic induced matching numbers of hypergraphs are studied in tensor theory \cite{AVZ} (support functionals, Coppersmith--Winograd-type lower bounds).  $c(H)$ of \Cref{thm:moore} is such an invariant (for the support of $H$ with its constant triples).  We found no prior link between these invariants and proof complexity, and no prior result on the proof complexity or complexity of satisfiability on (Moore powers of) Steiner triple systems beyond \cite{D} and the works cited there (\cite{PSZ}, experiments in \cite{OSS}).
+\end{itemize}
+What remains ``combination'': Algorithm~T, the width lemma, the substitution lemma and the random $3$-CNF lower bounds are taken from \cite{D,A2,BSW,AR,MN}.  What is new here: the weak counting bound and its proof for every triple system; the observation that it suffices; random zero-forcing; the resulting sandwich; and the exact exponents for $G^k$ ($|G|$ odd or $|G[2]|^2\ge|G|$) and for Moore powers of every STS, with the $\mathbb Z_9$ versus $\F_3^2$ contrast.
+
+\section{Computer checks}\label{sec:checks}
+Scripts in \texttt{tests/} (Python~3 with \texttt{pysat}, \texttt{scipy}); outputs in \texttt{*.out}.  They are not part of the proofs.
+\begin{itemize}
+\item \texttt{t1\_isolation.py}: for the Fano plane (cube $H^{(3)}$), $\mathrm{AG}(2,3)$ (Moore cube), $\mathbb Z_9$, $\mathbb Z_5$ and $\mathbb Z_4^2$ outside $2G^2$ (group cube): designated triangles are cube triangles, the degree bounds $4D$, $\frac{27}2D$, $\frac{125}2D$ hold (e.g.\ $108=4\cdot27$ for Fano), and in $3000$ samples the isolated designated triangles always form an induced matching.
+\item \texttt{t2\_zero\_forcing.py}: in $\mathrm{AG}(5,3)$ ($243$ points) and $\mathrm{Fano}^{[3]}$ ($343$ points, an STS with $19551$ lines), with an induced matching of $8$ lines and $\psi_0$ the $8$ clauses on $3$ variables: the random signing was zero-forcing in $20$ of $20$ trials (SAT solver), $\Phi$ is unsatisfiable, a satisfiable variant has as many models as its $\psi'$, and the substitution behaves as in \Cref{prop:embedding}(ii).  Condition (D) holds for $\mathrm{Fano}^{[3]}$ and not for $\mathrm{AG}(5,3)$ ($121<147.7$); the construction worked in both.
+\item \texttt{t3\_values.py}: $\Gamma_q$ and $\log_q\Gamma_q$ for $q\le125$; the numbers of \Cref{rem:strongcl,rem:even}.
+\item \texttt{t4\_caps\_moore.py}: caps of $\mathrm{AG}(n,3)$, $n\le4$ ($2,4,9,20$) as a check, of the Fano plane ($4$) and of $\mathrm{Fano}^{[2]}$ ($16$: a cap of size $16$ is found and size $17$ is refuted by the solver).  \texttt{t4b\_fano3.py}: search for caps of size $64$, $65$ in $\mathrm{Fano}^{[3]}$ (see its output).
+\end{itemize}
+
+\begin{thebibliography}{99}\sloppy
+\bibitem{Aaronson} J.~Aaronson, A connection between matchings and removal in abelian groups, arXiv:1612.04172, 2016.
+\bibitem{AR} M.~V. Alekhnovich and A.~A. Razborov, Lower bounds for polynomial calculus: non-binomial case, \emph{Proc. Steklov Inst. Math.} \textbf{242} (2003), 18--35.
+\bibitem{AVZ} S.~Arunachalam, P.~Vrana and J.~Zuiddam, The asymptotic induced matching number of hypergraphs: balanced binary strings, arXiv:1905.03148, 2019.
+\bibitem{BSW} E.~Ben-Sasson and A.~Wigderson, Short proofs are narrow---resolution made simple, \emph{J. ACM} \textbf{48} (2001), 149--169.
+\bibitem{BCCGNSU} J.~Blasiak, T.~Church, H.~Cohn, J.~A. Grochow, E.~Naslund, W.~F. Sawin and C.~Umans, On cap sets and the group-theoretic approach to matrix multiplication, \emph{Discrete Anal.} 2017:3.
+\bibitem{EG} J.~S. Ellenberg and D.~Gijswijt, On large subsets of $\F_q^n$ with no three-term arithmetic progression, \emph{Ann. of Math.} \textbf{185} (2017), 339--343.
+\bibitem{FoxLovasz} J.~Fox and L.~M. Lov\'asz, A tight bound for Green's arithmetic triangle removal lemma in vector spaces, \emph{Adv. Math.} \textbf{321} (2017), 287--297.
+\bibitem{KSS} R.~Kleinberg, W.~Sawin and D.~E. Speyer, The growth rate of tri-colored sum-free sets, \emph{Discrete Anal.} 2018:12.
+\bibitem{LS} L.~M. Lov\'asz and L.~Sauermann, A lower bound for the $k$-multicolored sum-free problem in $\mathbb Z_m^n$, \emph{Proc. Lond. Math. Soc.} \textbf{119} (2019), 55--103; arXiv:1804.08837.
+\bibitem{MN} M.~Mik\v{s}a and J.~Nordstr\"om, A generalized method for proving polynomial calculus degree lower bounds, \emph{J. ACM} \textbf{71} (2024); arXiv:1505.01358.
+\bibitem{D} S.~Mohamed, Satisfiability on the lines of $\F_p^k$: tri-coloured sum-free and cap-set exponents, and nearly complete instances, manuscript (\texttt{D/main.tex}).
+\bibitem{A2} S.~Mohamed, Addendum 2: the proof complexity of satisfiability on the lines of $\F_p^k$ is governed by the cap-set exponent, unconditionally, manuscript (\texttt{D/push2/addendum2.tex}), not refereed.
+\bibitem{OSS} W.~Olson, J.~Soundy and J.~Z. Schroeder, Exploring 3-CNF formulas generated from partial Steiner triple systems, arXiv:2611.14738, 2026.
+\bibitem{PSZ} S.~Porschen, E.~Speckenmeyer and X.~Zhao, Linear CNF formulas and satisfiability, \emph{Discrete Appl. Math.} \textbf{157} (2009), 1046--1068.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,168 @@
+% ---------------------------------------------------------------------------
+% section-sigma.tex -- "The constant sigma_p", for insertion into paper D (main.tex).
+%
+% Requirements when inserted into main.tex:
+%   * add to the preamble:   \newtheorem{conjecture}[lemma]{Conjecture}
+%                            \crefname{conjecture}{Conjecture}{Conjectures}
+%   * the figure file sigma/sigma_p.png (make_figure.py) and \usepackage{graphicx}
+%   * the bibliography items of sigma/bib-additions.tex (keys CFTZ, HametnerTyrrell, Jiang,
+%     Pellegrino, Hill, EFLS, Potechin, Edel, CalderbankFishburn, Peluse, Peluse2, ConstPage, A2)
+%   * references to main.tex use its labels thm:main, thm:alg, lem:im, lem:prod, prop:sigma,
+%     rem:values, cor:cap, cor:proof, written "Theorem~\ref{...}"; references inside the
+%     section use \Cref (main.tex loads cleveref).
+% Suggested place: right after Section 4 ("Induced matchings, tri-coloured families and caps").
+% Every number below is reproduced by the scripts in sigma/ (see sigma/RESULT.md).
+% ---------------------------------------------------------------------------
+
+\section{The constant \texorpdfstring{$\sigma_p$}{sigma\_p}}\label{sec:sigma}
+
+By Theorem~\ref{thm:main}(a) one exponent, $\sigma_p$, governs \LS{} on $\F_p^k$: under (H) its time complexity is $2^{N^{\sigma_p\pm o(1)}}$, and without any hypothesis its worst-case resolution width and polynomial-calculus degree are $N^{\sigma_p\pm o(1)}$ (Corollary~\ref{cor:proof}).  In this section we put the known values of $\sigma_p$ in one formula, valid for every prime $p\ne3$, and we state precisely what the same formula would mean for $p=3$.
+
+\subsection{A uniform formula}
+For real $p>1$ let
+\begin{equation}\label{eq:theta}
+g_p(\rho)=\bigl(1+\rho+\dots+\rho^{p-1}\bigr)\rho^{-(p-1)/3}=\frac{1-\rho^p}{1-\rho}\,\rho^{-(p-1)/3},\qquad
+\theta_p=\min_{\rho>0}g_p(\rho),\qquad s_p=\log_p\theta_p .
+\end{equation}
+
+\begin{proposition}\label{prop:theta}
+\begin{enumerate}
+\item[(i)] $g_p$ has a unique minimiser $\rho_p$ on $(0,\infty)$; it lies in $(0,1)$, and for integer $p$ it is the unique positive root of $\sum_{i=0}^{p-1}(3i-p+1)\rho^i$.  If $X$ is uniform on $\{0,\dots,p-1\}$, then $\theta_p/p=\min_{\rho>0}\mathbb E\,\rho^{X-(p-1)/3}=e^{-I_p((p-1)/3)}$, where $I_p$ is the Cram\'er rate function of $X$.
+\item[(ii)] $\rho_2=\frac12$, $\theta_2=3\cdot2^{-2/3}$ and $s_2=\log_23-\frac23=b$.  $\rho_3=\frac{\sqrt{33}-1}8$ and $\theta_3=\frac38\bigl(207+33\sqrt{33}\bigr)^{1/3}=2.7551046130\ldots$, so $s_3=0.9224868722\ldots$
+\item[(iii)] As $p\to\infty$,
+\[ \frac{\theta_p}{p}=c\Bigl(1+\frac{t_*}{6p}+O(p^{-2})\Bigr),\qquad
+   c=\min_{t>0}\frac{(1-e^{-t})\,e^{t/3}}{t}=e^{-I(1/3)}=0.8414343723\ldots, \]
+where $t_*=2.1491257999\ldots$ is the unique positive root of $\frac1{e^t-1}+\frac13=\frac1t$ and $I$ is the Cram\'er rate function of the uniform distribution on $[0,1]$.  Consequently
+\[ s_p=1-\frac{\log(1/c)}{\log p}+\frac{t_*}{6\,p\log p}+O\Bigl(\frac1{p^2\log p}\Bigr),\qquad\log(1/c)=0.1726472573\ldots \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) With $\rho=e^{u}$, $\log g_p(e^u)=\log\sum_ie^{u(i-a)}$, $a=(p-1)/3$, is a strictly convex function of $u$ whose derivative increases from $-a<0$ (as $u\to-\infty$) to $p-1-a>0$; so there is a unique minimiser, and it satisfies $\sum_i(i-a)\rho^i=0$.  At $u=0$ the derivative is $\frac{p-1}2-a>0$, so $u_*<0$, i.e.\ $\rho_p<1$.  For integer $p$ the coefficients $3i-p+1$ change sign once, so by Descartes' rule there is exactly one positive root.  The last statement is the definition of $I_p$ (Chernoff's bound), since $(1+\dots+\rho^{p-1})/p=\mathbb E\rho^X$.
+
+(ii) For $p=2$ the polynomial of (i) is $2\rho-1$, so $\rho_2=\frac12$ and $g_2(\frac12)=\frac32\cdot2^{1/3}=3\cdot2^{-2/3}$.  For $p=3$ it is $4\rho^2+\rho-2$, with positive root $\rho_3$, and a direct computation gives $g_3(\rho_3)^3=(1+\rho_3+\rho_3^2)^3/\rho_3^2=\frac{27}{512}(207+33\sqrt{33})$ (checked symbolically in \texttt{sigma/exact\_p3.py}).
+
+(iii) Put $\rho=e^{-t/p}$.  Since $1/(1-e^{-s})=\frac1s+\frac12+O(s)$,
+\[ \frac{g_p(e^{-t/p})}p=\frac{1-e^{-t}}{p(1-e^{-t/p})}\,e^{t/3}e^{-t/(3p)}=G(t)\Bigl(1+\frac t{6p}+O\bigl(\tfrac{1+t^2}{p^2}\bigr)\Bigr),\qquad G(t)=\frac{(1-e^{-t})e^{t/3}}t, \]
+uniformly for $t$ in compact subsets of $(0,\infty)$, together with the first derivative in $t$.  $(\log G)'(t)=\frac13-h(t)$ with $h(t)=\frac1t-\frac1{e^t-1}$, and $h$ decreases from $\frac12$ to $0$ ($h'(t)=-t^{-2}+(2\sinh\frac t2)^{-2}<0$); so $\log G$ is strictly convex with a unique, non-degenerate minimum at $t_*$.  Let $\varphi_p(t)=\log\bigl(g_p(e^{-t/p})/p\bigr)$, convex by (i), with minimiser $t_p=-p\log\rho_p$.  As $\varphi_p'\to(\log G)'$ locally uniformly and $(\log G)'$ is strictly increasing with zero $t_*$, $t_p\to t_*$.  Near $t_*$, $\varphi_p=\log G+\frac t{6p}+O(p^{-2})$, a perturbation of size $O(1/p)$ of a function with a non-degenerate minimum; it moves the minimiser by $O(1/p)$ and changes the minimum value by $\frac{t_*}{6p}+O(p^{-2})$.  This gives the expansion of $\theta_p/p$, and $s_p=1+\log(\theta_p/p)/\log p$.  Finally $\log G(t)=\log\mathbb E e^{-tU}+t/3$ for $U$ uniform on $[0,1]$, so $c=e^{-I(1/3)}$.  Numerically, $p\,(\theta_p/(cp)-1)=0.35490,\ 0.35786,\ 0.35815,\ 0.35818$ for $p=101,1009,10007,100003$, against $t_*/6=0.358188$ (\texttt{sigma/compute\_theta.py}).
+\end{proof}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rccc@{\qquad}c@{\qquad}rccc}
+$p$ & $\theta_p$ & $\theta_p/p$ & $s_p=\log_p\theta_p$ && $p$ & $\theta_p$ & $\theta_p/p$ & $s_p=\log_p\theta_p$\\ \hline
+2 & 1.889882 & 0.944941 & 0.91829583 && 43 & 36.476661 & 0.848294 & 0.95625665 \\
+3 & 2.755105 & 0.918368 & 0.92248687 && 47 & 39.842933 & 0.847722 & 0.95709189 \\
+5 & 4.461578 & 0.892316 & 0.92920792 && 53 & 44.892191 & 0.847022 & 0.95818241 \\
+7 & 6.156205 & 0.879458 & 0.93398994 && 59 & 49.941320 & 0.846463 & 0.95912024 \\
+11 & 9.533685 & 0.866699 & 0.94033771 && 61 & 51.624340 & 0.846301 & 0.95940508 \\
+13 & 11.219908 & 0.863070 & 0.94258769 && 67 & 56.673347 & 0.845871 & 0.96019005 \\
+17 & 14.590117 & 0.858242 & 0.94604397 && 71 & 60.039315 & 0.845624 & 0.96066318 \\
+19 & 16.274551 & 0.856555 & 0.94741396 && 73 & 61.722290 & 0.845511 & 0.96088663 \\
+23 & 19.642636 & 0.854028 & 0.94967566 && 79 & 66.771182 & 0.845205 & 0.96151086 \\
+29 & 24.693591 & 0.851503 & 0.95226077 && 83 & 70.137087 & 0.845025 & 0.96189297 \\
+31 & 26.377047 & 0.850872 & 0.95297216 && 89 & 75.185917 & 0.844786 & 0.96242234 \\
+37 & 31.427044 & 0.849380 & 0.95479013 && 97 & 81.917648 & 0.844512 & 0.96305853 \\
+41 & 34.793487 & 0.848622 & 0.95579947 && & & & \\ \hline
+$\infty$ & & $c=0.841434$ & $1$ &&&&&
+\end{tabular}
+\caption{$\theta_p$ and $s_p=\log_p\theta_p$ for the primes $p<100$ (computed with 60 significant digits; two independent root finders agree to $10^{-45}$).  For $p\ne3$, $s_p=\sigma_p$ (\Cref{thm:sigma-uniform}).  For $p=3$, $s_3$ is an upper bound for $\sigma_3$ and the value predicted by \Cref{conj:U}.}\label{tab:theta}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{sigma_p.png}
+\caption{$\sigma_p$ against $p$ (logarithmic scale).  Dots: $s_p=\log_p\theta_p$ for the primes $p\le97$, $p\ne3$, where $s_p=\sigma_p$ is proved.  Grey line: $s_p$ for real $p\in[2,1000]$; dashed: the two-term expansion of \Cref{prop:theta}(iii).  Bar at $p=3$: the interval $[\log_32.2202,\ s_3]=[0.7260,\,0.92249]$ known for $\sigma_3$ (lower end: \cite{FunSearch}, the best refereed bound; upper end: \cite{EG}); open circle: $s_3$, the value predicted by \Cref{conj:U}.  Unrefereed claims of 2026 raise the lower end to $0.7299$ (\Cref{tab:caps}).}\label{fig:sigma}
+\end{figure}
+
+Numerically $s_p$ is increasing in $p$ and $\theta_p/p$ is decreasing (checked on $3808$ values of real $p\in[2,10^6]$); we have not proved this.  By \Cref{prop:theta}(iii), $\sigma_p\to1$ as $p\to\infty$, but only logarithmically: $1-\sigma_p\sim0.17265/\ln p$; for instance $\sigma_{1009}=0.97509$ and $\sigma_p=0.99063$ for $p=10^8+7$.
+
+\begin{citedthm}\label{thm:sigma-uniform}
+For every prime $p\ne3$, $\sigma_p=s_p=\log_p\theta_p$.  For $p=3$, $\sigma_3\le s_3$.
+\end{citedthm}
+\begin{proof}
+For $p\ne3$, $\sigma_p=\lim_d\frac1d\log_p\tc_p(d)$ by Theorem~\ref{thm:main}(a) and Proposition~\ref{prop:sigma}.  By \cite{BCCGNSU}, $\tc_p(d)\le3\theta_p^d$, and by \cite{KSS} together with \cite{Pebody} (or \cite{Norin}), for every $\delta>0$ and all large $d$ there is a tri-coloured sum-free family of size $(\theta_p-\delta)^d$ in $\F_p^d$; this is how the abstract of \cite{KSS} states the result, for every prime $p$.  For $p=3$, $m_3(d)\le\tc_3(d)\le3\theta_3^d$ by Lemma~\ref{lem:im}(i) (Remark~\ref{rem:values}).
+\end{proof}
+
+For $p=2$ this recovers $\sigma_2=b$ (\Cref{prop:theta}(ii)); the values $\sigma_5=0.92921$, $\sigma_7=0.93399$ of Remark~\ref{rem:values} are entries of \Cref{tab:theta}.
+
+\subsection{The conjecture for \texorpdfstring{$p=3$}{p=3}}
+
+\begin{conjecture}[uniform exponent]\label{conj:U}
+For every prime $p$, $\sigma_p=\log_p\theta_p$.
+\end{conjecture}
+
+By \Cref{thm:sigma-uniform} only $p=3$ is open, and only the inequality $\sigma_3\ge s_3$.  Let $\gamma_3=\lim_dr_3(d)^{1/d}$ be the cap-set capacity and $N=3^k$.
+
+\begin{citedthm}\label{thm:U3}
+The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] \Cref{conj:U} holds for $p=3$: $\sigma_3=\log_3\theta_3=0.9224868722\ldots$
+\item[(b)] $\gamma_3=\theta_3=\frac38(207+33\sqrt{33})^{1/3}=2.7551046130\ldots$, i.e.\ the Ellenberg--Gijswijt bound \cite{EG} has the right exponential base.  Equivalently: for every $\delta>0$ there is a dimension $d$ with $r_3(d)\ge(\theta_3-\delta)^d$.
+\item[(c)] Caps and tri-coloured sum-free families of $\F_3^d$ have the same exponential growth:
+\[ \lim_{d\to\infty}\tfrac1d\log r_3(d)=\lim_{d\to\infty}\tfrac1d\log\tc_3(d). \]
+\item[(d)] $m_3(d)=\theta_3^{\,d-o(d)}$: the largest induced matchings of lines of $\mathrm{AG}(d,3)$ grow like the largest tri-coloured families.
+\item[(e)] $\lim_k\log w_3(k)/\log N=\log_3\theta_3$, where $w_3(k)$ is the largest resolution width of an unsatisfiable instance of $\LS_3$ on $\mathrm{AG}(k,3)$; equivalently the same with the largest polynomial-calculus degree over any fixed field.
+\end{enumerate}
+If hypothesis \textup{(H)} holds, they are also equivalent to
+\begin{enumerate}
+\item[(f)] $\tau_3=\log_3\theta_3$, where $\tau_3=\inf\{\gamma:\LS_3\text{ is decidable in time }2^{O(N^\gamma)}\}$.
+\end{enumerate}
+Conversely, \Cref{conj:U} fails for $p=3$ if and only if there is $\delta>0$ with $r_3(d)\le(\theta_3-\delta)^d$ for all $d$, if and only if there is $\eta>0$ with $w_3(k)\le N^{s_3-\eta}$ for all large $k$ (and the same for polynomial-calculus degree).
+\end{citedthm}
+\begin{proof}
+(a)$\Leftrightarrow$(b): $\sigma_3=\log_3\gamma_3$ (Theorem~\ref{thm:main}(a), Corollary~\ref{cor:cap}); the second form of (b) holds because $\log r_3$ is superadditive, so that $\gamma_3=\sup_dr_3(d)^{1/d}$ (Fekete), and $\gamma_3\le\theta_3$ by \Cref{thm:sigma-uniform}.  (b)$\Leftrightarrow$(c): $\lim_d\tc_3(d)^{1/d}=\theta_3$ by \cite{BCCGNSU,KSS,Pebody,Norin} (the case $p=3$ of the proof of \Cref{thm:sigma-uniform}).  (a)$\Leftrightarrow$(d): $\sigma_3=\lim_d\frac1d\log_3m_3(d)$ (Proposition~\ref{prop:sigma}).  (a)$\Leftrightarrow$(e): by Corollary~\ref{cor:proof}, $w_3(k)=N^{\sigma_3\pm o(1)}$ and the same for the degree, over every field.  (a)$\Leftrightarrow$(f) under (H): by Corollary~\ref{cor:cap}(i) the problem is decidable in time $2^{N^{\sigma_3+o(1)}}$, so $\tau_3\le\sigma_3$, and under (H) not in time $2^{O(N^{\sigma_3-\eps})}$, so $\tau_3\ge\sigma_3$.  The converse statements: if $\sigma_3<s_3$, take $\delta$ with $\log_3(\theta_3-\delta)\ge\sigma_3$ and use $r_3(d)\le\gamma_3^d=3^{\sigma_3d}$ (Fekete); and by Corollary~\ref{cor:proof}(i), $w_3(k)\le N^{\sigma_3+o(1)}\le N^{s_3-\eta}$ for every $\eta<s_3-\sigma_3$ and large $k$.  If $\sigma_3=s_3$, neither holds, by (b) and (e).
+\end{proof}
+
+By the second addendum \cite{A2} the same equivalence holds with $w_3$ replaced by the logarithm of the size of resolution, tree-like resolution or PCR refutations, and, modulo the theorem of Schoenebeck quoted there, by Sherali--Adams or sum-of-squares degree.  Unconditionally, $\tau_3\le\sigma_3\le s_3$ by Theorem~\ref{thm:alg}; the second addendum also gives the explicit time $2^{O(N^{s_3}/(\log N)^{1/6})}$ \cite{A2}.
+
+\begin{remark}[Partite and non-partite induced matchings]\label{rem:partite}
+Two notions of induced matching meet here, and the conjecture says that, for the lines of $\F_3^d$, they have the same exponent.  A tri-coloured sum-free family is an induced matching of the \emph{tripartite} $3$-uniform hypergraph $\{(x,y,z)\in(\F_p^d)^3:x+y+z=0\}$; in the language of tensors, its size is a lower bound for the subrank of the tensor $\sum_{x+y+z=0}e_x\otimes e_y\otimes e_z$, and the fact that these families reach $\theta_p^{d-o(d)}$ is the ``induced matching barrier'' for upper-bound methods of slice-rank type \cite{CFTZ,BCCGNSU,EG}.  The numbers $m_p(d)$ of this paper count induced matchings of the \emph{non-partite} hypergraph of lines.  For $p\ne3$ the lift of Lemma~\ref{lem:im}(ii) shows that the two exponents coincide: the colour vectors $(1,0)$, $(0,1)$, $(-1,-1)$ of $\F_p^2$ admit no zero-sum combination of three of them other than one of each, and this fails exactly when $3=0$.  For $p=3$ the non-partite exponent is the cap-set exponent, and \Cref{conj:U} asserts that the symmetry constraint costs nothing in the exponent there too.  In the linear-algebraic setting the analogous statement is a theorem: for symmetric tensors over algebraically closed fields of characteristic $0$ or at least $k+1$ (so at least $4$ for $3$-tensors) the asymptotic symmetric subrank equals the asymptotic subrank \cite[Theorem~3.4]{CFTZ}.  It does not reach the case at hand.  Over an algebraically closed field of characteristic other than $3$ the group algebra of $\F_3^d$ is semisimple, so the tensor $\sum_{x+y+z=0}e_x\otimes e_y\otimes e_z$ on $\F_3^d$ is equivalent to the diagonal tensor of size $3^d$ and gives no bound for caps; it gives the bound $\theta_3^d$ only in characteristic $3$, which is precisely the characteristic excluded in \cite[Theorem~3.4]{CFTZ}.
+\end{remark}
+
+\subsection{Induced matchings in small dimension}
+Lemma~\ref{lem:im}(iii) gives $2m_3(d)\le r_3(d)\le m_3(d+2)$.  The second inequality can be sharpened by one dimension.
+
+\begin{lemma}\label{lem:capline}
+For $d\ge1$, $r_3(d-1)\le m_3(d)\le r_3(d)/2$ (with $r_3(0)=1$).  More precisely, for a cap $X\subseteq\F_3^{d-1}$ the lines $\{(x,0),(x,1),(x,2)\}$, $x\in X$, form an induced matching of $\cL_{3,d}$.
+\end{lemma}
+\begin{proof}
+The lines are disjoint.  Let three distinct points $(x_j,t_j)$ of their union have sum $0$.  Then $x_1+x_2+x_3=0$ in $\F_3^{d-1}$, so the $x_j$ are all equal or pairwise distinct; pairwise distinct is impossible in a cap.  So $x_1=x_2=x_3=x$, the $t_j$ are distinct, and the three points form the line of $x$.  The upper bound is Lemma~\ref{lem:im}(iii).
+\end{proof}
+
+\begin{proposition}\label{prop:smallm}
+$m_3(1),\dots,m_3(4)=1,2,4,9$; $20\le m_3(5)\le22$ and $45\le m_3(6)\le56$.  In particular $m_3(d)=r_3(d-1)$ for $d\le4$.
+\end{proposition}
+\begin{proof}
+With $r_3(1),\dots,r_3(6)=2,4,9,20,45,112$ (\cite{Pellegrino} for $d=4$, \cite{EFLS} for $d=5$, \cite{Potechin} for $d=6$), \Cref{lem:capline} gives every bound except $m_3(3)\le4$ and $m_3(4)\le9$.  The first is $m_3(3)\le\lfloor9/2\rfloor$.  For the second, let $\ell_1,\dots,\ell_{10}$ be an induced matching of $\cL_{3,4}$ with union $U$, and delete one point $q_i$ from each $\ell_i$.  The remaining $20$ points form a cap $C$ (Lemma~\ref{lem:im}(iii)), and $q_i$ lies on exactly one secant of $C$, namely $\ell_i$: a second secant $\{q_i,c,c'\}$ would be a line in $U$ other than the $\ell_j$.  All $20$-caps of $\mathrm{AG}(4,3)$ are affinely equivalent \cite{Pellegrino,Hill}, and for one of them (found by a SAT solver) every point outside $C$ lies on $3$ secants, except one point (the ``anchor'') on $10$ (\texttt{sigma/im\_check.py}; $60\cdot3+10=\binom{20}2$).  So no point lies on exactly one secant, a contradiction.  The values for $d\le3$, and $m_3(4)\ge9$, were also obtained by a SAT solver with two different encodings (\texttt{sigma/im\_sat.py}); the matching of size $9$ it returned for $d=4$ is, up to translation, of the form of \Cref{lem:capline}.
+\end{proof}
+
+\begin{remark}[Induced matchings give no new lower bounds for caps]\label{rem:nosearch}
+The formulation of $\sigma_3$ by induced matchings is supermultiplicative (Lemma~\ref{lem:prod}(ii)) and might look like a new search space for large caps.  It is not a better one.  Every induced matching $M$ of $\cL_{3,d}$ yields a cap of size $2|M|$ in the same dimension, so $\frac1d\log_3m_3(d)<\frac1d\log_3r_3(d)$ for every $d$; the product of two matchings yields, by deletion, a cap of size $2|M||M'|$, while the product of the derived caps has size $4|M||M'|$; and by \Cref{prop:smallm} the best matchings in dimension $d\le4$ are caps of dimension $d-1$ times a line.  The per-dimension rates $\frac1d\log_3m_3(d)$ are $0,\ 0.315,\ 0.421,\ 0.5$ for $d\le4$ and at least $0.545$, $0.577$ for $d=5,6$, against $\frac1d\log_3r_3(d)=0.631,\ 0.631,\ 0.667,\ 0.682,\ 0.693,\ 0.716$ and the record $0.7260$ of \Cref{tab:caps}.  What the formulation adds is not a construction but the equivalences of \Cref{thm:U3}: a cap-set lower bound is the same statement as a lower bound for polynomial-calculus degree or resolution width of $\LS_3$, and conversely.
+\end{remark}
+
+\subsection{Status of \texorpdfstring{$\sigma_3$}{sigma\_3}}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llll}
+bound on $\gamma_3$ & $\log_3$ & source & status\\ \hline
+$\ge2.2101$ & $0.72185$ & Calderbank--Fishburn \cite{CalderbankFishburn} & refereed\\
+$\ge2.2173$ & $0.72482$ & Edel \cite{Edel} & refereed\\
+$\ge2.2180$ & $0.72510$ & Tyrrell \cite{Tyrrell} & refereed\\
+$\ge2.2202$ & $0.72600$ & Romera-Paredes et al.\ (FunSearch) \cite{FunSearch} & refereed\\
+$\ge2.2203$ & $0.72604$ & Zhai et al.\ \cite{Xevolve} & preprint\\
+$\ge2.2292$ & $0.72969$ & Lu \cite{Lu} & preprint (Nov.\ 2026), not checked\\
+$\ge2.22967$ & $0.72988$ & entries of Dec.\ 2026 in \cite{ConstPage} & unrefereed, not checked\\
+$\le2.7551$ & $0.92249$ & Ellenberg--Gijswijt \cite{EG} ($=\theta_3$) & refereed
+\end{tabular}
+\caption{Bounds for the cap-set capacity $\gamma_3=3^{\sigma_3}$.  The repository \cite{ConstPage} (consulted 17 December 2026) lists several further claims of December 2026 between $2.2296$ and $2.2297163$ ($\log_3$ up to $0.72990$); one of them, $2.229671139787$, is marked there as independently replayed.  \cite{Jiang} improves the Ellenberg--Gijswijt bound by a factor $\sqrt d$, not in the base; \cite{HametnerTyrrell} shows that no fixed cap attains $\gamma_3$ through its direct powers.}\label{tab:caps}
+\end{table}
+
+So $0.7260\le\sigma_3\le0.92249$ with refereed sources, and $\sigma_3\ge0.7299$ if the claims of late 2026 are correct.  \Cref{conj:U} places $\sigma_3$ at the upper end.  We record what is known for and against it; none of it is a proof.
+
+\emph{For.}  (1) The formula $\log_p\theta_p$ is correct for every other prime (\Cref{thm:sigma-uniform}), with no exception or change of shape at small $p$.  (2) For $p=3$ itself the tri-coloured relaxation, which differs from caps only by the symmetry $a_i=b_i=c_i$, attains $\theta_3$; hence any proof that $\sigma_3<s_3$ must use the symmetry, which slice rank and the other tensor methods subject to the induced matching barrier cannot do \cite{CFTZ}.  (3) In the linear-algebraic analogue, symmetry provably costs nothing asymptotically: symmetric subrank and subrank of symmetric tensors have the same asymptotic value in characteristic $0$ and $\ge4$ \cite[Theorem~3.4]{CFTZ} (\Cref{rem:partite}).
+
+\emph{Against, or at least not for.}  (1) After half a century of constructions the lower bounds are near $2.23^d$, far from $2.755^d$; in the exponent, $0.730$ against $0.922$.  (2) The constructions that reach $\theta_3$ for tri-coloured families \cite{KSS,Norin,Pebody} hash triples $(a,b,c)$ of integer vectors with $a+b+c$ equal to a fixed vector and keep the three colours apart; they do not produce caps, and we know of no symmetric version.  (3) Characteristic $3$ is exceptional both in the lift of Lemma~\ref{lem:im}(ii) and in \cite[Theorem~3.4]{CFTZ}, so no known general principle forces equality.  (4) We found no published conjecture either way: \cite{KSS} and the editorial introduction to it say only that whether the polynomial method gives a tight bound for caps remains open, and the surveys \cite{Peluse,Peluse2} speak of an exponential gap.
+
+If $\sigma_3<s_3$, the uniform formula breaks at $p=3$ and a second constant is needed; we know of no candidate with a principled derivation.  The recent records cluster near $2.2297$, but they are the output of optimised recursive constructions, and by \cite{HametnerTyrrell} the capacity is not attained by the powers of any fixed cap; we see no reason to expect a closed form there.  (Purely as a warning against numerology: $\theta_3/3=0.918368\ldots$ agrees with $\sigma_2=b=0.918296\ldots$ to three decimals; the two quantities are unrelated.)

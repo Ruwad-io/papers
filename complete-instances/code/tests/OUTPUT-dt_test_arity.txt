@@ -1,0 +1,7 @@
+PASS A1 Kruskal-Katona clique bounds (k=2,3,4; 1200 hypergraphs, 2985 size classes) : largest ratio total/2^ceil(x) = 0.994
+PASS A1b complete k-graphs K_m^(k): N_y = binom(m,y) exactly
+PASS A2 Boolean k-CSP: #solutions and all prefix sets <= cl_k(M) (k=3,4; 500 instances) : equality in 177 instances
+PASS A3 NAE-k-SAT pivot: |A_r| <= cl_{k-1}(M_p), |E(M_p)| <= kq/n, verdict (k=3,4; 500 instances)
+PASS A4 padded k-CSP: q = binom(m,k), 2^m <= #solutions <= sum_{i<k} binom(N,i) + sum_{y>=k} binom(m,y)
+PASS A5 NAE-k padding: equisatisfiable, q = q_J + (N-m) binom(m,k-1) <= N m^(k-1)/(k-1)!
+ALL PASS

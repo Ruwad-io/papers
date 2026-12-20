@@ -1,0 +1,14 @@
+5 3 125 J<= 156 J/N=1.248 baseline line-free-slab: 0.600
+5 4 625 J<= 625 J/N=1.000 baseline line-free-slab: 0.600
+5 5 3125 J<= 2522 J/N=0.807 baseline line-free-slab: 0.600
+5 6 15625 J<= 10691 J/N=0.684 baseline line-free-slab: 0.600
+5 7 78125 J<= 47601 J/N=0.609 baseline line-free-slab: 0.600
+5 8 390625 J<= 220482 J/N=0.564 baseline line-free-slab: 0.600
+5 9 1953125 J<= 1050498 J/N=0.538 baseline line-free-slab: 0.600
+5 10 9765625 J<= 5099584 J/N=0.522 baseline line-free-slab: 0.600
+7 3 343 J<= 374 J/N=1.090 baseline line-free-slab: 0.714
+7 4 2401 J<= 2000 J/N=0.833 baseline line-free-slab: 0.714
+7 5 16807 J<= 11429 J/N=0.680 baseline line-free-slab: 0.714
+7 6 117649 J<= 70070 J/N=0.596 baseline line-free-slab: 0.714
+7 7 823543 J<= 453256 J/N=0.550 baseline line-free-slab: 0.714
+7 8 5764801 J<= 3034828 J/N=0.526 baseline line-free-slab: 0.714

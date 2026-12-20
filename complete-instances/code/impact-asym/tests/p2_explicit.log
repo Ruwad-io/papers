@@ -1,0 +1,1 @@
+max over 6<=k<=300 of (J - c V)/V^(2/3) with D=ceil(V^(2/3)), h=ceil(sqrt(D)/2): 8.0

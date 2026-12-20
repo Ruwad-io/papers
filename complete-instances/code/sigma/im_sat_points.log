@@ -1,0 +1,4 @@
+[points encoding] d=3 m>=4: SAT (found 4) 0.0s, 1798 clauses
+[points encoding] d=3 m>=5: UNSAT (found None) 0.0s, 1804 clauses
+[points encoding] d=4 m>=9: SAT (found 9) 38.8s, 16687 clauses
+[points encoding] d=4 m>=10: UNSAT (found None) 721.0s, 16837 clauses

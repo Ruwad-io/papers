@@ -1,0 +1,64 @@
+% Standalone wrapper for section-sigma.tex.  Compile with
+%   pdflatex -jobname=section-sigma section-sigma-wrapper.tex   (twice)
+% Same preamble as main.tex, plus graphicx and the conjecture environment.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{citedthm}[lemma]{Theorem}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\crefname{citedthm}{Theorem}{Theorems}
+\crefname{conjecture}{Conjecture}{Conjectures}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\pb}[1]{\textup{\textsc{#1}}}
+\newcommand{\PGSAT}{\pb{PG-3-Sat}}
+\newcommand{\LS}{\pb{Line-3-Sat}}
+\newcommand{\UP}{\operatorname{UP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}[1]{\overline{#1}}
+
+% Labels of main.tex used by the section, with their numbers in main.tex (from main.aux).
+\makeatletter
+\newcommand{\extlabel}[2]{\begingroup\protected@edef\@currentlabel{#2}\def\@currentHref{Doc-Start}%
+  \def\cref@currentlabel{[theorem][][]#2}\label{#1}\endgroup}
+\makeatother
+
+\begin{document}
+\extlabel{thm:main}{1}\extlabel{thm:alg}{2}\extlabel{cor:proof}{1.3}\extlabel{cor:cap}{1.4}%
+\extlabel{rem:values}{1.7}\extlabel{lem:im}{4.2}\extlabel{lem:prod}{4.3}\extlabel{prop:sigma}{4.4}%
+
+\title[The constant $\sigma_p$]{The constant $\sigma_p$\\ {\normalsize (standalone section for ``Satisfiability on the lines of $\F_p^k$'')}}
+\author{Sameh Mohamed}
+\maketitle
+
+\noindent\emph{Note.} This is a section to be inserted into the paper; Theorem~1, Theorem~2, Corollaries~1.3, 1.4, Remark~1.7, Lemmas~4.2, 4.3 and Proposition~4.4 refer to the paper, whose notation ($\sigma_p$, $m_p$, $\tc_p$, $r_3$, $\cL_{p,d}$, \LS, hypothesis (H), $b=\log_23-\frac23$) is used without change.
+
+\setcounter{section}{4}
+\input{section-sigma.tex}
+
+\begin{thebibliography}{99}\sloppy
+\input{bib-existing.tex}
+\input{bib-additions.tex}
+\end{thebibliography}
+
+\end{document}

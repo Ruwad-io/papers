@@ -1,0 +1,6 @@
+AG(1,3): r = 2   (known: 2, 4, 9, 20)
+AG(2,3): r = 4   (known: 2, 4, 9, 20)
+AG(3,3): r = 9   (known: 2, 4, 9, 20)
+AG(4,3): r >= 20   (known: 2, 4, 9, 20)
+Fano: r = 4
+Fano^[2] (49 points, 392 lines): r = 16;  c(Fano) >= 16^(1/2) = 4.0000; exponent log_7 c(Fano) >= 0.7124  (from r(Fano)=4 alone: 0.7124)

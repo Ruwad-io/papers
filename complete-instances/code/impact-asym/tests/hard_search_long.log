@@ -1,0 +1,7 @@
+p=2 k=5 n=31: best conflicts 152 after 30000 evals (46s); improvements [(6828, 146), (7481, 148), (7666, 150), (18010, 151), (23925, 152)]
+p=3 k=3 n=27: best conflicts 140 after 30000 evals (34s); improvements [(2252, 135), (2555, 136), (3551, 137), (3849, 139), (9275, 140)]
+p=5 k=2 n=25: best conflicts 127 after 30000 evals (25s); improvements [(392, 119), (425, 120), (431, 125), (6323, 126), (7582, 127)]
+p=2 k=6 n=63: best conflicts 162 after 30000 evals (85s); improvements [(10536, 157), (11342, 158), (12248, 159), (14745, 160), (28448, 162)]
+p=3 k=4 n=81: best conflicts 213 after 30000 evals (138s); improvements [(19521, 208), (21271, 210), (21382, 211), (22832, 212), (26297, 213)]
+p=2 k=7 n=127: best conflicts 161 after 30000 evals (236s); improvements [(9835, 153), (13501, 154), (15945, 157), (25035, 159), (29519, 161)]
+p=7 k=2 n=49: best conflicts 183 after 30000 evals (66s); improvements [(8965, 179), (9399, 180), (11841, 181), (11958, 182), (13208, 183)]

@@ -1,0 +1,21 @@
+sigma_p (p=3: the upper bound log_3 theta_3): {2: 0.9183, 3: 0.92249, 5: 0.92921, 7: 0.93399}
+
+(a) gap factor N^{1-sigma_p} at N = 1e6, 1e9, 1e12:
+  p=2: 3.09, 5.44, 9.56
+  p=3: 2.92, 4.98, 8.51
+  p=5: 2.66, 4.34, 7.07
+  p=7: 2.49, 3.93, 6.20
+
+(b) Paper's J = 5708 C tau^3 N^sigma ln N (Thm 2 proof), p=2: first k with J+3 < n, for several C:
+  C=41.91: k >= 1397
+  C=1: k >= 1321
+  C=0.0001752: k >= 1142
+  (C = 3(750p)^{(2-sigma)/3} = 41.9 is the exact counting-lemma constant; C=1/5708 removes all numerical constants and keeps only tau^3 ln N)
+  p=3, all constants removed (tau^3 N^sigma ln N < N): k >= 767
+  p=5, all constants removed (tau^3 N^sigma ln N < N): k >= 583
+  p=7, all constants removed (tau^3 N^sigma ln N < N): k >= 524
+
+(c) Smallest k at which the embedding of main.tex can host an UNSATISFIABLE 3-CNF
+    (needs M_p(k-delta_p) >= 3*8 = 24, as every unsatisfiable strict 3-CNF has >= 8 clauses and each clause is listed 3 times):
+  p=2: Kleinberg 6C(d,floor(d/3)) >= 24 first at d=4  -> k >= 10, n >= 1023; explicit diagonal family 2^(d/2) >= 24 needs d >= 10 -> k = 16, n = 65535, lines = 715795115
+  p=3: m_3(d) <= r_3(d)/2 >= 24 first possible at d=6 -> k >= 13, N >= 1594323, lines ~ 4.236e+11

@@ -1,0 +1,5 @@
+# induced matching of AG(3,3) with 4 lines (verified)
+000 100 200
+001 101 201
+010 011 012
+110 111 112

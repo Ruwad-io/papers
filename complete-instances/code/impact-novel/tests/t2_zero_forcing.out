@@ -1,0 +1,5 @@
+   satisfiable variant: #models(Phi') = 1, #models(psi') = 1 (must be equal)
+AG(5,3): N=243, lines=9801, min degree=121, |U|=24; zero-forcing held in 20/20 random signings; sufficient condition d >= 3M+20ln(2N) = 147.7: no
+   satisfiable variant: #models(Phi') = 1, #models(psi') = 1 (must be equal)
+Fano^[3]: N=343, lines=19551, min degree=171, |U|=24; zero-forcing held in 20/20 random signings; sufficient condition d >= 3M+20ln(2N) = 154.6: yes
+t2 OK
