@@ -23,17 +23,7 @@ hard, along one simple number.
 
 ## Technical summary
 
-Let $A$ be the adjacency matrix of a signed graph (entries $0,\pm1$, zero diagonal) and $h$ a rational vector. We study the
-ground state $\min_{s\in\{\pm1\}^n} s^\top A s+h^\top s$, which contains Max-Cut, as a function of the smallest eigenvalue
-$\lambda_{\min}(A)$. (i) If $A+2I\succeq0$ the minimum is computable in polynomial time, for arbitrary fields and even for integer
-$A$, through the root lattices of types $A$, $D$ and $E$. (ii) The problem is fixed-parameter tractable in the
-vertex-deletion distance to this class; folding pendant vertices into the field then gives a polynomial algorithm for
-unsigned graphs with $\lambda_{\min}(A)\ge-\lambda$ for every fixed $\lambda<\lambda'\approx2.02124$, beyond Hoffman's limit point
-$\lambda^*\approx2.01980$. (iii) Max-Cut is NP-hard and APX-hard on graphs of maximum degree $6$ with $\lambda_{\min}(A)>-T$ for every
-$T>T_\infty=2.0851684\ldots$, through a ladder of clique gadgets. (iv) No reduction of the form "rigid three-port gadget
-joined by long paths" reaches below a universal threshold $\tau_0\in(2,2.0066)$, or below $\lambda'$ for unsigned graphs.
-The complexity of Max-Cut for $\lambda_{\min}\in[-T_\infty,-\lambda']$ remains open; the threshold, if there is one, is not
-$\lambda^*$ (unless $\mathrm{P}=\mathrm{NP}$).
+Let $`A`$ be the adjacency matrix of a signed graph (entries $`0,\pm1`$, zero diagonal) and $`h`$ a rational vector. We study the ground state $`\min_{s\in\{\pm1\}^n} s^\top A s+h^\top s`$, which contains Max-Cut, as a function of the smallest eigenvalue $`\lambda_{\min}(A)`$. (i) If $`A+2I\succeq0`$ the minimum is computable in polynomial time, for arbitrary fields and even for integer $`A`$, through the root lattices of types $`A`$, $`D`$ and $`E`$. (ii) The problem is fixed-parameter tractable in the vertex-deletion distance to this class; folding pendant vertices into the field then gives a polynomial algorithm for unsigned graphs with $`\lambda_{\min}(A)\ge-\lambda`$ for every fixed $`\lambda<\lambda'\approx2.02124`$, beyond Hoffman's limit point $`\lambda^*\approx2.01980`$. (iii) Max-Cut is NP-hard and APX-hard on graphs of maximum degree $`6`$ with $`\lambda_{\min}(A)>-T`$ for every $`T>T_\infty=2.0851684\ldots`$, through a ladder of clique gadgets. (iv) No reduction of the form "rigid three-port gadget joined by long paths" reaches below a universal threshold $`\tau_0\in(2,2.0066)`$, or below $`\lambda'`$ for unsigned graphs. The complexity of Max-Cut for $`\lambda_{\min}\in[-T_\infty,-\lambda']`$ remains open; the threshold, if there is one, is not $`\lambda^*`$ (unless $`\mathrm{P}=\mathrm{NP}`$).
 
 ## Contents
 
