@@ -1,0 +1,176 @@
+{
+ "relations": {
+  "N0=>N0": {
+   "prouve": true,
+   "boites": 2813,
+   "secondes": 287,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.32943678097488116
+   }
+  },
+  "N0=>N4": {
+   "prouve": true,
+   "boites": 2993,
+   "secondes": 298,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.992842762510942
+   }
+  },
+  "N4=>N5": {
+   "prouve": true,
+   "boites": 803,
+   "secondes": 76,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.9253861561310389
+   }
+  },
+  "N5=>N6": {
+   "prouve": true,
+   "boites": 219,
+   "secondes": 24,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.9601142970109239
+   }
+  },
+  "N6=>N7": {
+   "prouve": true,
+   "boites": 245,
+   "secondes": 25,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.896094660447294
+   }
+  },
+  "N7=>N8": {
+   "prouve": true,
+   "boites": 5936,
+   "secondes": 997,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.9677218698192213
+   }
+  },
+  "N8=>N9": {
+   "prouve": true,
+   "boites": 292,
+   "secondes": 20,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.9447483475051144
+   }
+  },
+  "N9=>N10": {
+   "prouve": true,
+   "boites": 208,
+   "secondes": 20,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.9982641238908675
+   }
+  },
+  "N10=>N11": {
+   "prouve": true,
+   "boites": 290,
+   "secondes": 25,
+   "info": {
+    "signes": {
+     "-1.0": -1,
+     "1.0": 1
+    },
+    "ymax": 0.9974513262442438
+   }
+  },
+  "N11=>N0": {
+   "prouve": true,
+   "boites": 40,
+   "secondes": 3,
+   "info": {
+    "signes": {
+     "-1.0": 1,
+     "1.0": -1
+    },
+    "ymax": 0.9520438829250133
+   }
+  }
+ },
+ "disjonction": {
+  "toutes": true,
+  "paires": {
+   "N0|N10": true,
+   "N0|N11": true,
+   "N0|N4": true,
+   "N0|N5": true,
+   "N0|N6": true,
+   "N0|N7": true,
+   "N0|N8": true,
+   "N0|N9": true,
+   "N10|N11": true,
+   "N10|N4": true,
+   "N10|N5": true,
+   "N10|N6": true,
+   "N10|N7": true,
+   "N10|N8": true,
+   "N10|N9": true,
+   "N11|N4": true,
+   "N11|N5": true,
+   "N11|N6": true,
+   "N11|N7": true,
+   "N11|N8": true,
+   "N11|N9": true,
+   "N4|N5": true,
+   "N4|N6": true,
+   "N4|N7": true,
+   "N4|N8": true,
+   "N4|N9": true,
+   "N5|N6": true,
+   "N5|N7": true,
+   "N5|N8": true,
+   "N5|N9": true,
+   "N6|N7": true,
+   "N6|N8": true,
+   "N6|N9": true,
+   "N7|N8": true,
+   "N7|N9": true,
+   "N8|N9": true
+  }
+ },
+ "capd": "CAPD 6.1.0, github.com/CAPDGroup/CAPD, sans multiprecision",
+ "ordre_taylor": 20,
+ "chaine_prouvee": true,
+ "entrees_sha256": {
+  "resume.json": "2bd8313e136d77b14edea970d256d26c9ddc9d42ed88079fa66b7925cb850c17",
+  "params.txt": "84520daef71340c261035706cc8be6ec29b62a34eba8a4c35a7e3f95c55109d8",
+  "couvre_saf.cpp": "7578eba0b3fa33055f45ca823ee35219e0210a30547d2a029924eca452649518",
+  "saf_verif.py": "868036dec0ce559aaccf3bbc6a80146960e1ed8208580f692866c368e80700f8",
+  "lancer_verif.py": "cc9908d2f0acd3557d1637924f507349e22c604ecb14c482689d7c31c3f28d76"
+ },
+ "note_empreintes": "empreintes ajout\u00e9es apr\u00e8s le run du 19/12 (02:50-03:20 UTC), fichiers inchang\u00e9s depuis (recompilation \u00e0 l'identique contr\u00f4l\u00e9e par le rapporteur IA)"
+}

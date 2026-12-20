@@ -1,0 +1,106 @@
+2026-12-19 02:50:47 N0=>N0 (P^1) : debut
+2026-12-19 02:51:15   niveau : 4 boites, 8 a redecouper
+2026-12-19 02:51:15   niveau : 8 boites, 16 a redecouper
+2026-12-19 02:51:15   niveau : 16 boites, 32 a redecouper
+2026-12-19 02:51:17   niveau : 32 boites, 64 a redecouper
+2026-12-19 02:51:21   niveau : 64 boites, 128 a redecouper
+2026-12-19 02:51:27   niveau : 128 boites, 256 a redecouper
+2026-12-19 02:51:41   niveau : 256 boites, 512 a redecouper
+2026-12-19 02:52:06   niveau : 512 boites, 1024 a redecouper
+2026-12-19 02:53:00   niveau : 1024 boites, 2048 a redecouper
+2026-12-19 02:54:41   niveau : 2048 boites, 1018 a redecouper
+2026-12-19 02:55:34   niveau : 1018 boites, 0 a redecouper
+2026-12-19 02:55:34 N0=>N0 : PROUVE ; 2813 boites ; 287 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.32943678097488116}
+2026-12-19 02:55:34 N0=>N4 (P^1) : debut
+2026-12-19 02:56:02   niveau : 4 boites, 8 a redecouper
+2026-12-19 02:56:02   niveau : 8 boites, 16 a redecouper
+2026-12-19 02:56:03   niveau : 16 boites, 32 a redecouper
+2026-12-19 02:56:04   niveau : 32 boites, 64 a redecouper
+2026-12-19 02:56:09   niveau : 64 boites, 128 a redecouper
+2026-12-19 02:56:16   niveau : 128 boites, 256 a redecouper
+2026-12-19 02:56:29   niveau : 256 boites, 512 a redecouper
+2026-12-19 02:56:55   niveau : 512 boites, 1024 a redecouper
+2026-12-19 02:57:45   niveau : 1024 boites, 2048 a redecouper
+2026-12-19 02:59:26   niveau : 2048 boites, 1378 a redecouper
+2026-12-19 03:00:33   niveau : 1378 boites, 0 a redecouper
+2026-12-19 03:00:33 N0=>N4 : PROUVE ; 2993 boites ; 298 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.992842762510942}
+2026-12-19 03:00:33 N4=>N5 (P^1) : debut
+2026-12-19 03:00:37   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:00:38   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:00:39   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:00:40   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:00:43   niveau : 64 boites, 128 a redecouper
+2026-12-19 03:00:50   niveau : 128 boites, 256 a redecouper
+2026-12-19 03:01:03   niveau : 256 boites, 384 a redecouper
+2026-12-19 03:01:20   niveau : 384 boites, 512 a redecouper
+2026-12-19 03:01:44   niveau : 512 boites, 128 a redecouper
+2026-12-19 03:01:49   niveau : 128 boites, 0 a redecouper
+2026-12-19 03:01:49 N4=>N5 : PROUVE ; 803 boites ; 76 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.9253861561310389}
+2026-12-19 03:01:49 N5=>N6 (P^1) : debut
+2026-12-19 03:01:52   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:01:52   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:01:53   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:01:55   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:01:59   niveau : 64 boites, 128 a redecouper
+2026-12-19 03:02:06   niveau : 128 boites, 96 a redecouper
+2026-12-19 03:02:12   niveau : 96 boites, 20 a redecouper
+2026-12-19 03:02:13   niveau : 20 boites, 0 a redecouper
+2026-12-19 03:02:13 N5=>N6 : PROUVE ; 219 boites ; 24 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.9601142970109239}
+2026-12-19 03:02:13 N6=>N7 (P^1) : debut
+2026-12-19 03:02:17   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:02:18   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:02:19   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:02:21   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:02:24   niveau : 64 boites, 128 a redecouper
+2026-12-19 03:02:30   niveau : 128 boites, 96 a redecouper
+2026-12-19 03:02:35   niveau : 96 boites, 64 a redecouper
+2026-12-19 03:02:38   niveau : 64 boites, 10 a redecouper
+2026-12-19 03:02:38   niveau : 10 boites, 0 a redecouper
+2026-12-19 03:02:38 N6=>N7 : PROUVE ; 245 boites ; 25 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.896094660447294}
+2026-12-19 03:02:38 N7=>N8 (P^1) : debut
+2026-12-19 03:08:33   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:08:35   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:08:37   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:08:40   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:08:47   niveau : 64 boites, 128 a redecouper
+2026-12-19 03:09:02   niveau : 128 boites, 256 a redecouper
+2026-12-19 03:09:28   niveau : 256 boites, 512 a redecouper
+2026-12-19 03:10:18   niveau : 512 boites, 1024 a redecouper
+2026-12-19 03:11:43   niveau : 1024 boites, 2048 a redecouper
+2026-12-19 03:14:30   niveau : 2048 boites, 3584 a redecouper
+2026-12-19 03:19:16   niveau : 3584 boites, 0 a redecouper
+2026-12-19 03:19:16 N7=>N8 : PROUVE ; 5936 boites ; 997 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.9677218698192213}
+2026-12-19 03:19:16 N8=>N9 (P^1) : debut
+2026-12-19 03:19:25   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:19:25   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:19:26   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:19:27   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:19:29   niveau : 64 boites, 64 a redecouper
+2026-12-19 03:19:31   niveau : 64 boites, 128 a redecouper
+2026-12-19 03:19:36   niveau : 128 boites, 0 a redecouper
+2026-12-19 03:19:36 N8=>N9 : PROUVE ; 292 boites ; 20 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.9447483475051144}
+2026-12-19 03:19:36 N9=>N10 (P^1) : debut
+2026-12-19 03:19:50   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:19:50   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:19:51   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:19:53   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:19:56   niveau : 64 boites, 0 a redecouper
+2026-12-19 03:19:56 N9=>N10 : PROUVE ; 208 boites ; 20 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.9982641238908675}
+2026-12-19 03:19:56 N10=>N11 (P^1) : debut
+2026-12-19 03:19:59   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:20:00   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:20:01   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:20:02   niveau : 32 boites, 64 a redecouper
+2026-12-19 03:20:05   niveau : 64 boites, 128 a redecouper
+2026-12-19 03:20:10   niveau : 128 boites, 254 a redecouper
+2026-12-19 03:20:21   niveau : 254 boites, 6 a redecouper
+2026-12-19 03:20:21   niveau : 6 boites, 0 a redecouper
+2026-12-19 03:20:21 N10=>N11 : PROUVE ; 290 boites ; 25 s ; {'signes': {-1.0: -1, 1.0: 1}, 'ymax': 0.9974513262442438}
+2026-12-19 03:20:21 N11=>N0 (P^1) : debut
+2026-12-19 03:20:22   niveau : 4 boites, 8 a redecouper
+2026-12-19 03:20:22   niveau : 8 boites, 16 a redecouper
+2026-12-19 03:20:23   niveau : 16 boites, 32 a redecouper
+2026-12-19 03:20:24   niveau : 32 boites, 0 a redecouper
+2026-12-19 03:20:24 N11=>N0 : PROUVE ; 40 boites ; 3 s ; {'signes': {-1.0: 1, 1.0: -1}, 'ymax': 0.9520438829250133}
+2026-12-19 03:20:24 disjonction exacte : 36/36 paires disjointes
+2026-12-19 03:20:24 CHAINE PROUVEE
