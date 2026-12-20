@@ -41,14 +41,16 @@
 \email{abonur@ruwad.io}
 \date{December 20, 2026}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 
 \begin{abstract}
 Let $G$ be a graph on $n$ vertices without isolated vertices and let $\ell\colon V(G)\to\{0,1\}$ prescribe a parity at
 every vertex. A set $S\subseteq V(G)$ is $\ell$-admissible if every $v\in S$ has $\deg_{G[S]}(v)\equiv\ell(v)\pmod 2$. We
 prove that the number $N_\ell(G)$ of $\ell$-admissible sets (the empty set included) is at least $2^{n/2}$ for even $n$ and
-$3\cdot2^{(n-3)/2}$ for odd $n$, for every $\ell$. The bound is attained by stars and by perfect matchings, improves the bound
-$3^{n/4}$ of Gutin, Hao and Zhou (2026), and is optimal. The proof is a three-term recursion (deletion, local
+$3\cdot2^{(n-3)/2}$ for odd $n$, for every $\ell$. Stars attain the bound for $n\ge2$, and perfect matchings attain it for even $n$.
+This improves the bound
+$3^{n/4}$ of Gutin, Hao and Zhou (2026). The proof is a three-term recursion (deletion, local
 complementation, pivot); it also characterises the extremal pairs $(G,\ell)$ recursively and gives a polynomial-time
 algorithm that outputs an admissible set outside any given list of fewer than $2^{n/2}$ sets. We also show
 $N_\ell(G)\le2^{n-1}+1$, that the multiset $\{N_\ell(G)\}_\ell$ is invariant under local complementation, and, through a
@@ -84,7 +86,7 @@ Note that $F(n)\ge2^{n/2}$ for all $n\ne1$.
 
 \begin{theorem}[main bound]\label{thm:main}
 Let $G$ be a graph on $n$ vertices without isolated vertices. Then $N_\ell(G)\ge F(n)$ for every $\ell\in\F_2^V$.
-The bound is attained for every $n\ne1$:
+The empty graph attains the bound for $n=0$. For every $n\ge2$ the bound is attained
 \begin{enumerate}[label=(\alph*)]
 \item by the star $K_{1,n-1}$, with $\ell=0$ at the centre and $\ell=1$ on exactly $\lfloor n/2\rfloor$ leaves;
 \item by the all-ones prescription $\ell\equiv1$ on a perfect matching (if $n$ is even), or on the disjoint union
@@ -92,9 +94,11 @@ of $(n-3)/2$ edges and one path with three vertices (if $n$ is odd).
 \end{enumerate}
 \end{theorem}
 
-For the star with centre $c$, $p$ leaves of label $1$ and $q=n-1-p$ leaves of label $0$, an admissible set either
+For the star with centre $c$ of label $0$, $p$ leaves of label $1$ and $q=n-1-p$ leaves of label $0$, an admissible set either
 avoids $c$, and then it is any set of label-$0$ leaves, or contains $c$, and then its other elements are label-$1$
-leaves, of even number. Hence $N_\ell=2^q+2^{p-1}$, which equals $F(n)$ when $p=\lfloor n/2\rfloor$. For~(b), an
+leaves, of even number. If $p=0$, only $\{c\}$ contains the centre, so $N_\ell=2^q+1$.
+If $p\ge1$, toggling a fixed label-$1$ leaf pairs the even and odd subsets of these $p$ leaves.
+Hence $N_\ell=2^q+2^{p-1}$ in this case, which equals $F(n)$ when $p=\lfloor n/2\rfloor$. For~(b), an
 edge with $\ell\equiv1$ has the two admissible sets $\emptyset$ and the edge itself; the path $abc$ with $\ell\equiv1$
 has $\emptyset,\{a,b\},\{b,c\}$; and $N_\ell$ is multiplicative over components.
 \Cref{fig:extremal} shows the three extremal shapes for small $n$.
@@ -840,8 +844,11 @@ an immediate consequence of the purity bound recalled in \cref{sec:related}.
 \end{remark}
 
 \begin{proposition}\label{prop:Qx}
-Let $x\ge3$ be fixed. Every graph satisfies $Q(G;x)\ge3^n$, and $Q(G;x)\ge3^n\bigl(Q(G;4)/3^n\bigr)^{\log_2(x-2)}$ if
-$x\ge4$. Conversely, with $t=\lceil\log_2(x-2)\rceil$ and $C_x=7\sum_{k\ge0}2^{kt-k(k-1)/2}$, for every $n\ge4$ some
+Fix $x\ge3$. Every graph satisfies $Q(G;x)\ge3^n$. If $x\ge4$, then
+\[
+Q(G;x)\ge3^n\bigl(Q(G;4)/3^n\bigr)^{\log_2(x-2)}.
+\]
+Conversely, with $t=\lceil\log_2(x-2)\rceil$ and $C_x=7\sum_{k\ge0}2^{kt-k(k-1)/2}$, for every $n\ge4$ some
 graph on $n$ vertices without isolated vertices has $Q(G;x)\le C_x3^n$. Hence
 $\min_{\delta(G)\ge1}Q(G;x)=\Theta_x(3^n)$.
 \end{proposition}
