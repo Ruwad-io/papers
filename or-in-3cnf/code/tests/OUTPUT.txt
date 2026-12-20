@@ -1,0 +1,102 @@
+===== test_lemmas.py
+Lemma 2.1(ii), Lemma 4.1 and W_3 table: 1050 random MU formulas OK
+Lemma 4.1 on 700 random families with private points OK
+  h=0: bound of Cor. 4.2 = 3
+  h=1: bound of Cor. 4.2 = 4
+  h=2: bound of Cor. 4.2 = 5
+  h=3: bound of Cor. 4.2 = 6
+  h=4: bound of Cor. 4.2 = 8
+  h=5: bound of Cor. 4.2 = 12
+  h=6: bound of Cor. 4.2 = 16
+  h=7: bound of Cor. 4.2 = 22
+  h=8: bound of Cor. 4.2 = 29
+Corollary 4.2 numerics OK (h <= 400)
+Theorem 1 on 395 random projections OK (max width/W ratio 0.75)
+roots of H(a)+a/3=1: 0.31236, 0.79303
+Prop L example (n=4, 4 clauses, unique extensions) OK
+----- test_lemmas.py: PASS (5 s)
+===== test_constructions.py
+H_or(n) for n=1..40: [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 31, 31, 31, 31]
+n=  1: all 2 words OK; unique(best) aux=0, unique(grid forced) aux=11, count aux=11
+n=  2: all 4 words OK; unique(best) aux=0, unique(grid forced) aux=12, count aux=12
+n=  3: all 8 words OK; unique(best) aux=0, unique(grid forced) aux=12, count aux=12
+n=  4: all 16 words OK; unique(best) aux=1, unique(grid forced) aux=13, count aux=13
+n=  5: all 32 words OK; unique(best) aux=2, unique(grid forced) aux=13, count aux=13
+n=  6: all 64 words OK; unique(best) aux=3, unique(grid forced) aux=13, count aux=13
+n=  7: all 128 words OK; unique(best) aux=4, unique(grid forced) aux=18, count aux=18
+n=  8: all 256 words OK; unique(best) aux=5, unique(grid forced) aux=18, count aux=18
+n=  9: all 512 words OK; unique(best) aux=6, unique(grid forced) aux=18, count aux=18
+n= 10: all 1024 words OK; unique(best) aux=7, unique(grid forced) aux=18, count aux=18
+n= 11: all 2048 words OK; unique(best) aux=8, unique(grid forced) aux=19, count aux=19
+n= 12: all 4096 words OK; unique(best) aux=9, unique(grid forced) aux=19, count aux=19
+n=  5: all words OK with nested grids (depth 2), aux=61
+n=  8: all words OK with nested grids (depth 2), aux=66
+n= 11: all words OK with nested grids (depth 2), aux=67
+n= 20: 61 words OK (zero, all units, random); aux=17
+n= 40: 81 words OK (zero, all units, random); aux=31
+n= 60: 101 words OK (zero, all units, random); aux=33
+n=100: 141 words OK (zero, all units, random); aux=36
+n=200: 241 words OK (zero, all units, random); aux=50
+Th2 n=2: all words OK, aux=9
+Th2 n=3: all words OK, aux=9
+Th2 n=4: all words OK, aux=9
+Th2 n=5: all words OK, aux=13
+Th2 n=6: all words OK, aux=13
+Th2 n=7: all words OK, aux=13
+Th2 n=8: all words OK, aux=13
+Th2 n=9: all words OK, aux=13
+Th2 n=10: all words OK, aux=21
+n=10000: H_or=227
+n=1000000: H_or=1692
+----- test_constructions.py: PASS (5 s)
+===== test_referee.py
+Theorem 4 construction, d=4: all inputs OK for n <= 11 (aux at n=11: 33)
+Theorem 4 construction, d=5: all inputs OK for n <= 7 (aux at n=7: 62)
+Remark 5.3 with k=3: Th^n_3 represented, all inputs, n <= 9
+unit reduction slack(M) <= 1 + slack(M'): 300 random MU formulas OK
+cycle 2-CNF on h=8 variables with 16 binary clauses is MU (W_3(8) >= 16)
+----- test_referee.py: PASS (0 s)
+===== wmax_cpsat.py 5 300
+h=1 no hidden triples: W=4 bound=4 status=OPTIMAL |M|=2 C(h,2)=0
+h=1 all clauses     : W=4 bound=4 status=OPTIMAL |M|=2 C(h,2)=0
+h=2 no hidden triples: W=5 bound=5 status=OPTIMAL |M|=3 C(h,2)=1
+h=2 all clauses     : W=5 bound=5 status=OPTIMAL |M|=3 C(h,2)=1
+h=3 no hidden triples: W=6 bound=6 status=OPTIMAL |M|=6 C(h,2)=3
+h=3 all clauses     : W=6 bound=6 status=OPTIMAL |M|=4 C(h,2)=3
+h=4 no hidden triples: W=8 bound=8 status=OPTIMAL |M|=8 C(h,2)=6
+h=4 all clauses     : W=8 bound=8 status=OPTIMAL |M|=8 C(h,2)=6
+h=5 no hidden triples: W=10 bound=10 status=OPTIMAL |M|=10 C(h,2)=10
+h=5 all clauses     : W=10 bound=10 status=OPTIMAL |M|=10 C(h,2)=10
+----- wmax_cpsat.py: PASS (1 s)
+===== synth_projection.py or 7 3
+or n=7 h=3: NOT representable
+----- synth_projection.py: PASS (2 s)
+===== synth_projection.py or 8 4
+or n=8 h=4: REPRESENTABLE (8 clauses selected)
+----- synth_projection.py: PASS (2 s)
+===== min_clauses_unique.py 4 1
+n=4 h=1: no encoding with 1 clauses
+n=4 h=1: no encoding with 2 clauses
+n=4 h=1: no encoding with 3 clauses
+n=4 h=1 unique: min clauses = 4
+  (~x4 v ~y1) (~x1 v x4 v ~y1) (x1 v x4 v y1) (x2 v x3 v ~y1)
+----- min_clauses_unique.py: PASS (0 s)
+===== min_clauses_unique.py 5 2
+n=5 h=2: no encoding with 1 clauses
+n=5 h=2: no encoding with 2 clauses
+n=5 h=2: no encoding with 3 clauses
+n=5 h=2: no encoding with 4 clauses
+n=5 h=2: no encoding with 5 clauses
+n=5 h=2: no encoding with 6 clauses
+n=5 h=2 unique: min clauses = 7
+  (~x1 v y1) (~x3 v y1) (~x4 v ~y2) (x1 v x3 v ~y1) (x2 v x5 v ~y2) (x4 v ~y1 v ~y2) (x4 v y1 v y2)
+----- min_clauses_unique.py: PASS (17 s)
+===== count_clauses_1e6.py
+n=10000 mode=unique: aux=227 (H_or=227), clauses=231871, max length=3
+n=10000 mode=count: aux=227 (H_or=227), clauses=11465, max length=3
+n=1000000 mode=unique: aux=1692 (H_or=1692), clauses=75613031, max length=3
+n=1000000 mode=count: aux=1692 (H_or=1692), clauses=1015826, max length=3
+----- count_clauses_1e6.py: PASS (27 s)
+===== long runs (h=6,7 for W_3; min aux table; n=5,h=3 clauses) are recorded in
+      out_h6.txt, out_w6_13.txt (W_3(6)=12), out_h7.txt, out_w7_15.txt, out_w7_15_referee.txt (W_3(7)=14), min_aux_table_output.txt, out_u53.txt
+===== overall: ALL PASS

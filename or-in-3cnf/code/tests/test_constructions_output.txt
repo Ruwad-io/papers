@@ -1,0 +1,32 @@
+H_or(n) for n=1..40: [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 31, 31, 31, 31]
+n=  1: all 2 words OK; unique(best) aux=0, unique(grid forced) aux=11, count aux=11
+n=  2: all 4 words OK; unique(best) aux=0, unique(grid forced) aux=12, count aux=12
+n=  3: all 8 words OK; unique(best) aux=0, unique(grid forced) aux=12, count aux=12
+n=  4: all 16 words OK; unique(best) aux=1, unique(grid forced) aux=13, count aux=13
+n=  5: all 32 words OK; unique(best) aux=2, unique(grid forced) aux=13, count aux=13
+n=  6: all 64 words OK; unique(best) aux=3, unique(grid forced) aux=13, count aux=13
+n=  7: all 128 words OK; unique(best) aux=4, unique(grid forced) aux=18, count aux=18
+n=  8: all 256 words OK; unique(best) aux=5, unique(grid forced) aux=18, count aux=18
+n=  9: all 512 words OK; unique(best) aux=6, unique(grid forced) aux=18, count aux=18
+n= 10: all 1024 words OK; unique(best) aux=7, unique(grid forced) aux=18, count aux=18
+n= 11: all 2048 words OK; unique(best) aux=8, unique(grid forced) aux=19, count aux=19
+n= 12: all 4096 words OK; unique(best) aux=9, unique(grid forced) aux=19, count aux=19
+n=  5: all words OK with nested grids (depth 2), aux=61
+n=  8: all words OK with nested grids (depth 2), aux=66
+n= 11: all words OK with nested grids (depth 2), aux=67
+n= 20: 61 words OK (zero, all units, random); aux=17
+n= 40: 81 words OK (zero, all units, random); aux=31
+n= 60: 101 words OK (zero, all units, random); aux=33
+n=100: 141 words OK (zero, all units, random); aux=36
+n=200: 241 words OK (zero, all units, random); aux=50
+Th2 n=2: all words OK, aux=9
+Th2 n=3: all words OK, aux=9
+Th2 n=4: all words OK, aux=9
+Th2 n=5: all words OK, aux=13
+Th2 n=6: all words OK, aux=13
+Th2 n=7: all words OK, aux=13
+Th2 n=8: all words OK, aux=13
+Th2 n=9: all words OK, aux=13
+Th2 n=10: all words OK, aux=21
+n=10000: H_or=227
+n=1000000: H_or=1692

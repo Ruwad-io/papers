@@ -1,0 +1,16 @@
+== 1. exact rationals ==
+Cor 4.2 bound for h=0..9: [3, 4, 5, 6, 8, 12, 16, 22, 29, 36]
+h=5: unit case <= 1+8=9; with a ternary clause b2 <= floor(152/13) = 11 (11.6923); pure binary <= 3h-1 = 14; max = 14; C(h,2) = 10; ok: False
+h=6: unit case <= 1+12=13; with a ternary clause b2 <= floor(619/38) = 16 (16.2895); pure binary <= 3h-1 = 17; max = 17; C(h,2) = 15; ok: False
+h=7: unit case <= 1+16=17; with a ternary clause b2 <= floor(4381/200) = 21 (21.9050); pure binary <= 3h-1 = 20; max = 21; C(h,2) = 21; ok: True
+h=8: unit case <= 1+22=23; with a ternary clause b2 <= floor(743/26) = 28 (28.5769); pure binary <= 3h-1 = 23; max = 28; C(h,2) = 28; ok: True
+h=9: unit case <= 1+29=30; with a ternary clause b2 <= floor(63813/1757) = 36 (36.3193); pure binary <= 3h-1 = 26; max = 36; C(h,2) = 36; ok: True
+n >= 17 and W_3(h) >= n  =>  h >= 7: True
+== 2. random MU formulas with clauses of length <= 2 ==
+trials 3000, violations: 0
+largest MU core seen per h: {2: 4, 3: 6, 4: 7, 5: 8, 6: 9, 7: 9, 8: 10, 9: 10} (3h-1 = {2: 5, 3: 8, 4: 11, 5: 14, 6: 17, 7: 20, 8: 23, 9: 26} )
+== 3. CP-SAT maximum, all clauses of length exactly 2 ==
+h=2: status OPTIMAL, max = 4, 2h = 4, 3h-1 = 5, 0.0s
+h=3: status OPTIMAL, max = 6, 2h = 6, 3h-1 = 8, 0.0s
+h=4: status OPTIMAL, max = 8, 2h = 8, 3h-1 = 11, 0.0s
+h=5: status OPTIMAL, max = 10, 2h = 10, 3h-1 = 14, 0.1s

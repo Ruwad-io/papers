@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "How many auxiliary variables does a 3-CNF need to express a long disjunction?"
+authors:
+  - family-names: Mohamed
+    given-names: Sameh
+    affiliation: "Ruwad, Paris, France"
+    email: abonur@ruwad.io
+    orcid: "https://orcid.org/0009-0005-2774-8718"
+doi: "10.5281/zenodo.25435859"
+date-released: "2026-12-20"
+license: Apache-2.0
+repository-code: "https://github.com/Ruwad-io/paper-or-in-3cnf"
+type: software
+preferred-citation:
+  type: article
+  title: "How many auxiliary variables does a 3-CNF need to express a long disjunction?"
+  authors:
+    - family-names: Mohamed
+      given-names: Sameh
+      orcid: "https://orcid.org/0009-0005-2774-8718"
+  year: 2026
+  notes: "arXiv: to be added"
+  doi: "10.5281/zenodo.25435859"

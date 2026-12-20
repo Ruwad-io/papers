@@ -1,0 +1,19 @@
+name = "orin3cnf"
+version = "1.0.0"
+keywords = ["math"]
+defaultTargets = ["OrIn3CNF"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "OrIn3CNF"
+globs = ["OrIn3CNF.+"]

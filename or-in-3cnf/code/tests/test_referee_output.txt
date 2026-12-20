@@ -1,0 +1,5 @@
+Theorem 4 construction, d=4: all inputs OK for n <= 11 (aux at n=11: 33)
+Theorem 4 construction, d=5: all inputs OK for n <= 7 (aux at n=7: 62)
+Remark 5.3 with k=3: Th^n_3 represented, all inputs, n <= 9
+unit reduction slack(M) <= 1 + slack(M'): 300 random MU formulas OK
+cycle 2-CNF on h=8 variables with 16 binary clauses is MU (W_3(8) >= 16)

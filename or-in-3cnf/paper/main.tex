@@ -1,0 +1,533 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\newtheorem{citedthm}[lemma]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\crefname{citedthm}{Theorem}{Theorems}
+\crefname{question}{Question}{Questions}
+
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\PAR}{\mathrm{PAR}}
+\newcommand{\Th}{\mathrm{Th}}
+\newcommand{\aux}{\operatorname{aux}}
+\newcommand{\wid}{\operatorname{wd}}
+\newcommand{\Hu}{H^{\mathrm u}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+
+\title[Auxiliary variables for a long disjunction in bounded-width CNF]{How many auxiliary variables does a $3$-CNF need\\ to express a long disjunction?}
+
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+
+
+\begin{abstract}
+The textbook way to write the clause $x_1\vee\dots\vee x_n$ in $3$-CNF uses $n-3$ auxiliary variables. Let $H_3(n)$ be the
+least number of auxiliary variables $y$ of a $3$-CNF $F(x,y)$ such that, for every $x\in\{0,1\}^n$, $\exists y\,F(x,y)$
+holds exactly when $x\neq0$. We show
+\[
+  \tfrac12+\sqrt{2n+\tfrac14}\ \le\ H_3(n)\ \le\ \sqrt{2n}+4(2n)^{1/4}+O(n^{1/8})\qquad(n\ge 17),
+\]
+and the upper bound is achieved by an encoding in which every nonzero $x$ has \emph{exactly one} extension. The lower bound
+comes from an exact formula: $H_d(n)$ is the least $h$ for which some minimally unsatisfiable CNF on $h$ variables with
+clauses of length at most $d$ has total ``slack'' $\sum_C(d-|C|)\ge n$, and a weighted form of Bollob\'as's set-pairs
+inequality bounds this slack by $\binom h2$. More generally $H_d(n)=((d-1)!\,n)^{1/(d-1)}+O_d(n^{1/(d-1)^2})$, and every
+Boolean function of CNF width $w$ needs about $((d-1)!\,w)^{1/(d-1)}$ auxiliary variables. We add exact values for small $n$,
+a lower bound of $2n-4$ clauses for encodings with unique extensions, and thresholds: $\Theta(\sqrt n)$ auxiliary variables
+for $\Th^n_k$ with $k$ fixed, $\Theta(n)$ for $\Th^n_{\lceil\alpha n\rceil}$ with $0.0624<\alpha<0.7930$, as for parity.
+The second-order term of $H_3(n)$ is open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Writing a constraint in conjunctive normal form with bounded clause length usually requires auxiliary variables.  For a single long clause the standard recipe, splitting $x_1\vee\dots\vee x_n$ into
+\[
+ (x_1\vee x_2\vee z_1)\wedge(\neg z_1\vee x_3\vee z_2)\wedge\dots\wedge(\neg z_{n-3}\vee x_{n-1}\vee x_n),
+\]
+uses $n-3$ new variables, and one might expect this to be essentially optimal.  It is not: the number of auxiliary variables can be reduced to $\sqrt{2n}+O(n^{1/4})$, and this is the right first-order term.  The purpose of this paper is to prove this, to explain where the square root comes from, and to put it in a more general frame.
+
+\subsection{Setting}
+A \emph{$d$-CNF} is a conjunction of clauses with at most $d$ literals (clauses with fewer literals are allowed; this is the convention of $3$-\textsc{Sat}).  Let $f:\{0,1\}^n\to\{0,1\}$.  A $d$-CNF $F(x,y)$ with input variables $x=(x_1,\dots,x_n)$ and \emph{auxiliary} variables $y=(y_1,\dots,y_h)$ \emph{represents} $f$ if
+\[
+ f(x)=1\iff\exists y\in\{0,1\}^h\ F(x,y)\qquad\text{for every }x\in\{0,1\}^n .
+\]
+It represents $f$ \emph{with unique extensions} if moreover $\#\{y:F(x,y)\}=f(x)$ for every $x$.  We write $\aux_d(f)$ (resp.\ $\aux^{\mathrm u}_d(f)$) for the least $h$ for which such an $F$ exists, and $H_d(n)=\aux_d(\OR_n)$, $\Hu_d(n)=\aux^{\mathrm u}_d(\OR_n)$.  Every function has such representations (Tseitin's transformation of any circuit), so these numbers are finite.  The question is the cost of a constraint in \emph{variables}; the cost in \emph{clauses} has a large literature (\Cref{sec:related}).
+
+The \emph{CNF width} $\wid(f)$ of $f\not\equiv1$ is the least $k$ such that $f$ is equivalent to a $k$-CNF without auxiliary variables; equivalently, it is the largest, over inputs $t$ with $f(t)=0$, of the length of a shortest clause that is implied by $f$ and false at $t$.  We put $\wid(1)=0$.  For instance $\wid(\OR_n)=n$.
+
+The key quantity is the following.  For a clause $C$ write $|C|$ for its number of literals.  A CNF $M$ is \emph{minimally unsatisfiable} (MU) if it is unsatisfiable and every proper subset of its clauses is satisfiable.  For $d\ge1$ and $h\ge0$ let
+\[
+ W_d(h)=\max\Big\{\sum_{C\in M}(d-|C|)\ :\ M\text{ MU on variables }y_1,\dots,y_h,\ |C|\le d\text{ for all }C\in M\Big\}.
+\]
+The formula consisting of the empty clause is MU, so $W_d(h)\ge d$.
+
+\subsection{Results}
+
+\begin{theorem}[width under projection]\label{thm:width}
+If $f$ is represented by a $d$-CNF with $h$ auxiliary variables, then $\wid(f)\le W_d(h)$.  Moreover $H_d(n)=\min\{h:W_d(h)\ge n\}$; consequently $\aux_d(f)\ge H_d(\wid(f))$ for every $f$.
+\end{theorem}
+
+So the disjunction is the extremal function for this measure: whatever can be projected out of $h$ auxiliary variables, a disjunction of the same width can be projected out too.  The second ingredient bounds $W_d$.
+
+\begin{theorem}[slack of minimally unsatisfiable formulas]\label{thm:slack}
+For $h\ge 7$, $W_3(h)\le\binom h2$; for $h\le 6$, $W_3(h)\le 16$; with the computed values of \Cref{tab:small}, $W_3(h)\le\binom h2$ for every $h\ge5$, with equality at $h=5$.  For every $d\ge3$ there is $h_0(d)$ with $W_d(h)\le\binom h{d-1}$ for $h\ge h_0(d)$.  Conversely $W_3(h)\ge\binom h2-O(h^{3/2})$ and $W_d(h)\ge\binom h{d-1}-O_d\big(h^{d-2+1/(d-1)}\big)$.
+\end{theorem}
+
+\begin{theorem}[the disjunction in $3$-CNF]\label{thm:or3}
+For $n\ge17$,
+\[
+ \Big\lceil\tfrac12+\sqrt{2n+\tfrac14}\,\Big\rceil\ \le\ H_3(n)\ \le\ \Hu_3(n)\ \le\ \sqrt{2n}+4(2n)^{1/4}+O(n^{1/8}).
+\]
+More precisely, with $N=\min\{N:\binom N2\ge n\}$ and $m=\lceil\sqrt N\,\rceil$, one has $\Hu_3(n)\le N+4m+1+4\,\Hu_3(m)$ and $\Hu_3(m)\le\max(0,m-3)$.  The encodings are explicit and have $O(n^{5/4})$ clauses; dropping one family of clauses gives an encoding with $O(n)$ clauses in which every $x$ has exactly $x_1+\dots+x_n$ extensions.
+\end{theorem}
+
+For $n=10^6$ this gives $1415\le H_3(10^6)\le 1692$, against $999\,997$ for the chain. \Cref{fig:small} compares the exact values with the chain.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.42cm,font=\small]
+  \draw[->] (0,0)--(17,0) node[right] {$n$};
+  \draw[->] (0,0)--(0,14) node[above] {auxiliary variables};
+  \foreach \x in {1,4,8,12,16} \draw (\x,0.15)--(\x,-0.15) node[below] {\x};
+  \foreach \y in {0,4,8,12} \draw (0.15,\y)--(-0.15,\y) node[left] {\y};
+  \draw[gray,dashed] plot coordinates {(1,0) (2,0) (3,0) (4,1) (5,2) (6,3) (7,4) (8,5) (9,6) (10,7) (11,8) (12,9) (13,10) (14,11) (15,12) (16,13)};
+  \node[gray,right] at (16,13) {chain $n-3$};
+  \draw[domain=9:16,samples=40,blue] plot (\x,{0.5+sqrt(2*\x+0.25)});
+  \node[blue,right] at (16,6.0) {$\tfrac12+\sqrt{2n+\tfrac14}$};
+  \foreach \p in {(1,0),(2,0),(3,0),(4,1),(5,2),(6,3),(7,4),(8,4),(9,5),(10,5),(11,6),(12,6),(13,7),(14,7),(15,8),(16,8)} \fill \p circle (2.2pt);
+  \node[right] at (16,8) {$H_3(n)$};
+\end{tikzpicture}
+\caption{Exact values of $H_3(n)$ for $n\le16$ (dots, \Cref{tab:small}), the standard chain with $n-3$ auxiliary
+variables (dashed), and the lower bound of \Cref{thm:or3} (solid; valid for $n\ge9$ by \Cref{cor:lower}).}
+\label{fig:small}
+\end{figure}
+  The exact values for small $n$ are in \Cref{tab:small}: $H_3(n)=0,0,0,1,2,3,4,4,5,5,6,6,7,7,8,8$ for $n=1,\dots,16$.  With these values the lower bound of \Cref{thm:or3} holds for every $n\ge9$ (\Cref{cor:lower}); it fails at $n=8$, where it would give $5$.
+
+\begin{theorem}[general width]\label{thm:ord}
+Let $d\ge3$ and $r=d-1$.  Then $H_d(n)=(r!\,n)^{1/r}+O_d\big(n^{1/r^2}\big)$; more precisely $H_d(n)\ge (r!\,n)^{1/r}+\frac{r-1}2$ for $n\ge n_0(d)$.
+\end{theorem}
+
+\begin{proposition}[clauses and ambiguity]\label{prop:clauses-intro}
+Let $F$ be a $d$-CNF ($d\ge3$) representing $\OR_n$, $n>d$, in which every input has at most $L$ extensions.  Then $F$ has at least $\lceil\frac{n-2}{d-2}\rceil+\max(0,n-(d-1)L)$ clauses.  In particular, a $3$-CNF representing $\OR_n$ with unique extensions has at least $2n-4$ clauses, which is tight for $n=4$.  If a $3$-CNF with $h=\sqrt{2n}+\delta$ auxiliary variables represents $\OR_n$, $\delta=o(\sqrt n)$, and no input occurs negatively, then the all-ones input has at least $n-(2+o(1))\delta$ extensions.
+\end{proposition}
+
+\begin{theorem}[thresholds and parity]\label{thm:sym}
+Let $\Th^n_k(x)=[x_1+\dots+x_n\ge k]$.
+\begin{enumerate}
+\item[(a)] $H_3(n-k+1)\le\aux_3(\Th^n_k)\le 2k\big(\lceil\sqrt n\,\rceil+H_3(\lceil\sqrt n\,\rceil)\big)+\binom k2$; so $\aux_3(\Th^n_k)=\Theta(\sqrt n)$ for fixed $k$.
+\item[(b)] $\aux_d(\Th^n_k)\ge\log_2\binom nk-n+\frac kd$; for $d=3$ and $k\le n/2$ moreover $\aux_3(\Th^n_k)\ge\log_2\binom nk-k-\frac{n-k}2\log_2\frac32$; and $\aux_3(\Th^n_k)=O(n)$ for all $k$.  Hence $\aux_3(\Th^n_{\lceil\alpha n\rceil})=\Theta(n)$ for $0.0624<\alpha<0.7930$; the majority function needs at least $(1-\frac14\log_26)\,n-O(\log n)\ge0.353\,n-O(\log n)$ auxiliary variables in every $3$-CNF and $n/(2d)-O(\log n)$ in every $d$-CNF.
+\item[(c)] {\rm(Emdin, Kulikov, Mihajlin, Slezkin \cite{EKMS})} $\aux_d(\PAR_n)\ge n/d-1$, where $\PAR_n(x)=x_1\oplus\dots\oplus x_n$; and $\aux_3(\PAR_n)\le n-3$, with equality for $4\le n\le 7$.
+\end{enumerate}
+\end{theorem}
+
+Here $H(\alpha)=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)$; the two thresholds are the root of $H(\alpha)-\alpha-\frac{1-\alpha}2\log_2\frac32=0$ in $(0,\frac12)$ and the larger root of $H(\alpha)+\frac\alpha3=1$.  Part~(b) is a translation of lower bounds for depth-$3$ circuits (see the proof); we do not claim the method as new.  So, measured in auxiliary variables, $\OR$-like thresholds cost $\Theta(\sqrt n)$ in $3$-CNF, while majority-like thresholds and parity cost $\Theta(n)$; the width method of \Cref{thm:width} gives a bound of order $\sqrt n$ for all of them and is tight in order only for the first group.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,fill=gray!8,text width=3.5cm,minimum height=1.5cm},arr/.style={->,thick}]
+\node[box] (a) at (0,0) {$3$-CNF $F(x,y)$, $h$ auxiliary $y$, with $\exists y\,F\iff x\ne0$};
+\node[box] (b) at (5.0,0) {minimally unsat.\ CNF on $h$ variables, clauses of length $\le3$, slack $\ge n$};
+\node[box] (c) at (10.0,0) {slack $\le\binom h2$ for $h\ge7$ (\cref{thm:slack}, weighted set-pairs)};
+\node[box,fill=orange!20] (d) at (10.0,-2.3) {$H_3(n)\ge\tfrac12+\sqrt{2n+\tfrac14}$};
+\node[box,fill=cyan!20] (e) at (0,-2.3) {encoding with $\sqrt{2n}+O(n^{1/4})$ auxiliary variables, unique extensions};
+\node[box,fill=gray!25] (f) at (5.0,-2.3) {textbook chain: $n-3$ auxiliary variables};
+\draw[arr,<->] (a)--node[above]{\footnotesize exact} (b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\draw[arr,dashed] (f)--(e);
+\end{tikzpicture}
+\caption{How many auxiliary variables does a $3$-CNF need to express $x_1\vee\dots\vee x_n$? Top row: the lower bound
+(an exact formula turns encodings into minimally unsatisfiable formulas with large slack, and \cref{thm:slack} bounds the slack). Bottom row: the textbook chain and
+the upper bound; the two bounds agree to first order, $\sqrt{2n}$.}\label{fig:or}
+\end{figure}
+
+\subsection{What is open}
+The gap between the second-order terms in \Cref{thm:or3} is $\Theta(n^{1/4})$.  All our constructions follow one architecture (a quadratic number of input clauses $\neg y_u\vee\neg y_v\vee x_i$ on about $\sqrt{2n}$ ``cells'', plus a gadget forcing two distinct cells), and for that architecture we prove that the gadget needs at least $(2^{3/4}-o(1))n^{1/4}$ variables (\Cref{prop:twocell}).  We do not know whether $H_3(n)-\sqrt{2n}$ is unbounded (\Cref{sec:open}).
+
+\subsection{Organisation}
+\Cref{sec:prelim} recalls the subcube view of CNFs.  \Cref{sec:width} proves \Cref{thm:width}, \Cref{sec:slack} the upper bounds of \Cref{thm:slack}, \Cref{sec:constr} the constructions, \Cref{sec:small} reports exact small values, \Cref{sec:clauses} proves \Cref{prop:clauses-intro} and \Cref{sec:sym} proves \Cref{thm:sym}.  \Cref{sec:related} discusses related work, \Cref{sec:open} open problems and \Cref{sec:tests} the verification programs.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Clauses contain no repeated literal and no complementary pair.  A clause $C$ on variables $y$ is falsified exactly on the subcube $Q_C=\{u: u\text{ falsifies every literal of }C\}$, of codimension $|C|$; the empty clause gives the whole cube.  A CNF $M$ is unsatisfiable iff the cubes $Q_C$, $C\in M$, cover $\{0,1\}^h$.  A point $p$ is \emph{private} for $C\in M$ if $p\in Q_C$ and $p\notin Q_D$ for $D\in M\setminus\{C\}$, i.e.\ $p$ falsifies $C$ and satisfies all other clauses.
+
+\begin{lemma}\label{lem:mu}
+\begin{enumerate}
+\item[(i)] $M$ is MU iff its cubes cover the cube and every clause of $M$ has a private point.  An MU formula containing the empty clause is $\{\bot\}$.
+\item[(ii)] If $M$ is MU then $\sum_{C\in M}(2-|C|)\le2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $M\setminus\{C\}$ has a model $p$, then $p$ falsifies $C$ (as $M$ is unsatisfiable), so $p$ is private for $C$; the converse is clear.  (ii) By induction on the number of variables.  If $\bot\in M$ the sum is $2$.  If $M$ has no clause of length $\le1$, every term is $\le0$.  Otherwise let $\{\ell\}\in M$.  No other clause contains $\ell$ (it would be implied by $\{\ell\}$, contradicting minimality), and some clause contains $\neg\ell$ (otherwise a model of $M\setminus\{\ell\}$ with $\ell$ switched to true would satisfy $M$).  Let $M'=\{C\setminus\{\neg\ell\}:C\in M,\ C\neq\{\ell\}\}$.  It is unsatisfiable (a model of $M'$ extended by $\ell$ satisfies $M$) and minimal: for $C\neq\{\ell\}$, a model of $M\setminus\{C\}$ satisfies $\ell$, hence satisfies $D\setminus\{\neg\ell\}$ for every $D\in M\setminus\{C,\{\ell\}\}$.  The map $C\mapsto C\setminus\{\neg\ell\}$ is injective on $M\setminus\{\{\ell\}\}$, since if $D=C\cup\{\neg\ell\}$ both belong to $M$ then $C$ implies $D$.  If $k\ge1$ clauses contain $\neg\ell$, then $\sum_M(2-|C|)=1+\sum_{M'}(2-|C'|)-k\le 1+2-1=2$.
+\end{proof}
+
+Part (ii) is a known kind of statement about MU formulas (compare the deficiency literature, e.g.\ \cite{KZ}); we include the short proof.
+
+For a CNF $M$ with clauses of length at most $2$ and without the empty clause, the \emph{implication graph} has the $2h$ literals as vertices, the edges $\neg a\to b$ and $\neg b\to a$ for each clause $a\vee b$, and the edge $\neg a\to a$ for each unit clause $\{a\}$.  Every edge $\lambda\to\mu$ comes from a clause $\neg\lambda\vee\mu$ (or $\{\mu\}$) of $M$, so every model of $M$ that makes $\lambda$ true makes $\mu$ true; hence if the graph of a subformula $S\subseteq M$ has paths $z\leadsto\neg z$ and $\neg z\leadsto z$, then $S$ is unsatisfiable.  Conversely, by the classical criterion for $2$-CNF, an unsatisfiable $M$ has a literal $z$ with both paths.
+
+\begin{lemma}\label{lem:mu2}
+Let $M$ be an MU formula on $h\ge1$ variables whose clauses have length $1$ or $2$.  Then $|M|\le 3h-1$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal Z$ be the set of literals $z$ with paths $z\leadsto\neg z$ and $\neg z\leadsto z$ in the implication graph of $M$; it is non-empty.  Choose $z\in\mathcal Z$ for which the distance $k$ from $z$ to $\neg z$ is smallest, a shortest path $P=(\lambda_0=z,\lambda_1,\dots,\lambda_k=\neg z)$ and a shortest path $Q$ from $\neg z$ to $z$, of length $q$.  The clauses giving the edges of $P$ and $Q$ form a subformula whose graph contains both paths; it is unsatisfiable, so by minimality it is $M$, and $|M|\le k+q$.  The literals of a shortest path are distinct, so $q+1\le 2h$.  Suppose that $P$ contains a literal $\lambda_i$ and its complement $\lambda_j=\neg\lambda_i$, $i<j$, on a variable other than that of $z$.  Then $\lambda_i\leadsto\neg\lambda_i$ along $P$, with length $j-i<k$ (as $(i,j)\neq(0,k)$), and $\neg\lambda_i=\lambda_j\leadsto\neg z\leadsto z\leadsto\lambda_i$ along the end of $P$, $Q$ and the beginning of $P$; so $\lambda_i\in\mathcal Z$ is closer to its complement than $z$, contrary to the choice of $z$.  Hence the $k-1$ inner literals of $P$ lie on distinct variables, all different from that of $z$, and $k\le h$.  So $|M|\le h+(2h-1)$.
+\end{proof}
+
+The bound is not sharp and the true maximum is known: $|M|\le2h$, with equality for the cycle of \Cref{tab:small}.  Indeed, in an MU formula with clauses of length at most $2$ every literal occurs at most twice, and if such a formula has a unit clause, its number of clauses exceeds its number of variables by exactly one \cite[Lemmas~6.4 and~9.1]{AK2CNF} (where these facts are traced back to Kleine B\"uning and Zhao, to Kleine B\"uning, Wojciechowski and Subramani, and to Liberatore); counting literal occurrences gives $2|M|\le 4h$ without unit clauses, and $|M|\le h+1\le2h$ otherwise.  We keep the self-contained bound $3h-1$, which is all we need.
+
+\section{Width under projection}\label{sec:width}
+
+\begin{proof}[Proof of \Cref{thm:width}]
+\emph{Width bound.}  Let $F(x,y)$ be a $d$-CNF representing $f$, and let $t$ be an input with $f(t)=0$.  Let $R$ be the set of clauses of $F$ none of whose input literals is true at $t$; for $C\in R$ let $\rho(C)$ be its restriction to the auxiliary variables.  Since $F(t,y)$ is unsatisfiable, so is $\{\rho(C):C\in R\}$; choose an MU subset $M$ and, for each clause $D\in M$, one clause $o(D)\in R$ with $\rho(o(D))=D$.  The clause $o(D)$ has at most $d-|D|$ input literals, all false at $t$.  Let $A$ be the set of all input literals of the clauses $o(D)$, $D\in M$, and $K=\bigvee_{\lambda\in A}\lambda$.  Then $|K|\le\sum_{D\in M}(d-|D|)\le W_d(h)$, $K$ is false at $t$, and $K$ is implied by $f$: if $x$ falsifies every literal of $A$ then every $o(D)$ restricts to $D$ at $x$, so $F(x,y)$ is unsatisfiable and $f(x)=0$.  Hence $\wid(f)\le W_d(h)$.
+
+\emph{The disjunction.}  The only clauses false at $0$ are positive, and a positive clause implied by $\OR_n$ must contain every $x_i$ (it is true at the unit vector $e_i$).  So $\wid(\OR_n)=n$ and $H_d(n)\ge\min\{h:W_d(h)\ge n\}$.  Conversely let $M$ be MU on $h$ variables with $w=\sum_M(d-|C|)\ge n$.  To each clause $C\in M$ attach $d-|C|$ new positive literals (``positions''), all positions distinct; this gives a $d$-CNF $F$ whose projection is the disjunction of the $w$ positions: at the all-zero assignment of the positions $F$ reduces to $M$, while if a position attached to $C$ is true, $C$ is satisfied and a model of $M\setminus\{C\}$ satisfies $F$.  Now map the positions onto $x_1,\dots,x_n$ surjectively (several positions may become the same input; a clause may then contain a repeated literal, which we delete).  The projection becomes $\OR_n$ and the clause lengths do not increase.  So $H_d(n)\le\min\{h:W_d(h)\ge n\}$.  Finally, $W_d$ is non-decreasing, so the two statements combine into $\aux_d(f)\ge H_d(\wid(f))$.
+\end{proof}
+
+\begin{remark}\label{rem:quasihorn}
+The proof also shows that each rejected $t$ has an implicate of length at most $W_d(h)$ \emph{built from literals of $F$}; it is computed from an MU core, so it is found in polynomial time when the core can be (e.g.\ when $F(t,\cdot)$ is in $2$-CNF).  If one only counts the \emph{positive} literals of the implicate and caps the number $p(C)$ of positive literals per clause of $F$ by $k\le d$, the same argument gives the exact formula $\max_M\sum_{C\in M}\min(k-p(C),d-|C|)$; this is the form in which the statement first appeared in the author's notes.  We do not use it.
+\end{remark}
+
+\section{An upper bound for the slack}\label{sec:slack}
+
+For $0\le b\le h$ put
+\[
+ c_h(b)=\frac{2^{-h}\sum_{j=b}^h\binom hj}{\binom hb}.
+\]
+
+\begin{lemma}[set pairs on the cube]\label{lem:bollobas}
+Let $M$ be a set of clauses on $h$ variables in which every clause has a private point.  Then $\sum_{C\in M}c_h(|C|)\le1$.
+\end{lemma}
+
+\begin{proof}
+This is Bollob\'as's set-pairs inequality \cite{Bollobas} applied at every point of the cube and averaged, as Ellis does for irredundant families of $k$-dimensional subcubes \cite{Ellis} (reproving Meshulam's bound); since the non-uniform version of the inequality allows pairs of different sizes, it applies to cubes of mixed dimensions.  We write it with a random ordering to keep the proof self-contained.  For $C\in M$ let $B_C$ be its set of variables and $p_C$ a private point.  Choose $u$ uniformly in $\{0,1\}^h$ and an independent uniform ordering $\sigma$ of the variables.  Let $E_C$ be the event: $u\in Q_C$ and every variable of $A_C(u)=\{i:u_i\neq(p_C)_i\}$ precedes every variable of $B_C$ in $\sigma$.  Note $A_C(u)\cap B_C=\emptyset$ when $u\in Q_C$.
+
+The events are pairwise disjoint.  Let $C\neq D$ and $u\in Q_C\cap Q_D$.  Since $p_C\notin Q_D$, some $i\in B_D$ has $(p_C)_i\neq u_i$, i.e.\ $i\in A_C(u)\cap B_D$; symmetrically some $j\in A_D(u)\cap B_C$.  Under $E_C$, $i$ precedes $j$; under $E_D$, $j$ precedes $i$.
+
+For fixed $u\in Q_C$ with $|A_C(u)|=a$ the probability over $\sigma$ is $1/\binom{a+b}{b}$ with $b=|C|$, and $Q_C$ contains $\binom{h-b}a$ points at distance $a$ from $p_C$.  Using $\binom{h-b}{a}\binom hb=\binom h{a+b}\binom{a+b}b$,
+\[
+\Pr[E_C]=2^{-h}\sum_{a=0}^{h-b}\frac{\binom{h-b}{a}}{\binom{a+b}b}=2^{-h}\sum_{a=0}^{h-b}\frac{\binom h{a+b}}{\binom hb}=c_h(b).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:Wbound}
+$W_d(h)\le\Big\lfloor\max_{0\le b\le\min(h,d-1)}\dfrac{d-b}{c_h(b)}\Big\rfloor$.  In particular
+\[
+ W_3(h)\le\Big\lfloor\max\Big(3,\ \frac{2h}{1-2^{-h}},\ \frac{\binom h2}{1-(h+1)2^{-h}}\Big)\Big\rfloor ,
+\]
+which is at most $\binom h2$ for $h\ge9$, at most $16$ for $h\le6$, and at most $29$ for $h\le8$.  For fixed $d$, $W_d(h)\le\binom h{d-1}$ for all large $h$.
+\end{corollary}
+
+\begin{proof}
+For $C\in M$ with $|C|=b\le d-1$, $d-b\le\lambda\,c_h(b)$ where $\lambda$ is the maximum in the statement; clauses of length $d$ contribute $0$.  Sum and use \Cref{lem:bollobas}.  For $d=3$: $c_h(0)=1$, $c_h(1)=(1-2^{-h})/h$, $c_h(2)=(1-(h+1)2^{-h})/\binom h2$.  For $h\ge9$, $(\binom h2+1)(h+1)<2^h$ (it holds at $h=9$, $370<512$, and the left side grows by a factor less than $2$ afterwards), which is equivalent to $\binom h2/(1-(h+1)2^{-h})<\binom h2+1$; and $2h/(1-2^{-h})<\binom h2$ for $h\ge6$.  For $h\le 8$ the three expressions are at most $29.03$ (attained at $h=8$); for $h\le6$ they are below $16.85$ (the largest is $\frac{15}{1-7/64}=16.84\ldots$ at $h=6$).  For general $d$ and $b<d-1$, $(d-b)/c_h(b)\le(d-b)\binom hb/(1-o(1))=O_d(h^{d-2})$, while $1/c_h(d-1)=\binom h{d-1}\big/\big(1-2^{-h}\sum_{j<d-1}\binom hj\big)<\binom h{d-1}+1$ once $\big(\binom h{d-1}+1\big)\sum_{j<d-1}\binom hj<2^h$.
+\end{proof}
+
+\begin{proposition}\label{prop:W78}
+$W_3(7)\le21$ and $W_3(8)\le28$.  Hence $W_3(h)\le\binom h2$ for every $h\ge7$.
+\end{proposition}
+
+\begin{proof}
+Let $h\in\{7,8\}$ and let $M$ be MU on $h$ variables with clauses of length at most $3$.  If $\bot\in M$ the slack is $3$.  If $M$ contains a unit clause, its slack is at most $1+W_3(h-1)$ by \Cref{lem:unit}, and $W_3(6)\le16$, $W_3(7)\le22$ by \Cref{cor:Wbound}, so the slack is at most $17\le21$, resp.\ $23\le28$.  Otherwise all clauses have length $2$ or $3$; let $b_2,b_3$ be their numbers, so that the slack is $b_2$.  If $b_3=0$, $M$ is a $2$-CNF and $b_2\le3h-1\le23$ by \Cref{lem:mu2}.  If $b_3\ge1$, \Cref{lem:bollobas} gives $b_2\,c_h(2)\le1-c_h(3)$.  Here $c_7(2)=\frac{120}{2688}$, $c_7(3)=\frac{99}{4480}$, $c_8(2)=\frac{247}{7168}$, $c_8(3)=\frac{219}{14336}$, and $(1-c_h(3))/c_h(2)$ equals $\frac{4381}{200}<22$ for $h=7$ and $\frac{743}{26}<29$ for $h=8$.  So $b_2\le21$, resp.\ $b_2\le28$.  For $h\ge9$ use \Cref{cor:Wbound}.
+\end{proof}
+
+At $h=8$ the argument uses all three ingredients: \Cref{cor:Wbound} alone gives $29$, and $29$ binary clauses would leave no room for a ternary clause in \Cref{lem:bollobas}, which is where \Cref{lem:mu2} takes over.  For $h=5,6$ the same argument gives only $14$ and $17$; there we use the computed values $W_3(5)=10$, $W_3(6)=12$ of \Cref{sec:small}.
+
+\begin{corollary}\label{cor:lower}
+For $n\ge17$, $H_3(n)\ge\lceil\frac12+\sqrt{2n+\frac14}\rceil$; with the computed values of \Cref{tab:small} this holds for every $n\ge9$, and it fails for $n=8$.  For $d\ge3$, $r=d-1$ and $n\ge n_0(d)$, $H_d(n)\ge(r!\,n)^{1/r}+\frac{r-1}2$.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:width} $h=H_3(n)$ has $W_3(h)\ge n\ge17$, so $h\ge7$ by \Cref{cor:Wbound}, and $\binom h2\ge n$ by \Cref{prop:W78}, i.e.\ $h\ge\frac12+\sqrt{2n+\frac14}$.  For $9\le n\le16$: $W_3(h)\le8$ for $h\le4$ and $W_3(h)\le\binom h2$ for $h\ge5$ (\Cref{tab:small} and \Cref{prop:W78}), so again $\binom h2\ge n$; at $n=8$, $H_3(8)=4<5$.  For general $d$, $\binom hr\ge n$ for large $n$, and $\binom hr\le(h-\frac{r-1}2)^r/r!$ by the AM--GM inequality applied to $h(h-1)\cdots(h-r+1)$.
+\end{proof}
+
+\section{Constructions}\label{sec:constr}
+
+\subsection{Cells and pairs}
+The constructions use \emph{cells}: auxiliary variables $y_u$, $u\in U$, $|U|=N$, and one input clause $\neg y_u\vee\neg y_v\vee x_i$ for each of $n\le\binom N2$ pairs.  All that is needed besides is a gadget forcing two distinct cells.
+
+\begin{lemma}\label{lem:paircell}
+Let $\Gamma(y,z)$ be a $3$-CNF on cells $y\in\{0,1\}^U$ and $g$ further variables $z$ such that
+\begin{enumerate}
+\item[(P1)] every model of $\Gamma$ has at least two cells equal to $1$;
+\item[(P2)] for every pair $\{u,v\}\subseteq U$ there is $z$ with $\Gamma(\one_{\{u,v\}},z)$.
+\end{enumerate}
+If $n\le\binom N2$, then $H_3(n)\le N+g$.  If moreover \emph{(P2$'$)}: $\exists z\,\Gamma(y,z)$ for every $y$ with at least two ones, then $\Gamma$ represents $\Th^N_2(y)$ and $\aux_3(\Th^N_2)\le g$.
+\end{lemma}
+
+\begin{proof}
+Fix an injection $i\mapsto\{u_i,v_i\}$ from inputs to pairs.  Let $F=\Gamma\wedge\bigwedge_i(\neg y_{u_i}\vee\neg y_{v_i}\vee x_i)\wedge\bigwedge(\neg y_u\vee\neg y_v)$, the last conjunction over unused pairs.  At $x=0$ every pair of cells is forbidden, contradicting (P1).  If $x_i=1$, take $y=\one_{\{u_i,v_i\}}$ and $z$ from (P2).  The last sentence is a restatement of (P1) and (P2$'$).
+\end{proof}
+
+The question is how cheaply (P1)--(P2) can be achieved.  A first limit holds for every such gadget.
+
+\begin{proposition}\label{prop:twocell}
+Let $E$ be a graph on the cells and let $\Gamma(y,z)$, with $g$ further variables, satisfy \emph{(P1)} and \emph{(P2)} for the pairs $\{u,v\}\in E$.  Then $W_3(g)\ge\tau(E)$, the vertex cover number of $E$; hence $g\ge H_3(\tau(E))$, and $g\ge H_3(N-1)$ if $E$ is complete.  Consequently every encoding of $\OR_n$ of the form used in the proof of \Cref{lem:paircell} (any input-free $\Gamma$, input clauses $\neg y_u\vee\neg y_v\vee x_i$ on the edges of an injectively labelled graph $E$, the other pairs forbidden) uses at least $\sqrt{2n}+(2^{3/4}-o(1))\,n^{1/4}$ auxiliary variables.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi(y)=\exists z\,\Gamma(y,z)$.  By (P1), $\varphi(0)=0$.  A clause false at $0$ is positive, $\bigvee_{u\in A}y_u$; if it is implied by $\varphi$ it is true at $\one_{\{u,v\}}$ for every edge, so $A$ is a vertex cover.  Hence $\wid(\varphi)\ge\tau(E)$, and \Cref{thm:width} applies to $\Gamma$ (inputs $y$, auxiliary variables $z$).
+
+For the consequence, let such an encoding have $N$ cells; at $x=0$ we get (P1), and at $x=e_i$ an extension must have exactly the two cells of the edge of $x_i$ (a single cell is excluded by (P1)), which is (P2) on $E$.  If $N\ge\sqrt{2n}+2n^{1/4}$ there is nothing to prove.  Otherwise the complement of $E$ has $\binom N2-n\le(N-\sqrt{2n})(N+\sqrt{2n})/2=O(n^{3/4})$ edges, so an independent set of $E$, which is a clique of the complement, has $O(n^{3/8})$ vertices, and $\tau(E)\ge N-O(n^{3/8})\ge\sqrt{2n}-O(n^{3/8})$.  By \Cref{cor:lower}, $g\ge H_3(\tau(E))\ge\sqrt{2\tau(E)}-O(1)=(2^{3/4}-o(1))n^{1/4}$, and $N\ge\sqrt{2n}$.
+\end{proof}
+
+\subsection{The grid encoding}\label{sec:grid}
+We now build a gadget from two ``selections'' in a square grid, and at the same time make the extension unique by selecting the lexicographically first true input.
+
+Let $n\ge1$, $N=\min\{N\ge2:\binom N2\ge n\}$ and $m=\max(2,\lceil\sqrt N\,\rceil)$.  Number the cells $(i,j)\in\{0,\dots,m-1\}^2$ in row-major order, $\mathrm{idx}(i,j)=im+j$, and keep the $N$ first ones; $U$ is this set of cells, ordered by $\mathrm{idx}$.  List the pairs $u<v$ of cells lexicographically and let the $k$-th pair represent the input $x_k$ for $k\le n$; the other pairs are \emph{unused}.  For a group $X=(X_0,\dots,X_{m-1})$ of variables, $E(X)$ denotes a $3$-CNF representing $\OR_m(X)$ with unique extensions, on its own fresh auxiliary variables ($E(X)$ is the single clause $X_0\vee\dots\vee X_{m-1}$ if $m\le3$).
+
+\emph{Variables.}  Cells $y_u$ ($u\in U$); four groups $R,C,S,D$ of $m$ variables (row and column of the first selected cell $a$, row and column of the second selected cell $b$); one bit $t$; the auxiliary variables of $E(R),E(C),E(S),E(D)$.
+
+\emph{Clauses.}
+\begin{enumerate}
+\item[(G1)] For $X\in\{R,C,S,D\}$: $\neg X_i\vee\neg X_j$ ($i<j$), and $E(X)$.  Thus each group is one-hot.
+\item[(G2)] $\neg R_i\vee\neg S_j$ for $i>j$; $\neg R_i\vee\neg S_i\vee t$; $\neg R_i\vee\neg S_j\vee\neg t$ for $i<j$; $\neg t\vee\neg C_i\vee\neg D_j$ for $i\ge j$.
+\item[(G3)] For $(i,j)\notin U$: $\neg R_i\vee\neg C_j$ and $\neg S_i\vee\neg D_j$.
+\item[(G4)] For $u=(i,j)\in U$: $\neg R_i\vee\neg C_j\vee y_u$, $\neg S_i\vee\neg D_j\vee y_u$, and $\neg y_u\vee A\vee B$ for $A\in\{R_i,C_j\}$, $B\in\{S_i,D_j\}$.
+\item[(G5)] For the pair $(u,v)$ representing $x_k$: $\neg y_u\vee\neg y_v\vee x_k$; for each unused pair: $\neg y_u\vee\neg y_v$.
+\item[(G6)] For the pair $(u,v)$ representing $x_k$, with $u=(i,j)$, $v=(l,p)$: $\neg x_k\vee\neg R_{i'}$ for $i'>i$; $\neg x_k\vee\neg R_i\vee\neg C_{j'}$ for $j'>j$; $\neg x_k\vee\neg y_u\vee\neg S_{l'}$ for $l'>l$; and $\neg x_k\vee\neg y_u\vee\neg y_w$ for every cell $w\in U$ with $w>v$ in row $l$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:grid}
+The conjunction $G_n$ of \emph{(G1)--(G6)} is a $3$-CNF representing $\OR_n$ with unique extensions, with $N+4m+1+4\Hu_3(m)$ auxiliary variables when each $E(X)$ is optimal.  The conjunction $G'_n$ of \emph{(G1)--(G5)} has exactly $x_1+\dots+x_n$ extensions at every input $x$.
+\end{theorem}
+
+\begin{proof}
+\emph{Models of (G1)--(G4).}  By (G1) each group has exactly one true variable; write $a=(r_a,c_a)$ for the cell given by $R,C$ and $b=(r_b,c_b)$ for that given by $S,D$.  By (G3), $a,b\in U$.  By (G2), $r_a\le r_b$; if $r_a=r_b$ then $t=1$, hence $c_a<c_b$; if $r_a<r_b$ then $t=0$.  So $a<b$ and $t=[r_a=r_b]$.  By (G4), $y_a=y_b=1$, and if $y_u=1$ then ($R_i$ or $S_i$) and ($R_i$ or $D_j$) and ($C_j$ or $S_i$) and ($C_j$ or $D_j$) hold for $u=(i,j)$, which forces $u=a$ or $u=b$.  So $y=\one_{\{a,b\}}$.  Conversely, every pair $a<b$ of cells determines exactly one assignment of $R,C,S,D,t,y$ satisfying (G1)--(G4), the auxiliary variables of the $E(X)$ being determined by uniqueness.  Hence models of (G1)--(G4) correspond bijectively to pairs $a<b$ in $U$.
+
+\emph{Adding (G5).}  Clause (G5) on $(a,b)$ is the only one in which both cells are true; so the model given by $(a,b)$ survives iff $(a,b)$ represents an input $x_k$ with $x_k=1$.  This proves the claim on $G'_n$; in particular $x=0$ has no extension.
+
+\emph{Adding (G6).}  We show: the model given by $(a,b)$ satisfies (G6) iff $(a,b)\le_{\rm lex}(u,v)$ for every represented pair $(u,v)$ whose input is true.  Fix such $(u,v)$, $u=(i,j)$, $v=(l,p)$, with $x_k=1$.  The first two families of (G6) say exactly $r_a\le i$ and ($r_a=i\Rightarrow c_a\le j$), i.e.\ $a\le u$.  If $a<u$ we are done, and then $y_u=1$ only if $u=b$; in that case $b=u<v$ and the last two families hold (a true $y_w$ with $w>v>u$ would be a third true cell).  If $a=u$, then $y_u=1$ and the last two families say: $r_b\le l$, and no cell $w>v$ of row $l$ is true, i.e.\ $b\le v$.  So (G6) holds iff $a<u$, or $a=u$ and $b\le v$.  Therefore $G_n(x,\cdot)$ has exactly one model if $x\neq0$ --- the one given by the lexicographically first represented pair with a true input --- and none if $x=0$.
+
+\emph{Count.}  The auxiliary variables are the $N$ cells, $4m$ group variables, $t$ and $4\Hu_3(m)$ for the four copies of $E$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in \Cref{thm:or3}]
+\Cref{thm:grid} gives $\Hu_3(n)\le N+4m+1+4\Hu_3(m)$, and the chain of the introduction, with $z_1\leftrightarrow\neg(x_1\vee x_2)$ and $z_{i}\leftrightarrow (z_{i-1}\wedge\neg x_{i+1})$ written with three clauses each, gives $\Hu_3(m)\le\max(0,m-3)$.  Since $\binom{N-1}2<n$, $N<\sqrt{2n}+2$, and $m\le\sqrt N+1\le(2n)^{1/4}+2$.  With the chain for the groups this already gives $\Hu_3(n)\le\sqrt{2n}+8(2n)^{1/4}+O(1)$, so $\Hu_3(m)=O(\sqrt m)=O(n^{1/8})$, and then $\Hu_3(n)\le\sqrt{2n}+4(2n)^{1/4}+O(n^{1/8})$.
+
+Clauses: (G1) has $4\binom m2$ clauses plus the encoders, (G2)--(G4) $O(m^2)=O(N)$, (G5) $\binom N2\le n+N$, and (G6) at most $4m$ per input.  So $G_n$ has $O(n^{5/4})$ clauses and $G'_n$ has $n+O(\sqrt n)$ clauses.
+\end{proof}
+
+\begin{remark}
+For $n=10^6$: $N=1415$, $m=38$, and the recursion gives $\Hu_3(38)\le 31$, so $G_n$ uses $1415+152+1+124=1692$ auxiliary variables (the author's notes had $1708$ with chains in place of the recursive encoders).  $G_n$ then has $75\,613\,031$ clauses and $G'_n$ has $1\,015\,826$.  The notes also contain a variant of (G6) using prefix variables, with fewer clauses and $4(m-3)$ more auxiliary variables.  All counts are produced by the program \texttt{tests/count\_clauses\_1e6.py}.
+\end{remark}
+
+\begin{remark}[thresholds]\label{rem:thk}
+Take the cells to be the inputs themselves and use $k$ selections: groups $R^q,C^q$ ($1\le q\le k$) with the encoders $E(R^q),E(C^q)$ but without one-hotness, the clauses $\neg R^q_i\vee\neg C^q_j\vee x_{(i,j)}$ (or $\neg R^q_i\vee\neg C^q_j$ for missing cells), and for each pair $q<q'$ a bit $t_{qq'}$ with $\neg R^q_i\vee\neg R^{q'}_i\vee t_{qq'}$ and $\neg C^q_j\vee\neg C^{q'}_j\vee\neg t_{qq'}$.  Every model forces, for each $q$, a cell of $R^q$-rows times $C^q$-columns to be $1$, and two such cells for $q\ne q'$ lie in disjoint rows or in disjoint columns, so they differ: at least $k$ inputs are $1$.  Conversely, if at least $k$ inputs are $1$, pick $k$ of them, let selection $q$ choose exactly the $q$-th, and set each $t_{qq'}$ according to whether the two cells differ in their column or only in their row.  This represents $\Th^n_k$ with $2k(m+H_3(m))+\binom k2$ auxiliary variables, $m=\lceil\sqrt n\,\rceil$; for $k=2$ it is a gadget with (P1), (P2$'$).
+\end{remark}
+
+\subsection{Larger width}\label{sec:ord}
+\begin{proof}[Proof of \Cref{thm:ord} and of the lower bounds of \Cref{thm:slack}]
+The lower bound on $H_d$ is \Cref{cor:lower}.  For the upper bound let $r=d-1\ge2$, $N=\min\{N:\binom Nr\ge n\}$, $m=\lceil N^{1/r}\rceil$, and use $N$ cells of the grid $\{0,\dots,m-1\}^r$.  For each of $r$ selections $q$ and each axis $a\le r$ take a group $X^{q,a}$ of $m$ variables with an encoder of $\OR_m(X^{q,a})$ in $d$-CNF ($O(m)$ variables suffice, by the chain).  Add the clauses $\bigvee_{a}\neg X^{q,a}_{i_a}\vee y_c$ for each cell $c=(i_1,\dots,i_r)\in U$ and $\bigvee_a\neg X^{q,a}_{i_a}$ for cells outside $U$ (length $\le d$).  For each pair $q<q'$ of selections add $r$ indicators $\tau^{qq'}_a$, the clause $\tau^{qq'}_1\vee\dots\vee\tau^{qq'}_r$ and the clauses $\neg\tau^{qq'}_a\vee\neg X^{q,a}_i\vee\neg X^{q',a}_i$.  Finally, for each $r$-set $T$ of cells add $\bigvee_{u\in T}\neg y_u\vee x_T$ if $T$ represents the input $x_T$ (an injection from inputs to $r$-sets is fixed) and $\bigvee_{u\in T}\neg y_u$ otherwise.  In every model each selection forces some cell to $1$, and two selections are separated on some axis, so the forced cells of distinct selections differ: at least $r$ cells are $1$, and at $x=0$ this is impossible.  If $x_T=1$, let selection $q$ choose exactly the $q$-th cell of $T$ (one level per axis) and set the indicators of the axes where the chosen cells differ.  The number of auxiliary variables is $N+O_d(m)=(r!\,n)^{1/r}+O_d(n^{1/r^2})$, since $N=(r!\,n)^{1/r}+O_d(1)$.
+
+Since $n\le W_d(H_d(n))$ by \Cref{thm:width}, this gives the lower bounds of \Cref{thm:slack}: for $h$ given, take the largest $n$ with $H_d(n)\le h$.
+\end{proof}
+
+\section{Exact values for small parameters}\label{sec:small}
+
+\begin{lemma}\label{lem:unit}
+If an MU formula $M$ on $h\ge1$ variables with clauses of length at most $3$ contains a unit clause, then $\sum_{C\in M}(3-|C|)\le1+W_3(h-1)$.  Consequently, if $W_3(h)>1+W_3(h-1)$, then $W_3(h)$ is the largest number of binary clauses of an MU formula on $h$ variables all of whose clauses have length $2$ or $3$.
+\end{lemma}
+
+\begin{proof}
+Let $\{\ell\}\in M$ and $M'$, $k\ge1$ be as in the proof of \Cref{lem:mu}(ii); $M'$ is MU on the $h-1$ other variables, and $\sum_M(3-|C|)=2+\sum_{M'}(3-|C'|)-k\le1+W_3(h-1)$.  The empty clause only occurs in $\{\bot\}$, of slack $3$.  Without empty and unit clauses the slack is the number of binary clauses.
+\end{proof}
+
+The maximisation defining $W_3(h)$ is a finite problem: choose a set of subcubes of codimension at most $3$ covering $\{0,1\}^h$, each with a private point, maximising $\sum(3-\mathrm{codim})$.  We solved it with a constraint-programming solver (\texttt{tests/wmax\_cpsat.py}): to optimality for $h\le5$, and for $h=6$ by proving that slack $13$ is infeasible (\texttt{tests/w6\_decide.py}; since sign changes of variables act transitively on the cube, one may assume that the all-zero point is private for some clause).  The solutions found are re-checked to be MU by direct enumeration.  For $h\le4$ the bound of \Cref{cor:Wbound} is attained.  A targeted search also shows that no MU formula on six variables containing the ten clauses $\neg y_u\vee\neg y_v$, $0\le u<v\le4$, has slack $13$: the two-cell architecture is not optimal for small $h$.  \emph{The case $h=7$.}  Since $W_3(6)=12$, \Cref{lem:unit} shows that $W_3(7)\ge15$ would require an MU formula on seven variables, with clauses of length $2$ and $3$ only, containing at least $15$ binary clauses.  Some binary clause can be assumed to be $y_0\vee y_1$ with private point $0$ (permute the variables and change signs).  With this normalisation, the SAT solver CaDiCaL proves that no such formula exists (\texttt{tests/w7\_decide.py}, about $25$ minutes).  CP-SAT confirms this independently (\texttt{tests/w7\_cpsat.py}, with and without the redundant inequality of \Cref{lem:bollobas}), using a stronger normalisation: $y_0$ has the largest binary degree, it occurs positively at least as often as negatively in binary clauses, and $y_2,\dots,y_6$ have non-increasing binary degrees.  Hence $W_3(7)=14=2h$ (the hand bound of \Cref{prop:W78} is $21$), and the value $2h$ is attained for $4\le h\le7$ by $2$-CNF formulas.  The same programs reprove $W_3(6)=12$ in seconds.  Independently, a SAT encoding (\texttt{tests/synth\_projection.py}) decides whether a given function has a $3$-CNF representation with $h$ auxiliary variables; for the disjunction it confirms $H_3(6)=3$, $H_3(7)=4$ (no representation with $3$) and $H_3(8)=4$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$h$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$W_3(h)$ & 3 & 4 & 5 & 6 & 8 & 10 & 12 & 14\\
+$\max(2h,h+3)$ (no clause with three auxiliary literals) & 3 & 4 & 5 & 6 & 8 & 10 & 12 & 14\\
+upper bound of \Cref{cor:Wbound} & 3 & 4 & 5 & 6 & 8 & 12 & 16 & 22\\
+$\binom h2$ & 0 & 0 & 1 & 3 & 6 & 10 & 15 & 21\\
+\bottomrule
+\end{tabular}
+\caption{Exact slack $W_3(h)$.  Hence $H_3(n)=0,0,0,1,2,3,4,4,5,5,6,6,7,7,8,8$ for $n=1,\dots,16$ (for $n=15,16$ use also $W_3(8)\ge16$, attained by the $2$-CNF cycle $y_1\to y_2\to\dots\to y_8\to\neg y_1\to\dots\to\neg y_8\to y_1$).}\label{tab:small}
+\end{table}
+
+The second row is the maximum when no clause of $M$ has three auxiliary literals; this case can be analysed by hand through the implication graph of the $2$-CNF part (the author's notes give $\max(2h,h+3)$ with a proof; we only use it as a computed check).  For $h\le7$, clauses on three auxiliary variables do not help; asymptotically they are indispensable, since $\binom h2\gg2h$.
+
+For other functions, \texttt{tests/min\_aux\_table.py} finds by SAT the least $h$ for which a $3$-CNF representation exists: $\aux_3(\PAR_n)=1,2,3,4$ for $n=4,5,6,7$ (so the chain is optimal there), and $\aux_3(\Th^n_2)=0,2,3$ for $n=4,5,6$.  For $\Th^5_2$ and $\Th^6_2$ this exceeds the width bound $H_3(n-1)=1,2$ of \Cref{thm:sym}(a).
+
+\section{Clauses, uniqueness and ambiguity}\label{sec:clauses}
+
+\begin{proposition}\label{prop:L}
+Let $d\ge3$, $n>d$, and let $F$ be a $d$-CNF representing $\OR_n$ in which every input has at most $L$ extensions.  Then
+\[
+  |F|\ \ge\ \Big\lceil\frac{n-2}{d-2}\Big\rceil+\max\{0,\,n-(d-1)L\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Split $F=F_+\cup F_-$, where $F_-$ consists of the clauses containing a negative input literal.  \emph{First term.}  At $x=0$ the clauses of $F_-$ are satisfied, so the restrictions of the clauses of $F_+$ form an unsatisfiable formula; take an MU subset $M$ and origins $o(D)\in F_+$ as in \Cref{sec:width}.  Every $x_i$ occurs (positively) in some $o(D)$: otherwise at $x=e_i$ all $o(D)$ still restrict to $D$ and $F(e_i,\cdot)$ is unsatisfiable.  Hence $n\le\sum_{D\in M}(d-|D|)=\sum_M(2-|D|)+(d-2)|M|\le2+(d-2)|F_+|$ by \Cref{lem:mu}(ii).
+
+\emph{Second term.}  In each clause of $F_-$ mark one input occurring negatively; let $U$ be the set of unmarked inputs, so $|U|\ge n-|F_-|$.  For $i\in U$ let $y^{(i)}$ be an extension of $e_i$.  Let $x=\one_U$.  Every clause of $F_-$ is true at $(x,y)$ for all $y$ (its marked input is $0$), and every clause of $F_+$ true at $(e_i,y^{(i)})$ remains true at $(x,y^{(i)})$ (its input literals are positive).  So all $y^{(i)}$ extend $x$ and there are at most $L$ distinct ones.  If $y^{(i)}=y$ for all $i\in I$, take a clause $K$ false at $(0,y)$; it lies in $F_+$ and must be made true at $(e_i,y)$, so it contains $x_i$ for each $i\in I$; and it contains an auxiliary literal, for otherwise it would be a positive input clause of length $\le d<n$, false at some $e_j$.  So $|I|\le d-1$ and $|U|\le(d-1)L$.
+\end{proof}
+
+For $d=3$ and $L=1$ the bound is $2n-4$.  It is tight for $n=4$: $(x_1\vee x_2\vee y)\wedge(x_3\vee x_4\vee\neg y)\wedge(\neg x_1\vee\neg y)\wedge(\neg x_2\vee\neg y)$.  For $n=5$ an exhaustive SAT search (\texttt{tests/min\_clauses\_unique.py}) shows that with two auxiliary variables at least $7$ clauses are needed (and $7$ suffice), and that with three auxiliary variables at least $7$ are still needed.  So $2n-4$ is not attained for $n=5$ with at most three auxiliary variables.
+
+\begin{proposition}\label{prop:M}
+Let $F$ be a $3$-CNF with $h$ auxiliary variables representing $\OR_n$, $n\ge5$, in which no input occurs negatively.  Then the all-ones input has at least $n-D$ extensions for some integer $D\le h$ with $n-2D\le W_3(h-D)$.  If $h=\sqrt{2n}+\delta$ with $\delta=o(\sqrt n)$, then $D\le(2+o(1))\delta$.
+\end{proposition}
+
+\begin{proof}
+Here $F_-=\emptyset$ and $U$ is the set of all inputs; as above, the extensions $y^{(i)}$ of the $e_i$ all extend $\one$, and each value is shared by at most two indices.  Let $D$ be the number of values shared by two indices; there are $n-D$ distinct values.  For a shared value $y$, with indices $\{i,j\}$, the clause false at $(0,y)$ is $x_i\vee x_j\vee\ell$ with an auxiliary literal $\ell$ false at $y$ and true at every other $y^{(k)}$.  Distinct shared values give literals on distinct variables: equal literals would be false at both values; complementary ones would both be true at a third value, which exists because $n\ge5$ gives at least three distinct values.  So $D\le h$.  Setting the $2D$ inputs of the shared pairs to $0$ forces these $D$ literals, and the rest of $F$ represents the disjunction of the remaining $n-2D$ inputs with $h-D$ free auxiliary variables (substitute the forced values).  So $n-2D\le W_3(h-D)$ by \Cref{thm:width}.
+
+If $h-D\le6$, then $n-2D\le16$ (\Cref{cor:Wbound}), impossible for large $n$ since $D\le h=O(\sqrt n)$.  Otherwise $n-2D\le\binom{h-D}2\le (h-D)^2/2$ by \Cref{prop:W78}, i.e.\ $D(h-2-D/2)\le h^2/2-n=\sqrt{2n}\,\delta+\delta^2/2$.  As $D\le h$, $h-2-D/2\ge h/2-2$, so $D\le(2+o(1))\delta$.
+\end{proof}
+
+So an encoding with only positive readings and $\sqrt{2n}+O(n^{1/4})$ auxiliary variables is almost maximally ambiguous at the all-ones input; the unique-extension encoding of \Cref{thm:grid} reads inputs negatively in (G6), as it must by \Cref{prop:L} (with $L=1$ and no negative reading, $n\le 2$).
+
+\section{Thresholds and parity}\label{sec:sym}
+
+\begin{proof}[Proof of \Cref{thm:sym}]
+(a) The clauses implied by $\Th^n_k$ and false at an input $t$ of weight $k-1$ must contain all $n-k+1$ zeros of $t$ positively (a clause omitting a zero $j$ of $t$ is false at a word of weight $k$ obtained from $t$ by setting $j$ to $1$ and keeping the other literals false; its negative literals are on ones of $t$ and remain false).  So $\wid(\Th^n_k)=n-k+1$ and \Cref{thm:width} gives the lower bound.  The upper bound is \Cref{rem:thk}.
+
+(b) We use the satisfiability coding lemma of Paturi, Pudl\'ak and Zane \cite{PPZ} in the following counting form: \emph{a $d$-CNF $G$ on $n$ variables has at most $2^{n-j/d}$ models $x$ that are $j$-isolated}, i.e.\ such that at least $j$ of the $n$ words obtained by flipping one bit of $x$ are not models.  (This is \cite[Lemma~2]{PPZ}, the satisfiability coding lemma for $j$-isolated assignments, combined with \cite[Fact~3]{PPZ}, as in the proof of \cite[Lemma~4]{PPZ}; we recall the argument.  For a model $x$ and a flip $i$ that falsifies $G$, some clause has $x_i$'s literal as its only true literal.  Fix an ordering $\pi$ of the variables and encode $x$ by the list of its bits in the order $\pi$, omitting every bit $x_i$ for which some clause containing a literal on $x_i$ has all its other literals on earlier variables and false.  The decoder recovers $x$, since $x$ satisfies that clause, so the set of codes is prefix-free and $\sum_x2^{-\ell_\pi(x)}\le1$.  For a uniform $\pi$ each of the $j$ critical bits is omitted with probability at least $1/d$, so $\mathbb E_\pi\ell_\pi(x)\le n-j/d$, and by convexity $\sum_x2^{-(n-j/d)}\le\sum_x2^{-\mathbb E\ell_\pi(x)}\le\mathbb E_\pi\sum_x2^{-\ell_\pi(x)}\le1$, the sums being over $j$-isolated models.)
+
+Let $F$ represent $\Th^n_k$ with $h$ auxiliary variables, and fix $y$.  Every model $x$ of $F(\cdot,y)$ of weight exactly $k$ is $k$-isolated: the $k$ words obtained by turning a $1$ of $x$ into $0$ have weight $k-1$, hence are not models.  So $F(\cdot,y)$, a $d$-CNF in $x$, has at most $2^{n-k/d}$ models of weight $k$.  All $\binom nk$ words of weight $k$ are covered by the $2^h$ choices of $y$, so $2^h2^{n-k/d}\ge\binom nk$.  With $\log_2\binom n{\alpha n}=H(\alpha)n-O(\log n)$ this gives the linear lower bound when $H(\alpha)+\alpha/3>1$; the two roots are $0.31236\ldots$ and $0.79303\ldots$, and for $\alpha=\frac12$, $d$ arbitrary, it gives $n/(2d)-O(\log n)$.
+
+For $d=3$ and $k\le n/2$ we can do better.  Every model of $F(\cdot,y)$ has weight at least $k$, i.e.\ $F(\cdot,y)$ is a \emph{$k$-threshold} $3$-CNF in the sense of Gurumukhani, Kleber, Paturi, Rosin, Saks and Talebanfard \cite[Definition~2.2]{GKPRST}, and by their Theorem~1.4 \cite{GKPRST} it has at most $2^k(3/2)^{(n-k)/2}$ models of weight exactly $k$ (we use it only for $k\le n/2$, the range stated in their abstract).  Covering the $\binom nk$ words of weight $k$ as before gives $2^h\,2^k(3/2)^{(n-k)/2}\ge\binom nk$, which is the second bound in (b).  It is linear in $n$ as soon as $H(\alpha)-\alpha-\frac{1-\alpha}2\log_2\frac32>0$, i.e.\ for $0.06232\ldots<\alpha\le\frac12$, and equals $(1-\frac14\log_26)n-O(\log n)$ at $\alpha=\frac12$.  For $\frac12<\alpha<0.7930$ the bound of the previous paragraph applies.
+
+Both bounds are instances of a general principle: a $d$-CNF $F(x,y)$ representing $f$ with $h$ auxiliary variables writes $f=\bigvee_{y}F(\cdot,y)$ as an OR of $2^h$ $d$-CNFs, i.e.\ as a $\Sigma_3$ circuit with bottom fan-in $d$ and top fan-in $2^h$, so $\aux_d(f)\ge\log_2$ of the least top fan-in of such a circuit; \cite{EKMS} use the same observation for parity.
+
+For the upper bound, write a circuit over the binary basis: maintain a multiset of bits with weights $2^j$; while some weight carries three bits, replace them by a full adder (sum bit of the same weight, carry bit of the next weight; five binary gates).  Each step removes one bit, so at most $n$ full adders are used, after which every weight carries at most two bits and the weights are below $2^{\lceil\log_2n\rceil+2}$; a ripple-carry addition and a comparison with the constant $k$ take $O(\log n)$ further gates.  Tseitin's transformation introduces one auxiliary variable per gate, describes each gate by at most four $3$-clauses and asserts the output: $O(n)$ auxiliary variables.
+
+(c) The lower bound is \cite[Theorem~1, item~2]{EKMS} ($k\ge n/(s+1)$ for a $k$-CNF encoding with $s$ auxiliary variables); it is the same argument as in (b), all models of $F(\cdot,y)$ being $n$-isolated.  The chain $x_1\oplus x_2\oplus z_1=0$, $z_i\oplus x_{i+2}\oplus z_{i+1}=0$, $z_{n-3}\oplus x_{n-1}\oplus x_n=1$, each ternary constraint written with four $3$-clauses, uses $n-3$ auxiliary variables.  Equality for $n\le7$: the SAT search of \Cref{sec:small} (run for the complement $1\oplus\PAR_n$, which has the same $\aux_d$: replace $x_1$ by $\neg x_1$).
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:width} is blind to the difference between $\OR$ and parity: both have width $n$.  The isolation argument is blind to the disjunction (its models are not isolated).  For thresholds $\Th^n_k$ with $k\to\infty$ and $k=o(n)$, neither argument gives more than $\max(\sqrt{2n},\,\log_2\binom nk-n+k/3)$, while \Cref{rem:thk} gives $O(k\sqrt n+k^2)$ and (b) gives $O(n)$.
+\end{remark}
+
+\begin{remark}[Connection to machine learning]\label{rem:ml}
+A neuron of a binarized neural network with inputs $x_i\in\{\pm1\}$, weights $w_i\in\{\pm1\}$ and integer bias $b$ outputs
+$v=[\sum_iw_ix_i\ge b]$. Writing $x_i$ as a Boolean variable and letting $\ell_i$ be $x_i$ or $\neg x_i$ according to the
+sign of $w_i$, this is $v=\Th^n_k(\ell_1,\dots,\ell_n)$ with $k=\lceil(n+b)/2\rceil$. SAT-based verification of such
+networks encodes every neuron as a CNF for the constraint $v\leftrightarrow\Th^n_k(\ell)$; Narodytska, Kasiviswanathan,
+Ryzhyk, Sagiv and Walsh \cite{NKRSW} use sequential counters, whose auxiliary variables $r_{j,p}$ record whether
+the first $j$ literals contain at least $p$ true ones, $\Theta(n^2)$ of them when $k\approx n/2$. If a $d$-CNF $F(x,v,y)$ satisfies
+$\exists y\,F(x,v,y)\iff\bigl(v\leftrightarrow\Th^n_k(\ell)\bigr)$, then setting $v=1$ and renaming the negated inputs gives a
+$d$-CNF that represents $\Th^n_k$ with the same auxiliary variables. So \Cref{thm:sym}(b) is a lower bound for encodings of a
+single neuron: with zero bias ($k=\lceil n/2\rceil$) every $3$-CNF encoding needs at least $0.353\,n-O(\log n)$ auxiliary
+variables and every $d$-CNF encoding $n/(2d)-O(\log n)$, and $\Theta(n)$ are needed whenever $0.0624<k/n<0.7930$. The
+order $n$ is reached: the Tseitin encoding of the adder circuit in the proof of \Cref{thm:sym}(b), with $v$ identified
+with its output gate, has $O(n)$ auxiliary variables.
+The bound concerns the number of auxiliary variables, not the number of clauses.
+\end{remark}
+
+\section{Related work}\label{sec:related}
+
+\emph{Clause complexity of CNF encodings.}  The size of CNF encodings with auxiliary variables, measured in clauses, has been studied for cardinality constraints and parity.  Kučera, Savický and Vorel proved lower bounds for encodings of the at-most-one constraint \cite{KSV}.  Emdin, Kulikov, Mihajlin and Slezkin gave nearly tight bounds for parity in terms of the number of auxiliary variables and of the width, using the satisfiability coding lemma \cite{EKMS}; their width bound is our \Cref{thm:sym}(c).  Krapivin, Przybocki and Subercaseaux \cite{KPS-card} found an at-most-one encoding with $2n+2\sqrt{2n}+O(n^{1/3})$ clauses, using about $\sqrt{2n}$ auxiliary variables, and grid-based encodings of at-most-$k$; a lower bound of $2n+2\sqrt{2n}-32$ clauses for at-most-one was announced on 17 December 2026 \cite{Le}.  Krapivin, Przybocki and Subercaseaux \cite{KPS-enc} relate the clause complexity of arbitrary functions to nondeterministic computation with advice; they note that their small encodings need clauses of unbounded width.  We read the abstracts or relevant sections of these works; none of them, as far as we could see, bounds the number of auxiliary variables for a disjunction in bounded width.  The quadratic ``pairs of cells'' idea behind the $\sqrt{2n}$ of \cite{KPS-card} and ours is similar in spirit, but the two problems are different: at-most-one is a $2$-CNF and needs no auxiliary variable at all, while the disjunction needs about $\sqrt{2n}$ of them.
+
+\emph{Minimal unsatisfiability and irredundant covers.}  MU formulas are a classical subject; see e.g.\ \cite{KZ} for recent parameters.  The averaging argument of \Cref{lem:bollobas} is Bollob\'as's, in the form used by Ellis \cite{Ellis} to reprove Meshulam's bound on irredundant families of $k$-dimensional subcubes; we need it for families of mixed dimensions with weights.
+
+\emph{Isolation and depth-$3$ circuits.}  The coding lemma of Paturi, Pudlák and Zane \cite{PPZ} bounds isolated solutions of $k$-CNFs; \Cref{thm:sym}(b) applies it as \cite{EKMS} do for parity.  An encoding with $h$ auxiliary variables is a $\Sigma_3$ circuit of top fan-in $2^h$, so lower bounds on depth-$3$ circuits with bounded bottom fan-in transfer directly; for majority in $3$-CNF the sharp counting theorem of Gurumukhani, Kleber, Paturi, Rosin, Saks and Talebanfard \cite{GKPRST} gives the bound $0.353\,n$ of \Cref{thm:sym}(b).  Conversely, no such transfer is possible for $\OR_n$, which is a single clause; this is why the width argument of \Cref{thm:width} is needed.
+
+\emph{What is new here}, to our knowledge: \Cref{thm:width} (the exact reduction of $H_d$ to the slack of MU formulas and the width bound for arbitrary functions), the asymptotics of $H_d(n)$, the grid encodings with unique extensions or with $|x|$ extensions, \Cref{prop:twocell,prop:L,prop:M}, the bound $W_3(h)\le\binom h2$ for $h\ge7$ (\Cref{prop:W78}), the threshold bounds of \Cref{thm:sym}(a) (part (b) is a direct translation of known depth-$3$ counting arguments \cite{PPZ,GKPRST}), and the small exact values.  The individual tools are classical.  This work is part of a series of notes of the author on projections of constraint systems; other papers of the series are not needed here.  Paper D of the series~\cite{MohD} starts its reductions from strict $3$-CNFs; the encodings studied here are the first step when the given clauses are longer, and they change its size parameter (variables plus clauses) by at most a constant factor.
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}\label{q:second}
+Is $H_3(n)-\sqrt{2n}$ unbounded?  Equivalently, is $\binom h2-W_3(h)$ superlinear in $h$?  We conjecture $W_3(h)=\binom h2-\Theta(h^{3/2})$, i.e.\ $H_3(n)=\sqrt{2n}+\Theta(n^{1/4})$.
+\end{question}
+
+\Cref{prop:twocell} proves the conjecture for the encodings of \Cref{lem:paircell}.  A general proof would need to show that the averaging of \Cref{lem:bollobas} loses a fraction $\Omega(h^{-1/2})$ of the probability; heuristically, in the two-selection gadget the loss comes from the gadget variables, which carry no clause of length two.  Even the constant $c$ in a putative $\sqrt{2n}+c\,n^{1/4}$ is open within that architecture: our gadget gives $c=4\cdot2^{1/4}\approx4.76$, the lower bound $2^{3/4}\approx1.68$.
+
+\begin{question}
+What is $\aux_3(\Th^n_2)$?  It lies between $\sqrt{2n}-O(1)$ and $4\sqrt n+O(n^{1/4})$.  More generally, determine $\aux_3(\Th^n_k)$ for $k\to\infty$, $k=o(n)$.
+\end{question}
+
+\begin{question}
+What is the least number of clauses of a $3$-CNF representing $\OR_n$ with unique extensions?  It lies between $2n-4$ and $3n-O(1)$ (the chain); for $n=5$ and at most three auxiliary variables the minimum is $7>2n-4$.  Is the $O(n^{5/4})$ clause count of \Cref{thm:grid} necessary when only $\sqrt{2n}+O(n^{1/4})$ auxiliary variables are allowed?
+\end{question}
+
+\begin{question}
+Is $\aux_3(\PAR_n)=n-3$ for all $n\ge4$?  The isolation bound gives $n/3-1$.
+\end{question}
+
+\section{Verification programs}\label{sec:tests}
+
+The folder \texttt{tests/} contains the programs below. The script \texttt{tests/run\_all.sh} runs them, and the file \texttt{tests/OUTPUT.txt} records a run.  They use Python~3 with the packages \texttt{python-sat} (CaDiCaL) and \texttt{ortools} (CP-SAT).
+\begin{itemize}
+\item \texttt{or\_encodings.py}: generators for $G_n$, $G'_n$, the chain and the $\Th_2$ gadget.
+\item \texttt{test\_constructions.py}: counts the extensions of every input for $n\le12$ (with the grid forced, and with nested grids), and of all unit vectors, zero and $40$ random inputs for $n\le200$; checks the $\Th_2$ gadget on all inputs for $n\le10$.
+\item \texttt{test\_lemmas.py}: \Cref{lem:mu}(ii) and \Cref{lem:bollobas} on random MU formulas and random families with private points; the numerical claims of \Cref{cor:Wbound} and \Cref{thm:sym}(b); \Cref{prop:L} on all small encodings found by search.
+\item \texttt{wmax\_cpsat.py}, \texttt{w6\_decide.py}, \texttt{w7\_decide.py}, \texttt{w7\_cpsat.py}: the exact values of $W_3(h)$, $h\le7$ (outputs of the long runs in \texttt{out\_*.txt}).
+\item \texttt{test\_referee.py}: the construction of \Cref{thm:ord} for $d=4,5$ (all inputs, small $n$), \Cref{rem:thk} for $k=3$, \Cref{lem:unit} on random MU formulas, and $W_3(8)\ge16$.
+\item \texttt{synth\_projection.py}, \texttt{min\_aux\_table.py}: existence of representations with $h$ auxiliary variables.
+\item \texttt{min\_clauses\_unique.py}: least number of clauses with unique extensions.
+\item \texttt{count\_clauses\_1e6.py}: sizes for $n=10^4$ and $10^6$.
+\item \texttt{test\_w3\_8.py}: the rational numbers in the proof of \Cref{prop:W78}; \Cref{lem:mu2} and the path facts of its proof on $3000$ random MU formulas with clauses of length at most $2$ ($2\le h\le9$); the maximum number of clauses of an MU $2$-CNF for $h\le5$ (CP-SAT).
+\end{itemize}
+The asymptotic statements cannot be tested; their ingredients are.
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-or-in-3cnf} (files \texttt{OrIn3CNF/G.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} Theorem~\ref{thm:width}, Lemma~\ref{lem:mu}, Lemma~\ref{lem:mu2}, Lemma~\ref{lem:bollobas}, Corollary~\ref{cor:Wbound}, Proposition~\ref{prop:W78}, Lemma~\ref{lem:paircell}, Lemma~\ref{lem:unit}, Proposition~\ref{prop:L}; Theorem~\ref{thm:or3}, Corollary~\ref{cor:lower} (the lower bound for $n\ge17$).
+\item \emph{Checked under an explicit hypothesis:} Corollary~\ref{cor:lower} (for $9\le n\le16$, with the computed values $W_3(5)=10$, $W_3(6)=12$ as hypotheses).
+\item \emph{Partly checked:} Theorem~\ref{thm:slack} (for $h\ge7$); Theorem~\ref{thm:sym} (the lower bound in (a)); Proposition~\ref{prop:M}.
+\end{itemize}
+The other statements are proved in the text only.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}\sloppy
+
+\bibitem{AK2CNF} H.~Abbasizanjani and O.~Kullmann, The classification of minimally unsatisfiable $2$-CNFs -- a fundamental study, arXiv:2003.03639v3, 2026.
+
+\bibitem{Bollobas} B.~Bollob\'as, On generalized graphs, \emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
+
+\bibitem{Ellis} D.~Ellis, Irredundant families of subcubes, \emph{Math. Proc. Cambridge Philos. Soc.} 150 (2011), 257--272.  arXiv:1003.2960.
+
+\bibitem{EKMS} G.~Emdin, A.~S.~Kulikov, I.~Mihajlin and N.~Slezkin, CNF encodings of parity, in \emph{47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022)}, LIPIcs vol.~241, 47:1--47:12.  arXiv:2203.01082.
+
+\bibitem{GKPRST} M.~Gurumukhani, D.~Kleber, R.~Paturi, C.~Rosin, M.~Saks and N.~Talebanfard, The exact complexity of majority in depth-three circuits with bottom fan-in three, arXiv:2601.04072, 2026.
+
+\bibitem{KPS-card} A.~Krapivin, B.~Przybocki and B.~Subercaseaux, Near-optimal encodings of cardinality constraints, in \emph{Theory and Applications of Satisfiability Testing (SAT 2026)}, LIPIcs vol.~377, article~23.  arXiv:2603.28954.
+
+\bibitem{KPS-enc} A.~Krapivin, B.~Przybocki and B.~Subercaseaux, The CNF encoding complexity of Boolean functions, arXiv:2611.05614, November 2026.
+
+\bibitem{KSV} P.~Kučera, P.~Savický and V.~Vorel, A lower bound on CNF encodings of the at-most-one constraint, in \emph{SAT 2017}, LNCS 10491, Springer, 2017; journal version \emph{Theoret. Comput. Sci.} 762 (2019), 51--73.  arXiv:1704.08934.
+
+\bibitem{KZ} O.~Kullmann and X.~Zhao, Parameters for minimal unsatisfiability: Smarandache primitive numbers and full clauses, arXiv:1505.02318, 2015.
+
+\bibitem{Le} L.~V.~H.~Le, A $2n+2\sqrt{2n}-32$ lower bound for CNF encodings of AMO, preprint listed on alphaXiv, 17 December 2026 (not refereed; we read only the abstract).
+
+\bibitem{MohD} S.~Mohamed, \emph{Satisfiability on the lines of $\mathbb F_p^k$ is governed by the cap-set exponent}, manuscript, 2026.
+
+\bibitem{PPZ} R.~Paturi, P.~Pudlák and F.~Zane, Satisfiability coding lemma, \emph{Chicago J. Theoret. Comput. Sci.} 1999, article~11.
+
+\bibitem{NKRSW} N.~Narodytska, S.~Kasiviswanathan, L.~Ryzhyk, M.~Sagiv and T.~Walsh, Verifying properties of binarized deep neural networks, in \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 32 (2018), no.~1 (AAAI 2018), doi:10.1609/aaai.v32i1.12206.  arXiv:1709.06662.
+
+\end{thebibliography}
+\end{document}
