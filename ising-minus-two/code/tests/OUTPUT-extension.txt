@@ -1,0 +1,30 @@
+PASS lambda* = 2.0198008871
+PASS lambda' = 2.0212354161 < 95/47
+PASS numerator of q(a(T)) is a multiple of 4T^4+11T^3-26T^2-27T-6
+   cofactor: -3
+PASS root bracket (2.0851684, 2.0851685), exact
+PASS single root of P in (2, 10) (Sturm)
+PASS q(r) = -2(T-2) r
+   T_{B_k}: [2.0982327, 2.0900973, 2.0870875, 2.0859177, 2.0854601, 2.0852817, 2.0852123, 2.0851854, 2.085175, 2.085171, 2.0851694, 2.0851688, 2.0851686]
+PASS eigenvalue thresholds agree with a = alpha_k (k <= 12)
+PASS T_{B_k} strictly decreasing, above T_inf
+PASS T_{B_12} - T_inf < 2e-7
+   ratios: [0.3904, 0.3893, 0.3883, 0.3877, 0.3873, 0.3872, 0.3871]
+   T = 2.0852: smallest k with a > alpha_k (upper bound on r): 7
+   T = 2.08517: smallest k with a > alpha_k (upper bound on r): 10
+   T = 2.085169: smallest k with a > alpha_k (upper bound on r): 11
+PASS exact k exists at T = 2.085169
+PASS leaf folding = brute force on 300 random instances with rational fields
+PASS threshold of (triangle + pendant vertex) with a ray at the same vertex = lambda'
+PASS finite member (44 vertices): lmin in (-lambda', -2), has leaves
+PASS F: lmin = -2, minimum degree 2
+PASS (a) F with one ray at 1: threshold = mu = 2.0251460789
+PASS (b) F with rays at {1} and {1,4,5}: threshold = 2.0584779739
+PASS (a) dumbbell L=60: min degree 2, lmin in (-mu - 1e-4, -mu)
+PASS (a) dumbbell L=30: deletion distance exactly 2
+PASS (b) necklace k=8, L=30: 2-connected, max degree 5, lmin in (-x2 - 2/30, -x2)
+PASS (b) necklace k=3, L=6: deletion distance > 2
+PASS (c) six-vertex core with three rays: threshold 2.0710000421
+PASS (c) five-vertex tree with three rays: threshold 2.0658917
+PASS q(a(T)) = -3 P / (T^2 (T+1)^2)
+ALL PASS

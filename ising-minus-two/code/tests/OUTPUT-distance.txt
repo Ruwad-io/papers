@@ -1,0 +1,15 @@
+rho = 1.3247179572, lambda* = 2.0198008871
+1. exact identity (rho+1)(rho^2+rho+1)(t - phi0) = t(rho^3-rho-1) on 299 rational t: PASS
+2. x_L = [(TI+A_arm)^-1]_{v1 v1}, 0 < x_j < 1/r, x_j -> r(T): PASS
+3. eps=0.01: L0=6;  lmin(Gamma(m,40)): m=1: -2.0198003  m=2: -2.0198015  m=3: -2.0198015  m=5: -2.0198015  m=8: -2.0198015
+3. eps=0.001: L0=14;  lmin(Gamma(m,40)): m=1: -2.0198003  m=2: -2.0198015  m=3: -2.0198015  m=5: -2.0198015  m=8: -2.0198015
+3. eps=0.0001: L0=23;  lmin(Gamma(m,40)): m=1: -2.0198003  m=2: -2.0198015  m=3: -2.0198015  m=5: -2.0198015  m=8: -2.0198015
+   -lambda*-eps < lmin(Gamma(m,L)) < -2 for all m in {1,2,3,5,8}, L >= L0: PASS
+4. Gamma(1,7): n=11, deletion distance = 1 (no set of size <= 0: True); deleting the m pendant x_i gives lmin >= -2: True
+4. Gamma(2,7): n=22, deletion distance = 2 (no set of size <= 1: True); deleting the m pendant x_i gives lmin >= -2: True
+4. Gamma(3,7): n=33, deletion distance = 3 (no set of size <= 2: True); deleting the m pendant x_i gives lmin >= -2: True
+4. Gamma(2,9): n=26, deletion distance = 2 (no set of size <= 1: True); deleting the m pendant x_i gives lmin >= -2: True
+   (m=1, L=6: deletion distance 1)
+   deletion distance equals m: PASS
+5. the 2-core of Gamma(m,L) is K_m for m >= 3 and empty for m <= 2: PASS
+ALL PASS

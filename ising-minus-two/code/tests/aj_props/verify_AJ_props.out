@@ -1,0 +1,16 @@
+connected generalized line graphs on <= 6 vertices (up to iso): 75
+minimal forbidden subgraphs for generalized line graphs found: 31  (AJ Thm 2.3 / CDS, RSV: 31)
+
+Prop 8.4 check:
+  F n=6 edges=[(0, 3), (0, 5), (1, 4), (1, 5), (2, 5)] E6: uncertified roots (R, T=-lim): [((3,), 2.01980089), ((4,), 2.01980089)] 
+  F n=6 edges=[(0, 3), (0, 5), (1, 4), (1, 5), (2, 5), (3, 5)] E6': uncertified roots (R, T=-lim): [((4,), 2.02123542)] 
+  minimal forbidden graphs other than E6, E6' with an uncertified root set: 0
+
+Prop 2.11 check (7-vertex supergraphs of E6, not E7):
+  38 graphs, 0 with an uncertified root set
+   8-vertex graph: [(0, 5), (0, 7), (1, 6), (1, 7), (2, 6), (3, 6), (4, 7)]  uncertified: False
+   8-vertex graph: [(0, 5), (0, 7), (1, 5), (2, 6), (2, 7), (3, 6), (4, 7)]  uncertified: False
+   8-vertex graph: [(0, 4), (0, 6), (1, 5), (1, 7), (2, 6), (2, 7), (3, 6), (5, 7)]  uncertified: False
+   8-vertex graph: [(0, 4), (0, 5), (1, 5), (1, 6), (2, 6), (2, 7), (3, 7), (4, 7)]  uncertified: False
+  4 eight-vertex graphs (AJ Fig. 5 shows 4), 0 with an uncertified root set
+lambda' = 2.0212354160517765 < 95/47 = 2.021276595744681

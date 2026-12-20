@@ -1,0 +1,1054 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage{booktabs}
+\usepackage[textwidth=5.75in,textheight=8.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{thmD}{Theorem D}
+\newtheorem*{thmE}{Theorem E}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\crefname{problem}{Problem}{Problems}
+\crefname{conjecture}{Conjecture}{Conjectures}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\fr}{\operatorname{fr}}
+\newcommand{\mc}{\operatorname{mc}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\raggedbottom
+\begin{document}
+
+\title[Max-Cut near smallest eigenvalue $-2$]{Max-Cut and Ising ground states near smallest eigenvalue $-2$:\\ polynomial up to $2.021$, NP-hard beyond $2.086$}
+
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+
+
+\date{December 20, 2026}
+
+\begin{abstract}
+Let $A$ be the adjacency matrix of a signed graph (entries $0,\pm1$, zero diagonal) and $h$ a rational vector. We study the
+ground state $\min_{s\in\{\pm1\}^n} s^\top A s+h^\top s$, which contains Max-Cut, as a function of the smallest eigenvalue
+$\lmin(A)$. (i) If $A+2I\succeq0$ the minimum is computable in polynomial time, for arbitrary fields and even for integer
+$A$, through the root lattices of types $A$, $D$ and $E$. (ii) The problem is fixed-parameter tractable in the
+vertex-deletion distance to this class; folding pendant vertices into the field then gives a polynomial algorithm for
+unsigned graphs with $\lmin(A)\ge-\lambda$ for every fixed $\lambda<\lambda'\approx2.02124$, beyond Hoffman's limit point
+$\lambda^*\approx2.01980$. (iii) Max-Cut is NP-hard and APX-hard on graphs of maximum degree $6$ with $\lmin(A)>-T$ for every
+$T>T_\infty=2.0851684\ldots$, through a ladder of clique gadgets. (iv) No reduction of the form ``rigid three-port gadget
+joined by long paths'' reaches below a universal threshold $\tau_0\in(2,2.0066)$, or below $\lambda'$ for unsigned graphs.
+The complexity of Max-Cut for $\lmin\in[-T_\infty,-\lambda']$ remains open; the threshold, if there is one, is not
+$\lambda^*$ (unless $\mathrm{P}=\mathrm{NP}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a symmetric integer matrix $A$ with zero diagonal and a vector $h\in\Q^n$ write
+\[
+E_{A,h}(s)=s^\top A s+h^\top s,\qquad s\in\{-1,1\}^n .
+\]
+When $A$ is the signed adjacency matrix of a signed graph $\Sigma$, an edge $ij$ is \emph{frustrated} by $s$ if
+$A_{ij}s_is_j=1$, and the number of frustrated edges is $\fr(s)=\tfrac12\abs{E}+\tfrac14 s^\top A s$.
+For an ordinary graph ($A\in\{0,1\}$) a frustrated edge is an edge not cut by the bipartition defined by $s$, so
+minimising $E_{A,0}$ is Max-Cut, and minimising $E_{A,h}$ is the ground state of an antiferromagnetic Ising model
+with external field. Max-Cut is NP-hard already for cubic graphs and APX-hard there \cite{AK00}.
+
+The smallest eigenvalue governs the simplest spectral relaxation: $s^\top A s\ge n\lmin(A)$. The graphs with
+$\lmin\ge-2$ are classically understood: by Cameron, Goethals, Seidel and Shult \cite{CGSS76} they are the generalized
+line graphs and the exceptional graphs represented in $E_8$; signed graphs with $\lmin\ge-2$ are represented in
+$D_n$ or $E_8$ (Witt; see \cite[Thm.~1.1]{CV90} and \cite[Thm.~4.7]{JP25}). Max-Cut is polynomial on line graphs \cite{Gur99} (see also the
+discussion in \cite{DHJM21}). We ask: \emph{how far below $-2$ does polynomial solvability extend, and where does
+NP-hardness start?}
+
+\Cref{fig:map} summarises the answer.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=118cm,y=1cm,font=\small]
+  \fill[green!15] (2,-0.25) rectangle (2.02124,0.25);
+  \fill[red!15] (2.0851684,-0.25) rectangle (2.105,0.25);
+  \draw[->] (2,0)--(2.108,0) node[right] {$-\lmin(A)$};
+  \draw (2,0.12)--(2,-0.12) node[below] {$2$};
+  \draw (2.0851684,0.12)--(2.0851684,-0.12) node[below] {$T_\infty\approx2.0852$};
+  \draw (2.0982327,0.12)--(2.0982327,-0.12); \node[above] at (2.0982327,0.15) {$T_*\approx2.0982$};
+  \draw (2.0198,0.12)--(2.0198,-0.12); \node[above] at (2.0175,0.15) {$\lambda^*$};
+  \draw (2.02124,0.12)--(2.02124,-0.12); \node[above] at (2.0235,0.15) {$\lambda'$};
+  \node[below,align=center] at (2.0106,-0.45) {polynomial\\(Theorems A, C)};
+  \node[below,align=center] at (2.053,-0.45) {open};
+  \node[below,align=center] at (2.104,-0.45) {NP-hard\\(Theorem D)};
+\end{tikzpicture}
+\caption{Complexity of Max-Cut on unsigned graphs as a function of $-\lmin(A)$. Up to $2$ the problem is solved
+through root lattices (Theorem~A); up to any fixed $\lambda<\lambda'\approx2.02124$ it stays polynomial (Theorem~C), beyond
+Hoffman's limit point $\lambda^*\approx2.01980$. Above $T_\infty$ it is NP-hard (Theorem~D; $T_*$ is the threshold of
+the five-clique gadget alone). The interval $[\lambda',T_\infty]$ is open.}
+\label{fig:map}
+\end{figure}
+
+\subsection*{Results}
+
+\begin{thmA}[\cref{thm:ADE}]
+Let $A\in\Z^{n\times n}$ be symmetric with zero diagonal and $A+2I\succeq0$, and let $h\in\Q^n$. A minimiser of
+$E_{A,h}$ can be computed in time polynomial in $n$ and the bit length of $h$.
+\end{thmA}
+
+The entries of such an $A$ lie in $\{0,\pm1,\pm2\}$; an entry $\pm2$ means that two columns of $A+2I$ are equal up
+to sign. In particular Theorem~A covers Max-Cut with edge weights in $\{1,2\}$ on every graph whose weighted adjacency
+matrix has $\lmin\ge-2$, and signed graphs with arbitrary rational fields.
+Without field and in types $A$, $D$ the minimum has a closed form (\cref{prop:closed}); for line graphs this
+recovers Guruswami's theorem.
+
+\begin{thmB}[\cref{thm:fpt}, \cref{thm:fptcore}]
+Let $A$ be a signed adjacency matrix and $k$ the least number of vertices whose deletion gives $A'+2I\succeq0$. The
+minimum of $E_{A,h}$ can be computed in time $(10^k+2^k)\cdot\mathrm{poly}(n,\langle h\rangle)$, without knowing $k$.
+The same holds with $k$ replaced by $k^*\le k$, the largest deletion distance of a connected component of the $2$-core
+of the graph.
+\end{thmB}
+
+The parameter $k^*$ is obtained by folding pendant vertices into the field (\cref{lem:fold}, \cref{thm:fptcore}).
+The gain is real: for every $m$ and $\varepsilon>0$ there are connected graphs with $\lmin>-\lambda^*-\varepsilon$,
+$k=m$ and $k^*=0$ (\cref{prop:distance}), where $\lambda^*\approx2.01980$ is Hoffman's limit point; in contrast $k\le1$
+for large connected graphs with $\lmin>-\lambda^*$ \cite{AJ24}.
+
+\begin{thmC}[\cref{cor:lambdastar}, \cref{thm:lambdaprime}]
+Let $\lambda'=\gamma+\gamma^{-1}\approx2.02124$, $\gamma^4+\gamma^3=\gamma^2+2$. For every fixed $\lambda<\lambda'$ and
+ordinary graphs with $\lmin(A)\ge-\lambda$, the minimum of $E_{A,h}$ (in particular Max-Cut) is computable in
+polynomial time for every rational field $h$. For $\lmin(A)>-\lambda^*\approx-2.01980$ the running time is
+$O(2^{17})\cdot\mathrm{poly}$.
+\end{thmC}
+
+Beyond $\lambda^*$ the constant hidden in Theorem~C comes from a Ramsey-type argument in \cite{AJ24} and is not
+explicit; we do not obtain one polynomial bound on the open class $\lmin>-\lambda'$.
+
+\begin{thmD}[\cref{thm:hard}, \cref{cor:numbers}]
+Let $T_\infty=2.0851684\ldots$ be the root in $(2,\infty)$ of $4T^4+11T^3-26T^2-27T-6$. For every $T>T_\infty$,
+Max-Cut is NP-hard, and APX-hard, on graphs of maximum degree $6$ with $\lmin(A)>-T$.
+\end{thmD}
+
+The gadget behind Theorem D is the five-clique gadget (a $K_5$ with an extra vertex joined to three of its
+vertices) whose three ports feed a chain of $K_6$ ``relays'' (\cref{lem:relay}); the thresholds of the chains decrease
+to $T_\infty$ (\cref{thm:ladder}). With the five-clique alone the threshold is
+$T_*=2.0982327\ldots$, a root of $2T^5-36T^3+35T^2+42T+9$ (\cref{cor:numbers}); this was the starting point of this work.
+
+\begin{thmE}[\cref{prop:two}, \cref{thm:barrier}]
+For every rigid three-port gadget $B$ (\cref{def:gadget}) the threshold $T_B$ of the gadget-and-paths reduction
+satisfies $T_B\ge\tau_0$, where $\tau_0\in(2,2.0066)$ is a constant independent of $B$ (\cref{prop:gap}), and
+$T_B\ge\lambda'$ if $B$ is unsigned.
+\end{thmE}
+
+Here $-\tau_0$ is the largest smallest eigenvalue below $-2$ of a signed graph; in particular the thresholds of signed
+gadgets do not accumulate at $2$.
+Theorem E does not assume $\mathrm{P}\ne\mathrm{NP}$ (it rests on Vijayakumar's theorem \cite{Vij87}); for unsigned gadgets it also follows from Theorem C if $\mathrm{P}\ne\mathrm{NP}$. It shows
+that the gadget method cannot reach the polynomial region. The remaining gap for unsigned graphs is
+\[
+-T_\infty\le\lmin\le-\lambda',\qquad\text{i.e.}\quad -2.08517\lesssim\lmin\lesssim-2.02124
+\]
+(\cref{prob:gap}). Since the polynomial region passes $\lambda^*$, Hoffman's limit point is \emph{not} (unless $\mathrm{P}=\mathrm{NP}$) the complexity
+threshold; \cref{rem:beyond} collects what we know inside the gap. Exhaustive searches (\cref{sec:search}) show that
+no plain gadget on at most $9$ vertices (unsigned) or $7$ vertices (signed) beats $T_*$, and that the best plain
+unsigned gadget on $10$ vertices of minimum degree $2$ has $T_B=2.0942720\ldots$.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=110cm]
+\draw[->,thick] (2.0,0)--(2.105,0) node[right] {$-\lambda_{\min}(A)$};
+\fill[cyan!25] (2.0,0.15) rectangle (2.02124,0.55); \node at (2.0106,0.35) {polynomial};
+\fill[gray!20] (2.02124,0.15) rectangle (2.08517,0.55); \node at (2.0532,0.35) {open (\cref{prob:gap})};
+\fill[orange!35] (2.08517,0.15) rectangle (2.1,0.55); \node[align=center] at (2.0926,0.35) {NP-hard};
+\foreach \x/\l/\p in {2.0/$2$/below,2.02124/$\lambda'$/below,2.08517/$T_\infty$/below}
+  \draw (\x,0.08)--(\x,-0.08) node[\p] {\l};
+\draw[dotted] (2.0198,0.08)--(2.0198,0.7) node[above] {Hoffman's limit point $\lambda^*\approx2.01980$};
+\end{tikzpicture}
+\caption{Complexity of Max-Cut on unsigned graphs as a function of the smallest adjacency eigenvalue (axis to scale).
+At $-2$ and down to $-\lambda'\approx-2.02124$ the problem is polynomial (\cref{sec:ADE,sec:fpt}); below $-T_\infty\approx-2.08517$
+it is NP-hard and APX-hard (\cref{sec:hard}). Gadget reductions cannot enter the grey region (\cref{sec:barrier}).}
+\label{fig:regimes}
+\end{figure}
+
+\subsection*{What is missing}
+The complexity of Max-Cut for $\lambda_{\min}\in[-T_\infty,-\lambda']$ is open; in particular the threshold, if there is one,
+is not Hoffman's limit point $\lambda^*$ (unless P${}={}$NP). The best gadget threshold, the approximation ratio in the hard region,
+and a signed analogue of the structure theorems of Acharya and Jiang are also open (\cref{prob:gap}).
+
+\subsection*{Related work}
+\emph{Graphs with least eigenvalue $-2$.} The root-system description is due to Cameron, Goethals, Seidel and Shult
+\cite{CGSS76}; the signed version (representation in $D_n$ or $E_8$) goes back to Witt and was made explicit by
+Chawathe and Vijayakumar \cite[Thm.~1.1]{CV90} (as quoted in \cite[Thm.~4.7]{JP25}). The bound $10$ on minimal
+forbidden subgraphs for signed graphs, and more generally on minimal symmetric hollow integer matrices with an
+eigenvalue below $-2$, is due to Vijayakumar \cite{Vij87} (as stated in \cite{JP25,Jia25}); Jiang \cite{Jia25}
+extends the finiteness to every $\lambda<\lambda^*$ for hollow integer matrices.
+Hoffman \cite{Hof77a,Hof77b} found the limit point $-\lambda^*$ of smallest eigenvalues; Jiang and Polyanskii
+\cite{JP25} proved that $\{\lmin\ge-\lambda\}$ has a finite forbidden-subgraph characterisation iff $\lambda<\lambda^*$,
+for graphs and for signed graphs, and Acharya and Jiang \cite{AJ24} described the connected graphs with
+$\lmin\in(-\lambda^*,-2)$. Signed graphs with $\lmin>-2$ or with fixed smallest eigenvalue are studied in
+\cite{GKMST13,GMST21,CKLY26}, and a version of the Cameron--Goethals--Seidel--Shult theorem for
+``marked'' graphs appeared in November 2026 \cite{CLSS26}. None of these works considers the complexity of Max-Cut or of Ising ground states.
+
+\emph{Max-Cut on structured classes.} Max-Cut is polynomial on line graphs (Arbib, Guruswami \cite{Gur99}; see
+\cite{DHJM21}); Theorem A extends this to all (signed, weighted by $1,2$) graphs with $\lmin\ge-2$, with fields.
+On the counting side, the antiferromagnetic Ising partition function has an FPRAS on line graphs \cite{DHJM21},
+and Jerrum \cite{Jer26} shows that this tractability does not extend to claw-free graphs. Spectral bounds and
+algorithms for Max-Cut use the Laplacian or $\lmin$ for approximation \cite{MP90,Tre09}; they give no exact
+threshold. We found no statement of a spectral threshold for the NP-hardness of Max-Cut or Ising ground states in
+the literature we checked (searches up to December 2026, see the notes accompanying the paper).
+
+\emph{Connection to machine learning.} The energy $E_{A,h}$ defines the Ising model, or Boltzmann machine
+\cite{AHS85}, $p(s)\propto\exp(-E_{A,h}(s))$ on $\{\pm1\}^n$; a Boltzmann machine written with $\{0,1\}$ units has an
+energy of this form, up to a positive factor and an additive constant, after the change $s_i=2u_i-1$. Minimisers of
+$E_{A,h}$ are exactly the maximum a posteriori (MAP) states of this model. The classical tractable case in machine learning
+is the submodular one: a pairwise binary energy can be minimised by graph cuts when every pairwise term is submodular
+\cite{KZ04}, which here means $A_{ij}\le0$ for all $i,j$ (possibly after flipping some spins). Theorem~A gives exact MAP inference in polynomial time for every
+integer coupling matrix with zero diagonal and $\lmin(A)\ge-2$ and every rational field, although positive (frustrated)
+couplings are allowed, as on line graphs; Theorem~C extends this to unsigned couplings with $\lmin(A)\ge-\lambda$,
+$\lambda<\lambda'$. Theorem~D shows that MAP inference is NP-hard and APX-hard, already with $h=0$, couplings in $\{0,1\}$
+and at most six neighbours per unit, once $\lmin(A)>-T$ is allowed for some $T>T_\infty$. So for these models a spectral
+condition on the coupling matrix alone locates the boundary of exact MAP inference, up to the gap
+$[-T_\infty,-\lambda']$.
+
+\emph{What is new.} The extension of the line-graph algorithm to arbitrary fields, signs and type $E$ (Theorem A),
+the FPT algorithm (Theorem B), the use of \cite{AJ24} and of leaf folding for Theorem C, the hardness thresholds and
+the ladder limit (Theorem D) and the
+barrier (Theorem E) are, to our knowledge, new, as is the observation that the deletion distance is unbounded
+immediately below $-\lambda^*$, already on graphs whose $2$-core has deletion distance $0$ (\cref{prop:distance}). The matching reduction for types $A$, $D$ is standard in spirit
+(convex degree costs are routinely encoded by matchings), but we give it in full.
+
+\emph{Within this project.} This paper uses none of the companion papers A--H, J, K of the project. Its only
+contact with paper B (Ising-type dynamics for SAT) is the energy function. Paper H~\cite{MohH} reads the adjacency
+matrix of a graph over $\mathbb F_2$ instead of $\mathbb R$ (vertex sets with prescribed induced-degree parities, local
+complementation and cut-rank); the two papers share the object, not the methods.
+
+\section{Lattices generated by short vectors}\label{sec:lattices}
+
+All lattices are positive definite. A lattice is \emph{even} if all norms $x\cdot x$ are even integers. The root
+lattices $A_m$ ($m\ge1$), $D_m$ ($m\ge4$), $E_6,E_7,E_8$ are the irreducible even lattices generated by vectors of
+norm $2$, and every even lattice generated by norm-$2$ vectors is an orthogonal sum of them (Witt; see
+\cite{CGSS76}). In each of them, the vectors of norm $2$ are exactly the roots of the corresponding root system:
+$A_m=\{x\in\Z^{m+1}:\sum x_i=0\}$ has roots $\pm(e_u-e_w)$; $D_m=\{x\in\Z^m:\sum x_i\equiv0\}$ has roots
+$\pm e_u\pm e_w$; the numbers of roots are $m(m+1)$, $2m(m-1)$, $72$, $126$, $240$.
+
+\begin{lemma}\label{lem:lattice}
+Let $G\succeq0$ be an integer symmetric $n\times n$ matrix with diagonal entries in $\{1,2\}$, and let
+$r_1,\dots,r_n\in\R^d$ have Gram matrix $G$. Let $\Lambda=\Z r_1+\dots+\Z r_n$.
+\begin{enumerate}[label=(\alph*)]
+\item $\Lambda$ is a lattice, and $\Lambda=\Z^k\oplus\Lambda'$ (orthogonal sum) where $\Z^k$ has an orthonormal basis
+$e_1,\dots,e_k$ and $\Lambda'$ contains no vector of norm $1$.
+\item Each $r_i$ lies in $\Z^k$ or in $\Lambda'$. Those in $\Z^k$ are $\pm e_u$ (if $G_{ii}=1$) or
+$\pm e_u\pm e_w$ with $u\neq w$; those in $\Lambda'$ have norm $2$ and generate $\Lambda'$, which is a root lattice.
+\item If all $G_{ii}=2$ and the graph with edges $\{ij:G_{ij}\ne0\}$ is connected, then $\Lambda$ is an irreducible
+root lattice.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All inner products in $\Lambda$ are integers, so every non-zero vector has norm at least $1$ and $\Lambda$ is discrete.
+Two vectors of norm $1$ in an integral lattice have inner product in $\{0,\pm1\}$, and $\pm1$ forces equality up to
+sign (Cauchy--Schwarz). Hence the norm-$1$ vectors of $\Lambda$ are $\pm e_1,\dots,\pm e_k$ for an orthonormal family.
+For $x\in\Lambda$ the projection $x-\sum_u(x\cdot e_u)e_u$ lies in $\Lambda$, which gives the orthogonal decomposition
+of (a) with $\Lambda'=\Lambda\cap\{e_1,\dots,e_k\}^\perp$; $\Lambda'$ has no norm-$1$ vector by construction.
+Write $r_i=z+y$ with $z\in\Z^k$, $y\in\Lambda'$; then $\norm{z}^2+\norm{y}^2=G_{ii}\le2$, both terms are integers and
+$\norm{y}^2\ne1$. So $y=0$ or $z=0$. A vector of $\Z^k$ of norm $1$ is $\pm e_u$ and of norm $2$ is $\pm e_u\pm e_w$,
+$u\ne w$. The $r_i$ in $\Lambda'$ generate $\Lambda'$ (the projection onto $\Lambda'$ of the generators of $\Lambda$),
+they have norm $2$ and integer products, so $\Lambda'$ is even and generated by norm-$2$ vectors, i.e.\ a root
+lattice. For (c): if all $G_{ii}=2$, then $\norm{\sum c_ir_i}^2=2\sum c_i^2+2\sum_{i<j}c_ic_jG_{ij}$ is even, so
+$\Lambda$ is even, $k=0$ and $\Lambda$ is a root lattice. Each $r_i$ lies in a single irreducible summand (its components
+there have even norms summing to $2$), and vectors in different summands are orthogonal, so connectivity puts all
+$r_i$, hence $\Lambda$, in one irreducible summand.
+\end{proof}
+
+\begin{lemma}\label{lem:closure}
+Let $S$ be a finite set of norm-$2$ vectors generating an irreducible root lattice $\Lambda$, and let $W(S)$ be the
+group generated by the reflections $\sigma_\alpha(x)=x-(x\cdot\alpha)\alpha$, $\alpha\in S$. Then $W(S)S$ is the set
+$\Phi(\Lambda)$ of all norm-$2$ vectors of $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+$\Phi'=W(S)S$ is a finite subset of $\Phi(\Lambda)$. It is closed under the reflections in its own elements, since
+$\sigma_{w\alpha}=w\sigma_\alpha w^{-1}$; it contains with $\alpha$ only the multiples $\pm\alpha$ of norm $2$, and
+its inner products are integers. So $\Phi'$ is a simply laced root system, and its root lattice is
+$\Z\Phi'=\Z S=\Lambda$. The norm-$2$ vectors of the root lattice of a simply laced root system are its roots, so
+$\Phi(\Lambda)\subseteq\Phi'$.
+\end{proof}
+
+\section{The exact algorithm at $-2$}\label{sec:ADE}
+
+\begin{theorem}\label{thm:ADE}
+Let $A\in\Z^{n\times n}$ be symmetric with zero diagonal and $A+2I\succeq0$, and let $h\in\Q^n$. One can compute in
+polynomial time a vector $s\in\{\pm1\}^n$ minimising $E_{A,h}(s)$.
+\end{theorem}
+
+Let $G=A+2I$ and $r_1,\dots,r_n$ a Gram representation. Then
+\begin{equation}\label{eq:norm}
+E_{A,h}(s)=\Bigl\lVert\sum_i s_ir_i\Bigr\rVert^2-2n+h^\top s .
+\end{equation}
+Vertices in different connected components of the support graph of $A$ have orthogonal vectors
+($r_i\cdot r_j=A_{ij}=0$), so $E_{A,h}$ is a sum of independent terms, one per component. So we assume the support
+graph connected, and by \cref{lem:lattice}(c) $\Lambda=\Z\{r_i\}$ is an irreducible root lattice.
+
+\subsection{Recognising the type and the coordinates}
+We never compute the $r_i$ numerically. A vector $x\in\Lambda$ is represented by $y(x)=(x\cdot r_j)_{j\le n}\in\Z^n$,
+which determines $x$ because the $r_j$ span. We have $y(r_i)=G_{i\cdot}$ and
+$y(\sigma_{r_j}x)=y(x)-y(x)_j\,G_{j\cdot}$, so the orbit $W(S)S$ of \cref{lem:closure}, i.e.\ the root system $\Phi$
+of $\Lambda$, is obtained by a breadth-first search using integer operations only. Its size is at most
+$\max(2n^2,240)$ because the rank is at most $n$.
+
+Order $\Lambda$ lexicographically by $y$: $x>0$ iff the first non-zero coordinate of $y(x)$ is positive. This is a
+total order compatible with addition, so the positive roots form a positive system and the positive roots which are
+not the sum of two positive roots are the simple roots $\alpha_1,\dots,\alpha_\ell$ (Humphreys' construction of a base
+from a total order). Their inner products $\alpha_a\cdot\alpha_b=c_a^\top y(\alpha_b)$, where $Gc_a=y(\alpha_a)$, are
+computed exactly; the Dynkin diagram is a path ($A_\ell$), a tree with one branch vertex and arms of lengths $1,1,m$
+($D_\ell$), or of lengths $(1,2,2),(1,2,3),(1,2,4)$ ($E_6,E_7,E_8$). In types $A$ and $D$ we map the simple roots to the
+standard ones, $\alpha_a\mapsto e_a-e_{a+1}$ and, for $D_\ell$, the two short arms to $e_{\ell-1}-e_\ell$ and
+$e_{\ell-1}+e_\ell$ (for $D_4$ any arm may play the role of the long one). Writing $r_i=\sum_a c_{ia}\alpha_a$ (integer
+coefficients, obtained from $y(r_i)$ by solving a linear system) gives each $r_i$ explicitly as
+\[
+r_i=a_ie_{u_i}+b_ie_{w_i},\qquad a_i,b_i\in\{\pm1\},\ u_i\ne w_i,
+\]
+in $\Z^{\ell+1}$ (type $A$, inside the sum-zero hyperplane, isometrically) or $\Z^\ell$ (type $D$).
+
+\subsection{Types $A$ and $D$: weighted perfect matching}
+We call the coordinates $u$ \emph{axes}. Vertex $i$ has two \emph{incidences}, at $u_i$ with value $a_is_i$ and at
+$w_i$ with value $b_is_i$. With $S_u$ the sum of the incidence values at the axis $u$ and $d_u$ the number of
+incidences at $u$,
+\begin{equation}\label{eq:axes}
+\Bigl\lVert\sum_is_ir_i\Bigr\rVert^2=\sum_u S_u^2=\sum_u f_u(k_u),\qquad f_u(k)=(2k-d_u)^2,
+\end{equation}
+where $k_u$ is the number of incidences of value $+1$ at $u$ (``selected''). If $a_i=b_i$ both incidences of $i$
+are selected or none; if $a_i=-b_i$ exactly one is. The field term is $h_is_i=-a_ih_i+2a_ih_i[\text{the
+incidence at }u_i\text{ is selected}]$.
+
+\begin{lemma}\label{lem:matching}
+The minimum of $\sum_u f_u(k_u)+\sum_i h_is_i$ equals $\sum_uf_u(0)-\sum_ia_ih_i$ plus the minimum cost of a perfect
+matching in the following graph $M$: for each axis $u$, slots $\sigma_{u,1},\dots,\sigma_{u,d_u}$, all slots
+(of all axes) pairwise joined at cost $0$; for each vertex $i$ two terminals $t_i,t_i'$ (for its incidences at $u_i$ and
+$w_i$), $t_i$ joined to every $\sigma_{u_i,j}$ at cost $f_{u_i}(j)-f_{u_i}(j-1)+2a_ih_i$, $t'_i$ joined to every
+$\sigma_{w_i,j}$ at cost $f_{w_i}(j)-f_{w_i}(j-1)$; if $a_i=b_i$ an edge $t_it'_i$ of cost $0$; if $a_i=-b_i$ a
+private vertex $\pi_i$ joined to $t_i$ and $t'_i$ at cost $0$; finally one dummy vertex joined to all slots at cost $0$
+if the number of private vertices is odd.
+\end{lemma}
+
+\begin{proof}
+In a perfect matching a terminal is matched to a slot of its axis (its incidence is selected) or to its partner
+terminal or private vertex; thus the selected incidences satisfy exactly the constraints above. Conversely, given
+admissible selections, match the selected terminals to slots of their axes, the other terminals as prescribed, and
+the remaining slots among themselves and with the dummy: the number of remaining slots is
+$2\#\{i:a_i=b_i,\ \text{not selected}\}+\#\{i:a_i=-b_i\}$, so with the dummy it is even. For fixed numbers $k_u$ the
+cheapest choice uses the slots $1,\dots,k_u$ because the marginal costs $f_u(j)-f_u(j-1)=4(2j-d_u-1)$ increase with
+$j$, and any $k_u$ slots can be used since slots are interchangeable for the rest of the matching. The cost is then
+$\sum_u(f_u(k_u)-f_u(0))+\sum_i2a_ih_i[\text{selected at }u_i]$.
+\end{proof}
+
+$M$ has $O(n)$ vertices and $O(n^2)$ edges and rational costs; a minimum-cost perfect matching is computed in
+polynomial time by Edmonds' algorithm \cite{Edm65}. The minimiser $s$ is read off the matching: $s_i=a_i$ iff $t_i$ is
+matched to a slot.
+
+\subsection{Type $E$: dynamic programming in rank at most $8$}
+Choose a set $J$ of $\ell\le8$ linearly independent columns. Process the vertices one by one and keep, for every value
+of $y_J(x)=(x\cdot r_j)_{j\in J}$ of the partial sum $x=\sum_{i\le t}s_ir_i$, the least partial field cost
+$\sum_{i\le t}h_is_i$. The entries of $y_J$ are integers of absolute value at most $2t$, so there are at most
+$(4n+1)^8$ states. At the end $\norm{x}^2=y_J^\top G_{JJ}^{-1}y_J$ since $x$ lies in the span of $r_J$. This is
+polynomial (of high degree; we did not try to optimise it).
+
+This completes the proof of \cref{thm:ADE}. The implementation in \texttt{tests/lib.py} follows these steps literally
+and agrees with brute force on $220$ random instances of all types $A_1$--$A_7$, $D_4$--$D_7$, $E_6$, $E_7$, $E_8$,
+with zero, integer and rational fields (\texttt{test\_ade.py}).
+
+\begin{proposition}[zero field, types $A$ and $D$]\label{prop:closed}
+In the setting of \eqref{eq:axes} with $h=0$ and a connected incidence structure, the minimum of
+$\sum_uS_u^2$ equals the number of axes of odd degree, plus $4$ if all degrees are even and $\prod_i(-a_ib_i)=-1$.
+\end{proposition}
+
+\begin{proof}
+$S_u\equiv d_u\pmod2$, which gives the first term as a lower bound. If all $d_u$ are even and all $S_u=0$, the number
+of incidences of value $-1$ is $\sum_ud_u/2=n$; a vertex with $a_ib_i=-1$ contributes exactly one such incidence and a
+vertex with $a_ib_i=1$ contributes $0$ or $2$, so $n\equiv\#\{i:a_ib_i=-1\}$, i.e.\ $\prod_i(-a_ib_i)=1$. Hence if the
+product is $-1$ some $S_u\ne0$ is even and the cost is at least $4$. For the upper bound, view the vertices as edges of
+a multigraph on the axes; add a new axis $z$ joined (by new edges of either type) to every odd axis and follow an Euler
+circuit starting at $z$ (or at any axis if there is no odd axis). Choose the signs along the circuit so that the two
+incidences used at each passage through an axis have opposite values; going around, the value is propagated through each
+edge $i$ by the factor $a_ib_i$ and through each passage by $-1$, so the only possible conflict is at the start, of
+size $2$. Removing the auxiliary edges leaves $\abs{S_u}=1$ at odd axes and $0$ elsewhere, except possibly the start:
+if the start is $z$ the defect disappears; if there are no odd axes it costs $4$ exactly when the product is $-1$.
+\end{proof}
+
+For the line graph $L(K)$ of a connected graph $K$ take $r_e=e_u+e_w$ for $e=uw$ (all $a_ib_i=1$). Since the number
+of uncut edges is $\tfrac12\abs{E(L(K))}+\tfrac14s^\top As$, \cref{prop:closed} gives the least number of uncut edges
+of $L(K)$ as
+\[
+\tfrac12\abs{E(L(K))}-\tfrac12\abs{E(K)}+\tfrac14\,\#\{\text{odd-degree vertices of }K\}
++\bigl[\,K\text{ is Eulerian and }\abs{E(K)}\text{ is odd}\,\bigr],
+\]
+a closed form consistent with the polynomial-time algorithm of \cite{Gur99} (e.g.\ $K=K_3$ or $K_{1,3}$ give the
+triangle and the value $1$).
+
+\begin{example}[the spectrum does not determine the minimum]\label{ex:cospectral}
+The two $4$-regular graphs on $12$ vertices obtained from each other by Godsil--McKay switching \cite{GM82} described
+in \texttt{test\_cospectral.py} have characteristic polynomial $x^3(x-4)(x-2)^3(x+2)^5$, so $\lmin=-2$ for both, but
+their least numbers of uncut edges are $8$ and $6$. The algorithm finds the root systems $A_7$ ($56$ roots) and $E_7$
+($126$ roots): the minimum is read from the integral geometry of the columns, not from the spectrum.
+\end{example}
+
+\section{Deletion distance, leaves, and the region $\lmin>-\lambda'$}\label{sec:fpt}
+
+\begin{theorem}\label{thm:fpt}
+Let $A$ be a signed adjacency matrix ($A_{ij}\in\{0,\pm1\}$), $h\in\Q^n$, and
+$k=\min\{\abs X: A[V\setminus X]+2I\succeq0\}$. The minimum of $E_{A,h}$ can be computed in time
+$(10^k+2^k)\,\mathrm{poly}(n,\langle h\rangle)$.
+\end{theorem}
+
+\begin{proof}
+By Vijayakumar's theorem \cite{Vij87} (see \cite[Sect.~3.2]{JP25} and \cite[Sect.~1]{Jia25}), every minimal signed
+graph with $\lmin<-2$, and indeed every minimal symmetric hollow integer matrix with an eigenvalue below $-2$, has
+order at most $10$. Given $U\subseteq V$ with $A[U]+2I\not\succeq0$, a minimal such induced subgraph $W\subseteq
+U$ is found greedily: examine the vertices of $U$ once each and delete a vertex whenever the remaining matrix still fails
+the test. If $v$ was kept, deleting it from the set $W_v$ current at that time gave a positive semidefinite matrix, and
+the final $W\setminus v\subseteq W_v\setminus v$ indexes a principal submatrix of it; so $W$ is minimal. Exact positive semidefiniteness tests take polynomial time. Every deletion set must meet $W$, so branching on
+the at most $10$ vertices of $W$ with depth $k$ finds a deletion set $X$, $\abs X\le k$, in $10^k$ leaves; iterate
+$k=0,1,2,\dots$. Then enumerate the $2^{\abs X}$ spins on $X$: fixing $s_X$ turns $E_{A,h}$ into
+$E_{A[V\setminus X],h'}+c$ with $h'_i=h_i+2\sum_{j\in X}A_{ij}s_j$, which \cref{thm:ADE} minimises.
+\end{proof}
+
+Since Vijayakumar's bound holds for all symmetric hollow integer matrices \cite[Sect.~1]{Jia25}, the same proof
+works verbatim for every symmetric integer $A$ with zero diagonal (after fixing $s_X$ the remaining matrix satisfies
+$A'+2I\succeq0$, so its entries lie in $\{0,\pm1,\pm2\}$ and \cref{thm:ADE} applies).
+
+\begin{corollary}\label{cor:lambdastar}
+Let $\lambda^*=\rho^{1/2}+\rho^{-1/2}\approx2.0198009$, where $\rho$ is the real root of $\rho^3=\rho+1$. For every
+graph $\Gamma$ (unsigned, $A\in\{0,1\}$) with $\lmin(A)>-\lambda^*$ and every $h\in\Q^n$, the minimum of $E_{A,h}$ is
+computable in polynomial time.
+\end{corollary}
+
+\begin{proof}
+Treat the connected components separately; each has $\lmin>-\lambda^*$ by interlacing. A component with $\lmin\ge-2$
+is handled by \cref{thm:ADE}, a component with fewer than $18$ vertices by enumeration. For a component on at least
+$18$ vertices with $\lmin\in(-\lambda^*,-2)$, Acharya and Jiang \cite[Cor.~1.7]{AJ24} give a leaf $v$ such that
+the component minus $v$ is the line graph of a bipartite graph, so it has $\lmin\ge-2$: the deletion distance is $1$ and
+\cref{thm:fpt} applies (we may simply try every vertex).
+\end{proof}
+
+Beyond $\lambda^*$ the deletion distance is no longer the right parameter. (This is a statement about the parameter
+$k$ of \cref{thm:fpt}, not about the complexity of the problem, which stays polynomial well beyond $\lambda^*$ by
+\cref{thm:lambdaprime}.)
+
+\begin{proposition}[unbounded deletion distance just below $-\lambda^*$]\label{prop:distance}
+For $m\ge1$ and $L\ge7$ let $\Gamma_{m,L}$ be the following graph: a clique on $c_1,\dots,c_m$; for every $i$ a path
+$c_i,v^i_1,\dots,v^i_L$; and at every $v^i_L$ a pendant vertex $x^i$ and a pendant path $y^i_1,y^i_2$ ($y^i_1$ adjacent
+to $v^i_L$). Then:
+\begin{enumerate}[label=(\alph*)]
+\item the deletion distance of $\Gamma_{m,L}$ to the class $A+2I\succeq0$ is exactly $m$;
+\item for every $T>\lambda^*$ there is $L_0(T)$, independent of $m$, such that $\lmin(\Gamma_{m,L})>-T$ for all
+$L\ge L_0(T)$ and all $m$;
+\item removing vertices of degree at most $1$ repeatedly from $\Gamma_{m,L}$ leaves $K_m$ if $m\ge3$ and nothing if
+$m\le2$.
+\end{enumerate}
+In particular, for every $\varepsilon>0$ the connected graphs with $-\lambda^*-\varepsilon<\lmin<-2$ have unbounded
+deletion distance, whereas those with $-\lambda^*<\lmin<-2$ on at least $18$ vertices have deletion distance $1$
+(proof of \cref{cor:lambdastar}).
+\end{proposition}
+
+\begin{proof}
+(a) The \emph{arm} $R_i$ induced on $\{v^i_1,\dots,v^i_L,x^i,y^i_1,y^i_2\}$ is the tree with one branch vertex $v^i_L$
+and legs of $1$, $2$ and $L-1\ge6$ vertices. It contains the tree $E_{10}$ with legs $1,2,6$ as an induced subgraph,
+and $E_{10}$ contains properly the connected tree with legs $1,2,5$ (the extended Dynkin diagram of $E_8$), whose largest
+eigenvalue is $2$; so the largest eigenvalue of $E_{10}$ exceeds $2$ (Perron--Frobenius) and, trees being bipartite,
+$\lmin(E_{10})<-2$. The $m$ arms are pairwise disjoint, and a deletion set must meet each of them, so the deletion
+distance is at least $m$. Conversely $\Gamma_{m,L}-\{x^1,\dots,x^m\}$ is the line graph of the tree obtained from the
+star $K_{1,m}$ by replacing every edge by a path with $L+3$ edges, and line graphs have $\lmin\ge-2$.
+
+(b) Fix $T>\lambda^*$ and write $r=r(T)$, $t=1/r$, so that $T=t+1/t$ and $t>1$ (\cref{def:gadget}). We eliminate the
+vertices of an arm in $TI+A$ in the order $x,y_2,y_1,v_L,v_{L-1},\dots,v_1$. The pivots at $x$ and $y_2$ are $T$, the
+pivot at $y_1$ is $T-1/T>0$, and the pivot at $v_L$ is $T-\phi_0$ with
+\[
+\phi_0=\frac1T+\frac{1}{T-1/T}=\frac{t}{t^2+1}+\frac{t(t^2+1)}{t^4+t^2+1}.
+\]
+With $\varrho=t^2$ a direct computation gives
+\[
+(\varrho+1)(\varrho^2+\varrho+1)\,(t-\phi_0)=t\,(\varrho^3-\varrho-1).
+\]
+The function $t\mapsto t+1/t$ is increasing on $t>1$ and $x^3-x-1$ is negative on $[1,\rho)$ and positive on
+$(\rho,\infty)$, where $\rho^3=\rho+1$; since $\lambda^*=\rho^{1/2}+\rho^{-1/2}$, the hypothesis $T>\lambda^*$ means
+$\varrho>\rho$, hence $\phi_0<t$ and the pivot at $v_L$ is $T-\phi_0>T-t=r>0$. Put $x_1=1/(T-\phi_0)\in(0,t)$ and
+$x_{j+1}=\psi(x_j)$ with $\psi(x)=1/(T-x)$; then the pivot at $v_{L-j}$ is $T-x_j$ ($1\le j\le L-1$), and $x_L$ is the
+entry of $(TI+A_{R_i})^{-1}$ at $(v_1,v_1)$. On $[0,t)$ the map $\psi$ is increasing with values in $(0,t)$, and
+$\psi(x)-x=(x-r)(x-t)/(T-x)$ is positive on $[0,r)$ and negative on $(r,t)$. Hence all $x_j$ lie in $(0,t)$, all pivots
+$T-x_j$ exceed $T-t=r>0$, so $TI+A_{R_i}\succ0$, and $(x_j)$ is monotone and converges to the fixed point $r$.
+As $r<1<T-1$ there is $L_0(T)$ with $x_L<T-1$ for $L\ge L_0(T)$; the sequence $(x_j)$ depends only on $T$.
+The Schur complement of the $m$ arms in $TI+A_{\Gamma_{m,L}}$ is $TI+(J-I)-x_LI$ on the clique, with eigenvalues
+$T-1-x_L>0$ and $T-1-x_L+m>0$. So $TI+A_{\Gamma_{m,L}}\succ0$.
+
+(c) The arms are trees attached to the clique by one edge each, so they are removed entirely; a clique on $m\ge3$
+vertices has minimum degree at least $2$, and $K_1$, $K_2$ are removed.
+
+For the last assertion take $T=\lambda^*+\varepsilon$ in (b); $\lmin(\Gamma_{m,L})\le\lmin(E_{10})<-2$ by interlacing.
+\end{proof}
+
+Numerically $\lmin(\Gamma_{1,40})=-2.0198003$ and $\lmin(\Gamma_{m,40})=-2.0198015$ for $2\le m\le8$, on either side of
+$-\lambda^*=-2.0198009$ (\texttt{tests/test\_distance.py}, which also checks (a) by brute force for $m\le3$).
+What survives beyond $\lambda^*$ is a leaf.
+
+\begin{lemma}[folding a pendant vertex]\label{lem:fold}
+Let $A$ be a symmetric integer matrix with zero diagonal and $v$ an index whose row has exactly one non-zero entry
+$w=A_{uv}$ (for a graph or a signed graph: $v$ is a vertex of degree $1$ with neighbour $u$, and $w=\pm1$ is the sign
+of the edge). Let $A'$ be $A$ with the row and column of $v$ removed. Then
+$\min_sE_{A,h}(s)=\min_{s'}E_{A',h'}(s')+c$, where $h'$ agrees with $h$ except
+$h'_u=h_u-\operatorname{sign}(w)\max(-2\abs w,\min(2\abs w,h_v))$, and $c=-\tfrac12(\abs{h_v+2w}+\abs{h_v-2w})$. An
+optimal $s$ is obtained from an optimal $s'$ by $s_v=-\operatorname{sign}(2ws'_u+h_v)$ (either sign if this is $0$).
+\end{lemma}
+
+\begin{proof}
+The terms of $E_{A,h}$ containing $s_v$ are $2ws_us_v+h_vs_v$, with minimum $\phi(s_u)=-\abs{2ws_u+h_v}$ over $s_v$. A
+function on $\{\pm1\}$ is affine: $\phi(s_u)=c+\beta s_u$ with $c=\tfrac12(\phi(1)+\phi(-1))$ and
+$\beta=\tfrac12(\abs{h_v-2w}-\abs{h_v+2w})=-\operatorname{sign}(w)\max(-2\abs w,\min(2\abs w,h_v))$.
+\end{proof}
+
+For an ordinary graph $w=1$, $h'_u=h_u-\max(-2,\min(2,h_v))$ and $c=-\tfrac12(\abs{h_v+2}+\abs{h_v-2})$.
+Folding combines with \cref{thm:fpt}: only the $2$-core has to be close to the class $A+2I\succeq0$. Recall that the
+\emph{$2$-core} of a graph is its largest induced subgraph of minimum degree at least $2$ (possibly empty); it is what
+remains when vertices of degree at most $1$ are removed repeatedly, in any order.
+
+\begin{theorem}\label{thm:fptcore}
+Let $A$ be a signed adjacency matrix, $h\in\Q^n$, let $C_1,\dots,C_q$ be the connected components of the $2$-core of
+the underlying graph, $k_i$ the deletion distance of $A[C_i]$ to the class $A'+2I\succeq0$, and
+$k^*=\max_ik_i$ ($k^*=0$ if the $2$-core is empty). The minimum of $E_{A,h}$, and a minimiser, can be computed in time
+$(10^{k^*}+2^{k^*})\,\mathrm{poly}(n,\langle h\rangle)$, without knowing $k^*$. Moreover $k^*\le k$, the deletion
+distance of $A$, and $k-k^*$ is unbounded: $k=m$ and $k^*=0$ for the graphs $\Gamma_{m,L}$ of \cref{prop:distance}.
+\end{theorem}
+
+\begin{proof}
+Remove vertices of degree at most $1$ one at a time until none is left: a vertex $v$ of degree $0$ contributes the
+constant $-\abs{h_v}$ (and $s_v=-\operatorname{sign}h_v$), a vertex of degree $1$ is folded by \cref{lem:fold}. What
+remains is the $2$-core $K$ with a new field $h'$, and $\min E_{A,h}=c+\min E_{A[K],h'}$ for an explicit constant $c$.
+\emph{Bit length.} We claim that at every moment the current field at a vertex $z$ is $h_z$ plus a sum of terms $\pm h_x$
+and $\pm2$, where $x$ runs over distinct vertices already folded and there is at most one term $\pm2$ per folded vertex.
+Indeed, when $v$ is folded into $u$ the quantity added to the field at $u$ is, up to sign, the current field at $v$ or
+the number $2$; a vertex is folded once, into one neighbour, so the sets of vertices contributing to different summands
+are disjoint. Hence $\langle h'\rangle$ is polynomial in $n$ and $\langle h\rangle$.
+\emph{Components.} Distinct components of $K$ are not adjacent, so
+$\min E_{A[K],h'}=\sum_i\min E_{A[C_i],h'|_{C_i}}$, and each term is computed by \cref{thm:fpt} in time
+$(10^{k_i}+2^{k_i})\,\mathrm{poly}$; the sum of these is at most $q\,(10^{k^*}+2^{k^*})\,\mathrm{poly}$. A minimiser of
+$E_{A,h}$ is recovered by undoing the foldings in reverse order (\cref{lem:fold}).
+\emph{Comparison.} If $A[V\setminus X]+2I\succeq0$ then its principal submatrix $A[C_i\setminus X]+2I$ is positive
+semidefinite, so $k_i\le\abs{X\cap C_i}\le k$. The last assertion is \cref{prop:distance}(a),(c).
+\end{proof}
+
+As after \cref{thm:fpt}, the proof works verbatim for every symmetric integer $A$ with zero diagonal (a ``vertex of
+degree at most $1$'' being an index with at most one non-zero entry in its row; the terms $\pm2$ of the bit-length
+argument become $\pm2\abs w$). On a component $C_i$ one may of course also enumerate the $2^{\abs{C_i}}$ colourings
+when this is cheaper; this is what the next theorem uses.
+
+\begin{theorem}\label{thm:lambdaprime}
+Let $\lambda'=\gamma+\gamma^{-1}\approx2.0212354$, where $\gamma$ is the positive root of $x^4+x^3-x^2-2$
+\cite[Prop.~8.3]{AJ24}, and fix $\lambda<\lambda'$. For every graph $\Gamma$ (unsigned) with $\lmin(A)\ge-\lambda$ and
+every $h\in\Q^n$, the minimum of $E_{A,h}$ is computable in time $2^{N(\lambda)}\mathrm{poly}(n,\langle h\rangle)$, where
+$N(\lambda)$ depends only on $\lambda$.
+\end{theorem}
+
+\begin{proof}
+\emph{Algorithm.} Apply \cref{lem:fold} (and delete isolated vertices $v$, which contribute $-\abs{h_v}$) until every
+remaining vertex has degree at least $2$. Every field produced is an original $h_w$ plus a sum of terms $\pm h_x$ and
+$\pm2$, at most $n$ of them, so the bit length stays polynomial. Let $C_1,\dots,C_m$ be the connected components of
+the remaining graph. If $A_{C_i}+2I\succeq0$, minimise on $C_i$ by \cref{thm:ADE}; otherwise enumerate the
+$2^{\abs{C_i}}$ colourings of $C_i$. The algorithm needs neither $\lambda$ nor $N(\lambda)$, and it is correct on
+every graph.
+
+\emph{Running time.} Let $C=C_i$ be enumerated. It is a connected induced subgraph of $\Gamma$ with minimum degree at
+least $2$, and $\lmin(C)\in[-\lambda,-2)$ by interlacing. Choose $\tilde\lambda\in(\max(\lambda,\lambda^*),\lambda')$.
+The proof of \cite[Thm.~8.1]{AJ24} is carried out for every element of $(\lambda^*,\lambda')$ (see the sentence
+preceding that proof, which starts with ``Pick an arbitrary $\lambda\in(\lambda^*,\lambda')$'', and the first sentence
+of Section~9 there): there is $N=N(\tilde\lambda)$ such that every connected graph on
+more than $N$ vertices with $\lmin\in(-\tilde\lambda,-2)$ is an augmented path extension in the sense of
+\cite[Def.~1.2]{AJ24}. Such a graph ends in a vertex carrying a pendant vertex and a pendant path with two vertices, so it
+has a vertex of degree $1$. Hence $\abs C\le N$.
+\end{proof}
+
+\begin{remark}\label{rem:lambdaprime}
+(a) For $\lmin>-\lambda^*$ the same argument with \cite[Cor.~1.7]{AJ24} gives $N=17$, a second proof of
+\cref{cor:lambdastar} which does not use the line-graph structure of $\Gamma-v$.
+(b) The number $N(\lambda)$ comes from the Ramsey-type lemma behind \cite[Thm.~1.5]{AJ24}; it is not explicit, and it tends
+to infinity as $\lambda\uparrow\lambda'$ because of the graphs in (c); we do not know whether the size of the enumerated
+components stays bounded. So \cref{thm:lambdaprime} is a polynomial algorithm on $\{\lmin\ge-\lambda\}$
+for each $\lambda<\lambda'$, not on $\{\lmin>-\lambda'\}$. \cite[Thm.~8.1]{AJ24} rests on two computer-assisted
+propositions (2.11 and 8.4 there); we recomputed both (\texttt{tests/aj\_props/}).
+(c) \cite[Thm.~8.1]{AJ24} fails at $\lambda'$: the triangle with a pendant vertex and a long pendant path at the same
+vertex has $\lmin\to-\lambda'$ from above and is not an augmented path extension. It still has leaves, and the folding
+argument is not sharp at $\lambda'$; see \cref{rem:beyond}.
+(d) No analogue of \cite{AJ24} for signed graphs is known to us, so for signed graphs the polynomial region we can
+certify is $\{\lmin\ge-2\}=\{\lmin>-\tau_0\}$ (\cref{prop:gap}), plus FPT in the deletion distance of the $2$-core
+(\cref{thm:fptcore}).
+\end{remark}
+
+\section{Hardness above $-T_\infty$}\label{sec:hard}
+
+\begin{definition}\label{def:gadget}
+A \emph{gadget} is a connected signed graph $B$ with three distinct \emph{ports} $p_1,p_2,p_3$ (we write $P$ and
+$D_P$ for the diagonal $0/1$ matrix of the ports). Its \emph{port table} is
+$c_B(x)=\min\{\fr_B(s): s_{p_j}=x_j\}$ for $x\in\{\pm1\}^3$. The gadget is \emph{rigid} if
+$\operatorname{argmin}c_B=\{x^*,-x^*\}$ for one pattern $x^*$; then $c_0=\min c_B$ and $c_B(x)\ge c_0+1$ for
+$x\notin\{\pm x^*\}$.
+For $T>2$ put $r(T)=\tfrac12(T-\sqrt{T^2-4})\in(0,1)$ and $g_B(T)=\lmin(A_B-r(T)D_P)+T$. Since $r$ decreases,
+$g_B$ is continuous and strictly increasing; the \emph{threshold} of $B$ is $T_B=\inf\{T>2: g_B(T)>0\}$.
+\end{definition}
+
+The number $r(T)$ is the Green function $[(TI+A)^{-1}]_{00}$ at the end of an infinite ray; $T_B$ is the bottom of the
+spectrum of $-A$ for $B$ with an infinite ray glued at each port.
+
+\begin{lemma}\label{lem:path}
+Let $T>2$, $d_0=1$, $d_1=T$, $d_j=Td_{j-1}-d_{j-2}$ (so $d_j=\det(TI+A_{P_j})>0$ for the path $P_j$ on $j$
+vertices). For a path with $L\ge2$ edges between $p$ and $q$ (any signs), the Schur complement of its $L-1$
+interior vertices in $TI+A$ subtracts from the $(p,q)$ block a matrix
+$\begin{psmallmatrix}\alpha&\beta\\\beta&\alpha\end{psmallmatrix}$ with $\alpha=d_{L-2}/d_{L-1}$,
+$\abs\beta=1/d_{L-1}$. It is $\preceq b_L I$ with $b_L=(d_{L-2}+1)/d_{L-1}$, and
+$b_L-r(T)=\dfrac{(1-r^2)r^{L-1}}{1+r^L}\to0$. Moreover $d_{j-1}/d_j<r(T)$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+The inverse of the tridiagonal matrix $TI+A_{P_{L-1}}$ has corner entries $d_{L-2}/d_{L-1}$ and off-corner entry
+$\pm1/d_{L-1}$ (cofactors of a tridiagonal matrix, up to sign). The eigenvalues of the
+$2\times2$ matrix are $\alpha\pm\beta\le\alpha+\abs\beta=b_L$. With $\rho=1/r$, $d_j=(\rho^{j+1}-\rho^{-j-1})/(\rho-\rho^{-1})$,
+which gives the formula for $b_L-r$. Finally $d_{j-1}/d_j=1/(T-d_{j-2}/d_{j-1})$ increases from $0$ to the fixed
+point $r$ of $x\mapsto1/(T-x)$.
+\end{proof}
+
+\begin{theorem}\label{thm:hard}
+Let $B$ be a rigid gadget and $T>T_B$. There is $L_0$ such that for every cubic graph $G$ on $n$ vertices the following
+graph $H=H(G)$ satisfies
+\[
+\lmin(A_H)>-T,\qquad \Delta(H)\le\Delta^*(B):=\max_v\bigl(\deg_Bv+[v\in P]\bigr),\qquad
+\min\fr_H=n\,c_0+c(G),
+\]
+where $c(G)$ is the least number of uncut edges of $G$: replace every vertex $u$ of $G$ by a copy $B_u$, give the three
+edges at $u$ distinct ports of $B_u$, and replace every edge $uv$, attached to the ports $p$ of $B_u$ and $q$ of $B_v$,
+by a positive path from $p$ to $q$ of length $L_0$ or $L_0+1$, odd iff $x^*_p=x^*_q$. A colouring of $H$ can be
+turned in polynomial time into a cut of $G$ with at most $\fr_H(s)-nc_0$ uncut edges. Hence the minimum frustration
+problem for signed graphs like $B$ (Max-Cut if $B$ is unsigned) is NP-hard and APX-hard on graphs with $\lmin>-T$ and
+maximum degree $\Delta^*(B)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Cost.} After optimising its interior, a positive path of length $L$ between ends coloured $y,y'$ costs
+$[y=y']$ if $L$ is odd and $[y\ne y']$ if $L$ is even. If all gadgets have port patterns $\sigma_ux^*$
+($\sigma_u=\pm1$), the path of $uv$ costs $[\sigma_ux^*_p=\sigma_vx^*_q]$ for odd length ($x^*_p=x^*_q$) and
+$[\sigma_ux^*_p\ne\sigma_vx^*_q]$ for even length ($x^*_p=-x^*_q$), i.e.\ $[\sigma_u=\sigma_v]$ in both cases. So a cut
+$\sigma$ of $G$ yields a colouring of cost $nc_0+c_G(\sigma)$. Conversely, take any colouring of $H$. If a gadget shows
+a mixed pattern $x\notin\{\pm x^*\}$, then $x$ differs from one of $\pm x^*$ in exactly one port (the two Hamming
+distances are positive and sum to $3$); recolour the gadget by an optimal colouring with that pattern. The gadget
+cost drops by at least $1$ and the only other change is the colour of one end of one path, which changes its cost by
+at most $1$ (keep the path interior). Repeating, all gadgets become $\pm x^*$ without increasing the cost; the resulting
+$\sigma$ has $c_G(\sigma)\le\fr_H(s)-nc_0$.
+
+\emph{Spectrum.} Since $g_B(T)>0$, $\delta:=\lmin(TI+A_B-r(T)D_P)>0$. Choose $L_0$ with
+$\max(b_{L_0},b_{L_0+1})-r(T)<\delta$ (\cref{lem:path}). The interiors of the paths are positive definite blocks of
+$TI+A_H$ (paths have $\lmin>-2$). Their Schur complement is the block-diagonal matrix $\bigoplus_u(TI+A_{B_u})$ minus
+one matrix of \cref{lem:path} per path, placed on its two ports; since every port belongs to exactly one path, it is
+$\succeq\bigoplus_u(TI+A_{B_u}-b\,D_P)\succeq(\delta-(b-r))I\succ0$ with $b=\max(b_{L_0},b_{L_0+1})$. Hence
+$TI+A_H\succ0$.
+
+\emph{Hardness.} Max-Cut (minimum uncut edges) is NP-hard on cubic graphs, and Max-Cut is APX-hard there
+\cite{AK00}. The map $G\mapsto H$ is polynomial. For APX-hardness: the maximum cut of $H$ equals
+$K_G+\mc(G)$ with $K_G=\abs{E(H)}-nc_0-\abs{E(G)}=O(n)$, while $\mc(G)\ge\abs{E(G)}/2=3n/4$; with the back map above
+this is an L-reduction.
+\end{proof}
+
+\begin{lemma}[relays]\label{lem:relay}
+Let $B_0$ be the \emph{five-clique gadget}: $K_5$ on $\{0,\dots,4\}$ and a vertex $5$ joined to the ports $0,1,2$.
+Let $B_k$ be obtained by attaching $k$ consecutive copies of $K_6$, the $j$-th having inputs
+$a_1,a_2,a_3$ and outputs $b_1,b_2,b_3$, joining the current three wires (initially the ports of $B_0$) to the inputs
+by a matching, and declaring the outputs of the last copy to be the ports. Then $B_k$ is rigid with $x^*=(1,1,1)$ and
+$c_0=4+6k$, and $\Delta^*(B_k)=6$.
+\end{lemma}
+
+\begin{proof}
+For $B_0$: any colouring leaves at least $4$ edges of $K_5$ uncut, with equality iff the split is $2+3$. If the ports
+are equal, put $3,4$ and the satellite $5$ on the other side: cost $4$. If the ports are mixed, the satellite leaves
+at least one of its three edges uncut, so the cost is $\ge5$. Every colouring of $K_6$ leaves $\ge6$ edges uncut,
+with equality iff it is split $3+3$. In $B_k$ the cost is thus at least $4+6k$, with equality iff the core is optimal
+(ports of $B_0$ equal, say to $X$), every relay is split $3+3$ and every matching edge is cut. Then the inputs of the
+first relay are all $-X$, so the $3+3$ split is inputs versus outputs and the outputs are all $X$; by induction the
+ports of $B_k$ are all equal. Equal ports achieve $4+6k$. Degrees: relay vertices $5+1$, ports $5+1$ (one path), core
+ports $4+1+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:numbers}
+\begin{enumerate}[label=(\alph*)]
+\item $T_{B_0}=T_*=2.0982327\ldots$, the root in $(2.09823273,2.09823274)$ of $2T^5-36T^3+35T^2+42T+9$. With
+$T=2.098233$ and $L_0=45$ the block certificate of \cref{thm:hard} holds; so Max-Cut is NP-hard and APX-hard on graphs
+of maximum degree $6$ with $\lmin>-2.098233$.
+\item With the gadget $B_7$ ($48$ vertices), $T=2.0852$ and paths of length $61$ the block certificate holds; so
+Max-Cut is NP-hard and APX-hard on graphs of maximum degree $6$ with $\lmin>-2.0852$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (a), by symmetry of $B_0$ under the permutations of the ports the minimum of the quadratic form
+$TI+A_{B_0}-r D_P$ on the three directions constant on the groups (ports, the two other clique vertices, satellite) is
+governed by
+$\begin{psmallmatrix}T+2-r&\sqrt6&\sqrt3\\\sqrt6&T+1&0\\\sqrt3&0&T\end{psmallmatrix}$, and the other eigenvalues are
+$T-1-r$ and $T-1$, which are positive for $T>2$. Positivity of the $3\times3$ matrix reduces to
+$a(T):=T+2-6/(T+1)-3/T>r(T)$; for $0<a<1$ this is equivalent to $Ta-a^2-1>0$, whose numerator is
+$-(2T^5-36T^3+35T^2+42T+9)$; the bracketing is checked in rational arithmetic. In both (a) and (b) we verified that
+$TI+A_B-b_{L_0}D_P$ is positive definite by an exact $LDL^\top$ decomposition over $\Q$ (\texttt{test\_gadgets.py});
+only odd lengths are needed since $x^*=(1,1,1)$.
+\end{proof}
+
+\begin{theorem}[the ladder limit]\label{thm:ladder}
+Let $a(T)=T+2-\frac6{T+1}-\frac3T$, $\sigma=T+2$, $\varphi(x)=\bigl(\sigma-\frac{9}{\sigma-x}\bigr)^{-1}$, and
+$\alpha_0=r(T)$, $\alpha_k=\varphi(\alpha_{k-1})$. For $T>2$ and $k\ge0$,
+\[
+g_{B_k}(T)>0\iff a(T)>\alpha_k(T).
+\]
+The sequence $\alpha_k(T)$ decreases to the root $g(T)\in(0,1)$ of $g\,(\sigma-9/(\sigma-g))=1$, and $T_{B_k}$ decreases
+strictly to $T_\infty$, the unique solution in $(2,\infty)$ of $a(T)=g(T)$, which is the root in
+$(2.0851684,2.0851685)$ of $4T^4+11T^3-26T^2-27T-6$. Consequently, for every $T>T_\infty$, Max-Cut is NP-hard and
+APX-hard on graphs of maximum degree $6$ with $\lmin>-T$.
+\end{theorem}
+
+\begin{proof}
+\emph{Decomposition.} Partition the vertices of $B_k$ into the cells $Q=\{0,1,2\}$, $Z=\{3,4\}$, $\{5\}$ and the
+input and output triples $a^j,b^j$ of the relays ($1\le j\le k$). Between two cells the adjacency block is $J$, $0$ or
+(for the matchings $Q$--$a^1$ and $b^j$--$a^{j+1}$) $I$; inside a cell it is $J-I$; and $D_P$ is the identity of
+$b^k$ (of $Q$ if $k=0$). Hence $M=TI+A_{B_k}-rD_P$ preserves the space of vectors constant on every cell and the space
+of vectors with zero sum on every cell. On the second space $J$ acts as $0$, so $M$ is the direct sum of blocks
+$\begin{psmallmatrix}T-1&1\\1&T-1\end{psmallmatrix}$ for the matched pairs (eigenvalues $T-2$, $T$), of $T-1$ on
+$Z$ and of $T-1-r$ on the port cell; all are positive for $T>2$. In the orthonormal basis of normalised cell
+indicators the first space carries a weighted tree: diagonal $\sigma$ at $Q$, $a^j$, $b^j$ (minus $r$ at the port
+cell), $T+1$ at $Z$, $T$ at $\{5\}$; off-diagonal $\sqrt6$ for $Q$--$Z$, $\sqrt3$ for $Q$--$\{5\}$, $3$ for
+$a^j$--$b^j$, $1$ for the matchings. Eliminate $b^k,a^k,\dots,b^1,a^1$ in this order: if $x\in[0,1)$ is subtracted
+at $b^j$, the pivots are $\sigma-x>3$ and $\sigma-9/(\sigma-x)>T-1>0$, and $\varphi(x)\in(0,1)$ is subtracted at the
+next cell. Starting from $x=r$, the cell $Q$ receives $\alpha_k$; eliminating $Z$ and $\{5\}$ (pivots $T+1$, $T$)
+leaves the last pivot $a(T)-\alpha_k(T)$. So $M\succ0$ iff $a>\alpha_k$.
+
+\emph{Dynamics.} $\varphi$ is increasing on $[0,1]$, and $\varphi(x)-x=q(x)/(\sigma(\sigma-x)-9)$ with
+$q(x)=\sigma x^2-(\sigma^2-8)x+\sigma$ and a positive denominator. The roots of $q$ have product $1$ and are real and
+distinct iff $(\sigma-4)(\sigma+2)>0$, i.e.\ $T>2$; so there is one fixed point $g\in(0,1)$, and $q<0$ on $(g,1/g)$.
+Since $r^2=Tr-1$, $q(r)=-2(T-2)r<0$, so $g<r<1/g$ and $\alpha_k\downarrow g$.
+
+\emph{Monotonicity in $T$.} $a$ is increasing; $r$ is decreasing, and $\varphi$ is decreasing in $\sigma$ and increasing
+in $x$, so every $\alpha_k$ is decreasing in $T$; $g$ is decreasing because $g+1/g=\sigma-8/\sigma$. As $T\downarrow2$,
+$a\to\tfrac12$ while $\alpha_k\to1$ and $g\to1$; as $T\to\infty$, $a\to\infty$. Hence $a-\alpha_k$ and $a-g$ are
+strictly increasing with unique zeros $T_{B_k}$ and $T_\infty$, and $g_{B_k}(T)>0$ iff $T>T_{B_k}$, in agreement with
+\cref{def:gadget}. From $\alpha_{k+1}<\alpha_k$ we get $T_{B_{k+1}}<T_{B_k}$, from $\alpha_k>g$ we get
+$T_{B_k}>T_\infty$, and for $T>T_\infty$ we have $a(T)>g(T)=\lim_k\alpha_k(T)$, so $T_{B_k}<T$ for large $k$.
+Finally $a=g$ with $a\in(0,1)$ means $q(a(T))=0$, and $q(a(T))=-3(4T^4+11T^3-26T^2-27T-6)/(T^2(T+1)^2)$. The quartic has exactly one positive root by Descartes'
+rule of signs, so this root is $T_\infty$; the bracket is checked in rational arithmetic (\texttt{test\_extension.py}).
+
+\emph{Hardness.} For $T>T_\infty$ pick $k$ with $T_{B_k}<T$ and apply \cref{thm:hard} to the rigid gadget $B_k$
+(\cref{lem:relay}).
+\end{proof}
+
+\begin{remark}\label{rem:limit}
+The convergence is geometric: $T_{B_k}=2.0900973$, $2.0870875$, $2.0859177$, $2.0854601$, $\dots$, $2.0851686$ for
+$k=1,\dots,12$, with ratio tending to $\varphi'(g)\approx0.387$. \Cref{cor:numbers}(b) is the instance $k=7$ with an
+explicit path length.
+\end{remark}
+
+\begin{remark}[sharpness of the certificate for $B_0$]
+For the source $K_{3,3}$ and every odd $L$, $\lmin(A_H)<-T_*$ (alternate the signs of the ports on the two sides; the
+correction of \cref{lem:path} then attains $b_L>r$). So $T_*$ is the exact limit of the five-clique construction with
+paths, and the improvement in (b) really comes from the relays.
+\end{remark}
+
+\begin{remark}[weights]
+With real weights the question is void: for a cubic $G$ the matrix $\tfrac23A_G$ satisfies $\tfrac23A_G+2I\succeq0$,
+and weighted Max-Cut with all weights $\tfrac23$ is Max-Cut. Integrality of the weights is what \cref{thm:ADE} uses.
+With integer weights, $A+2I\succeq0$ forces weights in $\{0,\pm1,\pm2\}$ and \cref{thm:ADE} applies.
+\end{remark}
+
+\section{A barrier for gadget reductions}\label{sec:barrier}
+
+The next lemma is the combinatorial heart of Theorem E. It concerns ``gadgets at $T=2$'': by
+\cref{lem:lattice}, if $A_B+2I-D_P\succeq0$ then the Gram vectors can be chosen as $\pm e_u$ for ports and
+$\pm e_u\pm e_w$ ($u\ne w$) for the other vertices of the component of the ports (all in $\Z^k$), the remaining
+vertices lying in an orthogonal root lattice.
+
+\begin{lemma}[alternating paths]\label{lem:alt}
+Let $v_1,\dots,v_m\in\Z^k$, where $v_i=\pm e_{u_i}$ for $i\in P$ (ports) and $v_i=\pm e_{u_i}\pm e_{w_i}$, $u_i\ne w_i$,
+otherwise. Let $Q(s)=\norm{\sum_is_iv_i}^2$. For every $s$ and every port $p$ there is $s'$ with $Q(s')\le Q(s)$ that
+differs from $s$ on $p$, on at most one other port, and on some non-ports.
+\end{lemma}
+
+\begin{proof}
+Use the incidence language of \cref{sec:ADE}: each port has one incidence, each other vertex two; $S_u$ is the sum of
+the incidence values at axis $u$ and $Q=\sum S_u^2$. At every axis pair the incidences of value $+1$ with those of
+value $-1$ as far as possible; the unpaired incidences at $u$ all have the sign of $S_u$ and there are $\abs{S_u}$ of
+them. Consider the graph on incidences whose edges are the pairs and the links joining the two incidences of each
+non-port. Its maximum degree is $2$, and the incidence of a port has degree at most $1$, so the component of the
+incidence of $p$ is a path starting there. Flip $s_i$ for every vertex $i$ having an incidence on this path; for a
+non-port both incidences are on the path. At each pair on the path a $+1$ and a $-1$ are exchanged, which does not
+change $S_u$. The other end of the path is either the incidence of another port (paired, no change) or an unpaired
+incidence at some axis $z$, whose flip changes $S_z$ by $-2\operatorname{sign}S_z$, so $\abs{S_z}\ge1$ does not
+increase ($\abs{\abs{S_z}-2}\le\abs{S_z}$). The same holds if the path is the single unpaired incidence of $p$.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+If $A_B+2I-D_P\succeq0$, then $B$ is not rigid. Consequently every rigid gadget has $T_B>2$.
+\end{proposition}
+
+\begin{proof}
+Let $v_i$ be a Gram representation of $G=A_B+2I-D_P$ (diagonal $1$ on ports, $2$ elsewhere). By
+\cref{lem:lattice} the ports are $\pm e_u$ in the summand $\Z^k$, every other vector lies in $\Z^k$ (of the form
+$\pm e_u\pm e_w$) or in the orthogonal summand $\Lambda'$, and since $B$ is connected (vectors in different summands
+are orthogonal, i.e.\ non-adjacent) all vectors lie in $\Z^k$ and have the form of \cref{lem:alt}. For the signed graph $B$,
+$\fr_B(s)=\tfrac12\abs E+\tfrac14 s^\top A_Bs=\text{const}+\tfrac14Q(s)$. Let $s$ be optimal with ports $x^*$. By
+\cref{lem:alt} applied to the port $p_1$ there is a colouring with ports differing from $x^*$ in one or two positions and
+no larger cost, i.e.\ a pattern $\notin\{\pm x^*\}$ achieving the minimum, contradicting rigidity. Finally
+$g_B(2)=\lmin(A_B-D_P)+2$, and $g_B(2)\ge0$ would mean $A_B+2I-D_P\succeq0$.
+\end{proof}
+
+\begin{proposition}[the gap below $-2$]\label{prop:gap}
+The set $\{\lmin(\Sigma):\Sigma\text{ a signed graph with }\lmin(\Sigma)<-2\}$ has a largest element, which we write
+$-\tau_0$. Thus $\tau_0>2$, every signed graph with $\lmin>-\tau_0$ has $\lmin\ge-2$, and
+\[
+2<\tau_0\le-\lmin(E_{10})=2.0065936\ldots,
+\]
+where $E_{10}$ is the tree with one branch vertex and legs of $1$, $2$ and $6$ vertices.
+\end{proposition}
+
+\begin{proof}
+By Vijayakumar's theorem \cite{Vij87} (see the proof of \cref{thm:fpt}) every signed graph $\Sigma$ with
+$\lmin(\Sigma)<-2$ has an induced subgraph $\Sigma'$ on at most $10$ vertices with $\lmin(\Sigma')<-2$, and
+$\lmin(\Sigma)\le\lmin(\Sigma')$ by interlacing. So the supremum of the set is the maximum of $\lmin$ over the
+finitely many signed graphs on at most $10$ vertices with $\lmin<-2$. The tree $E_{10}$ is one of them: an exact
+computation of the inertia of $A_{E_{10}}+tI$ at two rational points gives
+$-2.0065937<\lmin(E_{10})<-2.0065935$ (\texttt{tests/test\_gap.py}).
+\end{proof}
+
+The existence of $\tau_0$ is an immediate consequence of the finiteness theorem of Vijayakumar, and we claim no
+novelty for it; what is new is its use in \cref{thm:barrier}. We did not determine $\tau_0$. No signed graph on at most $6$ vertices has $\lmin\in(\lmin(E_{10}),-2)$ (exhaustive;
+the largest value below $-2$ there is $-2.0743133$), and a random search on $7$ to $10$ vertices found none either
+(\texttt{tests/test\_gap.py}); neither is a proof that $\tau_0=-\lmin(E_{10})$. By \cref{prop:gap} the classes
+$\{\lmin>-\tau_0\}$ and $\{\lmin\ge-2\}$ of signed graphs coincide, so \cref{thm:ADE} is a polynomial algorithm on
+signed graphs with $\lmin>-\tau_0$.
+
+\begin{theorem}\label{thm:barrier}
+Every rigid gadget has $T_B\ge\tau_0$, where $\tau_0>2$ is the constant of \cref{prop:gap}.
+Every rigid unsigned gadget has $T_B\ge\lambda'$, where $\lambda'\approx2.02124$ is the constant of
+\cref{thm:lambdaprime}.
+\end{theorem}
+
+\begin{proof}
+For a gadget $B$ let $B_\ell$ be $B$ with a path of $\ell$ new vertices (and positive edges) hanging at each port.
+We use two facts. (i) \emph{If $T>T_B$ then $\lmin(B_\ell)>-T$ for every $\ell$.} Indeed $g_B(T)>0$, i.e.\
+$TI+A_B-r(T)D_P\succ0$; the three hanging paths are positive definite blocks of $TI+A_{B_\ell}$, and by
+\cref{lem:path} their Schur complement is $TI+A_B-\tfrac{d_{\ell-1}}{d_\ell}D_P\succeq TI+A_B-r(T)D_P\succ0$,
+because the entry of $(TI+A_{P_\ell})^{-1}$ at an end of the path $P_\ell$ is $d_{\ell-1}/d_\ell<r(T)$.
+(ii) \emph{If $\lmin(B_\ell)\ge-2$ for infinitely many $\ell$, then $B$ is not rigid.} Indeed, taking the Schur
+complement of the paths in $2I+A_{B_\ell}\succeq0$ (the paths are positive definite at $T=2$, with end entry
+$\ell/(\ell+1)$) gives $A_B+2I-\tfrac{\ell}{\ell+1}D_P\succeq0$ for infinitely many $\ell$, hence
+$A_B+2I-D_P\succeq0$, and \cref{prop:two} applies.
+
+\emph{Signed gadgets.} Let $B$ be rigid and suppose $T_B<\tau_0$. Fix $T\in(T_B,\tau_0)$. By (i),
+$\lmin(B_\ell)>-T>-\tau_0$ for every $\ell$, so $\lmin(B_\ell)\ge-2$ for every $\ell$ by \cref{prop:gap}, and (ii)
+contradicts rigidity.
+
+\emph{Unsigned gadgets.} First reduce $B$. Deleting a non-port vertex of degree $1$ does not change the port table (its edge can always be cut)
+and does not increase $T_B$ (Cauchy interlacing for the principal submatrix of $A_B-rD_P$); so we may assume every
+non-port vertex has degree $\ge2$. Suppose $T_B<\lambda'$ and fix $T\in(T_B,\lambda')$ and
+$\tilde\lambda\in(\max(T,\lambda^*),\lambda')$. By (i), $\lmin(B_\ell)>-T>-\tilde\lambda$ for every $\ell$. For $\ell\ge2$ the graph $B_\ell$ is
+connected, its vertices of degree $1$ are the three ends of the hanging paths, and the neighbour of each of them has
+degree $2$. On the other hand, an augmented path extension \cite[Def.~1.2]{AJ24} on more than four vertices has a
+vertex of degree $1$ whose neighbour has degree at least $3$: the last vertex $v$ of its path is adjacent to a pendant
+vertex, to the first vertex of a pendant path, and to a further vertex (its predecessor on the path, or a root). So
+$B_\ell$ is not an augmented path extension, and by \cite[Thm.~8.1]{AJ24}, in the form used in the proof of
+\cref{thm:lambdaprime}, $\lmin(B_\ell)\ge-2$ for all large $\ell$. By (ii), $B$ is not rigid, a contradiction.
+\end{proof}
+
+\begin{remark}
+If a rigid unsigned gadget with $T_B<\lambda'$ existed, \cref{thm:hard} and \cref{thm:lambdaprime} would give
+$\mathrm{P}=\mathrm{NP}$; \cref{thm:barrier} removes the hypothesis. With \cite[Thm.~1.5]{AJ24} in place of
+\cite[Thm.~8.1]{AJ24} the same proof gives the weaker bound $T_B\ge\lambda^*$; it then uses the computer-assisted
+\cite[Prop.~2.11]{AJ24} but not \cite[Prop.~8.4]{AJ24}. For signed gadgets we only know $T_B\ge\tau_0$; this improves
+\cref{prop:two} from a bound for each gadget to a uniform one, and it uses nothing beyond Vijayakumar's theorem and
+\cref{prop:two}. All thresholds of rigid gadgets that we know are far above $\tau_0$: the five-clique gadget $B_0$, which has six vertices, has $T_*=2.0982327$, the best value among signed gadgets on at most seven vertices (\cref{sec:search}), and a random sample of $7\,785$ rigid signed gadgets on four to six vertices gave thresholds at least $2.0997375$
+(random search, \texttt{tests/test\_gap.py}). Whether the infimum of $T_B$ over rigid gadgets is attained
+is open. Note that the barrier concerns gadgets joined by paths; the relays of \cref{lem:relay} are part of the gadget.
+\end{remark}
+
+\begin{remark}[inside the gap]\label{rem:beyond}
+Three explicit families show where the present methods stop; the numbers are thresholds of cores with rays, computed
+as in \cref{def:gadget} with rays attached to sets of vertices (\texttt{test\_extension.py}). Let $F$ be the graph on
+$\{0,\dots,5\}$ with edges $03,04,14,15,24,25,35,45$ ($\lmin(F)=-2$, minimum degree $2$).
+(a) Two copies of $F$ joined by a long path at their vertices $1$ have minimum degree $2$ and $\lmin\to-\mu$ from below,
+$\mu=2.0251460\ldots$, a root of $T^6+2T^5-4T^4-4T^3-4T^2-8T-4$. So the bound on enumerated components in
+\cref{thm:lambdaprime} fails for every $\lambda>\mu$. Their deletion distance is at most $2$, so they are covered by
+\cref{thm:fpt}.
+(b) Copies of $F$ arranged in a ring, the vertex $1$ of each copy joined by a long path to a new vertex adjacent to
+$1,4,5$ in the next copy, are $2$-connected of maximum degree $5$, have $\lmin\to-2.0584779\ldots$ (a root of
+$x^7+2x^6-12x^5-20x^4+20x^3+56x^2+36x+8$), and their deletion distance grows with the number of copies. They have
+bounded treewidth, so Max-Cut is still polynomial on them.
+(c) Among cores on at most six vertices with three rays for which the graph obtained by joining the far ends of the
+rays is $2$-connected, the smallest threshold we found is $2.0710000\ldots$; without the connectivity condition
+smaller values occur (a tree on five vertices gives $2.0658917$). The core attaining $2.0710$ is not rigid when each
+ray is read as a port, and we know neither an algorithm nor a reduction for the resulting graphs on cubic skeletons.
+We have no proof of polynomiality or hardness for any $T\in[\lambda',T_\infty]$.
+\end{remark}
+
+\section{Computer searches}\label{sec:search}
+
+All searches use \texttt{nauty-geng} and floating point for $T_B$ (bisection on $g_B$); the reported optima are
+re-certified exactly in \cref{cor:numbers}. Programs and logs are in \texttt{tests/search/}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.2cm}p{5.2cm}p{4.6cm}@{}}
+\toprule
+family & range & best threshold found\\
+\midrule
+plain gadgets, unsigned & all connected graphs, $n\le9$ & $T_*=2.0982327$ ($B_0$ and supergraphs)\\
+plain gadgets, unsigned & minimum degree $2$, $n=10$ & $2.0942720$ ($B_0$ + one $K_4$ relay on two ports)\\
+plain gadgets, signed & $n\le7$ (all signatures up to switching) & $T_*$\\
+plain gadgets, signed & $n=8$, cyclomatic number $\le11$ & $2.0941628$\\
+cores + semi-infinite $K_6$ ladder & unsigned $n\le8$; signed $n\le6$, and $n=7$ with cyclomatic number $\le12$ & $T_\infty=2.0851684$ ($B_0$)\\
+3-in/3-out relays on $B_0$ & all graphs $n\le7$ & $K_6$ is best\\
+periodic one-wire connectors (at $T=2.05$) & all graphs $n\le5$ & the path is best\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So, among the small gadgets we could enumerate, the five-clique core is optimal, and the gain comes from replacing the
+three rays by a bundle: on the direction constant on a bundle of $w$ wires, a semi-infinite $K_{2w}$ ladder has
+Green function $g_w$ solving $g_w(T+w-1-w^2/(T+w-1-g_w))=1$, smaller than $r(T)=g_1$; as $w\to\infty$,
+$g_w\to T-1-\sqrt{(T-1)^2-1}$. The five-clique core only supplies a bundle of three equally coloured wires.
+
+\section{Open problems}
+
+\begin{problem}\label{prob:gap}
+Determine the complexity of Max-Cut on graphs with $\lmin\in[-T_\infty,-\lambda']$ (and, for signed graphs, with
+$\lmin\in[-T_\infty,-\tau_0]$, where $\tau_0$ is the constant of \cref{prop:gap}). Is there a threshold $T_c$ such that the problem is polynomial on $\{\lmin\ge-\lambda\}$ for every $\lambda<T_c$ and
+NP-hard on $\{\lmin\ge-\lambda\}$ for every $\lambda>T_c$? If $\mathrm{P}\ne\mathrm{NP}$ and $T_c$ exists, then
+$\lambda'\le T_c\le T_\infty$ for unsigned graphs by \cref{thm:lambdaprime,thm:ladder}; in particular $T_c\ne\lambda^*$.
+\end{problem}
+
+\begin{problem}
+Find the infimum of $T_B$ over rigid gadgets (with arbitrary relay structures). Is it $T_\infty$ for cores feeding
+clique ladders? Can signed gadgets go below $\lambda'$? Is $\tau_0=-\lmin(E_{10})=2.0065936\ldots$ for signed graphs (\cref{prop:gap})? Is the number of connected graphs of minimum degree at least
+$2$ with $\lmin\in(-\lambda',-2)$ finite, which would make \cref{thm:lambdaprime} uniform on $\lmin>-\lambda'$?
+\end{problem}
+
+\begin{problem}
+Approximation. On $\lmin>-T$, $T>T_\infty$, there is no PTAS unless $\mathrm{P}=\mathrm{NP}$, and on
+$\lmin\ge-\lambda$, $\lambda<\lambda'$ (unsigned) the problem is exact. What is the best approximation ratio for Max-Cut on graphs with
+$\lmin\ge-2-\varepsilon$ as a function of $\varepsilon$?
+\end{problem}
+
+\begin{problem}
+A signed analogue of \cite{AJ24}: is the deletion distance to $\{\lmin\ge-2\}$ bounded for connected signed graphs
+with $\lmin>-\lambda$, $\lambda<\lambda^*$ (giving a polynomial algorithm by \cref{thm:fpt})?
+\end{problem}
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-ising-minus-two} (files \texttt{IsingMinusTwo/I*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} Lemma~\ref{lem:fold}, Lemma~\ref{lem:alt}, Proposition~\ref{prop:two}, Lemma~\ref{lem:relay}.
+\item \emph{Checked under an explicit hypothesis:} Proposition~\ref{prop:gap}, Theorem~\ref{thm:barrier} (the signed case, with the theorem of Vijayakumar on ten vertices as hypothesis; $\lambda_{\min}(E_{10})$ and $\tau_0$ are computed in Lean).
+\item \emph{Partly checked:} Lemma~\ref{lem:lattice} (parts (a), (b)); Proposition~\ref{prop:closed} (the lower bounds); Proposition~\ref{prop:distance} (the identities of (b)); Theorem~\ref{thm:ladder} (the scalar part).
+\end{itemize}
+The other statements are proved in the text only.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJ24} H.~Acharya and Z.~Jiang, \emph{Beyond the classification theorem of Cameron, Goethals, Seidel, and
+Shult}, Combin. Probab. Comput. 35 (2026), 207--229, doi:10.1017/S0963548325100278; arXiv:2404.13136 (v3; theorem
+numbers as in v3). \url{https://arxiv.org/abs/2404.13136}
+
+\bibitem{AK00} P.~Alimonti and V.~Kann, \emph{Some APX-completeness results for cubic graphs}, Theoret. Comput. Sci.
+237 (2000), 123--134. \url{https://doi.org/10.1016/S0304-3975(98)00158-3}
+
+\bibitem{CGSS76} P.~J.~Cameron, J.-M.~Goethals, J.~J.~Seidel and E.~E.~Shult, \emph{Line graphs, root systems, and
+elliptic geometry}, J. Algebra 43 (1976), 305--327. \url{https://doi.org/10.1016/0021-8693(76)90162-9}
+
+\bibitem{CV90} P.~D.~Chawathe and G.~R.~Vijayakumar, \emph{A characterization of signed graphs represented by root
+system $D_\infty$}, European J. Combin. 11 (1990), 523--533.
+
+\bibitem{CLSS26} C.~Chen, M.~Liu, H.~Shan and Z.~Stani\'c, \emph{A Cameron--Goethals--Seidel--Shult theorem for
+marked graphs}, arXiv:2611.11870 (2026). \url{https://arxiv.org/abs/2611.11870}
+
+\bibitem{CKLY26} M.-Y.~Cao, J.~H.~Koolen, J.-Y.~Liu and Q.~Yang, \emph{A structure theory for signed graphs with fixed
+smallest eigenvalue}, arXiv:2602.20783 (2026). \url{https://arxiv.org/abs/2602.20783}
+
+\bibitem{DHJM21} M.~Dyer, M.~Heinrich, M.~Jerrum and H.~M\"uller, \emph{Polynomial-time approximation algorithms for
+the antiferromagnetic Ising model on line graphs}, arXiv:2005.07944. \url{https://arxiv.org/abs/2005.07944}
+
+\bibitem{Edm65} J.~Edmonds, \emph{Maximum matching and a polyhedron with $0,1$-vertices}, J. Res. Nat. Bur. Standards
+69B (1965), 125--130.
+
+\bibitem{GMST21} A.~L.~Gavrilyuk, A.~Munemasa, Y.~Sano and T.~Taniguchi, \emph{Signed analogue of line graphs and their
+smallest eigenvalues}, J. Graph Theory 98 (2021), 309--325; arXiv:2003.05578. \url{https://arxiv.org/abs/2003.05578}
+
+\bibitem{GM82} C.~D.~Godsil and B.~D.~McKay, \emph{Constructing cospectral graphs}, Aequationes Math. 25 (1982),
+257--268.
+
+\bibitem{GKMST13} G.~Greaves, J.~Koolen, A.~Munemasa, Y.~Sano and T.~Taniguchi, \emph{Edge-signed graphs with smallest
+eigenvalue greater than $-2$}, J. Combin. Theory Ser. B 110 (2015), 90--111; arXiv:1309.5178. \url{https://arxiv.org/abs/1309.5178}
+
+\bibitem{Gur99} V.~Guruswami, \emph{Maximum cut on line and total graphs}, Discrete Appl. Math. 92 (1999), 217--221.
+\url{https://doi.org/10.1016/S0166-218X(99)00056-6}
+
+\bibitem{Hof77a} A.~J.~Hoffman, \emph{On graphs whose least eigenvalue exceeds $-1-\sqrt2$}, Linear Algebra Appl. 16
+(1977), 153--165.
+
+\bibitem{Hof77b} A.~J.~Hoffman, \emph{On limit points of the least eigenvalue of a graph}, Ars Combin. 3 (1977),
+3--14.
+
+\bibitem{Jer26} M.~Jerrum, \emph{The antiferromagnetic Ising model beyond line graphs}, arXiv:2602.14915 (2026).
+\url{https://arxiv.org/abs/2602.14915}
+
+\bibitem{JP25} Z.~Jiang and A.~Polyanskii, \emph{Forbidden induced subgraphs for graphs and signed graphs with
+eigenvalues bounded from below}, Forum Math. Sigma 13 (2025), e163, doi:10.1017/fms.2025.10110; arXiv:2111.10366
+(v3; theorem numbers as in v3).
+\url{https://arxiv.org/abs/2111.10366}
+
+\bibitem{Jia25} Z.~Jiang, \emph{On symmetric hollow integer matrices with eigenvalues bounded from below}, Linear
+Algebra Appl. 709 (2025), 233--240; arXiv:2408.16860. \url{https://arxiv.org/abs/2408.16860}
+
+\bibitem{MohH} S.~Mohamed, \emph{Vertex sets with prescribed induced-degree parities: the optimal lower bound $2^{n/2}$}, manuscript, 2026.
+
+\bibitem{MP90} B.~Mohar and S.~Poljak, \emph{Eigenvalues and the max-cut problem}, Czechoslovak Math. J. 40 (1990),
+343--352.
+
+\bibitem{Tre09} L.~Trevisan, \emph{Max cut and the smallest eigenvalue}, arXiv:0806.1978 (STOC 2009).
+\url{https://arxiv.org/abs/0806.1978}
+
+\bibitem{Vij87} G.~R.~Vijayakumar, \emph{Signed graphs represented by $D_\infty$}, European J. Combin. 8 (1987),
+103--112.
+
+\bibitem{AHS85} D.~H.~Ackley, G.~E.~Hinton and T.~J.~Sejnowski, \emph{A learning algorithm for Boltzmann machines},
+Cognitive Sci. 9 (1985), 147--169. \url{https://doi.org/10.1207/s15516709cog0901_7}
+
+\bibitem{KZ04} V.~Kolmogorov and R.~Zabih, \emph{What energy functions can be minimized via graph cuts?}, IEEE Trans.
+Pattern Anal. Mach. Intell. 26 (2004), 147--159. \url{https://doi.org/10.1109/TPAMI.2004.1262177}
+
+\end{thebibliography}
+
+\end{document}
