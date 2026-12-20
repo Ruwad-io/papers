@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435859](https://doi.org/10.5281/zenodo.25435859).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459499](https://doi.org/10.5281/zenodo.25459499).
 
 ## In plain words
 
@@ -27,11 +27,11 @@ step of a proof.
 
 ## Technical summary
 
-The textbook way to write the clause $`x_1\vee\dots\vee x_n`$ in $`3`$-CNF uses $`n-3`$ auxiliary variables. Let $`H_3(n)`$ be the least number of auxiliary variables $`y`$ of a $`3`$-CNF $`F(x,y)`$ such that, for every $`x\in\{0,1\}^n`$, $`\exists y F(x,y)`$ holds exactly when $`x\neq0`$. We show 
+For $`n\ge4`$, the textbook way to write the clause $`x_1\vee\dots\vee x_n`$ in $`3`$-CNF uses $`n-3`$ auxiliary variables. Let $`H_3(n)`$ be the least number of auxiliary variables $`y`$ of a $`3`$-CNF $`F(x,y)`$ such that, for every $`x\in\{0,1\}^n`$, $`\exists y F(x,y)`$ holds exactly when $`x\neq0`$. We show 
 ```math
 \tfrac12+\sqrt{2n+\tfrac14}\ \le\ H_3(n)\ \le\ \sqrt{2n}+4(2n)^{1/4}+O(n^{1/8})\qquad(n\ge 17),
 ```
-and the upper bound is achieved by an encoding in which every nonzero $`x`$ has *exactly one* extension. The lower bound comes from an exact formula: $`H_d(n)`$ is the least $`h`$ for which some minimally unsatisfiable CNF on $`h`$ variables with clauses of length at most $`d`$ has total "slack" $`\sum_C(d-|C|)\ge n`$, and a weighted form of Bollobás's set-pairs inequality bounds this slack by $`\binom h2`$. More generally $`H_d(n)=((d-1)! n)^{1/(d-1)}+O_d(n^{1/(d-1)^2})`$, and every Boolean function of CNF width $`w`$ needs about $`((d-1)! w)^{1/(d-1)}`$ auxiliary variables. We add exact values for small $`n`$, a lower bound of $`2n-4`$ clauses for encodings with unique extensions, and thresholds: $`\Theta(\sqrt n)`$ auxiliary variables for $`\mathrm{Th}^n_k`$ with $`k`$ fixed, $`\Theta(n)`$ for $`\mathrm{Th}^n_{\lceil\alpha n\rceil}`$ with $`0.0624<\alpha<0.7930`$, as for parity. The second-order term of $`H_3(n)`$ is open.
+and the upper bound is achieved by an encoding in which every nonzero $`x`$ has *exactly one* extension. The lower bound comes from an exact formula: $`H_d(n)`$ is the least $`h`$ for which some minimally unsatisfiable CNF on $`h`$ variables with clauses of length at most $`d`$ has total "slack" $`\sum_C(d-|C|)\ge n`$, and a weighted form of Bollobás's set-pairs inequality, supplemented by a separate argument for $`h=7,8`$, bounds the slack by $`\binom h2`$ for $`d=3`$ and $`h\ge7`$. For fixed $`d\ge3`$, we prove $`H_d(n)=((d-1)! n)^{1/(d-1)}+O_d(n^{1/(d-1)^2})`$. Any $`d`$-CNF representation of a Boolean function of CNF width $`w`$ needs at least $`H_d(w)`$ auxiliary variables. This lower bound can be strict. We give exact values for small $`n`$ and prove that, for $`n\ge4`$, a $`3`$-CNF representation of the disjunction with unique extensions needs at least $`2n-4`$ clauses. For thresholds in $`3`$-CNF we obtain $`\Theta(\sqrt n)`$ auxiliary variables for $`\mathrm{Th}^n_k`$ with $`k`$ fixed, $`\Theta(n)`$ for $`\mathrm{Th}^n_{\lceil\alpha n\rceil}`$ with $`0.0624<\alpha<0.7930`$, as for parity. The second-order term of $`H_3(n)`$ is open.
 
 ## Contents
 
@@ -71,11 +71,6 @@ bash check_axioms.sh    # every constant uses only propext, Classical.choice, Qu
 No `sorry` and no `axiom`. Results cited from other works are explicit hypotheses of the
 Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
 
-## Use of AI
-
-The author used generative AI tools in the preparation of this work, including for proofs
-and code, and takes full responsibility for its content.
-
 ## Cite
 
 ```bibtex
@@ -84,7 +79,7 @@ and code, and takes full responsibility for its content.
   title  = {How many auxiliary variables does a 3-CNF need to express a long disjunction?},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25435859},
+  doi    = {10.5281/zenodo.25459499},
   url    = {https://github.com/Ruwad-io/paper-or-in-3cnf}
 }
 ```

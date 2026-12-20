@@ -30,6 +30,7 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\eps}{\varepsilon}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 
 \title[Auxiliary variables for a long disjunction in bounded-width CNF]{How many auxiliary variables does a $3$-CNF need\\ to express a long disjunction?}
@@ -40,7 +41,7 @@
 
 
 \begin{abstract}
-The textbook way to write the clause $x_1\vee\dots\vee x_n$ in $3$-CNF uses $n-3$ auxiliary variables. Let $H_3(n)$ be the
+For $n\ge4$, the textbook way to write the clause $x_1\vee\dots\vee x_n$ in $3$-CNF uses $n-3$ auxiliary variables. Let $H_3(n)$ be the
 least number of auxiliary variables $y$ of a $3$-CNF $F(x,y)$ such that, for every $x\in\{0,1\}^n$, $\exists y\,F(x,y)$
 holds exactly when $x\neq0$. We show
 \[
@@ -49,9 +50,12 @@ holds exactly when $x\neq0$. We show
 and the upper bound is achieved by an encoding in which every nonzero $x$ has \emph{exactly one} extension. The lower bound
 comes from an exact formula: $H_d(n)$ is the least $h$ for which some minimally unsatisfiable CNF on $h$ variables with
 clauses of length at most $d$ has total ``slack'' $\sum_C(d-|C|)\ge n$, and a weighted form of Bollob\'as's set-pairs
-inequality bounds this slack by $\binom h2$. More generally $H_d(n)=((d-1)!\,n)^{1/(d-1)}+O_d(n^{1/(d-1)^2})$, and every
-Boolean function of CNF width $w$ needs about $((d-1)!\,w)^{1/(d-1)}$ auxiliary variables. We add exact values for small $n$,
-a lower bound of $2n-4$ clauses for encodings with unique extensions, and thresholds: $\Theta(\sqrt n)$ auxiliary variables
+inequality, supplemented by a separate argument for $h=7,8$, bounds the slack by $\binom h2$ when
+$d=3$ and $h\ge7$. For fixed $d\ge3$, we prove
+$H_d(n)=((d-1)!\,n)^{1/(d-1)}+O_d(n^{1/(d-1)^2})$. Any $d$-CNF representation of a
+Boolean function of CNF width $w$ needs at least $H_d(w)$ auxiliary variables. This lower bound can be strict.
+We give exact values for small $n$ and prove that, for $n\ge4$, a $3$-CNF representation of the disjunction
+with unique extensions needs at least $2n-4$ clauses. For thresholds in $3$-CNF we obtain $\Theta(\sqrt n)$ auxiliary variables
 for $\Th^n_k$ with $k$ fixed, $\Theta(n)$ for $\Th^n_{\lceil\alpha n\rceil}$ with $0.0624<\alpha<0.7930$, as for parity.
 The second-order term of $H_3(n)$ is open.
 \end{abstract}
@@ -67,13 +71,13 @@ Writing a constraint in conjunctive normal form with bounded clause length usual
 uses $n-3$ new variables, and one might expect this to be essentially optimal.  It is not: the number of auxiliary variables can be reduced to $\sqrt{2n}+O(n^{1/4})$, and this is the right first-order term.  The purpose of this paper is to prove this, to explain where the square root comes from, and to put it in a more general frame.
 
 \subsection{Setting}
-A \emph{$d$-CNF} is a conjunction of clauses with at most $d$ literals (clauses with fewer literals are allowed; this is the convention of $3$-\textsc{Sat}).  Let $f:\{0,1\}^n\to\{0,1\}$.  A $d$-CNF $F(x,y)$ with input variables $x=(x_1,\dots,x_n)$ and \emph{auxiliary} variables $y=(y_1,\dots,y_h)$ \emph{represents} $f$ if
+A \emph{$d$-CNF} is a conjunction of clauses with at most $d$ literals (clauses with fewer literals are allowed; this is the convention of $3$-\textsc{Sat}).  For representations we take $d\ge3$. Let $f:\{0,1\}^n\to\{0,1\}$. A $d$-CNF $F(x,y)$ with input variables $x=(x_1,\dots,x_n)$ and \emph{auxiliary} variables $y=(y_1,\dots,y_h)$ \emph{represents} $f$ if
 \[
  f(x)=1\iff\exists y\in\{0,1\}^h\ F(x,y)\qquad\text{for every }x\in\{0,1\}^n .
 \]
 It represents $f$ \emph{with unique extensions} if moreover $\#\{y:F(x,y)\}=f(x)$ for every $x$.  We write $\aux_d(f)$ (resp.\ $\aux^{\mathrm u}_d(f)$) for the least $h$ for which such an $F$ exists, and $H_d(n)=\aux_d(\OR_n)$, $\Hu_d(n)=\aux^{\mathrm u}_d(\OR_n)$.  Every function has such representations (Tseitin's transformation of any circuit), so these numbers are finite.  The question is the cost of a constraint in \emph{variables}; the cost in \emph{clauses} has a large literature (\Cref{sec:related}).
 
-The \emph{CNF width} $\wid(f)$ of $f\not\equiv1$ is the least $k$ such that $f$ is equivalent to a $k$-CNF without auxiliary variables; equivalently, it is the largest, over inputs $t$ with $f(t)=0$, of the length of a shortest clause that is implied by $f$ and false at $t$.  We put $\wid(1)=0$.  For instance $\wid(\OR_n)=n$.
+The \emph{CNF width} $\wid(f)$ of $f\not\equiv1$ is the least $k$ such that $f$ is equivalent to a $k$-CNF without auxiliary variables; equivalently, it is the largest, over inputs $t$ with $f(t)=0$, of the length of a shortest clause that is implied by $f$ and false at $t$.  We put $\wid(1)=0$.  We let $\OR_0$ denote the constant false function, so $H_d(0)=0$. For instance $\wid(\OR_n)=n$.
 
 The key quantity is the following.  For a clause $C$ write $|C|$ for its number of literals.  A CNF $M$ is \emph{minimally unsatisfiable} (MU) if it is unsatisfiable and every proper subset of its clauses is satisfiable.  For $d\ge1$ and $h\ge0$ let
 \[
@@ -132,11 +136,11 @@ Let $F$ be a $d$-CNF ($d\ge3$) representing $\OR_n$, $n>d$, in which every input
 \end{proposition}
 
 \begin{theorem}[thresholds and parity]\label{thm:sym}
-Let $\Th^n_k(x)=[x_1+\dots+x_n\ge k]$.
+Let $n\ge1$ and $1\le k\le n$. Write $\Th^n_k(x)=[x_1+\dots+x_n\ge k]$.
 \begin{enumerate}
 \item[(a)] $H_3(n-k+1)\le\aux_3(\Th^n_k)\le 2k\big(\lceil\sqrt n\,\rceil+H_3(\lceil\sqrt n\,\rceil)\big)+\binom k2$; so $\aux_3(\Th^n_k)=\Theta(\sqrt n)$ for fixed $k$.
 \item[(b)] $\aux_d(\Th^n_k)\ge\log_2\binom nk-n+\frac kd$; for $d=3$ and $k\le n/2$ moreover $\aux_3(\Th^n_k)\ge\log_2\binom nk-k-\frac{n-k}2\log_2\frac32$; and $\aux_3(\Th^n_k)=O(n)$ for all $k$.  Hence $\aux_3(\Th^n_{\lceil\alpha n\rceil})=\Theta(n)$ for $0.0624<\alpha<0.7930$; the majority function needs at least $(1-\frac14\log_26)\,n-O(\log n)\ge0.353\,n-O(\log n)$ auxiliary variables in every $3$-CNF and $n/(2d)-O(\log n)$ in every $d$-CNF.
-\item[(c)] {\rm(Emdin, Kulikov, Mihajlin, Slezkin \cite{EKMS})} $\aux_d(\PAR_n)\ge n/d-1$, where $\PAR_n(x)=x_1\oplus\dots\oplus x_n$; and $\aux_3(\PAR_n)\le n-3$, with equality for $4\le n\le 7$.
+\item[(c)] {\rm(Emdin, Kulikov, Mihajlin, Slezkin \cite{EKMS})} $\aux_d(\PAR_n)\ge n/d-1$, where $\PAR_n(x)=x_1\oplus\dots\oplus x_n$; and $\aux_3(\PAR_n)\le n-3$, for $n\ge3$, with equality for $4\le n\le 7$.
 \end{enumerate}
 \end{theorem}
 
@@ -147,14 +151,14 @@ Here $H(\alpha)=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)$; the two thresho
 \begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,fill=gray!8,text width=3.5cm,minimum height=1.5cm},arr/.style={->,thick}]
 \node[box] (a) at (0,0) {$3$-CNF $F(x,y)$, $h$ auxiliary $y$, with $\exists y\,F\iff x\ne0$};
 \node[box] (b) at (5.0,0) {minimally unsat.\ CNF on $h$ variables, clauses of length $\le3$, slack $\ge n$};
-\node[box] (c) at (10.0,0) {slack $\le\binom h2$ for $h\ge7$ (\cref{thm:slack}, weighted set-pairs)};
+\node[box] (c) at (10.0,0) {slack $\le\binom h2$ for $h\ge7$ (\cref{thm:slack})};
 \node[box,fill=orange!20] (d) at (10.0,-2.3) {$H_3(n)\ge\tfrac12+\sqrt{2n+\tfrac14}$};
 \node[box,fill=cyan!20] (e) at (0,-2.3) {encoding with $\sqrt{2n}+O(n^{1/4})$ auxiliary variables, unique extensions};
 \node[box,fill=gray!25] (f) at (5.0,-2.3) {textbook chain: $n-3$ auxiliary variables};
 \draw[arr,<->] (a)--node[above]{\footnotesize exact} (b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
 \draw[arr,dashed] (f)--(e);
 \end{tikzpicture}
-\caption{How many auxiliary variables does a $3$-CNF need to express $x_1\vee\dots\vee x_n$? Top row: the lower bound
+\caption{How many auxiliary variables does a $3$-CNF need to express $x_1\vee\dots\vee x_n$? For $n\ge17$, the top row gives the lower bound
 (an exact formula turns encodings into minimally unsatisfiable formulas with large slack, and \cref{thm:slack} bounds the slack). Bottom row: the textbook chain and
 the upper bound; the two bounds agree to first order, $\sqrt{2n}$.}\label{fig:or}
 \end{figure}
@@ -461,7 +465,7 @@ What is $\aux_3(\Th^n_2)$?  It lies between $\sqrt{2n}-O(1)$ and $4\sqrt n+O(n^{
 \end{question}
 
 \begin{question}
-What is the least number of clauses of a $3$-CNF representing $\OR_n$ with unique extensions?  It lies between $2n-4$ and $3n-O(1)$ (the chain); for $n=5$ and at most three auxiliary variables the minimum is $7>2n-4$.  Is the $O(n^{5/4})$ clause count of \Cref{thm:grid} necessary when only $\sqrt{2n}+O(n^{1/4})$ auxiliary variables are allowed?
+For $n\ge4$, what is the least number of clauses of a $3$-CNF representing $\OR_n$ with unique extensions?  It lies between $2n-4$ and $3n-O(1)$ (the chain); for $n=5$ and at most three auxiliary variables the minimum is $7>2n-4$.  Is the $O(n^{5/4})$ clause count of \Cref{thm:grid} necessary when only $\sqrt{2n}+O(n^{1/4})$ auxiliary variables are allowed?
 \end{question}
 
 \begin{question}
@@ -485,8 +489,8 @@ The folder \texttt{tests/} contains the programs below. The script \texttt{tests
 The asymptotic statements cannot be tested; their ingredients are.
 
 \subsection*{Lean formalization}\label{sec:lean}
-The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
-\url{https://github.com/Ruwad-io/paper-or-in-3cnf} (files \texttt{OrIn3CNF/G.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+The Lean~4 checks below use Mathlib and Lean v4.37.0. See the \texttt{lean/} folder at
+\url{https://github.com/Ruwad-io/paper-or-in-3cnf} (file \texttt{OrIn3CNF/G.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
 axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
 when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
 Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
