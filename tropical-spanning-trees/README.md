@@ -26,16 +26,7 @@ compute, for one of the most basic problems of network design.
 
 ## Technical summary
 
-A scalar tropical circuit uses the gates $\max$, $+$ and multiplication by positive real constants; it is the model of
-monotone neural networks of Hertrich and Stargalla, who proved exponential lower bounds for directed spanning trees and
-perfect matchings and asked about undirected spanning trees. We answer their question: every scalar tropical circuit that
-computes the maximum weight of a spanning tree of $K_n$, even only on $0/1$ inputs, has $2^{\Omega(n)}$ addition gates. The
-proof never uses integrality. It only looks at the values of the circuit on single edges, triangles and Hamiltonian paths,
-and it is an instance of a general criterion for matroids. For an arbitrary graph $G$ the answer is governed by grid minors:
-the $k\times k$ grid needs $2^{\Theta(k)}$ additions, a minor-closed class of graphs either has bounded treewidth and linear-size
-circuits or contains all grids, which need $2^{\Omega(\sqrt m)}$ additions on $m$ edges, and on classes that exclude a minor the complexity is
-$2^{\Omega(\operatorname{tw}(G))}$, while $2^{O(\operatorname{tw}(G)\log\operatorname{tw}(G))}|V(G)|$ gates suffice.
-Companion papers treat matroids of bounded branch-width and approximation.
+A scalar tropical circuit uses the gates $`\max`$, $`+`$ and multiplication by positive real constants; it is the model of monotone neural networks of Hertrich and Stargalla, who proved exponential lower bounds for directed spanning trees and perfect matchings and asked about undirected spanning trees. We answer their question: every scalar tropical circuit that computes the maximum weight of a spanning tree of $`K_n`$, even only on $`0/1`$ inputs, has $`2^{\Omega(n)}`$ addition gates. The proof never uses integrality. It only looks at the values of the circuit on single edges, triangles and Hamiltonian paths, and it is an instance of a general criterion for matroids. For an arbitrary graph $`G`$ the answer is governed by grid minors: the $`k\times k`$ grid needs $`2^{\Theta(k)}`$ additions, a minor-closed class of graphs either has bounded treewidth and linear-size circuits or contains all grids, which need $`2^{\Omega(\sqrt m)}`$ additions on $`m`$ edges, and on classes that exclude a minor the complexity is $`2^{\Omega(\operatorname{tw}(G))}`$, while $`2^{O(\operatorname{tw}(G)\log\operatorname{tw}(G))}|V(G)|`$ gates suffice. Companion papers treat matroids of bounded branch-width and approximation.
 
 ## Contents
 
