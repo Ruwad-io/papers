@@ -47,16 +47,15 @@ a periodic orbit of the Lorenz system\\ from four polynomial faces and three sli
 \begin{document}
 
 \begin{abstract}
-Conley index methods prove periodic orbits from a compact set, an \emph{isolating block}, whose boundary the flow
-crosses in a controlled way; building the block is the hard part. We show that the faces of a block can be
-\emph{computed}: each face is the unknown of one linear program, Bernstein coefficients turn the differential
-inequalities into finitely many linear constraints, and a Lefschetz criterion (index $\pm1$) turns a loop of such
-blocks into a periodic orbit. For the Lorenz system at $(\sigma,\beta,r)=(10,8/3,18)$ this gives a block bounded by four
-polynomial surfaces (degrees $3,3,4,4$; 110 coefficients) and cut by three planar slices, against 3\,200 slices in the
-construction of Mrozek, Srzednicki and Wanner. Every inequality is checked in exact rational arithmetic, and the block
-contains a periodic orbit of saddle type. In the plane the same tools certify the van der Pol cycle and prove that its
-amplitude is at most $2.0598$ for every $\mu\in[1,10]$, closer to Odani's conjectured $2.0235$ than the best published
-proved bound.
+An \emph{isolating block} is a compact set whose boundary the flow crosses in a controlled way. We compute
+its faces by solving one linear program per face. Bernstein coefficients turn differential inequalities
+into finitely many linear constraints, and a Lefschetz criterion forces a periodic orbit in a loop of
+isolating segments. For the Lorenz system at $(\sigma,\beta,r)=(10,8/3,18)$ this gives a block bounded by four
+polynomial surfaces (degrees $3,3,4,4$ with 110 coefficients) and cut by three planar slices, against 3\,200 slices in the
+construction of Mrozek, Srzednicki and Wanner. Exact rational checks and a Lefschetz number of $-1$ prove
+the existence of a periodic orbit winding once around the block. Its uniqueness and Floquet multipliers
+remain uncertified. In the plane the same tools prove that the van der Pol cycle has amplitude at most
+$2.0598$ for every $\mu\in[1,10]$.
 \end{abstract}
 
 \maketitle
@@ -78,7 +77,7 @@ The difficulty is to find the block. In 2015 the author and coauthors verified, 
 faces were fixed by hand, and concluded that an invariant set is non-empty \cite{FGMMP15,FGMMP21,FGPM16}; optimising the
 faces was left for later. For the Lorenz orbit at $r=18$, the tube of Mrozek, Srzednicki and Wanner \cite{MSW26} is cut
 into 3\,200 slices with affine faces. \emph{Can the faces be computed by convex optimisation, with few pieces and an
-exact certificate, around a saddle orbit, where no trapping region exists?}
+exact certificate, around a numerical candidate of saddle type?}
 
 \subsection{Main result}
 \begin{center}
@@ -93,11 +92,11 @@ loop of three isolating segments with Lefschetz number $-1$. The orbit winds onc
 \end{center}
 
 \smallskip
-\noindent\emph{Why this is interesting.} The orbit has Floquet multipliers $\approx1.94$ and $3.7\cdot10^{-7}$: it is a
-saddle, so neither Poincaré--Bendixson-type trapping regions nor contraction metrics \cite{GH13,MS14} can reach it. The
-geometric content of the certificate drops from 3\,200 slices to four surfaces and three planes; the faces are
-\emph{outputs} of linear programs, not inputs; and every inequality is a finite list of rational numbers that a short
-independent program re-checks in minutes.
+\noindent\emph{Why this is interesting.} The numerical orbit $\Gamma^+$ used to design the block has estimated
+transverse Floquet multipliers $1.94$ and $3.7\cdot10^{-7}$. This suggests a saddle and motivates a method that
+allows both entrance and exit faces. The existence proof is independent of these estimates. Linear programs
+produce four polynomial faces, and three planes define the slices. An independent program verifies the
+inequalities in rational arithmetic on a mesh of $15\,000$ tetrahedra.
 
 \begin{figure}[t]
 \centering
@@ -157,13 +156,14 @@ decompositions transverse to the flow \cite{BKM07,MSTW22} have the topology of m
 supplied by the user or by mesh heuristics. (iii) Piecewise affine Lyapunov functions and contraction metrics are
 computed by linear or semidefinite programming \cite{Haf07,GH15,GH13}, but they only reach attracting sets, so a saddle
 orbit escapes them by construction. For the Lorenz orbit at $r=18$ the comparison point is \cite{MSW26}. Rigorous
-integration \cite{Tuc02,ZG04,CAPD} remains the standard way to prove periodic orbits; it gives local uniqueness, which
-our method does not. Our literature search used open indexes only; see \cref{sec:missing}.
+integration \cite{Tuc02,ZG04,CAPD} can also prove existence and, with additional tests, local uniqueness.
+Our literature search used open indexes only.
 
 \subsection{What is missing}\label{sec:missing}
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-\item \emph{Uniqueness and identification.} We prove that $B$ contains a periodic orbit, not that it contains only one,
-nor that it is the numerically computed orbit $\Gamma^+$. No contraction condition is checked.
+\item \emph{Uniqueness and identification.} Our conclusion is existence in $B$. The Lefschetz number concerns
+the whole loop. It does not determine the Floquet multipliers of an individual orbit. Identifying the certified
+orbit with $\Gamma^+$, proving local uniqueness or establishing hyperbolicity would require additional checks.
 \item \emph{Sources.} Every computation was redone by an independent program. Theorems
 \ref{thm:loop}--\ref{thm:lef} adapt \cite[Lemma~5.4]{MSW26}, and \cite[Theorem~3.4]{MSW26} is used as a black box.
 \item \emph{The certification mesh.} The faces carry 110 unknowns, but checking their signs still uses a mesh of
@@ -432,7 +432,7 @@ exact check controls, in rational arithmetic with Bernstein subdivision: the geo
 $0<\rho^{\rm int}_k<\rho^{\rm ext}_k$), the strict sign of $a_k\cdot V$ on every closed edge of both polygons, (T) on
 every slice and (S) on every sector.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\small
 \begin{tabular}{lcccc}
 \toprule
@@ -509,7 +509,7 @@ coplanar, $n_k\cdot V>0$ on its triangles, and the tetrahedra of the two neighbo
 plane.
 \end{itemize}
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\small
 \begin{tabular}{llr}
 \toprule
@@ -606,15 +606,16 @@ semi-algebraic, hence simultaneously triangulable. \Cref{thm:lef}(ii) gives $\Le
 orbit in $B$ running once through the loop. It is not an equilibrium since $\dot\theta>0$ on $B$.
 \end{proof}
 
-\begin{remark}[other values of $r$; not refereed]\label{rem:continuation}
+\begin{remark}[Other values of $r$]\label{rem:continuation}
 The field is affine in $r$, $V=V_0+rV_1$ with $V_1=(0,x,0)$, and the conditions (L), (I), (O), (H5), (H6) are Bernstein
-coefficients affine in $r$, while (H0)--(H4) do not depend on $r$. Rerunning the refereed checker of this section at
+coefficients affine in $r$, while (H0)--(H4) do not depend on $r$. Rerunning the fixed-block checker at
 $r=4499/250$ and $r=4501/250$ passes all twelve checks, so by convexity the same block $B$ gives a periodic orbit for
 every $r\in[17.996,18.004]$. A block that moves with $r$ goes further: translating each slice of the mesh along the
 numerical derivative of the orbit in $r$ and taking faces $g^0+s\,g^1$, $s=2(r-18)$, all of (H0)--(H6) were certified in
-exact arithmetic for every $s\in[-1,1]$, which gives a periodic orbit for every $r\in[17.5,18.5]$, and the refereed
-checker accepts the frozen blocks at $r=17.5$, $18$, $18.5$. The checkers of the moving tube itself have not been
-refereed, so we state this as a remark, not a theorem; the principle is that of \cite{ContNotes}. Files: folder \texttt{code/continuation-conley/} of this paper's repository,
+exact arithmetic for every $s\in[-1,1]$ in the moving-tube computation. This would give a periodic orbit for every
+$r\in[17.5,18.5]$. The fixed-block checker accepts the frozen blocks at $r=17.5$, $18$, $18.5$.
+The moving-tube checkers themselves still require review. The underlying principle is that of \cite{ContNotes}.
+Files are in \texttt{code/continuation-conley/} of this paper's repository,
 \url{https://github.com/Ruwad-io/paper-automatic-isolating-blocks}.
 \end{remark}
 
@@ -700,8 +701,9 @@ $4638243747506025/2^{51}\approx2.0597940009$.
 An isolating block need not be designed by hand: each of its faces can be the unknown of a linear program, and
 Bernstein coefficients make every sign condition a finite list of rational inequalities. For the Lorenz system at
 $r=18$ this replaces thousands of slices by four polynomial surfaces and three slices, and in the plane it gives the
-amplitude bound $2.0598$ for the van der Pol cycle on $\mu\in[1,10]$. The method proves existence, not uniqueness, and
-it has so far been run on one saddle orbit of index one. The natural next steps are listed in \cref{sec:missing}:
+amplitude bound $2.0598$ for the van der Pol cycle on $\mu\in[1,10]$. For Lorenz the certificate proves existence
+and one winding around the block. Uniqueness and hyperbolicity remain open for this certificate.
+Further directions include
 global positivity certificates instead of a mesh, the classical parameter $r=28$, orbits with several unstable
 directions, and a formal proof of the certificates.
 

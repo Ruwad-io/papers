@@ -2,29 +2,23 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25458172](https://doi.org/10.5281/zenodo.25458172).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459461](https://doi.org/10.5281/zenodo.25459461).
 
 ## In plain words
 
-The Lorenz equations are a tiny weather model, famous for chaos: tiny changes grow fast.
-Yet they also have motions that repeat exactly. To *prove* that such a repeating motion
-exists, one builds a box around it whose walls the motion crosses in a controlled way, a
-so-called isolating block. Building this box is usually the hard part: a 2004 proof used
-3,200 slices.
+A numerical simulation suggests a repeating motion in the Lorenz equations at a parameter
+value of 18. How can we prove that a motion really repeats? We build a tube with four curved
+walls and three planar slices. Each wall comes from a linear program. Exact arithmetic checks
+how trajectories cross the walls, using a mesh of 15,000 tetrahedra.
 
-This paper makes the walls computable. Each wall is found by solving a linear program, a
-standard optimisation problem, and every inequality is then checked with exact fractions.
-For the Lorenz model this gives a box made of only four curved walls and three slices,
-which proves a repeating motion. The same tools prove a sharper bound for the van der Pol
-oscillator, an old model of radio circuits and heartbeats: its swing never exceeds 2.0598,
-for all parameter values between 1 and 10, close to the conjectured 2.0235.
-
-Why it matters: computer-assisted proofs become smaller, easier to check and more
-automatic.
+The proof guarantees that at least one orbit winds once around the tube and closes.
+Whether this orbit is unique or has the stability properties suggested by the simulation
+remains open for this certificate. For the van der Pol oscillator the method also bounds
+the amplitude by 2.0598 when the parameter ranges from 1 to 10.
 
 ## Technical summary
 
-Conley index methods prove periodic orbits from a compact set, an *isolating block*, whose boundary the flow crosses in a controlled way; building the block is the hard part. We show that the faces of a block can be *computed*: each face is the unknown of one linear program, Bernstein coefficients turn the differential inequalities into finitely many linear constraints, and a Lefschetz criterion (index $`\pm1`$) turns a loop of such blocks into a periodic orbit. For the Lorenz system at $`(\sigma,\beta,r)=(10,8/3,18)`$ this gives a block bounded by four polynomial surfaces (degrees $`3,3,4,4`$; 110 coefficients) and cut by three planar slices, against 3 200 slices in the construction of Mrozek, Srzednicki and Wanner. Every inequality is checked in exact rational arithmetic, and the block contains a periodic orbit of saddle type. In the plane the same tools certify the van der Pol cycle and prove that its amplitude is at most $`2.0598`$ for every $`\mu\in[1,10]`$, closer to Odani's conjectured $`2.0235`$ than the best published proved bound.
+An *isolating block* is a compact set whose boundary the flow crosses in a controlled way. We compute its faces by solving one linear program per face. Bernstein coefficients turn differential inequalities into finitely many linear constraints, and a Lefschetz criterion forces a periodic orbit in a loop of isolating segments. For the Lorenz system at $`(\sigma,\beta,r)=(10,8/3,18)`$ this gives a block bounded by four polynomial surfaces (degrees $`3,3,4,4`$ with 110 coefficients) and cut by three planar slices, against 3,200 slices in the construction of Mrozek, Srzednicki and Wanner. Exact rational checks and a Lefschetz number of $`-1`$ prove the existence of a periodic orbit winding once around the block. Its uniqueness and Floquet multipliers remain uncertified. In the plane the same tools prove that the van der Pol cycle has amplitude at most $`2.0598`$ for every $`\mu\in[1,10]`$.
 
 ## Contents
 
@@ -49,11 +43,6 @@ Appendix A of the paper lists every certificate file.
 
 File names cited in the paper are relative to `code/`.
 
-## Use of AI
-
-The author used generative AI tools in the preparation of this work, including for proofs
-and code, and takes full responsibility for its content.
-
 ## Cite
 
 ```bibtex
@@ -62,7 +51,7 @@ and code, and takes full responsibility for its content.
   title  = {Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25458172},
+  doi    = {10.5281/zenodo.25459461},
   url    = {https://github.com/Ruwad-io/paper-automatic-isolating-blocks}
 }
 ```
