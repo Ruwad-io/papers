@@ -1,0 +1,13 @@
+one-more-vertex lemma: 39 random bipartite multigraphs, all checks passed
+order d  eps(G)  eps(G')  lambda_2   (first rows)
+  10 10  3.200   3.600   4.993
+  10 10  3.600   4.000   5.014
+  10 10  3.200   4.000   5.326
+  10 10  3.200   3.600   5.333
+  10 10  3.600   4.000   4.409
+  10 10  3.000   3.200   6.128
+  12 10  3.333   3.667   4.662
+  12 10  2.667   3.000   6.226
+min eps(G')/eps(G) over all trials: 0.800
+min eps(G') over the 10-regular trials: 3.000
+[test_odd_expander] OK, 5.1 s

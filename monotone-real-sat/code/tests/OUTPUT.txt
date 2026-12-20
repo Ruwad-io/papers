@@ -1,0 +1,66 @@
+===== tests/test_rs_template.py =====
+(1) remainder tree = Horner for d = 3..8: OK
+(2,3) d=3 h=2: n=45 variables, 151 fixed clauses, 64 optional; gates determined, models = polynomials with graph in X on 24 inputs: OK
+(2,3) d=3 h=3: n=76 variables, 263 fixed clauses, 64 optional; gates determined, models = polynomials with graph in X on 24 inputs: OK
+(2,3) d=4 h=2: n=203 variables, 711 fixed clauses, 256 optional; gates determined, models = polynomials with graph in X on 24 inputs: OK
+(4) variable counts (h = q, worst case):
+   d     q        n   n/q^(4/3)  field-ops/(q d^2)
+   3     8      251      15.69    1.333
+   4    16     1131      28.05    1.250
+   5    32     5891      57.99    1.200
+   6    64    19395      75.76    1.167
+   7   128    88259     136.82    1.143
+   8   256   292995     180.25    1.125
+   9   512   869379     212.25    1.111
+ALL OK
+===== tests/test_rs_template.py: exit ok =====
+===== tests/test_five_occurrences.py =====
+(1) seven-anchor gadget: unique solution 0000000: OK
+(2) occurrences inside block: [4, 5, 5, 5, 5, 5, 4] implication block: [5, 5, 5, 5, 5, 5, 4] padding block: [5, 5, 5, 5, 5, 5, 5] : OK
+(3) u<=>v with two blocks: solutions [(0, 0), (1, 1)] : OK
+(4) every n >= 42 is a sum of 7s and 8s, 41 is not: OK
+(5) transformed RS template (d=3,h=2): 5160 variables, max occurrence 5, 7955 clauses, models map to models: OK
+ALL OK
+===== tests/test_five_occurrences.py: exit ok =====
+===== tests/test_transfers.py =====
+(1) CSP transfer: models <-> satisfying assignments on 120 random instances (arity 2-4, alphabet 2-3): OK
+(2) three-address OR template: #models = sum over blocks of #witnesses on 200 inputs: OK
+(3) barrier: least n with sum_{j<=3h} C(n,j) >= q^h, against h q^{1/3}
+     q      h        n_min    n_min/(h q^(1/3))
+     256      8           67    1.319
+    4096     85         1619    1.190
+   65536   1024        47063    1.140
+  1048576  13107      1489133    1.118
+  16777216 174762     49637596    1.109
+ALL OK
+===== tests/test_transfers.py: exit ok =====
+===== tests/test_closure.py =====
+ordered closure: 180 random circuits, 81319 secondary insertions, 709 removals; invariants I1-I4 hold: OK
+ALL OK
+===== tests/test_closure.py: exit ok =====
+===== tests/test_amplitude.py =====
+(1) accumulation lemma by LP:
+   B=1, P linear         : min osc(Q) = 1.9586  (Lemma predicts >= 1 when hypothesis holds; hypothesis holds)
+   B=1, P max of 3 linear: min osc(Q) = 22.7967  (Lemma predicts >= 1 when hypothesis holds; hypothesis holds)
+   B=1, P linear         : no admissible Q (LP infeasible)
+   B=1, P max of 3 linear: min osc(Q) = 20.1263  (Lemma predicts >= 1 when hypothesis holds; hypothesis holds)
+   B=2, P linear         : min osc(Q) = 73.0328  (Lemma predicts >= 2 when hypothesis holds; hypothesis holds)
+   B=2, P max of 3 linear: no admissible Q (LP infeasible)
+   B=2, P linear         : no admissible Q (LP infeasible)
+   B=2, P max of 3 linear: min osc(Q) = 63.4567  (Lemma predicts >= 2 when hypothesis holds; hypothesis holds)
+   B=3, P linear         : min osc(Q) = 109.6817  (Lemma predicts >= 3 when hypothesis holds; hypothesis holds)
+   B=3, P max of 3 linear: no admissible Q (LP infeasible)
+   B=3, P linear         : min osc(Q) = 106.4177  (Lemma predicts >= 3 when hypothesis holds; hypothesis holds)
+   B=3, P max of 3 linear: min osc(Q) = 104.5332  (Lemma predicts >= 3 when hypothesis holds; hypothesis holds)
+(2) pair encoding:
+   pair encoding: components equal (|X|+b, |X|+1-b) on 30 random circuits: OK
+(3) difference-of-monotone decomposition:
+   DC decomposition: F = G - H, G and H non-decreasing, size <= 4s on 200 random circuits: OK
+ALL OK
+===== tests/test_amplitude.py: exit ok =====
+===== tests/test_referee.py =====
+(1) CKR Appendix A recursion: 372 random uniform families, sunflower candidate always has >= 2 members: OK
+(2) ordered closure with fan-in 3: 30 random circuits, invariants I1-I4 hold: OK
+ALL OK
+===== tests/test_referee.py: exit ok =====
+===== overall: ALL PASSED =====

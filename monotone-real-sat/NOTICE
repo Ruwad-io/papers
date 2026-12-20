@@ -1,0 +1,10 @@
+Monotone real circuits for unique 3-SAT: bounds in the number of variables
+Copyright 2026 Sameh Mohamed (Ruwad, Paris, France).
+
+Code in code/ and lean/ is licensed under the Apache License 2.0 (LICENSE).
+The paper in paper/ is licensed under CC BY 4.0 (LICENSE-TEXT).
+
+Third-party code:
+lean/MonotoneRealSat/Ext/ contains Lean code from other projects under the Apache License 2.0;
+see lean/MonotoneRealSat/Ext/LICENSE-* and the header of each file.
+

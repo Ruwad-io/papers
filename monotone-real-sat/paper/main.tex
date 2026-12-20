@@ -1,0 +1,853 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[textwidth=5.75in,textheight=8.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Exc}{\mathrm{Exc}}
+\newcommand{\Act}{\mathrm{Act}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+\raggedbottom
+\begin{document}
+
+\title[Monotone real circuits for unique 3-SAT]{Monotone real circuits for unique $3$-SAT:\\ bounds in the number of variables}
+
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+
+
+\begin{abstract}
+Give a monotone circuit one input bit for each strict $3$-clause on $n$ variables, telling whether the clause is deleted. The
+circuit must answer $1$ when the remaining formula has exactly one model and $0$ when it has none. Gates may compute arbitrary
+non-decreasing real functions of at most $r$ arguments, and the circuit may be randomised. Our main result is that
+$2^{\Omega_r(n^{3/4}/\log n)}$ gates are needed, and $2^{\Omega_r(\sqrt n/\log n)}$ when every variable occurs at most five times.
+The proof transfers the robust-sunflower bound of Cavalar, Kumar and Rossman to monotone real circuits by an ordered closure,
+and encodes Reed--Solomon graphs into $3$-CNFs with $O(q^{4/3})$ variables. We show that the exponent $3/4$ is the limit of
+such encodings, that $1/2$ cannot be improved in the bounded-occurrence case without a new record for explicit monotone real
+circuit lower bounds, and that for monotone Boolean formulas the answer is $2^{\Theta(n)}$. None of this bears on P versus NP.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model}
+For $n\ge3$ let $\cC_n$ be the set of \emph{strict} $3$-clauses on variables $z_1,\dots,z_n$: three
+literals on three distinct variables. There are $M=M_n=8\binom n3$ of them. A \emph{deletion
+pattern} is a vector $X\in\{0,1\}^{\cC_n}$; the clause $C$ is present if $X_C=0$ and deleted if
+$X_C=1$. Let $\#(X)$ be the number of assignments $z\in\{0,1\}^n$ satisfying all present clauses
+and $\SAT_n(X)=[\#(X)\ge1]$. Deleting clauses can only create models, so $\SAT_n$ is a
+non-decreasing Boolean function of $M$ bits, and every monotone Boolean function of $N$ bits whose
+positive certificates are checkable by small circuits is a restriction of some $\SAT_n$; the
+question is how large $n$ must be, and this paper measures everything in $n$.
+
+A \emph{monotone real circuit} of fan-in at most $r$ is a directed acyclic graph whose sources are
+input coordinates or real constants and whose other nodes (\emph{gates}) carry arbitrary
+non-decreasing functions $\R^k\to\R$, $k\le r$, with no requirement of continuity, precision or
+computability. Its size is the number of gates. It \emph{decides} a set of inputs with a threshold
+$\tau$ if the output is $\ge\tau$ exactly there; a threshold is itself a gate of fan-in one, so we
+count it in the size. A \emph{randomized} monotone real circuit is a probability distribution over
+such circuits of size at most $L$, chosen independently of the input; it \emph{separates} two sets
+of inputs with success $2/3$ if every input of the first set is accepted, and every input of the
+second set rejected, with probability at least $2/3$. Monotone real circuits contain monotone
+Boolean circuits, $(\max,\min,+)$ circuits with non-negative scalars, and monotone arithmetic
+circuits on non-negative values.
+
+\emph{Unique-3-SAT by deletions}, $\mathrm{U3D}_n$, is the promise problem of separating
+$\{X:\#(X)=1\}$ from $\{X:\#(X)=0\}$. Since $\SAT_n$ itself separates them, any lower bound for
+$\mathrm{U3D}_n$ is a lower bound for $\SAT_n$. The trivial upper bound is a monotone formula
+\begin{equation}\label{eq:trivialUB}
+\SAT_n(X)=\bigvee_{z\in\{0,1\}^n}\ \bigwedge_{C\ \text{violated by}\ z}X_C
+\end{equation}
+of size $2^n\binom n3$: every $z$ violates exactly one clause on each triple of variables.
+
+\subsection{Results}
+\begin{theorem}[circuits]\label{thm:main}
+There are absolute constants $c>0$, $C$ and $n_0$ such that for all $n\ge n_0$ and all fan-ins
+$2\le r\le n^{3/4}/(C\log_2n)$, every randomized monotone real
+circuit of fan-in at most $r$ that separates $\{\#(X)=1\}$ from $\{\#(X)=0\}$ on deletion patterns
+of $3$-CNFs with $n$ variables, with success $2/3$, has at least $2^{c\,n^{3/4}/(r\log_2 n)}$ gates.
+The bound already holds on an explicit family of patterns that fix all but $O(n^{3/2})$ clauses;
+on it, any circuit with $L$ gates has advantage at most $L\,2^{-c\,n^{3/4}/(r\log_2 n)}$ between two
+explicit input distributions supported (up to mass $2^{-\Omega(n^{3/4})}$) on the two sides of the
+promise.
+\end{theorem}
+
+In particular, for each fixed $r$ the bound is $2^{c_r n^{3/4}/\log n}$ with $c_r=c/r$, and the
+fan-in may grow with $n$: gates with $n^{o(1)}$ arguments still need $2^{n^{3/4-o(1)}}$ gates. Some
+restriction on $r$ is necessary, since one gate of fan-in $M$ computes $\SAT_n$; we do not know
+whether the factor $1/r$ in the exponent is necessary.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,fill=gray!8,text width=3.3cm,minimum height=1.15cm},arr/.style={->,thick}]
+\node[box] (a) at (0,0) {robust sunflowers\\ (Cavalar--Kumar--\\ Rossman)};
+\node[box] (b) at (3.9,0) {ordered closure:\\ all real values of\\ a gate at once (\S\ref{sec:closure})};
+\node[box] (c) at (7.8,0) {Harnik--Raz graph\\ function is hard for\\ monotone real circuits};
+\node[box] (d) at (7.8,-1.9) {Reed--Solomon graphs\\ inside $3$-CNFs with\\ $O(q^{4/3})$ variables};
+\node[box,fill=orange!20] (e) at (3.9,-1.9) {$2^{\Omega(n^{3/4}/\log n)}$ gates\\ for unique $3$-SAT\\ (\cref{thm:main})};
+\node[box,fill=gray!20] (f) at (0,-1.9) {limit: $3/4$ is optimal\\ for such encodings\\ (\cref{sec:graph})};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr,dashed] (e)--(f);
+\end{tikzpicture}
+\caption{The proof of \cref{thm:main} in five steps, and where it stops.}
+\label{fig:proof}
+\end{figure}
+\begin{theorem}[bounded occurrences]\label{thm:sparse}
+There are absolute constants $c'>0$, $C'$ and $n_0$ such that for all $n\ge n_0$ and all
+$2\le r\le\sqrt n/(C'\log_2n)$ there is an explicit template with $n$ variables, $O(n)$
+clauses and at most five occurrences of each variable, on which every randomized monotone real
+circuit of fan-in $\le r$ separating $\#=1$ from $\#=0$ with success $2/3$ has at least
+$2^{c'\sqrt n/(r\log_2 n)}$ gates.
+\end{theorem}
+
+\begin{theorem}[formulas, via Pitassi--Robere]\label{thm:formula}
+There are $c>0$ and $n_0$ such that for every $n\ge n_0$, every monotone Boolean formula that
+separates $\{\#(X)=1\}$ from $\{\#(X)=0\}$ on deletion patterns of $3$-CNFs with $n$ variables has size
+at least $2^{cn}$, even on a family of templates with $O(n)$ clauses and at most five occurrences
+per variable, computable in polynomial time. The same holds for monotone switching networks, monotone
+span programs over $\R$ and monotone comparator circuits. By
+\eqref{eq:trivialUB} this is tight up to the constant $c$.
+\end{theorem}
+
+The theorem rests on \cite[Theorems~7 and~10]{PR17}, which need $10$-regular expanders with an
+\emph{odd} number of vertices; \cref{lem:odd} produces them, for every odd order $\ge11$, from the
+bipartite Ramanujan multigraphs of \cite{MSS} (see \cref{rem:constants}).
+
+The constant $c$ in \cref{thm:formula} is astronomically small (\cref{rem:constants}); the theorem is
+a transfer of \cite{PR17} and the point is that nothing is lost in the exponent. The next statements
+say why \cref{thm:main} stops at $3/4$ and what would be needed to go further.
+
+\begin{proposition}[limits]\label{prop:limits}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every deletion template that computes the Harnik--Raz graph function with parameters $(q,h)$
+(in the weak sense of \cref{prop:barrier}) has $n\ge\frac3e hq^{1/3}$ variables when $q\ge8$.
+Since that function has monotone formulas of size $q^{h+1}$, no such transfer gives more than
+$2^{O(n^{3/4}\log n)}$.
+\item On templates with bounded occurrences the number of optional clauses is $O(n)$. A bound
+$2^{n^{\gamma}}$ with $\gamma>1/2$ in \cref{thm:sparse} would therefore give an explicit monotone
+function of $N$ bits, computable in NP, with monotone real circuit complexity $2^{N^{\gamma-o(1)}}$,
+above the best bounds known to us: $2^{\Omega(N^{1/2}/\log N)}$ for monotone real circuits \cite{CKR,Cslib}, and
+$2^{\Omega(N^{1/2})}$ for monotone Boolean circuits \cite{She26}.
+\item (\cref{rem:lifting}) The dag-like lifting theorems known to us \cite{GGKS,LMMPZ,dRV} give, through
+\cref{lem:csp}, only $2^{n^{1/2-o(1)}}$ for $\mathrm{U3D}_n$. If dag-like (real) lifting held with
+index gadgets of polylogarithmic size (\cref{hyp:lift}; compare Conjecture~1 of \cite{LMMPZ}, which
+asks for a full-range property of index gadgets of size independent of the number of coordinates),
+the same transfer would give $2^{n/\mathrm{polylog}\,n}$.
+\end{enumerate}
+\end{proposition}
+
+The same inputs measure the price of one final subtraction. The companion paper E \cite{PaperE} shows, using
+\cref{thm:main} on blocks of polylogarithmic size, that if $P-Q$ separates uniquely satisfiable from unsatisfiable patterns
+with margin $\delta$ and $P$ is a polynomial-size monotone real circuit, then $Q(\one)-Q(\zero)\ge\delta M/\mathrm{polylog}\,M$,
+and that range $M$ always suffices.
+
+\subsection{What is missing}
+\begin{itemize}
+\item Whether the monotone real circuit complexity is $2^{n^{1-o(1)}}$: this needs a hard function other than the graph function,
+or lifting with gadgets of polylogarithmic size (\cref{sec:open}, item 1).
+\item The formula version for monotone \emph{real} formulas, and the necessity of the factor $1/r$ for fan-in $r$.
+\end{itemize}
+
+\subsection{Related work and what is new}
+\emph{Monotone circuit lower bounds for explicit functions.} Cavalar, Kumar and Rossman \cite{CKR}
+proved $2^{\Omega(N^{1/2}/\log N)}$ for the Harnik--Raz function of $N$ bits using the robust
+sunflower lemma. Sheshadri \cite{She26}, building on the derandomized robust sunflowers of Cavalar,
+Fabris, Mukhopadhyay, Srinivasan and Yehudayoff \cite{CFMSY}, removes the logarithm: a monotone function
+of $N$ bits in logspace-uniform $\mathsf{NC}^2$ (hence in NP) needs monotone Boolean circuits of size
+$2^{\Omega(\sqrt N)}$ (preprint, August 2026). To our knowledge no explicit function in NP is known to need
+$2^{N^{\gamma}}$ with $\gamma>1/2$. Rao \cite{Rao26} reproves it with spread matchings and shows that bipartite
+perfect matching on $v$ vertices needs $2^{\Omega(v^{1/2})}$, i.e.\ $2^{\Omega(N^{1/4})}$ in the
+number $N=v^2$ of input bits, after the bound $2^{v^{\Omega(1)}}$ of \cite{CGSS}. An AI-generated manuscript in OpenAI's public
+repository~\cite{OAIsun} claims the fixed-petal sunflower conjecture, a bound $B_r^k$ for families of
+$k$-sets without a sunflower with $r$ petals; it recalls that no such bound holds for robust
+sunflowers, since there are families of size $(\log k)^{(1-o(1))k}$ without one~\cite{ALWZ}. It
+therefore does not improve the route through \cref{lem:sunflower}. A version for monotone \emph{real} circuits, with control of the advantage at every
+threshold and of randomized mixtures, is formalized in Lean in the Cslib Frontier library
+\cite{Cslib} (we consulted the documentation, not the source). Our Section~\ref{sec:closure} gives an
+independent proof of such a statement, by a different bookkeeping (one unweighted family per gate,
+filled in order of decreasing values). We claim no priority for the base bound.
+
+\emph{Lifting.} Garg, G\"o\"os, Kamath and Sokolov \cite{GGKS} lifted resolution width to monotone
+(real) circuit size through dag-like communication (rectangle-dags, and triangle-dags for real
+circuits, by the characterisation of \cite{HPnote}), with index gadgets of polynomial size; Lovett,
+Meka, Mertz, Pitassi and Zhang \cite{LMMPZ} reduced the gadget to near-linear size (also for
+triangle-dags) and state a conjecture aimed at smaller gadgets (a full-range property of the index
+gadget, their Conjecture~1); de Rezende and Vinyals
+\cite{dRV} proved a colourful version with gadget size $(\abs\Sigma\,w\log n)^{1+\varepsilon}$
+\cite[Cor.~12]{dRV} and new bounds for monotone real circuits. For monotone \emph{formulas}, Pitassi and Robere \cite{PR17} obtained
+$2^{\Omega(N)}$ for a constraint satisfaction function over a constant alphabet.
+
+\emph{Satisfiability with clause bits.} Hrube\v s and Pudl\'ak \cite{HP17} studied monotone real
+circuits whose inputs are the clauses of a $k$-CNF and which must reject every satisfiable set while
+accepting a constant fraction of random sets; their bounds are exponential for $k\approx\log n$ and
+only polynomial for constant $k$ (their Remark~23(i) states without proof an explicit $3$-CNF with
+bound $2^{n^{\Omega(1)}}$). Our problem has the opposite polarity (clauses are deleted), $k=3$, and
+a uniqueness promise; it is a restriction of theirs in spirit but not formally comparable, and we
+do not attempt a formal comparison.
+
+\emph{What is new.} (i) The transfer of the Harnik--Raz bound to $3$-SAT measured in the number of
+variables, with width $3$, uniqueness, randomization and bounded occurrences
+(\cref{thm:main,thm:sparse}); the encoding with $O(q^{4/3})$ variables uses an additive FFT and a
+three-way split of the symbols. (ii) The matching limitation (\cref{prop:limits}(a)), proved by
+a dimension count over degree-$3$ polynomials. (iii) The observation that for formulas the
+Pitassi--Robere bound gives the optimal $2^{\Theta(n)}$ for all large $n$ (\cref{thm:formula}); this
+is a direct consequence of \cite{PR17} that we have not found stated, together with a small repair:
+\cite{PR17} need Ramanujan graphs of odd order and quote \cite{MSS}, whose graphs are bipartite, and
+\cref{lem:odd} bridges the two. Each of these is modest; we think their combination answers cleanly the question
+``how many variables does a hard instance of monotone unique $3$-SAT need''.
+
+\subsection{Organisation}
+\Cref{sec:prelim} fixes templates and the sunflower lemma. \Cref{sec:closure} proves the closure
+theorem for monotone real circuits. \Cref{sec:graph} proves \cref{thm:main} and the barrier.
+\Cref{sec:sparse} proves \cref{thm:sparse,thm:formula} and discusses lifting. \Cref{sec:open} lists open problems. The finite
+lemmas were checked by programs (\cref{rem:tests}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Templates}
+A \emph{template} on $n$ variables is a set $\mathcal F$ of strict $3$-clauses (\emph{fixed}) and a
+family $(\mathcal O_e)_{e\in E}$ of pairwise disjoint nonempty sets of strict $3$-clauses
+(\emph{optional packets}) disjoint from $\mathcal F$. For $X\in\{0,1\}^E$ its models are the
+assignments satisfying $\mathcal F$ and every $\mathcal O_e$ with $X_e=0$. Setting $X_C=0$ for
+$C\in\mathcal F$, $X_C=X_e$ for $C\in\mathcal O_e$ and $X_C=1$ otherwise is a \emph{monotone
+projection}: any monotone real circuit (formula) for $\SAT_n$ or for $\mathrm{U3D}_n$ yields one of
+the same size for the template. In all our templates except in \cref{prop:barrier} every packet is a
+single clause.
+
+\emph{Anchors and gates.} Three \emph{anchor} variables $a_0,a_1,a_2$ are forced to $0$ by the seven
+clauses that exclude the seven nonzero assignments of $(a_0,a_1,a_2)$. A clause with fewer than three
+literals is made strict by adding positive anchor literals. A gate $u\leftrightarrow\ell\wedge\ell'$
+($\ell,\ell'$ literals of distinct variables other than $u$) is written
+$(\neg u\vee\ell\vee a_0)$, $(\neg u\vee\ell'\vee a_0)$, $(u\vee\neg\ell\vee\neg\ell')$; a gate
+$u\leftrightarrow v\oplus w$ by the four strict clauses excluding the wrong values of $u$. In a
+template built from \emph{free} variables and gates in topological order, every model is determined
+by its free variables, and an assignment of the free variables extends to a model iff the
+propagated values satisfy the remaining clauses. All templates below have this form.
+
+\subsection{Robust sunflowers}
+For $p\in(0,1)$ let $W_p$ be a random subset of the universe containing each element independently
+with probability $p$. A family $\cR$ of sets with \emph{core} $K=\bigcap\cR$ is a
+\emph{$(p,\varepsilon)$-robust sunflower} if $K\notin\cR$ (so $\abs\cR\ge2$ when its members are
+distinct and of equal size) and $\Pr[\exists S\in\cR:\ S\subseteq W_p\cup K]>1-\varepsilon$.
+
+\begin{lemma}[{\cite[Thm.~1.3 and Appendix~A]{CKR}}, after \cite{ALWZ,Rao}]\label{lem:sunflower}
+There is an absolute constant $B\ge1$ such that for $p,\varepsilon\in(0,1/2]$ every family of at
+least $(B\log_2(\ell/\varepsilon)/p)^\ell$ distinct sets of size $\ell$ contains a
+$(p,\varepsilon)$-robust sunflower with at least two members (equivalently, $K\notin\cR$).
+\end{lemma}
+\emph{On the convention.} The definition in \cite[\S1.1]{CKR} does not require $K\notin\cR$, and
+read literally their Theorem~1.3 would be trivial (a single set is a robust sunflower). Their proof
+(Appendix~A, induction on $\ell$, with $r=B\log(\ell/\varepsilon)/p$; enlarging $B$ we may assume
+$B\ge1$, so $r\ge2$) produces a sunflower with at least two members: for $\ell=1$ it is the whole
+family, of size $\ge r\ge2$; if the family is $r$-spread it is the whole family, of size $\ge
+r^\ell\ge2$; otherwise some nonempty $T$ has $\abs{\mathcal F_T}>r^{\ell-\abs T}$, which forces
+$\abs T<\ell$, and the sunflower of the link $\mathcal F_T$ given by induction, with at least two
+members, is lifted by adding $T$. This is the form we use.
+We use only $p=1/2$ and write $\beta_m=(2B\log_2(m/\varepsilon))^m$: a family of distinct $m$-sets
+without $(1/2,\varepsilon)$-robust sunflower (with at least two members) has fewer than $\beta_m$
+members.
+
+\section{An ordered closure for monotone real circuits}\label{sec:closure}
+
+Let $U$ be a finite universe, $N=\abs U$, $\mu$ a probability distribution on subsets of $U$ (the
+\emph{positive} distribution; $X\sim\mu$) and $Y$ the uniform random subset of $U$. Fix integers
+$r\ge1$, $s\ge1$ and $\varepsilon\in(0,1/2]$, and let
+\[
+ \pi_m=\max_{\abs S=m}\Pr[S\subseteq X],\quad
+ \lambda=\sum_{m=s+1}^{rs}\beta_m\pi_m,\quad
+ \eta=\varepsilon\sum_{j=0}^{rs}\binom Nj,\quad
+ \kappa=\sum_{m=1}^{s}2^m\beta_m\pi_m .
+\]
+
+\begin{theorem}\label{thm:closure}
+Let $g$ be the output of a monotone real circuit of fan-in at most $r$ with $L$ gates, whose output
+node is a gate, and let $\tau\in\R$. No assumption is made on $\kappa$.
+\begin{enumerate}[label=(\alph*)]
+\item Either $\Pr[g(Y)\ge\tau]\ge1-L\eta$, or
+\[
+  \Pr[g(X)\ge\tau]\ \le\ \kappa\,\bigl(\Pr[g(Y)\ge\tau]+L\eta\bigr)+L\lambda .
+\]
+\item In both cases
+$\Pr[g(X)\ge\tau]\le\max(1,\kappa)\bigl(\Pr[g(Y)\ge\tau]+L\eta\bigr)+L\lambda$. In particular, if
+$\kappa\le1$ then
+\[
+  \Pr[g(X)\ge\tau]\ \le\ \Pr[g(Y)\ge\tau]+L(\lambda+\eta).
+\]
+\end{enumerate}
+Part (b) also holds for a randomized circuit (a distribution over circuits with at most $L$ gates
+chosen independently of the input), with probabilities over the circuit and the input.
+\end{theorem}
+
+The randomized statement follows by averaging, since (b) is linear in the two probabilities. The
+deterministic ones follow from the next lemma.
+Inputs are identified with subsets of $U$, and $g(y)$ denotes the value of wire $g$ on input $y$.
+
+\begin{lemma}\label{lem:invariant}
+Process the gates in a topological order. There are sets $\Exc\subseteq2^U$ (\emph{exceptional
+inputs}) with $\Pr[Y\in\Exc]\le L\eta$ and $\Act\subseteq\operatorname{supp}\mu$ (\emph{active
+positives}) with $\Pr[X\notin\Act]\le L\lambda$ and, for every wire $g$ and every $x\in\Act$, a set
+$S_g(x)\subseteq x$ with $\abs{S_g(x)}\le s$ such that
+\begin{equation}\label{eq:inv}
+ y\notin\Exc,\ \ S_g(x)\subseteq y\quad\Longrightarrow\quad g(y)\ge g(x).
+\end{equation}
+Moreover, for every gate $g$ and every $m\ge1$, the sets $S_g(x)$ of size $m$ $(x\in\Act)$ take fewer
+than $\beta_m$ distinct values.
+\end{lemma}
+
+\begin{proof}
+The sets $\Exc$ and the complement of $\Act$ only grow during the procedure; \eqref{eq:inv} is
+proved for the exceptional set at the time the wire is processed, hence holds for the final one.
+For an input wire $i$ put $S_i(x)=x\cap\{i\}$; for a constant put $S(x)=\emptyset$. Both satisfy
+\eqref{eq:inv} with no exception.
+
+Let $g=\phi(g_1,\dots,g_k)$, $k\le r$, be the next gate, $\phi$ non-decreasing. Let $x_1,x_2,\dots$
+be the currently active positives sorted so that $g(x_1)\ge g(x_2)\ge\cdots$ (ties broken
+arbitrarily) and put $T_x=\bigcup_iS_{g_i}(x)$, so $T_x\subseteq x$ and $\abs{T_x}\le rs$. If
+$y\notin\Exc$ and $T_x\subseteq y$ then $g_i(y)\ge g_i(x)$ for all $i$ by \eqref{eq:inv}, hence
+$g(y)\ge g(x)$.
+
+Start with an empty family $\cA$ (one family for this gate, kept for all thresholds). For
+$t=1,2,\dots$: add $T_{x_t}$ to $\cA$; then, as long as some $D\subseteq U$ with $\abs D\le rs$,
+$D\notin\cA$, satisfies
+\begin{equation}\label{eq:sat}
+ \Pr[\exists S\in\cA:\ S\subseteq Y\cup D]>1-\varepsilon,
+\end{equation}
+add such a $D$ to $\cA$ (a \emph{secondary insertion}) and declare exceptional the inputs of
+$E_D=\{y:\ D\subseteq y,\ \nexists S\in\cA\ S\subseteq y\}$, $\cA$ being the family just before the
+insertion. If $Y\in E_D$ then $Y\cup D=Y$ contains no member of $\cA$, so $\Pr[Y\in E_D]<\varepsilon$
+by \eqref{eq:sat}. Each $D$ is inserted at most once at this gate, so the exceptional mass added at
+this gate is at most $\eta$. When no $D$ qualifies (the family is \emph{saturated}), let $S_g(x_t)$
+be a member of $\cA$ of minimum size among those contained in $T_{x_t}$; there is one since
+$T_{x_t}\in\cA$.
+
+\emph{Claim: at step $t$, every member $S$ of $\cA$ satisfies: $S\subseteq y\notin\Exc$ implies
+$g(y)\ge g(x_t)$.} Induction on insertion order. A member inserted as $T_{x_u}$, $u\le t$,
+guarantees $g(y)\ge g(x_u)\ge g(x_t)$ by the previous paragraph. If $D$ is a secondary insertion and
+$y\supseteq D$ is not exceptional, then $y\notin E_D$, so $y$ contains a member inserted before $D$,
+which by induction guarantees $g(y)\ge g(x_t)$. Applied to $S=S_g(x_t)$ at step $t$ this gives
+\eqref{eq:inv} for $g$ and $x_t$; later insertions only add exceptions.
+
+\emph{Distinct values.} Let $\cR$ be a family of at least two distinct chosen certificates
+$S_g(x)$, all of size $m$, and suppose $\cR$ is a $(1/2,\varepsilon)$-robust sunflower with core $K$.
+Let $t$ be the step at which the last member of $\cR$ is chosen for the first time, as
+$S_g(x_t)$. At that moment all members of $\cR$ belong to the saturated family $\cA$, so
+$\Pr[\exists S\in\cA:\ S\subseteq Y\cup K]>1-\varepsilon$, and $\abs K<m\le rs$; by saturation
+$K\in\cA$. But $K\subsetneq S_g(x_t)\subseteq T_{x_t}$, contradicting the minimality of
+$S_g(x_t)$. Hence the distinct chosen certificates of size $m$ contain no robust sunflower and number
+fewer than $\beta_m$ (\cref{lem:sunflower}).
+
+\emph{Removal.} Now remove from $\Act$ every $x$ with $\abs{S_g(x)}>s$. Each such $x$ satisfies
+$S_g(x)\subseteq x$, so the removed $\mu$-mass is at most $\sum_{m=s+1}^{rs}\beta_m\pi_m=\lambda$.
+The remaining positives satisfy \eqref{eq:inv} for $g$ and keep their older certificates. Summing
+over the $L$ gates gives the two mass bounds.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:closure}]
+Let $Z=\{x\in\Act:\ g(x)\ge\tau\}$. If some $x\in Z$ has $S_g(x)=\emptyset$, then by
+\eqref{eq:inv} $g(y)\ge\tau$ for all $y\notin\Exc$, so $\Pr[g(Y)\ge\tau]\ge1-L\eta$: this is the first
+alternative of (a), and (b) is then trivial because its right-hand side is at least
+$\Pr[g(Y)\ge\tau]+L\eta\ge1$. Otherwise define the measure
+$\nu=\sum_{x\in Z}\mu(x)\,\mathcal L(Y\mid S_g(x)\subseteq Y)$
+on subsets of $U$. Its total mass is $\mu(Z)$, it is carried by $\{y:\ g(y)\ge\tau\}\cup\Exc$ by
+\eqref{eq:inv}, and its density with respect to the uniform law is
+\[
+ \frac{d\nu}{dY}(y)=\sum_{x\in Z}\mu(x)2^{\abs{S_g(x)}}[S_g(x)\subseteq y]
+ \le\sum_{m=1}^s 2^m\sum_{\abs S=m}\mu\{x\in Z:\ S_g(x)=S\}
+ \le\sum_{m=1}^s2^m\beta_m\pi_m=\kappa,
+\]
+using \cref{lem:invariant} for the number of distinct certificates and
+$\mu\{x:S_g(x)=S\}\le\Pr[S\subseteq X]\le\pi_{\abs S}$. Hence
+$\mu(Z)=\nu(2^U)\le\kappa\,\Pr[Y\in\{g\ge\tau\}\cup\Exc]\le\kappa\,(\Pr[g(Y)\ge\tau]+L\eta)$, and
+$\Pr[g(X)\ge\tau]\le\mu(Z)+\Pr[X\notin\Act]\le\mu(Z)+L\lambda$. This is the second alternative of
+(a), and it implies (b).
+\end{proof}
+
+\begin{remark}
+The only delicate point is that a real gate has many thresholds. The procedure uses one family per
+gate, filled in order of decreasing values, so each candidate core is paid for once per gate, whatever
+the number of distinct values; the time at which a set enters the family plays the role of a weight.
+The library \cite{Cslib} states a result of the same kind (advantage at every threshold, randomized
+mixtures, fan-in $k$); we read only its documentation and have not compared the proofs.
+
+Two refinements come for free. First, the hypothesis $\kappa\le1$ of the additive bound is not
+needed for the dichotomy (a), which is multiplicative: when $\kappa<1$, a threshold of a small
+circuit that does not accept almost every $Y$ accepts the positive distribution with probability at
+most $\kappa\Pr[g(Y)\ge\tau]$ plus the error terms, which is smaller than $\Pr[g(Y)\ge\tau]$ itself.
+Second, the events $\{D\subseteq Y\}$ and $\{\text{no member of }\cA\text{ lies in }Y\cup D\}$ are
+independent (the second depends only on $Y\setminus D$), so $\Pr[Y\in E_D]<\varepsilon2^{-\abs D}$
+and $\eta$ can be replaced throughout by $\varepsilon\sum_{j\le rs}\binom Nj2^{-j}$. We keep the
+simpler $\eta$, which suffices below.
+\end{remark}
+
+\section{Reed--Solomon graphs and the proof of Theorem~\ref{thm:main}}\label{sec:graph}
+
+\subsection{The graph function}
+Let $q=2^d$ and $U=\Fq\times\Fq$. For $h\le q$ let $\mathcal P_h$ be the $q^h$ polynomials of degree
+$<h$ over $\Fq$, and $\Gamma(P)=\{(a,P(a)):a\in\Fq\}$ its graph. The \emph{graph function}
+$\mathrm{HR}_{q,h}(X)$ is $1$ iff $X\supseteq\Gamma(P)$ for some $P\in\mathcal P_h$ (a variant of the
+Harnik--Raz function, as in \cite{CKR,Cslib}).
+
+\begin{lemma}\label{lem:graphbound}
+Let $r\ge2$, $c_0=160B$, $q=2^d$ with $s:=\floor{q/(c_0r\log_2q)}\ge1$, and $h=rs$. Let $X=\Gamma(P)$
+for $P$ uniform in $\mathcal P_h$ and $Y$ uniform on $2^U$. Then $\Pr[\mathrm{HR}_{q,h}(Y)=1]\le
+2^{-q/2}$, and every monotone real circuit of fan-in $\le r$ with $L$ gates (randomized or not) and
+output $g$ satisfies $\Pr[g(X)\ge\tau]-\Pr[g(Y)\ge\tau]\le2L\,16^{-s}$ for all $\tau$. Moreover, for a
+deterministic circuit and every $\tau$, either $\Pr[g(Y)\ge\tau]\ge1-L\,16^{-s}$ or
+$\Pr[g(X)\ge\tau]\le\frac17\Pr[g(Y)\ge\tau]+2L\,16^{-s}$; in particular, if the set $\{g\ge\tau\}$
+contains more than a fraction $\frac17+2L\,16^{-s}$ of the $q^h$ graphs, then it contains all but a
+fraction $L\,16^{-s}$ of the subsets of $U$.
+\end{lemma}
+
+\begin{proof}
+Union bound: $q^h2^{-q}=2^{rsd-q}\le2^{-q/2}$ since $rsd\le q/c_0$. For the circuit apply
+\cref{thm:closure} with $N=q^2$ and $\varepsilon=q^{-4rs}$ (if the output is an input, replacing the
+circuit by a single identity gate on that input, which does not increase $L\ge1$). A set $S$ of $m\le h$ points has $\Pr[S\subseteq X]=0$ if two points share a first
+coordinate and $q^{-m}$ otherwise, since the values of a uniform $P\in\mathcal P_h$ at $m\le h$
+distinct points are independent and uniform (interpolation). Thus $\pi_m\le q^{-m}$ for $m\le rs$.
+Next $\log_2(m/\varepsilon)\le\log_2(rs)+4rs\log_2q\le5rs\log_2q$, so
+$2B\log_2(m/\varepsilon)\le10Brs\log_2q\le q/16$ and $\beta_m\pi_m\le16^{-m}$. Hence
+$\kappa\le\sum_{m\ge1}8^{-m}=\frac17$, $\lambda\le\sum_{m>s}16^{-m}\le16^{-s}$, and
+$\eta\le q^{-4rs}(rs+1)q^{2rs}\le q^{-rs}\le16^{-s}$ (here $q\ge4$ because $s\ge1$). The first claim
+is \cref{thm:closure}(b) and the dichotomy is \cref{thm:closure}(a), with
+$\kappa L\eta+L\lambda\le2L\,16^{-s}$. No step uses a bound on $r$ other than $s\ge1$, so the lemma
+holds uniformly in $r$.
+\end{proof}
+
+\subsection{Evaluating all symbols with few variables}
+Fix the basis $u_k=T^{k-1}$ $(1\le k\le d)$ of $\Fq=\mathbb F_2[T]/(\text{irreducible})$ over
+$\mathbb F_2$, let $V_j=\langle u_1,\dots,u_j\rangle$ and $L_j(T)=\prod_{a\in V_j}(T-a)$.
+
+\begin{lemma}\label{lem:subspace}
+$L_0=T$, $L_{j+1}=L_j\,(L_j+L_j(u_{j+1}))$, and $L_j(T)=\sum_{i\le j}c_{j,i}T^{2^i}$ with
+$c_{j,j}=1$. For every $c\in\Fq$, $\prod_{a\in c+V_j}(T-a)=L_j(T)+L_j(c)$.
+\end{lemma}
+\begin{proof}
+By induction $L_j$ is a linearized polynomial (only exponents $2^i$), hence $\mathbb F_2$-linear as a
+map. Then $\prod_{a\in c+V_j}(T-a)=L_j(T-c)=L_j(T)+L_j(c)$, and $V_{j+1}=V_j\cup(u_{j+1}+V_j)$ gives
+the recursion; $L_j^2$ and $L_j(u)L_j$ are linearized, so $L_{j+1}$ is too.
+\end{proof}
+
+\emph{Remainder tree.} Start from $f=P$ at the root coset $V_d=\Fq$. A node is a coset $c+V_{j+1}$
+with a polynomial of degree $<2^{j+1}$; its children are $c+V_j$ and $c+u_{j+1}+V_j$, and each child
+receives $f$ reduced modulo its own polynomial $L_j(T)+L_j(c')$, which divides the parent's. That
+divisor is monic of degree $2^j$ with at most $j+2$ terms, so the long division costs $2^j(j+1)$
+multiplications by constants and as many additions. At the leaves ($j=0$) the remainders are
+$f\bmod(T+c)=P(c)$ \cite{GM}. Over the tree there are at most $qd(d+1)/2$ multiplications by
+constants and as many additions. Since the coefficient bits are free variables, every symbol is an
+$\mathbb F_2$-linear function of them; a multiplication by a constant is a $d\times d$ matrix over
+$\mathbb F_2$, written with at most $d^2$ XOR gates, an addition with $d$. In total at most $qd^4$
+XOR gates for $d\ge3$.
+
+\begin{lemma}[the graph template]\label{lem:template}
+For $d\ge3$, $q=2^d$ and $1\le h\le q$ there is a template $\cT_{q,h}$ with one optional clause
+$O_{a,b}$ for each point $(a,b)\in U$, at most $qd^4+12q^{4/3}+qd+3$ variables and $O(qd^4+q^{4/3})$
+fixed clauses, such that for every deletion pattern $X\subseteq U$ the models of $\cT_{q,h}$ are in
+bijection with $\{P\in\mathcal P_h:\ \Gamma(P)\subseteq X\}$. In particular graphs have exactly one
+model and sets containing no graph have none.
+\end{lemma}
+\begin{proof}
+Free variables: the $hd$ coefficient bits of $P$. Gates: the XOR circuit above, producing the $d$
+bits of each $P(a)$. Split these $d$ bits into three groups of sizes $d_1,d_2,d_3\in[1,\ceil{d/3}]$.
+For each group build all value indicators by a prefix tree of AND gates (a node for a prefix of length
+$i\ge2$ is the AND of its parent and the literal of the next bit; prefixes of length one are
+literals), at most $2^{\ceil{d/3}+1}\le4q^{1/3}$ gates per group and row. Write $b=(b_1,b_2,b_3)$ by
+groups and let $U_{a,b_1},V_{a,b_2},W_{a,b_3}$ be the leaf literals. The optional clause is
+$O_{a,b}=\neg U_{a,b_1}\vee\neg V_{a,b_2}\vee\neg W_{a,b_3}$, on three distinct variables; it is
+violated exactly when $P(a)=b$. Fixed clauses are the gate clauses and the anchor clauses; none is a
+negative clause on three leaf literals, so optional clauses are distinct from fixed ones and from each
+other. Models are determined by the coefficient bits, all fixed clauses hold, and the present
+optional clauses hold iff $(a,P(a))\in X$ for every $a$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $n$ be large and $d$ the largest integer with $n_0:=qd^4+12q^{4/3}+qd+3\le n$ ($q=2^d$). By
+maximality $n<2q(d+1)^4+12(2q)^{4/3}+2q(d+1)+3\le40q^{4/3}$ for large $n$, since
+$12\cdot2^{4/3}<31$ and $d^4=o(q^{1/3})$; so $(n/40)^{3/4}\le q\le n^{3/4}$ and $\log_2q\le\log_2n$.
+Take $C=16c_0$ and $r\le n^{3/4}/(C\log_2n)$: then $q/(c_0r\log_2q)\ge(n/40)^{3/4}/(c_0r\log_2n)\ge1$
+because $40^{3/4}<16$, so $s=\floor{q/(c_0r\log_2q)}\ge1$ and
+$s\ge q/(2c_0r\log_2q)\ge n^{3/4}/(32c_0\,r\log_2n)$. Let $h=rs$ as in \cref{lem:graphbound} and pad
+$\cT_{q,h}$ with $n-n_0$ variables, each forced to $0$ by a clause $(\neg v\vee a_0\vee a_1)$; this
+preserves the bijection of \cref{lem:template}. The patterns of \cref{lem:graphbound} restricted
+to the optional clauses give: $X$ (a graph) has exactly one model; $Y$ has no model except with
+probability $2^{-q/2}$. A randomized circuit separating the promise with success $2/3$ has, after the
+monotone projection, $\Pr[\text{accept }X]-\Pr[\text{accept }Y]\ge2/3-(1/3+2^{-q/2})\ge1/4$, so
+$2L\,16^{-s}\ge1/4$ and $L\ge16^s/8=2^{4s-3}\ge2^s\ge2^{c\,n^{3/4}/(r\log_2n)}$ with $c=1/(32c_0)$.
+For the same reason the advantage of any circuit with $L$ gates is at most
+$2L\,16^{-s}\le L\,2^{-s}$. The
+template has $q^2=O(n^{3/2})$ optional clauses.
+\end{proof}
+
+\subsection{Why the exponent stops at $3/4$}
+\begin{proposition}\label{prop:barrier}
+Let $q\ge8$ and $1\le h\le q$. Let $\cT$ be a template on $n$ variables with pairwise disjoint
+optional packets $\mathcal O_{a,b}$, $(a,b)\in U$, such that for every $P\in\mathcal P_h$: (i) $\cT$
+has a model for the pattern $X=\Gamma(P)$; (ii) $\cT$ has no model for $X=\Gamma(P)\setminus\{\pi\}$,
+for every $\pi\in\Gamma(P)$. Then $\sum_{j\le3h}\binom nj\ge q^h$, and therefore
+$n\ge\frac3e\,hq^{1/3}$.
+\end{proposition}
+\begin{proof}
+For a clause $C$ let $v_C(z)=\prod_{\ell\in C}[\ell\text{ false at }z]$, a multilinear polynomial of
+degree $3$ in $z$, and $\beta_{a,b}=\sum_{C\in\mathcal O_{a,b}}v_C$. For each $P$ choose a model
+$z(P)$ for $X=\Gamma(P)$. If $b\ne P(a)$ the packet $\mathcal O_{a,b}$ is present, so
+$\beta_{a,b}(z(P))=0$. If $b=P(a)$ then $\beta_{a,b}(z(P))>0$: otherwise $z(P)$ would satisfy the
+packet, hence be a model for $\Gamma(P)\setminus\{(a,b)\}$ (the packets are disjoint, so the clauses
+present for this pattern are those present for $\Gamma(P)$ plus $\mathcal O_{a,b}$), contradicting
+(ii). Fix distinct $a_1,\dots,a_h\in\Fq$ and for $b\in\Fq^h$ let
+$\Phi_b=\prod_i\beta_{a_i,b_i}$, a polynomial of degree $\le3h$. Then $\Phi_b(z(P))\ne0$ iff
+$P(a_i)=b_i$ for all $i$, i.e.\ iff $P$ is the interpolant of $b$. The $q^h\times q^h$ matrix
+$(\Phi_b(z(P)))$ is thus a permuted diagonal matrix with nonzero diagonal, so the $\Phi_b$ are
+linearly independent as functions on $\{0,1\}^n$, and they lie in the space of multilinear
+polynomials of degree $\le3h$, of dimension $\sum_{j\le3h}\binom nj$. If $3h\le n$ this sum is at most
+$(en/3h)^{3h}$, giving $n\ge\frac3ehq^{1/3}$; if $3h>n$ then $2^n\ge q^h$ gives $n\ge h\log_2q>\frac n3\log_2q$,
+so $q<8$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:limits}(a)]
+The hypotheses of \cref{prop:barrier} are satisfied by any template computing $\mathrm{HR}_{q,h}$ on
+graphs and on graphs minus a point. By \eqref{eq:trivialUB} applied to $\mathrm{HR}_{q,h}$, a monotone
+formula of size $q^h\cdot q$ computes it, so a transfer yields at most $2^{(h+1)\log_2q}$; with
+$n\ge\frac3ehq^{1/3}\ge\frac3e\max(h^{4/3},q^{1/3})$ we get $h=O(n^{3/4})$ and $\log q=O(\log n)$, so
+this is $2^{O(n^{3/4}\log n)}$.
+\end{proof}
+
+For the parameters of \cref{lem:graphbound}, $h=\Theta(q/\log q)$, so \cref{prop:barrier} gives
+$n=\Omega(q^{4/3}/\log q)$ against $O(q^{4/3})$ in \cref{lem:template}: the encoding is optimal up to
+a logarithmic factor, and the residual gap between \cref{thm:main} and \cref{prop:limits}(a) is
+$(\log n)^2$ in the exponent. Numerically, the least $n$ allowed by the dimension count is
+$\approx1.1\,hq^{1/3}$ (\cref{rem:tests}).
+
+\section{Bounded occurrences, formulas and lifting}\label{sec:sparse}
+
+\begin{lemma}[five occurrences]\label{lem:five}
+Let $\cT$ be a template with single-clause packets, $t$ occurrences of literals in all its clauses, and
+every variable occurring at least once. There is a template $\cT'$ with the same optional index set,
+at most $8t$ variables and $13t$ clauses, in which every variable occurs at most five times, and for
+every pattern $X$ a bijection between the models of $\cT$ and of $\cT'$.
+\end{lemma}
+\begin{proof}
+Replace each occurrence of a variable $v$ by a fresh copy, in its clause. If $v$ has $k\ge2$ copies
+$v_1,\dots,v_k$, add the implications $v_i\Rightarrow v_{i+1}$ (indices mod $k$), which force all
+copies equal. Write $u\Rightarrow w$ as the single clause $(\neg u\vee w\vee a_0)$, where
+$(a_0,\dots,a_6)$ are seven fresh variables forced to $0$ by the \emph{seven-anchor gadget}: the
+clauses $\neg a_i\vee a_{i+1}\vee a_{i+2}$ ($i\bmod7$) and the negative clauses on the triples
+$\{0,2,4\},\{1,3,5\},\{1,4,6\},\{2,3,5\}$. The all-zero word is its only solution: if two cyclically
+consecutive positions are $0$ the cyclic clauses propagate $0$ backwards to all positions; otherwise
+the zeros are pairwise non-consecutive and must meet the four negative triples. To meet $\{2,3,5\}$:
+if $a_2=0$ then $a_1=a_3=1$, so $a_5=0$ (triple $135$), so $a_4=a_6=1$ and $146$ is all true; if
+$a_3=0$ then $a_2=a_4=1$, so $a_0=0$ (triple $024$), so $a_1=a_6=1$ and $146$ fails; if $a_5=0$ then
+$a_4=a_6=1$, so $a_1=0$, so $a_0=a_2=1$ and $024$ fails. Inside the gadget $a_0$ and $a_6$ occur four
+times and the others five; with the external use of $a_0$, every anchor occurs at most five times,
+and each copy occurs three times. Counting: at most $t$ copies, at most $t$ implications, each with
+seven anchors and eleven gadget clauses.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sparse}]
+Apply \cref{lem:five} to $\cT_{q,h}$ of \cref{lem:graphbound}: it has $q^2+O(qd^4+q^{4/3})\le K_1q^2$
+clauses for an absolute constant $K_1$, hence
+$n'\le24K_1q^2$ variables, five occurrences, $O(q^2)$ clauses. To reach an exact budget $n\ge n'+42$, add
+autonomous seven-anchor blocks, each possibly with one extra variable $u$ forced to $0$ by
+$(\neg u\vee a_0\vee a_6)$ (then $a_0,a_6$ occur five times); every integer $\ge42$ is a sum of
+$7$s and $8$s. Given $n$, take the largest $d$ with $24K_1q^2+42\le n$; then $q\ge c_1\sqrt n$ for an
+absolute $c_1>0$, and $s\ge1$ as soon as $r\le\sqrt n/(C'\log_2n)$ with $C'=c_0/c_1$. The argument of
+\cref{thm:main} gives $L\ge16^s/8\ge2^s$ with
+$s\ge q/(2c_0r\log_2q)\ge c_1\sqrt n/(2c_0\,r\log_2n)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:limits}(b)]
+A template with at most five occurrences per variable has at most $5n/3$ clauses, hence $N\le5n/3$
+optional bits. Restricted to its optional bits, $\SAT_n$ is an explicit monotone function of $N$
+bits whose positive certificates are checkable in polynomial time, and the two sides of the promise
+are explicit sets of inputs of it. A bound $2^{n^\gamma}$ for $\mathrm{U3D}_n$ obtained on such a
+template is therefore a bound $2^{\Omega(N^\gamma)}$ for separating two explicit sets of inputs of an
+explicit monotone function in NP on $N$ bits.
+\end{proof}
+
+\subsection{Constraint satisfaction functions}
+Let $H$ be a constraint hypergraph: a vertex set $V$ of size $n'$ and constraints $e_1,\dots,e_c$,
+each a tuple of at most $k$ distinct vertices, every vertex in some constraint; let $\Sigma$ be an
+alphabet of size $\sigma$. The function $\SAT_{\Sigma,H}$ has one input bit $t_{j,\alpha}$ for each $j$
+and $\alpha\in\Sigma^{e_j}$ (``$\alpha$ is allowed at $e_j$'') and is $1$ iff some $x\in\Sigma^V$ has
+$t_{j,x|_{e_j}}=1$ for all $j$.
+
+\begin{lemma}[CSP transfer]\label{lem:csp}
+There is a template with optional clauses indexed by the bits $t_{j,\alpha}$ (deleted iff allowed), on
+at most $3+5\sigma n'+(k-1)c\sigma^k$ variables (at most $3+5\sigma n'$ if $k\le3$), whose models for
+the pattern $t$ are in bijection with the satisfying assignments of the CSP $t$. If every vertex lies
+in at most $\Delta$ constraints, every variable occurs $O_{k,\sigma,\Delta}(1)$ times.
+\end{lemma}
+\begin{proof}
+Encode $x_v$ by $\ceil{\log_2\sigma}$ free bits and build all value indicators by a prefix tree of AND
+gates (at most $4\sigma$ gates); forbid unused codes by unit clauses on their indicators. For a tuple
+$\alpha$ at $e_j=(v_1,\dots,v_{k'})$ let $y_i$ be the indicator of $x_{v_i}=\alpha_i$. If $k'\le3$
+the optional clause is $\neg y_1\vee\dots\vee\neg y_{k'}$ padded with anchors; otherwise build
+$I_{j,\alpha}=y_1\wedge\dots\wedge y_{k'}$ by a chain of $k'-1$ AND gates and use the optional clause
+$(\neg I_{j,\alpha}\vee a_0\vee a_1)$. The optional clause is violated iff $x|_{e_j}=\alpha$; all
+other variables are determined by the free bits.
+\end{proof}
+
+For a multigraph $G=(V,E)$ put, as in \cite{PR17},
+$\varepsilon(G)=\min\{\abs{\mathrm{Cut}(S)}/\abs S:\ S\subseteq V,\ 0<\abs S\le\floor{\abs V/2}\}$,
+where $\mathrm{Cut}(S)$ is the set of edges with exactly one end in $S$, counted with multiplicity.
+
+\begin{lemma}[one more vertex]\label{lem:odd}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $G$ is a $d$-regular multigraph without loops and $\theta_2$ is the second largest eigenvalue of its
+adjacency matrix, then $\varepsilon(G)\ge(d-\theta_2)/2$.
+\item Let $d$ be even, let $G$ be a $d$-regular multigraph without loops on an even number of
+vertices, and let $e_1,\dots,e_{d/2}$ be pairwise disjoint edges of $G$. Let $G'$ be obtained from $G$
+by deleting $e_1,\dots,e_{d/2}$ and adding a new vertex $w$ joined by one edge to each of their $d$
+endpoints. Then $G'$ is a $d$-regular multigraph without loops on $\abs V+1$ vertices and
+$\varepsilon(G')\ge\min(\varepsilon(G)/2,\,d)$; in particular $G'$ is connected if
+$\varepsilon(G)>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $v=\abs V$, $0<\abs S\le v/2$ and $x=\one_S-\frac{\abs S}{v}\one$, a vector orthogonal to
+$\one$ with $\|x\|^2=\abs S(v-\abs S)/v\ge\abs S/2$. If $A$ is the adjacency matrix (with
+multiplicities), then
+$\abs{\mathrm{Cut}(S)}=\sum_{\{a,b\}\in E}(x_a-x_b)^2=d\|x\|^2-x^{\top}Ax\ge(d-\theta_2)\|x\|^2$.
+
+(b) Regularity and the absence of loops are clear: each of the $d$ endpoints loses one edge and
+gains one, and $w$ has $d$ distinct neighbours. Let $S\subseteq V\cup\{w\}$ with
+$0<\abs S\le\floor{(\abs V+1)/2}=\abs V/2$, put $S_0=S\setminus\{w\}$, and compare the contribution of
+each $e_i=\{a,b\}$ to $\mathrm{Cut}_G(S_0)$ with the contribution of the two new edges $aw,bw$ to
+$\mathrm{Cut}_{G'}(S)$; all other edges contribute equally to both. If $w\notin S$: the new edges
+contribute $[a\in S]+[b\in S]\ge[\text{exactly one of }a,b\text{ in }S]$. If $w\in S$: they contribute
+$[a\notin S]+[b\notin S]\ge[\text{exactly one of }a,b\text{ in }S]$. Hence
+$\abs{\mathrm{Cut}_{G'}(S)}\ge\abs{\mathrm{Cut}_G(S_0)}$ in both cases, and $\abs{S_0}\le\abs V/2$. If
+$w\notin S$ this is at least $\varepsilon(G)\abs S$. If $S=\{w\}$ the cut has $d$ edges. If $w\in S$
+and $\abs S\ge2$ it is at least $\varepsilon(G)(\abs S-1)\ge\varepsilon(G)\abs S/2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:formula}]
+\emph{The graphs.} By \cite[Theorem~1.1]{MSS}, for every $k\ge1$ there is a bipartite $10$-regular
+multigraph $G_k$ on $2k$ vertices, the union of ten perfect matchings, all of whose eigenvalues other
+than $\pm10$ are less than $2\sqrt9=6$ in absolute value; by \cite{Cohen} such a graph can be computed
+in time polynomial in $k$. It has no loops, and $\varepsilon(G_k)\ge(10-6)/2=2$ by
+\cref{lem:odd}(a). For $k\ge5$ take five edges of one of the ten matchings and apply
+\cref{lem:odd}(b): for every odd $v=2k+1\ge11$ we get a connected $10$-regular multigraph $G'_v$
+without loops, with $v$ vertices, $m=5v$ edges and $\varepsilon(G'_v)\ge1$.
+
+\emph{The bound of Pitassi and Robere.} They consider \cite[Thms.~1, 4, 7, 10, Lemma~5]{PR17} the
+function $\SAT_{\Sigma,H}$ where $H$ is the
+variable--constraint graph of the Tseitin formula of a connected $10$-regular graph $G$ with an odd
+number of vertices and $m$ edges, all vertices having charge $1$: the CSP
+variables are the edges, the constraints are the $2^{9}\abs{V(G)}=2^9m/5$ clauses of the Tseitin
+formula (each of arity $10$), and $\Sigma=[\lambda]\times\{0,1\}$ with $\lambda=2^{181}$, so
+$\abs\Sigma=2^{182}$. Their $1$-inputs $\mathcal Y(x)$ allow at each constraint only the
+restriction of $x$, so that $x$ is the unique satisfying assignment; their $0$-inputs $\mathcal N(y)$
+are unsatisfiable. Their Theorem~10 states that for a $d$-regular $G$ with an odd number of vertices
+the search problem of the Tseitin formula has algebraic gap complexity at least
+$\varepsilon(G)m/(3d)$, and their Theorem~7 turns gap complexity at least $\epsilon m$ and an
+integer $\lambda>2^{1/\epsilon}$ into the bound $2^{\delta m}/(d+1)$, $\delta=\epsilon\log_2\lambda-1$,
+for Razborov's rank measure on the pair $(\mathcal Y,\mathcal N)$. For $G=G'_v$ the gap complexity
+is at least $m/30\ge m/180$, so with their parameters $\epsilon=1/180$, $\lambda=2^{181}$ the rank
+measure is at least $2^{m/180}/11$. (In \cite{PR17} the graph is ``a Ramanujan graph with an odd
+number of vertices'', with a reference to \cite{MSS} and the remark that multigraphs do as well; the
+graphs of \cite{MSS} are bipartite, hence of even order, and $G'_v$ replaces them. We use their
+Theorems~7 and~10 for multigraphs without loops, as they do.) The rank measure is a lower bound for
+monotone formulas, switching networks, span programs over $\R$ and
+comparator circuits. The rank measure $\mu_A$ of \cite[Def.~2]{PR17} depends only on the
+matrix $A$ indexed by $\mathcal U\times\mathcal V$ and on the rectangles $\{(u,v):u_i=1,v_i=0\}$, and
+\cite[Lemma~5]{PR17} holds for every monotone $f$ with $\mathcal U\subseteq f^{-1}(1)$,
+$\mathcal V\subseteq f^{-1}(0)$; hence the bound applies to every such device
+separating $\mathcal U$ from $\mathcal V$, not only to $\SAT_{\Sigma,H}$.
+
+\emph{The transfer.} By \cref{lem:csp} with $n'=m$, $c=2^9m/5$, $k=10$, the
+function is a monotone projection of a template on $O(m)$ variables, in which $1$-inputs have
+exactly one model and $0$-inputs none; every edge lies in $2\cdot2^9$ constraints, so \cref{lem:five}
+brings the occurrences to five. The resulting template $\cT_v$ has at most $K_2v$ variables for an
+absolute constant $K_2$. Given $n\ge11K_2+42$, let $v$ be the largest odd integer with
+$K_2v+42\le n$ and pad $\cT_v$ to exactly $n$ variables with seven-anchor blocks as in the proof of
+\cref{thm:sparse}. Then $m=5v\ge5(n-42)/K_2-10$, and separating $\#=1$ from $\#=0$ on this template
+needs size $2^{m/180}/11\ge2^{cn}$ for all $n\ge n_0$.
+\end{proof}
+
+\begin{remark}\label{rem:constants}
+The constant is absurdly small: $\sigma^{10}=2^{1820}$ variables per constraint. The theorem only
+shows that the exponent is linear. Three comments on the graphs. (1) \cite[Thm.~10]{PR17} assumes a
+$d$-regular graph with an \emph{odd} number of vertices; their application takes $d=10$ and uses
+$\varepsilon(G)\ge1/6$ (this is how $m/180$ arises). The oddness is used in their proof and cannot be dropped by quoting bipartite
+graphs; \cref{lem:odd} supplies odd orders, and since it gives all of them, \cref{thm:formula} holds
+for every large $n$ and not only along a sequence. (2) The expansion needed is far below what is
+available: $\varepsilon(G'_v)\ge1$, so the gap complexity is at least $m/30$, and
+\cite[Thm.~7]{PR17} applied with $\epsilon=1/30$ would already allow $\lambda=2^{31}$ and
+$\delta=1/30$, that is an alphabet of size $2^{32}$ instead of $2^{182}$. We keep the parameters of
+\cite{PR17} in the proof. (3) The graphs of \cite{MSS} are multigraphs and their existence proof is
+not constructive; \cite{Cohen} computes them in polynomial time, which is the only sense in which the
+templates of \cref{thm:formula} are explicit. Any explicit family of $10$-regular loopless
+multigraphs of even orders $v_1<v_2<\cdots$ with $\varepsilon\ge1/3$ and $v_{i+1}/v_i$ bounded
+could be used instead, with the same conclusion for all large $n$.
+\end{remark}
+
+\begin{remark}[lifting]\label{rem:lifting}
+Let $F$ be an unsatisfiable $3$-CNF on $n'$ variables of resolution width $w$, and $\Ind_m$ the index
+gadget. The monotone Karchmer--Wigderson game of $\SAT_{[m],H_F}$ ($H_F$ the clause hypergraph of $F$),
+restricted to Alice's CSPs allowing a single tuple per clause (unique solution) and Bob's CSPs
+forbidding the tuples $\alpha$ for which $(y_i[\alpha_i])_i$ falsifies the clause, solves the lifted
+search problem $\mathrm{Search}(F)\circ\Ind_m^{n'}$. A monotone real circuit separating these two
+sets yields a triangle-dag of the same size for this problem \cite{HPnote} (as used in
+\cite{GGKS}), and the known lower bounds for triangle-dags are: size $n'^{\Theta(w)}$ for
+$m=n'^{\Delta}$ with a large constant $\Delta$ \cite[Thm.~2]{GGKS}; logarithm of the size
+$\Omega(\delta w\log m)$ when $m^{1-\delta}=\Omega(n'\log m)$ \cite[Thm.~7.5(2)]{LMMPZ}; and size
+$m^{\Omega(w)}$ once $m\ge(w\log n')^{1+\varepsilon}$ \cite[Cor.~12]{dRV} (binary alphabet). The last
+one has the smallest gadget. With \cref{lem:csp} ($k=3$, $\sigma=m$) the template has
+$n=O(n'm)$ variables. For Tseitin formulas of $3$-regular expanders, $w=\Theta(n')$, so
+$n=\Theta(n'^{2+\varepsilon})$ up to logarithmic factors and the bound is
+$2^{\Omega(n^{1/(2+\varepsilon)-o(1)})}$, weaker than
+\cref{thm:main}; a formula of smaller width $w=n'^{a}$, $a<1$, gives the exponent $a/(1+a(1+\varepsilon))$,
+which is smaller still. The encoding of \cref{lem:csp} uses $\Theta(n'\sigma)$ variables; for clauses of width $3$ whose
+literals each depend on a single CSP variable this is unavoidable, since a clause that pins three CSP
+values must use one literal per value. Hence the following would suffice for a nearly linear
+exponent:
+\end{remark}
+
+\begin{hypothesis}\label{hyp:lift}
+There are $C\ge1$ and explicit unsatisfiable $3$-CNFs $F_{n'}$ with $n'$ variables such that monotone
+real circuits separating the two sets of \cref{rem:lifting} for $F_{n'}$ and $\Ind_m$ with
+$m=(\log n')^C$ need $2^{\Omega(n')}$ gates.
+\end{hypothesis}
+Under \cref{hyp:lift}, \cref{lem:csp} gives $2^{\Omega(n/(\log n)^C)}$ for $\mathrm{U3D}_n$. The
+hypothesis is in the spirit of Conjecture~1 of \cite{LMMPZ} (a full-range property for index gadgets
+whose size does not grow with the number of coordinates), but it is neither that conjecture nor
+implied by anything we know.
+
+\begin{remark}[Connection to machine learning]\label{rem:ml}
+A \emph{monotone neural network} has nonnegative weights, arbitrary biases and nondecreasing activations (threshold,
+ReLU, sigmoid, \dots); Mikulincer and Reichman \cite{MR} studied the threshold case and showed, through monotone Boolean
+circuit lower bounds, that such networks can be exponentially larger than unrestricted ones. A neuron
+$x\mapsto\sigma(\sum_iw_ix_i+b)$ with $w\ge0$ is a tree of fan-in-$2$ additions, fan-in-$1$ multiplications by $w_i\ge0$
+and one fan-in-$1$ nondecreasing gate, so a monotone network with $E$ weighted connections and $N$ neurons is a monotone
+real circuit of fan-in $2$ with at most $2E+N$ gates. \Cref{thm:main} with $r=2$ therefore says: every monotone network,
+or probability distribution over such networks, whose thresholded output separates uniquely satisfiable from
+unsatisfiable deletion patterns with success $2/3$ has $2^{\Omega(n^{3/4}/\log n)}=2^{\Omega(M^{1/4}/\log M)}$ connections
+or neurons, and $2^{\Omega(\sqrt n/\log n)}$ on the bounded-occurrence patterns of \cref{thm:sparse}, whatever the depth
+and the activations. This is a lower bound for monotone networks only; unlike \cite{MR} it gives no separation, since no
+small unrestricted network for $\mathrm{U3D}_n$ is known. The corresponding statement for unrestricted ReLU networks, through a
+difference of two monotone networks, is proved in \cite{PaperE}.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}[label=(\arabic*)]
+\item Is the monotone real circuit complexity of $\mathrm{U3D}_n$ equal to $2^{n^{1-o(1)}}$? By
+\cref{prop:limits} this needs a hard function other than the graph function, or lifting with gadgets
+of polylogarithmic size (\cref{hyp:lift}).
+\item Is the monotone \emph{real} formula complexity of $\mathrm{U3D}_n$ equal to $2^{\Theta(n)}$?
+\item Is the factor $1/r$ in the exponent of \cref{thm:main} necessary for gates of fan-in $r$?
+\end{enumerate}
+
+\begin{remark}[programs]\label{rem:tests}
+The folder \texttt{tests/} contains Python scripts, with their output, that check: the remainder tree
+against Horner's rule ($d\le8$); \cref{lem:template} by exhaustive propagation for $q\in\{8,16\}$
+(models $=$ polynomials with graph in $X$, uniqueness on graphs); the variable counts for $d\le9$ (at
+these sizes the term $qd^4$ dominates, so the ratio $n_0/q^{4/3}$ still grows: the exponent $3/4$ is
+asymptotic); the seven-anchor gadget and \cref{lem:five}; \cref{lem:csp} on random CSPs of arity
+$2$--$4$; the procedure of \cref{lem:invariant} run exactly on $180$ random monotone
+real circuits over universes of $6$--$7$ elements (invariant, exceptional mass, absence of robust
+sunflowers, density); the dimension count of \cref{prop:barrier}; and (referee check) that the recursion of
+\cite[Appendix~A]{CKR} always returns a subfamily with at least two members, and the closure with
+fan-in $3$. Two further scripts check the statements added in this version:
+\texttt{test\_closure\_general.py} runs the procedure of \cref{lem:invariant} exactly on $220$ random
+circuits and checks both alternatives of \cref{thm:closure}(a) at every threshold of every gate
+(including cases with $\kappa>1$) and the bound $\Pr[Y\in E_D]<\varepsilon2^{-\abs D}$;
+\texttt{test\_odd\_expander.py} checks \cref{lem:odd} exhaustively on random bipartite regular
+multigraphs with up to $14$ vertices. (The script \texttt{test\_amplitude\_promise.py} belongs to the part of an earlier version that moved to \cite{PaperE}.)
+\end{remark}
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-monotone-real-sat} (files \texttt{MonotoneRealSat/J*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} \eqref{eq:trivialUB}, Lemma~\ref{lem:subspace}, Proposition~\ref{prop:barrier}, Lemma~\ref{lem:odd}.
+\item \emph{Checked under an explicit hypothesis:} Theorem~\ref{thm:closure}, Lemma~\ref{lem:invariant}, Lemma~\ref{lem:graphbound} (with \ref{lem:sunflower} (for $p=1/2$) as hypothesis).
+\item \emph{Partly checked:} Theorem~\ref{thm:formula} (the odd expanders, with the cited spectral result as hypothesis).
+\end{itemize}
+The other statements are proved in the text only.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{ALWZ} R.~Alweiss, S.~Lovett, K.~Wu, J.~Zhang, Improved bounds for the sunflower lemma,
+\emph{Ann. of Math.} 194 (2021). (Cited through \cite{CKR}.)
+\bibitem{CFMSY} B.~Cavalar, T.~B.~Fabris, P.~Mukhopadhyay, S.~Srinivasan, A.~Yehudayoff, Derandomized sunflowers and
+radical lower bounds, arXiv:2611.23109 (2026).
+
+\bibitem{CGSS} B.~Cavalar, M.~G\"o\"os, A.~Riazanov, A.~Sofronova, D.~Sokolov, Monotone circuit
+complexity of matching, arXiv:2507.16105 (2025).
+\bibitem{CKR} B.~P.~Cavalar, M.~Kumar, B.~Rossman, Monotone circuit lower bounds from robust
+sunflowers, arXiv:2012.03883; ECCC TR20-181; \emph{Algorithmica} (2022).
+\bibitem{She26} K.~Sheshadri, Derandomized sunflowers with sharp independence and a square-root exponent for
+monotone circuits, arXiv:2608.07611 (2026).
+
+\bibitem{Cohen} M.~B.~Cohen, Ramanujan graphs in polynomial time, arXiv:1604.03544 (2016). (We use
+only the statement of its abstract: bipartite Ramanujan multigraphs of all degrees and sizes are
+computable in deterministic polynomial time.)
+\bibitem{Cslib} Cslib Frontier, \texttt{Computability.Circuit.Monotone.RealWPluck.HarnikRazLowerBound}
+(Lean library, documentation consulted December 2026),
+\url{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Monotone/RealWPluck/HarnikRazLowerBound.html}.
+\bibitem{dRV} S.~F.~de Rezende, M.~Vinyals, Lifting with colourful sunflowers, \emph{CCC 2025},
+LIPIcs 339, 36.
+\bibitem{PaperE} S.~Mohamed, Which subtrahends can compute the assignment problem? Lower bounds for $(\max,+,-)$ circuits
+through Minkowski summands, manuscript in preparation, 2026.
+\bibitem{GM} S.~Gao, T.~Mateer, Additive fast Fourier transforms over finite fields, \emph{IEEE Trans.
+Inform. Theory} 56 (2010).
+\bibitem{GGKS} A.~Garg, M.~G\"o\"os, P.~Kamath, D.~Sokolov, Monotone circuit lower bounds from
+resolution, \emph{STOC 2018}; \emph{Theory of Computing} 16 (2020); ECCC TR17-175.
+\bibitem{HP17} P.~Hrube\v s, P.~Pudl\'ak, Random formulas, monotone circuits, and interpolation,
+\emph{FOCS 2017}; ECCC TR17-042.
+\bibitem{HPnote} P.~Hrube\v s, P.~Pudl\'ak, A note on monotone real circuits, ECCC TR17-048 (2017).
+(Cited through \cite{GGKS}.)
+\bibitem{LMMPZ} S.~Lovett, R.~Meka, I.~Mertz, T.~Pitassi, J.~Zhang, Lifting with sunflowers,
+\emph{ITCS 2022}, LIPIcs 215, 104.
+\bibitem{PR17} T.~Pitassi, R.~Robere, Strongly exponential lower bounds for monotone computation,
+\emph{STOC 2017}; ECCC TR16-188.
+\bibitem{MSS} A.~W.~Marcus, D.~A.~Spielman, N.~Srivastava, Interlacing families IV: bipartite Ramanujan
+graphs of all sizes, \emph{FOCS 2015}; arXiv:1505.08010. (We use its Theorem~1.1.)
+\bibitem{Rao26} A.~Rao, Monotone circuit lower bounds from spread matchings, ECCC TR26-129 (2026).
+\bibitem{Rao} A.~Rao, Coding for sunflowers, \emph{Discrete Analysis} (2020). (Cited through \cite{CKR}.)
+\bibitem{MR} D.~Mikulincer, D.~Reichman, Size and depth of monotone neural networks: interpolation and approximation,
+\emph{NeurIPS 2022} (Advances in Neural Information Processing Systems 35); arXiv:2207.05275.
+
+\bibitem{OAIsun} OpenAI, \emph{An exponential bound for sunflowers}, AI-generated manuscript,
+repository \texttt{github.com/openai/math}, family 379, 24 November 2026. (Introduction read; proof
+not checked.)
+
+\end{thebibliography}
+\end{document}
