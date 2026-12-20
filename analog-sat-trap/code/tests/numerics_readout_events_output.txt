@@ -1,0 +1,9 @@
+F  : |s_i(0)| < 0.001, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 0; of these a model is read in transit: 0; NEVER a model: 0
+(i) : |s_i(0)| < 0.001, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 49; of these a model is read in transit: 49; NEVER a model: 0
+(ii): |s_i(0)| < 0.001, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 88; of these a model is read in transit: 51; NEVER a model: 37
+F  : |s_i(0)| < 0.01, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 0; of these a model is read in transit: 0; NEVER a model: 0
+(i) : |s_i(0)| < 0.01, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 49; of these a model is read in transit: 49; NEVER a model: 0
+(ii): |s_i(0)| < 0.01, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 88; of these a model is read in transit: 51; NEVER a model: 37
+F  : |s_i(0)| < 0.1, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 0; of these a model is read in transit: 0; NEVER a model: 0
+(i) : |s_i(0)| < 0.1, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 49; of these a model is read in transit: 49; NEVER a model: 0
+(ii): |s_i(0)| < 0.1, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 88; of these a model is read in transit: 52; NEVER a model: 36

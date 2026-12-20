@@ -1,0 +1,25 @@
+PASS [E1] sigma=+1: ds_i/dx from the original system = h_i - B s_i + f
+PASS [E1] sigma=+1: x dh_i/dx = -B s_i + g
+PASS [E1] sigma=+1: x dB/dx = beta
+PASS [E2] sigma=+1: f, g have no linear part; quadratic parts as stated
+PASS [E3] sigma=+1: sampled |f + 2 sigma(s_j h_k + s_k h_j)| / (4.5 u^2) <= 0.978 <= 1
+PASS [E1] sigma=-1: ds_i/dx from the original system = h_i - B s_i + f
+PASS [E1] sigma=-1: x dh_i/dx = -B s_i + g
+PASS [E1] sigma=-1: x dB/dx = beta
+PASS [E2] sigma=-1: f, g have no linear part; quadratic parts as stated
+PASS [E3] sigma=-1: sampled |f + 2 sigma(s_j h_k + s_k h_j)| / (4.5 u^2) <= 0.978 <= 1
+PASS [E3] exact majorant at u = eta = 1/1000 (the ratio majorant/u^2 is increasing in u, eta): <= 4.5 u^2
+PASS [E4] D' = sum_e (f - g)
+PASS [E4] q' = -(R - 2/x) q - D + x F
+PASS [E4] Q' = -(R - 2/(x+2)) Q - (1+2/x)^2 D + (1+2/x)^2 x F
+PASS [E5] phi' = r(hbar - phi)
+PASS [E5] hbar' = -phi/x
+PASS [E5] (phi - r x hbar)' = 0
+PASS [E5] delta = chi - x gamma: delta' = u1 - u2
+PASS [E5] chi' = -(r - 1/x) chi - delta/x + u1
+PASS [E6] constants of Theorem A, Delta = 1 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 2 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 3 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 10 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 60 (gamma = 0.02352)
+ALL PASS

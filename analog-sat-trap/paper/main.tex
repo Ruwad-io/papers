@@ -1,0 +1,3202 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\hb}{\bar h}
+\DeclareMathOperator{\sgn}{sign}
+
+\begin{document}
+
+\title[Traps in the analog SAT solver of Ercsey-Ravasz and Toroczkai]{Rigorous traps for parity formulas\\ in the analog SAT solver of Ercsey-Ravasz and Toroczkai}
+
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+
+\date{}
+
+\subjclass[2020]{Primary 34D05; Secondary 37C75, 68W99}
+\keywords{Boolean satisfiability, analog computing, continuous-time dynamical system, invariant region, XORSAT, computer-assisted proof}
+
+\begin{abstract}
+The continuous-time SAT solver of Ercsey-Ravasz and Toroczkai evolves spins $s\in[-1,1]^N$ and positive clause weights $a$. It
+was stated in 2012 to find a solution of every satisfiable formula from almost all initial conditions, and Pershin and Nguyen
+observed numerically that on $3$-XORSAT instances all spins may tend to $0$. We prove this phenomenon. Our main result: for the
+four clauses of $x_1\oplus x_2\oplus x_3=1$ there are explicit open sets of initial data from which the spins tend to $0$ while
+the weights diverge, and the sign pattern of the spins is never a solution. For every system of such parity equations, with the
+customary initial weights $a_m(0)=1$, the spins tend to $0$ from a small explicit ball; and for the connected $16$-clause formula
+encoding four equations on $\{1,2,3,4\}$, with weights exactly $1$, there is a non-empty open set of initial spins from which the
+unique solution is never read. The last result follows from a general theorem whose hypotheses are checked in exact rational and
+interval arithmetic; we also certify four explicit boxes of initial data with spins up to $0.6$. For all four weight laws in use,
+a spectral condition gives return to the centre from an open set. The trap sets are small, and their measure is not determined.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The solver and a first result}
+Let $F$ be a CNF formula with variables $x_1,\dots,x_N$ and clauses
+$1,\dots,M$; put $c_{mi}=+1$ if $x_i$ occurs in clause $m$, $c_{mi}=-1$ if
+$\neg x_i$ occurs, $c_{mi}=0$ otherwise, and let $k_m$ be the number of
+variables of clause $m$.  With spins $s_i=+1$ for true and $s_i=-1$ for
+false, Ercsey-Ravasz and Toroczkai \cite{ERT11} introduced the system
+\begin{gather}
+ K_m(s)=2^{-k_m}\!\!\prod_{i:\,c_{mi}\ne0}\!(1-c_{mi}s_i),\qquad
+ V(s,a)=\sum_{m=1}^M a_mK_m(s)^2, \label{eq:K}\\
+ \frac{\dd s}{\dd t}=-\nabla_sV(s,a),\qquad
+ \frac{\dd a_m}{\dd t}=a_mK_m(s)\quad(1\le m\le M), \label{eq:ode}
+\end{gather}
+on the phase space $[-1,1]^N\times(0,\infty)^M$.  A vertex $s\in\{-1,1\}^N$
+satisfies clause $m$ if and only if $K_m(s)=0$.  From now on $F$ denotes the
+satisfiable formula
+\begin{equation}\label{eq:F}
+ F=(x_1\vee x_2\vee x_3)\wedge(x_1\vee\neg x_2\vee\neg x_3)\wedge
+   (\neg x_1\vee x_2\vee\neg x_3)\wedge(\neg x_1\vee\neg x_2\vee x_3),
+\end{equation}
+whose models are the four assignments with an odd number of true variables;
+$F$ encodes the parity equation $x_1\oplus x_2\oplus x_3=1$.  We index its
+clauses by their sign rows, the elements of
+\[
+ \cC=\{(+,+,+),(+,-,-),(-,+,-),(-,-,+)\},
+\]
+write
+$K_c(s)=\frac18\prod_{i=1}^3(1-c_is_i)$ and
+$\av{\psi}=\frac14\sum_{c\in\cC}\psi_c$, and for weights $a=(a_c)_{c\in\cC}$
+we put $A(a)=\av{a_c}$, $\eta_i(a)=\av{a_cc_i}$.
+
+\begin{theorem}[An explicit open trap]\label{thm:main}
+Let $U$ be the set of all $(s,a)\in\R^3\times\R^4$ such that
+\begin{equation}\label{eq:U}
+ -\tfrac1{32}<s_i<0,\qquad
+ \tfrac5{256}<s_i-\eta_i(a)<\tfrac7{256}\quad(i=1,2,3),\qquad
+ \tfrac72<A(a)<\tfrac92 .
+\end{equation}
+Then $U$ is a non-empty open subset of $(-1,0)^3\times(3,\infty)^4$ of
+Lebesgue measure $2^{-32}$, and for every initial condition in $U$ the
+solution of \eqref{eq:K}--\eqref{eq:ode} for the formula $F$ of \eqref{eq:F}
+exists for all $t\ge0$ and satisfies, for all $t\ge0$, all $i$ and all
+$c\in\cC$,
+\[
+ -\tfrac1{32}\,e^{-t/8}<s_i(t)<0,\qquad K_c(s(t))\ge\tfrac19,\qquad
+ a_c(t)>3\,e^{t/8}.
+\]
+In particular $s(t)\to0$, and $s(t)$ never leaves the open orthant
+$(-1,0)^3$, whose closure contains no model of $F$.
+\end{theorem}
+
+Thus, from an open set of initial conditions of positive measure, the
+trajectory neither converges to a solution nor ever passes through an orthant
+whose sign pattern is a solution: the sign pattern violates
+$x_1\vee x_2\vee x_3$ at every time.  The centre $s=0$ belongs to the phase
+space, but the limit is not an equilibrium of the full system
+\eqref{eq:ode}: the weights diverge, and only the projection $s(t)$
+converges.  \Cref{lem:U} describes $U$ further; it contains the box
+$|s_i+\frac1{64}|<\frac1{1024}$, $|a_{(+,+,+)}-\frac{497}{128}|<\frac1{1024}$,
+$|a_c-\frac{517}{128}|<\frac1{1024}$ for the three other clauses.
+\Cref{prop:asymptotics} gives the asymptotics: $e^{-t/8}a_c(t)\to B_\infty$
+for all four clauses, with the same $B_\infty\in(3.48,4.52)$, the quantities
+$s_i-\eta_i(a)$ converge to limits $d_{i,\infty}>0$, and
+$|e^{t/8}s_i(t)+d_{i,\infty}/B_\infty|\le\frac14e^{-t/8}$.
+
+The set $U$ consists of weights near $4$, the weight of the clause
+$x_1\vee x_2\vee x_3$ being about $4\%$ below the three others.  These are
+admissible initial conditions, since only $a_m(0)>0$ is required in
+\cite{ERT11,ERT12}, but they are not the customary ones, $a_m(0)=1$.  The
+value $4$ is an artefact of the proof: for mean weight above $2$ the rescaled
+spins are damped from the start, which makes a box with flat faces
+invariant.  \Cref{thm:unit}(b) below gives the same conclusion for weights
+within $10^{-5}$ of $1$, on a much smaller set; \cref{thm:C} gives
+convergence of the spins to $0$ without any read-out of the solution, with
+weights exactly $1$, for a connected formula with four variables, on a
+minute set of initial spins; and
+\cref{ss:numerics} reports simulations in which the conclusion of
+\cref{thm:main} holds at weight $1$ with an imbalance of a fraction of a
+percent.  All constants in this paper are far from sharp.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=0.55cm,y=0.9cm]
+\draw[->] (0,0)--(10.5,0) node[right] {time $t$};
+\draw[->] (0,0)--(0,2.6);
+\draw[very thick,domain=0:10,samples=60] plot (\x,{1.9*exp(-0.35*\x)}) node[above right] {$|s_i(t)|\to0$};
+\draw[very thick,dashed,domain=0:10,samples=60] plot (\x,{0.4+0.2*\x}) node[right] {weights $a_m(t)\to\infty$};
+\draw[gray] (0,1.9) node[left,black] {$|s(0)|$};
+\node[anchor=west,align=left] at (0.3,-0.55) {sign pattern of $s(t)$: never a model of $F$ (it violates $x_1\vee x_2\vee x_3$)};
+\end{tikzpicture}
+\caption{Schematic picture of the trap of \cref{thm:main} (not to scale): the spins collapse to the centre while the clause weights
+diverge, and the orthant visited by $s(t)$ never encodes a model. Certified tubes are in \cref{sec:explicit}.}
+\label{fig:trap}
+\end{figure}
+\subsection{What has been claimed, and two notions of success}\label{ss:claims}
+We summarise the statements that matter here; \cref{ss:literature} gives
+more detail and our sources.  Two success criteria occur in the literature.
+\begin{itemize}
+\item \emph{Convergence.}  The trajectory flows into a solution.  The original
+ article \cite{ERT11} shows, in its supplement, that the spins stay in the
+ cube, that solutions attract nearby points and that there are no limit
+ cycles.  It then states, on the basis of analytical arguments and
+ simulations, that the system always finds solutions of satisfiable formulas
+ and that the basins of attraction of the solutions, defined by the solution
+ a trajectory flows to, fill the cube $[-1,1]^N$ up to a set of Lebesgue
+ measure zero; the supporting argument, in Sections~E and~E.1 of its
+ supplement, is presented there as a sketch.  A later article of the same
+ authors \cite{ERT12} states without this reservation that, when solutions
+ exist, the system finds them ``from almost all initial conditions (the
+ exception being a set of Lebesgue measure zero)'', the only requirements
+ being $s_i(0)\in[-1,1]$ and $a_m(0)>0$.
+\item \emph{Read-out.}  A 2016 article \cite{VSTE16} points out that the
+ assignment can be read from the orthant of $s$ and checked, without waiting
+ for convergence: the solver succeeds as soon as the sign pattern of $s(t)$
+ is a model.  The same article repeats the claim that solutions are always
+ found, with an exception for highly symmetric formulas at low clause
+ density, for which it refers to the supplement of \cite{ERT11}.
+\end{itemize}
+To be precise, we say that a model is \emph{read} at time $t$ if
+$s_i(t)\ne0$ for all $i$ and the sign vector $(\sgn s_i(t))_i$ is a model.
+Parity constraints are not foreign to this literature: \cite{ERT11} itself
+uses a $3$-XORSAT instance with $15$ variables as an example
+(according to the caption of its Figure~1c,d, initial points are coloured by
+the solution they flow to), and its supplement states that a parity equation on three variables is
+encoded by four $3$-SAT clauses, which is the encoding \eqref{eq:F}.
+
+Pershin and Nguyen \cite{PN25} reported in 2025, from circuit simulations
+with $a_m(0)=1$ and random $s(0)$, that on $3$-regular $3$-XORSAT instances
+with $10$ to $50$ variables, written in conjunctive normal form, the spins
+frequently all tend to zero while the weights keep growing; they observed
+this for four different laws for the weights, among them the law
+\eqref{eq:ode}.
+\emph{The phenomenon studied in this paper is therefore known numerically.
+What we add are proofs, for the law \eqref{eq:ode}: for a single parity
+equation on three variables, with explicit open sets of initial conditions
+(\cref{thm:main,thm:unit}); for every system of parity equations on three
+variables, at unit weights and for very small initial spins
+(\cref{thm:A}); and, for one connected system, a solution that is never
+read, at unit weights and from a minute open set of initial spins
+(\cref{thm:C}).}
+\Cref{thm:A} applies to the instances simulated in \cite{PN25} (for the law
+\eqref{eq:ode}) only when $|s_i(0)|\le1/(6\cdot10^6)$, whereas they draw
+$s(0)$ uniformly from the cube; we prove nothing else about those instances.
+
+\subsection{Weights near one}
+\begin{theorem}[Weights near one]\label{thm:unit}
+Consider the system \eqref{eq:K}--\eqref{eq:ode} for the formula $F$ of
+\eqref{eq:F}, and let $\rho=10^{-6}$.  Suppose that
+\begin{equation}\label{eq:hypunit}
+ |s_i(0)|<\rho,\qquad|s_i(0)-\eta_i(a(0))|<\tfrac32\rho\quad(i=1,2,3),\qquad
+ |A(a(0))-1|<\tfrac12\rho ;
+\end{equation}
+this holds in particular if $|s_i(0)|<\rho$ for all $i$ and
+$|a_c(0)-1|<\rho/2$ for all $c\in\cC$.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(Convergence to the centre.)}  The solution
+ exists for all $t\ge0$, $|s_i(t)|\le100\rho\,e^{-t/8}$ and
+ $a_c(t)>0.89\,e^{t/8}$ for all $c\in\cC$.  The limits
+ $B_\infty=\lim_{t\to\infty}e^{-t/8}A(a(t))$ and
+ $d_{i,\infty}=\lim_{t\to\infty}\bigl(s_i(t)-\eta_i(a(t))\bigr)$ exist, and
+ \[
+  \lim_{t\to\infty}e^{t/8}s_i(t)=-\frac{d_{i,\infty}}{B_\infty},\qquad
+  \bigl|d_{i,\infty}-\bigl(s_i(0)-\eta_i(a(0))\bigr)\bigr|\le\frac{\rho}{16},
+  \qquad |B_\infty-A(a(0))|\le2\cdot10^{-8}.
+ \]
+\item[\textup{(b)}] \textup{(No read-out, weights near one.)}  If moreover
+ $s_i(0)<0$ and $s_i(0)-\eta_i(a(0))>\rho/4$ for $i=1,2,3$, then
+ $s_i(t)<0$ for all $t\ge0$ and all $i$.  The set of these initial
+ conditions is open, has Lebesgue measure $\frac{125}4\rho^7$, lies within
+ $|a_c-1|<8\rho$, and contains the point $s_i=-\rho/4$,
+ $a=(1-3\rho,\,1+\rho,\,1+\rho,\,1+\rho)$.
+\item[\textup{(c)}] \textup{(Weights exactly one.)}  If $a_c(0)=1$ for all
+ $c$ and $\rho/16<|s_i(0)|<\rho$ for all $i$, then there is $T$ such that
+ $\sgn s_i(t)=-\sgn s_i(0)$ for all $t\ge T$ and all $i$.
+\end{enumerate}
+\end{theorem}
+
+Part (b) is the analogue of \cref{thm:main} at the usual weight scale: the
+spins converge to $0$ inside the orthant $(-1,0)^3$, and no model is ever
+read.  The exact unit weight vector is not in the set of (b).
+
+For weights exactly $1$, part (a) gives an open subset of the cube
+$[-1,1]^3$ of initial spins none of which flows to a solution.  \emph{This is
+not a failure of the read-out.}  If $\rho/16<|s_i(0)|<\rho$ for all $i$,
+then by (c) the trajectory ends in the orthant antipodal to the initial one;
+the antipode of a model of $F$ is not a model, and conversely, so the sign
+pattern is a model either at $t=0$ or from some time on.  For the remaining
+initial spins with $|s_i(0)|<\rho$ we prove only (a): the final orthant need
+not be the antipodal one, and that a model is read at some time is there a
+numerical observation, not a theorem.  Half of the eight sign patterns are models of $F$, so a uniformly
+random assignment already satisfies $F$ with probability $\frac12$.  In our
+simulations with unit weights on $F$, about $40\%$ of the initial spin
+vectors drawn uniformly from the cube led to the centre, and every one of
+these trajectories showed a model as sign pattern at some time
+(\cref{ss:numerics}); that percentage is therefore not a failure rate of the
+solver.  For connected instances with several parity equations and unit
+weights, simulations with exact location of the sign changes show
+trajectories whose sign pattern is never a model for one of the two
+instances that we tried (\cref{ss:numerics}, (N3)).  This is the subject of
+the next subsection.
+
+\subsection{Unit weights and several parity equations}\label{ss:unitintro}
+A \emph{parity system} on the variables $x_1,\dots,x_N$ is a finite set
+$\cE$ of equations $x_i\oplus x_j\oplus x_k=b_e$, each on three distinct
+variables, with $b_e\in\{0,1\}$.  Its CNF encoding consists, for each
+equation, of the four clauses on $x_i,x_j,x_k$ that are violated exactly by
+the four assignments violating the equation; the formula $F$ is the parity
+system with the single equation $x_1\oplus x_2\oplus x_3=1$.  For a variable
+$i$ let $r_i$ be the number of equations that contain it.
+
+\begin{theorem}[Unit weights: attraction of the centre]\label{thm:A}
+Let $\cE$ be a parity system with $1\le r_i\le\Delta$ for all $i$, let
+$0<\eps\le\eps_\Delta:=1/(2\cdot10^6\Delta)$ and $\gamma=47040\,\Delta\eps$
+\textup{(}so $\gamma\le0.0236$\textup{)}, and consider the system
+\eqref{eq:K}--\eqref{eq:ode} for the CNF encoding of $\cE$.  If $a_m(0)=1$
+for every clause $m$ and $|s_i(0)|\le\eps$ for every $i$, then for all
+$t\ge0$ and all $i$, $m$,
+\[
+ |s_i(t)|\le140\,\eps\,e^{-(1-\gamma)t/8},\qquad
+ \bigl|e^{-t/8}a_m(t)-1\bigr|\le481\,\eps ,
+\]
+and $e^{-t/8}a_m(t)$ converges as $t\to\infty$.
+\end{theorem}
+
+For the formula $F$ this is weaker than \cref{thm:unit}(a), which allows the
+radius $10^{-6}$ and weights near $1$.  The point of \cref{thm:A} is that it
+holds for every parity system, connected or not.  It says nothing about the
+read-out: as for $F$, the sign pattern of such a trajectory may or may not
+be a model at some time.
+
+\begin{theorem}[The tetrahedron: a solution that is never read]\label{thm:C}
+Let $\cT$ be the formula with $16$ clauses encoding the four equations
+\[
+ x_1\oplus x_2\oplus x_3=1,\quad x_1\oplus x_2\oplus x_4=1,\quad
+ x_1\oplus x_3\oplus x_4=1,\quad x_2\oplus x_3\oplus x_4=1 ,
+\]
+whose only model is $x_1=x_2=x_3=x_4=$ true.  Let
+$\sigma^*=(-1,1,-\frac32,\frac32)$.  There is $\eps_0>0$ such that for every
+initial condition with $a_m(0)=1$ for all $16$ clauses and $s(0)$ in the
+non-empty open set
+\[
+ \cU=\bigl\{\eps\sigma:\ 0<\eps<\eps_0,\ |\sigma_i-\sigma^*_i|<\tfrac1{20}\
+ (i=1,\dots,4)\bigr\}\subset(-1,1)^4,
+\]
+the solution of \eqref{eq:K}--\eqref{eq:ode} for $\cT$ has the following
+properties: $s(t)\to0$ as $t\to\infty$; for every clause $m$,
+$e^{-t/8}a_m(t)$ converges to a limit within $481\max_i|s_i(0)|$ of $1$; and
+the model is never read.  More precisely, there are
+times $0<t_1<t_2<t_3<t_4$ such that the sign vector of $s(t)$ is
+$(-,+,-,+)$, $(-,-,-,+)$, $(-,-,-,-)$, $(-,-,+,-)$ and $(+,-,+,-)$ on the
+intervals $[0,t_1)$, $(t_1,t_2)$, $(t_2,t_3)$, $(t_3,t_4)$ and
+$(t_4,\infty)$, and at each $t_n$ exactly one coordinate of $s$ vanishes.
+\end{theorem}
+
+At each time $t_n$ at least two coordinates of $s$ are negative, so the
+model is not read there whatever convention is used for the sign of $0$.
+The formula $\cT$ is satisfiable and connected: every two of its variables
+occur together in two equations.  It is invariant under all permutations of
+the variables, so the images of $\cU$ under the $24$ permutations of the
+coordinates have the same property.  \Cref{thm:C} thus proves, for one
+connected formula and weights exactly $1$, what the simulations of
+\cref{ss:numerics} show for another connected instance: an open set of
+initial spins from which no model is ever read.
+
+\emph{Scope of \cref{thm:C}.}  The set $\cU$ is open in the spin cube and
+non-empty, so it has positive probability under the customary
+initialisation ($s(0)$ uniform in the cube, $a(0)=(1,\dots,1)$).  It is,
+however, minute, and its size is not explicit.  The proof gives no lower
+bound for $\eps_0$ and the upper bound
+$\eps_0\le\frac{20}{31}\eps_3=\frac{20}{31}\cdot\frac1{6\cdot10^6}<1.08\cdot10^{-7}$
+(here $\frac{31}{20}$ is the largest $|\sigma_i|$ in the closed box);
+the value it actually produces is presumably much smaller, since one of its
+steps only starts at a time $t\approx287$ (\cref{rem:sizes}).  Hence $\cU$ lies
+in the orthant $(-,+,-,+)$ and in $|s_i|<\frac{31}{20}\eps_0<1.7\cdot10^{-7}$;
+its Lebesgue measure is less than $7.8\cdot10^{-28}$, a fraction less than
+$5\cdot10^{-29}$ of $[-1,1]^4$.  Openness holds in the spins only: the
+weights must be exactly $1$ at $t=0$, a set of measure zero in the phase
+space, and we do not prove that the conclusion survives any perturbation of
+$a(0)$.  (The mechanism rests on weight differences of order $\eps^2$ that
+the dynamics creates from equal initial weights; an initial imbalance of
+larger order changes them.)  The simulations of \cref{ss:numerics}, with
+$|s_i(0)|<10^{-3}$ and other instances, are not explained by \cref{thm:C}.
+
+\emph{Explicit boxes.}  \Cref{sec:explicit} complements \cref{thm:C} by a
+computer-assisted statement without small parameter (\cref{thm:tubes}): for
+$k=1,\dots,4$, every initial condition with $|s_i(0)-\frac k{10}\sigma^*_i|\le\rho_k$
+and $|a_m(0)-1|\le0.999\cdot10^{-6}$, where $\rho_k$ is between $10^{-4}$ and
+$10^{-3}$, is never read, and its sign vector is $(+,-,+,-)$ from an explicit
+time on.  These boxes have non-empty interior in the full phase space and reach spins of
+size $0.6$, but they are small, and we do not measure the never-read set.
+
+\Cref{thm:C} is a case of \cref{thm:B}, which concerns $r$-regular parity
+systems (every variable in $r\ge3$ equations) in which any two variables
+occur in a common equation.  Its hypotheses are the signs of two explicit
+one-dimensional integrals, which we enclose in interval arithmetic
+(\cref{lem:signs}), and finitely many polynomial inequalities on a box of
+initial directions, which we check in exact rational interval arithmetic.
+The six-equation instance~(ii) of \cref{ss:numerics} is $3$-regular but not
+of this kind; for it we prove that no model is read on any finite time
+interval (\cref{cor:ii}), and the statement for all times is
+\cref{conj:ii}.
+
+\subsection{What these theorems contradict, and what they do not}\label{ss:contradict}
+We go through the statements of \cref{ss:claims}.
+\begin{itemize}
+\item The sentence of \cite{ERT12} quoted above, as it is written, is
+ contradicted by \cref{thm:main} and by \cref{thm:unit}(b) under either
+ notion of success: the open sets there have positive measure in the phase
+ space and consist of admissible initial conditions.  \Cref{thm:unit}(a)
+ contradicts it only if ``finds'' means convergence.  \Cref{thm:A,thm:C}
+ concern the customary weights $a(0)=(1,\dots,1)$, a set of measure zero in
+ the phase space; they contradict the sentence if ``almost all initial
+ conditions'' is understood for these weights, that is, for almost all
+ $s(0)$ in the cube: \cref{thm:A} if ``finds'' means convergence,
+ \cref{thm:C} under either notion.
+\item The assertion of \cite{ERT11} that the basins of the solutions fill the
+ cube up to measure zero is contradicted with unit initial weights: for $F$
+ by \cref{thm:unit}(a), for every parity system by \cref{thm:A}, and for
+ $\cT$, also under the read-out criterion, by \cref{thm:C}.
+\item The escape argument sketched in Sections~E and~E.1 of the supplement of
+ \cite{ERT11} cannot be completed without further hypotheses: in
+ \cref{thm:main}, and from the time $t_4$ on in \cref{thm:C}, the trajectory
+ stays for ever in a domain without solutions; and \cref{thm:unit}(a)
+ contradicts the assertion of Section~E, as we read it, that stationary
+ points of the spin dynamics with equal values of $K_m$ are unstable
+ (\cref{ss:literature}).  \Cref{thm:A} shows, for every parity system, that
+ the spins return to $0$ after any small perturbation of the spins alone.
+\item The read-out criterion of \cite{VSTE16} fails in \cref{thm:main}, in
+ \cref{thm:unit}(b) and, with weights exactly $1$, in \cref{thm:C}.  It does
+ not fail in \cref{thm:unit}(c), and for the formula $F$ with weights
+ exactly $1$ we have no theorem, and no numerical example, of a read-out
+ failure.
+\item The formula $F$ is highly symmetric and has clause density $4/3$, so it
+ belongs to the class that \cite{VSTE16} excepts; with that exception the
+ claim is not contradicted by our results for $F$ itself.  The formula $\cT$
+ is also highly symmetric (invariant under all permutations of its
+ variables); its clause density is $4$, and we do not know whether the
+ exception of \cite{VSTE16} is meant to include it.  The disconnected
+ formulas $F\wedge G$ and $\cT\wedge G$ of \cref{cor:padding} need not be
+ symmetric and can have any density; they are outside the stated exception.
+ The exception is not made in \cite{ERT11,ERT12}, and \cite{ERT11} uses
+ XORSAT as an example.
+\end{itemize}
+None of the statements contradicted here is presented in
+\cite{ERT11,ERT12} as a theorem with a complete proof.  Our results do not
+contradict the three properties recalled above (confinement to the cube,
+local attractivity of the solutions, absence of limit cycles), nor any
+statement about equilibria of the full system: in our trajectories
+$a(t)\to\infty$.  We make no statement about random formulas, about the hard
+instances for which the solver was designed, or about its practical
+performance.
+
+The paper has no complexity-theoretic content, and the results have no
+bearing on the P versus NP question.  Its subject is the dynamics: claims
+that an analog or continuous-time device solves a constraint problem from
+almost every initial state rest on global statements about basins of
+attraction, and the examples show that for this system such a statement can
+fail on an open set even for a three-variable formula, by a mechanism (the
+weights diverge together while their differences are remembered) that the
+heuristic arguments do not capture.
+
+To our knowledge, no proof of convergence to a non-solution for the system
+\eqref{eq:ode} on a satisfiable formula has been published; our search
+consisted of the references of this paper, their citations as visible on the
+web, and keyword searches (see the end of \cref{ss:literature}).
+
+\subsection{General formulas, other laws, any common threshold}\label{ss:generalintro}
+\Cref{sec:general} adds two local theorems that hold for all four weight laws
+$aK$, $aK^2$, $K$, $K^2$ of \cite{ERT11,PN25} and give sets of initial
+conditions that are open in the full phase space, but of non-explicit size.
+\Cref{thm:spectral} is a spectral criterion: if the sign matrix $C$ of a
+$3$-CNF and a weight vector $\beta>0$ satisfy $C^\top\beta=0$ and
+$2C^\top\mathrm{diag}(\beta)C-\mathrm{diag}(C^\top\mathrm{diag}(\beta)C)\succ0$,
+then near $(0,\beta)$ the spins return to the centre; every parity system
+qualifies with $\beta=\mathbf 1$.  \Cref{thm:threshold} gives a connected
+$3$-CNF with $5$ variables, $22$ clauses and a unique model, and an open set
+of initial conditions containing points with $a(0)=\mathbf1$, from which no
+read-out by a common threshold (in either direction, with the threshold, the
+tie rule and the time chosen after the fact) ever gives the model.  Further
+claims of our notes (switching between laws, exponentially many restarts on a
+chain of such blocks, algebraic independence of samples) are recorded in
+\cref{rem:switching,rem:ax} without proof; \cref{rem:replicator} writes the
+weights as a replicator dynamics, and \cref{prop:read} shows by a certified
+computation that the trapping orthant of \cref{thm:C} also contains initial
+conditions that read the model.
+
+
+\subsection{What is missing}
+\begin{itemize}
+\item \emph{Size of the traps.} All sets are far from optimal: the radius $10^{-6}$ of \cref{thm:unit} compares with a numerically
+observed basin of about $40\%$ of the cube, and in \cref{thm:C} the size is not explicit.
+\item \emph{Larger instances.} For general XORSAT instances we prove convergence to the centre only from a small ball, and the
+never-read property only for one formula; random instances are not covered.
+\item \emph{Other laws and perturbed weights.} The detailed analysis uses $\dot a_m=a_mK_m$ and weights exactly $1$ in \cref{thm:C}.
+\item See \cref{rem:limits} for the full list.
+\end{itemize}
+
+\subsection{Overview of the proofs}
+Three facts about the sign rows of $F$ carry \cref{thm:main,thm:unit}:
+$\av{c_i}=0$, $\av{c_ic_j}=0$ for $i\neq j$, and $c_ic_j=c_k$ for distinct
+$i,j,k$.  By the first two, when the four weights are equal the forces of
+the four clauses on each spin cancel at $s=0$, and the linear restoring
+terms do not couple different spins.  Linearising \eqref{eq:ode} at $s=0$ in
+the time $x=e^{t/8}$, one finds that the three quantities
+\[
+ d_i=s_i-\eta_i(a)=s_i-\tfrac14\sum_{c}c_ia_c
+\]
+are constant to first order, while $e^{t/8}s_i$ relaxes to $-d_i/B$ with
+$B=e^{-t/8}A(a)$.  So the eventual sign of each spin is decided by a
+difference of weights that the dynamics never forgets, although every weight
+diverges.
+
+To turn this into a proof we use the exact coordinates $q_i=-e^{t/8}s_i$,
+$d_i$, $B$ and the time $x=e^{t/8}$ (\cref{sec:coords}).  In these
+coordinates the field is polynomial in $(1/x,q,d,B)$, and $d_i'=O(x^{-2})$,
+$B'=O(x^{-3})$.  For \cref{thm:main} we consider the box
+\[
+ 0\le q_i\le 2\eps,\qquad
+ \tfrac54\eps-W\le d_i\le\tfrac74\eps+W,\qquad
+ \tfrac72-W\le B\le\tfrac92+W,
+\]
+with $\eps=\frac1{64}$ and a slowly growing margin $W=75\eps^2(1-1/x)$.  On
+each of its $14$ faces the corresponding face function has a strictly positive
+derivative along the flow (\cref{prop:faces}); a first-exit argument then
+shows that the box is never left (\cref{prop:invariance}).  Since $q_i$ is
+bounded, $s_i=-q_i/x$ tends to $0$: here invariance of the box \emph{is}
+convergence, because the box lives in rescaled coordinates.  The margin $W$
+absorbs the integrable drift of $d$ and $B$.  Together with the two trivial
+inequalities $0<1/x\le 1$ the box is a polyhedron with $16$ faces in the
+variables $(1/x,q,d,B)$.
+\Cref{thm:unit} is proved in the same coordinates with absolute values in
+place of signs and a weight $(1+2/x)^2$ that removes a short initial phase
+in which $q$ is not damped (\cref{sec:unit}).
+
+\Cref{thm:A,thm:C} are proved in \cref{sec:A,sec:scalar,sec:never}, in
+coordinates attached to the equations: the mean $B_e$ and the first moments
+$h_{e,l}$ of the rescaled weights $a_c/x$ of the four clauses of each
+equation $e$.  \Cref{thm:A} is a bootstrap in which the bounds are allowed
+to grow like $x^\gamma$ (\cref{prop:bootstrap}).  For \cref{thm:C} we expand
+the solution with $s(0)=\eps\sigma$ to second order in $\eps$ on finite time
+intervals.  To first order all spins follow the same scalar linear equation
+and reverse their signs at the same time $x_3\approx1.634$ ($t\approx3.93$);
+the second order separates these reversal times by $\eps c_3T_i(\sigma)$,
+which determines the orthants visited.  Afterwards the spins decay like
+$1/x$ while their direction turns slowly, at a rate of order $\eps^2$ in
+$\log x$, under weight differences between equations that the dynamics
+creates at second order and never forgets.  When any two variables share an
+equation, a sign condition on $\sigma$ makes this slow drift cooperative,
+and a cone argument keeps the spins in the final orthant for ever
+(\cref{prop:late}).
+
+\Cref{sec:explicit} makes the last step explicit and replaces the expansion
+by a computation.  \Cref{thm:lateX} is a finite list of inequalities on
+interval enclosures of the state at one time which imply that the sign
+vector never changes afterwards; the cone is replaced by a ball of the
+Hilbert projective metric, which needs only positive off-diagonal
+couplings.  The transit is covered by a chain of thin tubes around an
+approximate trajectory, each entered through all its lateral faces
+(\cref{lem:entry}); the inequalities are checked a posteriori in ball
+arithmetic, without validated integration.  The decomposition into
+contiguous segments checked on their faces follows Mrozek, Srzednicki and
+Wanner \cite{MSW26}, who cite the computer verification of isolating blocks
+of \cite{FGMMP15,FGMMP21} as a precedent.
+
+\subsection*{Ancillary files}
+Outside \cref{sec:explicit}, the proofs use a computer at two places only: the two signs of
+\cref{lem:signs} and the finitely many inequalities (T1)--(T3) of
+\cref{thm:B} for $\cT$ (and (T1), (T2) for \cref{cor:ii}).  Every other
+computation in the proofs is written out and can be checked by hand; some
+scripts repeat these computations as a safeguard.  All scripts run from the
+paper folder; \texttt{sh tests/run\_all.sh} runs all of them and writes
+\texttt{tests/OUTPUT.txt}.
+\begin{itemize}
+\item \texttt{certify.py} (sympy and exact rational arithmetic): the vector
+ field of \cref{lem:field}, the constants of \cref{sec:proof,sec:unit}, and
+ an independent certificate of the $14$ face inequalities of
+ \cref{prop:faces} by exact bisection (\cref{ss:computer}).
+\item \texttt{tests/interval\_scalars.py} (interval arithmetic of the
+ \texttt{mpmath} library, with outward rounding, on a grid with rational
+ nodes): the enclosures in \cref{lem:signs} of $x_3$, of $\chi_3(x_3)$ and of
+ $I_3$, by the method described in its proof.
+\item \texttt{tests/certify\_tetra.py} (interval arithmetic over the
+ rationals, with Python fractions, hence without rounding): the model set of
+ $\cT$, and the enclosures of $W_i$, $T_i$, $N'_{ij}$ on the box $\Sigma$ of
+ \cref{thm:C}, from which (T1)--(T3) follow; also the exact values at
+ $\sigma^*$.  \texttt{tests/certify\_direction.py} does the same for the
+ instance~(ii) and the box of \cref{cor:ii}.
+\item \texttt{tests/test\_addendum\_algebra.py} (sympy and exact rationals):
+ [E1] the equations of \cref{lem:fieldP}, re-derived symbolically from
+ \eqref{eq:ode} in the time $x$ for both signs of an equation; [E2] the
+ quadratic parts used in \cref{prop:expansion}; [E3] the last bound of
+ \cref{lem:bounds}, by an exact majorant; [E4] \cref{lem:derived}; [E5] the
+ identities \eqref{eq:lin1}, \eqref{eq:lin2}; [E6] the numerical
+ inequalities of the proof of \cref{prop:bootstrap} for $\Delta=1,\dots,60$
+ (the proof itself covers every $\Delta$).
+ \texttt{tests/test\_identities.py} (same arithmetic) checks the other
+ bounds of \cref{lem:bounds} by exact evaluation of their majorants.
+\item \texttt{segments/} (\cref{sec:explicit}): \texttt{check\_cert.py} replays a
+ certificate of \cref{thm:tubes} (ball arithmetic of Arb through
+ \texttt{python-flint}, $200$ bits; \texttt{segcert.py}, \texttt{gate.py},
+ \texttt{tetra.py}, \texttt{certio.py}); \texttt{late\_strict.py} with
+ \texttt{ia.py} checks the conditions of \cref{thm:lateX} (outward-rounded
+ interval arithmetic); \texttt{build.py} and \texttt{driver.py} design the
+ certificates in floating point and are not part of the proof.  The four
+ certificate files ($76$~MB in all) are identified by the hashes in
+ \texttt{segments/sha256.json}; \texttt{segments/README.md} says where they
+ are and how to replay them.
+\item The other scripts in \texttt{tests/} are not part of any proof.  They
+ use floating point or non-rigorous high-precision arithmetic: randomised
+ tests of the lemmas, the numerical observations of \cref{ss:numerics}, and
+ \texttt{tests/check\_scope\_numbers.py}, which computes the numbers quoted
+ about the size of $\cU$ and the sharpness of the constants.
+\end{itemize}
+
+\section{The instance and the coordinates}\label{sec:coords}
+
+\subsection{General facts}
+We first record global existence and confinement to the cube for
+\eqref{eq:ode} with an arbitrary CNF formula.  Confinement is stated in
+\cite{ERT11}; we include a proof because we need global existence in
+\cref{sec:A,sec:never} and in \cref{cor:padding}.
+
+\begin{lemma}\label{lem:global}
+Let $F$ be any CNF formula.  For every initial condition
+$(s(0),a(0))\in[-1,1]^N\times(0,\infty)^M$ the system \eqref{eq:ode} has a
+unique solution on $[0,\infty)$, and $s(t)\in[-1,1]^N$,
+$a_m(0)\le a_m(t)\le a_m(0)e^{t}$ for all $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+The right-hand side is polynomial, so by the Picard--Lindel\"of theorem
+\cite[Theorem~2.2]{Teschl} there is a unique maximal solution, on some
+interval $[0,t_{\max})$.  From \eqref{eq:ode},
+\[
+ a_m(t)=a_m(0)\exp\int_0^tK_m(s(\tau))\,\dd\tau>0 .
+\]
+Writing $K_{mi}=2^{-k_m}\prod_{j\ne i,\,c_{mj}\ne0}(1-c_{mj}s_j)$ we have
+$K_m=K_{mi}(1-c_{mi}s_i)$ and $\partial K_m/\partial s_i=-c_{mi}K_{mi}$, hence
+\[
+ \frac{\dd s_i}{\dd t}=\sum_m2a_mc_{mi}K_{mi}K_m
+ =p_i(t)\,(1-s_i)-n_i(t)\,(1+s_i),
+\]
+where $p_i=\sum_{m:c_{mi}=+1}2a_mK_{mi}^2\ge0$ and
+$n_i=\sum_{m:c_{mi}=-1}2a_mK_{mi}^2\ge0$ are continuous functions of $t$.
+So $w=1-s_i$ solves the linear equation $\dot w=-(p_i+n_i)w+2n_i$, and
+\[
+ w(t)=w(0)e^{-\int_0^t(p_i+n_i)}+\int_0^te^{-\int_\tau^t(p_i+n_i)}\,2n_i(\tau)\,\dd\tau\ \ge0
+\]
+because $w(0)\ge0$.  The same argument applied to $1+s_i$, which solves
+$\dot w=-(p_i+n_i)w+2p_i$, gives $1+s_i(t)\ge0$.  Thus $s(t)\in[-1,1]^N$ on
+$[0,t_{\max})$, hence $0\le K_m\le1$ and $a_m(0)\le a_m(t)\le a_m(0)e^t$.
+If $t_{\max}$ were finite, the solution would stay in a compact set $Z$ on
+$[0,t_{\max})$; its derivative would be bounded there, so the limit
+$z_*=\lim_{t\uparrow t_{\max}}(s,a)(t)\in Z$ would exist, and the local
+solution through $z_*$ would extend the solution beyond $t_{\max}$, a
+contradiction.
+\end{proof}
+
+The last step of this proof will be used again in the following form: \emph{a
+maximal solution of a polynomial differential equation that stays in a
+compact set on $[0,t_{\max})$ has $t_{\max}=\infty$.}
+
+\subsection{The formula \texorpdfstring{$F$}{F}}
+
+\begin{lemma}\label{lem:instance}
+For the formula $F$ of \eqref{eq:F} and its sign rows $\cC$:
+\begin{enumerate}
+\item[\textup{(a)}] The clause $c\in\cC$ is violated exactly at the vertex
+ $s=-c$.  The models of $F$ are the four vertices with $s_1s_2s_3=+1$, namely
+ the elements of $\cC$ themselves.  No model lies in $[-1,0]^3$.
+\item[\textup{(b)}] For $i,j,k$ distinct, $c_ic_j=c_k$ for every $c\in\cC$;
+ moreover $\av{c_i}=0$ and $\av{c_ic_j}=\delta_{ij}$.
+\item[\textup{(c)}] Every $\psi\in\R^{\cC}$ satisfies
+ $\psi_c=\av{\psi}+\sum_{i=1}^3c_i\av{\psi c_i}$ for all $c\in\cC$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A clause with sign row $c$ is false exactly when each of its literals is
+false, that is, when $s_i=-c_i$ for all $i$.  The rows of $\cC$ are the four
+sign vectors with $c_1c_2c_3=+1$, so the violated vertices are the four
+vertices with $s_1s_2s_3=-1$ and the models are the others.  A model has an
+even number of coordinates equal to $-1$, hence at least one equal to $+1$.
+(b) $c_ic_jc_k=1$ and $c_k^2=1$ give $c_ic_j=c_k$.  Each column of $\cC$
+contains two entries $+1$ and two entries $-1$, so $\av{c_i}=0$; then
+$\av{c_ic_j}=\av{c_k}=0$ for $i\ne j$, and $\av{c_i^2}=1$.
+(c) By (b) the four functions $1,c_1,c_2,c_3$ on $\cC$ are orthonormal for
+the inner product $(\phi,\psi)\mapsto\av{\phi\psi}$, hence a basis of
+$\R^{\cC}$, and the formula is the expansion of $\psi$ in this basis.
+\end{proof}
+
+\subsection{Rescaled time and coordinates}
+From now on, and until the end of \cref{sec:unit}, $(s,a)$ is a solution of \eqref{eq:ode} for the formula $F$.
+We use the new time and the quantities
+\begin{equation}\label{eq:newvars}
+ x=e^{t/8},\qquad v=\frac1x,\qquad q_i=-x\,s_i,\qquad
+ d_i=s_i-\eta_i(a),\qquad B=\frac{A(a)}{x},
+\end{equation}
+with $A(a)=\av{a_c}$ and $\eta_i(a)=\av{a_cc_i}$ as in the introduction.  A prime denotes $\dd/\dd x$; since
+$\dd x/\dd t=x/8$, we have $\dd/\dd x=(8/x)\,\dd/\dd t$.  We also write
+\begin{equation}\label{eq:yH}
+ y_i=v\,q_i=-s_i,\qquad H_i=v\,(d_i+y_i)=-\frac{\eta_i(a)}{x},\qquad
+ b_c=\frac{a_c}{x}.
+\end{equation}
+By \cref{lem:instance}(c) applied to $\psi=b$,
+\begin{equation}\label{eq:bc}
+ b_c=B-\sum_{i=1}^3c_iH_i,\qquad\text{that is}\qquad
+ a_c=x\Bigl(B-v\sum_{i=1}^3c_i\,(d_i+v\,q_i)\Bigr).
+\end{equation}
+In particular, at each time, $(s,a)\mapsto(q,d,B)$ is a linear bijection of
+$\R^7$, and \eqref{eq:newvars}, \eqref{eq:bc} are inverse to each other.
+
+\begin{lemma}[The equations in the new coordinates]\label{lem:field}
+Along every solution of \eqref{eq:ode} for $F$, and for $(i,j,k)$ any
+permutation of $(1,2,3)$,
+\begin{align}
+ q_i'&=(2v-B)\,q_i+d_i-\frac{f_i}{v}, \label{eq:q}\\
+ d_i'&=g_i, \label{eq:d}\\
+ B'&=v\Bigl(B\,y_1y_2y_3-\sum_{l=1}^3H_l\,\bigl(y_l+y_{l'}y_{l''}\bigr)\Bigr),
+ \label{eq:B}
+\end{align}
+where $\{l,l',l''\}=\{1,2,3\}$ in \eqref{eq:B} and
+\begin{align}
+ f_i&=\alpha_0\,(By_i-H_i)-\alpha_j\,(H_k+y_iH_j)-\alpha_k\,(H_j+y_iH_k)
+      +\alpha_i\,(B-y_iH_i), \label{eq:f}\\
+ g_i&=\beta_0\,(By_i-H_i)-\beta_j\,(H_k+y_iH_j)-\beta_k\,(H_j+y_iH_k)
+      +\beta_i\,(B-y_iH_i), \label{eq:g}
+\end{align}
+with the coefficients
+\begin{equation}\label{eq:alphabeta}
+\begin{aligned}
+ \alpha_0&=\beta_0=y_j^2+y_k^2+y_j^2y_k^2, &
+ \alpha_j&=2y_j(1+y_k^2), & \alpha_k&=2y_k(1+y_j^2), & \alpha_i&=4y_jy_k,\\
+ && \beta_j&=y_j(1+2y_k^2), & \beta_k&=y_k(1+2y_j^2), & \beta_i&=3y_jy_k .
+\end{aligned}
+\end{equation}
+Since $y=vq$ and $H=v(d+vq)$, the quantities $f_i/v^2$, $g_i/v^2$ and
+$B'/v^3$ are polynomials in $(v,q,d,B)$.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and let $j,k$ be the two other indices.  For $c\in\cC$ put
+$P_c=(1+c_jy_j)(1+c_ky_k)$, so that $8K_c=(1+c_iy_i)P_c$.
+From $K_c^2=\frac1{64}\prod_l(1-c_ls_l)^2$ we get
+\[
+ \frac{\dd s_i}{\dd t}=-\sum_ca_c\frac{\partial K_c^2}{\partial s_i}
+ =\frac1{32}\sum_ca_c\,c_i(1-c_is_i)\prod_{l\ne i}(1-c_ls_l)^2
+ =\frac18\,\av{a_c\,(c_i+y_i)\,P_c^2},
+\]
+using $c_i(1-c_is_i)=c_i+y_i$.  Multiplying by $8/x$,
+\begin{equation}\label{eq:sprime}
+ s_i'=\av{b_c\,(c_i+y_i)\,P_c^2}.
+\end{equation}
+Next $a_c'=(8/x)a_cK_c=b_c(1+c_iy_i)P_c$, hence, as $c_i(1+c_iy_i)=c_i+y_i$,
+\begin{equation}\label{eq:etaprime}
+ \eta_i'=\av{a_c'c_i}=\av{b_c\,(c_i+y_i)\,P_c}.
+\end{equation}
+Subtracting, $d_i'=\av{b_c(c_i+y_i)(P_c^2-P_c)}$.
+Put $f_i=\av{b_c(c_i+y_i)(P_c^2-1)}$.  By \eqref{eq:yH},
+$\av{b_cc_i}=\eta_i/x=-H_i$, so $\av{b_c(c_i+y_i)}=By_i-H_i$ and
+\eqref{eq:sprime} reads $s_i'=By_i-H_i+f_i$.  Therefore
+\[
+ q_i'=-s_i-x\,s_i'=y_i-x\,(By_i-H_i)-xf_i=y_i-Bq_i+(d_i+y_i)-\frac{f_i}{v}
+ =(2v-B)\,q_i+d_i-\frac{f_i}{v},
+\]
+which is \eqref{eq:q}.  For $B=\av{a_c}/x$ we find
+$B'=\av{a_c'}/x-\av{a_c}/x^2=v\,\av{b_c(8K_c-1)}$, and, by
+\cref{lem:instance}(b),
+\[
+ 8K_c-1=\prod_{l}(1+c_ly_l)-1=\sum_lc_l\,(y_l+y_{l'}y_{l''})+y_1y_2y_3 ;
+\]
+with $\av{b_c}=B$ and $\av{b_cc_l}=-H_l$ this gives \eqref{eq:B}.
+
+It remains to identify $f_i$ and $d_i'$ with \eqref{eq:f} and \eqref{eq:g}.
+Using $c_jc_k=c_i$,
+\begin{align*}
+ P_c&=1+c_jy_j+c_ky_k+c_i\,y_jy_k,\\
+ P_c^2&=(1+y_j^2+2c_jy_j)(1+y_k^2+2c_ky_k)\\
+ &=(1+y_j^2)(1+y_k^2)+2c_jy_j(1+y_k^2)+2c_ky_k(1+y_j^2)+4c_i\,y_jy_k .
+\end{align*}
+Hence $P_c^2-1=\alpha_0+\alpha_jc_j+\alpha_kc_k+\alpha_ic_i$ and
+$P_c^2-P_c=\beta_0+\beta_jc_j+\beta_kc_k+\beta_ic_i$ with the coefficients
+\eqref{eq:alphabeta}.  Finally, by \cref{lem:instance}(b) again,
+\begin{align*}
+ \av{b_c(c_i+y_i)}&=By_i-H_i, &
+ \av{b_c(c_i+y_i)c_j}&=\av{b_cc_k}+y_i\av{b_cc_j}=-H_k-y_iH_j,\\
+ \av{b_c(c_i+y_i)c_i}&=B-y_iH_i, &
+ \av{b_c(c_i+y_i)c_k}&=-H_j-y_iH_k .
+\end{align*}
+Combining the last two displays gives \eqref{eq:f} and \eqref{eq:g}.
+Each $\alpha$ and $\beta$ is divisible by $v$, the coefficients $\alpha_0$,
+$\alpha_i$, $\beta_0$, $\beta_i$ are divisible by $v^2$, and each $H_l$ and
+$y_l$ is divisible by $v$; this gives the divisibility statements.
+\end{proof}
+
+\begin{remark}\label{rem:linear}
+At $v=0$ the right-hand sides of \eqref{eq:d} and \eqref{eq:B} vanish and
+\eqref{eq:q} becomes $q_i'=-Bq_i+d_i$.  This is the linear picture of the
+introduction: $d$ and $B$ are frozen and $q_i$ relaxes to $d_i/B$.  The proofs
+below never use the boundary $v=0$; they work with $v=e^{-t/8}\in(0,1]$.
+\end{remark}
+
+\subsection{The set \texorpdfstring{$U$}{U}}
+
+\begin{lemma}\label{lem:U}
+The set $U$ of \eqref{eq:U} is the set of $(s,a)\in\R^7$ whose coordinates
+\eqref{eq:newvars} at $t=0$ \textup{(}that is, $q_i=-s_i$,
+$d_i=s_i-\eta_i(a)$, $B=A(a)$\textup{)} satisfy
+\begin{equation}\label{eq:slice}
+ 0<q_i<2\eps,\qquad\tfrac54\eps<d_i<\tfrac74\eps\quad(i=1,2,3),\qquad
+ \tfrac72<B<\tfrac92,\qquad\eps=\tfrac1{64}.
+\end{equation}
+It is open in $\R^7$, contained in $(-1,0)^3\times(3,\infty)^4$, has
+Lebesgue measure $16\eps^6=2^{-32}$, and contains the open box described in
+\cref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+The first statement is a rewriting of \eqref{eq:U}.  The map
+$\Lambda:(s,a)\mapsto(q,d,B)$ at $t=0$ is linear and bijective, so
+$U=\Lambda^{-1}(\text{open box})$ is open.  On $U$ we have
+$s_i=-q_i\in(-\frac1{32},0)$ and, by \eqref{eq:bc} with $x=v=1$,
+$a_c=B-\sum_ic_i(d_i+q_i)\ge\frac72-3\,(\frac74+2)\eps>3$.
+In the basis in which $\Lambda$ is written, $q=-s$, while $(d,B)$ depends on
+$a$ through the matrix $-\frac14(c_i)_{c}$, $\frac14(1)_c$, that is through
+$\frac14$ times a $4\times4$ matrix with orthogonal rows of norm $2$
+(\cref{lem:instance}(b)), whose determinant is $\pm16$.  Hence
+$|\det\Lambda|=4^{-4}\cdot16=\frac1{16}$ and the measure of $U$ is $16$ times
+the volume $(2\eps)^3(\eps/2)^3$ of the box \eqref{eq:slice}.
+For $s_i=-\frac1{64}$, $a_{(+,+,+)}=\frac{497}{128}$ and
+$a_c=\frac{517}{128}$ otherwise, we get $A=4$, $\eta_i=\frac{497+517-2\cdot517}{4\cdot128}=-\frac5{128}$,
+so $q_i=\frac1{64}$, $d_i=\frac3{128}$, $B=4$.  If each of the seven
+coordinates is changed by less than $\frac1{1024}$, then $q_i$ and $B$
+change by less than $\frac1{1024}$ and $d_i$ by less than $\frac1{512}$,
+because $|\eta_i(a)-\eta_i(\tilde a)|\le\max_c|a_c-\tilde a_c|$.  The
+distances from $(\frac1{64},\frac3{128},4)$ to the complement of the
+intervals in \eqref{eq:slice} are $\frac1{64}$, $\frac1{256}=\frac2{512}$ and
+$\frac12$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.1}}\label{sec:proof}
+
+Throughout this section
+\[
+ \eps=\frac1{64},\qquad\Delta=75\,\eps^2,\qquad W(v)=\Delta\,(1-v)\quad(0<v\le1).
+\]
+For $v\in(0,1]$ let $\cQ(v)\subset\R^7$ be the closed box of all $(q,d,B)$
+with
+\begin{equation}\label{eq:box}
+ 0\le q_i\le2\eps,\qquad\tfrac54\eps-W(v)\le d_i\le\tfrac74\eps+W(v)\quad(i=1,2,3),
+ \qquad\tfrac72-W(v)\le B\le\tfrac92+W(v).
+\end{equation}
+Note that $\Delta=\frac{75}{64}\eps$, so
+$\frac54\eps-\Delta=\frac5{64}\eps>0$ and
+$\frac74\eps+\Delta=\frac{187}{64}\eps<3\eps$.
+
+\begin{lemma}[A priori bounds]\label{lem:apriori}
+If $v\in(0,1]$ and $(q,d,B)\in\cQ(v)$, then, with the notation \eqref{eq:yH},
+\[
+ 0\le y_i\le2\eps v,\qquad0\le H_i\le5\eps v,\qquad3.48<B<4.52,\qquad b_c>3 .
+\]
+\end{lemma}
+
+\begin{proof}
+$y_i=vq_i\in[0,2\eps v]$.  Since $d_i>0$ and
+$d_i+y_i\le\frac{187}{64}\eps+2\eps<5\eps$, we get $0\le H_i\le5\eps v$.
+Next $\Delta=75/4096<0.02$.  Finally
+$b_c=B-\sum_ic_iH_i\ge3.48-15\eps>3$ by \eqref{eq:bc}.
+\end{proof}
+
+\begin{lemma}[Sign bounds]\label{lem:sign}
+If $v\in(0,1]$ and $(q,d,B)\in\cQ(v)$, then for $i=1,2,3$
+\[
+ -42\,(\eps v)^2\le f_i\le74\,(\eps v)^2,\qquad
+ -42\,(\eps v)^2\le g_i\le74\,(\eps v)^2,\qquad
+ |B'|\le32\,\eps^2v^3,
+\]
+where $f_i$, $g_i$ and $B'$ are the expressions \eqref{eq:f}, \eqref{eq:g},
+\eqref{eq:B}.
+\end{lemma}
+
+\begin{proof}
+Let $u=2\eps v\le\frac1{32}$ and $h=5\eps v$.  By \cref{lem:apriori},
+$0\le y_l\le u$, $0\le H_l\le h$ and $B>0$, and
+$B-y_iH_i\ge 3.48-uh>0$.  All coefficients in \eqref{eq:alphabeta} are
+non-negative and
+\[
+ \alpha_0=\beta_0\le u^2(2+u^2),\qquad
+ \beta_j\le\alpha_j\le2u(1+u^2),\qquad\beta_k\le\alpha_k\le2u(1+u^2),\qquad
+ \beta_i\le\alpha_i\le4u^2 .
+\]
+Let $Z$ be $f_i$ or $g_i$ and let $\gamma$ denote the corresponding
+coefficients $\alpha$ or $\beta$.  In
+$Z=\gamma_0(By_i-H_i)-\gamma_j(H_k+y_iH_j)-\gamma_k(H_j+y_iH_k)+\gamma_i(B-y_iH_i)$
+the only positive contributions are $\gamma_0By_i$ and
+$\gamma_i(B-y_iH_i)\le\gamma_iB$, so
+\[
+ Z\le B\,u^3(2+u^2)+4Bu^2=B\,u^2\bigl(4+u(2+u^2)\bigr)
+ \le4.52\cdot4\,(\eps v)^2\bigl(4+\tfrac1{32}(2+\tfrac1{1024})\bigr)<74\,(\eps v)^2 .
+\]
+The only negative contributions are $-\gamma_0H_i$,
+$-\gamma_j(H_k+y_iH_j)$ and $-\gamma_k(H_j+y_iH_k)$, the last term
+$\gamma_i(B-y_iH_i)$ being non-negative, so
+\[
+ Z\ge-h\,\bigl(u^2(2+u^2)+4u(1+u^2)(1+u)\bigr)
+ =-(\eps v)^2\cdot5\,\bigl(4\eps v(2+u^2)+8(1+u^2)(1+u)\bigr)>-42\,(\eps v)^2,
+\]
+since $5\,\bigl(\frac4{64}(2+\frac1{1024})+8(1+\frac1{1024})(1+\frac1{32})\bigr)<41.92$.
+In \eqref{eq:B} both $By_1y_2y_3$ and $\sum_lH_l(y_l+y_{l'}y_{l''})$ are
+non-negative, so
+\[
+ -v\cdot3h\,(u+u^2)\le B'\le v\,B\,u^3 ,
+\]
+and $3h(u+u^2)=30\,\eps^2v^2(1+u)\le30.94\,\eps^2v^2$, while
+$Bu^3\le4.52\cdot8\,\eps^3v^3<0.57\,\eps^2v^2$.
+\end{proof}
+
+For a solution of \eqref{eq:ode} we consider the $14$ \emph{face functions}
+of $x$
+\begin{equation}\label{eq:faces}
+\begin{gathered}
+ q_i,\qquad2\eps-q_i,\qquad d_i-\tfrac54\eps+W,\qquad\tfrac74\eps+W-d_i\qquad(i=1,2,3),\\
+ B-\tfrac72+W,\qquad\tfrac92+W-B,
+\end{gathered}
+\end{equation}
+where $W=W(1/x)=\Delta(1-1/x)$, so that $W'=\Delta/x^2=\Delta v^2$.
+The point $(q,d,B)(x)$ lies in $\cQ(1/x)$ if and only if all $14$ functions are
+non-negative at $x$.
+
+\begin{proposition}[The field enters through every face]\label{prop:faces}
+Let $x\ge1$, $v=1/x$, and suppose that $(q,d,B)(x)\in\cQ(v)$.  If one of the
+face functions \eqref{eq:faces} vanishes at $x$, then its derivative at $x$
+is strictly positive.  More precisely:
+\begin{enumerate}
+\item[\textup{(a)}] if $q_i=0$, then $q_i'\ge\frac5{64}\eps$;
+\item[\textup{(b)}] if $q_i=2\eps$, then $q_i'\le-\frac1{25}\eps$;
+\item[\textup{(c)}] always $(d_i-\frac54\eps+W)'\ge33\,(\eps v)^2$ and
+ $(\frac74\eps+W-d_i)'\ge(\eps v)^2$;
+\item[\textup{(d)}] always $(B-\frac72+W)'\ge43\,(\eps v)^2$ and
+ $(\frac92+W-B)'\ge43\,(\eps v)^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use \cref{lem:field,lem:sign}.
+(c) $(d_i-\frac54\eps+W)'=g_i+\Delta v^2\ge(75-42)(\eps v)^2$ and
+$(\frac74\eps+W-d_i)'=\Delta v^2-g_i\ge(75-74)(\eps v)^2$.
+(d) $(\pm B+W)'\ge\Delta v^2-|B'|\ge(75-32v)\,\eps^2v^2\ge43\,(\eps v)^2$.
+(a) If $q_i=0$, then by \eqref{eq:q}, the lower bound for $d_i$ in
+\eqref{eq:box} and $f_i\le74(\eps v)^2$,
+\[
+ q_i'=d_i-\frac{f_i}{v}\ge\tfrac54\eps-75\eps^2(1-v)-74\eps^2v
+ \ge\tfrac54\eps-75\eps^2=\tfrac5{64}\eps .
+\]
+(b) If $q_i=2\eps$, then $2v-B\le2-\frac72+\Delta$, and with the upper bound
+for $d_i$ and $f_i\ge-42(\eps v)^2$,
+\[
+ q_i'\le2\eps\,\bigl(-\tfrac32+\Delta\bigr)+\tfrac74\eps+75\eps^2(1-v)+42\eps^2v
+ \le\eps\,\bigl(-3+2\Delta+\tfrac74+\tfrac{75}{64}\bigr)<-\tfrac1{25}\eps,
+\]
+because $-3+\frac74+\frac{75}{64}=-\frac5{64}$ and
+$2\Delta=\frac{150}{4096}<\frac5{64}-\frac1{25}$.
+\end{proof}
+
+\begin{proposition}[Invariance]\label{prop:invariance}
+Consider the maximal solution of \eqref{eq:ode} for $F$ with initial
+condition in $U$.  It is defined for all $t\ge0$, and for every $t\ge0$ the
+point $(q,d,B)$ at time $t$ lies in the interior of $\cQ(e^{-t/8})$; that
+is, all $14$ face functions \eqref{eq:faces} are strictly positive for all
+$x=e^{t/8}\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $[0,t_{\max})$ be the maximal interval and $X=e^{t_{\max}/8}\in(1,\infty]$.
+At $x=1$ we have $W=0$, and by \cref{lem:U} all face functions are positive.
+Let $x_*$ be the supremum of the $x\in[1,X)$ such that all face functions are
+positive on $[1,x]$; then $x_*>1$.  Suppose $x_*<X$.  By continuity all face
+functions are non-negative at $x_*$, so $(q,d,B)(x_*)\in\cQ(1/x_*)$.  One of
+them, say $G$, vanishes at $x_*$: otherwise all of them would be positive on
+a neighbourhood of $x_*$, contradicting the definition of $x_*$.  As $G>0$ on
+$[1,x_*)$ and
+$G(x_*)=0$, we have $G'(x_*)\le0$.  This contradicts \cref{prop:faces}.
+Hence $x_*=X$.  On $[0,t_{\max})$ we then have $|s_i|\le2\eps$ and, by
+\eqref{eq:bc} and \cref{lem:apriori}, $0<a_c\le x\,(4.52+15\eps)$.  If
+$t_{\max}$ were finite the solution would stay in a compact set, which is
+impossible by the remark after \cref{lem:global}.  So $t_{\max}=\infty$.
+\end{proof}
+
+\begin{proposition}[Asymptotics]\label{prop:asymptotics}
+In the situation of \cref{prop:invariance}, as $x\to\infty$ the functions
+$d_i$ and $B$ have limits $d_{i,\infty}$ and $B_\infty$, and for all $x\ge1$
+\begin{gather*}
+ |d_i(x)-d_{i,\infty}|\le\frac{74\,\eps^2}{x},\qquad
+ |B(x)-B_\infty|\le\frac{16\,\eps^2}{x^2},\qquad
+ \Bigl|q_i(x)-\frac{d_{i,\infty}}{B_\infty}\Bigr|\le\frac{16\,\eps}{x},\\
+ \tfrac5{64}\eps\le d_{i,\infty}\le\tfrac{187}{64}\eps,\qquad
+ 3.48<B_\infty<4.52 .
+\end{gather*}
+In terms of the original variables: $s_i(t)-\eta_i(a(t))\to d_{i,\infty}\in[\frac5{4096},\frac{187}{4096}]$,
+$e^{-t/8}a_c(t)\to B_\infty$ for each $c\in\cC$, the differences of weights
+converge, $a_c(t)-a_{\tilde c}(t)\to-\sum_i(c_i-\tilde c_i)\,d_{i,\infty}$, and
+\[
+ \Bigl|\,e^{t/8}s_i(t)+\frac{d_{i,\infty}}{B_\infty}\Bigr|\le\tfrac14\,e^{-t/8}\qquad(t\ge0).
+\]
+\end{proposition}
+
+For the last estimate we use an elementary fact.
+
+\begin{lemma}\label{lem:scalar}
+Let $x_0\ge1$, let $\kappa,r:[x_0,\infty)\to\R$ be continuous with
+$\kappa\ge\kappa_0>0$ and $|r(x)|\le C/x$, and let $e$ solve
+$e'=-\kappa\,e+r$ on $[x_0,\infty)$.  Then for all $x\ge x_0$
+\[
+ |e(x)|\le|e(x_0)|\,e^{-\kappa_0(x-x_0)}
+ +\frac{C}{\kappa_0}\Bigl(\frac2x+e^{-\kappa_0x/2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E(x,\xi)=\exp(-\int_\xi^x\kappa)\le e^{-\kappa_0(x-\xi)}$.  Then
+\[
+ e(x)=E(x,x_0)\,e(x_0)+\int_{x_0}^xE(x,\xi)\,r(\xi)\,\dd\xi .
+\]
+Hence
+$|e(x)|\le|e(x_0)|e^{-\kappa_0(x-x_0)}+C\int_{x_0}^xe^{-\kappa_0(x-\xi)}\xi^{-1}\dd\xi$.
+Let $m=\max(x_0,x/2)$.  On $[m,x]$ we use $1/\xi\le2/x$ and
+$\int_m^xe^{-\kappa_0(x-\xi)}\dd\xi\le1/\kappa_0$; this part of the
+integral is at most $2/(\kappa_0x)$.  If $x\le2x_0$, then $m=x_0$ and there
+is nothing else.  If $x>2x_0$, the remaining part is over $[x_0,x/2]$, where
+we use $1/\xi\le1$ and
+$\int_{x_0}^{x/2}e^{-\kappa_0(x-\xi)}\dd\xi\le e^{-\kappa_0x/2}/\kappa_0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:asymptotics}]
+By \cref{prop:invariance,lem:sign}, $|d_i'|=|g_i|\le74\eps^2/x^2$ and
+$|B'|\le32\eps^2/x^3$ for all $x\ge1$.  Both are integrable on $[1,\infty)$,
+so the limits exist, and integrating from $x$ to $\infty$ gives the first two
+estimates.  The ranges of the limits follow from \eqref{eq:box} and
+\cref{lem:apriori}, since $W<\Delta$.
+Put $\lambda_i=d_{i,\infty}/B_\infty$ and $e_i=q_i-\lambda_i$.  We have
+$0<\lambda_i<\frac{187}{64}\eps/3.48<\eps$, and by \eqref{eq:q}
+\[
+ e_i'=-(B-2v)\,e_i+r_i,\qquad
+ r_i=(d_i-d_{i,\infty})-(B-B_\infty)\lambda_i+2v\lambda_i-\frac{f_i}{v}.
+\]
+Here $B-2v\ge3.48-2>1$ and, by the estimates just proved and \cref{lem:sign},
+$|r_i|\le(74\eps^2+16\eps^3+2\eps+74\eps^2)/x\le5\eps/x$.
+Also $|e_i(1)|\le2\eps$ because $q_i(1)$ and $\lambda_i$ lie in $[0,2\eps]$.
+\Cref{lem:scalar} with $x_0=1$, $\kappa_0=1$, $C=5\eps$ gives
+\[
+ |e_i(x)|\le2\eps\,e^{-(x-1)}+5\eps\Bigl(\frac2x+e^{-x/2}\Bigr)
+ \le\frac{\eps}{x}\Bigl(2+10+\frac{10}{e}\Bigr)<\frac{16\,\eps}{x},
+\]
+where we used $xe^{-(x-1)}\le1$ and $xe^{-x/2}\le2/e$ for $x\ge1$.
+For the statements in the original variables recall $q_i=-e^{t/8}s_i$,
+$16\eps=\frac14$ and $\frac{\eps}{64}=\frac1{4096}$; by \eqref{eq:bc},
+$e^{-t/8}a_c=B-\sum_ic_iH_i\to B_\infty$ because $0\le H_i\le5\eps/x$, and
+$a_c-a_{\tilde c}=-\sum_i(c_i-\tilde c_i)(d_i+vq_i)$ with $vq_i\to0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The statements about $U$ are \cref{lem:U}.  Let $(s(0),a(0))\in U$.  By
+\cref{prop:invariance} the solution is global and $0<q_i<2\eps$ for all
+$x\ge1$.  As $s_i=-q_i/x$ and $x=e^{t/8}$, this gives
+$-\frac1{32}e^{-t/8}<s_i(t)<0$.  Then
+$8K_c=\prod_i(1-c_is_i)\ge(1-\frac1{32})^3>\frac89$.  By \eqref{eq:bc} and
+\cref{lem:apriori}, $a_c=x\,b_c>3\,e^{t/8}$.  The closed orthant $[-1,0]^3$
+contains no model by \cref{lem:instance}(a), and $K_c\to\frac18$ because
+$s\to0$.
+\end{proof}
+
+\begin{remark}[Sixteen faces]\label{rem:16}
+In the variables $(v,q,d,B)$ the union of the boxes $\{v\}\times\cQ(v)$,
+$0\le v\le1$, is a polyhedron with $16$ faces: the $14$ faces of
+\eqref{eq:faces} and the faces $v=0$, $v=1$.  The vector field of
+\cref{lem:field} together with $v'=-v^2$ extends polynomially to it.  The
+two additional faces need no estimate: $v=1/x$ is an explicit function with
+$0<v\le1$ for $x\ge1$.  We avoided the boundary $v=0$ (time $t=\infty$) so as
+to work only with the original system at finite times.
+\end{remark}
+
+\subsection{Computer verification}\label{ss:computer}
+The proof above uses only \cref{lem:field} and a handful of inequalities
+between explicit rational numbers.  As a safeguard against slips, the
+ancillary script \texttt{certify.py} performs the following finite
+computations, all in exact arithmetic over $\mathbb{Q}$.
+\begin{itemize}
+\item[\textup{[A]}] Starting from \eqref{eq:K}--\eqref{eq:ode} for $F$, it
+ computes symbolically the derivatives of $q_i$, $d_i$, $B$ with respect to
+ $x$, substitutes \eqref{eq:bc}, and checks that the result equals
+ \eqref{eq:q}--\eqref{eq:alphabeta} as polynomials.
+\item[\textup{[B]}] It evaluates the constants in the proofs of
+ \cref{lem:apriori,lem:sign,prop:faces,prop:asymptotics} and of
+ \cref{thm:main}.
+\item[\textup{[C]}] Independently of \cref{lem:sign}, it certifies the $14$
+ inequalities of \cref{prop:faces} in the form ``$G'>0$ on the face $G=0$ of
+ the polyhedron'' (for the faces in $d$ and $B$: $\Delta\mp d_i'/v^2>0$ and
+ $\Delta\mp B'/v^2>0$ for all $v\in[0,1]$).  Each of these functions is a polynomial that is
+ affine in $(d,B)$, so its minimum over the box in $(d,B)$ is attained at a
+ vertex; for each vertex the remaining polynomial in $(v,q)\in[0,1]\times[0,2\eps]^3$
+ is rescaled to the unit cube and shown to be positive by repeated bisection,
+ a cube being accepted when the constant term plus the sum of the negative
+ coefficients is positive.  At most $136$ cubes per face are needed.
+\item[\textup{[D]}] It checks $|\det\Lambda|=\frac1{16}$, the centre point and
+ the $128$ corners of the box of radius $\frac1{1024}$ of \cref{lem:U}.
+\item[\textup{[E]}] It evaluates the constants of \cref{sec:unit}.
+\end{itemize}
+
+\section{Weights near one: proof of \texorpdfstring{\cref{thm:unit}}{Theorem 1.2}}\label{sec:unit}
+
+Here the signs of $y_i$ and $H_i$ are not known in general, and we estimate
+\eqref{eq:f}, \eqref{eq:g}, \eqref{eq:B} in absolute value.
+
+\begin{lemma}[Absolute bounds]\label{lem:abs}
+Let $v\in(0,1]$, $B>0$, $0\le u\le\frac1{100}$ and $\delta\ge0$, and suppose
+$|y_l|\le u$ and $|H_l|\le\delta$ for $l=1,2,3$.  Then
+\[
+ |f_i|\le4.1\,u\delta+4.1\,Bu^2,\qquad|g_i|\le2.1\,u\delta+3.1\,Bu^2,\qquad
+ |B'|\le v\,\bigl(3.1\,u\delta+Bu^3\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+From \eqref{eq:alphabeta}, $|\alpha_0|=|\beta_0|\le2u^2+u^4$,
+$|\alpha_j|,|\alpha_k|\le2u(1+u^2)$, $|\alpha_i|\le4u^2$,
+$|\beta_j|,|\beta_k|\le u(1+2u^2)$, $|\beta_i|\le3u^2$.  Inserting into
+\eqref{eq:f} and \eqref{eq:g} and collecting the terms with $\delta$ and
+with $B$,
+\begin{align*}
+ |f_i|&\le u\delta\,\bigl(4(1+u^2)(1+u)+2u+4u^2+u^3\bigr)+Bu^2\,(4+2u+u^3),\\
+ |g_i|&\le u\delta\,\bigl(2(1+2u^2)(1+u)+2u+3u^2+u^3\bigr)+Bu^2\,(3+2u+u^3).
+\end{align*}
+For $u\le\frac1{100}$ the four brackets are at most $4.07$, $4.03$, $2.05$
+and $3.03$.  From \eqref{eq:B},
+$|B'|\le v\,(Bu^3+3\delta(u+u^2))\le v\,(Bu^3+3.03\,u\delta)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:unit}]
+Let $\rho=10^{-6}$.  If $|s_i(0)|<\rho$ and $|a_c(0)-1|<\rho/2$ for all
+$c$, then $|\eta_i(a(0))|=|\av{(a_c(0)-1)c_i}|<\rho/2$ by
+\cref{lem:instance}(b) and $|A(a(0))-1|<\rho/2$, so \eqref{eq:hypunit}
+holds.  Now consider any initial condition satisfying \eqref{eq:hypunit}.
+At $x=1$ it says $|q_i|<\rho$, $|d_i|<\frac32\rho$ and $|B-1|<\frac12\rho$.
+
+\emph{Proof of} (a).  Define
+\[
+ Q_i=(1+2v)^2q_i .
+\]
+From $v'=-v^2$ and \eqref{eq:q},
+\begin{equation}\label{eq:Q}
+ Q_i'=\Bigl(\frac{2v}{1+2v}-B\Bigr)Q_i+(1+2v)^2\Bigl(d_i-\frac{f_i}{v}\Bigr),
+\end{equation}
+because $-4v^2(1+2v)q_i+(1+2v)^2(2v-B)q_i=\bigl(\frac{2v}{1+2v}-B\bigr)Q_i$.
+Consider the conditions
+\begin{equation}\label{eq:regionR}
+ |Q_i|<100\rho,\qquad|d_i|<2\rho\quad(i=1,2,3),\qquad\tfrac9{10}<B<\tfrac{11}{10}.
+\end{equation}
+They hold at $x=1$, where $|Q_i|=9|q_i|<9\rho$.  Let $[0,t_{\max})$ be the
+maximal interval of the solution, $X=e^{t_{\max}/8}$, and let $x_*$ be the
+supremum of the $x\in[1,X)$ such that \eqref{eq:regionR} holds on $[1,x]$.
+Suppose $x_*<X$.  On $[1,x_*]$ the non-strict versions of
+\eqref{eq:regionR} hold.  There, since $|q_i|\le|Q_i|$,
+\[
+ |y_i|\le u:=100\rho\,v\le\tfrac1{100},\qquad
+ |H_i|=v\,|d_i+y_i|\le\delta:=102\rho\,v,\qquad B\le\tfrac{11}{10},
+\]
+and \cref{lem:abs} gives
+\begin{equation}\label{eq:unitbounds}
+ |f_i|\le86920\,\rho^2v^2,\qquad|g_i|\le55520\,\rho^2v^2,\qquad
+ |B'|\le31622\,\rho^2v^3,
+\end{equation}
+since $4.1\cdot100\cdot102+4.1\cdot1.1\cdot100^2=86920$,
+$2.1\cdot100\cdot102+3.1\cdot1.1\cdot100^2=55520$ and
+$3.1\cdot100\cdot102+1.1\cdot100^3\rho<31622$.
+Integrating $d_i'=g_i$ and $B'$ over $[1,x_*]$ with
+$\int_1^\infty v^2\,\dd x=1$ and $\int_1^\infty v^3\,\dd x=\frac12$,
+\[
+ |d_i(x_*)-d_i(1)|\le55520\,\rho^2<\frac{\rho}{16},\qquad
+ |B(x_*)-B(1)|\le15811\,\rho^2<2\cdot10^{-8}.
+\]
+Hence $|d_i(x_*)|<\frac32\rho+\frac1{16}\rho<2\rho$ and
+$|B(x_*)-1|<\frac12\rho+2\cdot10^{-8}<\frac1{10}$: the conditions on $d$ and
+$B$ in \eqref{eq:regionR} hold strictly at $x_*$.  If also $|Q_i(x_*)|<100\rho$
+for all $i$, then \eqref{eq:regionR} would hold on a neighbourhood of $x_*$,
+contradicting the definition of $x_*$; so there is an index $i$ with
+$|Q_i(x_*)|=100\rho$.  Suppose
+$Q_i(x_*)=100\rho$; then $Q_i'(x_*)\ge0$ because $Q_i<100\rho$ on $[1,x_*)$.
+But by \eqref{eq:Q}, \eqref{eq:unitbounds}, $\frac{2v}{1+2v}\le\frac23$ and
+$(1+2v)^2\le9$,
+\[
+ Q_i'(x_*)\le\bigl(\tfrac23-\tfrac9{10}\bigr)\,100\rho
+ +9\,\bigl(2\rho+86920\,\rho^2\bigr)<(-23.3+18.8)\,\rho<0,
+\]
+a contradiction.  The case $Q_i(x_*)=-100\rho$ is symmetric.  Hence $x_*=X$.
+As in the proof of \cref{prop:invariance} the solution is then bounded on
+bounded time intervals (by \eqref{eq:bc}, $|a_c|\le x\,(B+3\delta)$), so
+$t_{\max}=\infty$, and \eqref{eq:regionR} and \eqref{eq:unitbounds} hold for
+all $x\ge1$.
+
+Consequently $|s_i(t)|=|q_i|/x\le|Q_i|/x<100\rho\,e^{-t/8}$, and by
+\eqref{eq:bc}, $a_c=x\,(B-\sum_ic_iH_i)\ge x\,(\frac9{10}-3\cdot102\rho)>0.89\,e^{t/8}$.  The bounds
+\eqref{eq:unitbounds} are integrable, so $d_{i,\infty}$ and $B_\infty$ exist,
+with $|d_{i,\infty}-d_i(1)|\le\rho/16$ and $|B_\infty-B(1)|\le2\cdot10^{-8}$;
+recall $d_i(1)=s_i(0)-\eta_i(a(0))$ and $B(1)=A(a(0))$.  Moreover
+$|d_i-d_{i,\infty}|\le55520\rho^2/x$ and $|B-B_\infty|\le15811\rho^2/x^2$.
+For the limit of $q_i$ let $\lambda_i=d_{i,\infty}/B_\infty$ and
+$e_i=q_i-\lambda_i$.  As in the proof of \cref{prop:asymptotics},
+$e_i'=-(B-2v)e_i+r_i$ with
+$r_i=(d_i-d_{i,\infty})-(B-B_\infty)\lambda_i+2v\lambda_i-f_i/v=O(1/x)$,
+and on $[4,\infty)$ we have $B-2v\ge\frac9{10}-\frac12>0$.
+\Cref{lem:scalar} with $x_0=4$ gives $e_i(x)\to0$, that is
+$e^{t/8}s_i(t)=-q_i\to-d_{i,\infty}/B_\infty$.
+
+\emph{Proof of} (b).  Assume moreover $s_i(0)<0$ and $d_i(1)>\rho/4$ for
+all $i$.  By (a) the bounds \eqref{eq:unitbounds} hold for all $x\ge1$, so
+$d_i(x)\ge d_i(1)-55520\,\rho^2>\frac14\rho-\frac1{16}\rho=\frac3{16}\rho$
+for all $x\ge1$.  At $x=1$ we have $Q_i=-9s_i(0)>0$.  Suppose that some
+$Q_i$ vanishes, and let $x_0>1$ be its first zero.  Then $Q_i'(x_0)\le0$.
+But by \eqref{eq:Q} with $Q_i=0$, $(1+2v)^2\ge1$ and \eqref{eq:unitbounds},
+\[
+ Q_i'(x_0)=(1+2v)^2\Bigl(d_i-\frac{f_i}{v}\Bigr)\ge\tfrac3{16}\rho-86920\,\rho^2
+ >(0.187-0.087)\,\rho>0,
+\]
+a contradiction.  Hence $Q_i>0$, that is $s_i(t)<0$, for all $t\ge0$.
+The set of initial conditions of (b) is the preimage under the linear
+bijection $\Lambda$ of \cref{lem:U} of the open box $0<q_i<\rho$,
+$\frac14\rho<d_i<\frac32\rho$, $|B-1|<\frac12\rho$; it is open and its
+measure is $16\cdot\rho^3\cdot(\frac54\rho)^3\cdot\rho=\frac{125}4\rho^7$.
+By \eqref{eq:bc} with $x=1$, $|a_c-1|\le|B-1|+\sum_i|d_i+q_i|<\frac12\rho+3\cdot\frac52\rho=8\rho$
+on this set.  For $s_i=-\rho/4$ and $a=(1-3\rho,1+\rho,1+\rho,1+\rho)$, the
+first entry being the weight of the clause $(+,+,+)$, we get $A=1$,
+$\eta_i=-\rho$, $q_i=\frac14\rho$ and $d_i=\frac34\rho$.
+
+\emph{Proof of} (c).  Let $a_c(0)=1$ for all $c$ and $\rho/16<|s_i(0)|<\rho$.  Then
+$\eta_i(a(0))=0$ by \cref{lem:instance}(b), so $d_i(1)=s_i(0)$ and
+$d_{i,\infty}$ is non-zero with the sign of $s_i(0)$.  Since $B_\infty>0$,
+the limit of $e^{t/8}s_i(t)$ is non-zero with the opposite sign.
+\end{proof}
+
+\section{Parity systems at unit weights: proof of \texorpdfstring{\cref{thm:A}}{Theorem 1.3}}\label{sec:A}
+
+\subsection{Notation}\label{sec:coordsP}
+\Cref{sec:A,sec:scalar,sec:never} use their own notation, which is
+independent of that of \cref{sec:coords,sec:proof,sec:unit} except for the
+time $x=e^{t/8}$, the prime $'=\dd/\dd x$ and the rescaled weights
+$b_c=a_c/x$.  In particular $\eps$ now denotes the amplitude of the initial
+spins, $\Delta$ a maximal number of equations per variable, and $q_i=xs_i$,
+without the minus sign of \eqref{eq:newvars}, because the spins no longer
+have a fixed sign.  For a single equation the quantities $B_e$, $D_i$ and
+$f_{e,i}$ defined below coincide with $B$, $d_i$ and $f_i$ of
+\cref{sec:coords}, and $h_{e,i}=-H_i$ in the notation of \eqref{eq:yH}.
+
+\emph{Parity systems.}  In spin language a parity system $\cE$ on the
+variables $1,\dots,N$ is a finite set of equations $e$, each given by a set
+of three distinct variables (also denoted $e$) and a sign
+$\sigma_e\in\{\pm1\}$: for $e=\{i,j,k\}$ the equation reads
+$s_is_js_k=\sigma_e$, so that $\sigma_e=+1$ is the equation
+$x_i\oplus x_j\oplus x_k=1$ and $\sigma_e=-1$ the equation with value $0$
+($s=+1$ meaning true).  The CNF encoding of $e$ consists of the four
+$3$-clauses with sign rows $\cC_e=\{c\in\{\pm1\}^e:\ c_ic_jc_k=\sigma_e\}$;
+the clause with row $c$ is violated exactly at the vertex $s=-c$, at which
+$s_is_js_k=-\sigma_e$, and these four vertices are the assignments violating
+$e$.  Different equations may have the same variable set.  We write $r_i$
+for the number of equations containing $i$ and always assume $r_i\ge1$.  The
+system is \emph{$r$-regular} if $r_i=r$ for all $i$, and \emph{pairwise
+covering} if any two distinct variables lie in a common equation.  On
+$\cC_e$ we use $\av{\psi}_e=\frac14\sum_{c\in\cC_e}\psi_c$.  As in
+\cref{lem:instance}(b), each coordinate takes each value $\pm1$ on two rows
+of $\cC_e$, so $\av{c_l}_e=0$, and $c_ic_j=\sigma_ec_k$ for $\{i,j,k\}=e$,
+so $\av{c_lc_m}_e=\delta_{lm}$ and $\av{c_ic_jc_k}_e=\sigma_e$; hence
+$1,c_i,c_j,c_k$ is an orthonormal basis of the functions on $\cC_e$.  The
+formula $F$ of \eqref{eq:F} is the system with the single equation
+$\{1,2,3\}$, $\sigma=+1$, and $\cC_{\{1,2,3\}}=\cC$.
+
+\emph{Coordinates.}  For a clause $c\in\cC_e$ put $b_c=a_c/x$, and for each
+equation
+\[
+ B_e=\av{b}_e,\qquad h_{e,l}=\av{b\,c_l}_e\ (l\in e),\qquad\text{so that }
+ b_c=B_e+\textstyle\sum_{l\in e}c_lh_{e,l}.
+\]
+With unit initial weights, $B_e(1)=1$ and $h_{e,l}(1)=0$.  For
+$e=\{i,j,k\}$ and $\sigma=\sigma_e$ define the polynomials (symmetric in
+$j,k$)
+\begin{align*}
+ f_{e,i}&=(\Pi-1)(h_i-s_iB)-2\sigma s_j(1+s_k^2)h_k-2\sigma s_k(1+s_j^2)h_j+4\sigma s_js_kB\\
+ &\quad+2s_is_j(1+s_k^2)h_j+2s_is_k(1+s_j^2)h_k-4\sigma s_is_js_kh_i,\qquad \Pi=(1+s_j^2)(1+s_k^2),\\
+ g_{e,i}&=-\sigma(s_jh_k+s_kh_j)+\sigma Bs_js_k+s_i(s_jh_j+s_kh_k)-\sigma s_is_js_kh_i,\\
+ \beta_e&=-s_ih_i-s_jh_j-s_kh_k+\sigma(s_js_kh_i+s_is_jh_k+s_is_kh_j)-\sigma s_is_js_kB,
+\end{align*}
+where $B=B_e$ and $h_l=h_{e,l}$.
+
+\begin{lemma}[Exact equations]\label{lem:fieldP}
+For any parity system and any solution of \eqref{eq:ode},
+\begin{equation}\label{eq:field}
+ s_i'=\sum_{e\ni i}\bigl(h_{e,i}-B_es_i+f_{e,i}\bigr),\qquad
+ x\,h_{e,i}'=-B_es_i+g_{e,i},\qquad x\,B_e'=\beta_e .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $e=\{i,j,k\}$, write $\sigma=\sigma_e$, $B=B_e$, $h_l=h_{e,l}$ and
+$\av{\cdot}=\av{\cdot}_e$, and for $c\in\cC_e$ put
+$P_c=(1-c_js_j)(1-c_ks_k)$, so that $8K_c=(1-c_is_i)P_c$.  Then
+$\partial_{s_i}(K_c^2)=-\frac1{32}c_i(1-c_is_i)P_c^2=-\frac1{32}(c_i-s_i)P_c^2$.
+Only clauses containing $x_i$ act on $s_i$, so
+$\dd s_i/\dd t=\sum_{e\ni i}\frac18\av{a\,(c_i-s_i)P^2}$, and since
+$\dd/\dd x=(8/x)\,\dd/\dd t$,
+$s_i'=\sum_{e\ni i}\av{b\,(c_i-s_i)P^2}$.  Next $a_c'=(8/x)a_cK_c$, so
+$b_c'=a_c'/x-a_c/x^2=b_c(8K_c-1)/x$, hence $xh_{e,i}'=\av{b\,c_i(8K-1)}$ and
+$xB_e'=\av{b\,(8K-1)}$.  It remains to evaluate the three averages.  We use
+$\av{b}=B$, $\av{bc_l}=h_l$, $\av{bc_lc_m}=\sigma h_n$ for
+$\{l,m,n\}=e$ (because $c_lc_m=\sigma c_n$), and $\av{bc_ic_jc_k}=\sigma B$.
+From $c_jc_k=\sigma c_i$,
+\[
+ P_c^2=(1+s_j^2-2c_js_j)(1+s_k^2-2c_ks_k)
+ =\Pi-2s_j(1+s_k^2)\,c_j-2s_k(1+s_j^2)\,c_k+4\sigma s_js_k\,c_i .
+\]
+Multiplying by $c_i-s_i$ and using $c_ic_j=\sigma c_k$, $c_ic_k=\sigma c_j$,
+$c_i^2=1$,
+\begin{align*}
+ (c_i-s_i)P_c^2&=\Pi\,c_i-s_i\Pi-2\sigma s_j(1+s_k^2)\,c_k-2\sigma s_k(1+s_j^2)\,c_j+4\sigma s_js_k\\
+ &\quad+2s_is_j(1+s_k^2)\,c_j+2s_is_k(1+s_j^2)\,c_k-4\sigma s_is_js_k\,c_i ,
+\end{align*}
+whose average against $b$ is
+$\Pi h_i-s_i\Pi B-2\sigma s_j(1+s_k^2)h_k-2\sigma s_k(1+s_j^2)h_j+4\sigma s_js_kB
++2s_is_j(1+s_k^2)h_j+2s_is_k(1+s_j^2)h_k-4\sigma s_is_js_kh_i=h_i-Bs_i+f_{e,i}$.
+Next, expanding the product and using $c_ic_jc_k=\sigma$ and $c_lc_m=\sigma c_n$,
+\[
+ 8K_c-1=-\sum_{l\in e}c_ls_l+\sigma\bigl(c_k\,s_is_j+c_j\,s_is_k+c_i\,s_js_k\bigr)-\sigma s_is_js_k ,
+\]
+so that
+$c_i(8K_c-1)=-s_i-\sigma c_ks_j-\sigma c_js_k+c_js_is_j+c_ks_is_k+\sigma s_js_k-\sigma c_i\,s_is_js_k$,
+whose average against $b$ is $-Bs_i+g_{e,i}$; and the average of
+$b\,(8K-1)$ is
+$-\sum_ls_lh_l+\sigma(s_is_jh_k+s_is_kh_j+s_js_kh_i)-\sigma s_is_js_kB=\beta_e$.
+These identities are also verified symbolically, starting from
+\eqref{eq:ode}, in \texttt{tests/test\_addendum\_algebra.py} [E1] (both
+signs $\sigma$).
+\end{proof}
+
+\begin{lemma}[Bounds]\label{lem:bounds}
+Let $e=\{i,j,k\}$, $|s_l|\le u\le10^{-3}$ and $|h_{e,l}|\le\eta\le10^{-3}$ for $l\in e$, and
+$0<B_e\le\frac{11}{10}$.  Then
+\begin{gather*}
+ |f_{e,i}|\le4.1u\eta+4.5u^2,\qquad |g_{e,i}|\le2.01u\eta+1.1u^2,\\
+ |f_{e,i}-g_{e,i}|\le2.1u\eta+3.4u^2,\qquad |\beta_e|\le3.01u\eta+1.1u^3,\\
+ |f_{e,i}-g_{e,i}+\sigma_e(s_jh_{e,k}+s_kh_{e,j})|\le3.5u^2,\qquad
+ |f_{e,i}+2\sigma_e(s_jh_{e,k}+s_kh_{e,j})|\le4.5u^2 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Term by term.  For $f$: $|\Pi-1|\le2u^2+u^4$, so $|f|\le(2u^2+u^4)(\eta+uB)+4u(1+u^2)\eta
++4u^2B+4u^2(1+u^2)\eta+4u^3\eta=u\eta[4(1+u^2)+2u+u^3+4u(1+u^2)+4u^2]+u^2B[4+2u+u^3]$.
+For $g$: $|g|\le u\eta(2+2u+u^2)+Bu^2$.  For $\beta$: $|\beta|\le u\eta(3+3u)+Bu^3$.  Next
+\begin{multline*}
+ f-g=(\Pi-1)(h_i-s_iB)-\sigma s_jh_k(1+2s_k^2)-\sigma s_kh_j(1+2s_j^2)+3\sigma s_js_kB\\
+ +s_is_jh_j(1+2s_k^2)+s_is_kh_k(1+2s_j^2)-3\sigma s_is_js_kh_i ,
+\end{multline*}
+whence $|f-g|\le u\eta[2u+u^3+2(1+2u^2)+2u(1+2u^2)+3u^2]+u^2B[2u+u^3+3]$, and, removing the
+two terms $-\sigma s_jh_k-\sigma s_kh_j$,
+\[
+ |f-g+\sigma(s_jh_k+s_kh_j)|\le\eta\,[2u^2+u^4+4u^3+2u^2(1+2u^2)+3u^3]+u^2B\,[3+2u+u^3].
+\]
+Finally
+$f+2\sigma(s_jh_k+s_kh_j)$ is $f$ with the two terms $-2\sigma s_jh_k-2\sigma s_kh_j$ replaced
+by $-2\sigma s_js_k^2h_k-2\sigma s_ks_j^2h_j$, so it is bounded by
+$(2u^2+u^4)(\eta+uB)+4u^3\eta+4u^2B+4u^2(1+u^2)\eta+4u^3\eta$.  Each majorant divided by its
+monomial ($u\eta$, $u^2$, $u^3$) is increasing in $u$ and $\eta$; at $u=\eta=10^{-3}$, $B=\frac{11}{10}$
+the stated constants dominate it.  (These evaluations are repeated in exact
+arithmetic in \texttt{tests/test\_identities.py}~[C] and
+\texttt{tests/test\_addendum\_algebra.py}~[E3].)
+\end{proof}
+
+We shall use
+\[
+ H_i=\sum_{e\ni i}h_{e,i},\quad R_i=\sum_{e\ni i}B_e,\quad F_i=\sum_{e\ni i}f_{e,i},\quad
+ D_i=s_i-xH_i,\quad q_i=xs_i,\quad Q_i=(1+\tfrac2x)^2q_i .
+\]
+
+\begin{lemma}\label{lem:derived}
+$D_i'=\sum_{e\ni i}(f_{e,i}-g_{e,i})$,\quad $q_i'=-(R_i-\frac2x)q_i-D_i+xF_i$,\quad
+$Q_i'=-\bigl(R_i-\frac2{x+2}\bigr)Q_i-(1+\frac2x)^2D_i+(1+\frac2x)^2xF_i$.
+\end{lemma}
+
+\begin{proof}
+From \eqref{eq:field}, $D_i'=s_i'-H_i-xH_i'=\sum_e(h_{e,i}-B_es_i+f_{e,i})-H_i-\sum_e(-B_es_i+g_{e,i})$.
+Since $H_i=(s_i-D_i)/x$, we have $s_i'=-(R_i-\frac1x)s_i-\frac{D_i}x+F_i$, and $q_i'=s_i+xs_i'$ gives the
+second formula.  With $w=(1+2/x)^2$, $w'/w=-4/(x(x+2))$ and $\frac2x-\frac4{x(x+2)}=\frac2{x+2}$.
+(These identities are also checked symbolically in [E4].)
+\end{proof}
+
+\subsection{The bootstrap}
+
+\begin{proposition}[Bootstrap]\label{prop:bootstrap}
+Under the hypotheses of \cref{thm:A}, put $\hat Q=140\eps$, $\hat\eta=160\eps$ and
+$\hat\beta=70000\eps^2$.  For all $x\ge1$, all $i$ and all $e$:
+\[
+ \text{(C1) } |Q_i|<\hat Qx^\gamma,\qquad\text{(C2) } |D_i|<2\eps x^\gamma,\qquad
+ \text{(C3) } |h_{e,i}|<\hat\eta,\qquad \text{(C4) } |B_e-1|<\hat\beta .
+\]
+Moreover the asymmetric parts $\alpha_{e,i}=h_{e,i}-H_i/r_i$ satisfy
+$|\alpha_{e,i}(x)-\alpha_{e,i}(y)|\le137000\,\eps^2y^{\gamma-1}$ for $x\ge y\ge1$; in particular
+$|\alpha_{e,i}|\le137000\,\eps^2$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:global} the solution exists for all $t\ge0$, that is for all $x\ge1$.
+At $x=1$: $|Q_i(1)|=9|s_i(0)|\le9\eps$, $|D_i(1)|=|s_i(0)|\le\eps$, $h=0$ and $B=1$, so (C1)--(C4)
+hold with strict inequalities.  Let $X^*$ be the supremum of the $X>1$ such that (C1)--(C4) hold on $[1,X]$, and suppose
+$X^*<\infty$.  By continuity the four inequalities hold with $\le$ on $[1,X^*]$.  There
+$|s_l|=|Q_l|/(x(1+2/x)^2)\le u(x):=\hat Qx^{\gamma-1}\le\hat Q\le7\cdot10^{-5}$,
+$\hat\eta\le8\cdot10^{-5}$ and $B_e\le1.1$, so \cref{lem:bounds} applies with $u(x)$ and $\hat\eta$.
+The numerical inequalities used below are elementary.  After division by the appropriate
+power of $\eps$, each of them states that an explicit function of $\eps$ and $\Delta\eps$,
+increasing in both, is smaller than an explicit constant (in (C1) the degree $r_i$ also enters,
+see there); since
+$\eps\le\Delta\eps\le1/(2\cdot10^6)$, it suffices to check them for
+$\eps=\Delta\eps=1/(2\cdot10^6)$, where they are inequalities between explicit numbers.  (They
+are evaluated in exact arithmetic in [E6], for $\eps=\eps_\Delta$ and $\Delta=1,\dots,60$.)
+
+(C4) at $X^*$: $|B_e(X^*)-1|\le\int_1^{X^*}|\beta_e|\frac{\dd y}y\le\int_1^\infty
+(3.01\hat Q\hat\eta y^{\gamma-2}+1.1\hat Q^3y^{3\gamma-4})\dd y\le
+(3.01\hat Q\hat\eta+1.1\hat Q^3)/(1-\gamma)<\hat\beta$.
+
+(C3) at $X^*$: $|h_{e,i}(X^*)|\le\int_1^{X^*}(B_e|s_i|+|g_{e,i}|)\frac{\dd y}y\le
+(1.1+2.01\hat\eta+1.1\hat Q)\hat Q\int_1^\infty y^{\gamma-2}\dd y\le1.11\hat Q/(1-\gamma)<\hat\eta$.
+
+(C2) at $X^*$: by \cref{lem:derived,lem:bounds},
+$|D_i'|\le\Delta(2.1\hat Q\hat\eta x^{\gamma-1}+3.4\hat Q^2x^{2\gamma-2})$.  Since
+$\gamma=2.1\Delta\hat Q\hat\eta/\eps$,
+$|D_i(X^*)|\le\eps+\eps(X^{*\gamma}-1)+3.4\Delta\hat Q^2/(1-2\gamma)<2\eps X^{*\gamma}$,
+because $3.4\Delta\hat Q^2/(1-2\gamma)<\eps$.
+
+(C1) at $X^*$: suppose $|Q_i(X^*)|=\hat QX^{*\gamma}$ for some $i$.  The function
+$\theta_i=Q_i^2-\hat Q^2x^{2\gamma}$ is $\le0$ on $[1,X^*]$ and vanishes at $X^*$, so
+$\theta_i'(X^*)\ge0$.  By \cref{lem:derived}, with $\kappa_i=R_i-\frac2{x+2}\ge(1-\hat\beta)r_i-\frac23$,
+$(1+2/x)^2\le9$, $|D_i|\le2\eps x^\gamma$ and
+$|xF_i|\le xr_i(4.1u\hat\eta+4.5u^2)\le r_i\hat Qx^\gamma(4.1\hat\eta+4.5\hat Q)$,
+\[
+ \theta_i'(X^*)\le2\hat Q^2X^{*2\gamma}\Bigl[-(1-\hat\beta)r_i+\tfrac23+\tfrac{18\eps}{\hat Q}
+ +9r_i(4.1\hat\eta+4.5\hat Q)\Bigr]-2\gamma\hat Q^2X^{*2\gamma-1}<0,
+\]
+since the bracket is negative for every $r_i\ge1$: it is affine in $r_i$ with negative slope, and
+at $r_i=1$ it is at most $-0.19$.  Contradiction.
+
+Hence (C1)--(C4) hold with strict inequality at $X^*$, hence on $[1,X^*+\delta]$ for some
+$\delta>0$, contradicting the definition of $X^*$.  So $X^*=\infty$.
+
+Asymmetric parts: from \eqref{eq:field},
+$x\alpha_{e,i}'=-(B_e-\bar B_i)s_i+g_{e,i}-\bar g_i$ with $\bar B_i=R_i/r_i$ and
+$\bar g_i=r_i^{-1}\sum_{e'\ni i}g_{e',i}$, so
+\[
+ |x\alpha_{e,i}'|\le\bigl[2\hat\beta\hat Q+2(2.01\hat Q\hat\eta+1.1\hat Q^2)\bigr]x^{\gamma-1}\le133200\,\eps^2x^{\gamma-1}
+\]
+and $\int_y^\infty133200\,\eps^2z^{\gamma-2}\dd z\le137000\,\eps^2y^{\gamma-1}$; also $\alpha_{e,i}(1)=0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:A}]
+By (C1), $|s_i|\le\hat Qx^{\gamma-1}=140\eps e^{-(1-\gamma)t/8}$.  For a clause $c$ of $e$,
+$e^{-t/8}a_c=b_c=B_e+\sum_lc_lh_{e,l}$, so $|b_c-1|\le\hat\beta+3\hat\eta\le481\eps$.  The derivatives
+$B_e'$, $h_{e,l}'$ are bounded by constants times $x^{\gamma-2}$, hence integrable, so
+$B_e$, $h_{e,l}$ and $b_c$ converge.
+\end{proof}
+
+\begin{remark}\label{rem:Dgrowth}
+\Cref{thm:A} extends \cref{thm:unit}(a) at exactly unit weights, with a
+smaller radius, to all parity systems; $D_i$ is the analogue of $d_i$.
+Unlike $d_i$ for one equation, $D_i$ is only shown to be $O(\eps x^\gamma)$;
+in the setting of \cref{sec:late} its slow evolution is governed by a
+linear system with positive off-diagonal coefficients of order $\eps^2$
+(\cref{eq:Z}), and we do not prove that it converges.
+\end{remark}
+
+\section{The scalar transit functions}\label{sec:scalar}
+
+Let $r\ge1$ be an integer.  Let $\psi=\psi_r$ solve $\psi'=-r\psi-x^{-2}$, $\psi(1)=1$, i.e.
+\[
+ \psi(x)=e^{-rx}\bigl(e^r-E(x)\bigr),\qquad E(x)=\int_1^xe^{ry}y^{-2}\dd y,
+\]
+and put $\varphi=x\psi$, $\hb=(\psi-1/x)/r$.  Then
+\begin{equation}\label{eq:lin1}
+ \varphi'=r(\hb-\varphi),\quad \hb'=-\varphi/x,\quad \varphi(1)=1,\ \hb(1)=0,\quad (\varphi-rx\hb)'=0 ;
+\end{equation}
+indeed $\varphi'=\psi+x\psi'=\psi-rx\psi-1/x=r(\hb-\varphi)$, $\hb'=(\psi'+x^{-2})/r=-\psi$, and
+$\varphi-rx\hb=x\psi-(x\psi-1)=1$.
+Put $u_1=4\varphi(\varphi-\hb)$, $u_2=\varphi(\varphi-2\hb)$,
+$\delta(x)=\int_1^x(u_1-u_2)\dd y$, let $\chi$ solve
+$\chi'=-(r-\frac1x)\chi-\frac\delta x+u_1$, $\chi(1)=0$, and put $\gamma_2=(\chi-\delta)/x$.
+Then $(\chi,\gamma_2)$ is the solution of
+\begin{equation}\label{eq:lin2}
+ \chi'=\gamma_2-r\chi+u_1,\qquad x\gamma_2'=-r\chi+u_2,\qquad \chi(1)=\gamma_2(1)=0 :
+\end{equation}
+the first equation is the definition of $\chi$ rewritten with $\delta=\chi-x\gamma_2$, and
+$x\gamma_2'=\chi'-\delta'-\gamma_2=-r\chi+u_2$.  (Both are checked symbolically in [E5].)
+Finally $A_r(x)=\int_1^xu_2(y)\,\dd y/y$ and $I_r=\lim_{x\to\infty}A_r(x)$.
+
+\begin{lemma}\label{lem:transitfn}
+\textup{(a)} $\psi$ has exactly one zero $x_r>1$; $\psi>0$ on $[1,x_r)$, $\psi<0$ on
+$(x_r,\infty)$.  \textup{(b)} $\hb<0$ on $(1,\infty)$, and $\varphi'(x_r)=r\hb(x_r)<0$.
+\textup{(c)} $x^2\psi(x)\to-1/r$ and $x\hb(x)\to-1/r$; hence $x\varphi(x)\to-1/r$, $\varphi,\hb=O(1/x)$,
+$u_2=O(x^{-2})$, and $I_r$ exists with $A_r(x)\to I_r$.  \textup{(d)} $\varphi-rx\hb\equiv1$.
+\end{lemma}
+
+\begin{proof}
+(a) $E$ is increasing, $E(1)=0$, $E(x)\to\infty$; $x_r$ is the unique solution of $E(x_r)=e^r$.
+(b) $\hb'=-\psi$, so $\hb$ decreases on $[1,x_r]$ from $\hb(1)=0$; on $[x_r,\infty)$,
+$\hb=(\psi-1/x)/r<0$ because $\psi\le0$.  At $x_r$, $\varphi=0$ and
+$\varphi'=r\hb(x_r)<0$.  (c) By l'H\^opital's rule, $E(x)/(e^{rx}/x^2)\to1/r$, so
+$x^2\psi=x^2e^{r-rx}-x^2e^{-rx}E\to-1/r$; then $x\hb=(x\psi-1)/r\to-1/r$.  (d) is in
+\eqref{eq:lin1}.
+\end{proof}
+
+\begin{lemma}[Computer-assisted, interval arithmetic]\label{lem:signs}
+For $r=3$: $x_3\in[1.6335,1.634]$, $\chi_3(x_3)\in[0.078,0.495]$ and
+$I_3\in[0.1435,0.1494]$.  In particular $\chi_3(x_3)>0$ and $I_3>0$, and
+$c_3=-\chi_3(x_3)/\varphi_3'(x_3)>0$.
+\end{lemma}
+
+\begin{proof}
+The script \texttt{tests/interval\_scalars.py} uses the interval arithmetic of
+\texttt{mpmath}, with outward rounding, on a grid with rational nodes and step $1/2000$ on
+$[1,6]$, $1/200$ on $[6,30]$.  It propagates enclosures as follows.  On a cell $[a,b]$,
+$\psi(b)=e^{-r(b-a)}\psi(a)-e^{-rb}\int_a^bg$ with $g(y)=e^{ry}y^{-2}$; $g$ is convex
+($g''=e^{ry}(r^2y^2-4ry+6)y^{-4}>0$), so $\int_a^bg$ lies between the midpoint and trapezoid
+values.  On the cell, $\psi(y)=e^{-r(y-a)}\psi(a)-J(y)$ with $0\le J(y)\le(b-a)/a^2$, which
+encloses $\psi([a,b])$, hence $\varphi$, $\hb$, $u_1$, $u_2$ on the cell.  The integrals
+$\delta$ and $A_3$ are accumulated as (cell length)$\times$(enclosure of the integrand); $\chi$
+is propagated by $\chi(b)=K(b,a)\chi(a)+\int_a^bK(b,y)(u_1-\delta/y)\dd y$, the kernel
+$K(b,y)=\exp(-\int_y^b(r-1/z)\dd z)$ lying in $[e^{-r(b-a)},1]$.  The zero $x_3$ lies in
+the only cell on which the enclosure of $\psi$ contains $0$, and $\chi$ is enclosed on that
+cell.  Tail of $I_3$: for $y\ge X\ge2/r$,
+$\psi(y)=e^{-r(y-X)}\psi(X)-\int_X^ye^{-r(y-z)}z^{-2}\dd z$; using
+$e^{-r(y-X)}\le X^2/y^2$, $\int_X^{y/2}\le e^{-ry/2}/X\le1/(Xy^2)$ (valid for $y\ge X=30$) and
+$\int_{\max(X,y/2)}^y\le4/(ry^2)$ we get $|\psi(y)|\le K/y^2$ with
+$K=|\psi(X)|X^2+1/X+4/r$; hence $|u_2(y)/y|=|\psi(y\psi-2\hb)|\le K(K+2K/(rX)+2/r)y^{-3}$ and the
+tail is at most $K(K+2K/(rX)+2/r)/(2X^2)\le0.0023$.  The output is in
+\texttt{tests/interval\_scalars\_output.txt}.  Finally $\varphi_3'(x_3)<0$ by
+\cref{lem:transitfn}(b).
+\end{proof}
+
+\begin{remark}\label{rem:scalarvalues}
+Only the signs in \cref{lem:signs} are used.  The enclosure of
+$\chi_3(x_3)$ is crude: a $30$-digit evaluation of the closed form
+$\psi(x)=1/x-re^{-rx}(\mathrm{Ei}(rx)-\mathrm{Ei}(r))$ with numerical
+quadrature (not an enclosure; \texttt{tests/check\_scope\_numbers.py}) gives
+$x_3=1.6337777$, $\varphi_3'(x_3)=-0.6120784$, $\chi_3(x_3)=0.1292084$,
+$c_3=0.2110978$ and $I_3=0.1464221$.
+\end{remark}
+
+\section{A solution that is never read}\label{sec:never}
+
+\subsection{The general theorem}\label{ss:generalthm}
+For an $r$-regular parity system $\cE$ and a direction $\sigma\in\R^N$ with all
+$\sigma_i\neq0$ put $p=\sgn\sigma$ and
+\begin{equation}\label{eq:WTN}
+ W_i(\sigma)=\sum_{e\ni i}\sigma_e\prod_{l\in e\setminus\{i\}}\sigma_l,\qquad
+ T_i(\sigma)=\frac{W_i(\sigma)}{\sigma_i},\qquad
+ N'_{ij}(\sigma)=p_ip_j\sum_{e\supset\{i,j\}}\Bigl(\sigma_i\sigma_j-\frac{\sigma_eW_{k(e)}(\sigma)}{r}\Bigr),
+\end{equation}
+where $k(e)$ is the third variable of $e\supset\{i,j\}$.  Let $\Sigma\subset\R^N$ be compact,
+all its points having non-zero coordinates and the same sign vector $p$.  With the functions of
+\cref{sec:scalar}, the hypotheses are:
+\begin{itemize}
+\item[(S)] $\chi_r(x_r)>0$ and $I_r>0$;
+\item[(T1)] there is $g_0>0$ with $|T_i(\sigma)-T_j(\sigma)|\ge g_0$ for all $i\neq j$ and $\sigma\in\Sigma$;
+\item[(T2)] for every $\sigma\in\Sigma$, if $T_{i_1}(\sigma)<\dots<T_{i_N}(\sigma)$, none of the
+ vectors $\pi_0=p$, $\pi_n=\pi_{n-1}$ with the coordinate $i_n$ reversed ($1\le n\le N$), is a model;
+\item[(T3)] there is $\nu_0>0$ with $N'_{ij}(\sigma)\ge\nu_0$ for all $i\neq j$ and $\sigma\in\Sigma$.
+\end{itemize}
+If $\Sigma$ is connected, as in our applications, then by (T1) the order $i_1,\dots,i_N$ is the
+same for all $\sigma\in\Sigma$.  Under (S), $c_r=-\chi_r(x_r)/\varphi_r'(x_r)>0$ by
+\cref{lem:transitfn}(b).
+
+\begin{theorem}[Never read, unit weights]\label{thm:B}
+Let $\cE$ be $r$-regular and pairwise covering, $r\ge3$, and assume
+\textup{(S)}, \textup{(T1)--(T3)}.  There is $\eps_0>0$ such that for every $\sigma\in\Sigma$
+and $0<\eps\le\eps_0$ the solution of \eqref{eq:ode} with $s(0)=\eps\sigma$ and $a_m(0)=1$
+for all $m$ has the following properties.  There are times $0<t_1<\dots<t_N$ such that
+$\sgn s(t)=\pi_n$ for $t_n<t<t_{n+1}$, where $t_0=0$ and $t_{N+1}=\infty$, $\sgn s(0)=\pi_0$, and at
+$t_n$ exactly the coordinate $s_{i_n}$ vanishes; moreover
+$e^{t_n/8}=x_r+\eps c_rT_{i_n}(\sigma)+O(\eps^2)$.
+In particular no model is ever read.  The conclusions of \cref{thm:A} hold with
+$\eps\max_i|\sigma_i|$ in place of $\eps$; so $s(t)\to0$ while $e^{-t/8}a_m(t)$ converges to a
+limit within $481\,\eps\max_i|\sigma_i|$ of $1$.
+\end{theorem}
+
+\emph{Mechanism.}  In the time $x=e^{t/8}$, with $b=a/x$, the centre $s=0$, $b\equiv1$ is a
+solution.  For small $s(0)=\eps\sigma$ the first-order dynamics is the same scalar linear system
+for every spin; it reverses \emph{all} spins at the same time $x_r$ (for $r=3$, $x_3\approx1.634$,
+$t\approx3.93$), and afterwards $s=O(\eps/x)$.  The second order splits the reversal times
+by $\eps c_rT_i(\sigma)$, which decides the $N+1$ orthants visited (T1, T2).  The spins
+then decay like $1/x$ while slowly turning, under a drift of order $\eps^2$ produced by
+weight differences between equations that the dynamics creates at second order and never
+forgets; (T3) says that this drift is cooperative, so the orthant $-p$ is kept for ever.
+
+\subsection{Expansion in \texorpdfstring{$\eps$}{epsilon} and the transit}\label{sec:transit}
+
+From now on $\cE$ is $r$-regular, $\Sigma$ is as in \cref{ss:generalthm}, and
+$m_\Sigma=\min_{\sigma\in\Sigma,i}|\sigma_i|>0$, $M_\Sigma=\max_{\sigma\in\Sigma,i}|\sigma_i|$.
+The asymmetric parts are $\alpha_{e,i}=h_{e,i}-H_i/r$.  For $\eps M_\Sigma\le\eps_r$,
+\cref{prop:bootstrap} applies with $\bar\eps=\eps M_\Sigma$ in place of $\eps$ (and $\Delta=r$);
+we write $\gamma=47040r\bar\eps$.  Constants $C$ below depend only on $\cE$ and $\Sigma$ unless a
+dependence on $X_0$ or $X_1$ is indicated by a subscript.
+
+\begin{proposition}[Expansion]\label{prop:expansion}
+For every $X_1>1$ there is $C_{X_1}$ such that for $\sigma\in\Sigma$,
+$0<\eps\le\eps_r/M_\Sigma$ and $x\in[1,X_1]$, with $s(0)=\eps\sigma$ and unit weights,
+\begin{gather*}
+ |s_i-\eps\sigma_i\varphi-\eps^2W_i\chi|\le C_{X_1}\eps^3,\qquad
+ |s_i'-\eps\sigma_i\varphi'-\eps^2W_i\chi'|\le C_{X_1}\eps^3,\\
+ |D_i-\eps\sigma_i|\le C_{X_1}\eps^2,\qquad |q_i-\eps x\varphi\sigma_i|\le C_{X_1}\eps^2,\qquad
+ \bigl|\alpha_{e,i}-\eps^2(\sigma_e\sigma_j\sigma_k-W_i/r)A_r\bigr|\le C_{X_1}\eps^3,
+\end{gather*}
+where $W_i=W_i(\sigma)$, $e=\{i,j,k\}$, and $\varphi,\chi,A_r$ are evaluated at $x$.
+\end{proposition}
+
+\begin{proof}
+Let $z=(s,(h_{e,l}),(B_e))$; by \cref{lem:fieldP}, $z'=V(x,z)$ with $V$ polynomial in $z$ and
+$1/x$.  Put $M'=2M_\Sigma$, let $\Sigma'$ be the set of points at sup-distance less than
+$M_\Sigma$ from $\Sigma$ (a bounded open neighbourhood of $\Sigma$ on which $|\sigma_i|<M'$), and
+$\mathcal O=\{(\eps,\sigma):\sigma\in\Sigma',\ |\eps|M'<\eps_r\}$.  For $(\eps,\sigma)\in\mathcal O$
+the solution $z(x;\eps,\sigma)$ with $z(1)=(\eps\sigma,0,1)$ exists for all $x\ge1$
+(\cref{lem:global}) and satisfies the bounds of \cref{prop:bootstrap} with $\eps_r$ in place of
+$\eps$, because $|s_i(0)|<\eps_r$.  Since $V$ is $C^\infty$ for $x>0$, the map
+$(x,\eps,\sigma)\mapsto z$ is $C^\infty$ on $[1,\infty)\times\mathcal O$: on every compact time
+interval the solution map is, by uniqueness, a composition of finitely many of the local
+solution maps of \cite[Theorem~2.10]{Teschl}, each of which is $C^k$ for every $k$.  So is
+$\partial_xz=V(x,z)$.
+
+Let $\mathcal K=[1,X_1]\times\Sigma\times[0,\eps_r/(2M')]$.  For $(x,\sigma,\eps)\in\mathcal K$
+the segment $\{(\vartheta\eps,\sigma):0\le\vartheta\le1\}$ lies in $\mathcal O$, and Taylor's
+formula in $\eps$ at $\eps=0$ with the integral remainder
+$\frac12\eps^3\int_0^1(1-\vartheta)^2\partial_\eps^3z(x;\vartheta\eps,\sigma)\,\dd\vartheta$,
+which is bounded by a constant times $\eps^3$ on the compact set $\mathcal K$, gives
+$z=z_0+\eps z_1+\eps^2z_2+O(\eps^3)$ and the same for $\partial_xz$, uniformly on $\mathcal K$,
+where $z_0,z_1,z_2$ solve the equations obtained by inserting the expansion into $z'=V(x,z)$.
+For $\eps_r/(2M')<\eps\le\eps_r/M_\Sigma$ the five estimates of the proposition hold after
+enlarging $C_{X_1}$: there $\eps M_\Sigma\le\eps_r$, so by \cref{prop:bootstrap} the quantities
+$s$, $h_{e,l}$, $B_e-1$, $D$, $q$, $\alpha$ and $s'=V(x,z)$ are bounded on $[1,X_1]$ by a
+constant independent of $(\eps,\sigma)$; the functions $\varphi$, $\varphi'$, $\chi$, $\chi'$,
+$A_r$ are bounded on $[1,X_1]$; and $\eps^{-2}$, $\eps^{-3}$ are bounded on this range of $\eps$.
+It remains to identify $z_0$, $z_1$, $z_2$.
+
+For $\eps=0$ the solution is
+$z_0=(0,0,1)$.  By \cref{lem:bounds} (or [E2]) $f,g,\beta$ have no linear part, and their
+quadratic parts are
+$f_{e,i}^{(2)}=\sigma_e(4s_js_k-2s_jh_{e,k}-2s_kh_{e,j})$,
+$g_{e,i}^{(2)}=\sigma_e(s_js_k-s_jh_{e,k}-s_kh_{e,j})$ (with $B=1$), $\beta^{(2)}=-\sum_ls_lh_{e,l}$.
+
+First order: $s_{1,i}'=\sum_{e\ni i}h_{1,e,i}-rs_{1,i}$, $xh_{1,e,i}'=-s_{1,i}$, $B_1'=0$, with
+$s_1(1)=\sigma$, $h_1(1)=0$, $B_1(1)=0$.  By \eqref{eq:lin1} the solution is
+$s_{1,i}=\sigma_i\varphi$, $h_{1,e,i}=\sigma_i\hb$ for all $e\ni i$, $B_1=0$.  Second order: since
+$B_1=0$, $s_{2,i}'=H_{2,i}-rs_{2,i}+\sum_{e\ni i}f^{(2)}_{e,i}(z_1)$ and
+$xh_{2,e,i}'=-s_{2,i}+g^{(2)}_{e,i}(z_1)$, with zero initial values.  Here
+$f^{(2)}_{e,i}(z_1)=4\sigma_e\sigma_j\sigma_k\varphi(\varphi-\hb)$ and
+$g^{(2)}_{e,i}(z_1)=\sigma_e\sigma_j\sigma_k\varphi(\varphi-2\hb)$, whose sums over $e\ni i$ are
+$W_iu_1$ and $W_iu_2$.  So $(s_{2,i},H_{2,i})$ solves \eqref{eq:lin2} multiplied by $W_i$, and
+$s_{2,i}=W_i\chi$, $H_{2,i}=W_i\gamma_2$.  For the asymmetric part,
+$x\alpha_{2,e,i}'=xh_{2,e,i}'-xH_{2,i}'/r=(\sigma_e\sigma_j\sigma_k-W_i/r)u_2$, so
+$\alpha_{2,e,i}=(\sigma_e\sigma_j\sigma_k-W_i/r)A_r$, while $\alpha_{1,e,i}=\sigma_i\hb-r\sigma_i\hb/r=0$.
+Finally $D=s-xH$ and $q=xs$ are linear in $z$, $D_1=\sigma(\varphi-rx\hb)=\sigma$ by
+\cref{lem:transitfn}(d), and $q_1=x\varphi\sigma$.
+\end{proof}
+
+\begin{proposition}[Transit]\label{prop:transit}
+Assume \textup{(T1)} and $\chi_r(x_r)>0$.  For every $X_1>x_r$ there are $\eps_1>0$ and
+$\delta\in(0,\min(x_r-1,X_1-x_r))$ such that for $\sigma\in\Sigma$ and $0<\eps\le\eps_1$: on $[1,X_1]$ each
+$s_i$ has exactly one zero $\zeta_i$; $\zeta_i\in(x_r-\delta,x_r+\delta)$; $p_is_i>0$ on
+$[1,\zeta_i)$ and $p_is_i<0$ on $(\zeta_i,X_1]$;
+$\zeta_i=x_r+\eps c_rT_i(\sigma)+O(\eps^2)$ uniformly; and $\zeta_i<\zeta_j$ if and only if
+$T_i(\sigma)<T_j(\sigma)$.  Moreover $\delta$ can be taken as small as desired.
+\end{proposition}
+
+\begin{proof}
+Choose $\delta\in(0,\min(x_r-1,X_1-x_r))$ such that $\varphi'\le\varphi'(x_r)/2<0$ on $J=[x_r-\delta,x_r+\delta]$
+(\cref{lem:transitfn}(b) and continuity).  By \cref{lem:transitfn}(a), $\varphi\ge c_\delta>0$ on
+$[1,x_r-\delta]$ and $\varphi\le-c_\delta$ on $[x_r+\delta,X_1]$ for some $c_\delta>0$.  By
+\cref{prop:expansion}, $p_is_i\ge\eps m_\Sigma c_\delta-C\eps^2>0$ on $[1,x_r-\delta]$,
+$p_is_i\le-\eps m_\Sigma c_\delta+C\eps^2<0$ on $[x_r+\delta,X_1]$, and
+$p_is_i'\le\eps m_\Sigma\varphi'(x_r)/2+C\eps^2<0$ on $J$, for $\eps$ small.  So $s_i$ has exactly
+one zero $\zeta_i\in J$, where it changes sign from $p_i$ to $-p_i$.  At $\zeta_i$,
+$0=\sigma_i\varphi(\zeta_i)+\eps W_i\chi(\zeta_i)+O(\eps^2)$; since $|\varphi'|\ge|\varphi'(x_r)|/2$
+on $J$ this gives $|\zeta_i-x_r|=O(\eps)$, and then, expanding $\varphi$ and $\chi$ at $x_r$,
+$\sigma_i\varphi'(x_r)(\zeta_i-x_r)+\eps W_i\chi(x_r)=O(\eps^2)$, i.e.
+$\zeta_i=x_r+\eps c_rT_i+O(\eps^2)$.  All $O$'s are uniform on $\Sigma$.  By (T1) and $c_r>0$,
+$T_i<T_j$ implies $\zeta_j-\zeta_i\ge\eps c_rg_0-C\eps^2>0$.
+\end{proof}
+
+\subsection{The late phase}\label{sec:late}
+
+In this subsection $\cE$ is $r$-regular with $r\ge3$ and pairwise covering, and (S), (T3) hold.
+For $x\ge1$ and $i\neq j$ let
+\[
+ N_{ij}=2\sum_{e\supset\{i,j\}}\sigma_e\,\alpha_{e,k(e)},\qquad N_{ii}=0,\qquad
+ \Lambda=\mathrm{diag}\bigl(R_i-\tfrac2x\bigr),\qquad L=\Lambda+N .
+\]
+$N$ and $L$ are symmetric.  Let $P=\mathrm{diag}(p)$, $\tau=\log x$, and
+$Z=PD$.
+
+\begin{lemma}\label{lem:late}
+For $x\ge1$,
+\begin{equation}\label{eq:late}
+ q'=-Lq-D+\Phi,\qquad x\,D'=-\tfrac12Nq+\Psi,
+\end{equation}
+where, with $e=\{i,j,k\}$ in each sum and
+$\rho_{e,i}=f_{e,i}-g_{e,i}+\sigma_e(s_jh_{e,k}+s_kh_{e,j})$,
+\begin{align*}
+ \Phi_i&=x\sum_{e\ni i}\bigl[f_{e,i}+2\sigma_e(s_jh_{e,k}+s_kh_{e,j})\bigr]-\frac2r\sum_{e\ni i}\sigma_e(q_jH_k+q_kH_j),\\
+ \Psi_i&=-\frac1r\sum_{e\ni i}\sigma_e(q_jH_k+q_kH_j)+x\sum_{e\ni i}\rho_{e,i}.
+\end{align*}
+If $0<\eps M_\Sigma\le\eps_r$, then for $x\ge1$, with $\bar\eps=\eps M_\Sigma$ and a constant $C$
+depending only on $r$ and $N$,
+\[
+ |\Phi|+|\Psi|\le C\bar\eps^2x^{2\gamma-1},\quad \|N\|\le C\bar\eps^2,\quad
+ \|N'\|+\max_i|R_i'|\le C\bar\eps^2x^{\gamma-2},\quad |q|+|D|\le C\bar\eps x^\gamma .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $h_{e,k}=H_k/r+\alpha_{e,k}$.  For fixed $i$, every $e\ni i$ contributes to
+$\sum_{e\ni i}\sigma_e(s_j\alpha_{e,k}+s_k\alpha_{e,j})$ one term for each of its two other variables,
+so this sum is $\frac12(Ns)_i$.  Hence
+$xF_i=-(Nq)_i+\Phi_i$, and \cref{lem:derived} gives the first equation since
+$-(R_i-\frac2x)q_i-(Nq)_i=-(Lq)_i$.  Similarly
+$\sum_e(f_{e,i}-g_{e,i})=-\frac12(Ns)_i-\frac1r\sum_e\sigma_e(s_jH_k+s_kH_j)+\sum_e\rho_{e,i}$,
+which gives the second.  Bounds: by \cref{prop:bootstrap}, $|s_l|\le u=140\bar\eps x^{\gamma-1}$,
+$|D_l|\le2\bar\eps x^\gamma$, $|q_l|\le140\bar\eps x^\gamma$, $|H_l|=|s_l-D_l|/x\le142\bar\eps x^{\gamma-1}$,
+$|\alpha|\le137000\bar\eps^2$, $|x\alpha'|\le133200\bar\eps^2x^{\gamma-1}$ and
+$|xB'|\le(3.01\cdot140\cdot160+1)\bar\eps^2x^{\gamma-1}$; by \cref{lem:bounds},
+$|\rho_{e,i}|\le3.5u^2$ and $|f_{e,i}+2\sigma_e(s_jh_{e,k}+s_kh_{e,j})|\le4.5u^2$, and $xu^2\le C\bar\eps^2x^{2\gamma-1}$.
+\end{proof}
+
+\begin{proposition}[Late phase]\label{prop:late}
+There are $X_0\ge\max(4,x_r+1)$ and $\eps_2>0$ such that for $\sigma\in\Sigma$, $0<\eps\le\eps_2$ and all
+$x\ge X_0$: $p_iD_i(x)>0$ and $p_is_i(x)<0$ for all $i$.
+\end{proposition}
+
+\begin{proof}
+\emph{Constants.}  Put $\alpha_*=I_r\nu_0/2$.  Let $C_N,C_G,\dots$ be constants depending only on
+$r,N,\Sigma$ (not on $X_0$ or $\eps$), and choose
+\[
+ \theta=\min\Bigl(\frac{m_\Sigma}{4M_\Sigma},\ \frac{\alpha_*}{8(r+1)NC_GM_\Sigma^2}\Bigr),
+\]
+with $C_G$ from Step 2.  Then choose $X_0\ge\max(4,x_r+1)$ so large that
+\begin{gather*}
+ \text{(i) } A_r(X_0)\ge\tfrac34I_r,\qquad
+ \text{(ii) } 2r\cdot137000M_\Sigma^2X_0^{-1/2}\le\tfrac14I_r\nu_0,\\
+ \text{(iii) } \sqrt N M_\Sigma\varpi(X_0)+C_\omega M_\Sigma X_0^{-3/2}\le\frac{\theta m_\Sigma}{32(r+1)},
+\end{gather*}
+where $\varpi(X)=|X\varphi(X)+(r-2/X)^{-1}|$ and $C_\omega$ is from Step 3; this is
+possible because $A_r(X)\to I_r>0$ and $\varpi(X)\to0$ as $X\to\infty$ (\cref{lem:transitfn}(c)).  Finally $\eps$ is taken small, depending
+on $X_0$; we use $\gamma\le\frac14$, so $X^{\gamma-1}\le X^{-1/2}$ and $X^{2\gamma-1}\le X^{-1/2}$.
+
+\emph{Step 1: cooperative couplings.}  Let $x\ge X_0$ and $i\neq j$.  Since $\sigma_e^2=1$,
+$\sigma_e(\sigma_e\sigma_i\sigma_j-W_k/r)=\sigma_i\sigma_j-\sigma_eW_k/r$, so by
+\cref{prop:expansion} at $X_0$ and \cref{prop:bootstrap},
+\begin{align*}
+ p_ip_jN_{ij}(x)&\ge2\eps^2A_r(X_0)N'_{ij}(\sigma)-2rC_{X_0}\eps^3-2r\cdot137000\,\bar\eps^2X_0^{\gamma-1}\\
+ &\ge\tfrac32\eps^2I_r\nu_0-\tfrac14\eps^2I_r\nu_0-2rC_{X_0}\eps^3\ge\alpha_*\eps^2
+\end{align*}
+for $\eps$ small, by (i), (ii) and (T3); here we used that at most $r$ equations contain $\{i,j\}$,
+and pairwise covering, which makes every pair $i\neq j$ appear.
+
+\emph{Step 2: the slow matrix.}  For $\eps$ small, $R_i-\frac2x\in[r-0.51,r+0.01]$ and
+$\|N\|\le C_N\bar\eps^2\le0.49$, so $L$ is symmetric with eigenvalues $\ge r-1\ge2$,
+$\|L^{-1}\|\le1/(r-1)$, and $L^{-1}=\Lambda^{-1}-\Lambda^{-1}NL^{-1}$.  Put
+$\omega=q+L^{-1}D$ and $G=\frac12NL^{-1}=\frac12N\Lambda^{-1}-\frac12N\Lambda^{-1}NL^{-1}$.  By
+\eqref{eq:late},
+\begin{equation}\label{eq:Z}
+ \frac{\dd Z}{\dd\tau}=PGP\,Z+P E,\qquad E=\Psi-\tfrac12N\omega .
+\end{equation}
+For $i\neq j$, $(PGP)_{ij}\ge\frac{p_ip_jN_{ij}}{2(R_j-2/x)}-C\bar\eps^4\ge
+\frac{\alpha_*\eps^2}{4(r+1)}$; $|(PGP)_{ii}|\le C\bar\eps^4$ because $N_{ii}=0$; and
+$|(PGP)_{ij}|\le C_G\bar\eps^2$ for all $i,j$.
+
+\emph{Step 3: the fast variable.}  From \eqref{eq:late},
+$\omega'=-L\omega+\Gamma$ with $\Gamma=\Phi+(L^{-1})'D+L^{-1}D'$.  Here
+$\|(L^{-1})'\|\le\|L^{-1}\|^2\|L'\|$ and $L'=\mathrm{diag}(R_i'+2/x^2)+N'$, so by
+\cref{lem:late}, $|\Gamma(y)|\le C(\bar\eps^2y^{2\gamma-1}+\bar\eps y^{\gamma-2}+\bar\eps^3y^{\gamma-1})$.
+Since $\frac{\dd}{\dd x}|U(x,y)v|^2\le-2(r-1)|U(x,y)v|^2$ for the propagator $U$ of $\omega'=-L\omega$,
+$\|U(x,y)\|\le e^{-(r-1)(x-y)}$, and for $\kappa\in(0,2]$,
+$\int_{X_0}^xe^{-(r-1)(x-y)}y^{-\kappa}\dd y\le Cx^{-\kappa}$ (split at $y=x/2$).  Hence, for
+$x\ge X_0$,
+\begin{equation}\label{eq:omega}
+ |\omega(x)|\le e^{-(r-1)(x-X_0)}|\omega(X_0)|+C_\omega\bigl(\bar\eps^2x^{2\gamma-1}+\bar\eps x^{\gamma-2}+\bar\eps^3x^{\gamma-1}\bigr).
+\end{equation}
+At $X_0$, by \cref{prop:expansion} and $R_i=r+O(\eps^2)$,
+$\omega(X_0)=\eps\sigma\bigl(X_0\varphi(X_0)+(r-2/X_0)^{-1}\bigr)+O_{X_0}(\eps^2)$, so
+$|\omega(X_0)|\le\eps\sqrt NM_\Sigma\varpi(X_0)+C_{X_0}\eps^2\le C\bar\eps$.  Consequently
+\begin{align*}
+ \int_{\log X_0}^\infty|E|\,\dd\tau=\int_{X_0}^\infty|E(x)|\frac{\dd x}x
+ &\le C\bar\eps^2X_0^{2\gamma-1}+C\bar\eps^2\Bigl(\frac{|\omega(X_0)|}{X_0}+\bar\eps^2+\bar\eps X_0^{\gamma-2}+\bar\eps^3\Bigr)\\
+ &\le C_E\bigl(\bar\eps^2X_0^{-1/2}+\bar\eps^3\bigr).
+\end{align*}
+
+\emph{Step 4: the cone.}  Let $\Theta=\min_iZ_i-\theta\max_jZ_j$, a continuous function of $\tau$.
+By \cref{prop:expansion}, $Z(X_0)=\eps|\sigma|+O_{X_0}(\eps^2)$ (componentwise), so
+$\Theta(\log X_0)\ge\eps(m_\Sigma-\theta M_\Sigma)-C_{X_0}\eps^2\ge\frac12\eps m_\Sigma$.  Let
+$\tau_1$ be the supremum of the $\tau$ such that $\Theta>0$ on $[\log X_0,\tau]$.  On
+$[\log X_0,\tau_1)$ all $Z_l>0$: $\Theta>0$ forces $\max Z>0$ (if $\max Z\le0$ then
+$\Theta\le(1-\theta)\max Z\le0$), and then $\min Z>\theta\max Z>0$.  Let $i$ be an index with $Z_i=\min Z$ and $j^*\neq i$ an index
+with $Z_{j^*}=\max Z$ (if $\min Z=\max Z$ take any $j^*\neq i$).  Since the off-diagonal entries of
+$PGP$ are positive,
+$(PGPZ)_i\ge(PGP)_{ij^*}Z_{j^*}-C\bar\eps^4Z_i\ge\bigl(\frac{\alpha_*\eps^2}{4(r+1)}-C\bar\eps^4\bigr)\max Z$,
+while $(PGPZ)_l\le NC_G\bar\eps^2\max Z$ for every $l$.  The right lower Dini derivative of a
+minimum (resp.\ upper of a maximum) of finitely many $C^1$ functions is the minimum (maximum) of
+the derivatives of the active ones, so by \eqref{eq:Z}
+\[
+ D_+\Theta\ge\Bigl(\frac{\alpha_*\eps^2}{4(r+1)}-C\bar\eps^4-\theta NC_G\bar\eps^2\Bigr)\max Z-(1+\theta)|E|
+ \ge-2|E|
+\]
+by the choice of $\theta$ and for $\eps$ small.  Hence on $[\log X_0,\tau_1)$,
+$\Theta(\tau)\ge\frac12\eps m_\Sigma-2C_E(\bar\eps^2X_0^{-1/2}+\bar\eps^3)\ge\frac14\eps m_\Sigma$ for
+$\eps$ small; by continuity this holds at $\tau_1$ if $\tau_1<\infty$, contradicting the definition of
+$\tau_1$.  So $\Theta\ge\frac14\eps m_\Sigma$ for all $x\ge X_0$: every $Z_l\ge\frac14\eps m_\Sigma$ and
+$Z_l\ge\theta\max Z$.
+
+\emph{Step 5: signs of the spins.}  For $x\ge X_0$, $p_i(L^{-1}D)_i=Z_i/(R_i-2/x)-p_i(\Lambda^{-1}NL^{-1}D)_i
+\ge\frac{\theta\max Z}{r+1}-C\bar\eps^2\sqrt N\max Z\ge\frac{\theta\max Z}{2(r+1)}\ge
+\frac{\theta\eps m_\Sigma}{8(r+1)}$.  By \eqref{eq:omega}, (iii) and $\eps$ small,
+$|\omega(x)|\le\eps\sqrt NM_\Sigma\varpi(X_0)+C_{X_0}\eps^2+C_\omega(\bar\eps^2+\bar\eps X_0^{-3/2}+\bar\eps^3)
+<\frac{\theta\eps m_\Sigma}{8(r+1)}$.  Therefore
+$xp_is_i=p_iq_i=-p_i(L^{-1}D)_i+p_i\omega_i<0$, and $p_iD_i=Z_i>0$.
+\end{proof}
+
+\subsection{Proofs of \texorpdfstring{\cref{thm:B,thm:C}}{Theorems 7.1 and 1.4}}\label{sec:proofs}
+
+\begin{proof}[Proof of \cref{thm:B}]
+Take $X_0$, $\eps_2$ from \cref{prop:late}, then $\eps_1$ from \cref{prop:transit} with
+$X_1=X_0$, and $\eps_0=\min(\eps_1,\eps_2,\eps_r/M_\Sigma)$.  On $[1,X_0]$ the spins vanish only at
+the distinct points $\zeta_{i_1}<\dots<\zeta_{i_N}$, each once, and the sign vector is $\pi_n$
+between $\zeta_{i_n}$ and $\zeta_{i_{n+1}}$ (\cref{prop:transit}); on $[X_0,\infty)$ it is
+$-p=\pi_N$ (\cref{prop:late}).  With $t_n=8\log\zeta_{i_n}$ this is the claimed sequence; by (T2)
+none of the $\pi_n$ is a model, and at the times $t_n$ one coordinate is $0$.  The remaining
+statements are \cref{thm:A} with $\bar\eps$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:C}]
+In the language of \cref{sec:coordsP}, $\cT$ is the parity system with the four equations
+$\{1,2,3\}$, $\{1,2,4\}$, $\{1,3,4\}$, $\{2,3,4\}$, all with $\sigma_e=+1$.  It is $3$-regular and
+pairwise covering (each pair lies in exactly two equations).  A sign vector $s$ is a model if
+and only if $s_is_js_k=1$ for the four triples; multiplying the equations for $\{1,2,3\}$ and
+$\{1,2,4\}$ gives $s_3s_4=1$, that is $s_3=s_4$; in the same way all $s_i$ are equal, and then
+$s_1^3=1$ gives $s=(+,+,+,+)$, which is a model.  (S) holds by \cref{lem:signs}.  Let $\Sigma=\{\sigma:|\sigma_i-\sigma^*_i|\le\frac1{20}\}$.
+The interval computation over the rationals \texttt{tests/certify\_tetra.py} (output in
+\texttt{tests/certify\_tetra\_output.txt}) shows on $\Sigma$: $p=(-,+,-,+)$,
+$m_\Sigma=\frac{19}{20}$, $M_\Sigma=\frac{31}{20}$; the enclosures of $T_2,T_4,T_3,T_1$ are disjoint, in this order, with gaps
+at least $g_0=\frac{844}{1015}$ (T1); the five vectors $(-,+,-,+)$, $(-,-,-,+)$, $(-,-,-,-)$,
+$(-,-,+,-)$, $(+,-,+,-)$ obtained by reversing coordinates $2,4,3,1$ in turn are not models (T2);
+and $N'_{ij}\ge\nu_0=\frac{271}{300}$ for all six pairs (T3).  At $\sigma^*$ itself,
+$W=(-\frac94,-\frac94,-1,-1)$, $T=(\frac94,-\frac94,\frac23,-\frac23)$ and $\min N'=\frac43$.  \Cref{thm:B}
+gives $\eps_0$.  The set $\cU$ is the union over $0<\eps<\eps_0$ of the open sets
+$\eps\cdot\mathrm{int}\,\Sigma$, hence open; it is contained in $(-1,1)^4$ because
+$\eps_0\le\eps_3/M_\Sigma<\frac{20}{31}$.  For $s(0)=\eps\sigma\in\cU$ the limits of
+$e^{-t/8}a_m(t)$ lie within $481\,\eps\max_i|\sigma_i|=481\max_i|s_i(0)|$ of $1$.
+\end{proof}
+
+\begin{remark}[Sizes]\label{rem:sizes}
+(1) The certified constants are not sharp.  The minimum of $N'_{ij}$ over $\Sigma$ is
+$\frac{361}{300}$ (it is attained at a vertex, since $N'_{ij}$ is affine in each coordinate),
+against $\nu_0=\frac{271}{300}$; the minimum of $|T_i-T_j|$ over $\Sigma$ is, numerically,
+$\frac{361}{310}\approx1.16$, its value at the minimising vertices, against
+$g_0=\frac{844}{1015}\approx0.83$.  In floating point the hypotheses (T1)--(T3) hold on the box of
+radius $\frac15$ around $\sigma^*$, but (T1) fails on the box of radius $\frac14$
+(\texttt{tests/check\_scope\_numbers.py}; this is not a proof, and the interval
+certificate as written does not reach radius $\frac15$).
+(2) The value of $\eps_0$ is not explicit, and the proof produces a small one: with the
+certified values $I_3\ge0.1435$ and $\nu_0=\frac{271}{300}$, condition (ii) in the proof of
+\cref{prop:late} requires $X_0\ge3.7\cdot10^{15}$, that is $t>286$, and $\eps$ is then taken
+small depending on $X_0$.  An explicit $\eps_0$ would need quantitative versions of
+\cref{prop:expansion}, for instance by validated integration on $[1,X_0]$;
+\cref{sec:explicit} gives instead explicit boxes at four finite amplitudes.
+\end{remark}
+
+\subsection{The instance (ii)}\label{ss:ii}
+The instance~(ii) of \cref{ss:numerics} is the parity system with the six equations of value
+$1$ on the triples $\{1,2,3\}$, $\{4,5,6\}$, $\{1,2,4\}$, $\{3,5,6\}$, $\{1,3,5\}$, $\{2,4,6\}$; it is
+$3$-regular, with $24$ clauses and $4$ models.  The direction
+$\sigma^{\mathrm{ii}}=(-0.9,-0.7,-1.2,1.2,0.7,0.9)$ satisfies (T1)--(T3) on the box of radius $\frac1{50}$, with
+$N'_{ij}$ checked on the twelve pairs that share an equation (interval computation over the
+rationals \texttt{tests/certify\_direction.py}).  \Cref{prop:expansion,prop:transit} apply
+verbatim, so for small $\eps$ no model is read on any fixed interval $[1,X_1]$, and the sign
+vector at $X_1$ is $-p$.  The pairs $\{1,6\},\{2,5\},\{3,4\}$ share no equation, and there the
+proof of \cref{prop:late} breaks down for a structural reason: the slow matrix
+$PGP=\frac12\tilde N(\Lambda+\tilde N)^{-1}$, $\tilde N=PNP$, has the entry
+$-\frac12(\tilde N\Lambda^{-1}\tilde N\Lambda^{-1})_{ij}+O(\eps^6)$ at a non-adjacent pair, which is
+\emph{negative} of order $\eps^4$ whenever the adjacent couplings are cooperative.  So the
+orthant is not invariant for the slow linear flow, although its dominant eigenvector (that of
+$\Lambda^{-1}\tilde N$, a non-negative irreducible matrix) is positive.  A proof for (ii) would
+need a projective (Birkhoff) contraction argument over time steps of length $\asymp\eps^{-2}$
+in $\tau$.
+
+\begin{corollary}[Instance (ii), finite horizon]\label{cor:ii}
+For the instance \textup{(ii)}, the box $\Sigma_{ii}=\{\sigma:|\sigma_i-\sigma^{\mathrm{ii}}_i|\le\frac1{50}\ (i=1,\dots,6)\}$ and every
+$X_1>\frac{3x_3-1}2$ there is $\eps_1>0$ such that for $\sigma\in\Sigma_{ii}$, $0<\eps\le\eps_1$,
+$s(0)=\eps\sigma$ and unit weights, no model is read for $0\le t\le8\log X_1$, and
+$\sgn s(t)=-p$ for $8\log\frac{3x_3-1}{2}\le t\le8\log X_1$.
+\end{corollary}
+
+\begin{proof}
+(ii) is $3$-regular, and \cref{prop:expansion,prop:transit} use only regularity, (T1) and
+$\chi_3(x_3)>0$ (\cref{lem:signs}); (T1), (T2) are certified in
+\texttt{tests/certify\_direction\_output.txt} (all $\sigma_e=+1$).  By \cref{prop:transit} with
+$\delta\le(x_3-1)/2$, the spins vanish only at the distinct points $\zeta_{i_1}<\dots<\zeta_{i_6}$
+of $(1,\frac{3x_3-1}2)$, the sign vector runs through $\pi_0,\dots,\pi_6=-p$, none of which is a
+model by (T2), and at the points $\zeta_{i_n}$ one coordinate vanishes.
+\end{proof}
+
+\begin{conjecture}\label{conj:ii}
+For the instance \textup{(ii)}, the conclusion of \cref{thm:B} holds on the box $\Sigma_{ii}$.
+\end{conjecture}
+
+The numerical evidence for \cref{conj:ii} is described in \cref{ss:numerics}~(N4).
+
+\section{An explicit late phase and certified tubes through the transit}\label{sec:explicit}
+
+\Cref{thm:C} is asymptotic: its $\eps_0$ is not explicit, its set $\cU$ is minute
+(\cref{rem:sizes}), and it requires the weights to be exactly $1$ at $t=0$.  This section
+gives explicit sets for the tetrahedron $\cT$, with non-empty interior in the full phase space, with initial
+spins of size up to $0.6$ (\cref{thm:tubes}).  They are small boxes, of radius at most
+$10^{-3}$, and we do not measure the basin; see \cref{rem:tubelimits}.  There are two
+ingredients.  The first is an explicit version of \cref{prop:late}: a finite list of
+inequalities on interval enclosures of the state at a time $X_0$ which imply that the sign
+vector is constant, equal to $-p$, for ever after (\cref{thm:lateX}).  The second is a
+chain of thin tubes around an approximate trajectory from $t=0$ to $8\log X_0$, each of
+which is entered through all its lateral faces; this is checked a posteriori on the vector
+field, and no enclosure is integrated (\cref{lem:entry}).
+
+We keep the notation of \cref{sec:coordsP,sec:late}: $x=e^{t/8}$, $'=\dd/\dd x$,
+$B_e$, $h_{e,l}$, $H_i$, $R_i$, $D_i$, $q_i=xs_i$, $\alpha_{e,i}=h_{e,i}-H_i/r$, $N$,
+$\Lambda$, $L=\Lambda+N$, and $\Phi$, $\Psi$, $\rho_{e,i}$ of \cref{lem:late}.  The
+identities \eqref{eq:late} hold for every solution of an $r$-regular system and every $x\ge1$
+(their proof uses only \cref{lem:fieldP,lem:derived}, not the hypotheses of \cref{sec:late}); the bounds of \cref{lem:late} are
+not used here.  In this section no quantity is assumed small, the letters
+$\lambda,\nu,\kappa,\zeta,\gamma,\delta,\mu,\rho,\theta,\tau,\Delta$ are free to denote new
+constants; in \cref{thm:lateX} $M$ is the number of clauses, and $M(x)$ in its proof
+denotes $\max_iZ_i(x)$.  Solutions
+are taken in $[-1,1]^N\times(0,\infty)^M$, where they exist for all times
+(\cref{lem:global}).
+
+\subsection{Majorants and two identities}
+
+\begin{lemma}[Majorants]\label{lem:maj}
+Let $e=\{i,j,k\}$, $|s_l|\le u$, $|h_{e,l}|\le\eta$ for $l\in e$ and $0<B_e\le B_m$.  Put
+$\tilde f_{e,i}=f_{e,i}+2\sigma_e(s_jh_{e,k}+s_kh_{e,j})$.  Then
+\begin{equation}\label{eq:Kmaj}
+\begin{gathered}
+ |\tilde f_{e,i}|\le u^2K_f,\qquad |\rho_{e,i}|\le u^2K_\rho,\qquad |g_{e,i}|\le uK_g,\qquad |\beta_e|\le uK_\beta,\\
+ K_f=B_mu^3+2B_mu+4B_m+5\eta u^2+8\eta u+6\eta,\qquad
+ K_\rho=B_mu^3+2B_mu+3B_m+5\eta u^2+7\eta u+4\eta,\\
+ K_g=B_mu+\eta u^2+2\eta u+2\eta,\qquad K_\beta=B_mu^2+3\eta u+3\eta .
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Term by term, as in the proof of \cref{lem:bounds}, whose intermediate majorants are valid
+without any smallness: with $|\Pi-1|\le2u^2+u^4$,
+$|\tilde f|\le(2u^2+u^4)(\eta+uB_m)+4u^3\eta+4u^2B_m+4u^2(1+u^2)\eta+4u^3\eta=u^2K_f$;
+$|\rho|\le\eta[2u^2+u^4+4u^3+2u^2(1+2u^2)+3u^3]+u^2B_m[3+2u+u^3]=u^2K_\rho$;
+$|g|\le u\eta(2+2u+u^2)+B_mu^2=uK_g$; $|\beta|\le u\eta(3+3u)+B_mu^3=uK_\beta$.
+\end{proof}
+
+For later use note that $K_g=B_mu+2\eta(1+u+\frac12u^2)$ and $K_\beta=B_mu^2+3\eta(1+u)$.
+From \eqref{eq:field}, for an $r$-regular system,
+\begin{equation}\label{eq:alphaprime}
+ x\,\alpha_{e,i}'=-(B_e-\bar B_i)s_i+g_{e,i}-\bar g_i,\qquad
+ \bar B_i=\frac{R_i}r,\quad \bar g_i=\frac1r\sum_{e'\ni i}g_{e',i}.
+\end{equation}
+For a sign vector $p\in\{\pm1\}^N$ let $P=\mathrm{diag}(p)$, $Z=PD$, $\tilde N=PNP$,
+$\tilde L=PLP=\Lambda+\tilde N$ and, when $L$ is invertible, $\tilde G=\frac12\tilde N\tilde L^{-1}$
+and $\omega=q+L^{-1}D$.  (In \cref{sec:late}, $\tilde G$ is $PGP$.)
+
+\begin{lemma}\label{lem:omega}
+Wherever $L$ is invertible: \textup{(a)} $\omega'=-L\omega+\Gamma$ with
+$\Gamma=\Phi+(L^{-1})'D+L^{-1}D'$; \textup{(b)} with $\tau=\log x$,
+$\frac{\dd Z}{\dd\tau}=\tilde GZ+PE$, where $E=\Psi-\frac12N\omega$; \textup{(c)}
+$Pq=-\tilde L^{-1}Z+P\omega$.
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:late}, $\omega'=-Lq-D+\Phi+(L^{-1})'D+L^{-1}D'$, and $-Lq-D=-L\omega$.
+(b) By \eqref{eq:late}, $xD'=-\frac12N(\omega-L^{-1}D)+\Psi=\frac12NL^{-1}D+E$; multiply by
+$P$ and use $P^2=I$, so that $P\cdot\frac12NL^{-1}\cdot P=\tilde G$.
+(c) $q=-L^{-1}D+\omega$ and $PL^{-1}P=\tilde L^{-1}$, again because $P^2=I$.
+\end{proof}
+
+\subsection{A Hilbert-metric lemma}
+For $Z,w\in(0,\infty)^N$ let $d_w(Z)=\log\max_i(Z_i/w_i)-\log\min_i(Z_i/w_i)$, the Hilbert
+projective distance from $Z$ to $w$.
+
+\begin{lemma}\label{lem:hilbert}
+Let $Z:[\tau_0,\tau_1)\to(0,\infty)^N$ be $C^1$ with $\dot Z=G(\tau)Z+F(\tau)$, $G,F$
+continuous.  Let $w\in(0,\infty)^N$, $c>0$, $S\ge0$ be such that for all $\tau$:
+$G_{il}(\tau)w_l/w_i\ge c$ for $i\ne l$, and
+$\max_i(G(\tau)w)_i/w_i-\min_j(G(\tau)w)_j/w_j\le S$.  Then, with $\kappa=S/(2c)$,
+\[
+ d_w(Z(\tau))\le\max\bigl(d_w(Z(\tau_0)),\kappa\bigr)
+ +\int_{\tau_0}^{\tau}\frac{2|F(\vartheta)|_\infty}{\min_iZ_i(\vartheta)}\,\dd\vartheta
+ \qquad(\tau_0\le\tau<\tau_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\mu_i=Z_i/w_i$ and $d=d_w(Z)$.  Let $i$ be an index with $\mu_i=\max\mu$ and $j$ one
+with $\mu_j=\min\mu$.  Since $G_{il}\ge0$ for $l\ne i$ and $\mu_l\le\mu_i$,
+\[
+ (GZ)_i=\sum_lG_{il}w_l\mu_l\le\mu_i(Gw)_i-G_{ij}w_j(\mu_i-\mu_j),
+ \qquad\text{so}\qquad\frac{(GZ)_i}{Z_i}\le\frac{(Gw)_i}{w_i}-c\,(1-e^{-d})
+\]
+(if $i=j$ the term with $G_{ij}$ is absent and $d=0$).  Likewise
+$(GZ)_j/Z_j\ge(Gw)_j/w_j+c(e^d-1)$.  The upper right Dini derivative of a maximum (resp.\
+of minus a minimum) of finitely many $C^1$ functions is at most the largest derivative of
+the active ones, so
+\[
+ D^+d\le S-c\,(e^d-e^{-d})+\frac{|F_i|}{Z_i}+\frac{|F_j|}{Z_j}\le S-2c\sinh d+\frac{2|F|_\infty}{\min Z}.
+\]
+Let $\Theta(\tau)=d(\tau)-\int_{\tau_0}^\tau2|F|_\infty/\min Z$ and
+$K=\max(d(\tau_0),\kappa)$.  If $\Theta(\tau_2)>K$ for some $\tau_2$, let
+$\tau_*=\sup\{\tau\le\tau_2:\Theta(\tau)\le K\}$; then $\Theta(\tau_*)=K$ and
+$d\ge\Theta\ge K\ge\kappa$ on $[\tau_*,\tau_2]$, so there
+$D^+\Theta\le S-2c\sinh d\le S-2c\kappa=0$, because $\sinh d\ge d$.  A continuous function
+with $D^+\Theta\le0$ on an interval is non-increasing, so $\Theta(\tau_2)\le K$, a
+contradiction.
+\end{proof}
+
+Only positivity of the off-diagonal entries of $G$ is used; nothing is assumed about its
+diagonal.  The cone $\{Z_i\ge\theta\max Z\}$ of Step~4 of the proof of \cref{prop:late}
+requires more, namely that the off-diagonal entries dominate a multiple of the row sums,
+which holds for small $\eps$ but fails at the finite data used below.
+
+\subsection{Constants and conditions}\label{ss:constants}
+Fix an $r$-regular parity system, $X_0\ge1$, a sign vector $p\in\{-1,+1\}^N$, a weight
+vector $w\in(0,\infty)^N$, and closed intervals (enclosures) $[s_i]$, $[D_i]$,
+$[\alpha_{e,i}]$, $[B_e]$.  Choose numbers $\delta_\alpha,\delta_B,\hat M_0,\hat d,\nu_{\max}>0$
+and $\lambda\in(0,1)$.  Below, every quantity is an upper bound (or, where stated, a lower
+bound) valid for all values in the enclosures.
+\begin{enumerate}
+\item[(K1)] $[\alpha]^+=[\alpha]+[-\delta_\alpha,\delta_\alpha]$, $[B]^+=[B]+[-\delta_B,\delta_B]$,
+ $[v]=[0,1/X_0]$ for $v=1/x$; $\hat\alpha=\max|[\alpha]^+|$, $B_m=\max[B]^+$, $\hat\beta=\max|[B]^+-1|$.
+\item[(K2)] Over these: $\hat n\ge\max_i\sum_j|N_{ij}|$, $\Lambda_{\min}\le\min_i\Lambda_{ii}$,
+ $\ell=1/(\Lambda_{\min}-\hat n)$, $\mu_L\le\min_i(\Lambda_{ii}-\sum_j|N_{ij}|)$; an interval matrix
+ $[\tilde L^{-1}]$ containing $\tilde L^{-1}$ and one $[\tilde G]$ containing $\tilde G$.
+\item[(K3)] $c_*=\min_{i\ne l}\inf[\tilde G_{il}]\,w_l/w_i$; $S$ an upper bound of
+ $\max_i(\tilde Gw)_i/w_i-\min_j(\tilde Gw)_j/w_j$; $\kappa=S/(2c_*)$;
+ $\bar\lambda\ge\max_i\bigl(\tilde G_{ii}+\sum_{l\ne i}\tilde G_{il}^+\bigr)$;
+ $\hat g=\max(\bar\lambda,\max_i|\tilde G_{ii}|)$.
+\item[(K4)] At $X_0$ (with $v=1/X_0$ and the enclosures without the $\delta$'s):
+ $M_0\ge\max_ip_iD_i$, $M_0^-\le\max_ip_iD_i$, $\nu_0\ge|X_0s+L^{-1}D|_\infty/M_0^-$,
+ $d_0\ge d_w(PD)$.
+\item[(K5)] $c_q=\ell+2\nu_{\max}$, $\hat u=c_q\hat M_0/X_0$, $c_H=1+c_q/X_0$,
+ $\hat\eta=\hat\alpha+c_H\hat M_0/(rX_0)$, and $K_f,K_\rho,K_g,K_\beta$ as in \eqref{eq:Kmaj} at
+ $(u,\eta,B_m)=(\hat u,\hat\eta,B_m)$;
+ $\varphi_1=rc_q^2K_f+4c_qc_H$, $\psi_1=rc_q^2K_\rho+2c_qc_H$, $k_L=rc_q(K_\beta+8(\hat\beta+K_g))$,
+ $\gamma_1=\varphi_1+(\ell^2k_L+\ell\psi_1)/X_0$, $\gamma_0=2\ell^2/X_0+\frac12\ell\hat nc_q$,
+ $\hat e=\psi_1\hat M_0/X_0+2\hat n\nu_{\max}$, $\mu'=\mu_L-(\hat g+\hat e)/X_0$,
+ $\sigma_\omega=1/(\mu'-1/X_0)$, $\bar\nu_0=\nu_0+\sigma_\omega(\gamma_1\hat M_0+\gamma_0)/X_0$.
+\item[(K6)] $J_1=\hat M_0/(X_0(1-\lambda))$, $J_2=\hat M_0^2/(2X_0^2(1-\lambda))$,
+ $J_3=\hat M_0^3/(3X_0^3(1-\lambda))$, $e_u=1+\hat u+\frac12\hat u^2$, $e_u'=1+\hat u$;
+ $I_E=\psi_1J_1+\hat n\bigl(\nu_0/(\mu'X_0)+\sigma_\omega(\gamma_1J_1+\gamma_0/X_0)\bigr)$;
+ $\Delta_\alpha=2c_q(\hat\beta+2\hat\alpha e_u)J_1+2c_q(\frac2re_uc_H+B_mc_q)J_2$;
+ $\Delta_B=3c_q\hat\alpha e_u'J_1+\frac3rc_qc_He_u'J_2+B_mc_q^3J_3$;
+ $\zeta=e^{-\hat d}\min w/\max w$, $\zeta_i=e^{-\hat d}w_i/\max w$.
+\end{enumerate}
+The conditions are:
+\begin{enumerate}
+\item[(C0)] $\inf p_i[D_i]>0$ for all $i$; $\Lambda_{\min}-\hat n>0$; $c_*>0$; $\mu'>1/X_0$;
+\item[(C1)] $\bar\lambda\le\lambda<1$;
+\item[(C2)] $\bar\nu_0\le\nu_{\max}$;
+\item[(C3)] $\Delta_\alpha<\delta_\alpha$ and $\Delta_B<\delta_B$;
+\item[(C4)] $M_0e^{I_E}<\hat M_0$;
+\item[(C5)] $\max(d_0,\kappa)+2I_E/\zeta<\hat d$;
+\item[(C6)] for every $i$:\quad
+ $\zeta_i\Bigl(\inf[(\tilde L^{-1})_{ii}]-e^{\hat d}\sum_{l\ne i}\sup\bigl|[(\tilde L^{-1})_{il}]\bigr|\,\dfrac{w_l}{w_i}\Bigr)>\nu_{\max}$.
+\end{enumerate}
+
+\begin{theorem}[Explicit late phase]\label{thm:lateX}
+Let $\cE$ be an $r$-regular parity system on $N$ variables, $X_0\ge1$, $p\in\{-1,+1\}^N$ and
+$w\in(0,\infty)^N$.  Let $[s],[D],[\alpha],[B]$ be closed boxes and
+$\delta_\alpha,\delta_B,\hat M_0,\hat d,\nu_{\max}>0$, $\lambda\in(0,1)$ be such that the
+constants \textup{(K1)--(K6)} satisfy \textup{(C0)--(C6)}.  Let $(s,a)$ be a solution of
+\eqref{eq:ode} in $[-1,1]^N\times(0,\infty)^M$ whose coordinates at $x=X_0$ satisfy
+$s\in[s]$, $D\in[D]$, $\alpha\in[\alpha]$, $B\in[B]$ componentwise.  No assumption is made
+on $a(0)$.  Then for all $x\ge X_0$ and all $i$,
+\[
+ p_is_i(x)<0,\qquad p_iD_i(x)>0,\qquad
+ |s_i(x)|\le c_q\hat M_0X_0^{-\lambda}x^{\lambda-1},\qquad
+ \alpha(x)\in[\alpha]^+,\quad B(x)\in[B]^+ ,
+\]
+and moreover $d_w(PD(x))<\hat d$, $\max_ip_iD_i(x)<\hat M_0(x/X_0)^\lambda$ and
+$|\omega(x)|_\infty\le\nu_{\max}\max_ip_iD_i(x)$.  In particular $\sgn s(t)=-p$ for all
+$t\ge8\log X_0$, and $s(t)\to0$.
+\end{theorem}
+
+\begin{proof}
+Write $M(x)=\max_iZ_i(x)$, $m(x)=\hat M_0(x/X_0)^\lambda$,
+$\bar\nu(x)=\nu_0e^{-\mu'(x-X_0)}+\sigma_\omega(\gamma_1m(x)+\gamma_0)/x$ and $d(x)=d_w(Z(x))$.
+Since $\lambda<1$, $m(x)/x$ and $\bar\nu$ are non-increasing, so
+$\bar\nu\le\bar\nu(X_0)=\bar\nu_0\le\nu_{\max}$ by (C2); and $\bar\nu>0$ because $\gamma_0>0$.
+Consider, for $x$ in an interval $[X_0,X]$, the conditions
+\begin{itemize}
+\item[(B1)] $\alpha(x)\in[\alpha]^+$ and $B(x)\in[B]^+$;\qquad (B2) $Z(x)>0$ and $d(x)\le\hat d$;
+\item[(B3)] $|\omega(x)|_\infty\le2\bar\nu(x)M(x)$;\qquad (B4) $M(x)\le m(x)$.
+\end{itemize}
+At $X_0$ they hold with strict inequalities: (B1) by assumption, the enclosures lying in the
+interior of the enlarged ones; (B2) by (C0) and $d(X_0)\le d_0<\hat d$ (C5); (B3) because
+$|\omega(X_0)|_\infty\le\nu_0M_0^-\le\nu_0M(X_0)<2\bar\nu(X_0)M(X_0)$, where $M(X_0)>0$; (B4)
+because $M(X_0)\le M_0<\hat M_0$ (C4).  All quantities are continuous in $x$ (on (B1), $L$
+is invertible by Step~1), so the set of $X$ for which (B1)--(B4) hold on $[X_0,X]$ is an
+interval with supremum $X^*>X_0$.  Suppose $X^*<\infty$.  We show that on $[X_0,X^*)$ each
+quantity is bounded by a constant, or by a continuous function, which is strictly below
+the bound required by (B1)--(B4).  By continuity the same strict inequalities hold at
+$X^*$, where $M(X^*)>0$ because, by Step~2, $M(x)\ge M(X_0)(x/X_0)^{-(\hat g+\hat e)}$ on
+$[X_0,X^*)$; and hence on a neighbourhood of $X^*$, contradicting the
+definition of $X^*$.  All statements below are for $x\in[X_0,X^*)$.
+
+\emph{Step 1 (a priori bounds).}  By (B1) all matrices lie in the enclosures of (K2), (K3).
+Writing $L=\Lambda(I+\Lambda^{-1}N)$ with $\|\Lambda^{-1}N\|_\infty\le\hat n/\Lambda_{\min}<1$
+gives $\|L^{-1}\|_\infty\le\ell$.  By (B2), $|D|_\infty=M$; by (B3) and $\bar\nu\le\nu_{\max}$,
+$|\omega|_\infty\le2\nu_{\max}M$; hence $|q|_\infty\le c_qM$ and, by (B4),
+$u:=|s|_\infty\le c_qM/x\le\hat u$, $|H|_\infty=|s-D|_\infty/x\le c_HM/x\le c_H\hat M_0/X_0$,
+$|h_{e,l}|\le\hat\eta$.  Since $a_m>0$ we have $0<B_e\le B_m$, and $|B_e-1|\le\hat\beta$.
+Inserting \eqref{eq:Kmaj} into the formulas of \cref{lem:late},
+\[
+ |\Phi|_\infty\le r\bigl(xu^2K_f+\tfrac4r|q|_\infty|H|_\infty\bigr)\le\varphi_1\frac{M^2}x,\qquad
+ |\Psi|_\infty\le rxu^2K_\rho+2|q|_\infty|H|_\infty\le\psi_1\frac{M^2}x,
+\]
+and by \eqref{eq:alphaprime}, \eqref{eq:field}, with $|B_e-\bar B_i|\le2\hat\beta$ and
+$|g_{e,i}-\bar g_i|\le2uK_g$,
+\[
+ |\alpha'|\le\frac{2u(\hat\beta+K_g)}x,\qquad|B'|\le\frac{uK_\beta}x .
+\]
+With $\eta\le\hat\alpha+|H|_\infty/r$, $K_g\le B_mu+2(\hat\alpha+|H|_\infty/r)e_u$ and
+$K_\beta\le B_mu^2+3(\hat\alpha+|H|_\infty/r)e_u'$ this gives
+\begin{equation}\label{eq:drift}
+\begin{aligned}
+ |\alpha'|&\le2c_q(\hat\beta+2\hat\alpha e_u)\frac{M}{x^2}+2c_q\bigl(\tfrac2re_uc_H+B_mc_q\bigr)\frac{M^2}{x^3},\\
+ |B'|&\le3c_q\hat\alpha e_u'\frac M{x^2}+\tfrac3rc_qc_He_u'\frac{M^2}{x^3}+B_mc_q^3\frac{M^3}{x^4}.
+\end{aligned}
+\end{equation}
+Since $\|N'\|_\infty\le4r|\alpha'|_\infty$, $|R_i'|\le r|B'|_\infty$ and
+$\Lambda_{ii}'=R_i'+2/x^2$, we get $\|L'\|_\infty\le(k_LM+2)/x^2$.  By \eqref{eq:late},
+$|D'|_\infty\le(\frac12\hat nc_qM+\psi_1M^2/x)/x$, and $(L^{-1})'=-L^{-1}L'L^{-1}$, so
+\[
+ \frac{|\Gamma|_\infty}M\le\frac1x\Bigl(\varphi_1M+\frac{\ell^2(k_LM+2)}x+\frac{\ell\psi_1M}x+\tfrac12\ell\hat nc_q\Bigr)
+ \le\frac{\gamma_1m(x)+\gamma_0}x,\qquad
+ \frac{|E|_\infty}M\le\psi_1\frac{m(x)}x+\hat n\bar\nu(x)\le\hat e ,
+\]
+the last because $|\frac12N\omega|_\infty\le\frac12\hat n\cdot2\bar\nu M$.
+
+\emph{Step 2 (growth of $M$; \textup{(B4)}).}  At an index $i$ with $Z_i=M$, by
+\cref{lem:omega}(b), since $\tilde G_{il}\ge0$ for $l\ne i$ (by $c_*>0$ and (B1)) and
+$0<Z_l\le M$: $(\tilde GZ)_i/Z_i\le\bar\lambda$ and $(\tilde GZ)_i/Z_i\ge\tilde G_{ii}\ge-\hat g$.
+Hence, per unit of $\tau$, $D^+\log M\le\bar\lambda+|E|_\infty/M$ and
+$|D^\pm\log M|\le\hat g+|E|_\infty/M$, and
+\[
+ \log M(x)\le\log M_0+\bar\lambda\log\frac x{X_0}+\int_{X_0}^x\frac{|E|_\infty}M\,\frac{\dd y}y .
+\]
+By Step~1 the integral is at most
+$\psi_1\int_{X_0}^\infty m\,y^{-2}\dd y+\hat n\int_{X_0}^\infty\bar\nu\,y^{-1}\dd y\le I_E$, by
+direct integration ($\int_{X_0}^\infty m(y)y^{-2}\dd y=J_1$,
+$\int_{X_0}^\infty e^{-\mu'(y-X_0)}y^{-1}\dd y\le1/(\mu'X_0)$).  By (C1), (C4),
+$M(x)\le M_0e^{I_E}(x/X_0)^{\lambda}$, a fixed fraction of $m(x)$ less than $1$.
+
+\emph{Step 3 (the fast variable; \textup{(B3)}).}  At an index with $|\omega_i|=|\omega|_\infty$,
+$\frac{\dd}{\dd x}|\omega_i|\le-L_{ii}|\omega_i|+\sum_{j\ne i}|L_{ij}||\omega_j|+|\Gamma_i|$, so
+$D^+|\omega|_\infty\le-\mu_L|\omega|_\infty+|\Gamma|_\infty$.  By Step~2 and $|E|_\infty/M\le\hat e$, $|D^\pm\log M|\le(\hat g+\hat e)/X_0$ per unit of $x$
+(since $\dd\tau=\dd x/x$), so $\nu=|\omega|_\infty/M$ satisfies
+$D^+\nu\le-\mu'\nu+(\gamma_1m(x)+\gamma_0)/x$.  Using $m'=\lambda m/x$,
+\[
+ \bar\nu'+\mu'\bar\nu=\sigma_\omega\Bigl(\mu'\frac{\gamma_1m+\gamma_0}x-\frac{(1-\lambda)\gamma_1m+\gamma_0}{x^2}\Bigr)
+ \ge\sigma_\omega\Bigl(\mu'-\frac1{X_0}\Bigr)\frac{\gamma_1m+\gamma_0}x=\frac{\gamma_1m+\gamma_0}x .
+\]
+So $D^+(\nu-\bar\nu)\le-\mu'(\nu-\bar\nu)$, and $\nu-\bar\nu\le0$ at $X_0$; hence
+$\nu\le\bar\nu$, which is half of the bound $2\bar\nu$ of (B3).
+
+\emph{Step 4 (drift; \textup{(B1)}).}  Integrating \eqref{eq:drift} with $M\le m$ gives
+$|\alpha(x)-\alpha(X_0)|\le\Delta_\alpha<\delta_\alpha$ and $|B(x)-B(X_0)|\le\Delta_B<\delta_B$ by (C3).
+
+\emph{Step 5 (the cone; \textup{(B2)}).}  By (B1), (K3) gives the hypotheses of
+\cref{lem:hilbert} for $G=\tilde G$, $F=PE$ on $[\log X_0,\log X^*)$.  By (B2),
+$\min_iZ_i\ge\zeta M$: indeed
+$\min_iZ_i=\min_iw_i\mu_i\ge\min w\,e^{-d}\max\mu\ge\min w\,e^{-\hat d}M/\max w$.  So
+$d\le\max(d_0,\kappa)+\frac2\zeta\int\frac{|E|_\infty}M\dd\tau\le\max(d_0,\kappa)+2I_E/\zeta<\hat d$
+by (C5), and $Z_i\ge\zeta_iM>0$.
+
+Thus $X^*=\infty$, and the bounds of Steps~1--5 hold for all $x\ge X_0$; in particular
+$|\omega|_\infty\le\bar\nu M\le\nu_{\max}M$.  \emph{Signs.}  By \cref{lem:omega}(c),
+$p_iq_i=-(\tilde L^{-1}Z)_i+p_i\omega_i$.  In the cone,
+$Z_l/Z_i=w_l\mu_l/(w_i\mu_i)\le e^{\hat d}w_l/w_i$ and $Z_i\ge\zeta_iM$, so by (C6)
+\[
+ (\tilde L^{-1}Z)_i\ge Z_i\Bigl((\tilde L^{-1})_{ii}-e^{\hat d}\sum_{l\ne i}|(\tilde L^{-1})_{il}|\frac{w_l}{w_i}\Bigr)>\nu_{\max}M\ge|\omega_i| .
+\]
+Hence $p_iq_i<0$, that is $p_is_i<0$.  Finally $|s|_\infty\le c_qM/x\le c_qm(x)/x$.
+\end{proof}
+
+\begin{remark}[Implementation]\label{rem:lateimpl}
+The conditions are checked by \texttt{segments/late\_strict.py}, which computes (K1)--(K6)
+in interval arithmetic with outward rounding (the enclosure of $\tilde L^{-1}$ from an
+approximate inverse $C$ and the Neumann bound $\|A^{-1}-C\|\le\frac\delta{1-\delta}\|C\|$,
+$\delta=\|I-CA\|$; logarithms and exponentials with \texttt{mpmath.iv}), takes for $w$ an
+approximate Perron vector of the midpoint of $[\tilde G]$ unless one is given, and iterates
+the free parameters until (C1)--(C5) hold, and checks (C0) and (C6).  It imposes slightly more than the theorem
+($\Lambda_{\min}-\hat n>\frac12$, $\delta<\frac12$, $\hat d\le6$, $\lambda<\frac12$), and it
+rejects any $p\notin\{\pm1\}^N$ and any $w$ with a non-positive entry: the identities of
+\cref{lem:omega} need $P^2=I$, and outside these hypotheses an independent review found
+inputs that an earlier version of the script accepted although the sign of a spin was
+wrong at $X_0$.  The same review compared the certified
+constants with $468$ floating-point trajectories started from accepted states, most of
+them at the edge of acceptance, and found no violation; this is a test, not a proof.
+\end{remark}
+
+\begin{remark}[Scope of \cref{thm:lateX}]\label{rem:latescope}
+The theorem is a sufficient criterion that can be checked, not a generic statement.
+(1) To first order in $N$, $c_*>0$ requires $p_ip_jN_{ij}>0$ for every pair $i\ne j$, hence
+that every two variables share an equation; so it applies to $\cT$ and to the complete
+system on five variables ($r=6$), but, as in \cref{ss:ii}, not to the instance~(ii).  For
+the Fano plane the review cited in \cref{rem:lateimpl} found no state with $c_*>0$: the
+constraint $\sum_{e\ni k}\alpha_{e,k}=0$ is incompatible with the required signs of the
+$N_{ij}$ at first order, and no random trial was accepted.
+(2) In the trials of that review the script accepted states given at $X_0=10$ and none
+at $X_0\le5$, because the enclosure $[v]=[0,1/X_0]$ is then too wide; along trajectories
+of $\cT$ with $a(0)=(1,\dots,1)$ and $s(0)=\frac k{10}\sigma^*$ it accepted $X_0=40$ for
+$k=1,2$, but needed $X_0=100$ for $k=3$ and $X_0=300$ for $k=4$.  States reached from weights perturbed by $5\%$ or more at $t=0$ were not
+accepted in those trials (mostly because $[\tilde G]$ was not strictly positive off the
+diagonal).  The perturbations of $10^{-6}$ used in \cref{thm:tubes} are accepted.
+(3) The theorem says nothing before $X_0$.
+\end{remark}
+
+\subsection{Tubes made of segments}\label{ss:tubes}
+From now on the system is $\cT$, with state $z=(s,a)\in\R^4\times\R^{16}$ and vector field
+$\mathcal F=(\mathcal F_s,\mathcal F_a)$ in the time $t$ of \eqref{eq:ode}; in this subsection and the next the
+dot and the word derivative refer to $t$.  Let $c(t)=(c_s(t),c_a(t))$ be a piecewise $C^1$
+path with $c_a>0$ (in the computations, a cubic Hermite interpolant of a floating-point
+solution).  In the relative coordinates
+\[
+ Y=\bigl(s-c_s(t),\ (a_m/c_{a,m}(t)-1)_m\bigr)\in\R^{20}
+\]
+a solution of \eqref{eq:ode} satisfies, exactly,
+\begin{equation}\label{eq:relative}
+ \dot Y=\mathcal R(t)+\mathcal A(t,Y)\,Y,\qquad
+ \mathcal R=\Bigl(\mathcal F_s(c)-\dot c_s,\ \bigl(K_m(c_s)-\tfrac{\dot c_{a,m}}{c_{a,m}}\bigr)_m\Bigr),\quad
+ \mathcal A=\begin{pmatrix}\bar J_{ss}&\bar J_{sa}\,\mathrm{diag}(c_a)\\ \overline{\nabla K}&\mathrm{diag}(\theta)\end{pmatrix},
+\end{equation}
+where $\bar J_{ss}$, $\bar J_{sa}$, $\overline{\nabla K}$ are the averages of
+$\partial_s\mathcal F_s$, $\partial_a\mathcal F_s$, $\nabla K$ over the straight segment from $c(t)$ to
+$z$, and $\theta_m=K_m(s)-K_m(c_s)+\mathcal R_m$.  Indeed
+$\dot s-\dot c_s=[\mathcal F_s(c)-\dot c_s]+[\mathcal F_s(z)-\mathcal F_s(c)]$, with
+$\mathcal F_s(z)-\mathcal F_s(c)=\bar J_{ss}(s-c_s)+\bar J_{sa}(a-c_a)$ and $a-c_a=\mathrm{diag}(c_a)Y_a$;
+and, writing $c_m=c_{a,m}$,
+$\frac{\dd}{\dd t}(a_m/c_m)=(1+Y_m)(K_m(s)-\dot c_m/c_m)=\mathcal R_m+[K_m(s)-K_m(c_s)]+\theta_mY_m$
+with $K_m(s)-K_m(c_s)=\overline{\nabla K}_m\cdot Y_s$.  
+
+A \emph{segment} consists of an interval $[t_k,t_{k+1}]$, a $C^1$ frame
+$\mathcal M(t)\in GL_{20}(\R)$, a partition of the $20$ coordinates into groups $g$, and radii
+$\rho_g(t)>0$ which are affine in $t$.  With $y=\mathcal M(t)^{-1}Y$, the \emph{section} at
+time $t$ is
+\[
+ \mathcal P(t)=\{z:\ \|y_g\|_2\le\rho_g(t)\ \text{for every group }g\},
+\]
+and $\dot y=\mathcal N\mathcal R+\mathcal Ty$ with $\mathcal N=\mathcal M^{-1}$,
+$\mathcal T=\mathcal N(\mathcal A\mathcal M-\dot{\mathcal M})$.
+
+\begin{lemma}[Entry]\label{lem:entry}
+Suppose there are constants $e_g\ge0$, $\mu_g\in\R$ and $\nu_{gg'}\ge0$ such that for all
+$t\in[t_k,t_{k+1}]$ and all $z\in\mathcal P(t)$
+\[
+ \|(\mathcal N\mathcal R)_g\|_2\le e_g,\qquad
+ \lambda_{\max}\bigl(\tfrac12(\mathcal T_{gg}+\mathcal T_{gg}^{\top})\bigr)\le\mu_g,\qquad
+ \|\mathcal T_{gg'}\|_2\le\nu_{gg'}\ (g'\ne g),
+\]
+and that at both ends $t=t_k$ and $t=t_{k+1}$, for every group $g$,
+\begin{equation}\label{eq:star}
+ \dot\rho_g>e_g+\mu_g\rho_g+\sum_{g'\ne g}\nu_{gg'}\rho_{g'} .
+\end{equation}
+Then every solution with $z(t_k)\in\mathcal P(t_k)$ satisfies $z(t)\in\mathcal P(t)$ for
+all $t\in[t_k,t_{k+1}]$.
+\end{lemma}
+
+\begin{proof}
+Both sides of \eqref{eq:star} are affine in $t$, so \eqref{eq:star} holds on the whole
+interval.  Let $\tau$ be the supremum of the $t\le t_{k+1}$ such that $z(u)\in\mathcal P(u)$
+for all $u\in[t_k,t]$; by closedness $z(\tau)\in\mathcal P(\tau)$.  Suppose $\tau<t_{k+1}$.
+For each face active at $\tau$, that is $\|y_g(\tau)\|=\rho_g(\tau)>0$,
+\[
+ \frac{\dd}{\dd t}\|y_g\|=\frac{\bigl\langle y_g,(\mathcal N\mathcal R)_g+\sum_{g'}\mathcal T_{gg'}y_{g'}\bigr\rangle}{\|y_g\|}
+ \le e_g+\mu_g\rho_g+\sum_{g'\ne g}\nu_{gg'}\rho_{g'}<\dot\rho_g(\tau),
+\]
+because $\|y_{g'}(\tau)\|\le\rho_{g'}(\tau)$.  So $\|y_g\|-\rho_g$ is negative on an interval
+$(\tau,\tau+\eta)$; the inactive faces remain inactive on such an interval by continuity.
+This contradicts the definition of $\tau$.
+\end{proof}
+
+\begin{lemma}[Junction]\label{lem:junction}
+Let two consecutive segments $A$, $B$ have the same path value at $t_{k+1}$.  If for every
+group $g_2$ of $B$,
+$\sum_g\bigl\|\bigl(\mathcal M_B(t_{k+1})^{-1}\mathcal M_A(t_{k+1})\bigr)_{g_2g}\bigr\|_2\,\rho^A_g(t_{k+1})\le\rho^B_{g_2}(t_{k+1})$,
+then $\mathcal P_A(t_{k+1})\subset\mathcal P_B(t_{k+1})$.
+\end{lemma}
+
+\begin{proof}
+$y^B=\mathcal M_B^{-1}\mathcal M_Ay^A$ and the triangle inequality by blocks.
+\end{proof}
+
+The principle of \cref{lem:entry} (a defect plus a block logarithmic norm in a moving
+frame) is classical.  In the vocabulary of Mrozek, Srzednicki and Wanner \cite{MSW26},
+the set $\{(t,z):t_k\le t\le t_{k+1},\ z\in\mathcal P(t)\}$ is a block of the extended flow
+all of whose lateral faces are entrance faces; the face $t=t_k$ is its entrance and
+$t=t_{k+1}$ its exit, and consecutive blocks are contiguous by \cref{lem:junction}.  What
+we take from \cite{MSW26}, and from the earlier computer verification of isolating blocks
+in \cite{FGMMP15,FGMMP21}, is the idea of certifying a region by the direction of the
+vector field on the faces of a chain of blocks, checked a posteriori, instead of
+propagating enclosures of the solution.  Our chain is acyclic, so the Lefschetz-number
+theorem of \cite{MSW26} for loops of segments is not used, and our blocks have no exit
+faces on their sides, so neither is the Wa\.zewski principle on which
+\cite{FGMMP15,FGMMP21} rest; the sum-of-squares templates of those papers are not used
+either.
+
+\emph{How the constants are bounded} (\texttt{segments/segcert.py}).  All bounds are
+computed in ball arithmetic (Arb, through \texttt{python-flint}, at $200$ bits); the
+floating-point objects (path, frames, radii) are data, read exactly.  On a segment the
+path and the frame are cubic Hermite polynomials in $t$.  The spin components of $\mathcal R$ are
+then polynomials in $t$ and its weight components are quotients of polynomials by
+$c_{a,m}$; their maxima are bounded through Bernstein coefficients in the single variable
+$t$.  The matrix $\mathcal A$ is split as $\mathcal A_c(t)+\Delta$, where $\mathcal A_c(t)$ is $\mathcal A(t,0)$ without
+$\theta$; the matrix $\mathcal A_c\mathcal M-\dot{\mathcal M}$ is computed as a matrix of
+polynomials and enclosed by a Taylor form, and $|\Delta_{ij}|$ is bounded over the tube of
+radii $\max(\rho_g(t_k),\rho_g(t_{k+1}))$, which contains every $\mathcal P(t)$, by an
+arithmetic of pairs (bound, radius) on the polynomial entries.  Largest eigenvalues and
+spectral norms of ball matrices are bounded by Gershgorin discs after an approximate
+diagonalisation.  The faces of a section have dimension $19$, so a pointwise sign test on
+the faces, as in dimension three in \cite{MSW26}, is not practicable here; the faces are
+handled by the norm bounds of \cref{lem:entry}.
+
+\emph{Frames} (\texttt{segments/build.py}, \texttt{driver.py}).  The frames play no role in
+the proofs, only in the thinness of the tubes.  Up to $x\approx1.9$--$2.2$ we use the full
+linearised flow along the path, with the four initial spin directions as four groups and
+the sixteen weight directions as one.  After that, when four fast rates have separated, we
+use three blocks: a fast invariant subspace of dimension $4$ (ordered Schur form); the
+image of the four initial spin directions under the linearised flow (four groups of one
+coordinate); and an orthonormal basis of the kernel of $\nabla K^{\top}\mathrm{diag}(K_ma_m)$,
+the twelve directions of relative weight change that leave the force on the spins
+unchanged, transported along the segment.  This last choice came from the structure
+recalled in \cref{rem:replicator}: in the coordinates $\sqrt{2K_ma_m}\,\delta a_m/a_m$ on
+the weights (the Shahshahani metric of the replicator equation, see \cite{NMP18}) the
+Jacobian of \eqref{eq:ode}, at a fixed time, reads
+$\bigl(\begin{smallmatrix}J_{ss}&-\tilde\Gamma^{\top}\\ \tilde\Gamma&0\end{smallmatrix}\bigr)$
+with $\tilde\Gamma=\mathrm{diag}(\sqrt{2K_ma_m})\nabla K$, so that its symmetric part is
+$\mathrm{diag}(J_{ss},0)$ and the kernel above is neutral.
+
+\subsection{Four certified boxes}\label{ss:certs}
+
+\begin{theorem}[Computer-assisted]\label{thm:tubes}
+Let $\sigma^*=(-1,1,-\frac32,\frac32)$ and, for $k=1,2,3,4$, let $\mathcal B_k$ be the closed
+box of initial conditions
+\[
+ |s_i-\tfrac k{10}\sigma^*_i|\le\rho_k\quad(i=1,\dots,4),\qquad|a_m-1|\le0.999\cdot10^{-6}\quad(m=1,\dots,16),
+\]
+with $\rho_1=\rho_2=0.999\cdot10^{-3}$, $\rho_3=2.997\cdot10^{-4}$ and $\rho_4=0.999\cdot10^{-4}$.
+For every initial condition in $\mathcal B_k$ the solution of \eqref{eq:ode} for $\cT$ never
+reads the model: at every $t\ge0$ at least one spin is non-positive.  Moreover
+$\sgn s(t)=(+,-,+,-)$ for all $t\ge8\log X_0$, with $X_0=40,100,100,300$ respectively, and
+$s(t)\to0$.  Each $\mathcal B_k$ has non-empty interior in the phase space $\R^{20}$ and
+contains points with $a(0)=(1,\dots,1)$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccc}
+ & centre of the spins & radius & $X_0$ & segments & sign margin at $X_0$\\\hline
+ A1 & $(-0.1,\,0.1,\,-0.15,\,0.15)$ & $10^{-3}$ & $40$ & $1119$ & $0.0386$\\
+ A2 & $(-0.2,\,0.2,\,-0.3,\,0.3)$ & $10^{-3}$ & $100$ & $1626$ & $0.0498$\\
+ A3 & $(-0.3,\,0.3,\,-0.45,\,0.45)$ & $3\cdot10^{-4}$ & $100$ & $1926$ & $0.0400$\\
+ A4 & $(-0.4,\,0.4,\,-0.6,\,0.6)$ & $10^{-4}$ & $300$ & $2518$ & $0.0565$
+\end{tabular}
+\caption{The four certificates.  Centres and radii are those of the files (double-precision
+numbers within $10^{-15}$ of the values shown); the weight radius is $10^{-6}$.  The last
+column is the smallest value over $i$ of the difference of the two sides of \textup{(C6)}.}
+\label{tab:certs}
+\end{table}
+
+\begin{proof}
+For each $k$ a certificate file contains a path, and for each of the $n$ segments of
+\cref{tab:certs} its end points, frames and radii.  The program
+\texttt{segments/check\_cert.py} designs nothing; it reads the file and checks, in ball
+arithmetic: (1) the box of the file, which contains $\mathcal B_k$ (the centres and radii of
+the file differ from the decimal values by less than $10^{-15}$), lies in the first section;
+(2) \eqref{eq:star} on every segment, with constants bounded as described above; (3) the
+inclusion of \cref{lem:junction} at every junction; (4) on every segment, an enclosure of
+at least one spin over the whole tube is non-positive; (5) the section at $t^*=8\log X_0$
+lies in a box of the coordinates $(s,D,\alpha,B)$ for which \texttt{late\_strict.py} verifies
+(C0)--(C6) with $p=(-1,1,-1,1)$.  By \cref{lem:entry,lem:junction} and induction on the
+segments (solutions are global by \cref{lem:global}), every solution starting in
+$\mathcal B_k$ stays in the tubes up to $t^*$; by (4) the model is not read on $[0,t^*]$; by
+(5) and \cref{thm:lateX}, $\sgn s(t)=-p=(+,-,+,-)$ for $t\ge t^*$, which is not the model,
+and $s(t)\to0$.  The four files are accepted (outputs in
+\texttt{segments/summary\_replay2.json}; $40$ to $90$ seconds each on one core).
+\end{proof}
+
+All four spins change sign during the transit, around $x\approx1.3$--$1.7$: the initial
+sign vector is $(-,+,-,+)$ and the final one $(+,-,+,-)$, as in \cref{thm:C}, of which
+\cref{thm:tubes} is an explicit, non-asymptotic counterpart at four points of the ray
+$\eps\sigma^*$.  We did not certify the order of the four sign changes, so \cref{thm:tubes}
+does not give the sequence of orthants of \cref{thm:C}.
+
+\begin{remark}[What \cref{thm:tubes} is and is not]\label{rem:tubelimits}
+(1) \emph{The boxes are small and the basin is not measured.}  The radii are at most
+$10^{-3}$ in the spins and $10^{-6}$ in the weights.  The union of the four boxes and of
+their images under the $24$ permutations of the variables has spin volume less than
+$10^{-9}$, a negligible fraction of the cube $[-1,1]^4$, whereas in floating point about
+$65\%$ of the initial spins with unit weights are never read up to $x=100$
+(\texttt{explore/explore\_scan.py}; not a proof).  \Cref{thm:tubes} shows that the
+never-read set contains explicit open subsets of the phase space with spins of order one;
+it says nothing about its measure.
+(2) \emph{Why the boxes are small.}  With the same construction and radius $3\cdot10^{-3}$
+the check \eqref{eq:star} failed at all four amplitudes, because of the second-order
+remainder $\Delta$ of a flat section; at $k=4$ the gate (5) failed at $X_0=100$ and passed
+at $300$.  Curved (quadratic) sections, or a covering of a larger box by many
+certificates, are natural next steps; a covering of a box of radius $R$ needs of the
+order of $(R/\rho)^4$ certificates of about a minute each, and we have not done it.
+Earlier attempts with frozen numerical frames, and with a Riccati iteration for the fast
+subspace, failed.
+(3) \emph{No validated integration, but an integration all the same.}  The path and the
+frames come from a floating-point integration; only the verification is rigorous.  A
+certificate must be kept bit for bit (hashes in \texttt{segments/sha256.json}).
+(4) \emph{Cross-checks, not part of the proof.}  The box A1 lies inside a box of radius
+$0.003$ (weights within $10^{-5}$ of $1$) that an independent computation by validated
+integration with first-order Taylor models, followed by the same gate, also certifies
+(\texttt{explore/}); that computation also certifies a box of radius $0.0045$ at amplitude
+$0.15$, for a total spin volume, with the $24$ permutations, of about $1.9\cdot10^{-7}$,
+larger than that of \cref{thm:tubes}; it failed at amplitude $0.2$ with radius $0.002$
+(late gate) and at $0.3$ with radius $0.01$.  The new point of \cref{thm:tubes} is the
+amplitudes $0.2$ to $0.4$, not the volume.
+For each box, $24$ floating-point trajectories ($16$ corners and $8$ random points) stay
+in the certified sections at all tested nodes and end with signs $(+,-,+,-)$.
+(5) \emph{Review.}  There were two independent reviews: one of \cref{thm:lateX} and its checker, one of the
+tube programs (which replayed the four certificates and tried corrupted ones, all
+rejected).  The correctness of \texttt{python-flint}/Arb, of \texttt{mpmath.iv} and of the
+machine arithmetic is assumed.
+\end{remark}
+
+\section{General formulas, other weight laws and threshold read-outs}\label{sec:general}
+
+This section extends the picture in three directions: to all CNFs satisfying a
+spectral condition, to the other weight laws of \cite{PN25}, and to read-outs
+by an arbitrary common threshold.  Its two theorems are local: the sets of
+initial conditions are open in the full phase space but their size is not
+explicit.
+
+\subsection{Setting}
+Let $F$ be a $3$-CNF with sign matrix $C\in\{0,\pm1\}^{M\times N}$ (rows
+$c_m$), $\kappa=\frac18$, $K_m(s)=\kappa\prod_i(1-c_{mi}s_i)$ as in
+\eqref{eq:K}, and consider
+\begin{equation}\label{eq:laws}
+ \frac{\dd s}{\dd t}=-\nabla_s\sum_ma_mK_m(s)^2,\qquad
+ \frac{\dd a_m}{\dd t}=a_m^{\theta}f(K_m(s)),
+\end{equation}
+with $\theta\in\{0,1\}$ and $f$ of class $C^2$ near $\kappa$, $\ell=f(\kappa)>0$,
+$f'(\kappa)>0$.  The four laws $aK$, $aK^2$, $K$, $K^2$ of
+\cite{ERT11,PN25} are $(\theta,f)=(1,u),(1,u^2),(0,u),(0,u^2)$.  For a weight
+vector $\beta>0$ put $G=C^{\top}\operatorname{diag}(\beta)C$ and let $D_G$ be
+the diagonal of $G$.  Put $h=2-\theta$, $\lambda=(1-\theta)/h$,
+$L(t)=e^{\ell t}$ if $\theta=1$ and $L(t)=1+\ell t$ if $\theta=0$, and
+$x=L^h$ (so $x=1$ at $t=0$), and
+\[
+ A=\frac{2\kappa^2}{h\ell}(2G-D_G),\qquad
+ B_\beta=\frac{2\kappa^2}{h\ell}\,\frac{\kappa f'(\kappa)}{h\ell}\,G,\qquad
+ M_\beta=\lambda I+A^{-1}B_\beta .
+\]
+
+\begin{theorem}[A spectral criterion for return to the centre]\label{thm:spectral}
+Let $\beta>0$, with $\beta=\mathbf 1$ if $\theta=0$, and assume
+\begin{equation}\label{eq:spectral}
+ C^{\top}\beta=0,\qquad 2G-D_G\succ0 .
+\end{equation}
+Then the eigenvalues of $M_\beta$ are real and positive; let $\mu$ be the
+smallest.  For every $0<\nu<\mu$ and every $\eta>0$ there is a neighbourhood
+$\mathcal N$ of $(0,\beta)$ in $\R^N\times(0,\infty)^M$ such that every
+solution of \eqref{eq:laws} starting in $\mathcal N$ exists for all $t\ge0$,
+stays in $|s|<\eta$, and satisfies
+$\|s\|+x\|\dd s/\dd x\|=O(\eps x^{-\nu})$, where
+$\eps=\|s(0)\|+\|a(0)-\beta\|$.  The weights tend to infinity, and
+$a(t)/L(t)\to b_\infty>0$ with $C^{\top}b_\infty=0$ ($b_\infty=\mathbf 1$ if
+$\theta=0$).  The spins have finite length.
+\end{theorem}
+
+For every system of parity equations on three variables, each written with
+its four clauses and with every variable covered, $\beta=\mathbf 1$ gives
+$C^\top\mathbf 1=0$ and $G=4\,\mathrm{diag}(r_i)$ with $r_i$ the number of
+equations containing $x_i$, so \eqref{eq:spectral} holds; \cref{thm:spectral}
+is then a non-explicit, phase-space-open counterpart of \cref{thm:A}, valid for
+the four laws.  Condition \eqref{eq:spectral} does not require the set of
+models to be affine (an example with $48$ non-affine models is in our notes).
+
+\begin{proof}
+Put $b=a/L$, $\Phi_b(s)=-(h\ell)^{-1}\sum_mb_m\nabla(K_m^2)$ and write $'$ for
+$\dd/\dd x$.  Since $\dd x/\dd t=h\ell L$, \eqref{eq:laws} becomes
+\begin{equation}\label{eq:resc}
+ s'=\Phi_b(s),\qquad xb_m'=\bigl[b_m^\theta f(K_m(s))/\ell-b_m\bigr]/h .
+\end{equation}
+At $s=0$, $\nabla K_m=-\kappa c_m$, $\nabla(K_m^2)=-2\kappa^2c_m$ and the Hessian
+of $K_m^2$ is $2\kappa^2(2c_mc_m^\top-\operatorname{diag}(c_{mi}^2))$; hence
+$\Phi_\beta(0)=\frac{2\kappa^2}{h\ell}C^\top\beta=0$ and
+$D_s\Phi_\beta(0)=-A$.  As $2G-D_G\succ0$ and $D_G\succeq0$, $G\succ0$, so
+$A^{-1}B_\beta$ is similar to a positive definite matrix and $M_\beta$ is
+self-adjoint and positive for the scalar product $\langle u,Av\rangle$;
+$\mu>0$ also when $\lambda=0$.
+
+Differentiating $s'=\Phi_b(s)$, which is linear in $b$, gives
+$xs''=xD_s\Phi_b(s)s'+\Phi_{xb'}(s)$.  Split
+$xb'=b^\theta(f(K)/\ell-1)/h+(b^\theta-b)/h$.  The first part vanishes at
+$s=0$ for every $b$, and the derivative at $(0,\beta)$ of
+$s\mapsto\Phi_{b^\theta(f(K(s))/\ell-1)/h}(s)$ is $-B_\beta$.  The second
+part is $0$ if $\theta=1$; if $\theta=0$ it gives
+$(\Phi_{\mathbf 1}(s)-s')/h=-\lambda As-\lambda s'+O(\|b-\mathbf 1\|\|s\|+\|s\|^2)$.
+Hence, in a neighbourhood of radius $\eta$ of $(0,\beta)$,
+\begin{equation}\label{eq:second}
+ s''=-(A+E)s'-\frac\lambda xs'-\frac1x(B_\beta+\lambda A+J)s,
+ \qquad\|E\|+\|J\|\le C\eta,
+\end{equation}
+with matrix-valued remainders $E,J$ obtained by integrating derivatives along
+segments; there is no forcing term independent of $s$ and $s'$.  With
+$r=xs'+M_\beta s$ and $\partial_\tau=x\,\dd/\dd x$, and using
+$AM_\beta=\lambda A+B_\beta$,
+\begin{equation}\label{eq:rs}
+ \partial_\tau s=-M_\beta s+r,\quad
+ \partial_\tau r=\bigl[(1-\lambda)I+M_\beta-x(A+E)\bigr]r
+ +\bigl[-((1-\lambda)I+M_\beta)M_\beta+x(EM_\beta-J)\bigr]s .
+\end{equation}
+Let $S=\|s\|_A$ and $P=\|r\|_2$.  Since $A$ is symmetric positive definite,
+there are $a_0,C_1>0$ such that, for $\eta$ small and $x$ large, the upper
+right Dini derivatives satisfy
+$D^+S\le-\mu S+C_1P$ and $D^+P\le-a_0xP+C_1(1+\eta x)S$.  Given $\nu<\mu$, take
+$d$ with $C_1/d<\mu-\nu$, then $\eta$ small and $X$ large so that
+$-a_0x+dC_1(1+\eta x)\le-\nu$ for $x\ge X$.  On each of the two faces of
+$\max(S,dP)$ its derivative is then at most $-\nu$ times its value, so
+$\max(S,dP)(x)\le\max(S,dP)(X)(x/X)^{-\nu}$ for $x\ge X$, as long as the
+solution stays in the neighbourhood.  On $[1,X]$, smooth dependence on
+initial data (the point $(0,\beta)$ is a constant solution of
+\eqref{eq:resc}) gives $S+P+\|b-\beta\|=O_X(\eps)$.  Finally \eqref{eq:resc}
+gives $\partial_\tau(b-\beta)=-\lambda(b-\beta)+O(S)$ (for $\theta=0$ we use
+$\beta=\mathbf 1$), and $\int S\,\dd\tau<\infty$, so $\|b-\beta\|=O_X(\eps)$
+for all $x\ge1$; for $\eps$ small no first exit from the neighbourhood
+occurs.  The bound on $s$ and $xs'=r-M_\beta s$ follow, and so does the
+finite length.  For $\theta=1$ the derivative $\partial_\tau b$ is
+integrable, for $\theta=0$ the damping gives $b\to\mathbf 1$; in both cases
+$b\to b_\infty$ close to $\beta$, and letting $x\to\infty$ in
+$s'=\Phi_b(s)$ gives $C^\top b_\infty=0$.
+\end{proof}
+
+\subsection{No common threshold ever reads the model}
+A \emph{threshold read-out} with threshold $\vartheta\in\R$ assigns
+$x_i=\mathrm{true}$ if $s_i>\vartheta$ and false if $s_i<\vartheta$
+(\emph{increasing}), or the reverse (\emph{decreasing}), with an arbitrary
+choice where $s_i=\vartheta$; the sign read-out is the increasing read-out
+with $\vartheta=0$.  Let $F_5$ be the $3$-CNF on the variables
+$x_0,\dots,x_4$ obtained as follows.  In spins $\sigma\in\{\pm1\}^5$ impose
+$\sigma_i\sigma_{i+1}\sigma_{i+2}=1$ for $i\in\mathbb Z/5$, each by the four
+clauses with sign rows $+++,+--,-+-,--+$, and add on the sites $(0,1,3)$ the
+two clauses with sign rows $++-$ and $--+$; then reverse the signs of the
+columns $1$ and $2$ in all $22$ clauses.  Consecutive parities give
+$\sigma_i=\sigma_{i+3}$, hence all $\sigma_i$ are equal and equal to $+1$, and
+$++-$, $--+$ hold there; so $F_5$ is connected, has $22$ distinct clauses and
+the unique model $y_*=(+,-,-,+,+)$.  Write $y$ for the spins of $F_5$ and
+$s=Uy$, $U=\operatorname{diag}(1,-1,-1,1,1)$, for the spins of the formula
+before the sign reversal.
+
+\begin{theorem}[Never read by any common threshold]\label{thm:threshold}
+There are $c,\eps_0>0$ such that for every $0<\eps<\eps_0$, for each of the
+four laws $aK,aK^2,K,K^2$, and for all initial data with
+\[
+ \|y(0)-\eps(\tfrac12,-\tfrac32,1,-1,-1)\|_2<c\eps,\qquad
+ \|a(0)-\mathbf 1\|_2<c\eps,
+\]
+the spins of the solution of \eqref{eq:laws} for $F_5$ tend to $0$, and no
+threshold read-out, increasing or decreasing, with any threshold and any tie
+rule chosen after seeing the whole trajectory, gives the model $y_*$ at any
+time $t\ge0$.  The set of such initial data is open in $\R^5\times\R^{22}$ and
+contains points with $a(0)=\mathbf 1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Spectral data.} With $\beta=\mathbf 1$: each site lies in three parity
+triples, each contributing $4$ to the diagonal and $0$ off the diagonal, and
+the two extra clauses contribute $2vv^\top$ with $v=e_0+e_1-e_3$; so
+$C^\top\mathbf 1=0$ and $G=12I+2vv^\top$ (in the $s$-frame; the sign
+reversal is a conjugation by the isometry $U$).  Let $V=\R v$, $W$ the plane
+of the sites $2,4$, and $T$ the plane of the sites $0,1,3$ orthogonal to $v$.
+These orthogonal spaces diagonalise $G$, $D_G=\operatorname{diag}(14,14,12,14,12)$
+and hence $A,B_{\mathbf 1},M_{\mathbf 1}$.  The pairs of eigenvalues of
+$(2G-D_G,G)$ are $(22,18)$, $(12,12)$, $(10,12)$ on $V,W,T$, so
+\eqref{eq:spectral} holds.  The eigenvalues $(a_\bullet,c_\bullet)$ of
+$(A,B_{\mathbf 1})$ and the exponents $\mu_\bullet=\lambda+c_\bullet/a_\bullet$
+of $M_{\mathbf1}$ are:
+\begin{center}
+\begin{tabular}{lcccc}
+law & $\lambda$ & $V$ & $W$ & $T$\\\hline
+$aK$ & $0$ & $(11/2,\,9/2)$ & $(3,\,3)$ & $(5/2,\,3)$\\
+$aK^2$ & $0$ & $(44,\,72)$ & $(24,\,48)$ & $(20,\,48)$\\
+$K$ & $1/2$ & $(11/4,\,9/8)$ & $(3/2,\,3/4)$ & $(5/4,\,3/4)$\\
+$K^2$ & $1/2$ & $(22,\,18)$ & $(12,\,12)$ & $(10,\,12)$
+\end{tabular}
+\end{center}
+In every row $a_V>a_W>a_T$, $c_V\ge c_W\ge c_T$ and $\mu_V<\mu_W<\mu_T$.
+
+\emph{Linearised profiles.}  Let $d=v-\frac12(e_0-e_1)-e_2-e_4$, so that
+$Ud=(\frac12,-\frac32,1,-1,-1)$.  The derivative at $\eps=0$ of the
+solution with $s(0)=\eps d$, $a(0)=\mathbf 1$, divided by $\eps$, is
+$s_{\rm lin}=vF_V-\frac12(e_0-e_1)F_T-(e_2+e_4)F_W$, where on each eigenspace,
+by \eqref{eq:second} without remainders,
+\begin{equation}\label{eq:profile}
+ F''+\Bigl(a+\frac\lambda x\Bigr)F'+\frac{c+\lambda a}{x}F=0,\qquad
+ F(1)=1,\ F'(1)=-a .
+\end{equation}
+(i) \emph{First zeros.}  Let $P=F'+aF$; then $(x^\lambda P)'=-cx^{\lambda-1}F$
+and $P(1)=0$, so $P<0$ while $F>0$, and then $P\le-c_0x^{-\lambda}$; as
+$F'\le P$ and $\lambda\le1$, $F$ has a first zero $z$, and $F'(z)=P(z)<0$.  Put
+$Y_\bullet=e^{a_\bullet(x-1)}F_\bullet$, so
+$Y''=(a-\lambda/x)Y'-cY/x$, $Y'(1)=0$ and $Y'<0$ before the first zero.  For
+two modes with $a_1\ge a_2$, $c_1\ge c_2$, one inequality strict, the
+Wronskian $W_{12}=Y_1'Y_2-Y_1Y_2'$ satisfies
+$W_{12}'-(a_2-\lambda/x)W_{12}=(a_1-a_2)Y_1'Y_2-(c_1-c_2)Y_1Y_2/x<0$ while both
+are positive, and $W_{12}(1)=0$; so $W_{12}<0$, $Y_1/Y_2$ decreases, and mode
+$1$ vanishes strictly first (at a zero $z_2\le z_1$ of $Y_2$ we would have
+$W_{12}(z_2)=-Y_1Y_2'\ge0$).  By the table, $1<z_V<z_W<z_T$.
+
+(ii) \emph{No second zero on $V$ and $W$.}  If $\mu=1$ (on $W$ for the laws
+$aK$ and $K$), one checks directly that
+$F=x^{1-\lambda}e^{-a(x-1)}\bigl[1-(1-\lambda)\int_1^xe^{a(u-1)}u^{\lambda-2}\dd u\bigr]$
+solves \eqref{eq:profile}; the bracket decreases, so there is one zero.
+Otherwise put $Y=e^{a(x-1)/2}x^{\lambda/2}F$, so that $Y''=QY$ with
+$Q=\frac{a^2}4-\frac{c+\lambda a/2}x-\frac{\lambda(2-\lambda)}{4x^2}$,
+increasing in $x$.  Then $Q(1)>0$ on $V$ and on $W$ in all remaining cases
+except on $V$ for the law $K$, where $Q(9/8)>0$ and the first zero lies
+beyond $9/8$: while $F>0$ we have $F\le1$, $P\ge-c(x-1)$ and
+$F\ge1-a(x-1)-c(x-1)^2/2$, which is positive at $9/8$.  After the first zero
+$Y<0$, $Y'<0$ and $Y''=QY<0$, so $Y$ stays negative.
+
+(iii) \emph{Behaviour at infinity.}  For every mode, $Z=x^\mu F$ satisfies
+$Z''+(a+(\lambda-2\mu)/x)Z'+\mu(\mu+1-\lambda)x^{-2}Z=0$; variation of
+constants and Gronwall give $Z$ bounded and $Z'=O(x^{-2})$, so $Z$ converges.
+On $V$, $u=-xF'/F$ satisfies $u'=u(u+1-\lambda)/x-a(u-\mu)$ after the zero,
+becomes positive, stays bounded and tends to $\mu$, and
+$(\log(-x^\mu F))'=O(x^{-2})$; so $x^{\mu_V}F_V\to-d_0<0$.  Hence
+$s_{\rm lin}=-d_0vx^{-\mu_V}+o(x^{-\mu_V})$ and
+$xs_{\rm lin}'+M_{\mathbf 1}s_{\rm lin}=o(x^{-\mu_V})$.
+
+\emph{Read-outs on a compact time interval.}  In the $y$-frame,
+\[y_{\rm lin}=\bigl(F_V-\tfrac12F_T,\,-F_V-\tfrac12F_T,\,F_W,\,-F_V,\,-F_W\bigr).\]
+An
+increasing read-out of $y_*$ needs $\min(y_0,y_3,y_4)\ge\max(y_1,y_2)$; it is
+excluded by $y_4<y_2$ (that is $F_W>0$, $x<z_W$) and by $y_0<y_1$ ($F_V<0$,
+$x>z_V$).  A decreasing read-out needs $\max(y_0,y_3,y_4)\le\min(y_1,y_2)$; it
+is excluded by $y_3>y_1$ ($F_T>0$, $x<z_T$) and by $y_3>y_2$
+($F_V+F_W<0$, true for $x\ge z_W$ by (i), (ii)).  By $z_V<z_W<z_T$ each pair of
+intervals covers $[1,\infty)$, so for every $X$ the larger of the two gaps of
+each pair has a positive minimum on $[1,X]$.  By differentiable dependence
+on $[1,X]$, these strict inequalities persist for the nonlinear solutions for
+$c$ and then $\eps$ small.
+
+\emph{An invariant cone for $x\ge X$.}  Let $e=v/\sqrt3$, $w=-e^\top s$,
+$q=s+we$, $r=xs'+M_{\mathbf 1}s$, $Q_0=\|q\|_2$, $P_0=\|r\|_2$ ($M_{\mathbf 1}$ is
+symmetric).  By \eqref{eq:rs}, in the neighbourhood of radius $\eta$,
+$|\partial_\tau w+\mu_Vw|\le P_0$, $D^+Q_0\le-\mu_WQ_0+P_0$ and
+$D^+P_0\le-a_0xP_0+C(1+\eta x)(|w|+Q_0)$.  Fix $0<\delta<1/(4\sqrt3)$ and
+$0<\xi<(\mu_W-\mu_V)\delta/(1+\delta)$, and consider
+$\{w>0,\ Q_0\le\delta w,\ P_0\le\xi w\}$.  On $Q_0=\delta w$ the derivative of
+$Q_0-\delta w$ is at most $[-(\mu_W-\mu_V)\delta+(1+\delta)\xi]w<0$; on
+$P_0=\xi w$ that of $P_0-\xi w$ is at most
+$[-a_0x\xi+C(1+\eta x)(1+\delta)+\xi(\mu_V+\xi)]w<0$ for $\eta$ small and
+$x\ge X$ large; and $w(x)\ge w(X)(x/X)^{-\mu_V-\xi}>0$.  So the cone is
+invariant for $x\ge X$.  By (iii), for $X$ large the linearised solution
+enters the open cone at $x=X$; fix such an $X$, then $c$ and $\eps$ so small
+that the nonlinear solutions stay in the neighbourhood of radius $\eta$
+(\cref{thm:spectral}), keep the gaps on $[1,X]$, and enter the cone at $X$.
+In the cone, $s=-we+q$ with $\|q\|\le\delta w$, so in the $y$-frame
+$y_1-y_0=-(s_0+s_1)\ge(2/\sqrt3-2\delta)w>0$ and
+$y_3-y_2=s_3+s_2\ge(1/\sqrt3-2\delta)w>0$, which exclude the increasing and
+the decreasing read-outs respectively.  Take the smallest constants over the
+four laws.
+\end{proof}
+
+The phenomenon behind \cref{thm:threshold} is that two groups of spins reverse
+at different times ($z_V<z_W<z_T$): when the second group starts to read
+correctly, the first has already reversed in the wrong order, and the cone
+prevents a later repair.  The formula is logically trivial (its five parities
+solve it); the theorem concerns the dynamics and the read-out, not the
+difficulty of the instance.
+
+\begin{remark}[Switching between laws and restarts; not proved here]\label{rem:switching}
+Our notes (\S358, \S359) go further, and we record the claims without proof,
+because their proofs, which use a compactness argument over all control
+signals, have not been checked independently.  (a) For a formula on five
+variables with $38$ clauses and a unique model (the ten parity triples other
+than $\{0,1,3\}$, the two clauses on $\{0,1,3\}$, the same sign reversal),
+the conclusion of \cref{thm:threshold} holds uniformly over every measurable
+choice, at every time, of a convex mixture of the four laws common to all
+clauses, and survives a small decaying external force.  (b) Chaining $r$
+copies of this block by anchor variables gives a connected $3$-CNF with
+$8r$ variables, $52r-1$ clauses, a unique model and no non-trivial variable
+symmetry, for which a run from $a(0)=\mathbf 1$ and uniform independent
+$s_i(0)$ reads the model, by common thresholds on the five-spin blocks, with
+probability at most $(1-p)^r$ for a constant $p>0$ that is not explicit; so
+the expected number of full restarts is exponential in $r$ for that
+procedure.
+\end{remark}
+
+\begin{remark}[Algebraic independence; from our notes]\label{rem:ax}
+The trajectory of \cref{thm:main} has known signs for all times, yet, by an
+argument based on Ax's differential version of Schanuel's conjecture
+\cite{Ax71}, the values $s_i(t_1),\dots,s_i(t_r)$ of one spin at distinct
+times are algebraically independent over $\mathbb C(s(0),a(0))$, for every
+$3$-CNF and every site $i$ that occurs in a clause (\S363 of our notes; a
+version with all initial weights equal to $1$, \S369, is under review).  We
+do not prove this here.  It separates the sign question, answered by
+\cref{thm:main}, from exact evaluation; it says nothing about the complexity of
+approximating $s(t)$ or of deciding satisfiability.
+\end{remark}
+
+\begin{remark}[The weights as a replicator dynamics]\label{rem:replicator}
+For the law $aK$, put $A_\Sigma=\sum_ma_m$ and $w=a/A_\Sigma$ (a point of the
+simplex).  Then, exactly,
+$\dot w_m=w_m(K_m-\bar K)$ with $\bar K=\sum_mw_mK_m$, $\dot A_\Sigma=A_\Sigma\bar K$,
+and $\dot s=-A_\Sigma\nabla_s\sum_mw_mK_m^2$: the clause weights follow the
+replicator equation (continuous-time multiplicative weights) with payoffs
+$K_m(s)$, while the spins descend the weighted potential at speed
+$A_\Sigma$.  For a fixed point $p$ of the simplex,
+$\frac{\dd}{\dd t}\mathrm{KL}(p\Vert w)=\langle w-p,K(s)\rangle$.  Functions of
+this Kullback--Leibler type serve as constants of motion and Lyapunov
+functions in the analysis of the replicator dynamics of three-agent games
+in~\cite{NMP18}.  In the time
+$\vartheta$ with $\dd\vartheta=A_\Sigma\dd t$ and with $u=1/A_\Sigma$ the
+system is polynomial on cube $\times$ simplex $\times[0,u_0]$, and the face
+$u=0$ is invariant; the traps of this paper converge to its rest set
+$\{s=0,\ \sum_mw_mc_m=0\}$.  (All identities follow from
+$\dot a_m=a_mK_m$ by differentiation.)
+\end{remark}
+
+\begin{proposition}[A certified read-out in the trapping orthant]\label{prop:read}
+For the tetrahedron formula $\cT$ of \cref{thm:C} and every initial
+condition with $|s_i(0)-c_i|\le10^{-6}$, where
+\[c=(-0.1002,\,0.6998,\,-0.3002,\,0.8998),\]
+and $|a_m(0)-1|\le10^{-7}$ for all $16$ clauses, all four spins are positive at
+$t=8\log1.196\approx1.43$; that is, the sign read-out gives the model.
+\end{proposition}
+\begin{proof}
+Computer-assisted: validated integration in interval arithmetic with outward
+rounding by moving boxes (script \texttt{readout/certify\_read.py}, rerun
+for this paper, output \texttt{readout/certify\_read\_tetra\_rerun.txt});
+at $x=1.196$ the enclosures of the spins are contained in $(0,0.41]$ with lower
+bounds $0.023$, $0.216$, $1.9\cdot10^{-4}$, $0.354$.
+\end{proof}
+
+The initial spins of \cref{prop:read} lie in the orthant $(-,+,-,+)$ that
+contains the trapping set of \cref{thm:C} near the centre.  So the trap is not
+a property of the initial orthant; numerical statements about large boxes of
+never-read initial spins need validation, and an earlier numerical observation
+of ours to that effect was false.  We make no claim about the measure of the
+never-read set.  Paper F of this project~\cite{MohF} reads the proof of
+\cref{thm:main} in the language of kinetic (mass-action) systems: in the
+rescaled coordinates of \cref{lem:field}, the invariant polytope of
+\cref{prop:invariance} has $16$ facets, and the field written in its $16$
+slacks is a sum of $22$ conversions with nonnegative rates that conserve the
+linear relations of the slacks; F also explains why such a representation is
+specific to this field.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Why the exponential drive does not help}\label{ss:mechanism}
+Consider a trajectory of \cref{thm:main}; in this paragraph we use the
+notation of \cref{sec:coords}.  Since all spins are negative, the
+clause $c^+=(+,+,+)$ has at every time the largest value of $K$:
+$8K_{c^+}=\prod_i(1+|s_i|)$, whereas for $c=(+,-,-)$, say,
+$8K_c=(1+|s_1|)(1-|s_2|)(1-|s_3|)$.  Its weight therefore has the largest
+relative growth rate at every time.  Nevertheless it is at every time the
+\emph{smallest} of the four weights: by \eqref{eq:bc}, for $c$ with $c_j=c_k=-1$,
+\[
+ a_{c^+}-a_c=-2x\,(H_j+H_k)=-2\,(d_j+d_k+|s_j|+|s_k|)<0,
+ \qquad a_{c^+}-a_c\longrightarrow-2\,(d_{j,\infty}+d_{k,\infty}) .
+\]
+The advantage in growth rate is real but integrable:
+$\frac{\dd}{\dd t}\log(a_{c^+}/a_c)=K_{c^+}-K_c=O(e^{-t/8})$, and since
+$a_{c^+}/a_c\to1$,
+\[
+ \int_0^\infty\bigl(K_{c^+}-K_c\bigr)\,\dd t=\log\frac{a_c(0)}{a_{c^+}(0)}<\infty .
+\]
+All four weights diverge like $B_\infty e^{t/8}$, their ratios tend to $1$,
+and their differences converge to finite limits determined by the
+$d_{i,\infty}$ (\cref{prop:asymptotics}); the limit of $a_{c^+}-a_c$ is
+negative.  This is the point at which the heuristic of the
+supplement of \cite{ERT11} fails (see \cref{ss:literature}): it argues with
+values of $K_m$ frozen at a point, for which a strictly largest $K_m$
+eventually dominates.
+
+There is also a strong cancellation.  The force of clause $c$ on spin $i$ is
+$2a_cc_iK_c\prod_{l\ne i}(1-c_ls_l)/8$, which equals
+$c_iB_\infty e^{t/8}/32+O(1)$, while the sum of the four forces is
+$\dd s_i/\dd t=O(e^{-t/8})$: by \eqref{eq:q} and \cref{prop:asymptotics},
+$q_i'=O(1/x)$, hence $s_i'=(q_i-xq_i')/x^2=O(x^{-2})$.  The net force is
+smaller than each of its four terms by a factor of order $e^{-t/4}$.  In double precision a
+direct simulation of \eqref{eq:ode} therefore loses all accuracy in the
+right-hand side for $t\gtrsim140$, which is one reason why a proof is useful
+here.
+
+With unit weights the same memory acts one order higher.  In
+\cref{thm:A,thm:C} all weights start equal; the dynamics makes the first
+moments $h_{e,i}$ of different equations $e$ containing the same variable $i$
+unequal at second order in $\eps$, and the resulting asymmetries
+$\alpha_{e,i}$ converge to limits of order $\eps^2$ (\cref{prop:bootstrap,prop:expansion}) although every weight
+diverges.  In \cref{thm:C} these remembered differences produce the slow
+cooperative drift of \cref{prop:late}, which keeps the spins in a
+non-solution orthant for ever.
+
+\subsection{Relation to the literature}\label{ss:literature}
+We describe the sources as we read them; we fetched the arXiv and journal
+versions indicated in the bibliography.
+
+\emph{Ercsey-Ravasz and Toroczkai 2011} \cite{ERT11}.  The system is
+\eqref{eq:K}--\eqref{eq:ode} with $s\in[-1,1]^N$; the initial weights are
+required to be strictly positive, with $a_m(0)=1$ given as an example.  The
+main text lists as key properties: confinement of $s$ to the cube, attractivity of
+the solutions, absence of limit cycles, and that for satisfiable formulas the
+only fixed-point attractors are the global minima of $V$.  It then discusses
+the possibility that the projection $s(t)$ gets stuck at a non-solution point
+while the weights keep growing, and states that this does not happen,
+referring to analytical arguments and simulations and to Sections~E and~E.1
+of the supplement.  Section~E considers a point $\bar s$ where
+$\dd s/\dd t=0$ with not all $K_m(\bar s)=0$, freezes $K_m$ at $\bar s$, and
+argues that the condition can persist only if the values $K_m(\bar s)$ are
+equal in blocks; as we read it, such points are said not to be excluded in
+general, to form sets of measure zero in the cube, and to be unstable
+(saddles), so that a perturbation of the weights makes the trajectory leave.  Section~E.1 argues that a trajectory cannot stay for arbitrarily
+long times in a domain without solutions; it is called a brief sketch whose
+full proof is to be published elsewhere.  The main text also says that the
+basins of attraction of the solution clusters fill the cube up to a set of
+Lebesgue measure zero.
+
+XORSAT appears in \cite{ERT11} itself.  According to our reading of the
+arXiv version, the main text takes $3$-XORSAT as an example, and the caption
+of its Figure~1c,d describes, for an instance with $15$ variables at two
+constraint densities, initial points coloured according to the solution they
+flow to; no region that fails to converge is mentioned.  Section~G of the
+supplement says that for $k=3$ four $3$-SAT clauses encode one parity
+equation.  Whether these simulations were run on the CNF form or directly on
+the parity constraints is not clear from the text we could read (the main
+text remarks that working with the parity equations is preferable).  We read
+the caption and the text, not the figure.  In any case \cite{ERT11} does not
+except XORSAT-type formulas.
+
+For our formula, the half-line $\{s=0,\ a=\alpha(1,1,1,1),\ \alpha>0\}$ is
+invariant, and on it all $K_c$ equal $\frac18$: it is a set of the kind
+considered in Section~E.  The sharpest formulation of \cref{thm:unit}(a) is
+that, near its point $\alpha=1$, this set is not unstable in the sense
+asserted there: the spins of all nearby trajectories return to $0$, although
+the weights are perturbed in arbitrary directions.  For every parity system
+the half-line $\{s=0,\ a=\alpha(1,\dots,1)\}$ is invariant as well (at $s=0$
+the four forces of each equation cancel, because $\av{c_l}_e=0$), and
+\cref{thm:A} shows that the spins of all trajectories that start near its
+point $\alpha=1$, with unit weights, return to $0$.
+\Cref{thm:main} gives a trajectory that stays for all time in the
+solution-free domain $(-1,0)^3$, and \cref{thm:C} one, with unit weights, that
+stays in the solution-free orthant $(+,-,+,-)$ from the time $t_4$ on,
+contrary to the conclusion of Section~E.1.
+The counting argument of Section~E is stated for clause densities $M/N>2$;
+\cref{cor:padding} below shows that the density is not the obstruction, and
+$\cT$ itself has density $4$.
+
+\emph{Ercsey-Ravasz and Toroczkai 2012} \cite{ERT12}.  Immediately after the
+equations of the solver, this article states that the system always finds
+solutions when they exist, from almost all initial conditions, the exception
+being a set of Lebesgue measure zero, for $s_i(0)\in[-1,1]$ and $a_m(0)>0$;
+it cites \cite{ERT11} for the proof.  \Cref{thm:main} and
+\cref{thm:unit}(b) contradict this statement as written, under either notion
+of success; \cref{thm:unit}(a) contradicts it only in the sense of
+convergence.  \Cref{thm:A} (convergence) and \cref{thm:C} (both notions)
+contradict it if ``almost all'' refers to the spins with the customary
+weights $a(0)=(1,\dots,1)$.
+
+\emph{Varga, Sumi, Toroczkai and Ercsey-Ravasz 2016} \cite{VSTE16}.  This
+article says that the system always finds solutions when they exist because
+the exponential drive extracts the dynamics from any local trap, with the
+exception of highly symmetric formulas at low clause density, for which it
+refers to the supplement of \cite{ERT11}.  It also points out that a
+solution can be read from the orthant of $s$, without waiting for
+convergence.  Our formula $F$ is within the stated exception; for $\cT$
+see the last item of the list in \cref{ss:contradict}.  We did not find in
+the supplement of \cite{ERT11} a statement that the centre attracts a set of
+positive measure, nor an exception for symmetric formulas other than the
+equal-block discussion of Section~E.
+
+\emph{Moln\'ar, Moln\'ar, Varga, Toroczkai and Ercsey-Ravasz 2018}
+\cite{MMVTE18}.  This article on a MaxSAT version of the solver recalls that
+for satisfiable formulas eventually all trajectories of \eqref{eq:ode}
+converge to a solution.  For MaxSAT instances, where the optimum has $V>0$, it
+observes that $s=0$ may become a stable attractor that traps the dynamics,
+and it adds to $V$ the term $b\,\alpha\,\bar a\sum_i\cos^2(\pi s_i/2)$, with
+$\bar a$ the mean weight, $\alpha=M/N$ and $b>0$ a constant, chosen such
+that the potential at the centre is not below that of the best corner.
+The trap at the centre is thus described there for unsatisfiable or MaxSAT
+instances only.  \Cref{thm:main} shows that it occurs for a satisfiable
+formula, where the potential at the centre is always larger than at a
+solution, and \cref{thm:A,thm:C} that it occurs with unit initial weights;
+see also \cref{rem:hat}.
+
+\emph{Pershin and Nguyen 2025} \cite{PN25}.  This article simulates the
+solver in SPICE with $a_m(0)=1$ and $s_i(0)$ uniform in $[-1,1]$.  Its
+baseline weight law is $\dot a_m=a_mK_m^2$; a footnote notes that
+\cite{ERT11} used $\dot a_m=a_mK_m$.  Section~3.2 reports as unexpected that
+on $3$-regular $3$-XORSAT instances with $10$ to $50$ variables, each parity
+equation being written as four clauses, all spins often approach zero while
+the weights grow exponentially, and Section~3.3.2 reports the same for the
+laws $\dot a_m=a_mK_m$, $\dot a_m=K_m$ and $\dot a_m=K_m^2$.  The authors
+conclude that this challenges the statement of \cite{MMVTE18} recalled above
+and that the centre has a large basin of attraction.  No proof or analysis is
+given.  Our formula $F$ is a single such parity equation.  \Cref{thm:A}
+covers their instances for the law $\dot a_m=a_mK_m$ at unit weights, but
+only for $|s_i(0)|\le1/(6\cdot10^6)$.  Our theorems concern the law
+$\dot a_m=a_mK_m$ only.
+
+\emph{Search for an existing proof.}  We searched the web (December 2026) for
+combinations of the terms continuous-time or analog SAT solver,
+Ercsey-Ravasz, Toroczkai, convergence to zero, trap, origin, centre,
+XORSAT, counterexample, rigorous, invariant set, and inspected the results
+that concern the system \eqref{eq:ode}.  Apart from the articles above we
+found no analysis of convergence to the centre for satisfiable formulas, and
+no proof.  Searches for the results of \cref{sec:A,sec:never} (terms as above
+with unit weights, parity, read-out) had the same outcome.  We cannot exclude
+that such an analysis exists.
+
+\subsection{Extensions and limits}
+
+\begin{corollary}[Arbitrary size and density]\label{cor:padding}
+Let $G$ be any CNF formula on variables disjoint from $x_1,x_2,x_3$, with
+$n$ variables and $m$ clauses, and let $F'=F\wedge G$.  For the system
+\eqref{eq:ode} of $F'$ and every initial condition in
+$U\times[-1,1]^n\times(0,\infty)^m$, the solution exists for all $t\ge0$ and
+the coordinates $(s_1,s_2,s_3)$ and the weights of the four clauses of $F$
+satisfy the conclusions of \cref{thm:main}.  In particular the trajectory
+does not converge to a model of $F'$ and its sign pattern is at no time a
+model of $F'$.
+\end{corollary}
+
+\begin{proof}
+The solution exists globally by \cref{lem:global}.  The clauses of $G$ do
+not contain $x_1,x_2,x_3$, so $\partial V/\partial s_i$ for $i\le3$ involves
+only the four clauses of $F$, and the weights of these clauses evolve by
+$\dot a_c=a_cK_c(s_1,s_2,s_3)$.  Hence $(s_1,s_2,s_3,(a_c)_{c\in\cC})$ solves
+the system of $F$, and \cref{thm:main} applies.
+\end{proof}
+
+The same holds with the sets and conclusions of \cref{thm:unit} in place of
+$U$ and \cref{thm:main}, and, with the same proof, for $\cT\wedge G$ ($G$ on
+variables disjoint from $x_1,\dots,x_4$) with the set and conclusions of
+\cref{thm:C}: for $s(0)\in\cU\times[-1,1]^n$, weights $1$ on the $16$ clauses
+of $\cT$ and any positive weights on those of $G$, the sign pattern is at no
+time a model of $\cT\wedge G$.  \Cref{cor:padding} produces satisfiable
+formulas (take $G$ satisfiable) of any clause density and without any global
+symmetry, but they are disconnected, which is a special structure as well.
+
+\begin{remark}[What is not proved]\label{rem:limits}
+(1) \emph{Other weight laws.}  Our proofs use $\dot a_m=a_mK_m$.  For
+$\dot a_m=a_mK_m^2$, $\dot a_m=K_m$ and $\dot a_m=K_m^2$, simulated in
+\cite{PN25}, the time change and the conserved quantities are different and
+we have not carried out the analysis.
+
+(2) \emph{Larger XORSAT instances.}  \Cref{thm:A} proves convergence to the
+centre for every parity system at unit weights, but only for
+$|s_i(0)|\le1/(2\cdot10^6\Delta)$, and \cref{thm:C} proves the never-read
+property for the single formula $\cT$, from the minute set $\cU$.  For the
+instance~(i) of \cref{ss:numerics} nothing about the read-out is proved (and
+with exact detection of sign changes we observed no read-out failure for it);
+for the instance~(ii) we prove the never-read property on finite time
+intervals only (\cref{cor:ii}, \cref{conj:ii}).  Pairwise covering is used in
+Step~1 of the proof of \cref{prop:late}; for (ii) the slow matrix has negative
+entries of order $\eps^4$ at the pairs that share no equation
+(\cref{ss:ii}).  Besides $\cT$, the seven lines of the Fano plane form a
+$3$-regular pairwise covering system; we have not checked (T1)--(T3) for it.
+
+(3) \emph{Minimality.}  We do not claim that four is the least number of
+clauses of a satisfiable $3$-CNF with an open trap.
+
+(4) \emph{Sharpness and explicitness.}  The sets in \cref{thm:main,thm:unit,thm:A}
+and all constants are far from optimal.  For instance the radius $\rho=10^{-6}$ of
+\cref{thm:unit} compares with a numerically observed basin of the centre of
+about $40\%$ of the cube (\cref{ss:numerics}).  In \cref{thm:C} the value of
+$\eps_0$ is not explicit at all (\cref{rem:sizes}), and the certified
+constants of (T1)--(T3) are not sharp.
+
+(5) \emph{Perturbed weights.}  \Cref{thm:A,thm:C} assume $a_m(0)=1$ exactly.
+For \cref{thm:A} we expect that weights within $O(\eps)$ of $1$ can be
+treated by the same bootstrap, as \cref{thm:unit}(a) does for one equation, but
+we have not done it.  For \cref{thm:C} the assumption is essential to the proof: the proof
+uses that the asymmetries $\alpha_{e,i}$ vanish at $t=0$ and are then created
+at order $\eps^2$ by the dynamics; an initial imbalance of the weights much
+larger than $\eps^2$ changes the couplings $N_{ij}$ and can destroy (T3).
+\Cref{thm:tubes} gives explicit sets with non-empty interior in the phase space
+$[-1,1]^4\times(0,\infty)^{16}$ on which the model is never read, with weights
+within $10^{-6}$ of $1$; for larger perturbations of the weights, and for the
+sequence of orthants of \cref{thm:C}, the question is open.
+
+\end{remark}
+
+\begin{remark}[The cosine term of the MaxSAT solver]\label{rem:hat}
+With the additional term of \cite{MMVTE18}, the spin equation becomes
+$\dot s_i=-\partial_{s_i}\sum_ca_cK_c^2+\frac\pi2\,b\,\alpha\,\bar a\,\sin(\pi s_i)$,
+and for $F$ we have $\alpha=\frac43$ and $\bar a=A(a)$.  In the time $x$ this
+adds $4\pi\,b\,\alpha\,B\sin(\pi s_i)=4\pi^2b\,\alpha\,B\,s_i+O(|s|^3)$ to
+\eqref{eq:sprime}, so the linear part $s_i'=-H_i-Bs_i$ of \eqref{eq:sprime} at
+the centre becomes $s_i'=-H_i-(1-4\pi^2b\alpha)Bs_i$.  For
+$b>1/(4\pi^2\alpha)=3/(16\pi^2)\approx0.019$ the coefficient of $s_i$ is
+positive, so the linearised spin equation is no longer contracting and the
+mechanism of this paper is absent.  We have not analysed the modified system
+beyond this computation, and we do not claim that it converges to a solution.  At $b=0$,
+however, $V(0,a)=\frac1{16}A(a)>0=V(s^*,a)$ for every model $s^*$, and the
+centre still attracts an open set: comparing the potential at the centre with
+the potential at the best corner does not by itself decide whether the centre
+traps trajectories.
+\end{remark}
+
+\begin{remark}[Analog computation]
+In the theory of computation with polynomial differential equations of
+Bournez, Gra\c{c}a and Pouly \cite{BGP17}, the cost of a computation is the
+length of the trajectory of the whole state, not the elapsed time.  For the
+trajectories of \cref{thm:main} this length grows like a constant times
+$e^{t/8}$, because of the weights.  We mention this only for context; we do not relate
+the solver to that model.
+\end{remark}
+
+\subsection{Numerical observations}\label{ss:numerics}
+\emph{Nothing in this subsection is proved.}  We used two integrators for the
+original system \eqref{eq:ode}, in double precision, from random initial
+conditions drawn with fixed seeds.
+(a) The classical fourth-order Runge--Kutta scheme in the time $t$, with step
+$\min(0.02,\,0.2/\max_ma_m)$, the read-out being evaluated at $t=0$ and at the
+end of every step (script \texttt{tests/numerics\_readout.py}; output in
+\texttt{tests/numerics\_readout\_output.txt}).
+(b) The method DOP853 of SciPy in the time $x=e^{t/8}$, for $s$ and $b=a/x$,
+with relative tolerance $10^{-12}$ and the solver's event location for every
+zero of every spin, so that the sign pattern is known on every interval
+between two sign changes, however short (in the folder \texttt{tests/}, the
+scripts \texttt{numerics\_readout\_events.py},
+\texttt{numerics\_readout\_events\_uniform.py}, \texttt{numerics\_tetra.py}
+and \texttt{numerics\_never\_read.py}, based on \texttt{xorlib.py}).
+Method (a) misses orthants that are visited for less than one step, and with
+small initial spins such short visits are the rule: to first order each spin
+is $s_i(0)\varphi_{r_i}(x)$, as in the proof of \cref{prop:expansion}, so the
+spins that lie in the same number of equations reverse within a time of
+order $|s(0)|$ of each other.  The read-out counts below are therefore taken
+from method (b) whenever it was run.
+A trajectory is called \emph{centre-bound} if all $|s_i(T)|<10^{-2}$ at the
+horizon $T$ and \emph{model-bound} if the sign pattern of $s(T)$ is a model and
+all $|s_i(T)|>0.9$; every trajectory we computed is one or the other.  The
+horizon is finite, and by \cref{ss:mechanism} much longer runs are not
+reliable in double precision; in particular we cannot exclude that some
+centre-bound trajectories of the instances with several equations leave the
+centre later.
+
+\emph{(N1) The formula $F$, weights exactly $1$, $s(0)$ uniform in
+$[-1,1]^3$.}  Method (a), $T=60$, $1000$ samples: $413$ trajectories are
+centre-bound and $587$ model-bound; for $494$ samples the initial sign
+pattern is already a model; all $413$ centre-bound trajectories have a model
+as sign pattern at some step.  Method (b), $T=47.9$, $200$ samples: $73$
+centre-bound, $127$ model-bound, and every trajectory reads a model at some
+time.  So we observe a large basin of the centre, in agreement with
+\cite{PN25}, and no read-out failure.
+
+\emph{(N2) The formula $F$, weights near $1$ with a small imbalance.}  We took
+$s_i(0)=-\sigma(1+0.2\,\xi_i)$ and
+$a(0)=(1-3h,1+h,1+h,1+h)+0.1\,h\,\xi'$, the first weight being that of
+$x_1\vee x_2\vee x_3$, with $\xi_i,\xi'_c$ independent and uniform in
+$[-1,1]$, $T=60$, $200$ samples for each pair $(\sigma,h)$, method (a).  For
+$(\sigma,h)=(0.001,0.002)$, $(0.01,0.02)$, $(0.05,0.1)$ and $(0.1,0.2)$, all
+$200$ trajectories are centre-bound with all spins negative at the end of
+every step.  For $(\sigma,h)=(0.01,0.005)$ all $200$ are
+centre-bound and all read a model at some step.  This is what the conserved
+quantities predict (the sign of $d_i=s_i-\eta_i\approx-\sigma+h$ decides),
+and it indicates that the conclusion of \cref{thm:main} and
+\cref{thm:unit}(b) holds at weight $1$ with an imbalance below one percent,
+far outside the sets for which we prove it.
+
+\emph{(N3) Connected instances with several equations, weights exactly $1$.}
+We took (i) the two equations
+$x_1\oplus x_2\oplus x_3=1$, $x_3\oplus x_4\oplus x_5=1$ ($5$ variables, $8$
+clauses, $8$ models) and (ii) the six equations with value $1$ on the triples
+$\{1,2,3\}$, $\{4,5,6\}$, $\{1,2,4\}$, $\{3,5,6\}$, $\{1,3,5\}$, $\{2,4,6\}$
+($6$ variables, each in three equations, $24$ clauses, $4$ models).  The table
+gives the number of centre-bound trajectories and the number of trajectories
+whose sign pattern is never a model (all of them centre-bound), for $n$
+samples with $s(0)$ uniform in $[-\eps,\eps]^N$ or in the cube; the horizon
+is $T=48$ for (a) and $T=47.9$ for (b).
+\begin{center}
+\begin{tabular}{lcccc}
+ & $|s_i(0)|<10^{-3}$, (a) & $|s_i(0)|<10^{-3}$, (b) & uniform, (a) & uniform, (b)\\
+ & $n=200$ & $n=100$ & $n=200$ & $n=200$\\\hline
+ $F$ & $200$ / $0$ & $100$ / $0$ & $92$ / $0$ & $73$ / $0$\\
+ (i) & $200$ / $81$ & $100$ / $0$ & $86$ / $0$ & $78$ / $0$\\
+ (ii) & $200$ / $156$ & $100$ / $37$ & $136$ / $36$ & $154$ / $47$
+\end{tabular}
+\end{center}
+With method (b), the counts for $|s_i(0)|<10^{-2}$ and $<10^{-1}$ are the same
+as for $10^{-3}$, except $36$ instead of $37$ for (ii) at $10^{-1}$.
+For small $s(0)$ the initial orthant or its antipode is a model with
+probability $1$, $\frac12$ and $\frac18$ for $F$, (i) and (ii); in the samples
+of method (b) neither was a model in $0$, $49$ and $88$ cases, and in $0$,
+$49$ and $51$ of these a model was nevertheless read at some time, while the
+spins reversed.  The large counts $81$ and $156$ of method (a) are therefore
+mostly an artefact of reading the sign pattern only at the end of each step.
+With exact detection of the sign changes we observe no read-out failure for
+$F$ and (i), and failures for (ii) in about a third of the small initial
+spins and about a quarter of the uniform ones.  The formula $F$ is the
+degenerate case in which models and their antipodes cover all orthants.
+
+\emph{(N4) The tetrahedron and the instance (ii) near the certified
+directions.}  For $\cT$, method (b) up to $x=2000$ ($t=60.8$), $\eps\in\{0.1,
+0.03,0.01\}$ and three directions $\sigma$ each ($\sigma^*$ and two random points
+of $\Sigma$): the sign pattern runs through exactly the five orthants of
+\cref{thm:C} and no model is met, although these values of $\eps$ are far
+outside the set $\cU$; at $x=2000$ the couplings satisfy
+$0.36\le\min_{i\ne j}p_ip_jN_{ij}/\eps^2\le0.43$, against the value
+$2I_3\min_{i\ne j}N'_{ij}(\sigma^*)=\frac83I_3\approx0.39$ suggested by
+\cref{prop:expansion} (\texttt{tests/numerics\_tetra.py}).  For (ii), method
+(b) up to $x=1000$, $\eps\in\{0.1,0.03,0.01,0.003\}$ and four directions each
+in $\Sigma_{ii}$, followed by the limiting slow flow
+$\dd D/\dd\tau=\frac12N(R+N)^{-1}D$ with the matrices frozen at $x=1000$: the
+sign sequence is the one predicted by \cref{cor:ii}, no model is met, and the
+slow flow keeps the orthant $-p$ (\texttt{tests/numerics\_never\_read.py}).
+(At $\eps=0.003$ the couplings computed by this script, which include the
+symmetric part $H_k/r$ of order $\eps/x$, are not all positive at $x=1000$.)
+The flip-time law of \cref{prop:transit} was compared with the original
+system for (ii): the error decreases by a factor of about $100$ from
+$\eps=10^{-2}$ to $\eps=10^{-3}$, as the $O(\eps^2)$ term predicts
+(\texttt{tests/test\_transit\_law.py}).
+
+\emph{Open problems.}  \Cref{thm:C} gives, for one connected satisfiable
+formula and weights exactly $1$, an open set of initial spins from which the
+sign pattern of $s(t)$ is never a model, but this set is minute
+($|s_i|<1.7\cdot10^{-7}$, measure below $7.8\cdot10^{-28}$) and not explicit.
+\Cref{thm:threshold} gives such a set, open in the full phase space, for a
+connected formula with five variables and every common threshold, but again
+of non-explicit size.  Open are: the same for the instance (ii), for all times (\cref{conj:ii});
+an explicit set of initial spins of non-negligible size, for instance one
+containing spins of size $10^{-3}$ as in (N3); a version that is open in the
+phase space, that is, robust under perturbations of the unit weights
+(\cref{rem:limits}(5)); the other weight laws of \cite{PN25}; and whether
+the centre-bound trajectories of (N3) with uniform $s(0)$ eventually leave
+the centre.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ax71}
+J.~Ax,
+\emph{On Schanuel's conjectures},
+Ann. of Math. (2) \textbf{93} (1971), 252--268.
+\href{https://doi.org/10.2307/1970774}{doi:10.2307/1970774}.
+
+
+\bibitem{BGP17}
+O.~Bournez, D.~S.~Gra\c{c}a and A.~Pouly,
+\emph{Polynomial time corresponds to solutions of polynomial ordinary differential equations of polynomial length},
+J.~ACM \textbf{64} (2017), no.~6, 76~pp.
+\href{https://doi.org/10.1145/3127496}{doi:10.1145/3127496}.
+
+\bibitem{ERT11}
+M.~Ercsey-Ravasz and Z.~Toroczkai,
+\emph{Optimization hardness as transient chaos in an analog approach to constraint satisfaction},
+Nature Physics \textbf{7} (2011), 966--970.
+\href{https://doi.org/10.1038/NPHYS2105}{doi:10.1038/NPHYS2105}.
+Version with Supplementary Information: \href{https://arxiv.org/abs/1208.0526}{arXiv:1208.0526}.
+
+\bibitem{ERT12}
+M.~Ercsey-Ravasz and Z.~Toroczkai,
+\emph{The chaos within Sudoku},
+Scientific Reports \textbf{2} (2012), 725.
+\href{https://doi.org/10.1038/srep00725}{doi:10.1038/srep00725};
+\href{https://arxiv.org/abs/1208.0370}{arXiv:1208.0370}.
+
+\bibitem{FGMMP15}
+L.~Fribourg, E.~Goubault, S.~Mohamed, M.~Mrozek and S.~Putot,
+\emph{A topological method for finding invariant sets of continuous systems},
+in: Reachability Problems (RP 2015), Lecture Notes in Computer Science,
+Springer, 2015, pp.~63--75.
+\href{https://doi.org/10.1007/978-3-319-24537-9_7}{doi:10.1007/978-3-319-24537-9\_7}.
+
+\bibitem{FGMMP21}
+L.~Fribourg, E.~Goubault, S.~Mohamed, M.~Mrozek and S.~Putot,
+\emph{A topological method for finding invariant sets of continuous systems},
+Inform. and Comput. \textbf{277} (2021), 104581.
+\href{https://doi.org/10.1016/j.ic.2020.104581}{doi:10.1016/j.ic.2020.104581}.
+
+\bibitem{MMVTE18}
+B.~Moln\'ar, F.~Moln\'ar, M.~Varga, Z.~Toroczkai and M.~Ercsey-Ravasz,
+\emph{A continuous-time MaxSAT solver with high analog performance},
+Nature Communications \textbf{9} (2018), 4864.
+\href{https://doi.org/10.1038/s41467-018-07327-2}{doi:10.1038/s41467-018-07327-2}.
+Preprint (under a different title): \href{https://arxiv.org/abs/1801.06620}{arXiv:1801.06620}.
+
+\bibitem{MohF} S.~Mohamed, \emph{Kinetic realizations of polynomial vector fields on polytopes: a three-level classification, and its cost in degree}, manuscript, 2026.
+
+\bibitem{MSW26}
+M.~Mrozek, R.~Srzednicki and T.~Wanner,
+\emph{On detecting periodic orbits and Lorenz-like chaotic dynamics},
+preprint, 2026. \href{https://arxiv.org/abs/2612.02185}{arXiv:2612.02185}.
+
+\bibitem{NMP18}
+S.~G.~Nagarajan, S.~Mohamed and G.~Piliouras,
+\emph{Three body problems in evolutionary game dynamics: convergence, periodicity and limit cycles},
+in: Proceedings of the 17th International Conference on Autonomous Agents and
+MultiAgent Systems (AAMAS 2018), Stockholm, 2018, pp.~685--693.
+\href{https://doi.org/10.65109/gxgy4690}{doi:10.65109/gxgy4690}.
+
+\bibitem{PN25}
+Y.~V.~Pershin and D.~C.~Nguyen,
+\emph{Accurate modeling of continuous-time SAT solvers in SPICE},
+Radioengineering \textbf{34} (2025), no.~3, 526--540.
+\href{https://doi.org/10.13164/re.2025.0526}{doi:10.13164/re.2025.0526};
+\href{https://arxiv.org/abs/2412.14690}{arXiv:2412.14690}.
+
+\bibitem{Teschl}
+G.~Teschl,
+\emph{Ordinary Differential Equations and Dynamical Systems},
+Graduate Studies in Mathematics \textbf{140}, American Mathematical Society,
+Providence, RI, 2012; author's version at
+\url{https://www.mat.univie.ac.at/~gerald/ftp/book-ode/}.
+
+\bibitem{VSTE16}
+M.~Varga, R.~Sumi, Z.~Toroczkai and M.~Ercsey-Ravasz,
+\emph{Order-to-chaos transition in the hardness of random Boolean satisfiability problems},
+Phys.\ Rev.\ E \textbf{93} (2016), 052211.
+\href{https://doi.org/10.1103/PhysRevE.93.052211}{doi:10.1103/PhysRevE.93.052211};
+\href{https://arxiv.org/abs/1602.05152}{arXiv:1602.05152}.
+
+\end{thebibliography}
+
+\end{document}

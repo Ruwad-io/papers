@@ -1,0 +1,8 @@
+[1] sigma=1: ft residual 0, rho residual 0
+[1] sigma=-1: ft residual 0, rho residual 0
+[2] t=0.5 x=1.064: max |field - finite difference| / max|fd| = 6.71e-08
+[2] t=3.0 x=1.455: max |field - finite difference| / max|fd| = 2.89e-08
+[2] t=6.0 x=2.117: max |field - finite difference| / max|fd| = 1.91e-08
+[2] t=12.0 x=4.482: max |field - finite difference| / max|fd| = 1.38e-08
+[2] t=20.0 x=12.182: max |field - finite difference| / max|fd| = 2.43e-09
+ALL OK

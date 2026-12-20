@@ -1,0 +1,7 @@
+fraction reading before t=8 (x=2.72): 0.004166666666666667
+candidate [-0.1101  0.6802 -0.3185  0.8147] margin 0.05305 t 2.815
+candidate [-0.1209  0.6767 -0.3466  0.8807] margin 0.04631 t 2.91
+candidate [-0.1847  0.6986 -0.304   0.789 ] margin 0.03167 t 3.11
+candidate [-0.1056  0.6611 -0.3891  0.8347] margin 0.0217 t 3.065
+candidate [-0.1039  0.5989 -0.3424  0.8011] margin 0.02093 t 3.065
+refined point array([-0.1,  0.7, -0.3,  0.9]) margin 0.0968516859585298

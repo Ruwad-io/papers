@@ -1,0 +1,16 @@
+6 boxes, X1=2.0, X0=100.0
+x=2.02 alive 6/6 (0s)
+x=5.46 alive 4/6 (5s)
+x=14.78 alive 4/6 (8s)
+x=33.92 alive 4/6 (10s)
+x=53.92 alive 4/6 (13s)
+x=73.92 alive 4/6 (16s)
+x=93.92 alive 4/6 (18s)
+funnels done: 4/6 alive, 3 with no-read test passed, 632 steps, 19s
+CERTIFIED boxes: 0/6
+  box 0: funnel True noread True why Hilbert radius diverges
+  box 1: funnel True noread True why Hilbert radius diverges
+  box 2: funnel True noread True why Hilbert radius diverges
+  box 3: funnel True noread False why None
+  box 4: funnel False noread False why None
+  box 5: funnel False noread False why None

@@ -1,0 +1,56 @@
+[A] vector field in (v,q,d,B), derived from the original equations
+  [PASS] the substitution s=-vq, a_c=x(B - v sum c_i(d_i+v q_i)) inverts (q,d,B)
+  [PASS] the field is polynomial in (v,q,d,B)
+  [PASS] d_i' is divisible by v^2 and B' by v^3
+  [PASS] formulas (2.4)-(2.9) of the paper (Lemma 2.3) agree with the derived field
+[B] the numerical inequalities of the hand proofs of Section 3
+  [PASS] d_min = 5 eps/4 - Delta = 5 eps/64 > 0
+  [PASS] H_i <= v (d_max + 2 eps) <= 5 eps v
+  [PASS] b_c >= B_min - 3*5*eps > 0
+  [PASS] 3.48 < B_min and B_max < 4.52
+  [PASS] lower constant 41.9156 <= 42
+  [PASS] upper constant 73.4231 <= 74
+  [PASS] B' constants 0.5648, 30.9375 <= 32
+  [PASS] Prop 3.3(c),(d): Delta/eps^2 = 75 exceeds 74, 42 and 32 (margins 1, 33, 43)
+  [PASS] face q_i = 0 :  5eps/4 - 75 eps^2 = 5 eps/64 > 0
+  [PASS] face q_i = 2eps :  2eps(2-B_min) + 7eps/4 + 75eps^2 = -0.04150 eps < -eps/25
+  [PASS] Thm 1.1(ii): (1 - 1/32)^3 > 8/9
+  [PASS] Prop 3.5: lambda = d_inf/B_inf <= (187/64) eps / 3.48 < eps
+  [PASS] Prop 3.5: 74 eps^2 + 16 eps^3 + 2 eps + 74 eps^2 <= 5 eps
+  [PASS] Prop 3.5: 2 + 10 + 10/e < 16 (using e > 2.718), and 16 eps = 1/4
+[C] independent certificate of the 14 faces (exact subdivision)
+  [PASS] q1 = 0     : q' > 0   margin >=    0.445 eps^2  (136 boxes)
+  [PASS] q1 = 2eps  : -q' > 0   margin >=   40.251 eps^2  (16 boxes)
+  [PASS] d1 upper   : Delta - d'/v^2 > 0   margin >=   14.653 eps^2  (8 boxes)
+  [PASS] d1 lower   : Delta + d'/v^2 > 0   margin >=   54.008 eps^2  (8 boxes)
+  [PASS] q2 = 0     : q' > 0   margin >=    0.445 eps^2  (136 boxes)
+  [PASS] q2 = 2eps  : -q' > 0   margin >=   40.251 eps^2  (16 boxes)
+  [PASS] d2 upper   : Delta - d'/v^2 > 0   margin >=   14.653 eps^2  (8 boxes)
+  [PASS] d2 lower   : Delta + d'/v^2 > 0   margin >=   54.008 eps^2  (8 boxes)
+  [PASS] q3 = 0     : q' > 0   margin >=    0.445 eps^2  (136 boxes)
+  [PASS] q3 = 2eps  : -q' > 0   margin >=   40.251 eps^2  (16 boxes)
+  [PASS] d3 upper   : Delta - d'/v^2 > 0   margin >=   14.653 eps^2  (8 boxes)
+  [PASS] d3 lower   : Delta + d'/v^2 > 0   margin >=   54.008 eps^2  (8 boxes)
+  [PASS] B  upper   : Delta - B'/v^2 > 0   margin >=   67.184 eps^2  (8 boxes)
+  [PASS] B  lower   : Delta + B'/v^2 > 0   margin >=   44.548 eps^2  (8 boxes)
+[D] the open set U in the original coordinates (s, a)
+  [PASS] |det L| = 1/16, so vol(U) = 16 * eps^6 = 2^-32
+  [PASS] centre point s=-1/64, a=(497,517,517,517)/128 has (q,d,B)=(1/64,3/128,4)
+  [PASS] all 128 corners of the box of radius 1/1024 lie in the closed slice
+  [PASS] on U: a_c >= 7/2 - 3 (7/4 + 2) eps = 3.3242 > 3
+[E] arithmetic of the unit-weight theorem (Theorem 1.2, Section 4)
+  [PASS] Lemma 4.1 brackets 4.0608, 4.0200, 2.0407, 3.0200 <= 4.07, 4.03, 2.05, 3.03
+  [PASS] 3 (1 + u) <= 3.03 at u = 1/100
+  [PASS] c_f = 86920 = 86920, c_g = 55520 = 55520, c_B = 31621.10 < 31622
+  [PASS] u = M rho <= 1/100
+  [PASS] drift of d: c_g rho^2 < rho/16, and 3rho/2 + rho/16 < 2 rho
+  [PASS] drift of B: 31622 rho^2 / 2 = 15811 rho^2 < 2e-8, and rho/2 + 2e-8 < 1/10
+  [PASS] face Q_i = 100 rho: (2/3 - 9/10) 100 rho + 9 (2 rho + c_f rho^2) = -4.5511 rho < 0
+  [PASS] initial data: |Q_i(1)| = 9 |s_i(0)| < 9 rho < 100 rho
+  [PASS] asymptotics: B - 2v >= 9/10 - 1/2 > 0 for x >= 4
+  [PASS] Thm 1.2(a): a_c >= x (9/10 - 3 * 102 rho) > 0.89 x
+  [PASS] Thm 1.2(b): d_i >= rho/4 - rho/16 = 3 rho/16 and 3 rho/16 - c_f rho^2 = 0.1006 rho > 0
+  [PASS] Thm 1.2(b): measure 16 * (5/4)^3 = 125/4 (times rho^7); |a_c - 1| < 1/2 + 3 * 5/2 = 8 (times rho)
+  [PASS] Thm 1.2(b): the point s=-rho/4, a=(1-3rho,1+rho,1+rho,1+rho) has q=rho/4, d=3rho/4, B=1
+
+ALL CHECKS PASSED

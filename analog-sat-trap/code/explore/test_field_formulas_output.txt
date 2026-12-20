@@ -1,0 +1,11 @@
+sigma=1: residuals 0, 0, 0
+  majorant of |ftilde| (sigma=1): u**2*(Bm*u**3 + 2*Bm*u + 4*Bm + 5*eta*u**2 + 8*eta*u + 6*eta)
+  majorant of |rho| (sigma=1): u**2*(Bm*u**3 + 2*Bm*u + 3*Bm + 5*eta*u**2 + 7*eta*u + 4*eta)
+  majorant of |g| (sigma=1): u*(Bm*u + eta*u**2 + 2*eta*u + 2*eta)
+  majorant of |beta| (sigma=1): u*(Bm*u**2 + 3*eta*u + 3*eta)
+sigma=-1: residuals 0, 0, 0
+  majorant of |ftilde| (sigma=-1): u**2*(Bm*u**3 + 2*Bm*u + 4*Bm + 5*eta*u**2 + 8*eta*u + 6*eta)
+  majorant of |rho| (sigma=-1): u**2*(Bm*u**3 + 2*Bm*u + 3*Bm + 5*eta*u**2 + 7*eta*u + 4*eta)
+  majorant of |g| (sigma=-1): u*(Bm*u + eta*u**2 + 2*eta*u + 2*eta)
+  majorant of |beta| (sigma=-1): u*(Bm*u**2 + 3*eta*u + 3*eta)
+ALL FORMULAS VERIFIED

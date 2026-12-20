@@ -1,0 +1,17 @@
+eps=0.05 x=   5.0 ratios(actual/bound) Phi=0.014 Psi=0.077 alpha=0.149 B=0.757 Gamma=0.907  E2 residual=0.0e+00 E3 residual=0.0e+00
+eps=0.05 x=  10.0 ratios(actual/bound) Phi=0.006 Psi=0.071 alpha=0.159 B=0.755 Gamma=0.900  E2 residual=0.0e+00 E3 residual=0.0e+00
+eps=0.05 x=  30.0 ratios(actual/bound) Phi=0.002 Psi=0.067 alpha=0.162 B=0.745 Gamma=0.861  E2 residual=6.8e-21 E3 residual=0.0e+00
+eps=0.05 x= 100.0 ratios(actual/bound) Phi=0.000 Psi=0.066 alpha=0.150 B=0.683 Gamma=0.726  E2 residual=1.4e-20 E3 residual=0.0e+00
+eps=0.05 x= 300.0 ratios(actual/bound) Phi=0.000 Psi=0.066 alpha=0.136 B=0.625 Gamma=0.444  E2 residual=1.4e-20 E3 residual=0.0e+00
+eps=0.1 x=   5.0 ratios(actual/bound) Phi=0.014 Psi=0.073 alpha=0.151 B=0.713 Gamma=0.798  E2 residual=1.1e-19 E3 residual=0.0e+00
+eps=0.1 x=  10.0 ratios(actual/bound) Phi=0.006 Psi=0.068 alpha=0.160 B=0.715 Gamma=0.771  E2 residual=5.4e-20 E3 residual=0.0e+00
+eps=0.1 x=  30.0 ratios(actual/bound) Phi=0.001 Psi=0.065 alpha=0.162 B=0.709 Gamma=0.646  E2 residual=1.1e-19 E3 residual=0.0e+00
+eps=0.1 x= 100.0 ratios(actual/bound) Phi=0.000 Psi=0.064 alpha=0.145 B=0.632 Gamma=0.339  E2 residual=1.1e-19 E3 residual=0.0e+00
+eps=0.1 x= 300.0 ratios(actual/bound) Phi=0.001 Psi=0.064 alpha=0.130 B=0.567 Gamma=0.352  E2 residual=1.1e-19 E3 residual=0.0e+00
+eps=0.3 x=   5.0 ratios(actual/bound) Phi=0.010 Psi=0.057 alpha=0.166 B=0.613 Gamma=0.441  E2 residual=3.5e-18 E3 residual=0.0e+00
+eps=0.3 x=  10.0 ratios(actual/bound) Phi=0.006 Psi=0.054 alpha=0.178 B=0.638 Gamma=0.391  E2 residual=1.7e-18 E3 residual=0.0e+00
+eps=0.3 x=  30.0 ratios(actual/bound) Phi=0.006 Psi=0.054 alpha=0.157 B=0.544 Gamma=0.223  E2 residual=1.7e-18 E3 residual=0.0e+00
+eps=0.3 x= 100.0 ratios(actual/bound) Phi=0.006 Psi=0.053 alpha=0.129 B=0.485 Gamma=0.485  E2 residual=1.7e-18 E3 residual=0.0e+00
+eps=0.3 x= 300.0 ratios(actual/bound) Phi=0.006 Psi=0.053 alpha=0.121 B=0.508 Gamma=0.592  E2 residual=1.7e-18 E3 residual=0.0e+00
+worst ratios: {'Phi': np.float64(0.014), 'Psi': np.float64(0.077), 'alpha': np.float64(0.178), 'B': np.float64(0.757), 'Gamma': np.float64(0.907)}
+ALL BOUNDS AND IDENTITIES CONSISTENT

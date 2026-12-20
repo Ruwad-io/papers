@@ -1,0 +1,29 @@
+PASS [A] random 2-CNF (N=4, M=6): gradient and Hessian of V_1 at the centre
+PASS [A] random 3-CNF (N=5, M=9): gradient and Hessian of V_1 at the centre
+PASS [A] random 3-CNF (N=6, M=14): gradient and Hessian of V_1 at the centre
+PASS [A] random 4-CNF (N=6, M=8): gradient and Hessian of V_1 at the centre
+PASS [A] 3-XORSAT system in CNF: C^T 1 = 0, 2 C^T C - Lambda = Lambda, Hessian = 2 kappa^2 Lambda
+PASS [A] 4-XORSAT system in CNF: C^T 1 = 0, 2 C^T C - Lambda = Lambda, Hessian = 2 kappa^2 Lambda
+PASS [A] x xor y = 1 (k = 2): C^T 1 = 0 but L has the eigenvalue -2
+PASS [A] NAE(x,y,z) as two 3-clauses: C^T 1 = 0 but L has the eigenvalue -2
+PASS [B] sigma = +1: <b>=B, <b c_l>=h_l
+PASS [B] sigma = +1: <b (c_i - s_i) P^2> = h_i - B s_i + f
+PASS [B] sigma = +1: <b c_i (8K - 1)> = -B s_i + g
+PASS [B] sigma = +1: <b (8K - 1)> = formula for x B'
+PASS [C] sigma = +1: sampled ratios |f|,|g|,|f-g|,|xB'|,|f-g+sigma(..)| to their bounds = 0.978, 0.999, 0.971, 0.997, 0.943 (all <= 1)
+PASS [B] sigma = -1: <b>=B, <b c_l>=h_l
+PASS [B] sigma = -1: <b (c_i - s_i) P^2> = h_i - B s_i + f
+PASS [B] sigma = -1: <b c_i (8K - 1)> = -B s_i + g
+PASS [B] sigma = -1: <b (8K - 1)> = formula for x B'
+PASS [C] sigma = -1: sampled ratios |f|,|g|,|f-g|,|xB'|,|f-g+sigma(..)| to their bounds = 0.977, 0.998, 0.968, 0.997, 0.943 (all <= 1)
+PASS [C] majorant of |f|: u eta [4(1+u^2) + 2u + u^3 + 4u(1+u^2) + 4u^2] + u^2 Bmax [4 + 2u + u^3] <= 4.1 u eta + 4.5 u^2
+PASS [C] majorant of |g|: u eta [2 + 2u + u^2] + Bmax u^2 <= 2.01 u eta + 1.1 u^2
+PASS [C] majorant of |f-g|: u eta [2(1+2u^2) + 2u + u^3 + 2u(1+2u^2) + 3u^2] + u^2 Bmax [3 + 2u + u^3] <= 2.1 u eta + 3.4 u^2
+PASS [C] majorant of |f-g+sigma(s_j h_k+s_k h_j)|: eta [(2u^2+u^4) + 4u^3 + 2u^2(1+2u^2) + 3u^3] + u^2 Bmax[3+2u+u^3] <= 3.5 u^2 (eta <= u... uses eta <= 1/1000)
+PASS [C] majorant of x|B'|: u eta [3 + 3u] + Bmax u^3 <= 3.01 u eta + 1.1 u^3
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 1
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 2
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 3
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 7
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 50
+ALL PASS

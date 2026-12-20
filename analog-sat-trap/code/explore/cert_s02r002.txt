@@ -1,0 +1,45 @@
+  x=1.4835 n=50 h=0.0020 width s=1.51e-03 D=5.61e-03 alpha=6.03e-04 good=1/1
+  x=1.5835 n=100 h=0.0020 width s=9.99e-04 D=5.67e-03 alpha=6.21e-04 good=1/1
+  x=1.6835 n=150 h=0.0020 width s=6.19e-04 D=5.70e-03 alpha=6.27e-04 good=1/1
+  x=1.7835 n=200 h=0.0020 width s=6.59e-04 D=5.72e-03 alpha=6.27e-04 good=1/1
+  x=2.1711 n=250 h=0.0215 width s=9.37e-04 D=5.83e-03 alpha=6.09e-04 good=1/1
+  x=4.2216 n=300 h=0.0828 width s=6.05e-04 D=6.30e-03 alpha=5.63e-04 good=1/1
+  x=11.3629 n=350 h=0.2228 width s=2.97e-04 D=6.88e-03 alpha=5.49e-04 good=1/1
+push2/tests/ia.py:109: RuntimeWarning: overflow encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: overflow encountered in multiply
+  p2 = self.lo * o.hi
+push2/tests/ia.py:111: RuntimeWarning: overflow encountered in multiply
+  p3 = self.hi * o.lo
+push2/tests/ia.py:112: RuntimeWarning: overflow encountered in multiply
+  p4 = self.hi * o.hi
+push2/tests/ia.py:109: RuntimeWarning: invalid value encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: invalid value encountered in multiply
+  p2 = self.lo * o.hi
+{
+ "c": [
+  -0.2,
+  0.2,
+  -0.3,
+  0.3
+ ],
+ "rad": 0.002,
+ "n": 1,
+ "da": 0.0,
+ "X0": 20.0,
+ "boxes": 1,
+ "certified": 0,
+ "steps": 397,
+ "seconds": 303.2,
+ "volume_s": 0.0,
+ "cube_fraction": 0.0,
+ "max_width": {
+  "s": 0.00016188035060920106,
+  "D": 0.008637624249726805,
+  "alpha": 0.000555497162109387,
+  "B": 0.00012048824595378704
+ }
+}
+{'centre': [-0.2, 0.2, -0.3, 0.3], 'transit_ok': False, 'late_ok': False, 'why': 'growth exponent', 'sign_margin': None, 'dhat': None, 'kappa': None, 'cmin': None, 'IE': None, 'numax': None}
+FAIL {'centre': [-0.2, 0.2, -0.3, 0.3], 'transit_ok': False, 'late_ok': False, 'why': 'growth exponent', 'sign_margin': None, 'dhat': None, 'kappa': None, 'cmin': None, 'IE': None, 'numax': None}

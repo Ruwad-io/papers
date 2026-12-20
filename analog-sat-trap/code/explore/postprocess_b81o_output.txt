@@ -1,0 +1,9 @@
+late-phase re-check: ALL 81 boxes pass; min sign margin 0.0580
+C_* = 0.0654311  lambda_* = 0.00619165   (|s_i(t)| <= C_* exp(-(1-lambda_*) t/8) for t >= 8 log X0)
+per-coordinate union contiguous: True
+  s_1 in [-0.10301, -0.096990000000000007]
+  s_2 in [0.096990000000000007, 0.10301]
+  s_3 in [-0.15301000000000001, -0.14698999999999998]
+  s_4 in [0.14698999999999998, 0.15301000000000001]
+certified box contains |s_i - c_i| <= 0.0030099999999999962  (>= 0.003 - 1e-15: True)
+weights: certified for |a_m - 1| <= da = 1.0000000000000000818e-05 exactly; >= 1e-5: True

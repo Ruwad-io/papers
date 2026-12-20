@@ -1,0 +1,362 @@
+# tests/OUTPUT.txt -- full run of `sh tests/run_all.sh` from the paper folder, 17-18 Dec 2026
+# (Python 3, sympy, mpmath, numpy, scipy).  Every script exited with code 0, except
+# tests/numerics_general.py (exploratory, about weight laws not treated in the paper), which was
+# stopped by hand after 942 s (exit code 143); its partial output is kept below.
+
+===== python3 certify.py =====
+[A] vector field in (v,q,d,B), derived from the original equations
+  [PASS] the substitution s=-vq, a_c=x(B - v sum c_i(d_i+v q_i)) inverts (q,d,B)
+  [PASS] the field is polynomial in (v,q,d,B)
+  [PASS] d_i' is divisible by v^2 and B' by v^3
+  [PASS] formulas (2.4)-(2.9) of the paper (Lemma 2.3) agree with the derived field
+[B] the numerical inequalities of the hand proofs of Section 3
+  [PASS] d_min = 5 eps/4 - Delta = 5 eps/64 > 0
+  [PASS] H_i <= v (d_max + 2 eps) <= 5 eps v
+  [PASS] b_c >= B_min - 3*5*eps > 0
+  [PASS] 3.48 < B_min and B_max < 4.52
+  [PASS] lower constant 41.9156 <= 42
+  [PASS] upper constant 73.4231 <= 74
+  [PASS] B' constants 0.5648, 30.9375 <= 32
+  [PASS] Prop 3.3(c),(d): Delta/eps^2 = 75 exceeds 74, 42 and 32 (margins 1, 33, 43)
+  [PASS] face q_i = 0 :  5eps/4 - 75 eps^2 = 5 eps/64 > 0
+  [PASS] face q_i = 2eps :  2eps(2-B_min) + 7eps/4 + 75eps^2 = -0.04150 eps < -eps/25
+  [PASS] Thm 1.1(ii): (1 - 1/32)^3 > 8/9
+  [PASS] Prop 3.5: lambda = d_inf/B_inf <= (187/64) eps / 3.48 < eps
+  [PASS] Prop 3.5: 74 eps^2 + 16 eps^3 + 2 eps + 74 eps^2 <= 5 eps
+  [PASS] Prop 3.5: 2 + 10 + 10/e < 16 (using e > 2.718), and 16 eps = 1/4
+[C] independent certificate of the 14 faces (exact subdivision)
+  [PASS] q1 = 0     : q' > 0   margin >=    0.445 eps^2  (136 boxes)
+  [PASS] q1 = 2eps  : -q' > 0   margin >=   40.251 eps^2  (16 boxes)
+  [PASS] d1 upper   : Delta - d'/v^2 > 0   margin >=   14.653 eps^2  (8 boxes)
+  [PASS] d1 lower   : Delta + d'/v^2 > 0   margin >=   54.008 eps^2  (8 boxes)
+  [PASS] q2 = 0     : q' > 0   margin >=    0.445 eps^2  (136 boxes)
+  [PASS] q2 = 2eps  : -q' > 0   margin >=   40.251 eps^2  (16 boxes)
+  [PASS] d2 upper   : Delta - d'/v^2 > 0   margin >=   14.653 eps^2  (8 boxes)
+  [PASS] d2 lower   : Delta + d'/v^2 > 0   margin >=   54.008 eps^2  (8 boxes)
+  [PASS] q3 = 0     : q' > 0   margin >=    0.445 eps^2  (136 boxes)
+  [PASS] q3 = 2eps  : -q' > 0   margin >=   40.251 eps^2  (16 boxes)
+  [PASS] d3 upper   : Delta - d'/v^2 > 0   margin >=   14.653 eps^2  (8 boxes)
+  [PASS] d3 lower   : Delta + d'/v^2 > 0   margin >=   54.008 eps^2  (8 boxes)
+  [PASS] B  upper   : Delta - B'/v^2 > 0   margin >=   67.184 eps^2  (8 boxes)
+  [PASS] B  lower   : Delta + B'/v^2 > 0   margin >=   44.548 eps^2  (8 boxes)
+[D] the open set U in the original coordinates (s, a)
+  [PASS] |det L| = 1/16, so vol(U) = 16 * eps^6 = 2^-32
+  [PASS] centre point s=-1/64, a=(497,517,517,517)/128 has (q,d,B)=(1/64,3/128,4)
+  [PASS] all 128 corners of the box of radius 1/1024 lie in the closed slice
+  [PASS] on U: a_c >= 7/2 - 3 (7/4 + 2) eps = 3.3242 > 3
+[E] arithmetic of the unit-weight theorem (Theorem 1.2, Section 4)
+  [PASS] Lemma 4.1 brackets 4.0608, 4.0200, 2.0407, 3.0200 <= 4.07, 4.03, 2.05, 3.03
+  [PASS] 3 (1 + u) <= 3.03 at u = 1/100
+  [PASS] c_f = 86920 = 86920, c_g = 55520 = 55520, c_B = 31621.10 < 31622
+  [PASS] u = M rho <= 1/100
+  [PASS] drift of d: c_g rho^2 < rho/16, and 3rho/2 + rho/16 < 2 rho
+  [PASS] drift of B: 31622 rho^2 / 2 = 15811 rho^2 < 2e-8, and rho/2 + 2e-8 < 1/10
+  [PASS] face Q_i = 100 rho: (2/3 - 9/10) 100 rho + 9 (2 rho + c_f rho^2) = -4.5511 rho < 0
+  [PASS] initial data: |Q_i(1)| = 9 |s_i(0)| < 9 rho < 100 rho
+  [PASS] asymptotics: B - 2v >= 9/10 - 1/2 > 0 for x >= 4
+  [PASS] Thm 1.2(a): a_c >= x (9/10 - 3 * 102 rho) > 0.89 x
+  [PASS] Thm 1.2(b): d_i >= rho/4 - rho/16 = 3 rho/16 and 3 rho/16 - c_f rho^2 = 0.1006 rho > 0
+  [PASS] Thm 1.2(b): measure 16 * (5/4)^3 = 125/4 (times rho^7); |a_c - 1| < 1/2 + 3 * 5/2 = 8 (times rho)
+  [PASS] Thm 1.2(b): the point s=-rho/4, a=(1-3rho,1+rho,1+rho,1+rho) has q=rho/4, d=3rho/4, B=1
+
+ALL CHECKS PASSED
+----- exit code 0, 19 s -----
+===== python3 tests/test_instance.py =====
+PASS  models are exactly the 4 vertices with s1 s2 s3 = +1           (8 cases)
+PASS  clause c is violated exactly at the vertex -c                  (32 cases)
+PASS  K_c = 1 at the violated vertex                                 (4 cases)
+PASS  the closed orthant [-1,0]^3 contains no model                  (4 cases)
+PASS  every variable occurs twice positively and twice negatively    (3 cases)
+PASS  <c_i c_j> = delta_ij                                           (9 cases)
+PASS  c_i c_j = c_k for distinct i,j,k                               (24 cases)
+PASS  psi_c = <psi> + sum_i c_i <psi c_i>                            (200 cases)
+PASS  centre point maps to (q,d,B) = (1/64, 3/128, 4)                (1 cases)
+PASS  128 corners of the box of radius 1/1024 lie in the closed slice (128 cases)
+PASS  random points of the box lie in U, with s in (-1,0)^3 and a > 0 (2000 cases)
+ALL PASS
+----- exit code 0, 1 s -----
+===== python3 tests/test_field.py =====
+PASS  formulas (2.4)-(2.9) equal the transformed original field   (3000 random rational states, 0 mismatches)
+----- exit code 0, 1 s -----
+===== python3 tests/test_bounds_thm1.py =====
+PASS  Lemma 3.1: 0<=y<=2 eps v, 0<=H<=5 eps v, 3.48<B<4.52, b_c>3        (20000 points, 0 violations)
+PASS  Lemma 3.2: -42(eps v)^2 <= f_i, g_i <= 74(eps v)^2, |B'|<=32 eps^2 v^3 (20000 points, 0 violations)
+PASS  face q_1 = 0      : q_1' >= 5 eps/64                               (4000 points, 0 violations)
+PASS  face q_1 = 2 eps  : q_1' <= -eps/25                                (4000 points, 0 violations)
+PASS  face d_1 upper    : (7eps/4+W-d_1)' >= (eps v)^2                   (4000 points, 0 violations)
+PASS  face d_1 lower    : (d_1-5eps/4+W)' >= 33 (eps v)^2                (4000 points, 0 violations)
+PASS  face q_2 = 0      : q_2' >= 5 eps/64                               (4000 points, 0 violations)
+PASS  face q_2 = 2 eps  : q_2' <= -eps/25                                (4000 points, 0 violations)
+PASS  face d_2 upper    : (7eps/4+W-d_2)' >= (eps v)^2                   (4000 points, 0 violations)
+PASS  face d_2 lower    : (d_2-5eps/4+W)' >= 33 (eps v)^2                (4000 points, 0 violations)
+PASS  face q_3 = 0      : q_3' >= 5 eps/64                               (4000 points, 0 violations)
+PASS  face q_3 = 2 eps  : q_3' <= -eps/25                                (4000 points, 0 violations)
+PASS  face d_3 upper    : (7eps/4+W-d_3)' >= (eps v)^2                   (4000 points, 0 violations)
+PASS  face d_3 lower    : (d_3-5eps/4+W)' >= 33 (eps v)^2                (4000 points, 0 violations)
+PASS  face B upper      : (9/2+W-B)' >= 43 (eps v)^2                     (4000 points, 0 violations)
+PASS  face B lower      : (B-7/2+W)' >= 43 (eps v)^2                     (4000 points, 0 violations)
+ALL PASS
+----- exit code 0, 19 s -----
+===== python3 tests/test_bounds_thm2.py =====
+PASS  Lemma 4.1: absolute bounds on f_i, g_i, B'                             (20000 points, 0 violations)
+PASS  region R: |f|<=86920 rho^2 v^2, |g|<=55520 rho^2 v^2, |B'|<=31622 rho^2 v^3 (20000 points, 0 violations)
+PASS  faces Q_i = +-100 rho: Q_i' points strictly inward                     (20000 points, 0 violations)
+PASS  Thm 1.2(b): on the face Q_i = 0 with d_i >= 3 rho/16, Q_i' >= rho/10   (20000 points, 0 violations)
+ALL PASS
+----- exit code 0, 16 s -----
+===== python3 tests/test_trajectories.py =====
+PASS  Thm 1.1: trajectories stay in the moving box, spins negative   (12 trajectories, 75818 steps, 0 violations)
+PASS  Thm 1.1: |e^{t/8} s_i + d_i/B| at t=40 is 2.78e-05  (bound used: 1.8e-3)   (12 trajectories)
+PASS  Thm 1.2: |e^{t/8}s_i|<=100 rho, |d_i-d_i(0)|<=rho/16, |B-B(0)|<=2e-8   (12 trajectories, 30720 steps, 0 violations)
+PASS  Thm 1.2: unit weights, every spin has reversed its sign at t=40   (6 of 6 trajectories)
+PASS  Thm 1.2(b): |a_c(0)-1| < 8 rho, all spins negative at every step   (8 trajectories, 20480 steps, 0 violations)
+ALL PASS
+----- exit code 0, 12 s -----
+===== python3 tests/test_addendum_algebra.py =====
+PASS [E1] sigma=+1: ds_i/dx from the original system = h_i - B s_i + f
+PASS [E1] sigma=+1: x dh_i/dx = -B s_i + g
+PASS [E1] sigma=+1: x dB/dx = beta
+PASS [E2] sigma=+1: f, g have no linear part; quadratic parts as stated
+PASS [E3] sigma=+1: sampled |f + 2 sigma(s_j h_k + s_k h_j)| / (4.5 u^2) <= 0.978 <= 1
+PASS [E1] sigma=-1: ds_i/dx from the original system = h_i - B s_i + f
+PASS [E1] sigma=-1: x dh_i/dx = -B s_i + g
+PASS [E1] sigma=-1: x dB/dx = beta
+PASS [E2] sigma=-1: f, g have no linear part; quadratic parts as stated
+PASS [E3] sigma=-1: sampled |f + 2 sigma(s_j h_k + s_k h_j)| / (4.5 u^2) <= 0.978 <= 1
+PASS [E3] exact majorant at u = eta = 1/1000 (the ratio majorant/u^2 is increasing in u, eta): <= 4.5 u^2
+PASS [E4] D' = sum_e (f - g)
+PASS [E4] q' = -(R - 2/x) q - D + x F
+PASS [E4] Q' = -(R - 2/(x+2)) Q - (1+2/x)^2 D + (1+2/x)^2 x F
+PASS [E5] phi' = r(hbar - phi)
+PASS [E5] hbar' = -phi/x
+PASS [E5] (phi - r x hbar)' = 0
+PASS [E5] delta = chi - x gamma: delta' = u1 - u2
+PASS [E5] chi' = -(r - 1/x) chi - delta/x + u1
+PASS [E6] constants of Theorem A, Delta = 1 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 2 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 3 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 10 (gamma = 0.02352)
+PASS [E6] constants of Theorem A, Delta = 60 (gamma = 0.02352)
+ALL PASS
+----- exit code 0, 1 s -----
+===== python3 tests/test_identities.py =====
+PASS [A] random 2-CNF (N=4, M=6): gradient and Hessian of V_1 at the centre
+PASS [A] random 3-CNF (N=5, M=9): gradient and Hessian of V_1 at the centre
+PASS [A] random 3-CNF (N=6, M=14): gradient and Hessian of V_1 at the centre
+PASS [A] random 4-CNF (N=6, M=8): gradient and Hessian of V_1 at the centre
+PASS [A] 3-XORSAT system in CNF: C^T 1 = 0, 2 C^T C - Lambda = Lambda, Hessian = 2 kappa^2 Lambda
+PASS [A] 4-XORSAT system in CNF: C^T 1 = 0, 2 C^T C - Lambda = Lambda, Hessian = 2 kappa^2 Lambda
+PASS [A] x xor y = 1 (k = 2): C^T 1 = 0 but L has the eigenvalue -2
+PASS [A] NAE(x,y,z) as two 3-clauses: C^T 1 = 0 but L has the eigenvalue -2
+PASS [B] sigma = +1: <b>=B, <b c_l>=h_l
+PASS [B] sigma = +1: <b (c_i - s_i) P^2> = h_i - B s_i + f
+PASS [B] sigma = +1: <b c_i (8K - 1)> = -B s_i + g
+PASS [B] sigma = +1: <b (8K - 1)> = formula for x B'
+PASS [C] sigma = +1: sampled ratios |f|,|g|,|f-g|,|xB'|,|f-g+sigma(..)| to their bounds = 0.978, 0.999, 0.971, 0.997, 0.943 (all <= 1)
+PASS [B] sigma = -1: <b>=B, <b c_l>=h_l
+PASS [B] sigma = -1: <b (c_i - s_i) P^2> = h_i - B s_i + f
+PASS [B] sigma = -1: <b c_i (8K - 1)> = -B s_i + g
+PASS [B] sigma = -1: <b (8K - 1)> = formula for x B'
+PASS [C] sigma = -1: sampled ratios |f|,|g|,|f-g|,|xB'|,|f-g+sigma(..)| to their bounds = 0.977, 0.998, 0.968, 0.997, 0.943 (all <= 1)
+PASS [C] majorant of |f|: u eta [4(1+u^2) + 2u + u^3 + 4u(1+u^2) + 4u^2] + u^2 Bmax [4 + 2u + u^3] <= 4.1 u eta + 4.5 u^2
+PASS [C] majorant of |g|: u eta [2 + 2u + u^2] + Bmax u^2 <= 2.01 u eta + 1.1 u^2
+PASS [C] majorant of |f-g|: u eta [2(1+2u^2) + 2u + u^3 + 2u(1+2u^2) + 3u^2] + u^2 Bmax [3 + 2u + u^3] <= 2.1 u eta + 3.4 u^2
+PASS [C] majorant of |f-g+sigma(s_j h_k+s_k h_j)|: eta [(2u^2+u^4) + 4u^3 + 2u^2(1+2u^2) + 3u^3] + u^2 Bmax[3+2u+u^3] <= 3.5 u^2 (eta <= u... uses eta <= 1/1000)
+PASS [C] majorant of x|B'|: u eta [3 + 3u] + Bmax u^3 <= 3.01 u eta + 1.1 u^3
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 1
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 2
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 3
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 7
+PASS [D] constants of the explicit 3-XORSAT theorem, Delta = 50
+ALL PASS
+----- exit code 0, 2 s -----
+===== python3 tests/interval_scalars.py =====
+r = 3
+cells on which psi may vanish: [(1.6335, 1.634)]
+enclosure of chi_r on those cells: [0.078110367690518168633053875357776764, 0.49427402816430478127870406377071322]
+psi(30) enclosure: [-0.00037889488125368974720207580287652875, -0.00037888469611418413203187042715565198]   (30^2 psi(30) = [-0.34100539312832077248186822258891054, -0.34099622650276571882868338444006252] )
+tail bound beyond X = 30: [0.0022885528336895624733555620969364209, 0.0022885528336895624733555620969364209]
+enclosure of I_r: [0.14359803668342211169430841556816046, 0.14937108465617058775215740548754909]
+(S1) chi_r(x_r) > 0: PASS
+(S2) I_r > 0: PASS
+----- exit code 0, 4 s -----
+===== python3 tests/certify_tetra.py =====
+models: [(1, 1, 1, 1)]
+sigma* = ['-1', '1', '-3/2', '3/2']
+   p = [-1, 1, -1, 1]
+   W_i intervals: [('-9/4', '-9/4'), ('-9/4', '-9/4'), ('-1', '-1'), ('-1', '-1')]
+   T_i intervals: [('9/4', '9/4'), ('-9/4', '-9/4'), ('2/3', '2/3'), ('-2/3', '-2/3')]
+   flip order (1-based): [2, 4, 3, 1]   min gap: 4/3
+   patterns met: [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]   models among them: []
+   N'_ij lower bounds: {'12': '4/3', '13': '49/12', '14': '23/12', '23': '23/12', '24': '49/12', '34': '3'}
+   every pair adjacent: True   min N' lower bound: 4/3
+(T1)-(T3) at sigma*: PASS
+closed box |sigma_i - sigma*_i| <= 1/20:
+   p = [-1, 1, -1, 1]
+   W_i intervals: [('-1061/400', '-741/400'), ('-1061/400', '-741/400'), ('-541/400', '-261/400'), ('-541/400', '-261/400')]
+   T_i intervals: [('247/140', '1061/380'), ('-1061/380', '-247/140'), ('261/620', '541/580'), ('-541/580', '-261/620')]
+   flip order (1-based): [2, 4, 3, 1]   min gap: 844/1015
+   patterns met: [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]   models among them: []
+   N'_ij lower bounds: {'12': '271/300', '13': '359/100', '14': '71/50', '23': '71/50', '24': '359/100', '34': '731/300'}
+   every pair adjacent: True   min N' lower bound: 271/300
+   min |sigma_i| on the box: 19/20   max |sigma_i|: 31/20
+(T1)-(T3) on the whole box (exact interval arithmetic): PASS
+----- exit code 0, 0 s -----
+===== python3 tests/certify_direction.py =====
+models of the instance: [(-1, -1, 1, 1, -1, -1), (-1, 1, -1, -1, 1, -1), (1, -1, -1, -1, -1, 1), (1, 1, 1, 1, 1, 1)]
+direction sigma* = ['-9/10', '-7/10', '-6/5', '6/5', '7/10', '9/10']
+   p = [-1, -1, -1, 1, 1, 1]
+   flip order (increasing W_i/sigma_i): [2, 6, 3, 4, 1, 5]
+   intervals T_i: [(-1.542857142857143, -1.542857142857143), (-0.9333333333333333, -0.9333333333333333), (-0.525, -0.525), (0.525, 0.525), (0.9333333333333333, 0.9333333333333333), (1.542857142857143, 1.542857142857143)]
+   min gap between consecutive T intervals: 0.4083333333333333
+   patterns met: [(-1, -1, -1, 1, 1, 1), (-1, 1, -1, 1, 1, 1), (-1, 1, -1, 1, 1, -1), (-1, 1, 1, 1, 1, -1), (-1, 1, 1, -1, 1, -1), (1, 1, 1, -1, 1, -1), (1, 1, 1, -1, -1, -1)]
+   models among them: []
+   min lower bound of N'_ij over the 12 adjacent pairs: 0.84
+(T1)-(T3) at sigma*: PASS
+closed box |sigma_i - sigma*_i| <= 1/50:
+   p = [-1, -1, -1, 1, 1, 1]
+   flip order (increasing W_i/sigma_i): [2, 6, 3, 4, 1, 5]
+   intervals T_i: [(-1.7741176470588236, -1.3255555555555556), (-1.0845454545454545, -0.7895652173913044), (-0.615593220338983, -0.4380327868852459), (0.4380327868852459, 0.615593220338983), (0.7895652173913044, 1.0845454545454545), (1.3255555555555556, 1.7741176470588236)]
+   min gap between consecutive T intervals: 0.1739719970523213
+   patterns met: [(-1, -1, -1, 1, 1, 1), (-1, 1, -1, 1, 1, 1), (-1, 1, -1, 1, 1, -1), (-1, 1, 1, 1, 1, -1), (-1, 1, 1, -1, 1, -1), (1, 1, 1, -1, 1, -1), (1, 1, 1, -1, -1, -1)]
+   models among them: []
+   min lower bound of N'_ij over the 12 adjacent pairs: 0.7125333333333334
+(T1)-(T3) on the whole box (exact interval arithmetic): PASS
+----- exit code 0, 0 s -----
+===== python3 tests/check_scope_numbers.py =====
+(re-run after a change of wording in two printed lines; numbers unchanged)
+[S1] eps0 <= eps_3/M_Sigma = 1/9300000 = 1.0753e-07
+[S1] on U: |s_i| < M_Sigma*eps0 <= eps_3 = 1.6667e-07
+[S1] U in one open orthant, so Leb(U) < eps_3^4 = 7.7160e-28
+[S1] fraction of [-1,1]^4: < 4.8225e-29
+[S2] at the 16 vertices (exact): min gap = 361/310, min N' = 361/300
+[S2] on a 21^4 grid of the box (floating point): min gap = 1.164516, min N' = 1.203333
+[S2] certified lower bounds used in the paper: g0 = 844/1015 = 0.831527, nu0 = 271/300 = 0.903333
+[S2] box of radius 0.2, vertices + 1e5 random points (floating point, NOT a proof): min gap = 0.2699, min N' = 0.8533, flip orders met = [(1, 3, 2, 0)], chain avoids the model: True
+[S2] box of radius 0.25, vertices + 1e5 random points (floating point, NOT a proof): min gap = 0.0000, min N' = 0.7500, flip orders met = [(1, 3, 0, 2), (1, 3, 2, 0)], chain avoids the model: True
+[S2] the interval certificate of certify_tetra.py on the box of radius 1/5: does not pass (expected: interval over-estimation; not used anywhere)
+[S2] the interval certificate of certify_tetra.py on the box of radius 1/4: does not pass (expected: interval over-estimation; not used anywhere)
+[S3] x_3 = 1.633777723, phi'(x_3) = -0.6120783667, chi_3(x_3) = 0.1292083711, c_3 = 0.2110977583, I_3 = 0.1464220629
+[S4] with I_3 (value of [S3]): condition (ii) needs X0 >= 3.567e+15, i.e. t = 8 log X0 >= 286.5
+[S4] with I_3 >= 0.1435 (rigorous lower end): condition (ii) needs X0 >= 3.714e+15, i.e. t = 8 log X0 >= 286.8
+----- exit code 0, 152 s -----
+===== python3 tests/test_transit_law.py =====
+1. constants (floating point)
+   r = 1:  x_r = 2.3409041438  chi_r(x_r) = +0.72794787  phi_r'(x_r) = -0.42718537  c_r = +1.70405618  I_r = +0.37259798
+   r = 2:  x_r = 1.8372878161  chi_r(x_r) = +0.24835882  phi_r'(x_r) = -0.54428054  c_r = +0.45630664  I_r = +0.20917923
+   r = 3:  x_r = 1.6337777226  chi_r(x_r) = +0.12920837  phi_r'(x_r) = -0.61207837  c_r = +0.21109776  I_r = +0.14642206
+   r = 4:  x_r = 1.5191180732  chi_r(x_r) = +0.08036535  phi_r'(x_r) = -0.65827668  c_r = +0.12208446  I_r = +0.11286733
+   r = 5:  x_r = 1.4440687417  chi_r(x_r) = +0.05524930  phi_r'(x_r) = -0.69248781  c_r = +0.07978379  I_r = +0.09190446
+   r = 6:  x_r = 1.3904967520  chi_r(x_r) = +0.04051065  phi_r'(x_r) = -0.71916745  c_r = +0.05632993  I_r = +0.07754219
+2. flip times of the original system, instance (ii) (r = 3), unit weights
+   trial 0, eps = 0.01: max |x_i - x_r - eps c_r W_i/sigma_i| = 2.356e-04   (shift scale 7.82e-03)   same order: True
+   trial 0, eps = 0.001: max |x_i - x_r - eps c_r W_i/sigma_i| = 2.290e-06   (shift scale 7.82e-04)   same order: True
+      error ratio for eps 1e-2 / 1e-3 = 102.9  (eps^2 scaling predicts 100)
+   trial 1, eps = 0.01: max |x_i - x_r - eps c_r W_i/sigma_i| = 6.540e-05   (shift scale 5.13e-03)   same order: True
+   trial 1, eps = 0.001: max |x_i - x_r - eps c_r W_i/sigma_i| = 6.451e-07   (shift scale 5.13e-04)   same order: True
+      error ratio for eps 1e-2 / 1e-3 = 101.4  (eps^2 scaling predicts 100)
+   trial 2, eps = 0.01: max |x_i - x_r - eps c_r W_i/sigma_i| = 3.673e-05   (shift scale 3.29e-03)   same order: True
+   trial 2, eps = 0.001: max |x_i - x_r - eps c_r W_i/sigma_i| = 3.682e-07   (shift scale 3.29e-04)   same order: True
+      error ratio for eps 1e-2 / 1e-3 = 99.8  (eps^2 scaling predicts 100)
+3. persistent weight asymmetries h_{e,i}(X)/eps^2 against I_r (sigma_e sigma_j sigma_k - W_i/r)
+   eps = 0.01, X = 1000: max |h/eps^2 - prediction| = 3.327e-02  (|I_3| = 0.1464)
+   eps = 0.003, X = 1000: max |h/eps^2 - prediction| = 1.109e-01  (|I_3| = 0.1464)
+ALL CHECKS PASSED
+----- exit code 0, 5 s -----
+===== python3 tests/numerics_tetra.py =====
+eps=0.1   trial 0: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.379 -0.298  0.526 -0.491]; min p_i p_j N_ij/eps^2 = 0.3803
+eps=0.1   trial 1: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.392 -0.288  0.518 -0.495]; min p_i p_j N_ij/eps^2 = 0.3820
+eps=0.1   trial 2: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.393 -0.297  0.528 -0.48 ]; min p_i p_j N_ij/eps^2 = 0.3942
+eps=0.03  trial 0: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.346 -0.322  0.506 -0.495]; min p_i p_j N_ij/eps^2 = 0.3895
+eps=0.03  trial 1: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.339 -0.309  0.51  -0.496]; min p_i p_j N_ij/eps^2 = 0.3657
+eps=0.03  trial 2: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.348 -0.324  0.499 -0.511]; min p_i p_j N_ij/eps^2 = 0.3946
+eps=0.01  trial 0: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.338 -0.329  0.502 -0.498]; min p_i p_j N_ij/eps^2 = 0.3904
+eps=0.01  trial 1: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.345 -0.334  0.496 -0.491]; min p_i p_j N_ij/eps^2 = 0.4047
+eps=0.01  trial 2: patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]; never a model: True; x*s(X)/eps = [ 0.354 -0.345  0.509 -0.492]; min p_i p_j N_ij/eps^2 = 0.4294
+ALL NEVER-READ
+----- exit code 0, 10 s -----
+===== python3 tests/numerics_never_read.py =====
+eps = 0.1    trial 0: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.20e-03 (lam/eps^2 = 0.220); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.651/1.244
+eps = 0.1    trial 1: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.16e-03 (lam/eps^2 = 0.216); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.639/1.234
+eps = 0.1    trial 2: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.25e-03 (lam/eps^2 = 0.225); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.670/1.265
+eps = 0.1    trial 3: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.19e-03 (lam/eps^2 = 0.219); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.633/1.258
+eps = 0.03   trial 0: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.01e-04 (lam/eps^2 = 0.223); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.683/1.211
+eps = 0.03   trial 1: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.00e-04 (lam/eps^2 = 0.223); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.701/1.202
+eps = 0.03   trial 2: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.00e-04 (lam/eps^2 = 0.223); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.669/1.227
+eps = 0.03   trial 3: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.00e-04 (lam/eps^2 = 0.222); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.703/1.208
+eps = 0.01   trial 0: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.25e-05 (lam/eps^2 = 0.225); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.694/1.204
+eps = 0.01   trial 1: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.27e-05 (lam/eps^2 = 0.227); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.701/1.211
+eps = 0.01   trial 2: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.24e-05 (lam/eps^2 = 0.224); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.702/1.204
+eps = 0.01   trial 3: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.28e-05 (lam/eps^2 = 0.228); p_i p_j N_ij > 0 on adjacent pairs: True; min/max of p*D/eps: 0.677/1.217
+eps = 0.003  trial 0: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.18e-06 (lam/eps^2 = 0.243); p_i p_j N_ij > 0 on adjacent pairs: False; min/max of p*D/eps: 0.698/1.201
+eps = 0.003  trial 1: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.17e-06 (lam/eps^2 = 0.241); p_i p_j N_ij > 0 on adjacent pairs: False; min/max of p*D/eps: 0.681/1.197
+eps = 0.003  trial 2: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.19e-06 (lam/eps^2 = 0.243); p_i p_j N_ij > 0 on adjacent pairs: False; min/max of p*D/eps: 0.686/1.210
+eps = 0.003  trial 3: pattern sequence as predicted: True; never a model (transit and slow flow): True; slow patterns: 1; slow exponent lam_max = 2.18e-06 (lam/eps^2 = 0.242); p_i p_j N_ij > 0 on adjacent pairs: False; min/max of p*D/eps: 0.697/1.189
+ALL AS PREDICTED
+----- exit code 0, 12 s -----
+===== python3 tests/numerics_readout_events.py =====
+F  : |s_i(0)| < 0.001, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 0; of these a model is read in transit: 0; NEVER a model: 0
+(i) : |s_i(0)| < 0.001, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 49; of these a model is read in transit: 49; NEVER a model: 0
+(ii): |s_i(0)| < 0.001, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 88; of these a model is read in transit: 51; NEVER a model: 37
+F  : |s_i(0)| < 0.01, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 0; of these a model is read in transit: 0; NEVER a model: 0
+(i) : |s_i(0)| < 0.01, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 49; of these a model is read in transit: 49; NEVER a model: 0
+(ii): |s_i(0)| < 0.01, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 88; of these a model is read in transit: 51; NEVER a model: 37
+F  : |s_i(0)| < 0.1, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 0; of these a model is read in transit: 0; NEVER a model: 0
+(i) : |s_i(0)| < 0.1, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 49; of these a model is read in transit: 49; NEVER a model: 0
+(ii): |s_i(0)| < 0.1, n = 100, X = 400.0 (t = 47.9): centre-bound 100; neither p nor -p a model: 88; of these a model is read in transit: 52; NEVER a model: 36
+----- exit code 0, 489 s -----
+===== python3 tests/numerics_general.py =====
+3-XORSAT (ii), N=6, M=24: |C^T 1| = 0, eigenvalues of L in [12.000, 12.000]
+    law da/dt = a K   : proved exponent beta = 0.50; sup |s| alpha^beta/|s(0)| = 1.000; observed slope of log|s| vs log alpha: -1.001
+    law da/dt = a K^2 : proved exponent beta = 1.00; sup |s| alpha^beta/|s(0)| = 1.000; observed slope of log|s| vs log alpha: -2.000
+    law da/dt = K     : proved exponent beta = 1.50; sup |s| alpha^beta/|s(0)| = 1.000; observed slope of log|s| vs log alpha: -2.001
+    law da/dt = K^2   : proved exponent beta = 2.00; sup |s| alpha^beta/|s(0)| = 1.000; observed slope of log|s| vs log alpha: -3.000
+4-XORSAT, 3 equations, N=6, M=24: |C^T 1| = 0, eigenvalues of L in [16.000, 16.000]
+    law da/dt = a K   : proved exponent beta = 0.50; sup |s| alpha^beta/|s(0)| = 1.000; observed slope of log|s| vs log alpha: -1.002
+Terminated
+----- exit code 143, 942 s -----
+===== python3 tests/explore_tetra.py =====
+models: [(1, 1, 1, 1)]
+directions with (T1)-(T3): 97224
+best: ['-1', '1', '-3/2', '3/2'] gap 1.3333333333333333 Nmin 1.3333333333333333 reverse order also model-free: False
+order [1, 3, 2, 0] patterns [(-1, 1, -1, 1), (-1, -1, -1, 1), (-1, -1, -1, -1), (-1, -1, 1, -1), (1, -1, 1, -1)]
+----- exit code 0, 81 s -----
+===== python3 tests/numerics_readout.py =====
+E1. F, unit weights exactly, s(0) uniform in [-1,1]^3
+   n = 1000, T = 60:  -> centre 413,  -> model 587,  other 0
+   initial sign pattern is a model: 494 of 1000
+   among the 413 centre-bound: sign pattern a model at some time: 413 ; never: 0
+   all trajectories: sign pattern a model at some time: 1000 of 1000
+E2. F, weights (1-3h, 1+h, 1+h, 1+h) + 0.1 h * uniform(-1,1), spins s_i = -sigma (1 + 0.2 uniform(-1,1))
+   sigma = 0.001, h = 0.002, n = 200, T = 60:  -> centre 200 ; all spins negative at every step 200 ; sign pattern ever a model 0
+   sigma = 0.010, h = 0.020, n = 200, T = 60:  -> centre 200 ; all spins negative at every step 200 ; sign pattern ever a model 0
+   sigma = 0.050, h = 0.100, n = 200, T = 60:  -> centre 200 ; all spins negative at every step 200 ; sign pattern ever a model 0
+   sigma = 0.100, h = 0.200, n = 200, T = 60:  -> centre 200 ; all spins negative at every step 200 ; sign pattern ever a model 0
+   sigma = 0.010, h = 0.005, n = 200, T = 60:  -> centre 200 ; all spins negative at every step 0 ; sign pattern ever a model 200
+E3. unit weights exactly, connected instances with several equations
+   F: one equation, N=3, M=4                      [4 models of 8]  |s_i(0)| < 0.001, n = 200, T = 48:
+        -> centre 200 ; -> model 0 ; other 0 ; sign pattern NEVER a model 0 (of which centre-bound 0)
+        samples for which neither the initial orthant nor its antipode is a model: 0
+   F: one equation, N=3, M=4                      [4 models of 8]  |s_i(0)| < 1, n = 200, T = 48:
+        -> centre 92 ; -> model 108 ; other 0 ; sign pattern NEVER a model 0 (of which centre-bound 0)
+        samples for which neither the initial orthant nor its antipode is a model: 0
+   two equations sharing one variable, N=5, M=8   [8 models of 32]  |s_i(0)| < 0.001, n = 200, T = 48:
+        -> centre 200 ; -> model 0 ; other 0 ; sign pattern NEVER a model 81 (of which centre-bound 81)
+        samples for which neither the initial orthant nor its antipode is a model: 89
+   two equations sharing one variable, N=5, M=8   [8 models of 32]  |s_i(0)| < 1, n = 200, T = 48:
+        -> centre 86 ; -> model 114 ; other 0 ; sign pattern NEVER a model 0 (of which centre-bound 0)
+        samples for which neither the initial orthant nor its antipode is a model: 100
+   3-regular, six equations, N=6, M=24            [4 models of 64]  |s_i(0)| < 0.001, n = 200, T = 48:
+        -> centre 200 ; -> model 0 ; other 0 ; sign pattern NEVER a model 156 (of which centre-bound 156)
+        samples for which neither the initial orthant nor its antipode is a model: 167
+   3-regular, six equations, N=6, M=24            [4 models of 64]  |s_i(0)| < 1, n = 200, T = 48:
+        -> centre 136 ; -> model 64 ; other 0 ; sign pattern NEVER a model 36 (of which centre-bound 36)
+        samples for which neither the initial orthant nor its antipode is a model: 171
+----- exit code 0, 1036 s -----
+===== python3 tests/numerics_readout_events_uniform.py =====
+(added to run_all.sh after this run had started; run separately on 17 Dec 2026 with the same
+ code, output copied from tests/numerics_readout_events_uniform_output.txt)
+F  : s(0) uniform in the cube, n = 200, X = 400.0 (t = 47.9): centre-bound 73; model-bound 127; other 0; NEVER a model: 0 (of which centre-bound: 0)
+(i) : s(0) uniform in the cube, n = 200, X = 400.0 (t = 47.9): centre-bound 78; model-bound 122; other 0; NEVER a model: 0 (of which centre-bound: 0)
+(ii): s(0) uniform in the cube, n = 200, X = 400.0 (t = 47.9): centre-bound 154; model-bound 46; other 0; NEVER a model: 47 (of which centre-bound: 47)
+----- exit code 0 -----

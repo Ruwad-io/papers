@@ -1,0 +1,19 @@
+  x=1.2824 n=25 h=0.0127 width s=2.30e-02 D=3.55e-02 alpha=4.22e-03 good=1/1
+  x=1.6446 n=50 h=0.0163 width s=2.24e-02 D=5.37e-02 alpha=6.25e-03 good=1/1
+  x=2.1091 n=75 h=0.0209 width s=5.68e-02 D=9.74e-02 alpha=7.62e-03 good=1/1
+  x=2.7048 n=100 h=0.0268 width s=1.26e-01 D=2.97e-01 alpha=1.17e-02 good=1/1
+push2/tests/ia.py:109: RuntimeWarning: overflow encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: overflow encountered in multiply
+  p2 = self.lo * o.hi
+push2/tests/ia.py:111: RuntimeWarning: overflow encountered in multiply
+  p3 = self.hi * o.lo
+push2/tests/ia.py:112: RuntimeWarning: overflow encountered in multiply
+  p4 = self.hi * o.hi
+push2/tests/ia.py:109: RuntimeWarning: invalid value encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: invalid value encountered in multiply
+  p2 = self.lo * o.hi
+steps 113 time 109.4
+hull widths: s 1.3066711842876668 D 2.0590926506874077 alpha 0.03767974383443403 B 0.023422501283081654
+containment of float solutions: True

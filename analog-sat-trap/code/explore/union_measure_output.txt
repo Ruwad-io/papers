@@ -1,0 +1,2 @@
+b81o: union of sub-boxes has spin-volume 1.313367e-09 (exact rational); gaps: 0, max gap width 0.000e+00
+c15: union of sub-boxes has spin-volume 6.561000e-09 (exact rational); gaps: 8, max gap width 2.602e-18

@@ -1,0 +1,30 @@
+[
+ {
+  "path": "/root/claude-science-work/user-b98d692c/bseg/certs/cert_A1.npz",
+  "ok": true,
+  "segments": 1119,
+  "sign_margin": 0.038600511414648674,
+  "seconds": 39.585378646850586
+ },
+ {
+  "path": "/root/claude-science-work/user-b98d692c/bseg/certs/cert_A2.npz",
+  "ok": true,
+  "segments": 1626,
+  "sign_margin": 0.04982655011842546,
+  "seconds": 56.76561689376831
+ },
+ {
+  "path": "/root/claude-science-work/user-b98d692c/bseg/certs/cert_A3.npz",
+  "ok": true,
+  "segments": 1926,
+  "sign_margin": 0.03999913996350598,
+  "seconds": 67.78151822090149
+ },
+ {
+  "path": "/root/claude-science-work/user-b98d692c/bseg/certs/cert_A4.npz",
+  "ok": true,
+  "segments": 2518,
+  "sign_margin": 0.05650235334411712,
+  "seconds": 89.42366313934326
+ }
+]

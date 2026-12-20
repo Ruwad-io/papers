@@ -1,0 +1,3 @@
+F  : s(0) uniform in the cube, n = 200, X = 400.0 (t = 47.9): centre-bound 73; model-bound 127; other 0; NEVER a model: 0 (of which centre-bound: 0)
+(i) : s(0) uniform in the cube, n = 200, X = 400.0 (t = 47.9): centre-bound 78; model-bound 122; other 0; NEVER a model: 0 (of which centre-bound: 0)
+(ii): s(0) uniform in the cube, n = 200, X = 400.0 (t = 47.9): centre-bound 154; model-bound 46; other 0; NEVER a model: 47 (of which centre-bound: 47)

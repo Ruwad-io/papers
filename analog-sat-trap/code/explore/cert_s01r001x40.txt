@@ -1,0 +1,46 @@
+  x=1.4835 n=50 h=0.0020 width s=4.22e-04 D=2.34e-03 alpha=1.35e-04 good=1/1
+  x=1.5835 n=100 h=0.0020 width s=2.15e-04 D=2.35e-03 alpha=1.38e-04 good=1/1
+  x=1.6835 n=150 h=0.0020 width s=1.47e-04 D=2.35e-03 alpha=1.39e-04 good=1/1
+  x=1.7835 n=200 h=0.0020 width s=2.07e-04 D=2.35e-03 alpha=1.38e-04 good=1/1
+  x=2.1711 n=250 h=0.0215 width s=3.60e-04 D=2.36e-03 alpha=1.33e-04 good=1/1
+  x=4.2216 n=300 h=0.0828 width s=2.31e-04 D=2.42e-03 alpha=1.23e-04 good=1/1
+  x=11.3629 n=350 h=0.2228 width s=8.82e-05 D=2.48e-03 alpha=1.20e-04 good=1/1
+push2/tests/ia.py:109: RuntimeWarning: overflow encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: overflow encountered in multiply
+  p2 = self.lo * o.hi
+push2/tests/ia.py:111: RuntimeWarning: overflow encountered in multiply
+  p3 = self.hi * o.lo
+push2/tests/ia.py:112: RuntimeWarning: overflow encountered in multiply
+  p4 = self.hi * o.hi
+push2/tests/ia.py:109: RuntimeWarning: invalid value encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: invalid value encountered in multiply
+  p2 = self.lo * o.hi
+  x=21.6640 n=400 h=0.2145 width s=4.73e-05 D=2.70e-03 alpha=1.21e-04 good=1/1
+  x=32.9097 n=450 h=0.1637 width s=2.91e-05 D=2.75e-03 alpha=1.21e-04 good=1/1
+{
+ "c": [
+  -0.1,
+  0.1,
+  -0.15,
+  0.15
+ ],
+ "rad": 0.001,
+ "n": 1,
+ "da": 0.0,
+ "X0": 40.0,
+ "boxes": 1,
+ "certified": 1,
+ "steps": 489,
+ "seconds": 292.0,
+ "volume_s": 1.6000000000000003e-11,
+ "cube_fraction": 1.0000000000000002e-12,
+ "max_width": {
+  "s": 2.6520670243395435e-05,
+  "D": 0.0027582987632081557,
+  "alpha": 0.00012104266635640758,
+  "B": 1.276455164045398e-05
+ }
+}
+{'centre': [-0.1, 0.1, -0.15, 0.15], 'transit_ok': True, 'late_ok': True, 'why': None, 'sign_margin': 0.0886886254091969, 'dhat': 0.7869833126014818, 'kappa': 0.6703266748647343, 'cmin': 0.0004997242917352709, 'IE': 0.009163949725296184, 'numax': 0.023624983217763088}
