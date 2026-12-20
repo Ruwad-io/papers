@@ -1,0 +1,11 @@
+N=1: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=1.141e+04), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 2.6974e-06
+N=2: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=5.588e+04), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 1.3765e-07
+N=3: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=1.452e+05), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 1.3245e-08
+N=4: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=2.886e+05), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 1.6660e-09
+N=5: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=4.939e+05), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 2.4333e-10
+N=6: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=7.683e+05), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 3.9112e-11
+N=100: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=8.106e+08), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 9.4484e-71
+N=200: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=4.574e+09), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 1.0420e-131
+N=300: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=1.259e+10), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 2.3550e-192
+N=400: gamma<=0.3187/N True, e^0.3187<=1.4 True, s0<=8066N^2sqrt(N+1) True (s0=2.584e+10), delta<=u True, L_j>=0.98|kappa_j| True, |kappa_j|>=pi/sqrt(j+1) True, confinement True, R_0<=R' True; rho_N^gen = 7.1422e-253
+ALL CHECKS PASSED for N=1..400

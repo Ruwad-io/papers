@@ -1,0 +1,1196 @@
+% Section "An improved radius" of "An effective Bautin theorem".
+% To be \input in main.tex (no preamble here). Uses only the packages and macros of main.tex.
+% New bibliography entry needed: \bibitem{Arb}, see sections/radius.bib.tex.
+
+\section{An improved radius}\label{sec:radius}
+
+This section proves a version of \cref{thm:main} in which the radius $1/360$ becomes $1/120$
+and the separation radius $1/120$ becomes $1/64$. The structure of the proof is the one of
+\cref{sec:est,sec:div,sec:proofs}: a decomposition of the displacement function along the
+generators with an error dominated by the generators, a localisation of small cycles, and the
+division by three pairs of roots (\cref{lem:pairs,prop:division}). Six ingredients change.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=*]
+\item Exact norms of the Lyapunov data up to degree $30$ replace the vector majorant of
+\cref{lem:Hmaj} (\cref{rad:lyap}).
+\item The half-turn solution $u/r$ is expanded exactly up to order $8$ in $r$, and only the
+tail is bounded by a majorant (\cref{rad:jets,rad:tail,rad:avg}). This replaces
+\cref{lem:apriori}\textup{(a)}.
+\item The components of $D_0$ along $g_1,g_2,g_3$ are expanded exactly up to relative order
+$8$ (\cref{rad:comp}). This replaces \cref{lem:W}.
+\item A normalising change of variable and a normalising factor absorb the common part of
+these expansions (\cref{rad:inverse,rad:E}). The first-order term, which costs
+$(2i+2)\frac76R$ in \cref{prop:E}, disappears.
+\item The $\lambda$-direction is bounded by a majorant built on the previous one
+(\cref{rad:lambda}). This replaces \cref{lem:apriori}\textup{(b)} and \cref{lem:lambda}.
+\item The localisation is sharper (\cref{rad:loc,rad:roots,rad:pass}). This replaces
+\cref{lem:loc}.
+\end{enumerate}
+The numerical inequalities of this section are not checked in exact rational arithmetic as in
+\cref{sec:computer}. They are checked in ball arithmetic (Arb~\cite{Arb}, through
+\texttt{python-flint}, precision 160 bits), starting from exact rational data. The scripts
+are in \texttt{tests/radius/} and are described in \cref{rad:scripts}. Each statement below
+says which script certifies it. The certificate \texttt{cert.py} has no second independent implementation.
+
+\begin{theorem}\label{thm:radius}
+Let \eqref{eq:field} be normalised.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The limit cycles meeting the closed disc $\abs z\le 1/120$ have total multiplicity at
+most three.
+\item If the total multiplicity of the limit cycles meeting $\abs z\le1/120$ is three, then
+every other periodic orbit lies outside the closed disc $\abs z\le1/64$.
+\item In the situation of \textup{(2)} we have $g_3\ne0$, $\lambda g_3>0$, and
+\begin{gather*}
+ \abs{a-2b}\le 6.64\cdot10^{-4}\,\abs b\,\abs{b^2-d^2-e^2},\qquad
+ \abs c\le 8.18\cdot10^{-8}\,\abs{b e(2a+b)(b^2-d^2-e^2)},\\
+ \abs\lambda\le 6.77\cdot10^{-13}\,\abs{g_3}.
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{rad:cor}
+For any field \eqref{eq:field} with $K=\max(\abs A,\abs B,2\abs C)>0$, the limit cycles meeting
+$\abs z\le 1/(120K)$ have total multiplicity at most three. If this bound is attained, every
+other periodic orbit avoids $\abs z\le 1/(64K)$.
+\end{corollary}
+
+\begin{proof}
+Same proof as \cref{cor:invariant}, with \cref{thm:radius} in place of \cref{thm:main}. As
+there, if $B$ is real one may replace $K$ by the smaller number $K_{\mathrm{box}}$ of
+\cref{cor:invariant}.
+\end{proof}
+
+\begin{remark}[Comparison with \cref{thm:main}]\label{rad:weaker}
+\Cref{thm:radius}\textup{(1)} and \textup{(2)} imply \cref{thm:main}\textup{(1)} and
+\textup{(2)}. The gain is a factor $3$ on the radius and a factor $1.875$ on the separation
+radius. Three things are weaker or missing.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item The localisation constants of \cref{thm:radius}\textup{(3)} are worse than those of
+\cref{thm:main}\textup{(3)}: $6.64\cdot10^{-4}$ instead of $1/5800\approx1.72\cdot10^{-4}$,
+$8.18\cdot10^{-8}$ instead of $1/(2.4\cdot10^{8})\approx4.2\cdot10^{-9}$, and
+$6.77\cdot10^{-13}$ instead of $10^{-15}$. This is expected, since the hypothesis now allows
+the three cycles to meet a larger disc. When the three cycles meet $\abs z\le1/360$, one
+should use \cref{thm:main}\textup{(3)}.
+\item The hierarchy \cref{thm:hier} is redone at the new radius in \cref{thm:hier-radius}
+\textup{(}\cref{rad:sec-hier}\textup{)}. Its constants are weaker than those of \cref{thm:hier}
+in absolute terms, for the same reason as in \textup{(i)}; see \cref{rad:hier-compare}.
+\item The certificate uses ball arithmetic and the library \texttt{python-flint}, not exact
+rational arithmetic only.
+\end{enumerate}
+\end{remark}
+
+\subsection{Parameters and notation}\label{rad:notation}
+The constants $R$, $R'$, $N$, $s_0$, $y_0$, $L$, $e_i$, $p$, $\delta_j$, $\kappa$,
+$\mathsf F$ of \cref{sec:est,sec:div} keep their meaning and their values there. In this
+section we use
+\[
+ R_\star=\tfrac1{52},\qquad s_\star=\tfrac1{120},\qquad N_\star=30,\qquad k_\star=8,\qquad
+ \mathsf n=512 ,
+\]
+and the quantities attached to them carry a star or a tilde ($L_\star$, $y_\star$,
+$\tilde e_i$, $\tilde p$, $\tilde\delta_j$, $\tilde\kappa$, $\tilde{\mathsf F}$). The constants
+$\sigma=\frac{31}8$, $\Phi=\frac{79}{20}$ of \cref{lem:PS} and $\alpha=(2,-2,-\frac23,-\frac54)$
+of \cref{prop:E} are unchanged. The two inequalities of \cref{lem:PS} that define $\sigma$
+and $\Phi$ are checked again by \texttt{cert.py}.
+
+Throughout this section, $H=H_2+\dots+H_{N_\star}$, and $D_\lambda$, $h$, $W_n$,
+$\mathcal R_{N_\star}$ are the objects of \cref{sec:disp} built with $N=N_\star$, on the ray
+$\theta_0=0$. \Cref{lem:vn,lem:zeros,lem:remI} and \eqref{eq:D0} hold for every even $N$. We
+write
+\[
+ \xi(\theta;r)=\frac{u(\theta;r)}{r}=\sum_{k\ge0}\xi_k(\theta)\,r^k,\qquad \xi_0=1,
+\]
+for the normalised half-turn solution, and $\xi_\lambda$ when the dependence on $\lambda$
+matters. It satisfies
+\begin{equation}\label{rad:eq-xi}
+ \xi'=\frac{\xi(\lambda+rP\xi)}{1+rS\xi},\qquad \xi(0)=1 .
+\end{equation}
+For $r>0$ put $\mathcal F_r(y)=\sigma r\,y^2/(1-\sigma r\,y)$. This series in $y$ has
+non-negative coefficients and, since $\nrm{P(\theta)},\nrm{S(\theta)}\le\sigma$, it majorises
+the right-hand side of \eqref{rad:eq-xi} at $\lambda=0$. We split $[0,\pi]$ into the
+$\mathsf n$ cells $I_\ell=[\ell\pi/\mathsf n,(\ell+1)\pi/\mathsf n]$, $0\le\ell<\mathsf n$. A
+statement ``for $\theta$ in the cell $\ell$'' means $\abs\theta\in I_\ell$, and all the
+cell-wise constants below exist in two versions, one for $\theta\ge0$ and one for
+$\theta\le0$. We do not write the side in the notation. A series whose coefficients are
+polynomials in $(a,b,c,d,e)$ with coefficients in $\mathbb Q[\pi]$ has a well defined norm
+$\nrm\cdot$, and the scripts enclose it by evaluating $\pi$ in ball arithmetic.
+
+\subsection{Exact Lyapunov norms}
+
+We call \emph{family $1$} the full family with parameters $(a,b,c,d,e)$, \emph{family $2$}
+its restriction to $c=0$, and \emph{family $3$} its restriction to $c=0$, $a=2b$. The
+recursion of \cref{sec:lyap} has polynomial coefficients, so it commutes with these
+restrictions, and a restriction does not increase the weighted norm (the weight of $a$ equals
+the weight of $2b$).
+
+\begin{lemma}[Exact Lyapunov data]\label{rad:lyap}
+Let $p$ be homogeneous of degree $n$, either as in \cref{prop:ideal} or in $\cI$. Then
+\[
+ \nrm{T_1(p)}\le\nrm p,\qquad \nrm{T_2(p)}\le\tfrac n3\nrm{p|_{c=0}},\qquad
+ \nrm{T_3(p)}\le\tfrac45\nrm{p(2b,b,0,d,e)} .
+\]
+Moreover the following rational numbers are computed exactly by \texttt{lyap.py}
+\textup{(}run for the three families with $N_\star=30$\textup{)}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $t_{i,n}=\nrm{T_i(v_n)}$ for $i=1,2,3$ and even $n\le N_\star-2$, where $T_i(v_n)$ is
+computed in family $i$ by the formulas of \cref{prop:ideal} with exact divisions;
+\item numbers $h_j\ge\sum_l\nrm{[H_j]_l}$ for $3\le j\le N_\star$, where $[H_j]_l$ is the
+coefficient of $z^lw^{j-l}$ in $H_j$;
+\item numbers $\mathsf q_i\ge\sum_l\nrm{[QH_{N_\star}]_l}$ for $i=1,2,3$, where the
+coefficients $[QH_{N_\star}]_l$ of $z^lw^{N_\star+1-l}$ are restricted to family $i$.
+\end{enumerate}
+In \textup{(b)} and \textup{(c)} the script counts a complex coefficient $x+iy$ as
+$\nrm x+\nrm y$, which is an upper bound of its norm.
+\end{lemma}
+
+\begin{proof}
+The three inequalities are what the proof of \cref{prop:ideal} shows. Indeed $T_2(p)$ is built
+from $p|_{c=0}$ only, with $\nrm U\le\frac23\nrm{p|_{c=0}}$ and a divided difference that
+costs at most $\frac n2$. Also $T_3(p)$ is built from $p(2b,b,0,d,e)$ only, the division by
+$5b^3e$ costs $\frac25$, and the division by $b^2-d^2-e^2$ costs at most $2$. The rest is a
+computation. The script \texttt{check\_consistency.py} checks that the $35$ norms that are
+also in \texttt{tests/focal\_norms.json} coincide, and that a second implementation of the
+recursion (in \texttt{jets.py}) gives the same norms $t_{i,n}$ for $n\le2i+12$.
+\end{proof}
+
+\subsection{Exact jets of the half-turn and a jet-corrected majorant}
+
+In this subsection $\lambda=0$.
+
+\begin{lemma}[Jets of $\xi$]\label{rad:jets}
+For $k\le k_\star$ the coefficient $\xi_k(\theta)$ is a polynomial in $(a,b,c,d,e)$, in
+$\theta$ and in $e^{\pm i\theta}$ with coefficients in $\mathbb Q(i)$. For a monomial $\mu$
+of $(a,b,c,d,e)$ of weight $w_\mu$, write its coefficient in $\xi_k$ as
+$c_\mu(\theta)=\sum_{p,q}c_{\mu,p,q}\,\theta^pe^{iq\theta}$. For a cell $\ell$ and a side
+$\pm$ let $\theta_m=\pm(2\ell+1)\pi/(2\mathsf n)$ be the midpoint, $T=(\ell+1)\pi/\mathsf n$,
+and
+\[
+ n_{k,\ell}=\sum_{\mu}w_\mu\Bigl(\abs{c_\mu(\theta_m)}+\frac{\pi}{2\mathsf n}
+ \sum_{p,q}\abs{c_{\mu,p,q}}\bigl(pT^{p-1}+\abs q\,T^p\bigr)\Bigr).
+\]
+Then $\nrm{\xi_k(\theta)}\le n_{k,\ell}$ for $\theta$ in the cell $\ell$.
+\end{lemma}
+
+\begin{proof}
+The right-hand side of \eqref{rad:eq-xi} contains the factor $r$, so $\xi_k'$ is a polynomial
+in $P$, $S$ and $\xi_0,\dots,\xi_{k-1}$. The primitives of $\theta^pe^{iq\theta}$ are of the
+same form with rational coefficients. This gives the first claim by induction. The script
+\texttt{tseries.py} performs this computation exactly, and \texttt{exact.py} stores the
+result for $k\le8$. For the bound, $\abs{\frac{d}{d\theta}\theta^pe^{iq\theta}}\le
+pT^{p-1}+\abs qT^p$ for $\abs\theta\le T$, and every point of the cell is at distance at most
+$\pi/(2\mathsf n)$ from $\theta_m$. The mean value inequality gives
+$\abs{c_\mu(\theta)}\le\abs{c_\mu(\theta_m)}+\frac\pi{2\mathsf n}\sup\abs{c_\mu'}$. The numbers
+$n_{k,\ell}$ are enclosed by \texttt{cert.py} (function \texttt{nk\_bounds}).
+\end{proof}
+
+For a cell $\ell$ let $\hat{\mathcal N}_\ell=1+\sum_{k=1}^{k_\star}n_{k,\ell}\,r^k$, as a
+polynomial in the formal variable $r$, and let $\mathcal N_\ell(r)$ be its value at a number
+$r>0$. Let $\mathrm{low}_\ell(r)$ be the value at $r$ of the part of order at most $k_\star$
+in $r$ of the formal series $\sigma r\hat{\mathcal N}_\ell^2/(1-\sigma r\hat{\mathcal N}_\ell)$.
+
+\begin{lemma}[Majorant of the tail]\label{rad:tail}
+Let $r>0$ and fix a side. Suppose that numbers $0=Y_{-1}\le Y_0\le\dots\le Y_{\mathsf n-1}$
+satisfy, for every cell $\ell$,
+\begin{equation}\label{rad:eq-tail}
+ 1-\sigma r\bigl(\mathcal N_\ell(r)+Y_\ell\bigr)>0,\qquad
+ Y_{\ell-1}+\frac{\pi}{\mathsf n}\Bigl(\mathcal F_r\bigl(\mathcal N_\ell(r)+Y_\ell\bigr)
+ -\mathrm{low}_\ell(r)\Bigr)<Y_\ell .
+\end{equation}
+Then, for $\theta$ in the cell $\ell$ on that side,
+\[
+ \Xi(\theta):=\sum_{k>k_\star}\nrm{\xi_k(\theta)}\,r^k\le Y_\ell,\qquad\text{hence}\qquad
+ \nrm{\xi(\theta)}_r\le B_\ell:=\mathcal N_\ell(r)+Y_\ell .
+\]
+In particular the series of $\xi(\theta;\cdot)$ converges at every complex radius of modulus at most $r$, on the box
+\eqref{eq:box}, for $\abs\theta\le\pi$, and it is the solution of \eqref{rad:eq-xi}.
+\end{lemma}
+
+\begin{proof}
+For $J\ge k_\star$ put $\Xi_J(\theta)=\sum_{k_\star<k\le J}\nrm{\xi_k(\theta)}r^k$. We prove
+by induction on $J$ that $\Xi_J\le Y_\ell$ on the cell $\ell$, for all $\ell$. This is clear
+for $J=k_\star$. Assume it for $J-1$. For $k_\star<j\le J$, the coefficient of $r^j$ in
+$rP\xi^2/(1+rS\xi)$ involves only $\xi_0,\dots,\xi_{J-1}$. Since
+$\nrm P,\nrm S\le\sigma$ and the norm is submultiplicative, its norm at a point $t$ of the
+cell $\ell'$ is at most the coefficient of $r^j$ in the formal series
+$\sigma r\,y^2/(1-\sigma r\,y)$ with $y=\hat{\mathcal N}_{\ell'}+\hat\Xi_{J-1}(t)$, where
+$\hat\Xi_{J-1}(t)=\sum_{k_\star<k<J}\nrm{\xi_k(t)}r^k$ is a formal polynomial. Here we used
+\cref{rad:jets}. Because $\hat\Xi_{J-1}=O(r^{k_\star+1})$ and the series contains the factor
+$r$, its part of order at most $k_\star$ is the same as for $y=\hat{\mathcal N}_{\ell'}$. All
+coefficients are non-negative. Hence the sum over $k_\star<j\le J$ of these norms times $r^j$
+is at most
+\[
+ \mathcal F_r\bigl(\mathcal N_{\ell'}(r)+\Xi_{J-1}(t)\bigr)-\mathrm{low}_{\ell'}(r)\ \le\
+ \mathcal F_r(B_{\ell'})-\mathrm{low}_{\ell'}(r),
+\]
+by the induction hypothesis and the monotonicity of $\mathcal F_r$. The right-hand side is
+non-negative. Integrating $\xi_j'$ from $0$ to $\theta$, with $\theta$ in the cell $\ell$,
+and summing, we get
+\[
+ \Xi_J(\theta)\le\sum_{\ell'\le\ell}\frac{\pi}{\mathsf n}
+ \bigl(\mathcal F_r(B_{\ell'})-\mathrm{low}_{\ell'}(r)\bigr)\le
+ \sum_{\ell'\le\ell}(Y_{\ell'}-Y_{\ell'-1})=Y_\ell
+\]
+by \eqref{rad:eq-tail}. Let $J\to\infty$. The last claim follows as in the proof of
+\cref{lem:apriori}: $\xi$ is the coefficientwise limit of the Picard iterates, and a series
+of finite norm converges on the box.
+\end{proof}
+
+The script \texttt{cert.py} (class \texttt{Majorant}) constructs $Y_\ell$ by a floating-point
+fixed-point iteration, inflates it by the factor $1+10^{-6}$ and by $10^{-60}$, and then
+\emph{verifies} \eqref{rad:eq-tail} in ball arithmetic. It does so at the five radii where
+the lemma is used: $\hat r$ and $r_2$ (\cref{rad:comp,rad:E}), $1.01\,r_a$
+(\cref{rad:analytic}), and the two localisation radii of \cref{rad:pass}.
+
+\begin{lemma}[Averages]\label{rad:avg}
+In the situation of \cref{rad:tail} \textup{(}on both sides\textup{)}, let $m\ge1$ and
+\[
+ \mathrm{Tot}_r(m)=\frac1{2\mathsf n}\sum_{\pm}\sum_{\ell}\frac{B_\ell^{\,m}}{1-\sigma rB_\ell} .
+\]
+For $0\le j_0\le k_\star$ let $\mathrm{Tail}_r(m,j_0)$ be $\mathrm{Tot}_r(m)$ minus the value
+at $r$ of the part of order at most $j_0$ of the formal series
+$\frac1{2\mathsf n}\sum_\pm\sum_\ell\hat{\mathcal N}_\ell^{\,m}/(1-\sigma r\hat{\mathcal N}_\ell)$,
+and put $\mathrm{Tail}_r(m,j_0)=\mathrm{Tot}_r(m)$ for $j_0<0$. Then
+\[
+ \Bigl\|\Bigl\langle\frac{\xi^m}{1+rS\xi}\Bigr\rangle\Bigr\|_r\le\mathrm{Tot}_r(m),\qquad
+ \sum_{j>j_0}\Bigl\|\Bigl[\Bigl\langle\frac{\xi^m}{1+rS\xi}\Bigr\rangle\Bigr]_j\Bigr\|\,r^j
+ \le\mathrm{Tail}_r(m,j_0),
+\]
+where $[\,\cdot\,]_j$ is the coefficient of $r^j$.
+\end{lemma}
+
+\begin{proof}
+For $\theta$ in the cell $\ell$, the coefficients of $\xi^m/(1+rS\xi)$ are majorised in norm
+by those of $y^m/(1-\sigma ry)$ with $y=\hat{\mathcal N}_\ell+\hat\Xi(\theta)$, where
+$\hat\Xi=O(r^{k_\star+1})$ has non-negative coefficients and value $\Xi(\theta)\le Y_\ell$ at
+$r$. This gives the first bound, since the average is at most the mean of the cell-wise
+suprema. The coefficients of order at most $j_0\le k_\star$ of the majorant do not involve
+$\hat\Xi$. Subtracting them from the total leaves a majorant of the part of order $>j_0$.
+\end{proof}
+
+\subsection{Exact jets of the components}
+
+At $\lambda=0$, \eqref{eq:D0}, \cref{lem:vn,lem:remI,prop:ideal} give, as in the proof of
+\cref{prop:E},
+\begin{equation}\label{rad:eq-comp}
+ D_0=\sum_{i=1}^3g_i\,\mathcal G_i,\qquad
+ \mathcal G_i(r)=\sum_{\substack{n=2i\\ n\ \mathrm{even}}}^{N_\star-2}T_i(v_n)\,r^n\,W_n(r)
+ +\sum_{j\ge N_\star-1}T_i(\varrho_j)\,r^j ,
+\end{equation}
+where $\varrho_j$ is the coefficient of $r^j$ in $\mathcal R_{N_\star}$ and
+$W_n=\avg{\xi^{n+2}/(1+rS\xi)}$. Let $w_{m,j}$ be the coefficient of $r^j$ in
+$\avg{\xi^m/(1+rS\xi)}$.
+
+\begin{lemma}[Jets of the components]\label{rad:comp}
+For $j\le k_\star$ the $w_{m,j}$ are polynomials in $(a,b,c,d,e)$ with coefficients in
+$\mathbb Q[\pi]$. For $i=1,2,3$ put
+\[
+ f_i(r)=\sum_{j=0}^{k_\star}f_{i,j}\,r^j,\qquad
+ f_{i,j}=\frac1{\alpha_i}\sum_{\substack{2i\le n\le 2i+j\\ n\ \mathrm{even}}}
+ T_i(v_n)\,w_{n+2,\,2i+j-n} .
+\]
+Then $f_{i,0}=1$ and $\mathcal G_i=\alpha_ir^{2i}\bigl(f_i+\phi_i\bigr)$ with
+$\phi_i=O(r^{k_\star+1})$. Let $\hat r>0$ be a radius at which \cref{rad:tail} holds. For
+$i=1$ and $i=3$, with $c_1=1$ and $c_3=\frac45$,
+\[
+ \nrm{\phi_i}_{\hat r}\le\frac1{\abs{\alpha_i}\hat r^{2i}}\Bigl(
+ \sum_{\substack{n=2i\\ n\ \mathrm{even}}}^{N_\star-2}t_{i,n}\,\hat r^{\,n}\,
+ \mathrm{Tail}_{\hat r}(n+2,\,2i+k_\star-n)
+ +c_i\,\mathsf q_i\,\hat r^{\,N_\star-1}\,\mathrm{Tot}_{\hat r}(N_\star+1)\Bigr).
+\]
+For $i=2$ the same bound holds with the last term replaced by
+$\frac13\max_{j\ge N_\star-1}(j\,t^j)\;\mathsf q_2\,r_2^{\,N_\star-1}\,\mathrm{Tot}_{r_2}(N_\star+1)$,
+where $r_2=\hat r\,(1+\frac1{N_\star-1})$, $t=\hat r/r_2$, provided \cref{rad:tail} also holds
+at the radius $r_2$.
+\end{lemma}
+
+\begin{proof}
+The averages of $\theta^pe^{iq\theta}$ over $[-\pi,\pi]$ are polynomials in $\pi$ with
+coefficients in $\mathbb Q(i)$, so the first claim follows from \cref{rad:jets}. The script
+\texttt{exact.py} computes the $w_{m,j}$ exactly, with $\pi$ kept symbolic, and asserts that
+they are real. It takes the polynomials $T_i(v_n)$, $n\le2i+k_\star$, from \texttt{jets.py},
+and asserts $T_1(v_2)=-2$, $T_2(v_4)=-\frac23$, $T_3(v_6)=-\frac54$, $T_i(v_n)=0$ for $n<2i$
+(compare \cref{lem:vn}) and $f_{i,0}=1$.
+
+By construction $\alpha_ir^{2i}f_i$ is the part of order at most $2i+k_\star$ of the first sum
+in \eqref{rad:eq-comp}. The second sum starts at order $N_\star-1=29>2i+k_\star$. So
+$\alpha_ir^{2i}\phi_i$ consists of the terms $T_i(v_n)r^n$ times the part of order
+$>2i+k_\star-n$ of $W_n$, and of the second sum. The first kind is bounded by \cref{rad:avg}
+and by the exact norms $t_{i,n}$ of \cref{rad:lyap}.
+
+For the second sum, $QH_{N_\star}(ue^{i\theta},ue^{-i\theta})=u^{N_\star+1}\sum_l[QH_{N_\star}]_l
+e^{i(2l-N_\star-1)\theta}$ and $u=r\xi$, so
+$\mathcal R_{N_\star}=r^{N_\star-1}\avg{\xi^{N_\star+1}\sum_l[QH_{N_\star}]_le^{i(2l-N_\star-1)\theta}/(1+rS\xi)}$.
+This identity can be restricted to family $i$. A restriction does not increase norms, so the
+majorants of \cref{rad:tail,rad:avg} remain valid in family $i$, and
+$\sum_j\nrm{\varrho_j^{(i)}}r^j\le\mathsf q_i\,r^{N_\star-1}\mathrm{Tot}_r(N_\star+1)$ for the
+restricted coefficients $\varrho_j^{(i)}$. By \cref{rad:lyap},
+$\nrm{T_i(\varrho_j)}\le c_i\nrm{\varrho_j^{(i)}}$ for $i=1,3$. This gives the bound at
+$r=\hat r$. For $i=2$ the factor is $\frac j3$, and
+\[
+ \sum_{j\ge N_\star-1}\tfrac j3\nrm{\varrho_j^{(2)}}\hat r^{\,j}\le
+ \tfrac13\max_{j\ge N_\star-1}\bigl(j\,t^j\bigr)\sum_{j}\nrm{\varrho_j^{(2)}}r_2^{\,j} .
+\]
+The script \texttt{cert.py} computes the maximum over $N_\star-1\le j<20N_\star$ and checks
+that $j\,t^j$ decreases for $j\ge20N_\star-1$.
+\end{proof}
+
+\subsection{A first localisation}
+
+\begin{lemma}\label{rad:loc}
+Let $\Gamma$ be a periodic orbit of a normalised field that meets $\abs z\le s_\star$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\abs\lambda\le L_a:=\Phi s_\star$.
+\item If $\abs\lambda\le\mu$ and if $y>0$ satisfies
+\begin{equation}\label{rad:eq-y}
+ 1-\Phi y>0,\qquad s_\star\exp\frac{\pi\mu+10\,y}{1-\Phi y}<y ,
+\end{equation}
+then $\Gamma$ lies in $\abs z<y$, surrounds $0$, and meets every ray from $0$ exactly once.
+\item If $\Gamma$ lies in $\abs z\le y$ and surrounds $0$, with $\Phi y<1$ and
+\[
+ \mathsf a(y)=\frac{10(5+\Phi)y^2}{\pi(1-\Phi y)},\qquad
+ \mathsf b(y)=\frac{(5+\Phi)y}{1-\Phi y}<1,
+\]
+then $\abs\lambda\le\mathsf a(y)/(1-\mathsf b(y))$.
+\end{enumerate}
+Consequently $\abs\lambda\le L_\star$, where $L_\star\le0.002789$ is obtained by the chain
+$L_a\to y_a\to L_b\to y_b\to L_\star$: $y_a$ satisfies \eqref{rad:eq-y} with $\mu=L_a$,
+$L_b=\mathsf a(y_a)/(1-\mathsf b(y_a))\le0.003514$, $y_b\le0.009282$ satisfies
+\eqref{rad:eq-y} with $\mu=L_b$, and $L_\star=\mathsf a(y_b)/(1-\mathsf b(y_b))$.
+\end{lemma}
+
+\begin{proof}
+(a) As in \cref{lem:loc}: at a point $z_*$ of $\Gamma$ of minimal modulus we have $u'=0$,
+that is $\lambda=-P\abs{z_*}$.
+
+(b) As long as $0<u\le y$ we have
+$\abs{d\log u/d\theta}\le(\abs\lambda+\abs{P(\theta)}y)/(1-\Phi y)$. Since
+$P=(a+b)\cos\theta-c\sin\theta+d\cos3\theta+e\sin3\theta$, the integral of $\abs P$ over any
+interval of length $\pi$ is at most $3\cdot2+1\cdot2+\frac12\cdot2+\frac12\cdot2=10$ on the
+box. By \eqref{rad:eq-y} and continuity, the forward and backward half-turns from $z_*$ stay
+in $\abs z<y$, where $\dot\theta>0$. As in \cref{lem:zeros,lem:loc}, their endpoints on the
+opposite ray coincide, so $\Gamma$ is the union of the two arcs. It is a graph over the
+angle.
+
+(c) By (b) we can parametrise $\Gamma$ by $\theta\in[0,2\pi]$, with $u>0$ periodic. The
+periodicity of $\log u$ gives $\int_0^{2\pi}(\lambda+Pu)/(1+Su)\,d\theta=0$, that is
+\[
+ 2\pi\lambda+\int_0^{2\pi}Pu=\int_0^{2\pi}\frac{(\lambda+Pu)Su}{1+Su} .
+\]
+Since $\int_0^{2\pi}\abs P\le20$, the right-hand side is at most
+$\Phi y(2\pi\abs\lambda+20y)/(1-\Phi y)$ in modulus. Since $\int_0^{2\pi}P=0$, for the
+midpoint $m$ of the range of $u$ we get
+$\abs{\int Pu}=\abs{\int P(u-m)}\le20\cdot\frac12\operatorname{osc}u$. The total variation of
+a periodic function is at least twice its oscillation, so
+$\operatorname{osc}u\le\frac12\int_0^{2\pi}\abs{u'}\le\frac12y(2\pi\abs\lambda+20y)/(1-\Phi y)$.
+Altogether $2\pi\abs\lambda\le(5+\Phi)y(2\pi\abs\lambda+20y)/(1-\Phi y)$, which is the claim.
+
+The chain is the successive application of (a), (b), (c), (b), (c). The script
+\texttt{cert.py} verifies \eqref{rad:eq-y} for $y_a$ and $y_b$ in ball arithmetic and checks
+$L_\star\le L_b\le L_a$. The condition $\mathsf b(y)<1$ is tested by an assertion of the
+script.
+\end{proof}
+
+\subsection{The \texorpdfstring{$\lambda$}{lambda}-direction}
+
+In this subsection $\lambda$ is first a formal variable. For a series in $(\lambda,r)$ with
+polynomial coefficients we use the norm $\sum_{i,j}\nrm{c_{i,j}}L^ir^j$, for given $L>0$ and
+$r>0$. It is submultiplicative, and it dominates the norm $\nrm\cdot_r$ of the series in $r$
+obtained by giving $\lambda$ a numerical value with $\abs\lambda\le L$. We keep the notation
+$\nrm\cdot_r$ for it.
+
+\begin{lemma}[The $\lambda$-direction]\label{rad:lambda}
+Let $r>0$ be a radius at which \cref{rad:tail} holds on both sides, with bounds $B_\ell$. Let
+$L>0$, $x=\sigma r$, and fix a side. Suppose that numbers
+$0=Z_{-1}\le Z_0\le\dots\le Z_{\mathsf n-1}$ and $0=\psi_{-1}\le\psi_0\le\dots\le\psi_{\mathsf n-1}$
+satisfy, for every cell $\ell$, with $v_\ell=B_\ell+Z_\ell$,
+\begin{gather*}
+ 1-xv_\ell>0,\qquad
+ Z_{\ell-1}+\frac\pi{\mathsf n}\Bigl(\frac{Lv_\ell}{1-xv_\ell}+\mathcal F_r(v_\ell)-\mathcal F_r(B_\ell)\Bigr)<Z_\ell,\\
+ \gamma_\ell:=\frac{L+2xv_\ell+x^2v_\ell^2}{(1-xv_\ell)^2},\qquad \frac\pi{\mathsf n}\gamma_\ell<1,\qquad
+ \psi_{\ell-1}+\frac\pi{\mathsf n}\Bigl(\frac{v_\ell}{1-xv_\ell}+\gamma_\ell\psi_\ell\Bigr)\le\psi_\ell .
+\end{gather*}
+Then, for $\theta$ in the cell $\ell$,
+\[
+ \nrm{\xi_\lambda(\theta)-\xi_0(\theta)}_r\le Z_\ell,\qquad \nrm{\xi_\lambda(\theta)}_r\le v_\ell,\qquad
+ \nrm{\partial_\lambda\xi_\lambda(\theta)}_r\le\psi_\ell,
+\]
+and $\nrm{\partial_\lambda\xi_\lambda(\pm\pi)\mp\pi}_r\le\psi_{\mathsf n-1}-\pi$. Let
+$\varphi_\star$ and $\psi_\star$ be the maxima over the two sides of $v_{\mathsf n-1}$ and
+$\psi_{\mathsf n-1}$, and
+\[
+ \eta_\star=\sum_{j=3}^{N_\star}\frac j2\,h_j\,(r\varphi_\star)^{j-2},\qquad
+ \tilde e_0'=(1+\eta_\star)\frac{\varphi_\star\psi_\star}{\pi}-1 .
+\]
+Then, for every real $\lambda$ with $\abs\lambda\le L$,
+$\nrm{D_\lambda-D_0-2\lambda}_r\le2\abs\lambda\,\tilde e_0'$.
+\end{lemma}
+
+\begin{proof}
+Write $\xi_\lambda=\xi_0+\vartheta_\lambda$. Then
+\[
+ \vartheta_\lambda'=\frac{\lambda\,\xi_\lambda}{1+rS\xi_\lambda}
+ +\bigl(\mathcal K(\xi_0+\vartheta_\lambda)-\mathcal K(\xi_0)\bigr),\qquad
+ \mathcal K(y)=\frac{rPy^2}{1+rSy}=\sum_{k\ge0}rP(-rS)^ky^{k+2} .
+\]
+The Picard iterates of this equation, starting from $0$, are stationary in each total degree
+in $(\lambda,r)$, because the first term carries the factor $\lambda$ and the difference
+carries the factor $r$. Since $(y+z)^{k+2}-y^{k+2}$ is a polynomial in $(y,z)$ with
+non-negative coefficients, an iterate of norm at most $Z_{\ell'}$ on each cell $\ell'$ gives a
+right-hand side of norm at most
+$Lv_{\ell'}/(1-xv_{\ell'})+\mathcal F_r(v_{\ell'})-\mathcal F_r(B_{\ell'})$ on the cell
+$\ell'$, by \cref{rad:tail}. Integrating cell by cell as in the proof of \cref{rad:tail}, the
+next iterate has norm at most $Z_\ell$ on the cell $\ell$. This gives the first two bounds.
+
+The series $\chi=\partial_\lambda\xi_\lambda$ solves the linear equation
+$\chi'=\xi_\lambda/(1+rS\xi_\lambda)+\partial_uf\cdot\chi$, $\chi(0)=0$, where
+$\partial_uf=(\lambda+2rP\xi_\lambda+r^2PS\xi_\lambda^2)/(1+rS\xi_\lambda)^2$ has no constant
+term and has norm at most $\gamma_\ell$ on the cell $\ell$. The same induction on the Picard
+iterates gives $\nrm\chi\le\psi_\ell$. The constant term of $\xi_\lambda$ in $(\lambda,r)$ is
+$1$, so $\nrm{\xi_\lambda/(1+rS\xi_\lambda)-1}\le v_\ell/(1-xv_\ell)-1$. Subtracting the
+source term $1$ and integrating up to $\abs\theta=\pi$ gives the bound on
+$\partial_\lambda\xi_\lambda(\pm\pi)\mp\pi$.
+
+As in \cref{lem:lambda}, $\partial_\lambda D_\lambda=\Pi(\pi)+\Pi(-\pi)$ with
+$\Pi(\theta)=\frac{h'(x_\theta)}{2x_\theta}\cdot\xi_\lambda(\theta)\cdot
+\frac{\partial_\lambda\xi_\lambda(\theta)}{\theta}$ and $x_\theta=r\xi_\lambda(\theta)$. Here
+$h'(X)/(2X)=1+\sum_{j\ge3}\frac j2(-1)^jc_jX^{j-2}$ with $c_j=\sum_l[H_j]_l$ and
+$\nrm{c_j}\le h_j$ (\cref{rad:lyap}), and $\nrm{x_{\pm\pi}}_r\le r\varphi_\star$. The three
+factors of $\Pi(\pm\pi)$ are therefore $1$ plus terms of norms at most $\eta_\star$,
+$\varphi_\star-1$ and $\psi_\star/\pi-1$. Hence
+$\nrm{\partial_\lambda D_\lambda-2}_r\le2\tilde e_0'$. This holds a fortiori for each
+numerical value of $\lambda$ in $[-L,L]$. Integrate in $\lambda$.
+\end{proof}
+
+The note from which this section is derived justifies \cref{rad:lambda} by ``the same
+induction as for \cref{rad:tail}''. That induction is on the order in $r$ and does not apply
+literally, because the term $\lambda\xi$ carries no factor $r$. The proof above uses the
+total degree in $(\lambda,r)$ instead. The inequalities checked by the script are the ones in
+the statement. The script \texttt{cert.py} (function \texttt{lam\_majorant2}) constructs
+$Z_\ell,\psi_\ell$ by an implicit Euler step in floating point and verifies the hypotheses of
+\cref{rad:lambda} in ball arithmetic.
+
+\subsection{The normalising transformation}
+
+Let $\Lambda_i=\log f_i$, truncated at order $k_\star$ in $r$ \textup{(}recall
+$f_{i,0}=1$\textup{)}, and
+\[
+ \mathsf M=-\tfrac16\bigl(\Lambda_1+\Lambda_2-2\Lambda_3\bigr),\qquad
+ \mathsf V=6\mathsf M-\Lambda_3,\qquad
+ \mathsf m=\bigl[e^{-\mathsf M}\bigr]_{\le k_\star},\qquad
+ \mathsf u=\bigl[e^{\mathsf V}\bigr]_{\le k_\star},
+\]
+where $[\,\cdot\,]_{\le k}$ is the truncation at order $k$ in $r$. So $\mathsf m$ and
+$\mathsf u$ are polynomials of degree $k_\star$ in $r$, with $\mathsf m(0)=\mathsf u(0)=1$,
+whose coefficients are polynomials in $(a,b,c,d,e)$ over $\mathbb Q[\pi]$. They are computed
+exactly by \texttt{exact.py}. Modulo $r^{k_\star+1}$,
+$\log(\mathsf u\,\mathsf m^{2i}f_i)=\mathsf V-2i\mathsf M+\Lambda_i$, which is $0$ for $i=3$
+and $\pm\frac13(\Lambda_1-2\Lambda_2+\Lambda_3)$ for $i=1,2$. Put
+\begin{gather*}
+ \mathsf P_i=\mathsf u\,\mathsf m^{2i}f_i-1=\sum_{j\ge1}\mathsf P_{i,j}\,r^j,\qquad
+ \hat{\mathsf m}(t)=1+\sum_{j\ge1}\nrm{\mathsf m_j}t^j,\\
+ \hat{\mathsf u}(t)=1+\sum_{j\ge1}\nrm{\mathsf u_j}t^j,\qquad
+ \hat f_i(t)=\sum_{j\ge0}\nrm{f_{i,j}}t^j .
+\end{gather*}
+The script \texttt{exact.py} computes $\mathsf P_{i,j}$ exactly for $j\le2k_\star$ and asserts
+$\mathsf P_{3,j}=0$ for $j\le k_\star$. One finds $\mathsf m_1=c-\frac e3$ and
+$\mathsf P_{1,1}=\mathsf P_{2,1}=0$: the first-order term of \cref{lem:W} is entirely
+absorbed. The new variable is
+\[
+ \zeta=\frac{r}{\mathsf m(r)} .
+\]
+
+\begin{lemma}[The change of variable]\label{rad:inverse}
+Let $\rho>0$ and $\hat r>0$ with $\rho\,\hat{\mathsf m}(\hat r)<\hat r$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The equation $r=\zeta\,\mathsf m(r)$ has a unique formal solution $r(\zeta)=\zeta+\dots$
+with polynomial coefficients, and $\nrm{r(\zeta)^j}_\rho\le\hat r^{\,j}$ for $j\ge0$, the norm
+being taken in the variable $\zeta$. Consequently $\nrm{F(r(\zeta))}_\rho\le\nrm F_{\hat r}$
+for every series $F$ in $r$. On the box, $r(\zeta)$ is analytic for $\abs\zeta<\rho$,
+continuous for $\abs\zeta\le\rho$, and $\abs{r(\zeta)}\le\hat r$.
+\item Let $y>0$ satisfy
+\[
+ \hat{\mathsf m}(y)<2,\qquad 1-\bigl(\hat{\mathsf m}(y)-1\bigr)-y\,\hat{\mathsf m}'(y)>0,
+ \qquad y\,(1+\hat q(y))\le\rho,\qquad\text{where }\hat q(y)=\frac1{2-\hat{\mathsf m}(y)}-1 .
+\]
+Then, on the box, $x\mapsto\zeta(x)=x/\mathsf m(x)$ is real analytic and strictly increasing
+on $[-y,y]$, $\abs{\zeta(x)}\le\abs x(1+\hat q(y))$, and $r(\zeta(x))=x$ for $\abs x\le y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The iterates $r_0=0$, $r_{n+1}=\zeta\,\mathsf m(r_n)$ are stationary in each degree, and
+$\nrm{r_n}_\rho\le\hat r$ implies $\nrm{r_{n+1}}_\rho\le\rho\,\hat{\mathsf m}(\hat r)<\hat r$.
+The rest follows from the submultiplicativity of the norm.
+
+(ii) On the box, $\abs{\mathsf m(x)-1}\le\hat{\mathsf m}(y)-1<1$ and
+$\abs{x\,\mathsf m'(x)}\le y\,\hat{\mathsf m}'(y)$ for real $\abs x\le y$. So
+$\mathsf m(x)>0$ and $\zeta'=(\mathsf m-x\mathsf m')/\mathsf m^2>0$. The bound on
+$\abs{\zeta(x)}$ follows from $1/\mathsf m\le1/(2-\hat{\mathsf m}(y))$. Thus
+$\abs{\zeta(x)}\le\rho$ on $[-y,y]$. The function $x\mapsto r(\zeta(x))-x$ is real analytic on
+the interval $\{\abs x\le y,\ \abs{\zeta(x)}<\rho\}$, which contains $0$, and it vanishes near
+$0$ because $r(\zeta)$ is the formal inverse of $\zeta(r)$. It vanishes on the whole interval
+by the identity theorem, and at its endpoints by continuity.
+\end{proof}
+
+We now fix $\hat r$ with $R_\star\hat{\mathsf m}(\hat r)<\hat r$. The script \texttt{cert.py}
+takes $\hat r\le1.07189\,R_\star$ and verifies this inequality. We define
+\[
+ \tilde D(\zeta)=\mathsf u\bigl(r(\zeta)\bigr)\,D_\lambda\bigl(r(\zeta)\bigr) .
+\]
+
+\begin{lemma}[Analyticity and transversality]\label{rad:analytic}
+Let $r_a>0$ with $1.02\,R_\star\,\hat{\mathsf m}(r_a)<r_a$. Suppose that
+\cref{rad:tail,rad:lambda} hold at the radius $1.01\,r_a$ with $L=L_\star$, and that
+\[
+ 1.01\,r_a\,\bigl(\max_{\pm,\ell}B_\ell+\max_\pm Z_{\mathsf n-1}\bigr)\,\Phi<1 .
+\]
+Then, for $\abs\lambda\le L_\star$ on the box, the half-turn solutions $u(\theta;r)$,
+$\abs\theta\le\pi$, exist for $\abs r\le1.01\,r_a$ and satisfy $\abs u<1/\Phi$. The function
+$D_\lambda$ is analytic on $\abs r<1.01\,r_a$, and $s\mapsto\tilde D(R_\star s)$ is analytic
+on $\abs s<1.02$. These three hypotheses are verified by \texttt{cert.py}, with
+$r_a\approx1.0963\,R_\star>\hat r$.
+\end{lemma}
+
+\begin{proof}
+By \cref{rad:lambda}, $\abs{\xi_\lambda(\theta;r)}\le B_\ell+Z_\ell\le\max B+\max Z_{\mathsf n-1}$
+for $\abs r\le1.01\,r_a$, since the $Z_\ell$ increase. This gives the bound on
+$u=r\xi_\lambda$ and the analyticity of $x_\pm=u(\pm\pi;r)$, hence of
+$D_\lambda=(h(x_+)-h(x_-))/(2\pi r^2)$, in which $h(x)=x^2+\dots$ is a polynomial. By
+\cref{rad:inverse}\textup{(i)} with $\rho=1.02R_\star$ and $r_a$ in place of $\hat r$,
+$r(\zeta)$ is analytic on $\abs\zeta<1.02R_\star$ with values in $\abs r\le r_a$.
+\end{proof}
+
+\begin{proposition}[Domination by the generators, normalised form]\label{rad:E}
+For normalised parameters with $\abs\lambda\le L_\star$,
+\[
+ \tilde D(R_\star s)=\sum_{i=0}^3\tilde l_i\,s^{2i}+\tilde E(s),\qquad
+ \tilde l_i=\alpha_ig_iR_\star^{2i},\qquad
+ \nrm{\tilde E}_1\le\sum_{i=0}^3\tilde e_i\tilde A_i,\quad\tilde A_i=\abs{\tilde l_i},
+\]
+where, for $i=1,2,3$,
+\[
+ \tilde e_i=\sum_{j=1}^{2k_\star}\nrm{\mathsf P_{i,j}}\hat r^{\,j}
+ +\sum_{j>2k_\star}\bigl[\hat{\mathsf u}\,\hat{\mathsf m}^{2i}\hat f_i\bigr]_j\hat r^{\,j}
+ +\hat{\mathsf u}(\hat r)\,\hat{\mathsf m}(\hat r)^{2i}\,\nrm{\phi_i}_{\hat r},\qquad
+ \tilde e_0=\hat{\mathsf u}(\hat r)\,(1+\tilde e_0')-1,
+\]
+with $\tilde e_0'$ from \cref{rad:lambda} at the radius $\hat r$ and $L=L_\star$. The certified
+values are
+\[
+ \tilde e_1\le0.0502,\qquad\tilde e_2\le0.0496,\qquad\tilde e_3\le0.0339,\qquad
+ \tilde e_0\le1.929 .
+\]
+Moreover $\tilde D(R_\star s)$ is analytic on $\abs s<1.02$, and $\tilde D(0)=D_\lambda(0)$.
+\end{proposition}
+
+\begin{proof}
+Since $r=\zeta\,\mathsf m(r)$ for $r=r(\zeta)$, \cref{rad:comp} gives
+\[
+ \mathsf u\,g_i\,\mathcal G_i=\alpha_ig_i\,\zeta^{2i}\;\mathsf m^{2i}\,\mathsf u\,(f_i+\phi_i)
+ =\alpha_ig_i\,\zeta^{2i}\bigl(1+\mathsf P_i+\mathsf u\,\mathsf m^{2i}\phi_i\bigr),
+\]
+where the last bracket is a series in $r$ evaluated at $r(\zeta)$. Its distance to $1$ in the
+norm $\nrm\cdot_{\hat r}$ is at most $\tilde e_i$: the coefficients $\mathsf P_{i,j}$,
+$j\le2k_\star$, are exact, and those of higher order are majorised by the coefficients of
+$\hat{\mathsf u}\hat{\mathsf m}^{2i}\hat f_i$. By \cref{rad:inverse}\textup{(i)} with
+$\rho=R_\star$, the same bound holds in the variable $s=\zeta/R_\star$ with the norm
+$\nrm\cdot_1$. For $i=0$ put $X=D_\lambda-D_0$. By \cref{rad:lambda},
+$\nrm X_{\hat r}\le2\abs\lambda(1+\tilde e_0')$, and
+\[
+ \nrm{\mathsf uX-2\lambda}_{\hat r}\le\nrm{\mathsf u-1}_{\hat r}\nrm X_{\hat r}+\nrm{X-2\lambda}_{\hat r}
+ \le2\abs\lambda\bigl(\hat{\mathsf u}(\hat r)(1+\tilde e_0')-1\bigr).
+\]
+Finally $\tilde D=\mathsf uX+\sum_{i\ge1}\mathsf u\,g_i\mathcal G_i$ at $r=r(\zeta)$. The
+analyticity is \cref{rad:analytic}, and $r(0)=0$, $\mathsf u(0)=1$.
+
+All these quantities are evaluated in ball arithmetic by \texttt{cert.py}, from the exact
+data of \texttt{exact.py} and \texttt{lyap.py}. Its output gives $\tilde e_1=0.0501954$,
+$\tilde e_2=0.0495446$, $\tilde e_3=0.0338785$, and $\varphi_\star=1.0671$,
+$\psi_\star=5.33809$, $\eta_\star=0.332378$, $\tilde e_0'=1.41585$, $\tilde e_0=1.92837$, up to
+the last digit. The exact parts $\sum_{j\le2k_\star}\nrm{\mathsf P_{i,j}}\hat r^j$ are
+$0.05013$, $0.04896$ and $1.5\cdot10^{-4}$. The main part of $\tilde e_3$ is the Lyapunov
+remainder.
+\end{proof}
+
+\begin{remark}
+In \cref{prop:E} the constants are $e_1\le0.13$, $e_2\le0.24$, $e_3\le0.385$ at the radius
+$R=1/110$, which is less than half of $R_\star$. The constant $\tilde e_0$ is larger than
+$e_0\le1.26$. As in \cref{prop:division}, it only enters through $\tilde p^{\,3}$.
+\end{remark}
+
+\subsection{Localisation of the roots}
+
+\begin{lemma}[Roots in the normalised variable]\label{rad:roots}
+Let $0<\mu\le L_\star$ and let $y>0$ satisfy \eqref{rad:eq-y}. Suppose that \cref{rad:tail}
+holds at the radius $y$ and \cref{rad:lambda} holds at the radius $y$ with $L=\mu$. Let
+\[
+ \epsilon_\pi=\max_\pm B_{\mathsf n-1}-1,\qquad Y_\pi=\max_\pm Y_{\mathsf n-1},\qquad
+ \psi_\pi=\max_\pm\psi_{\mathsf n-1},\qquad \epsilon=\epsilon_\pi+\mu\,\psi_\pi,
+\]
+all at the radius $y$. Suppose that $\epsilon<1$, that $y$ satisfies the
+hypotheses of \cref{rad:inverse}\textup{(ii)} with $\rho=R_\star$ \textup{(}so that
+$y\le R_\star<\hat r$\textup{)}, and that
+$\hat{\mathsf m}(2t_0)<2$ and $\hat{\mathsf m}(\hat y)<2$, where $t_0=y(1+\epsilon_\pi)$ and
+$\hat y$ is defined below. Let $\Gamma$ be a periodic orbit of a normalised field with
+$\abs\lambda\le\mu$ that meets $\abs z\le s_\star$. Then $\Gamma$ meets the real axis in
+exactly two points $x>0>x'$, and the numbers
+\[
+ \alpha=\zeta(x)/R_\star>0>\beta=\zeta(x')/R_\star
+\]
+are zeros of $\tilde D(R_\star\,\cdot)$. If $\Gamma$ is a limit cycle, their orders are at
+least the multiplicity of $\Gamma$. Distinct orbits give distinct $\alpha$ and distinct
+$\beta$. Moreover
+\[
+ \abs\alpha,\abs\beta\le\tilde q,\qquad\abs{\alpha+\beta}\le\varsigma,\qquad
+ \abs{\alpha\beta}\le\tilde p,
+\]
+with the following constants. First, $\tilde q=y(1+\hat q(y))/R_\star$. Second, let
+$\mathcal Q(t)=1/(2-\hat{\mathsf m}(t))=\sum_j\mathcal Q_jt^j$, let $\Sigma_j$ be the
+coefficient of $x^j$ in the series $\Sigma(x)=\zeta(x)+\zeta(-x\,\xi_0(\pi;x))$, and
+\begin{align*}
+ \hat y&=y\Bigl(\sum_{j=0}^{k_\star}\nrm{\xi_j(\pi)}y^j+Y_\pi\Bigr),\\
+ \varsigma R_\star&=\sum_{j=3}^{k_\star+1}\nrm{\Sigma_j}y^j
+ +y\Bigl(\mathcal Q(y)-\sum_{j<k_\star+1}\mathcal Q_jy^j\Bigr)
+ +\Bigl(\hat y\,\mathcal Q(\hat y)-\sum_{j\le k_\star+1}\mathrm{lw}_jy^j\Bigr)
+ +y\,\mu\,\psi_\pi\,\mathcal Z,\\
+ \mathcal Z&=\sum_{j=0}^{k_\star+1}(j+1)\mathcal Q_jt_0^{\,j}
+ +\frac{k_\star+3}{2^{k_\star+2}}\Bigl(\mathcal Q(2t_0)-\sum_{j=0}^{k_\star+1}\mathcal Q_j(2t_0)^j\Bigr),
+\end{align*}
+where $\mathrm{lw}_j$ is the coefficient of $x^j$ in
+$\sum_{i\ge0}\mathcal Q_i\bigl(x\sum_{j\le k_\star}\nrm{\xi_j(\pi)}x^j\bigr)^{i+1}$. Third,
+\[
+ \tilde p=\frac1{1-\epsilon}\Bigl(\frac{w\,(1+\hat q(y))}{R_\star}\Bigr)^2,\qquad
+ w=s_\star\exp\frac{\frac\pi2\mu+6.8\,y}{1-\Phi y} .
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{rad:loc}\textup{(b)}, $\Gamma$ lies in $\abs z<y$, surrounds $0$ and meets each half
+of the real axis once. Since $y\le\hat r\le r_a$, \cref{rad:analytic} applies to the
+half-turns starting at $x$: they stay in $\abs z<1/\Phi$, where the segment
+$\{-t:0<t<1/\Phi\}$ is transversal to the flow. As in the proof of \cref{lem:zeros}, a periodic
+orbit meets this segment at most once, so $x_+=x_-$ and $D_\lambda(x)=0$. Here we only use
+this direction of \cref{lem:zeros}, which does not need the monotonicity of $h$. For the
+multiplicity, $D_\lambda=(x_+-x_-)\cdot\Psi$ with $\Psi$ analytic, and by the proof of
+\cref{lem:zeros} the order of $x_+-x_-$ at $x$ is the multiplicity of $\Gamma$. The same
+holds at $x'$ with signed radii. By \cref{rad:inverse}\textup{(ii)}, $r(\zeta(x))=x$, so
+$\tilde D(\zeta(x))=\mathsf u(x)D_\lambda(x)=0$, and the orders are preserved because
+$\zeta'\ne0$. The injectivity of $\zeta$ on $[-y,y]$ gives the claim on distinct orbits, and
+$\abs{\zeta(x)}\le\abs x(1+\hat q(y))$ gives the bound $\tilde q$.
+
+\emph{Sum.} We have $x'=-x\,\xi_\lambda(\pi;x)$. At $\lambda=0$ the series $\Sigma(x)$ has
+exact coefficients up to order $k_\star+1=9$, computed by \texttt{exact.py}, which asserts
+$\Sigma_0=\Sigma_1=\Sigma_2=0$. The vanishing of $\Sigma_2$ comes from
+$\xi_1(\pi)=2(\frac e3-c)=-2\mathsf m_1$. The part of order $>9$ of $\zeta(x)=x/\mathsf m(x)$
+is majorised by that of $x\,\mathcal Q(x)$. The part of order $>9$ of
+$\zeta(-x\xi_0(\pi;x))$ is majorised by that of $\hat y(x)\mathcal Q(\hat y(x))$, where
+$\hat y(x)=x(\sum_{j\le k_\star}\nrm{\xi_j(\pi)}x^j+\hat\Xi)$ and $\hat\Xi=O(x^{k_\star+1})$ has
+non-negative coefficients and value at most $Y_\pi$ at $x=y$ (\cref{rad:tail}). The
+coefficients of order at most $9$ of this majorant are the $\mathrm{lw}_j$. This bounds
+$\abs{\Sigma(x)}$ for $0<x\le y$ by the first three terms of $\varsigma R_\star$. For
+$\lambda\ne0$, $\abs{\xi_\lambda(\pi;x)-\xi_0(\pi;x)}\le\mu\psi_\pi$ by \cref{rad:lambda}, and
+the point $x'=-x\xi_\lambda(\pi;x)$ lies on $\Gamma$, so $\abs{x'}<y\le t_0$, while
+$\abs{x\,\xi_0(\pi;x)}\le t_0$ by \cref{rad:tail}. So the segment joining the two points lies in
+$\abs t\le t_0$. On
+$\abs t\le t_0$, $\abs{\zeta'(t)}\le\sum_j(j+1)\mathcal Q_jt_0^{\,j}\le\mathcal Z$, because
+$(j+1)2^{-j}$ decreases. The mean value inequality gives the last term.
+
+\emph{Product.} Let $z_*$ be a point of $\Gamma$ of minimal modulus, so
+$\abs{z_*}\le s_\star$. One of the two half-axes is at angular distance at most $\frac\pi2$
+from $z_*$. On the box, the integral of $\abs P$ over an interval of length $\frac\pi2$ is at
+most $3\sqrt2+\sqrt2+\frac12\cdot2\cdot\frac{2+\sqrt2}3\le6.8$. As in
+\cref{rad:loc}\textup{(b)}, the crossing of $\Gamma$ with this half-axis has modulus at most
+$w$. The other crossing is obtained by the half-turn, and
+$\abs{\xi_\lambda(\pi;x)-1}\le\epsilon_\pi+\mu\psi_\pi=\epsilon$ for $0<x\le y$. Hence
+$\abs{x'}\le x(1+\epsilon)$ and $x\le\abs{x'}/(1-\epsilon)$, so the other crossing has modulus
+at most $w/(1-\epsilon)$ in both cases. Multiply by $(1+\hat q(y))^2/R_\star^2$.
+\end{proof}
+
+For pairs $(\alpha_k,\beta_k)$ as in \cref{rad:roots}, repeated according to multiplicity,
+put $Q_j(s)=\prod_{k\le j}(s-\alpha_k)(s-\beta_k)$ and
+$\tilde\delta_j=(1+\varsigma+\tilde p)^j-1$. As in \cref{sec:div},
+$\nrm{Q_j-s^{2j}}_1\le\tilde\delta_j$ and $\abs{Q_j(0)}\le\tilde p^{\,j}$.
+
+\begin{lemma}[Two passes]\label{rad:pass}
+If a normalised field has a limit cycle that meets $\abs z\le s_\star$, then
+\[
+ \abs\lambda\le L_1,\qquad L_1\le2.889\cdot10^{-4}<L_\star .
+\]
+The hypotheses of \cref{rad:roots} hold with $\mu=L_1$ and a number $y=y_\star\le0.009175$, and
+give
+\[
+ \varsigma\le7.211\cdot10^{-4},\qquad\tilde p\le0.22799,\qquad\tilde q\le0.4867,\qquad
+ \tilde\delta_3\le0.8550,\qquad\epsilon_\pi\le0.02242 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Pass 1.} By \cref{rad:loc}, $\abs\lambda\le L_\star$. The script \texttt{cert.py}
+verifies the hypotheses of \cref{rad:roots} with $\mu=L_\star$ and some $y$, and obtains
+constants $\tilde p^{(1)}$, $\tilde\delta_1^{(1)}$ with $\tilde\delta^{(1)}_1<1$ and
+$\tilde e_0\tau_1<1$, where $\tau_1=\tilde p^{(1)}/(1-\tilde\delta_1^{(1)})$. The cycle gives
+one pair of roots, so $\tilde D(R_\star\cdot)=Q_1G$. The function $\tilde D$ is not
+identically zero, since otherwise all orbits near $0$ would be closed. We repeat the argument
+of \cref{thm:hier}\textup{(1)}. By \cref{rad:E}, $\tilde A_0=2\abs\lambda\le\abs{\tilde
+D(0)}=\abs{\sinh(2\pi\lambda)}/\pi$, and $\abs{\tilde D(0)}=\abs{Q_1(0)G(0)}\le\tilde
+p^{(1)}\nrm G_1$. By \cref{lem:pairs} with \cref{rad:analytic},
+$\nrm G_1\le\nrm{\tilde D_\hi}_1/(1-\tilde\delta_1^{(1)})$, and
+$\nrm{\tilde D_\hi}_1\le\sum_{i\ge1}\tilde A_i+\nrm{\tilde E}_1$. Hence
+\[
+ \tilde A_0\le\frac{\tau_1}{1-\tilde e_0\tau_1}\sum_{i\ge1}(1+\tilde e_i)\tilde A_i,\qquad
+ \abs\lambda\le L_1:=\frac{\tau_1}{2(1-\tilde e_0\tau_1)}\sum_{i=1}^3(1+\tilde e_i)\abs{\alpha_i}\,g_i^{\max}R_\star^{2i},
+\]
+with $(g_1^{\max},g_2^{\max},g_3^{\max})=(1,10,\frac52)$. These bound $\abs{g_i}$ on the box:
+$\abs{g_2}\le1\cdot\frac12\cdot5\cdot4$ and $\abs{g_3}\le1\cdot\frac12\cdot5\cdot1$. The script
+obtains $L_1=2.88837\cdot10^{-4}$ and checks $L_1\le L_\star$. The intermediate constants of
+pass 1 are not printed by the script.
+
+\emph{Pass 2.} The script verifies the hypotheses of \cref{rad:roots} with $\mu=L_1$ and
+$y_\star=0.00917421$, and prints $\varsigma=7.21038\cdot10^{-4}$, $\tilde p=0.227984$,
+$\tilde q=0.48665$, $\tilde\delta_3=0.854997$, $\epsilon_\pi=0.0224168$. The constants
+$\tilde e_i$ of \cref{rad:E} are still valid, because $L_1\le L_\star$.
+\end{proof}
+
+\subsection{Division and proof of the theorem}
+
+\begin{proposition}\label{rad:division}
+Let the normalised field have $\abs\lambda\le L_1$, let $\tilde D(R_\star\,\cdot)$ be not
+identically zero, and let $\tilde D(R_\star\,\cdot)=Q_3G$ with three pairs as in
+\cref{rad:roots,rad:pass} \textup{(}pass 2\textup{)}. Put
+$\tilde e_*\ge\max(\tilde e_1,\tilde e_2)$, $\tilde\kappa=(\tilde e_0-\tilde e_*)_+\tilde p^{\,3}$
+and $V=G-\tilde l_3$. Then $\tilde A_3>0$ and
+\[
+ \nrm V_1\le\tilde{\mathsf F}\tilde A_3,\qquad
+ \tilde{\mathsf F}=\frac{\tilde e_*\tilde\delta_3+\tilde e_3+\tilde\kappa}{1-\tilde\delta_3-\tilde\kappa}\le0.8070<1 .
+\]
+Consequently $G$ has no zero in $\abs s\le1$,
+$\operatorname{sign}G(0)=\operatorname{sign}\tilde l_3$, and
+$\tilde A_0\le(1+\tilde{\mathsf F})\tilde p^{\,3}\tilde A_3$.
+\end{proposition}
+
+\begin{proof}
+The proof of \cref{prop:division} applies word for word. It only uses the decomposition
+$\tilde D=\sum\tilde l_is^{2i}+\tilde E$ with $\nrm{\tilde E}_1\le\sum\tilde e_i\tilde A_i$
+(\cref{rad:E}), the inequality $\tilde e_*\le1$, the inequality
+$\tilde A_0\le\abs{\tilde D(0)}=\abs{\sinh(2\pi\lambda)}/\pi$, the bounds
+$\nrm{Q_3-s^6}_1\le\tilde\delta_3$ and $\abs{Q_3(0)}\le\tilde p^{\,3}$, the analyticity on
+$\abs s<1.02$ (so that $\nrm G_1<\infty$ by \cref{lem:pairs}), and
+$1-\tilde\delta_3-\tilde\kappa>0$. The script \texttt{cert.py} checks
+$\tilde e_*\ge\tilde e_1,\tilde e_2$, $\tilde e_*\le1$, $\tilde\delta_3<1$,
+$1-\tilde\delta_3-\tilde\kappa>0$ and $\tilde{\mathsf F}<1$, and prints
+$\tilde e_*=0.0501954$, $\tilde\kappa=0.0222562$, $\tilde{\mathsf F}=0.806957$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:radius}]
+Assume that the limit cycles meeting $\abs z\le s_\star$ have total multiplicity at least
+three. The field is not a centre, so $D_\lambda\not\equiv0$ and $\tilde D\not\equiv0$. By
+\cref{rad:pass}, $\abs\lambda\le L_1$, each such cycle lies in $\abs z<y_\star$, and it gives a
+pair of zeros $\alpha>0>\beta$ of $\tilde D(R_\star\,\cdot)$ of order at least its
+multiplicity, with distinct pairs for distinct cycles (\cref{rad:roots}). Choose three units,
+form $Q_3$, and apply \cref{lem:pairs,rad:division}: $\tilde D(R_\star\,\cdot)=Q_3G$ with $G$
+zero-free on $\abs s\le1$. A fourth unit of multiplicity would give a zero of $G$ in
+$\abs s\le\tilde q<1$. This proves (1).
+
+For (2), let $\Gamma'$ be another periodic orbit containing a point $z_1$ with
+$0<\abs{z_1}\le\frac1{64}$. Let $y_s>0$ satisfy
+\[
+ 1-\Phi y_s>0,\qquad
+ \frac1{64}\exp\frac{\frac\pi2L_1+6.8\,y_s}{1-\Phi y_s}<y_s,\qquad
+ y_s\,(1+\hat q(y_s))\le R_\star,\qquad y_s\le\hat r .
+\]
+The script \texttt{cert.py} finds such a $y_s$ (its value is about $0.01781$) and verifies
+these inequalities. It tries the radii $1/k$ for $k=52,53,\dots$ and $k=64$ is the first one
+for which they hold. As in the proof of \cref{rad:roots}, following
+$\Gamma'$ from $z_1$ to the nearest half of the real axis, through an angle at most
+$\frac\pi2$, the modulus stays below $y_s$. So $\Gamma'$ meets the real axis at a point $x_1$
+with $0<\abs{x_1}<y_s\le\hat r$, and $D_\lambda(x_1)=0$ by \cref{rad:analytic} and the
+transversality argument. To conclude that $s_1=\zeta(x_1)/R_\star$ is a zero of
+$\tilde D(R_\star\,\cdot)$ with $\abs{s_1}\le1$, different from the roots of $Q_3$, we apply
+\cref{rad:inverse}\textup{(ii)} with $y=y_s$ and $\rho=R_\star$. Its hypothesis
+\begin{equation}\label{rad:eq-mono}
+ 1-\bigl(\hat{\mathsf m}(y_s)-1\bigr)-y_s\,\hat{\mathsf m}'(y_s)>0
+\end{equation}
+is verified by \texttt{cert.py} (check ``zeta monotone up to $y_s$''; the left-hand side is
+enclosed by a ball near $0.8497$). Hence $G(s_1)=0$, which
+contradicts \cref{rad:division}.
+
+For (3): $\tilde A_3>0$ gives $g_3\ne0$. Since $Q_3(0)=\prod\alpha_k\beta_k<0$,
+$\operatorname{sign}\tilde D(0)=-\operatorname{sign}\tilde l_3=\operatorname{sign}g_3$, and
+$\tilde D(0)=\sinh(2\pi\lambda)/\pi$ has the sign of $\lambda$. Hence $\lambda g_3>0$. Next,
+$\tilde A_0\le(1+\tilde{\mathsf F})\tilde p^{\,3}\tilde A_3$ means
+$\abs\lambda\le\frac58(1+\tilde{\mathsf F})\tilde p^{\,3}R_\star^6\abs{g_3}$. As in the proof of
+\cref{thm:main}, \cref{lem:pairs,rad:E} give
+$\sum_{i<3}\tilde A_i\le\sum_i\tilde e_i\tilde A_i+\tilde\delta_3\tilde A_3$, and therefore, for
+$i=1,2$,
+\[
+ (1-\tilde e_i)\tilde A_i\le\bigl(\tilde e_3+\tilde\delta_3
+ +(\tilde e_0-1)(1+\tilde{\mathsf F})\tilde p^{\,3}\bigr)\tilde A_3 .
+\]
+Dividing by $\abs{be(2a+b)}\ne0$, respectively by $\abs b\ne0$, gives the two inequalities.
+The script prints the three constants $6.62993\cdot10^{-4}$, $8.17859\cdot10^{-8}$ and
+$6.76896\cdot10^{-13}$, which are below the constants of the statement.
+\end{proof}
+
+\subsection{The hierarchy at the radius \texorpdfstring{$1/120$}{1/120}}\label{rad:sec-hier}
+
+The constants certified for \cref{thm:radius} also give the analogue of \cref{thm:hier} on the
+disc $\abs z\le1/120$, which is three times larger than the disc of \cref{thm:hier}. No new
+analytic estimate is needed. The only new computation is a rational combination of the balls
+$\tilde e_i$, $\varsigma$, $\tilde p$ printed by \texttt{cert.py}.
+
+\begin{theorem}\label{thm:hier-radius}
+Let \eqref{eq:field} be normalised and put $R_\star=1/52$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If a limit cycle meets $\abs z\le1/120$, then
+\[
+ \abs\lambda\le R_\star^2\Bigl(\tfrac34\abs{g_1}+\tfrac14R_\star^2\abs{g_2}
+ +\tfrac12R_\star^4\abs{g_3}\Bigr).
+\]
+\item If the limit cycles meeting $\abs z\le1/120$ have total multiplicity at least two, then
+\[
+ \abs{g_1}\le R_\star^2\Bigl(\tfrac14\abs{g_2}+\tfrac9{20}R_\star^2\abs{g_3}\Bigr),\qquad
+ \abs{\lambda}\le R_\star^4\Bigl(\tfrac1{20}\abs{g_2}+\tfrac1{11}R_\star^2\abs{g_3}\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In both cases a limit cycle meets $\abs z\le s_\star$, so the field is not a centre, and
+\cref{rad:pass} gives $\abs\lambda\le L_1\le L_\star$ and the hypotheses of \cref{rad:roots}
+with $\mu=L_1$, $y=y_\star$. By \cref{rad:roots}, every limit cycle meeting $\abs z\le s_\star$
+gives a pair of zeros $\alpha>0>\beta$ of $\tilde D(R_\star\,\cdot)$, of order at least its
+multiplicity, with $\abs\alpha,\abs\beta\le\tilde q<1$, $\abs{\alpha+\beta}\le\varsigma$ and
+$\abs{\alpha\beta}\le\tilde p$, and distinct cycles give distinct pairs. By \cref{rad:E},
+$\tilde D(R_\star s)=\sum_i\tilde l_is^{2i}+\tilde E(s)$ is analytic on $\abs s<1.02$, with
+$\nrm{\tilde E}_1\le\sum_i\tilde e_i\tilde A_i$. Moreover
+$\tilde A_0=2\abs\lambda\le\abs{\sinh(2\pi\lambda)}/\pi=\abs{\tilde D(0)}$. We use the certified
+bounds $\tilde e_0\le1.929$, $\tilde e_1\le0.0502$, $\tilde e_2\le0.0496$, $\tilde e_3\le0.0339$,
+$\varsigma\le7.211\cdot10^{-4}$ and $\tilde p\le0.22799$ of \cref{rad:E,rad:pass}.
+
+(1) One cycle gives one pair, and $\tilde D(R_\star\,\cdot)=Q_1G$ with
+$\tilde\delta_1=\varsigma+\tilde p<1$. Let $\lo,\hi$ be relative to degree $2$. By
+\cref{lem:pairs}, $\nrm{\tilde D_\hi}_1\ge(1-\tilde\delta_1)\nrm G_1$. With
+$\tau_1=\tilde p/(1-\tilde\delta_1)$,
+\[
+ \tilde A_0\le\abs{Q_1(0)G(0)}\le\tilde p\,\nrm G_1\le\tau_1\nrm{\tilde D_\hi}_1
+ \le\tau_1\Bigl(\sum_{i\ge1}(1+\tilde e_i)\tilde A_i+\tilde e_0\tilde A_0\Bigr).
+\]
+The script checks $\tilde e_0\tau_1<1$ (the value of $\tau_1$ is $0.2956$). Hence
+$\tilde A_0\le\frac{\tau_1}{1-\tilde e_0\tau_1}\sum_{i\ge1}(1+\tilde e_i)\tilde A_i$. Since
+$\tilde A_i=\abs{\alpha_i}\abs{g_i}R_\star^{2i}$ with $\abs\alpha=(2,2,\frac23,\frac54)$, this
+reads $\abs\lambda\le\sum_{i=1}^3\mathsf c_i\abs{g_i}R_\star^{2i}$ with
+$\mathsf c_i=\tau_1(1+\tilde e_i)\abs{\alpha_i}/(2(1-\tilde e_0\tau_1))$. The script obtains
+$\mathsf c_1=0.72192$, $\mathsf c_2=0.24049$, $\mathsf c_3=0.44419$, up to the last digit.
+
+(2) Two units of multiplicity give two pairs, repeated if they come from a double cycle, and
+$\tilde D(R_\star\,\cdot)=Q_2G$ with $\tilde\delta_2=(1+\varsigma+\tilde p)^2-1<1$ (its value is
+$0.5098$) and $\abs{Q_2(0)}\le\tilde p^{\,2}$. Let $\lo,\hi$ be relative to degree $4$, so that
+$\tilde D_\lo=\tilde l_0+\tilde l_1s^2+\tilde E_\lo$ and
+$\tilde D_\hi=\tilde l_2s^4+\tilde l_3s^6+\tilde E_\hi$. By \cref{lem:pairs},
+$\nrm{\tilde D_\lo}_1\le\tilde\delta_2\nrm{\tilde D_\hi}_1$, hence
+\[
+ \tilde A_0+\tilde A_1\le\nrm{\tilde E_\lo}_1+\tilde\delta_2\bigl(\tilde A_2+\tilde A_3
+ +\nrm{\tilde E_\hi}_1\bigr)\le\sum_{i=0}^3\tilde e_i\tilde A_i
+ +\tilde\delta_2\bigl(\tilde A_2+\tilde A_3\bigr).
+\]
+As in (1), $\tilde A_0\le\tilde p^{\,2}\nrm G_1\le\tau_2\nrm{\tilde D_\hi}_1$ with
+$\tau_2=\tilde p^{\,2}/(1-\tilde\delta_2)$, and $\tilde e_0\tau_2<1$, so
+\[
+ \tilde A_0\le\mathsf t\,\bigl(\tilde e_1\tilde A_1+(1+\tilde e_2)\tilde A_2
+ +(1+\tilde e_3)\tilde A_3\bigr),\qquad \mathsf t=\frac{\tau_2}{1-\tilde e_0\tau_2}.
+\]
+Here $\tilde e_0>1$. Inserting the bound of $\tilde A_0$ in the previous inequality, written as
+$(1-\tilde e_1)\tilde A_1\le(\tilde e_0-1)\tilde A_0+(\tilde e_2+\tilde\delta_2)\tilde A_2
++(\tilde e_3+\tilde\delta_2)\tilde A_3$, gives, with $\mathsf w=(\tilde e_0-1)\mathsf t$,
+\[
+ \bigl(1-\tilde e_1-\mathsf w\tilde e_1\bigr)\tilde A_1\le
+ \bigl(\tilde e_2+\tilde\delta_2+\mathsf w(1+\tilde e_2)\bigr)\tilde A_2
+ +\bigl(\tilde e_3+\tilde\delta_2+\mathsf w(1+\tilde e_3)\bigr)\tilde A_3 .
+\]
+The script checks $1-\tilde e_1-\mathsf w\tilde e_1>0$ and obtains
+$\tilde A_1\le0.73030\,\tilde A_2+0.71164\,\tilde A_3$, that is
+$\abs{g_1}\le R_\star^2(0.24344\,\abs{g_2}+0.44478\,R_\star^2\abs{g_3})$. Inserting this in the
+bound of $\tilde A_0$ gives
+$\abs\lambda\le R_\star^4(0.048248\,\abs{g_2}+0.089082\,R_\star^2\abs{g_3})$. All these
+constants are below those of the statement. They are computed in ball arithmetic by
+\texttt{cert\_hier.py}, which runs \texttt{cert.py} unchanged and then performs the operations
+above on its balls.
+\end{proof}
+
+\begin{corollary}[Explicit regions with no cycle, or with at most one simple cycle]\label{rad:cor-unique}
+Let \eqref{eq:field} be normalised and $R_\star=1/52$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\abs\lambda>R_\star^2\bigl(\frac34\abs{g_1}+\frac14R_\star^2\abs{g_2}
++\frac12R_\star^4\abs{g_3}\bigr)$, no limit cycle meets $\abs z\le1/120$. This holds in
+particular whenever $\abs\lambda\ge2.78\cdot10^{-4}$.
+\item If $\abs{bc}>R_\star^2\bigl(\frac14\abs{g_2}+\frac9{20}R_\star^2\abs{g_3}\bigr)$, at most
+one limit cycle meets $\abs z\le1/120$, and it has multiplicity one, so it is hyperbolic. This
+holds in particular whenever $\abs{bc}\ge10^{-3}$.
+\item With the constants of \cref{thm:hier}: if $\abs{bc}\ge4.14\cdot10^{-4}$, at most one limit
+cycle meets $\abs z\le1/360$, and it is hyperbolic. If $\abs\lambda\ge1.66\cdot10^{-5}$, no
+limit cycle meets $\abs z\le1/360$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) and (b) are the contrapositives of \cref{thm:hier-radius}, with $g_1=bc$. A limit cycle
+whose multiplicity is one corresponds to a simple zero of the displacement function, so its
+return map has a derivative different from $1$. For the numerical values we use the bounds
+$\abs{g_1}\le1$, $\abs{g_2}\le10$, $\abs{g_3}\le\frac52$ on the box \eqref{eq:box}, as in the
+proof of \cref{rad:pass}. The right-hand side of (a) is then at most
+$2.7771\cdot10^{-4}$ and that of (b) at most $9.2472\cdot10^{-4}$. (c) is the same argument
+with \cref{thm:hier} and $R=1/110$: the two right-hand sides are at most $4.1324\cdot10^{-4}$
+and $1.6543\cdot10^{-5}$. These four numbers are computed in exact rational arithmetic by
+\texttt{hier\_corollary\_constants.py}.
+\end{proof}
+
+\begin{remark}[Comparison with \cref{thm:hier}, and how sharp the constants are]\label{rad:hier-compare}
+The hypotheses of \cref{thm:hier-radius} are weaker than those of \cref{thm:hier}, because the
+disc is larger, and its conclusions are weaker in absolute terms: for one cycle the coefficient
+of $\abs{g_1}$ is $\frac34R_\star^2\approx2.8\cdot10^{-4}$ instead of
+$\frac15(1/110)^2\approx1.7\cdot10^{-5}$. Neither statement implies the other. The first-order
+model $D_\lambda\approx2\lambda-2g_1r^2-\frac23g_2r^4$ predicts $\abs\lambda\approx\abs{g_1}r^2$
+for a cycle of radius $r$, and $\abs{g_1}\approx\frac23\abs{g_2}r^2$ for a double cycle of
+radius $r$. At $r=1/120$ these are $0.19\,R_\star^2\abs{g_1}$ and $0.125\,R_\star^2\abs{g_2}$,
+so one expects that the constants $\frac34$ and $\frac14$ of \cref{thm:hier-radius} cannot be
+improved by more than factors of about $4$ and $2$. This is a heuristic. A numerical experiment with the integrator of
+\cref{sec:computer} at 30 digits (\texttt{hier120\_numeric.py}; an attempt at refutation, not a
+proof) agrees with this. On $14$ random normalised fields with a cycle crossing the real axis at
+$x_0\in[1/200,1/120]$, the ratio of $\abs\lambda$ to the bound of
+\cref{thm:hier-radius}\textup{(1)} is at most $0.25$. On $8$ random fields with a double cycle
+at $x_0\in[1/140,1/120]$, the ratios for the two bounds of
+\cref{thm:hier-radius}\textup{(2)} are at most $0.501$ and $0.235$.
+\end{remark}
+
+\subsection{Larger discs: a cruder explicit bound}\label{rad:sec-jensen}
+
+Beyond $1/120$ the division argument of \cref{rad:division} fails, but the objects of this
+section still give an explicit, much weaker bound on larger discs. The only new ingredient is
+Jensen's formula. In this subsection $R_\circ$ and $s_\circ$ play the roles of $R_\star$ and
+$s_\star$; the quantities attached to them carry a circle.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Certified bounds of \cref{rad:jensen}. $M$ bounds the total multiplicity of the limit
+cycles meeting $\abs z\le s_\circ$ (normalised field). $R_\circ$ is the auxiliary radius, $q_\circ$ the
+localisation bound of \cref{rad:roots}, $\omega$ the radius of the circle used in Jensen's formula,
+and $n_\circ$ the certified upper bound for the number of zeros of $\tilde D(R_\circ\,\cdot)$ in
+$\abs\sigma\le q_\circ$, so that $M=\lfloor n_\circ/2\rfloor$. Values are rounded upwards; the script prints
+balls.}\label{rad:table-jensen}
+\begin{tabular}{rrrrrrrrrr}
+\hline
+$1/s_\circ$ & $120$ & $100$ & $90$ & $80$ & $75$ & $70$ & $65$ & $60$ & $58$\\
+$M$ & $9$ & $12$ & $16$ & $23$ & $30$ & $41$ & $61$ & $125$ & $271$\\
+\hline
+$1/R_\circ$ & $45$ & $45$ & $45$ & $45$ & $40$ & $36$ & $34$ & $31$ & $31$\\
+$10^3L_\circ$ & $2.79$ & $4.43$ & $5.89$ & $8.32$ & $10.3$ & $13.1$ & $17.8$ & $27.3$ & $34.9$\\
+$q_\circ$ & $0.426$ & $0.530$ & $0.605$ & $0.710$ & $0.693$ & $0.694$ & $0.747$ & $0.815$ & $0.907$\\
+$400\,\omega$ & $119$ & $122$ & $124$ & $125$ & $70$ & $36$ & $25$ & $7$ & $4$\\
+$n_\circ$ & $19.7$ & $26.0$ & $32.6$ & $47.3$ & $61.7$ & $82.8$ & $123.7$ & $250.8$ & $543.8$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Explicit bounds on larger discs]\label{rad:jensen}
+Let \eqref{eq:field} be normalised and let $(s_\circ,M)$ be one of the pairs of
+\cref{rad:table-jensen}. Then the limit cycles meeting the closed disc $\abs z\le s_\circ$ have
+total multiplicity at most $M$. For any field \eqref{eq:field} with
+$K=\max(\abs A,\abs B,2\abs C)>0$, the same holds on the disc $\abs z\le s_\circ/K$, and $K$ may be
+replaced by $K_{\mathrm{box}}$ when $B$ is real.
+\end{proposition}
+
+For $s_\circ\le1/120$, \cref{thm:radius} is much better; the column $s_\circ=1/120$ is only a check
+of consistency. The bounds are not expected to be close to the truth (\cref{rad:jensen-limits}).
+
+\begin{proof}
+The last sentence follows from the first as \cref{rad:cor} follows from \cref{thm:radius}. Fix a
+column of \cref{rad:table-jensen} and write $R=R_\circ$, $s=s_\circ$.
+
+\emph{Step 0: the lemmas at the new radii.} The statements and proofs of
+\cref{rad:loc,rad:lambda,rad:inverse,rad:analytic,rad:E,rad:roots} use the values $R_\star=1/52$
+and $s_\star=1/120$ only through the inequalities that \texttt{cert.py} checks. The script
+\texttt{jensen5b.py} runs \texttt{cert.py}, unchanged, with $(R,s)$ in place of
+$(R_\star,s_\star)$, up to and including the first localisation pass of \cref{rad:pass}, and
+verifies the same inequalities. It obtains a bound $L_\circ$ such that $\abs\lambda\le L_\circ$ for
+every periodic orbit meeting $\abs z\le s$ (\cref{rad:loc}), the constants
+$e^\circ_0,\dots,e^\circ_3$ of \cref{rad:E} at the radius $R$ with $L=L_\circ$, and a number
+$y_\circ$ for which the hypotheses of \cref{rad:roots} hold with $\mu=L_\circ$, with the bound
+$q_\circ<1$ of \cref{rad:table-jensen} in place of $\tilde q$. The second pass of \cref{rad:pass},
+which needs a smaller $\tilde p$, is not used. Consequently, if $f(\sigma)=\tilde D(R\sigma)$,
+every limit cycle meeting $\abs z\le s$ gives two zeros $\alpha>0>\beta$ of $f$ with
+$\abs\alpha,\abs\beta\le q_\circ$, each of order at least the multiplicity of the cycle, and
+distinct cycles give distinct zeros. If $\mu$ denotes the total multiplicity of these cycles, $f$
+has at least $2\mu$ zeros, counted with multiplicity, in $\abs\sigma\le q_\circ$. We may assume
+$\mu\ge1$. As in the proof of \cref{thm:radius}, the field is then not a centre, so
+$f\not\equiv0$.
+
+\emph{Step 1: a triangular structure.} The proof of \cref{rad:E} gives more than its statement:
+\[
+ f(\sigma)=\Lambda_0(\sigma)+\sum_{i=1}^3l_i\,\sigma^{2i}\,G_i(\sigma),\qquad
+ l_i=\alpha_ig_iR^{2i},\qquad \nrm{G_i-1}_1\le e^\circ_i,\qquad
+ \nrm{\Lambda_0-2\lambda}_1\le e^\circ_0A_0,
+\]
+where $A_0=2\abs\lambda$, $A_i=\abs{l_i}$, $G_i=1+\mathsf P_i+\mathsf u\,\mathsf m^{2i}\phi_i$
+evaluated at $r(R\sigma)$, and $\Lambda_0=\mathsf u\,(D_\lambda-D_0)$ evaluated at $r(R\sigma)$.
+Since $\mathsf P_i$ and $\phi_i$ have no constant term and $r(0)=0$, $G_i(0)=1$. Since $D_0(0)=0$
+and $\mathsf u(0)=1$, $\Lambda_0(0)=f(0)=\sinh(2\pi\lambda)/\pi$. Let $c_k$ be the coefficient of
+$\sigma^k$ in $f$. Then $\abs{c_0}=\abs{\sinh(2\pi\lambda)}/\pi\ge A_0$. For $i\ge1$, the
+coefficient $c_{2i}$ is the sum of $l_i$, of the coefficient of $\sigma^{2i}$ in
+$\Lambda_0-2\lambda$ (modulus at most $e^\circ_0A_0$), and, for $1\le j<i$, of $l_j$ times the
+coefficient of $\sigma^{2i-2j}$ in $G_j-1$ (modulus at most $e^\circ_jA_j$, because
+$2i-2j\ge2$). The terms with $j>i$ start at order $2j>2i$. Hence
+\[
+ \abs{c_{2i}}\ge A_i-\sum_{j<i}e^\circ_jA_j\quad(i=1,2,3),\qquad
+ \sup_{\abs\sigma\le1}\abs{f(\sigma)}\le\nrm f_1\le\sum_{i=0}^3(1+e^\circ_i)A_i ,
+\]
+the second inequality by \cref{rad:analytic}, which makes $f$ analytic on $\abs\sigma<1.02$.
+
+\emph{Step 2: a lower bound on a circle.} Let $0<\omega<1$. By Cauchy's inequality,
+$\max_{\abs\sigma=\omega}\abs f\ge\abs{c_k}\omega^k$ for every $k$, so
+\[
+ \max_{\abs\sigma=\omega}\abs{f}\ge\Lambda:=\max\Bigl(A_0,\ \max_{1\le i\le3}\omega^{2i}
+ \bigl(A_i-\textstyle\sum_{j<i}e^\circ_jA_j\bigr)\Bigr).
+\]
+We have $\Lambda>0$. Indeed, if $\lambda\ne0$ then $\Lambda\ge A_0>0$. If $\lambda=0$ and
+$g_1=g_2=g_3=0$, all $A_i$ vanish and $f\equiv0$ by \cref{rad:E}, which was excluded. Otherwise
+take the smallest $i$ with $A_i>0$: the corresponding term of $\Lambda$ is $\omega^{2i}A_i>0$.
+
+\emph{Step 3: the ratio.} Put $\bar A_0=1$ and
+$\bar A_i=\omega^{-2i}+\sum_{j<i}e^\circ_j\bar A_j$ for $i=1,2,3$, and
+$K_\circ(\omega)=\sum_{i=0}^3(1+e^\circ_i)\bar A_i$. By homogeneity we may assume $\Lambda=1$.
+Then $A_0\le1$ and $A_i\le\omega^{-2i}+\sum_{j<i}e^\circ_jA_j$, so $A_i\le\bar A_i$ by induction on
+$i$ (the $e^\circ_j$ are non-negative), and $\sup_{\abs\sigma\le1}\abs f\le K_\circ(\omega)\Lambda$.
+
+\emph{Step 4: Jensen's formula.} Let $w$ be a point of the circle $\abs\sigma=\omega$ where
+$\abs f$ is maximal, so $\abs{f(w)}\ge\Lambda>0$, and let
+$\varphi_w(\sigma)=(\sigma-w)/(1-\bar w\sigma)$. The function $F=f\circ\varphi_w^{-1}$ is analytic
+on a neighbourhood of the closed unit disc, $\sup_{\abs\xi\le1}\abs F\le K_\circ(\omega)\Lambda$ and
+$\abs{F(0)}=\abs{f(w)}\ge\Lambda$. By Jensen's formula, the number $n(t)$ of zeros of $F$ in
+$\abs\xi\le t$, counted with multiplicity, satisfies $n(t)\log(1/t)\le\log K_\circ(\omega)$. If
+$\abs\sigma\le q_\circ$ then
+$\abs{\varphi_w(\sigma)}\le t:=(q_\circ+\omega)/(1+q_\circ\omega)<1$, and $\varphi_w$ is a bijection
+that preserves the orders of zeros. Hence, by Step 0,
+\[
+ 2\mu\le n_\circ(\omega):=\frac{\log K_\circ(\omega)}{\log\bigl((1+q_\circ\omega)/(q_\circ+\omega)\bigr)} .
+\]
+
+\emph{Step 5: the certificate.} The script \texttt{jensen5b.py} evaluates $n_\circ(\omega)$ in
+ball arithmetic, with the upper endpoints of the balls of $e^\circ_i$ and $q_\circ$ (the quantity
+increases with each of them), for $\omega=k/400$, $1\le k\le399$, keeps the smallest upper bound,
+and checks in ball arithmetic that it is less than $2(M+1)$. Hence $\mu\le M$. The values are in
+\cref{rad:table-jensen}.
+\end{proof}
+
+\begin{remark}[Reproduction and limits]\label{rad:jensen-limits}
+\textup{(i)} \texttt{jensen5b.py} imports \texttt{jensen\_base.py}, which is produced from
+\texttt{cert.py} by \texttt{make\_jensen\_base.py}: the code is cut after the first localisation
+pass, early failures return an error, and two checks are added ($\hat{\mathsf u}(y_\circ)-1<1$ and
+$\hat{\mathsf m}(y_\circ)-1<1$; the second is already implied by the localisation, the first is not
+used in the proof). Each column runs in about a minute, after \texttt{lyap.py} and
+\texttt{exact.py}. All the scripts and outputs are in \texttt{jensen/}. The values for
+$1/s_\circ\in\{120,100,90,80,75,70\}$ were first obtained by an earlier version of the same
+script, and a separate recomputation of Steps~3 to~5 in interval arithmetic (\texttt{mpmath}),
+starting from the printed constants rounded upwards, gave the same integers.
+
+\textup{(ii)} The bounds are crude: Cauchy's inequality coefficient by coefficient, a worst case
+over the coefficients, and a fixed grid for $\omega$. On the disc $\abs z\le1/120$ the true bound is
+three (\cref{thm:radius}) while \cref{rad:jensen} gives nine. We expect three to remain the true
+value on all the discs of \cref{rad:table-jensen}, but we cannot prove it.
+
+\textup{(iii)} Beyond $s_\circ=1/58$ the method fails in the runs we made. At $s_\circ=1/57$ the
+localisation of \cref{rad:roots} fails for $R_\circ=1/32$ and $1/33$; for $R_\circ=1/30$ the
+analyticity of \cref{rad:analytic} on $\abs\sigma<1.02$ is not certified, and for $R_\circ=1/28$
+not even the radius $\hat r$ of \cref{rad:inverse} exists; at $s_\circ=1/48$ already the first
+step $y_a$ of \cref{rad:loc} does not exist, independently of $R_\circ$. The constants $e^\circ_i$
+also grow very fast with $R_\circ$ (at $R_\circ=1/31$, $e^\circ_3\approx6.7\cdot10^7$), which is
+why $M$ grows quickly near $1/60$. Only the cycles of small amplitude around a focus are covered;
+the proposition says nothing about large cycles.
+\end{remark}
+
+\subsection{Certified constants and scripts}\label{rad:scripts}
+
+The main constants are the following. They are printed by \texttt{cert.py} in the file
+\texttt{cert\_output\_main.txt} of \texttt{tests/radius/}.
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\hline
+$R_\star$, $s_\star$ & $1/52$, $1/120$ & $L_b$, $L_\star$ & $0.00351351$, $0.00278831$\\
+$N_\star$, $k_\star$, $\mathsf n$ & $30$, $8$, $512$ & $L_1$ & $2.88837\cdot10^{-4}$\\
+$\hat r/R_\star$ & $1.07188$ & $y_\star$ & $0.00917421$\\
+$\tilde e_1$, $\tilde e_2$, $\tilde e_3$ & $0.0501954$, $0.0495446$, $0.0338785$ & $\varsigma$ & $7.21038\cdot10^{-4}$\\
+$\tilde e_0$, $\eta_\star$ & $1.92837$, $0.332378$ & $\tilde p$, $\tilde q$ & $0.227984$, $0.48665$\\
+$\tilde\delta_3$, $\tilde\kappa$ & $0.854997$, $0.0222562$ & $\tilde{\mathsf F}$ & $0.806957$\\
+separation & $1/64$ & $\max_{\pm,\ell}B_\ell$ at $\hat r$ & $1.09965$\\
+\hline
+\end{tabular}
+\end{center}
+
+The scripts are run by \texttt{tests/radius/run\_all.sh} (about three minutes on one core).
+\begin{itemize}[leftmargin=*]
+\item \texttt{lyap.py} (exact rationals) computes the data of \cref{rad:lyap} for the three
+families.
+\item \texttt{tseries.py} (exact) implements the expansion of \cref{rad:jets} and the
+averages of \cref{rad:comp}. \texttt{jets.py} (exact) recomputes the polynomials $T_i(v_n)$
+for small $n$.
+\item \texttt{exact.py 8} (exact, $\pi$ symbolic) computes $\xi_k$, $w_{m,j}$, $f_i$,
+$\mathsf m$, $\mathsf u$, $\mathsf P_i$, $\xi_k(\pi)$ and $\Sigma_j$, with the assertions
+quoted in \cref{rad:comp,rad:roots} and before \cref{rad:inverse}.
+\item \texttt{check\_consistency.py} (exact) is the cross-check quoted in \cref{rad:lyap}.
+\item \texttt{cert.py 52 120 30 8 512} is the main certificate. It verifies in ball
+arithmetic the inequalities of \cref{rad:jets,rad:tail,rad:avg,rad:comp,rad:loc,rad:lambda,%
+rad:analytic,rad:E,rad:roots,rad:pass,rad:division} and of the proof of \cref{thm:radius},
+including \eqref{rad:eq-mono}. Its output ends with $25$ named checks and the line
+\texttt{ALL CHECKS PASSED}.
+\item \texttt{cert\_hier.py} runs \texttt{cert.py 52 120 30 8 512} unchanged and derives, in
+ball arithmetic, the constants of \cref{thm:hier-radius} from the balls $\tilde e_i$,
+$\varsigma$, $\tilde p$. It adds $11$ named checks. The script
+\texttt{hier\_from\_published\_bounds.py} checks in exact rational arithmetic that the
+inequalities of \cref{thm:hier-radius} also follow from the six rounded bounds quoted at the
+beginning of its proof. The script
+\texttt{hier\_corollary\_constants.py} (exact rationals) gives the four numbers of
+\cref{rad:cor-unique}, and \texttt{hier120\_numeric.py} is the numerical experiment of
+\cref{rad:hier-compare}, which is not part of the proof.
+\item \texttt{jensen/jensen5b.py} \textup{(}with \texttt{jensen\_base.py}, built from
+\texttt{cert.py} by \texttt{make\_jensen\_base.py}\textup{)} certifies \cref{rad:jensen}, one
+column of \cref{rad:table-jensen} per run: \texttt{python3 jensen5b.py 45 120 30 8 512}, and so on.
+Its outputs are in \texttt{jensen/out/}, together with those of the failed runs quoted in
+\cref{rad:jensen-limits}.
+\item \texttt{check\_jets.py} and \texttt{true\_radius.py} are numerical and are not part of
+the proof (\cref{rad:numerics}).
+\end{itemize}
+
+\begin{remark}[Rigour of the certificate]\label{rad:rigour}
+Floating-point numbers are used in \texttt{cert.py} to guess candidates ($\hat r$, $r_a$, the
+numbers $y$, $Y_\ell$, $Z_\ell$), and each candidate is then converted to an exact ball and
+the inequality is verified. The balls converted to double precision ($Y_\pi$, $\tilde e_*$, $\tilde\kappa$ and the
+candidates above) are inflated by the factor $1+10^{-9}$ after the conversion, and the other
+upper bounds are formed in ball arithmetic. The certificate has no second implementation. The cell bounds of \cref{rad:jets},
+the implicit Euler steps of \cref{rad:tail,rad:lambda} and the tail bounds of \cref{rad:avg}
+are its most delicate parts.
+\end{remark}
+
+\begin{remark}[Numerical checks and limits of the method]\label{rad:numerics}
+The following statements are numerical observations or heuristics, not theorems.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item With the flow integrator \texttt{hp\_flow.py} of \cref{sec:computer} at 70 digits, \texttt{check\_jets.py}
+finds that $D_0$ minus its jet of \cref{rad:comp} is $O(r^{11})$ and that
+$x_+/r-\sum_{k\le8}\xi_k(\pi)r^k$ is $O(r^9)$, at three random parameters and
+$r=10^{-3},2\cdot10^{-3}$. This supports the exact chain and the normalisation
+$\alpha=(2,-2,-\frac23,-\frac54)$.
+\item With the same tools, $s_\star=1/119$ fails ($\tilde{\mathsf F}\approx1.007$ with
+$\mathsf n=256$). The radius $R_\star$ cannot exceed about $1/50$: the condition
+$\tilde\delta_3<1$ with $\tilde p\approx(w/R_\star)^2$ forces $s_\star\lesssim0.47\,R_\star$,
+and the Lyapunov remainder in $\tilde e_3$ grows quickly with $R_\star$.
+\item \texttt{true\_radius.py} estimates the radius of convergence of
+$r\mapsto\xi(\pm\pi;r)$ from numerical Taylor coefficients up to order $70$ at $332$ points
+of the box, vertices included. The smallest estimates, about $1/5.6$ to $1/5.7$, occur at
+vertices such as $(a,b,c,d,e)=(-2,1,1,-\frac12,\frac12)$. The median is about $1/2.5$. This
+suggests that any method based on the series in $r$ of the displacement function is limited,
+uniformly on the box, to radii of order $1/6$ at best.
+\end{enumerate}
+One elementary fact is proved: every other equilibrium of a normalised field is at distance
+at least $1/\Phi>1/3.95$ from the origin, since $\abs{\lambda+i}\abs z=\abs{Az^2+bz\bar z+C\bar
+z^2}\le\Phi\abs z^2$ there. We do not know the largest radius for which the bound three
+holds. A guess based on the sizes of the exact jets is that the present method could reach
+$R_\star$ between $1/25$ and $1/20$, with $s_\star\approx R_\star/2$, if the Lyapunov remainder
+could be bounded without factorial loss. We could not do this.
+\end{remark}

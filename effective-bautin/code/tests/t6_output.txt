@@ -1,0 +1,2 @@
+pi*omega/2 = 0.0764146142505407  growth bound = 1.0827369244139053  needed <= 1.0909090909090908
+separation radius 1/120: OK

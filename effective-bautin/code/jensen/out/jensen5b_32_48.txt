@@ -1,0 +1,12 @@
+R = 1/32, s0 = 1/48, N = 30, k = 8, G = 512
+   CHECK FAILED: y_a exists
+FAILED with exception: TypeError unsupported operand type(s) for *: 'flint.types.arb.arb' and 'NoneType'
+   ok   4 sqrt2 + (2+sqrt2)/3 <= 6.8 (with sqrt2 <= 1.4143)
+   ok   sigma >= sqrt10 + sqrt2/2
+   ok   Phi >= sqrt5 + 1 + sqrt2/2
+   ok   rhat: R mhat(rhat) < rhat
+   ok   majorant at rhat exists
+   ok   majorant at r2 exists
+   ok   j t^j decreasing beyond 20N
+   FAIL y_a exists
+SOME CHECK FAILED

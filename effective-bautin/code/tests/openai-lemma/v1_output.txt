@@ -1,0 +1,10 @@
+[OK] det(Aa,b)+det(a,Ab)=tr(A)det(a,b)
+[OK] w' = div V * w + |V|^2 (quadratic V, rotation J V)
+[OK] (P-muQ)+i(Q+muP) = (1+i mu)(P+iQ)
+[OK] (1+i mu)(lambda+i) = (lambda-mu) + i(1+lambda mu)
+[OK] renormalised B'' is real: B''=b*sqrt(1+mu^2)/(1+lambda mu)
+[OK] Lemma 9.2: {q : |1+q|>2|q|} = Interval.open(-1/3, 1)
+[OK] Example 9.3: min_{|z-1|<=1/4} 1/(1+z^2) = 16/41
+[OK] Example 9.3: |1 - i| = sqrt2 > 1/2
+[OK] Lemma 9.5: 1 - t/(8(1+t)) >= 7/8 for t>=0
+[OK] Lemma 11.8 count inequality (exhaustive 0..30)

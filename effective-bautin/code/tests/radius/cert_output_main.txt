@@ -1,0 +1,61 @@
+R = 1/52, s0 = 1/120, N = 30, k = 8, G = 512
+  rhat/R     = 1.07188  (+/- 2.6e-48)
+  t_nk       = 24.08047389984131
+  rho_sup    = 1.09965  (+/- 1.4e-48)
+  e1         = 0.0501954  (+/- 2.3e-45)
+  e1_parts   = 5.013e-02, 1.131e-08, 6.892e-05, 4.204e-08, 2.019e-11
+  e2         = 0.0495446  (+/- 3.0e-45)
+  e2_parts   = 4.896e-02, 1.424e-07, 5.833e-04, 2.158e-11, 2.230e-11
+  e3         = 0.0338785  (+/- 4.1e-45)
+  e3_parts   = 1.544e-04, 2.872e-06, 3.372e-02, 8.498e-14, 1.674e-12
+  t_e        = 25.44020962715149
+  lam_b      = 0.00351351  (+/- 1.0e-50)
+  lam_c      = 0.00278831  (+/- 9.2e-51)
+  y_b        = 0.00928197  (+/- 0.0e+00)
+  phiL       = 1.0671  (+/- 2.8e-48)
+  psiL       = 5.33809  (+/- 1.3e-47)
+  eta        = 0.332378  (+/- 1.1e-47)
+  e0K        = 1.41585  (+/- 4.3e-47)
+  e0         = 1.92837  (+/- 6.1e-47)
+  lam1       = 0.000288837  (+/- 3.3e-52)
+  y0         = 0.00917421  (+/- 0.0e+00)
+  sigma0     = 0.000721038  (+/- 2.0e-47)
+  p          = 0.227984  (+/- 8.1e-48)
+  q          = 0.48665  (+/- 2.9e-48)
+  delta3     = 0.854997  (+/- 1.4e-46)
+  devpi      = 0.0224168  (+/- 1.3e-47)
+  estar      = 0.0501954  (+/- 1.1e-49)
+  kappa      = 0.0222562  (+/- 5.2e-50)
+  F          = 0.806957  (+/- 3.5e-44)
+  c_a2b      = 0.000662993  (+/- 5.5e-48)
+  c_c        = 8.17859e-08  (+/- 6.2e-52)
+  c_lam      = 6.76896e-13  (+/- 1.3e-56)
+  sep_inv    = 64
+  mono_sep   = 0.84978  (+/- 4.2e-48)
+  time       = 25.96562933921814
+   ok   4 sqrt2 + (2+sqrt2)/3 <= 6.8 (with sqrt2 <= 1.4143)
+   ok   sigma >= sqrt10 + sqrt2/2
+   ok   Phi >= sqrt5 + 1 + sqrt2/2
+   ok   rhat: R mhat(rhat) < rhat
+   ok   majorant at rhat exists
+   ok   majorant at r2 exists
+   ok   j t^j decreasing beyond 20N
+   ok   y_a exists
+   ok   y_b exists
+   ok   lambda_c <= lambda_b <= Phi s0
+   ok   lambda majorant at rhat
+   ok   rhat(1.02R) fixed point
+   ok   lambda majorant at rho_a (analyticity)
+   ok   rho_a * sup||rho_lambda|| * PHI < 1
+   ok   localization pass 1
+   ok   delta1 < 1 and e0 tau1 < 1 (pass 1)
+   ok   lambda1 <= L
+   ok   localization pass 2
+   ok   e* >= e1, e2
+   ok   e* <= 1
+   ok   delta3 < 1
+   ok   1 - delta3 - kappa > 0
+   ok   F < 1
+   ok   separation radius 1/64
+   ok   zeta monotone up to y_s (separation)
+ALL CHECKS PASSED

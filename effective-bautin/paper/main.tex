@@ -1,0 +1,960 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[textwidth=5.75in,textheight=8.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+\raggedbottom
+\begin{document}
+
+\title[An effective Bautin theorem]{An effective Bautin theorem:\\ an explicit radius for the local cyclicity of quadratic foci}
+
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+
+
+\date{December 20, 2026}
+
+\begin{abstract}
+Bautin's theorem (1952) says that at most three limit cycles can bifurcate from a focus or centre of a planar quadratic
+vector field, but the neighbourhood in which this holds is not explicit. We give a uniform explicit version. Write a
+quadratic focus as $\dot z=(\lambda+i)z+Az^2+Bz\bar z+C\bar z^2$ and let $K=\max(\abs{A},\abs{B},2\abs{C})$. Then the limit
+cycles meeting the disc $\abs z\le 1/(360K)$ have total multiplicity at most three, with no hypothesis on the distance to
+the centre set; if three is attained, every other periodic orbit avoids the disc $\abs z\le 1/(120K)$ and the coefficients
+lie near Żołądek's codimension-four centres. Bautin's count three cannot be improved in any disc. The proof combines
+Żołądek's description of the centre set, division operators of the Bautin ideal with explicit norm bounds, a symmetric
+displacement function and majorant series; all constants are certified in exact rational arithmetic. Extensions, certified
+in ball or exact arithmetic, enlarge the radius to $1/(120K)$, give cruder bounds up to $\abs z\le1/(58K)$ (for instance at
+most $16$ cycles meet $\abs z\le1/(90K)$), and treat foci with homogeneous cubic nonlinearities (at most five cycles meet
+$\abs z\le1/40$) and classical Liénard systems (at most $N$ cycles meet an explicit disc).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a planar quadratic vector field with a focus or centre at the origin. Bautin's
+theorem~\cite{Bautin} states that there are a neighbourhood $U$ of the origin and a neighbourhood
+$\mathcal V$ of $X$ in the space of quadratic fields such that every field in $\mathcal V$ has
+at most three limit cycles in $U$. The standard proofs (Bautin's own, Żołądek's~\cite{Zoladek},
+Yakovenko's geometric proof~\cite{Yak}, the Bautin-index approach of Hauser, Risler and
+Teissier~\cite{HRT}) rest on the Noetherianity of the Bautin ideal and on compactness. They give
+no size for $U$ and $\mathcal V$, and these sizes may degenerate near the intersections of the
+four components of the centre set. Batenkov and Yomdin~\cite{BY} describe explicit uniform
+Taylor domination in the whole disc of convergence as ``a difficult problem''. Ilyashenko and
+Llibre~\cite{IL} give explicit bounds for quadratic fields at distance at least $\sigma$ from the
+centre set (their estimate for ``$\delta$-tame'' cycles is
+$\abs{\log\sigma}\exp\exp(10^{25}\delta^{-31}\kappa^{-2})$). Their bound grows as $\sigma\to0$.
+
+The purpose of this note is a fully explicit and uniform local statement, with no hypothesis on
+the distance to the centre set.
+
+\subsection{Normal form}
+After a linear change of coordinates, a rescaling of time and, if necessary, the reflection
+$z\mapsto\bar z$, a quadratic field with a focus or centre at $0$ becomes
+\begin{equation}\label{eq:field}
+  \dot z=(\lambda+i)z+Az^2+Bz\bar z+C\bar z^2,\qquad \lambda\in\R,\ A,B,C\in\C .
+\end{equation}
+A rotation $z\mapsto e^{i\varphi}z$ multiplies $A,B,C$ by $e^{i\varphi},e^{-i\varphi},e^{-3i\varphi}$,
+so we may take $B=b\in\R$. Write $A=a+ic$, $C=d+ie$. A homothety $z\mapsto tz$ divides $(A,B,C)$
+by $t$. We call \eqref{eq:field} \emph{normalised} if $B=b$ is real and
+\begin{equation}\label{eq:box}
+  \abs a\le2,\qquad \abs b\le1,\qquad\abs c\le1,\qquad \abs d\le\tfrac12,\qquad\abs e\le\tfrac12 .
+\end{equation}
+Every field \eqref{eq:field} with $K:=\max(\abs A,\abs B,2\abs C)>0$ becomes normalised after the
+rotation and the homothety $z\mapsto Kz$. (If $K=0$ the field is linear.) Put
+\[
+  g_0=\lambda,\quad g_1=bc,\quad g_2=be(2a+b)(a-2b),\quad g_3=b^2e(2a+b)(b^2-d^2-e^2).
+\]
+These are Żołądek's generators of the Bautin ideal written with $B$ real (\cref{sec:ideal}).
+The field has a centre at $0$ if and only if $g_0=g_1=g_2=g_3=0$. Multiplicities of limit cycles
+are read on any transversal section.
+
+\begin{theorem}\label{thm:main}
+Let \eqref{eq:field} be normalised.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The limit cycles meeting the closed disc $\abs z\le 1/360$ have total multiplicity at
+most three.
+\item If the total multiplicity of the limit cycles meeting $\abs z\le1/360$ is three, then
+every other periodic orbit lies outside the closed disc $\abs z\le1/120$.
+\item In the situation of \textup{(2)} we have $g_3\ne0$, $\lambda g_3>0$, and
+\[
+ \abs{a-2b}\le\frac{\abs b\,\abs{b^2-d^2-e^2}}{5800},\qquad
+ \abs c\le\frac{\abs{b e(2a+b)(b^2-d^2-e^2)}}{2.4\cdot10^{8}},\qquad
+ \abs\lambda\le10^{-15}\abs{g_3}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:invariant}
+For any field \eqref{eq:field} with $K=\max(\abs A,\abs B,2\abs C)>0$, the limit cycles meeting
+$\abs z\le 1/(360K)$ have total multiplicity at most three. If this bound is attained, every
+other periodic orbit avoids $\abs z\le 1/(120K)$. If moreover $B$ is real, both statements hold
+with $K$ replaced by
+\[
+ K_{\mathrm{box}}=\max\bigl(\tfrac12\abs{\Re A},\ \abs{\Im A},\ \abs B,\ 2\abs{\Re C},\ 2\abs{\Im C}\bigr)\le K .
+\]
+\end{corollary}
+
+\begin{proof}
+The rotation and the homothety $w=Kz$ give a normalised field, since $\abs a,\abs c\le\abs A$,
+$\abs d,\abs e\le\abs C$. Discs centred at $0$ are mapped to discs centred at $0$, with radii
+multiplied by $K$. If $B$ is real, the homothety $w=K_{\mathrm{box}}z$ alone gives a field that
+satisfies \eqref{eq:box}, by the definition of $K_{\mathrm{box}}$, and $K_{\mathrm{box}}>0$
+because $K>0$. Finally $\frac12\abs{\Re A}\le\abs A$, $\abs{\Im A}\le\abs A$ and
+$2\abs{\Re C},2\abs{\Im C}\le2\abs C$ give $K_{\mathrm{box}}\le K$.
+\end{proof}
+
+The box \eqref{eq:box} allows $\abs a\le2$, twice what the normalisation by $K$ uses. This is
+what $K_{\mathrm{box}}$ exploits. For example, for $A=2$, $B=1$, $C=\frac12$ one has $K=2$ and
+$K_{\mathrm{box}}=1$, so the discs of the second form are twice as large. The number
+$K_{\mathrm{box}}$ is not invariant under rotations. It is unchanged by $z\mapsto-z$, which is
+the only rotation that keeps $B\ne0$ real.
+
+The same method gives quantitative versions of the classical statement ``a limit cycle can
+bifurcate from a focus only if the first non-vanishing focal value is small''.
+
+\begin{theorem}\label{thm:hier}
+Let \eqref{eq:field} be normalised, not a centre, and put $R=1/110$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If a limit cycle meets $\abs z\le1/360$, then
+$\abs\lambda\le \frac{R^2}{5}\bigl(\abs{g_1}+R^2\abs{g_2}+R^4\abs{g_3}\bigr)$.
+\item If the limit cycles meeting $\abs z\le1/360$ have total multiplicity at least two, then
+\[
+ \abs{g_1}\le\frac{R^2}{2}\bigl(\abs{g_2}+R^2\abs{g_3}\bigr),\qquad
+ \abs{\lambda}\le\frac{R^4}{50}\bigl(\abs{g_2}+R^2\abs{g_3}\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\fill[gray!10] (0,0) circle (3.0);
+\fill[cyan!12] (0,0) circle (2.07);
+\fill[cyan!25] (0,0) circle (1.45);
+\fill[orange!30] (0,0) circle (0.48);
+\draw (0,0) circle (3.0) (0,0) circle (2.07) (0,0) circle (1.45) (0,0) circle (0.48);
+\fill (0,0) circle (1.5pt);
+\draw[->] (0,0)--(0.48,0); 
+\node[anchor=west,align=left] at (3.3,1.9) {$|z|\le1/(58K)$: explicit bounds (Jensen)};
+\node[anchor=west,align=left] at (3.3,1.0) {$|z|\le1/(90K)$: at most $16$ cycles};
+\node[anchor=west,align=left] at (3.3,0.1) {$|z|\le1/(120K)$: at most $3$ cycles (jets)};
+\node[anchor=west,align=left] at (3.3,-0.8) {$|z|\le1/(360K)$: at most $3$ cycles (main theorem)};
+\draw[gray] (2.6,1.5)--(3.25,1.9); \draw[gray] (1.9,0.8)--(3.25,1.0); \draw[gray] (1.45,0)--(3.25,0.1); \draw[gray] (0.4,-0.27)--(3.25,-0.8);
+\end{tikzpicture}
+\caption{The explicit discs around a quadratic focus (radii to scale relative to each other), and what is proved on each; $K$ is the size
+of the quadratic coefficients. Bautin's count three cannot be improved in any disc.}
+\label{fig:discs}
+\end{figure}
+
+\subsection{Extensions}\label{sec:ext}
+\Cref{thm:main,thm:hier} are proved in \cref{sec:ideal,sec:lyap,sec:disp,sec:est,sec:div,sec:proofs}
+with elementary majorants and certificates in exact rational arithmetic. The same scheme,
+pushed further, gives three more statements. Their proofs are longer and rely more heavily on
+computer algebra and on ball arithmetic.
+\begin{itemize}[leftmargin=*]
+\item \emph{A larger radius} (\cref{thm:radius}). For a normalised quadratic field the limit
+cycles meeting $\abs z\le1/120$ have total multiplicity at most three, and if it is three every
+other periodic orbit avoids $\abs z\le1/64$. The constants of the analogue of
+\cref{thm:main}(3) are weaker than those above, because the disc is larger. The analogue of
+\cref{thm:hier} on the disc $\abs z\le1/120$ is \cref{thm:hier-radius}. It gives explicit
+regions of parameters with no limit cycle, or with at most one hyperbolic limit cycle, meeting
+this disc (\cref{rad:cor-unique}): the latter holds as soon as $\abs{bc}\ge10^{-3}$. On larger
+discs, Jensen's formula applied to the same normalised displacement function gives explicit but
+much weaker bounds (\cref{rad:jensen}): at most $12$, $16$, $23$, $41$, $61$, $125$ cycles, counted
+with multiplicity, meet $\abs z\le1/100$, $1/90$, $1/80$, $1/70$, $1/65$, $1/60$, and at most $271$
+meet $\abs z\le1/58$.
+\item \emph{Homogeneous cubic nonlinearities} (\cref{thm:cubic}). For
+$\dot z=(\lambda+i)z+Az^3+Bz^2\bar z+Cz\bar z^2+D\bar z^3$ with
+$\max(\abs A,\abs B,\abs C,\abs D)\le1$, the limit cycles meeting $\abs z\le1/40$ have total
+multiplicity at most five, and at most three if $\abs A\le\abs C$.
+\item \emph{Classical Liénard systems} (\cref{thm:lienardA,thm:lienardB}). For
+$\dot x=y-F(x)$, $\dot y=-x$ with $F(x)=a_1x+\dots+a_mx^m$, $\abs{a_k}\le1$ for $k\ge2$ and $a_1$
+arbitrary, at most $N=[(m-1)/2]$ limit cycles, counted with multiplicity, meet the closed disc of
+radius $\rho_N$, with $\rho_N=\frac1{35},\frac1{52},\frac1{104},\frac1{210},\frac1{570},\frac1{4000}$ for
+$N=1,\dots,6$, and an explicit but much smaller $\rho_N$ for every $N$.
+\end{itemize}
+\Cref{thm:main} is kept with its own proof because that proof is shorter and uses rational
+arithmetic only. \Cref{thm:radius} implies \cref{thm:main}(1).
+
+\begin{remark}[Sharpness of the count]\label{rem:sharp}
+The number three in \cref{thm:main}(1) cannot be lowered for any radius. By Bautin's
+bifurcation argument~\cite{Bautin,Zoladek}, three limit cycles of arbitrarily small amplitude
+bifurcate from the codimension-four centres $a=2b$, $c=0$, $b^2=d^2+e^2$, and these centres
+lie in the interior of the box \eqref{eq:box} (e.g.\ $b=\tfrac12$, $a=1$, $d=\tfrac3{10}$,
+$e=\tfrac25$). \Cref{sec:example} shows a concrete normalised field whose three cycles have radii
+$\approx4\cdot10^{-4},\ 8\cdot10^{-4},\ 1.2\cdot10^{-3}$, computed numerically with 60 digits
+(an illustration, not a proof).
+\end{remark}
+
+\begin{remark}[Earlier version]
+A working note of the project~\cite{note} proved \cref{thm:main} with the radii $1/750$ and
+$1/250$ (its separation argument uses an arbitrary ray, which is legitimate there because its
+weight bounds are uniform in the ray; the first-order term of \cref{lem:W} is not, see
+\cref{rem:ray}) and the constants $1/28000$, $1/(6\cdot10^9)$, $10^{-17}$. We have rechecked that
+version line by line and recomputed all its margins independently (\cref{sec:computer}). The
+present constants come from four improvements: a sharper norm of the angular coefficients
+(\cref{lem:PS}), the exact first-order term of the averaged weights (\cref{lem:W}), a
+vector majorant for the formal Lyapunov function (\cref{lem:Hmaj}), and a reorganisation
+of the final division argument (\cref{prop:division}). With this reorganisation, the error made on
+the $\lambda$-direction only enters through a factor $p^3\approx10^{-3}$.
+\end{remark}
+
+\subsection*{What is new, and what is not}
+Bautin's bound, its uniformity on compact sets of parameters, and the description of the
+Bautin ideal are classical~\cite{Bautin,Zoladek,FGX}. We do not know of an earlier explicit
+numerical radius valid uniformly for all quadratic foci, including those close to centres. The
+closest result is due to Françoise and Yomdin~\cite{FY}. For homogeneous perturbations their
+Theorem~2.3.9 bounds the number of zeros on a disc of radius proportional to the inverse of the
+size of the coefficients, which is the scaling form of \cref{thm:main}; for quadratic fields with
+$\lambda=0$ their Theorem~3.3.1 gives a fixed polydisc, ``whose radius can be effectively
+determined'', on which the first return map has fewer than four complex zeros. The constants are
+said to be computable but are not computed: they depend on a universal constant
+\cite[Lemma~3.2.3]{FY} and on division constants of a standard basis. We compute them, treat
+$\lambda\ne0$, and count real cycles with multiplicity. Roytwarf and Yomdin~\cite{RY} quote
+\cite[Theorem~2.3.7]{FY} with constants that depend on a Gröbner basis of the ideal and are not
+made explicit, and they call the effective computation of Bautin
+ideals for Poincaré maps an open problem in general. The quantitative localisation
+statements \cref{thm:main}(2),(3) and \cref{thm:hier} also appear to be new.
+
+\subsection*{Relation to the global problem}
+\Cref{thm:main} is a local statement, and it says nothing about large cycles. In December 2026 a
+Lean formalisation claiming $H(2)=4$ was posted~\cite{Gerko}. Its metadata credit A.~Gerko with
+the formalisation only, say that the 381-page manuscript has no byline, and give the review
+status ``agent-reviewed'' by OpenAI Codex, with ``no independent human review of this port''
+claimed and ``priority has not been established''. Chen, He and Jia~\cite{CHJ} (arXiv, December 2026)
+write that ``whether $H(2)=4$ remains open'', and raise the lower bound for cubic fields to
+$H(3)\ge25$; Qin and Sun~\cite{QS26} prove $H(d)=\Omega(d^2\ln^2d)$ (both read through their
+abstracts only). Our result does not depend on this question. If
+$H(2)=4$ is confirmed, \cref{thm:main}(2) remains informative: it gives a quantitative gap
+between a nest of three small cycles and any fourth periodic orbit. Note also that the
+manuscript of~\cite{Gerko} states that at most three limit cycles surround a single equilibrium of
+a quadratic field. Since every cycle meeting $\abs z\le1/360$ surrounds the origin
+(\cref{lem:loc}), that statement, if confirmed, would imply \cref{thm:main}(1) (for any radius),
+but not \cref{thm:main}(2),(3) or \cref{thm:hier}.
+
+For every degree, an AI-generated manuscript in OpenAI's October 2026 release of mathematics
+(repository \texttt{github.com/openai/math}, as described in the survey~\cite{Xie}) claims
+that $H(d)<\infty$, with an ineffective uniform bound obtained by a parametric Lion--Rolin
+preparation; no value of $H(2)$ is computed there, and the manuscript was not peer reviewed
+when that survey was written. We have read the introduction, Sections~9 to~11 and Theorem~5.7
+of that manuscript (160 pages, dated 24 September 2026), and only skimmed the rest. It contains
+nothing specific to degree two, and its central step is a proof by contradiction along
+sequences, which yields no number. Our bounds are of the opposite kind: local, but fully
+explicit. \Cref{sec:rotation} records an independent check of one of its lemmas, specialised to
+quadratic fields.
+
+
+\subsection{What is missing}
+The largest radius on which three is the sharp bound is unknown: we prove $1/(120K)$, and beyond $1/(58K)$ our method gives
+nothing. The global question, Hilbert's sixteenth problem for quadratic fields, is untouched: our statements are local, around a
+focus (\cref{sec:discussion}).
+
+\section{The centre set and the division operators}\label{sec:ideal}
+
+\subsection{Weighted norms}
+For a polynomial $p\in\C[a,b,c,d,e]$ let $\nrm p$ be the sum of the moduli of its coefficients,
+the monomial $a^{i}b^{j}c^kd^le^m$ being weighted by $2^{i}2^{-l-m}$ (the radii of the box
+\eqref{eq:box}). This norm is submultiplicative, and $\abs{p(a,b,c,d,e)}\le\nrm p$ on the box.
+For a power series $f=\sum_jf_jr^j$ with polynomial coefficients we put
+$\nrm f_\rho=\sum_j\nrm{f_j}\rho^j$. These norms are again submultiplicative.
+
+\subsection{The centre set}
+Let $\cI\subset\R[a,b,c,d,e]$ be the ideal generated by $g_1,g_2,g_3$. For $\lambda=0$ and $B$
+real, the centre set of \eqref{eq:field} is the union of the following four families (Dulac,
+Kapteyn, Żołądek; see~\cite[(4.3)]{FGX} and~\cite[Thm.~1]{IL}): Lotka--Volterra $b=0$;
+reversible $c=e=0$; Hamiltonian $c=0$, $2a+b=0$; codimension four $c=0$, $a=2b$,
+$b^2=d^2+e^2$. Their union is exactly the zero set of $(g_1,g_2,g_3)$.
+
+\begin{proposition}\label{prop:ideal}
+Let $p\in\R[a,b,c,d,e]$ be homogeneous of degree $n$ and vanish on the centre set. Then
+$p=g_1T_1(p)+g_2T_2(p)+g_3T_3(p)$, where
+\[
+ T_1(p)=\frac{p-p|_{c=0}}{bc},\quad
+ T_2(p)=\frac{U-U|_{a=2b}}{a-2b},\quad
+ T_3(p)=\frac{p(2b,b,0,d,e)}{5b^3e(b^2-d^2-e^2)},\qquad
+ U=\frac{p|_{c=0}}{be(2a+b)},
+\]
+all divisions being exact, provided $p$ is \emph{rotation-compatible}: $p$ is the restriction to
+$\Im B=0$ of a polynomial in $A,\bar A,B,\bar B,C,\bar C$ invariant under
+$(A,B,C)\mapsto(e^{i\varphi}A,e^{-i\varphi}B,e^{-3i\varphi}C)$. Moreover
+\begin{equation}\label{eq:Tnorms}
+ \nrm{T_1(p)}\le\nrm p,\qquad\nrm{T_2(p)}\le\tfrac n3\nrm p,\qquad\nrm{T_3(p)}\le\tfrac45\nrm p .
+\end{equation}
+The same formulas give the decomposition of every element of $\cI$ that is homogeneous of
+degree $n$, with the same bounds.
+\end{proposition}
+
+\begin{proof}
+Since $p$ vanishes on $b=0$, $b\mid p$, so $p-p|_{c=0}$ is divisible by $b$ and by $c$. With
+$c=0$, $p$ vanishes on $b=0$, $e=0$ and $2a+b=0$, which are distinct linear factors. Hence
+$p|_{c=0}=be(2a+b)U$. Write $U=U|_{a=2b}+(a-2b)T_2$. It remains to see that
+$b(b^2-d^2-e^2)\mid U_0:=U|_{a=2b}$, because then
+$be(2a+b)U_0=g_3T_3$ with $T_3=U_0/(b(b^2-d^2-e^2))$, and
+$p(2b,b,0,d,e)=5b^2eU_0$ gives the stated formula. The polynomial $5b^2eU_0$ vanishes on the real
+cone $b^2=d^2+e^2$ (codimension-four centres). This cone is Zariski dense in the irreducible
+quadric, which is coprime to $b$ and $e$, so $b^2-d^2-e^2\mid U_0$.
+
+For the factor $b$, invariance means that every monomial
+$A^{\alpha}\bar A^{\alpha'}B^{\beta}\bar B^{\beta'}C^{\gamma}\bar C^{\gamma'}$ of the lifted
+polynomial has $(\alpha-\alpha')-(\beta-\beta')=3(\gamma-\gamma')$. If
+$\alpha+\alpha'+\beta+\beta'\le2$ this forces $\gamma=\gamma'$. Substitute $A=\bar A=2b$,
+$B=\bar B=b$. The coefficient of $b^j$, $j\le2$, then depends on $C$ only through $\abs C^2$. It
+vanishes for real $C$ (reversible centres), hence for all $C$. Therefore
+$b^3\mid p(2b,b,0,d,e)=5b^2eU_0$, i.e.\ $b\mid U_0$.
+
+Norms: $T_1$ is a monomial division by $bc$ (weight $1$) applied to a part of $p$. Division by
+$be$ costs a factor $2$. Since $\nrm{(2a+b)q}\ge\nrm{2aq}-\nrm{bq}=3\nrm q$, we get
+$\nrm U\le\frac23\nrm p$. The divided difference of $a^k$ between $a$ and $2b$ is
+$\sum a^i(2b)^{k-1-i}$, of norm $k2^{k-1}=\frac k2\nrm{a^k}$, with $k\le n-3$. Hence
+$\nrm{T_2}\le\frac{n}{2}\cdot\frac23\nrm p$. The substitution $a=2b$, $c=0$ does not increase the norm,
+division by $5b^3e$ costs $\frac25$, and $\nrm{(b^2-d^2-e^2)q}\ge(1-\frac14-\frac14)\nrm q$. Hence
+$\nrm{T_3}\le\frac45\nrm p$.
+
+For $p=g_1X+g_2Y+g_3Z\in\cI$ the same steps apply directly: $p-p|_{c=0}$ is divisible by $bc$,
+and $p|_{c=0}=be(2a+b)\bigl((a-2b)Y_0+b(b^2-d^2-e^2)Z_0\bigr)$.
+\end{proof}
+
+\section{The formal Lyapunov function}\label{sec:lyap}
+
+Put $w=\bar z$ and treat $z,w$ as independent variables. At $\lambda=0$ the field is $J+Q$ with
+$J=i(z\partial_z-w\partial_w)$ and
+$Q=(Az^2+bzw+Cw^2)\partial_z+(\bar Aw^2+bzw+\bar Cz^2)\partial_w$. Define homogeneous polynomials
+$H_j$ of degree $j$ in $(z,w)$ by $H_2=zw$ and, for $j\ge3$,
+\[
+ JH_j=-QH_{j-1}+[QH_{j-1}]_{\rm diag},\qquad [H_j]_{\rm diag}=0,
+\]
+where ``diag'' keeps the monomials $(zw)^{j/2}$. On $z^lw^{j-l}$, $J$ acts as $i(2l-j)$, so the
+recursion has a unique solution. Let $v_n$ ($n$ even) be the coefficient of $(zw)^{(n+2)/2}$ in
+$QH_{n+1}$. Then, for $H=H_2+\dots+H_N$ with $N$ even,
+\begin{equation}\label{eq:lie}
+ (J+Q)H=\sum_{n=2,4,\dots,N-2}v_n(zw)^{(n+2)/2}+QH_N .
+\end{equation}
+
+\begin{lemma}\label{lem:vn}
+Each $v_n$ is a real homogeneous polynomial of degree $n$ in $(a,b,c,d,e)$, rotation-compatible,
+and lies in $\cI$. Moreover $T_1(v_2)=-2$, $T_2(v_4)=-\frac23$, $T_3(v_6)=-\frac54$, and
+$T_i(v_n)=0$ for $n<2i$.
+\end{lemma}
+
+\begin{proof}
+Homogeneity and invariance follow from the uniqueness of the recursion, which commutes with
+rotations and with complex conjugation. If $v_2=\dots=v_{n-2}=0\neq v_n$, then $H$ is a
+Lyapunov function whose derivative has a strict sign near $0$, which is impossible at a centre.
+Hence the $v_n$ vanish on the centre set, and \cref{prop:ideal} applies. The four constants are
+exact computations (\cref{sec:computer}).
+\end{proof}
+
+\begin{lemma}[Vector majorant]\label{lem:Hmaj}
+Let $\nu_2(1)=1$ and, for $j\ge2$ and $0\le l\le j+1$,
+\[
+ \mu_j(l)=\sum_{k=0}^{2}\Bigl[(l+1-k)\,q_k\,\nu_j(l+1-k)+(j-l+k)\,p_k\,\nu_j(l-k)\Bigr],\qquad
+ \nu_{j+1}(l)=\frac{\mu_j(l)}{\abs{2l-j-1}}\ (2l\ne j+1),
+\]
+with $(q_0,q_1,q_2)=(1,1,3)$, $(p_0,p_1,p_2)=(3,1,1)$, out-of-range terms zero, and
+$\nu_{j+1}((j+1)/2)=0$. Then the coefficient of $z^lw^{j-l}$ in $H_j$ has norm at most $\nu_j(l)$,
+the coefficient of $z^lw^{j+1-l}$ in $QH_j$ has norm at most $\mu_j(l)$, and
+$\nrm{v_n}\le\mu_{n+1}((n+2)/2)$.
+\end{lemma}
+
+\begin{proof}
+$(q_0,q_1,q_2)$ are the norms of the coefficients $C,b,A$ of $w^2,zw,z^2$ in $\dot z$, and
+$(p_0,p_1,p_2)$ those of $\bar A,b,\bar C$ in $\dot w$ (the norm of $A=a+ic$ is $2+1$). Apply the
+triangle inequality to the recursion.
+\end{proof}
+
+Put $M_j=\sum_l\nu_j(l)$ and $M^Q_N=\sum_l\mu_N(l)$. These replace the cruder bound
+$(j-1)!\,5^{j-2}2^{-\lfloor(j-2)/2\rfloor}$ of~\cite{note}.
+
+\section{A symmetric displacement function}\label{sec:disp}
+
+In polar form $z=ue^{i\theta}$ the field reads
+\[
+ \frac{du}{d\theta}=\frac{u(\lambda+P(\theta)u)}{1+S(\theta)u},\qquad
+ P+iS=Ae^{i\theta}+be^{-i\theta}+Ce^{-3i\theta}.
+\]
+Signed radii $u<0$ are allowed; since $P,S$ change sign under $\theta\mapsto\theta+\pi$, the same
+equation describes the opposite ray. We work on the line through the positive real axis of the
+\emph{normalised} coordinates, i.e.\ $\theta_0=0$, and we keep the notation $\theta_0$ only to
+make formulas readable. (The construction is not rotation-invariant: a rotation makes $B$
+non-real, and the first-order term of \cref{lem:W} depends on the ray; see \cref{rem:ray}.) Let $u(\theta)=u(\theta;r)$ solve the equation with
+$u(0)=r$, for $\theta\in[-\pi,\pi]$, and put $x_\pm=u(\pm\pi)$. For the even integer $N$ below define
+\[
+ D_\lambda(r)=\frac{h(x_+)-h(x_-)}{2\pi r^2},\qquad h(x)=H(-xe^{i\theta_0},-xe^{-i\theta_0}).
+\]
+
+\begin{lemma}[$P$ and $S$]\label{lem:PS}
+For every $\theta$, $\nrm{P(\theta)},\nrm{S(\theta)}\le\sqrt{10}+\frac{\sqrt2}2<\sigma:=\frac{31}{8}$.
+On the box, $\abs{P},\abs S\le\abs A+\abs b+\abs C\le\sqrt5+1+\frac{\sqrt2}{2}<\Phi:=\frac{79}{20}$.
+\end{lemma}
+
+\begin{proof}
+$P=(a+b)\cos\theta-c\sin\theta+d\cos3\theta+e\sin3\theta$ has norm
+$3\abs{\cos\theta}+\abs{\sin\theta}+\frac12(\abs{\cos3\theta}+\abs{\sin3\theta})$, and similarly for $S$.
+\end{proof}
+
+\begin{lemma}[Zeros of $D$]\label{lem:zeros}
+Assume that $u(\theta;r)$ is defined for $\theta\in[-\pi,\pi]$ and $\abs r<\rho$, with
+$\abs{u}<1/\Phi$ and $h'(x)/(2x)>0$ for $0<\abs x<\sup\abs{u}$. For $0<\abs r<\rho$ we have
+$D_\lambda(r)=0$ if and only if the orbit through $re^{i\theta_0}$ is periodic. In that case the
+order of the zero equals the multiplicity of the periodic orbit. Each periodic orbit that meets
+both rays $\theta_0$ and $\theta_0+\pi$ in the disc $\abs z<\rho$ gives two zeros, one with $r>0$
+and one with $r<0$.
+\end{lemma}
+
+\begin{proof}
+Since $h$ is strictly monotone on each side of $0$ in the relevant range, $D_\lambda(r)=0$ iff
+$x_+=x_-$. If $x_+=x_-$, the orbit reaches the same point of the opposite ray forwards and
+backwards, so it is closed. Conversely, the open segment $\{-xe^{i\theta_0}:0<x<1/\Phi\}$ is
+transversal to the flow, because $\dot\theta=1+Su\ge1-\Phi\abs u>0$. A periodic orbit is its own
+$\omega$-limit set, and it meets a transversal segment in at most one point (see
+e.g.~\cite[Prop.~2.2]{Luk}). Hence $x_+=x_-$. For multiplicities, let $\eta$ be the forward
+half-turn map from the opposite ray back to the ray $\theta_0$. Then $r=\eta(x_-)$, and the
+return map is $\Pi(r)=\eta(x_+)$. Hence $\Pi(r)-r=\eta(x_+)-\eta(x_-)$. Since $\eta$ and $h$
+are analytic with non-vanishing derivatives, $\Pi(r)-r$, $x_+-x_-$ and $D_\lambda$ have zeros of the
+same order.
+\end{proof}
+
+At $\lambda=0$, integrating $dH/d\theta=(J+Q)H/(1+Su)$ along the orbit from $\theta=-\pi$ to
+$\pi$ and using \eqref{eq:lie} with $zw=u^2$ gives
+\begin{equation}\label{eq:D0}
+ D_0(r)=\sum_{n=2,4,\dots}^{N-2}v_n\,r^n\,W_n(r)+\mathcal R_N(r),\qquad
+ W_n=\Bigl\langle\frac{(u/r)^{n+2}}{1+Su}\Bigr\rangle,\qquad
+ \mathcal R_N=\Bigl\langle\frac{QH_N(ue^{i\theta},ue^{-i\theta})}{r^2(1+Su)}\Bigr\rangle,
+\end{equation}
+where $\avg f=\frac1{2\pi}\int_{-\pi}^{\pi}f\,d\theta$.
+
+\begin{lemma}\label{lem:remI}
+At $\lambda=0$ the coefficient of $r^j$ in $\mathcal R_N$ is a homogeneous polynomial of degree $j$
+in $\cI\otimes\R$. It vanishes for $j<N-1$.
+\end{lemma}
+
+\begin{proof}
+Homogeneity follows from the scaling $z\mapsto tz$. Let $\Delta=x_+-x_-$. For any even $N'\ge N$
+write $D^{(N')}$ for the function built with $H_2+\dots+H_{N'}$. By \eqref{eq:D0} and
+\cref{lem:vn}, its coefficients of order $<N'-1$ lie in $\cI\otimes\R$. Moreover
+$D^{(N')}=\Delta\cdot\Psi_{N'}$, where
+$\Psi_{N'}=(h(x_+)-h(x_-))/(2\pi r^2(x_+-x_-))=(\pi r)^{-1}(1+O(r))$ is a series with polynomial
+coefficients. Inverting the unit $1+O(r)$ shows that the coefficients of $\Delta/r$ of order
+$<N'-1$ lie in $\cI\otimes\R$. Since $N'$ is arbitrary, all coefficients of $\Delta$ do. Then
+$D^{(N)}=(\Delta/r)\,(r\Psi_N)$ has all its coefficients in $\cI\otimes\R$, and so does
+$\mathcal R_N=D^{(N)}-\sum v_nr^nW_n$. Finally $QH_N(ue^{i\theta},ue^{-i\theta})=O(u^{N+1})$.
+\end{proof}
+
+\section{Analytic estimates}\label{sec:est}
+
+Throughout, $R=\frac1{110}$, $R'=\frac1{105}$, $N=36$, $s_0=\frac1{360}$, $y_0=\frac3{1000}$,
+$L=\Phi s_0$. All series are in $s=r/R$, with norm $\nrm\cdot_1$ (radius one in $s$). Equivalently
+$\nrm\cdot_R$ in $r$. Norms of $\theta$-dependent series are taken for each $\theta$. In the
+bounds we replace $\pi$ by $22/7$ wherever the expression is increasing in $\pi$.
+
+\begin{lemma}[A priori bounds]\label{lem:apriori}
+\textup{(a)} Let $\lambda=0$, $\rho\in\{R,R'\}$, and $\Phi_\rho$ with
+$1/(1-k_\rho\pi)\le\Phi_\rho$, where $k_\rho=\sigma\rho/(1-\sigma\rho\Phi_\rho)$. One can take
+$\Phi_R=1.132$ and $\Phi_{R'}=1.14$. Then for $\abs\theta\le\pi$,
+\[
+\nrm{u/r-1}_\rho\le X(\theta):=\frac{1}{1-k_\rho\abs\theta}-1 .
+\]
+\textup{(b)} Let $\abs\lambda\le L$ and $A_\lambda=1.23$, so that
+$1+\pi A_\lambda(L+\sigma y)/(1-\sigma y)<A_\lambda$ with $y=A_\lambda R'$. Then
+$\nrm{u/r}_{R'}\le A_\lambda$ and $\nrm{u/r-1}_{R'}\le A_\lambda-1$.
+\end{lemma}
+
+\begin{proof}
+Consider the Picard iterates $u_0=r$,
+$u_{m+1}=r+\int_0^\theta u_m(\lambda+Pu_m)/(1+Su_m)$, in the Banach algebra of series with
+polynomial (or, for (b), numerical) coefficients. The coefficient of $r^j$ is stationary from
+$m=j$ on. In (a), assume $\nrm{u_m/r-1}\le X$. Then
+$\nrm{Pu_m/(1+Su_m)}\le\sigma\rho(1+X)/(1-\sigma\rho\Phi_\rho)=k_\rho(1+X)$, so
+$\nrm{u_{m+1}/r-1}\le\int_0^{\abs\theta}k_\rho(1+X)^2=X(\theta)$. (b) is the same with the constant
+majorant $A_\lambda$. The bounds pass to the limit, since the norm is lower semicontinuous under
+coefficientwise convergence.
+\end{proof}
+
+\begin{lemma}[Averaged weights]\label{lem:W}
+Let $\lambda=0$, $m=n+2$, $Y=\sigma R(1+X)$, and
+$\rho_1(\theta)=r\int_0^\theta P=r\bigl((a+b)\sin\theta+c(\cos\theta-1)+\tfrac d3\sin3\theta+\tfrac
+e3(1-\cos3\theta)\bigr)$. Then $\avg{\rho_1}=r(\frac e3-c)$, $\nrm{W_n}_1\le K_n:=
+\avg{(1+X)^m}/(1-\sigma R\Phi_R)$, and
+\[
+ \Bigl\|W_n-1-m\avg{\rho_1}\Bigr\|_1\le\varepsilon_m:=\Bigl\langle
+ \frac{(1+X)^m}{1-Y}-1-mX-Y+m\sigma R\!\int_0^{\abs\theta}\!\Bigl(\frac{(1+X)^2}{1-Y}-1\Bigr)+\sigma RX\Bigr\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $x=u/r-1$, $y=Su$. Since $S$ only has the frequencies $\pm1,\pm3$, $\avg{Sr}=0$. Then
+\[
+\frac{(1+x)^m}{1+y}-1-m\rho_1+Sr=\Bigl[\frac{(1+x)^m}{1+y}-1-mx+y\Bigr]+m(x-\rho_1)-Srx .
+\]
+The bracket is bounded by the same expression in $X,Y$, because $(1+x)^m(1+y)^{-1}$ has Taylor
+coefficients majorised by those of $(1+X)^m(1-Y)^{-1}$. Next,
+$x-\rho_1=\int_0^\theta rP\bigl((1+x)^2/(1+y)-1\bigr)$, and $\nrm{Srx}\le\sigma RX$.
+\end{proof}
+
+Evaluated on the box, $\abs{m\avg{\rho_1}}\le m\cdot\frac76R$ in the $s$-norm.
+
+ The averages
+$\varepsilon_m$ are integrals of increasing functions of $\abs\theta$. We bound them by
+right-endpoint Riemann sums with 400 steps, the inner integral included.
+
+\begin{remark}[Dependence on the ray]\label{rem:ray}
+On the ray $\theta_0$ one gets instead $\avg{\rho_1}=r\bigl(-(a+b)\sin\theta_0-c\cos\theta_0
+-\frac d3\sin3\theta_0+\frac e3\cos3\theta_0\bigr)$, whose maximum on the box is
+$(\sqrt{10}+\frac{\sqrt2}6)r\approx3.4\,r$ instead of $\frac76r$. With this bound the constants
+of \cref{prop:E} give $\mathsf F\approx1.30>1$ in \cref{prop:division}, so the whole analysis is
+done on the ray $\theta_0=0$ only. This is why the separation radius in
+\cref{thm:main}(2) is $1/120$ and not $R=1/110$.
+\end{remark}
+
+\begin{lemma}[The $\lambda$-direction]\label{lem:lambda}
+For $\abs\lambda\le L$, $\nrm{D_\lambda-D_0-2\lambda}_{1}\le e_0\cdot2\abs\lambda$ with
+\[
+e_0=A_\lambda V(1+\eta)-1\le1.26,\quad
+V=\frac{A_\lambda}{(1-\sigma y)(1-\pi\gamma/2)},\quad
+\gamma=\frac{L+2\sigma y+\sigma^2y^2}{(1-\sigma y)^2},\quad
+\eta=\sum_{j=3}^N\frac j2M_jy^{j-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\partial_\lambda u$ solves $(\partial_\lambda u)'=u/(1+Su)+\partial_uf\cdot\partial_\lambda u$, where
+$\partial_uf=(\lambda+2Pu+PSu^2)/(1+Su)^2$ has norm $\le\gamma$. Let
+$q=\sup_{0<\abs\theta\le\pi}\nrm{\partial_\lambda u/(r\theta)}$. Then
+$q\le A_\lambda/(1-\sigma y)+\gamma\abs\theta^{-1}\int_0^{\abs\theta}t\,q\,dt\le A_\lambda/(1-\sigma
+y)+\frac{\pi\gamma}2q$, hence $q\le V$. Subtracting the source term gives
+$\nrm{\partial_\lambda u/(r\theta)-1}\le V-1$. Moreover $h'(x)/(2x)=1+\sum_{j\ge3}\frac j2c_jx^{j-2}$
+with $\abs{c_j}\le M_j$, so its distance to $1$ is at most $\eta$. Now
+$\partial_\lambda D_\lambda=\Pi(\pi)+\Pi(-\pi)$ with
+$\Pi(\theta)=\frac{h'(x)}{2x}\cdot\frac ur\cdot\frac{\partial_\lambda u}{r\theta}$, so
+$\nrm{\partial_\lambda D_\lambda-2}\le2(A_\lambda V(1+\eta)-1)$. Integrate in $\lambda$.
+\end{proof}
+
+\begin{proposition}[Domination by the generators]\label{prop:E}
+For normalised parameters with $\abs\lambda\le L$,
+\[
+ D_\lambda(Rs)=\sum_{i=0}^3l_is^{2i}+E(s),\qquad l_i=\alpha_ig_iR^{2i},\quad
+ \alpha=(2,-2,-\tfrac23,-\tfrac54),\qquad
+ \nrm E_1\le\sum_{i=0}^3e_iA_i,\quad A_i=\abs{l_i},
+\]
+with $e_0\le1.26$, $e_1\le0.13$, $e_2\le0.24$, $e_3\le0.385$. Moreover $D_\lambda(Rs)$ is
+analytic in $\abs s<R'/R$.
+\end{proposition}
+
+\begin{proof}
+Split $D_\lambda=2\lambda+(D_\lambda-D_0-2\lambda)+D_0$ and use \cref{lem:lambda}. In \eqref{eq:D0}
+write $v_n=\sum_ig_iT_i(v_n)$ (\cref{lem:vn}), and write each coefficient $\varrho_j$ of
+$\mathcal R_N$ as $\sum_ig_iT_i(\varrho_j)$ (\cref{lem:remI}). The part of $D_0$ attached to $g_i$
+is $l_is^{2i}$ plus an error of norm at most $A_ie_i$, where
+\[
+ e_i=\frac{(2i+2)7R}{6}+\varepsilon_{2i+2}+\sum_{n=2i+2}^{N-2}\frac{B_{n,i}R^{n-2i}K_n}{\abs{\alpha_i}}
+ +\frac{Q_*\max_{j\ge N-1}c_i(j)(R/R')^j}{\abs{\alpha_i}R^{2i}} .
+\]
+Here $B_{n,i}\ge\nrm{T_i(v_n)}$, $c_i(j)=(1,\frac j3,\frac45)_i$ are the factors of
+\eqref{eq:Tnorms}, and $Q_*=M^Q_N(R')^{N-1}\Phi_{R'}^{N+1}/(1-\sigma R'\Phi_{R'})$ bounds
+$\nrm{\mathcal R_N}_{R'}$ by \cref{lem:apriori}(a). The value $B_{n,i}$ is the exact norm of
+$T_i(v_n)$ for $n\le14,20,28$ ($i=1,2,3$), and otherwise $c_i(n)$ times the exact norm of $v_n$
+($n\le14$) or its majorant from \cref{lem:Hmaj}. The numerical values are computed in exact
+rational arithmetic (\cref{sec:computer}): $e_1=0.1289\ldots$, $e_2=0.2350\ldots$,
+$e_3=0.3840\ldots$, $e_0=1.2502\ldots$. Analyticity follows from \cref{lem:apriori}(b).
+\end{proof}
+
+\section{Localisation of small cycles and division by pairs of roots}\label{sec:div}
+
+\begin{lemma}\label{lem:loc}
+Let a periodic orbit $\Gamma$ of a normalised field meet $\abs z\le s_0$. Then
+$\abs\lambda\le\Phi s_0=L$, $\Gamma$ lies in $\abs z< y_0$ and surrounds $0$, and for every
+direction $\theta_0$ its two intersections with the line $\R e^{i\theta_0}$, written in the
+variable $s$ as $\alpha>0>\beta$, satisfy $\abs\alpha,\abs\beta\le y_0/R$ and
+$\abs{\alpha+\beta}\le\pi J_0/R$, where $J_0=y_0(L+\Phi y_0)/(1-\Phi y_0)$.
+\end{lemma}
+
+\begin{proof}
+At a point of $\Gamma$ of minimal modulus $\rho\le s_0$ we have $u'=0$, i.e.\ $\lambda=-\rho P$,
+so $\abs\lambda\le\Phi s_0$. As long as $\abs u\le y_0$, $\abs{u'}\le J_0$, and $s_0+\pi J_0<y_0$.
+So the forward and backward half-turns from this point stay in $\abs z<y_0$, where
+$\dot\theta>0$. As in \cref{lem:zeros}, their endpoints on the opposite ray coincide. Hence
+$\Gamma$ is the union of the two arcs, lies in $\abs z<y_0$, and winds once around $0$. Along
+$\Gamma$, $\abs{u'}\le J_0$, so radii at angles differing by $\pi$ differ by at most $\pi J_0$.
+\end{proof}
+
+For $j$ pairs $(\alpha_k,\beta_k)$ as in \cref{lem:loc} (repeated according to multiplicity)
+put $Q_j(s)=\prod_k(s-\alpha_k)(s-\beta_k)$, $p=(y_0/R)^2=0.1089$, and
+$\delta_j=(1+\pi J_0/R+p)^j-1$. Then $\nrm{Q_j-s^{2j}}_1\le\delta_j$ and $\abs{Q_j(0)}\le p^j$.
+For a series $F$ let $F_\lo$ and $F_\hi$ be its parts of degree $<2j$ and $\ge2j$.
+
+\begin{lemma}\label{lem:pairs}
+If $D$ is analytic on $\abs s<\rho$, $\rho>1$, and $D=Q_jG$ with $\delta_j<1$, then $\nrm G_1<\infty$,
+$\nrm{D_\lo}_1\le\delta_j\nrm{D_\hi}_1$ and $\nrm{D_\hi}_1\ge(1-\delta_j)\nrm G_1$.
+\end{lemma}
+
+\begin{proof}
+$G$ is analytic on $\abs s<\rho$ because the roots of $Q_j$ are zeros of $D$ of at least the same
+order. Write $T=(Q_j-s^{2j})G$, so $\nrm T\le\delta_j\nrm G$, $D_\lo=T_\lo$ and $D_\hi=s^{2j}G+T_\hi$.
+Then $\nrm{D_\hi}\ge\nrm G-\nrm{T_\hi}\ge(1-\delta_j)\nrm G$ and
+$\nrm{D_\lo}=\nrm{T_\lo}\le\delta_j\nrm G-\nrm{T_\hi}\le\delta_j\nrm{D_\hi}$.
+\end{proof}
+
+\begin{proposition}\label{prop:division}
+Suppose $D=D_\lambda(R\,\cdot)$ is as in \cref{prop:E}, not identically zero, and $D=Q_3G$. Put
+$e_*=\max(e_1,e_2)$, $\kappa=(e_0-e_*)_+p^3$, $V=G-l_3$. Then $A_3>0$ and
+\[
+ \nrm V_1\le\mathsf F A_3,\qquad \mathsf F=\frac{e_*\delta_3+e_3+\kappa}{1-\delta_3-\kappa}\le0.91 .
+\]
+Consequently $G$ has no zero in $\abs s\le1$, $\operatorname{sign}G(0)=\operatorname{sign}l_3$, and
+$A_0\le(1+\mathsf F)p^3A_3$.
+\end{proposition}
+
+\begin{proof}
+Numerically $\delta_3\le0.454$ and $\kappa\le0.0014$. With $\lo,\hi$ relative to degree $6$,
+let $T=(Q_3-s^6)G$. First, $A_0=\abs{l_0}\le\abs{D(0)}=\abs{Q_3(0)G(0)}\le p^3\nrm G$, because
+$D(0)=\sinh(2\pi\lambda)/\pi$. Comparing degrees,
+$\sum_{i<3}A_i\le\nrm{T_\lo}+\nrm{E_\lo}$ and $s^6V=E_\hi-T_\hi$. From \cref{prop:E},
+\[
+ \nrm{E_\hi}\le e_0A_0+e_*(A_1+A_2)+e_3A_3-\nrm{E_\lo}
+ \le(e_0-e_*)_+A_0+e_*\nrm{T_\lo}+e_3A_3,
+\]
+using $e_*\le1$. Since $(Q_3-s^6)l_3$ has degree $<6$, we get
+$\nrm{T_\hi}+e_*\nrm{T_\lo}\le\nrm{(Q_3-s^6)V}+e_*\delta_3A_3\le\delta_3\nrm V+e_*\delta_3A_3$. With
+$\nrm G\le A_3+\nrm V$ this gives
+$\nrm V\le\delta_3\nrm V+e_*\delta_3A_3+e_3A_3+\kappa(A_3+\nrm V)$, i.e.\ $\nrm V\le\mathsf FA_3$. If
+$A_3=0$ then $G=0$ and $D\equiv0$, which is excluded. So $A_3>0$ and $\abs{G(s)}\ge A_3-\nrm V>0$ on
+$\abs s\le1$. The value of $\mathsf F$ is certified exactly: $\mathsf F=0.9029\ldots$.
+\end{proof}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Assume that limit cycles meeting $\abs z\le s_0$ have total multiplicity $\ge3$. The field is
+not a centre, so some $g_i\ne0$. If $D_\lambda\equiv0$ near $0$, all nearby orbits would be
+closed, so $D_\lambda\not\equiv0$. By \cref{lem:loc}, $\abs\lambda\le L$, and every such cycle lies in
+$\abs z<y_0<R$ and gives zeros $\alpha,\beta$ of $D=D_\lambda(R\,\cdot)$ (\cref{lem:zeros}; its hypotheses
+hold by \cref{lem:apriori}(b), $A_\lambda R'<1/\Phi$ and $\eta<1$). Choose three units, form $Q_3$, and
+apply \cref{lem:pairs,prop:division}: $D=Q_3G$ with $G$ zero-free on $\abs s\le1$. A fourth unit
+of multiplicity would be an extra zero of $D$ in $\abs s\le y_0/R<1$, i.e.\ a zero of $G$. This
+proves (1).
+
+For (2), let $\Gamma$ be another periodic orbit containing a point $z_1=\abs{z_1}e^{i\varphi}$ with
+$0<\abs{z_1}\le\frac1{120}$, $\abs\varphi\le\pi$. Choose the angle $\psi\in\{0,\pm\pi\}$ closest to
+$\varphi$, so that $\abs{\varphi-\psi}\le\frac\pi2$, and follow $\Gamma$ in polar form from $\varphi$
+to $\psi$. As long as $\abs u\le R$, we have $\abs{\lambda}\le L$ (\cref{lem:loc}) and
+$\abs{d\log\abs u/d\theta}\le\omega:=(L+\Phi R)/(1-\Phi R)$. Since
+$\frac\pi2\omega\le0.0765$ and $1/(1-0.0765)<\frac{120}{110}$, the radius stays below
+$\frac{120}{110}\abs{z_1}\le R$ and $\Gamma$ meets the real axis at the point $Rs_1$ with
+$0<\abs{s_1}\le1$ (signed: $s_1>0$ if $\psi=0$, $s_1<0$ if $\psi=\pm\pi$). By \cref{lem:zeros},
+$s_1$ is a zero of $D$. It is not a root of $Q_3$, because distinct orbits are disjoint and the
+roots of $Q_3$ are the intersections of the three cycles with the real axis. Hence $G(s_1)=0$,
+contradicting \cref{prop:division}. (The rational inequality is checked in
+\texttt{t6\_separation.py}.)
+
+For (3): $A_3>0$ gives $g_3\neq0$. Since $Q_3(0)=\prod\alpha_k\beta_k<0$,
+$\operatorname{sign}D(0)=-\operatorname{sign}l_3=\operatorname{sign}g_3$, and $D(0)$ has the sign of
+$\lambda$. Hence $\lambda g_3>0$. Next, $A_0\le(1+\mathsf F)p^3A_3$, that is
+$\abs\lambda\le\frac58(1+\mathsf F)p^3R^6\abs{g_3}\le10^{-15}\abs{g_3}$. By \cref{lem:pairs} and
+\cref{prop:E},
+$\sum_{i<3}A_i\le\nrm{E_\lo}+\delta_3(A_3+\nrm{E_\hi})\le\sum_ie_iA_i+\delta_3A_3$. Thus, for $i=1,2$,
+\[
+ (1-e_i)A_i\le\bigl(e_3+\delta_3+(e_0-1)_+(1+\mathsf F)p^3\bigr)A_3 .
+\]
+Dividing by $\abs{be(2a+b)}\ne0$, resp.\ by $\abs b\ne0$, gives the two inequalities, with
+constants $1.70\cdot10^{-4}\le1/5800$ and $4.11\cdot10^{-9}\le1/(2.4\cdot10^8)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:hier}]
+(1) One cycle gives one pair, $D=Q_1G$. With $\tau_1=p/(1-\delta_1)$, \cref{lem:pairs} gives
+$A_0\le p\nrm G\le\tau_1\nrm{D_\hi}\le\tau_1\bigl(\sum_{i\ge1}A_i+\nrm E\bigr)$, hence
+$A_0\le\frac{\tau_1}{1-e_0\tau_1}\sum_{i\ge1}(1+e_i)A_i$. The resulting coefficients of
+$\abs{g_i}R^{2i}$ are at most $\frac15$.
+(2) Two units give $D=Q_2G$, with $\lo,\hi$ relative to degree $4$. \Cref{lem:pairs} gives
+$(1-e_0)A_0+(1-e_1)A_1\le(e_2+\delta_2)A_2+(e_3+\delta_2)A_3$, and, as in (1),
+$A_0\le\frac{\tau_2}{1-e_0\tau_2}\bigl(e_1A_1+(1+e_2)A_2+(1+e_3)A_3\bigr)$ with
+$\tau_2=p^2/(1-\delta_2)$. Eliminating $A_0$ and certifying the constants exactly gives the
+inequalities stated.
+\end{proof}
+
+\input{sections/radius}
+
+\input{sections/cubic}
+
+\input{sections/lienard}
+
+\section{A numerical example}\label{sec:example}
+
+Take $b=\frac12$, $e=\frac25$, $d=\frac3{10}-\frac1{100}$, so that $g_3=1.475\cdot10^{-3}$. Choose
+$a,c,\lambda$ so that the leading polynomial $\sum l_is^{2i}$ has the roots $s=\pm r_k/R$ with
+$r_k=4,8,12\cdot10^{-4}$. Then $a=0.99999998761\ldots$, $c=2.31\cdot10^{-15}$,
+$\lambda=1.36\cdot10^{-22}$. A Taylor integrator with 60 digits finds the displacement on the
+positive real axis vanishing at $r=3.9998\cdot10^{-4}$, $7.9991\cdot10^{-4}$ and
+$1.19981\cdot10^{-3}$, all inside $1/750$, and finds no other sign change up to $0.02$. The
+parameters satisfy \cref{thm:main}(3), and $\lambda g_3>0$. The same integrator confirms the
+normalisation $D_0(r)=-2bc\,r^2\bigl(1+4(\frac e3-c)r\bigr)+O(r^4)$ used in \cref{lem:W}
+(\texttt{t5\_first\_order.py}). This section is an illustration, not part of the proof.
+
+\section{A check of the rotation lemma of the uniform-bound manuscript}\label{sec:rotation}
+
+This section is a verification, not a new result, and nothing else in the paper depends on it.
+Lemma~11.8 of the manuscript discussed in \cref{sec:intro} states that for any finite collection
+of limit cycles of a planar field $V=(P,Q)$, the rotated field $V_\mu=V+\mu(-Q,P)$ has, for small
+$\mu$ of a suitable sign, at least as many \emph{hyperbolic} limit cycles near the collection.
+It is the step that passes from hyperbolic cycles to cycles counted without multiplicity. Its
+proof rests on the identity $w'=(\operatorname{div}V)\,w+\abs V^2$ for $w=\det(V,u)$, where $u$
+solves the variational equation $u'=DV\,u+JV$ along an orbit, and on a count: if the zero set of
+the displacement is $\mu=\psi(r)=\alpha r^m+\dots$ near a cycle, an odd $m$ gives one cycle for
+each sign of $\mu$ and an even $m$ gives two cycles for one sign.
+
+We checked the following, with the scripts of \texttt{tests/openai-lemma/}.
+\begin{itemize}[leftmargin=*]
+\item Exactly (\texttt{v1\_symbolic.py}): the identity for $w$ for a generic quadratic field; the
+counting inequality $\max(O+2E_+,O+2E_-)\ge O+E_++E_-$; and the form of the rotation in the
+normal form \eqref{eq:field}. In complex notation $V_\mu$ is $\dot z=(1+i\mu)f(z)$. After the
+time change by $1/(1+\lambda\mu)$ and the rotation $z\mapsto e^{i\varphi}z$, $\varphi=\arctan\mu$,
+the field is again of the form \eqref{eq:field} with $\lambda'=(\lambda-\mu)/(1+\lambda\mu)$ and
+$B'=b\sqrt{1+\mu^2}/(1+\lambda\mu)$ real, while $A$ and $C$ are multiplied by factors $1+O(\mu)$.
+\item Numerically, without certification (\texttt{v2\_rotation\_numeric.py},
+\texttt{v3\_rotated\_family.py}): on the field of \cref{sec:example}, the closed formula for
+$\partial_\mu$ of the displacement and an independent variational equation agree to $10^{-51}$ at
+five radii. For $\mu=-3\cdot10^{-23},-7\cdot10^{-23},10^{-22},2\cdot10^{-22}$ the rotated fields
+have $3$, $1$, $3$ and $0$ limit cycles in $0<r\le0.004$.
+\end{itemize}
+For these values of $\mu$ the rotated fields stay in the box \eqref{eq:box}, so
+\cref{thm:radius} applies to them (the scan $0<r\le0.004$ lies inside $\abs z\le1/120$), and
+the counts never exceed three, as they must. We found no
+error in the lemma. We did not check the main theorem of the manuscript.
+
+\section{Computer verification}\label{sec:computer}
+
+The scripts are in the directory \texttt{tests/} and are run by \texttt{run\_all.sh}.
+\begin{itemize}[leftmargin=*]
+\item \texttt{t1\_focal\_values.py} computes $v_n$ exactly over $\mathbb Q(i)$ (up to $n=28$
+on $a=2b$, $c=0$; $n=20$ on $c=0$; $n=14$ in general). It checks that each $v_n$ is real, computes
+$T_1,T_2,T_3$ by the formulas of \cref{prop:ideal} with exact divisions, checks
+$v_n=\sum g_iT_i(v_n)$ and \eqref{eq:Tnorms}, and writes the exact norms. Its recursion is written
+independently of the notebook's script, and the two give identical values.
+\item \texttt{t2\_bounds.py} recomputes every inequality of \cref{sec:est,sec:div,sec:proofs} in
+exact rational arithmetic ($\pi\le22/7$, Riemann sums of increasing functions). With
+\texttt{note} it reproduces the constants of~\cite{note} ($1/750$, $1/250$, $1/28000$,
+$1/(6\cdot10^9)$, $10^{-17}$) with the method of~\cite{note}. With \texttt{main} it certifies
+\cref{thm:main,thm:hier}.
+\item \texttt{t3\_search.py} (floating point, not part of the proof) explored the free constants.
+The best radius it found with this method was about $1/349$. We kept $1/360$ for a margin.
+\item \texttt{t4\_three\_cycles.py}, \texttt{t5\_first\_order.py}, \texttt{hp\_flow.py}: the
+illustrations of \cref{sec:example}.
+\item \texttt{tests/radius/} (\texttt{run\_all.sh}, about three minutes): exact Lyapunov norms
+(\texttt{lyap.py}), exact jets (\texttt{exact.py}, \texttt{jets.py}) and the certificate
+\texttt{cert.py} of \cref{thm:radius}, in ball arithmetic~\cite{Arb} at 160 bits. The script
+\texttt{check\_consistency.py} recovers the norms of \texttt{t1\_focal\_values.py} exactly.
+\item \texttt{tests/cubic/} (\texttt{run\_all.sh}, about seven minutes): the ideal and the centre
+component (\texttt{ideal\_check.py}, \texttt{darboux\_check.py}), the exact divisions in the two
+regions (\texttt{region1.py}, \texttt{region2.py}), exact norms (\texttt{hnorms.py}) and the
+certificate \texttt{cert.py} of \cref{thm:cubic}, in ball arithmetic.
+\item \texttt{tests/lienard/} (\texttt{run\_certify.sh}, about one minute, after
+\texttt{make\_true.py 13}, about eighteen minutes): the certificates of \cref{thm:lienardA} in
+exact rational arithmetic (\texttt{certify.py}) and the constants of \cref{thm:lienardB}
+(\texttt{general\_bound.py}). The certificate for $N=6$ is the output
+\texttt{out/certify\_N6.txt}.
+\item \texttt{tests/radius/cert\_hier.py} and
+\texttt{tests/radius/hier\_corollary\_constants.py}: the constants of
+\cref{thm:hier-radius,rad:cor-unique}. \texttt{tests/radius/hier120\_numeric.py} is a numerical
+attempt to refute \cref{thm:hier-radius} and is not part of the proof.
+\item \texttt{jensen/} (\texttt{jensen5b.py}, about one minute per column): the certificate of
+\cref{rad:jensen}, in ball arithmetic, built on \texttt{cert.py} of \cref{thm:radius}.
+\item \texttt{tests/openai-lemma/}: the checks of \cref{sec:rotation}.
+\end{itemize}
+Each certificate has a single implementation. Running a script again
+shows that it is reproducible, not that it is correct.
+
+\section{Discussion and open questions}\label{sec:discussion}
+
+\begin{remark}[Where the radius is lost]
+The radius is limited by two effects. The first is the factorial growth of the norms of $v_n$
+and $H_j$: the ratio $\nrm{T_3(v_{n+2})}/\nrm{T_3(v_n)}$ grows roughly linearly in $n$ (it is
+about $1300$ at $n=28$). The second is the crude factor $\sigma$ in the majorants. The half-turn
+series converge on a disc of radius of order $1/(\pi\Phi)\approx1/12$, so larger radii may be
+reachable by computing more terms of the expansion of $D_0$ exactly, as we did for the
+first-order term. \Cref{sec:radius} does this up to order eight and reaches $1/120$; with the
+same tools the certificate already fails at $1/119$. A non-rigorous estimate from coefficient
+ratios (\texttt{tests/radius/true\_radius.py}) puts the radius of convergence of the half-turn
+maps near $1/5.6$ at the worst vertices of the box, so no method based on these series can
+exceed that order of magnitude uniformly.
+\end{remark}
+
+\begin{question}
+What is the largest $\rho$ such that every normalised quadratic focus has at most three limit
+cycles (with multiplicity) meeting $\abs z\le\rho$? \Cref{thm:radius} gives $\rho\ge1/120$.
+On the discs of radius up to $1/58$, \cref{rad:jensen} only gives bounds between $9$ and $271$.
+\end{question}
+
+\begin{remark}[Other families]
+The argument uses three ingredients: generators of the Bautin ideal whose division operators have
+explicit norm bounds (\cref{prop:ideal}), a formal Lyapunov function with explicit majorants, and
+the pair-division lemma. It should therefore extend to families whose centre set is explicitly
+known and whose Bautin ideal is generated by products of linear and quadratic forms.
+\Cref{sec:cubic,sec:lienard} carry this out for cubic systems with homogeneous nonlinearities
+and for classical Liénard systems. Generalised Liénard equations $\ddot x+f(x)\dot x+g(x)=0$
+are not treated: their Bautin ideal is no longer generated by coordinates.
+\end{remark}
+
+\subsection*{Related work}
+Bautin~\cite{Bautin} proved local cyclicity three. Żołądek~\cite{Zoladek} described the
+centre set and the Bautin ideal in complex form, as recalled in~\cite{FGX,IL}. Ilyashenko and
+Llibre~\cite{IL} compute the 7-jet of the Poincaré map (their Lemma~10, with explicit constants
+such as $\abs{\gamma_2}\le10^5$) and use explicit lower bounds for the displacement at distance
+$\sigma$ from centres. Their bounds depend on $\sigma$, and ours do not. Françoise and
+Yomdin~\cite{FY} and Roytwarf and Yomdin~\cite{RY} develop Bernstein-type inequalities. In
+\cite{RY} the constants of the Bautin-index bound are not explicit. Batenkov and Yomdin~\cite{BY}
+give a general Taylor-domination theory for Bautin ideals, also with non-explicit constants. For
+Abel equations $y'=py^2+\varepsilon qy^3$, Batenkov and Binyamini~\cite{BB} bound the moment
+Bautin index and, for generic $p$ and $\varepsilon\ll1$, the number of periodic solutions near the
+zero solution in terms of the degrees only, with non-explicit neighbourhoods. Cima, Gasull and
+Mañosas~\cite{CGM} prove that the even Lyapunov constants lie in the ideal of the odd ones. Recent
+work on quadratic cyclicity concerns other degenerations, e.g.\ hemicycles (Marín and
+Villadelprat~\cite{MV}). Villanueva and Tucker~\cite{VT} find enclosures of the Bautin ideal for two families of any degree
+$n\ge2$, without an explicit radius.
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-effective-bautin} (files \texttt{EffectiveBautin/K*.lean}, and the port of the Li\'enard library of OpenAI in \texttt{EffectiveBautin/OAI/}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} Lemma~\ref{lem:PS}, Lemma~\ref{lie:energy} (the latter with periodic orbits of the differential equation).
+\item \emph{Checked under an explicit hypothesis:} Theorem~\ref{thm:main}, Theorem~\ref{thm:hier}, Theorem~\ref{thm:radius}, Theorem~\ref{thm:hier-radius}, Corollary~\ref{rad:cor-unique}, Theorem~\ref{thm:cubic}, Corollary~\ref{cub:cor:five} (deduced, in a model where the displacement function is a polynomial, from the interval certificates and the zero-structure lemmas taken as hypotheses; the division argument and all constants are checked; the passage from analytic series to polynomials is not formalized).
+\item \emph{Partly checked:} Theorem~\ref{thm:lienardA}, Theorem~\ref{thm:lienardB} (the clause on periodic orbits in $\bar D(\rho)$).
+\end{itemize}
+The other statements are proved in the text only.
+
+\subsection*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{Bautin} N.~N.~Bautin, On the number of limit cycles which appear with the variation of
+coefficients from an equilibrium position of focus or center type, Mat.\ Sb.\ 30(72) (1952),
+181--196; English transl.\ Amer.\ Math.\ Soc.\ Translation 1954, no.~100; reprinted in Amer.\
+Math.\ Soc.\ Transl.\ (1) 5 (1962), 396--413.
+\bibitem{BB} D.~Batenkov and G.~Binyamini, Uniform upper bounds for the cyclicity of the zero
+solution of the Abel differential equation, arXiv:1504.02208.
+\bibitem{BY} D.~Batenkov and Y.~Yomdin, Taylor domination, difference equations, and Bautin
+ideals, arXiv:1411.7629.
+\bibitem{CHJ} H.~Chen, H.~He and M.~Jia, Three configurations of twenty-five limit cycles in cubic
+systems, arXiv:2612.15971 (December 2026).
+\bibitem{CGM} A.~Cima, A.~Gasull and F.~Mañosas, A note on the Lyapunov and period constants,
+Qual.\ Theory Dyn.\ Syst.\ 19 (2020), 44.
+\bibitem{Fr01} J.-P.~Françoise, Analytic properties of the return mapping of Liénard equations,
+arXiv:math/0110132.
+\bibitem{FGX} J.-P.~Françoise, L.~Gavrilov and D.~Xiao, Hilbert's 16th problem on a period annulus
+and Nash space of arcs, Math.\ Proc.\ Cambridge Philos.\ Soc.; arXiv:1610.07582.
+\bibitem{FY} J.-P.~Françoise and Y.~Yomdin, Bernstein inequalities and applications to analytic
+geometry and differential equations, J.\ Funct.\ Anal.\ 146 (1997), 185--205,
+doi:10.1006/jfan.1996.3029.
+\bibitem{Gerko} A.~Gerko (formalisation), \emph{hilbert-16-quadratic}, Lean repository,
+\url{https://github.com/agerko1729/hilbert-16-quadratic}, file \texttt{formalization.yaml} v0.4,
+consulted December 18, 2026.
+\bibitem{HRT} H.~Hauser, J.-J.~Risler and B.~Teissier, The reduced Bautin index of planar vector fields, Duke
+Math.\ J.\ 100 (1999), 425--445, doi:10.1215/S0012-7094-99-10015-9.
+
+\bibitem{IL} Yu.~Ilyashenko and J.~Llibre, A restricted version of Hilbert's 16th problem for
+quadratic vector fields, arXiv:0910.3443.
+\bibitem{Luk} J.~Luk, Notes on the Poincaré--Bendixson theorem, Stanford Math 63CM lecture notes (2017); the former URL
+\texttt{web.stanford.edu/\~{}jluk/math63CMspring17/Periodic.170529.pdf} no longer resolves (December 2026).
+\bibitem{MV} D.~Marín and J.~Villadelprat, The cyclicity of hyperbolic hemicycles,
+arXiv:2501.16924.
+\bibitem{note} S.~Mohamed, Un rayon commun à tous les foyers quadratiques et une séparation après
+trois cycles, working note, December 14, 2026 (unpublished).
+\bibitem{RY} N.~Roytwarf and Y.~Yomdin, Bernstein classes, Ann.\ Inst.\ Fourier 47 (1997),
+825--858.
+\bibitem{VT} Y.~Villanueva and W.~Tucker, Darboux-type center conditions for families of planar
+polynomial vector fields, arXiv:2602.22558.
+\bibitem{Yak} S.~Yakovenko, A geometric proof of the Bautin theorem, in: Concerning the Hilbert
+16th problem, Amer.\ Math.\ Soc.\ Transl.\ (2) 165, Amer.\ Math.\ Soc., Providence, RI, 1995,
+203--219.
+\bibitem{Zoladek} H.~Żołądek, Quadratic systems with center and their perturbations,
+J.\ Differential Equations 109 (1994), 223--273 (cited after~\cite{IL,FGX}).
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval
+arithmetic, IEEE Trans.\ Comput.\ 66 (2017), 1281--1292.
+
+\bibitem{RomSlides} V.~G.~Romanovski, Applications of computer algebra [\ldots] (lecture slides),
+\url{https://www.ricam.oeaw.ac.at/specsem/srs/groeb/download/Romanovsky.pdf}, consulted
+December 18, 2026.
+\bibitem{LP} N.~G.~Lloyd and J.~M.~Pearson, Five limit cycles for a simple cubic system,
+Publ.\ Mat.\ 41 (1997), 199--208.
+\bibitem{CubArx} M.~Popa and V.~Pricop, Applications of algebraic methods in solving the center-focus problem, Bul.\ Acad.\ \c{S}tiin\c{t}e Repub.\ Mold.\ Mat.\ 2013, no.~1 (71), 45--71; arXiv:1310.4343.
+\bibitem{JLR} A.~S.~Jarrah, R.~Laubenbacher and V.~Romanovski, The Sibirsky component of the
+center variety of polynomial differential systems, J.\ Symbolic Comput.\ 35 (2003), 577--589
+(not consulted; cited after~\cite{RomSlides}).
+\bibitem{ZolCubic} H.~Żołądek, On a certain generalization of Bautin's theorem, Nonlinearity 7
+(1994), 273--279 (not consulted; cited after~\cite{CubArx}).
+
+\bibitem{BL84} T.~R.~Blows and N.~G.~Lloyd, The number of small-amplitude limit cycles of Liénard
+equations, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 95 (1984), 359--366. (Not read; quoted from
+secondary sources.)
+
+\bibitem{CTC26} C.~Cao, H.~Chen and Y.~Tang, New criteria for upper bounds on the number of
+limit cycles in Liénard systems, arXiv:2610.30417 (October 2026). (Abstract and statements read
+only.)
+
+\bibitem{CCX26} H.~Chen, L.~Chen and Y.~Xiao, Slow--fast quintic Liénard systems admit at most
+$2$ limit cycles, arXiv:2610.13080 (October 2026).
+
+\bibitem{DMD11} P.~De Maesschalck and F.~Dumortier, Classical Liénard equations of degree
+$n\ge6$ can have $[\frac{n-1}2]+2$ limit cycles, J.\ Differential Equations 250 (2011),
+2162--2176. (Not read; quoted from the introduction of~\cite{OAIquintic}.)
+
+\bibitem{DPR07} F.~Dumortier, D.~Panazzolo and R.~Roussarie, More limit cycles than expected in
+Liénard equations, Proc.\ Amer.\ Math.\ Soc.\ 135 (2007), 1895--1904. (Not read; quoted from the
+introduction of~\cite{OAIquintic}.)
+
+\bibitem{LMP77} A.~Lins, W.~de Melo and C.~C.~Pugh, On Liénard's equation, in: Geometry and
+Topology, Lecture Notes in Math.\ 597, Springer, 1977, 335--357. (Not read; quoted from secondary
+sources.)
+
+\bibitem{OAIquintic} OpenAI, \emph{Two limit cycles for quintic Liénard systems}, AI-generated
+manuscript with a Lean formalisation, repository \texttt{github.com/openai/math}
+(family 143), 24 September 2026. (Abstract, introduction and Lean statement read; neither the
+proof nor the formalisation checked.)
+
+\bibitem{LiLl12} C.~Li and J.~Llibre, Uniqueness of limit cycles for Liénard differential
+equations of degree four, J.\ Differential Equations 252 (2012), 3142--3162,
+doi:10.1016/j.jde.2011.11.002. (Not read; quoted from the introduction of~\cite{OAIquintic}.)
+
+\bibitem{Od96} K.~Odani, Existence of exactly $N$ periodic solutions for Liénard systems,
+Funkcialaj Ekvacioj 39 (1996), 217--234, doi:10.24546/0100499900. (Not read.)
+
+\bibitem{QS26} C.~Qin and X.~Sun, Hierarchical Melnikov realization: logarithmic factor
+improvement to Hilbert number lower bounds, arXiv:2610.12218 (October 2026).
+
+\bibitem{Xie} Y.~Xie, What the machine invented: mining new mathematical instruments from OpenAI's October 2026 release of AI-generated mathematics, arXiv:2610.17090 (October 2026).
+
+\end{thebibliography}
+
+\end{document}

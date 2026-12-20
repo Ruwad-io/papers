@@ -1,0 +1,5 @@
+K 9 G0 9 time 15.5 nmono 141
+K 10 G0 10 time 45.3 nmono 219
+K 11 G0 11 time 130.1 nmono 340
+K 12 G0 12 time 371.4 nmono 504
+K 13 G0 13 time 1078.2 nmono 749

@@ -1,0 +1,18 @@
+1/120: sup over the box of R^2(3/4|g1| + 1/4 R^2|g2| + 1/2 R^4|g3|) = 0.0002777088488068994
+   => |lambda| >= 2.78e-4 : no limit cycle meets |z| <= 1/120            OK
+1/120: sup over the box of R^2(1/4|g2| + 9/20 R^2|g3|) = 0.0009247100777721368
+   => |bc| >= 1e-3 : at most one limit cycle, simple, meets |z| <= 1/120  OK
+1/360: sup over the box of (R^2/2)(|g2| + R^2|g3|) = 0.0004132316781640598
+   => |bc| >= 4.14e-4 : at most one limit cycle, simple, meets |z| <= 1/360  OK
+1/360: sup over the box of (R^2/5)(|g1| + R^2|g2| + R^4|g3|) = 1.6542586171178977e-05
+   => |lambda| >= 1.66e-5 : no limit cycle meets |z| <= 1/360             OK
+coefficient of |g1| in the bound of |lambda|, one cycle: 1/120 -> 0.00027736686390532545 ; 1/360 -> 1.652892561983471e-05
+N=1: rho_N = 1/35,  rho_N / rho_N^gen in [1.059e+04, 1.059e+04]
+N=2: rho_N = 1/52,  rho_N / rho_N^gen in [1.397e+05, 1.397e+05]
+N=3: rho_N = 1/104,  rho_N / rho_N^gen in [7.259e+05, 7.259e+05]
+N=4: rho_N = 1/210,  rho_N / rho_N^gen in [2.858e+06, 2.858e+06]
+N=5: rho_N = 1/570,  rho_N / rho_N^gen in [7.21e+06, 7.21e+06]
+N=6: rho_N = 1/4000,  rho_N / rho_N^gen in [6.392e+06, 6.392e+06]
+all ratios between 1e4 and 1e7   OK
+model at r = 1/120: |lambda| ~ 0.1878 R^2|g1| ;  |g1| ~ 0.1252 R^2|g2| (double cycle)
+   ratios to the constants 3/4 and 1/4 of thm:hier-radius: 3.994 and 1.997

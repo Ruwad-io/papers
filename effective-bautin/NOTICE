@@ -1,0 +1,10 @@
+An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci
+Copyright 2026 Sameh Mohamed (Ruwad, Paris, France).
+
+Code in code/ and lean/ is licensed under the Apache License 2.0 (LICENSE).
+The paper in paper/ is licensed under CC BY 4.0 (LICENSE-TEXT).
+
+Third-party code:
+lean/EffectiveBautin/OAI/ is a port of the Lienard-cycles library of github.com/openai/math
+(Apache License 2.0); see the header of each file.
+

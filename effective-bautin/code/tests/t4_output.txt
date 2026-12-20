@@ -1,0 +1,10 @@
+a = 0.99999998761  c = 2.3127999770755264e-15  d = 0.29  lambda = 1.359359987e-22
+g1, g2, g3 = 1.1564e-15 -6.1949999e-9 0.001475
+in the box: True
+|a-2b| / (|b||b^2-d^2-e^2|) = 4.2e-6  (bound 1/28000 = 3.57143e-5 )
+|c| / |b e (2a+b) q| = 7.84e-13  (bound 1/6e9 = 1.66667e-10 )
+|lambda| / |g3| = 9.216e-20  (bound 1e-17)
+lambda*g3 > 0: True
+sign pattern: +++++++--------++++++++----------------------
+zeros of the displacement on the positive real axis: ['0.00039997866', '0.00079991412', '0.0011998085']
+all three inside 1/750 = 0.0013333333 : True

@@ -1,0 +1,3 @@
+(1) 35 norms compared with K/tests/focal_norms.json: identical
+(2) jets.lyap_polys vs lyap.py norms: identical
+ALL CHECKS PASSED

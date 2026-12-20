@@ -1,0 +1,77 @@
+  rhat/R     = 1.07188  (+/- 2.6e-48)
+  t_nk       = 38.00084042549133
+  rho_sup    = 1.09965  (+/- 1.4e-48)
+  e1         = 0.0501954  (+/- 2.3e-45)
+  e1_parts   = 5.013e-02, 1.131e-08, 6.892e-05, 4.204e-08, 2.019e-11
+  e2         = 0.0495446  (+/- 3.0e-45)
+  e2_parts   = 4.896e-02, 1.424e-07, 5.833e-04, 2.158e-11, 2.230e-11
+  e3         = 0.0338785  (+/- 4.1e-45)
+  e3_parts   = 1.544e-04, 2.872e-06, 3.372e-02, 8.498e-14, 1.674e-12
+  t_e        = 39.66817784309387
+  lam_b      = 0.00351351  (+/- 1.0e-50)
+  lam_c      = 0.00278831  (+/- 9.2e-51)
+  y_b        = 0.00928197  (+/- 0.0e+00)
+  phiL       = 1.0671  (+/- 2.8e-48)
+  psiL       = 5.33809  (+/- 1.3e-47)
+  eta        = 0.332378  (+/- 1.1e-47)
+  e0K        = 1.41585  (+/- 4.3e-47)
+  e0         = 1.92837  (+/- 6.1e-47)
+  lam1       = 0.000288837  (+/- 3.3e-52)
+  y0         = 0.00917421  (+/- 0.0e+00)
+  sigma0     = 0.000721038  (+/- 2.0e-47)
+  p          = 0.227984  (+/- 8.1e-48)
+  q          = 0.48665  (+/- 2.9e-48)
+  delta3     = 0.854997  (+/- 1.4e-46)
+  devpi      = 0.0224168  (+/- 1.3e-47)
+  estar      = 0.0501954  (+/- 1.1e-49)
+  kappa      = 0.0222562  (+/- 5.2e-50)
+  F          = 0.806957  (+/- 3.5e-44)
+  c_a2b      = 0.000662993  (+/- 5.5e-48)
+  c_c        = 8.17859e-08  (+/- 6.2e-52)
+  c_lam      = 6.76896e-13  (+/- 1.3e-56)
+  sep_inv    = 64
+  mono_sep   = 0.84978  (+/- 4.2e-48)
+  time       = 40.304702043533325
+   ok   4 sqrt2 + (2+sqrt2)/3 <= 6.8 (with sqrt2 <= 1.4143)
+   ok   sigma >= sqrt10 + sqrt2/2
+   ok   Phi >= sqrt5 + 1 + sqrt2/2
+   ok   rhat: R mhat(rhat) < rhat
+   ok   majorant at rhat exists
+   ok   majorant at r2 exists
+   ok   j t^j decreasing beyond 20N
+   ok   y_a exists
+   ok   y_b exists
+   ok   lambda_c <= lambda_b <= Phi s0
+   ok   lambda majorant at rhat
+   ok   rhat(1.02R) fixed point
+   ok   lambda majorant at rho_a (analyticity)
+   ok   rho_a * sup||rho_lambda|| * PHI < 1
+   ok   localization pass 1
+   ok   delta1 < 1 and e0 tau1 < 1 (pass 1)
+   ok   lambda1 <= L
+   ok   localization pass 2
+   ok   e* >= e1, e2
+   ok   e* <= 1
+   ok   delta3 < 1
+   ok   1 - delta3 - kappa > 0
+   ok   F < 1
+   ok   separation radius 1/64
+   ok   zeta monotone up to y_s (separation)
+cert.py: ALL CHECKS PASSED
+   ok   e1<=0.0502, e2<=0.0496, e3<=0.0339, e0<=1.929
+   ok   varsigma<=7.211e-4, p<=0.22799
+   ok   delta1 < 1
+   ok   e0 tau1 < 1
+one unit : delta1=0.228705 tau1=0.295586 h1=0.687412
+   |lambda| <= R^2 ( 0.721917 |g1| + 0.24049 R^2|g2| + 0.444188 R^4|g3| )
+   ok   c11 <= 3/4, c12 <= 1/4, c13 <= 1/2
+   ok   delta2 < 1
+   ok   e0 tau2 < 1
+   ok   e0 > 1 (so (e0-1)_+ = e0-1 is used)
+   ok   1 - e1 - mu e1 > 0
+two units: delta2=0.509717 tau2=0.106014 t=0.133256 mu=0.123711 hA2=0.730294 hA3=0.711638
+   |g1|     <= R^2 ( 0.243431 |g2| + 0.444773 R^2|g3| )
+   |lambda| <= R^4 ( 0.0482476 |g2| + 0.0890815 R^2|g3| )
+   ok   c22 <= 1/4, c23 <= 9/20
+   ok   l22 <= 1/20, l23 <= 1/11
+HIERARCHY AT 1/120: ALL CHECKS PASSED

@@ -1,0 +1,2 @@
+N=3 G0=11: 216 merged monomials checked, violations: 0, max ratio true/majorant = 0.5000
+N=1 G0=11: 141 merged monomials checked, violations: 0, max ratio true/majorant = 0.5000
