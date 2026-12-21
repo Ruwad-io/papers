@@ -72,7 +72,10 @@ and Snir on the permanent: every such circuit producing the $n\times n$ permutat
 $n2^n+n^2$ suffice. We prove similar bounds for independent sets of bounded-degree expanders, and show that the smallest
 circuit producing a Sidon set $T$ has exactly $2\lceil|T|/2\rceil-1$ nodes. The first two bounds are fragile: exchanging two
 coordinates on wires, or resetting one coordinate to zero, gives polynomial size. The bound for Sidon sets survives resets and
-yields explicit satisfiable $3$-CNFs whose model sets need $2^{\Omega(\sqrt n)}$ nodes with unions, sums and resets. With
+yields explicit satisfiable $3$-CNFs whose model sets need $2^{\Omega(n^{\log_32})}$ nodes with unions, sums and resets
+instead of $2^{\Omega(\sqrt n)}$. It also survives the free rewriting of a fixed constant fraction of the
+coordinates, and arbitrary affine maps on wires whose modifications of the output span fewer than $\frac12\log_2|T|$
+dimensions; for the cubic parabola, $\log_2|T|$ dimensions suffice to make it easy. With
 arbitrary affine maps on wires these sets become easy, and whether every satisfiable $3$-CNF then has polynomial-size circuits
 is open; we give a reformulation in terms of range avoidance and partial results.
 \end{abstract}
@@ -200,17 +203,20 @@ the DNNF lower bound of~\cite{BCMS15} for the same formulas. Both rest on one co
 \begin{tabular}{lcccc}
 \hline
 nodes allowed & permutation & independent sets & explicit $3$-CNF & all satisfiable\\
- & matrices & of expanders & models $\Mod(F_m)$ & $3$-CNFs\\
+ & matrices & of expanders & models $\Mod(F'_m)$ & $3$-CNFs\\
 \hline
-unions, sums & $2^{\Theta(n)}$ & $2^{\Omega(k)}$ & $2^{\Omega(\sqrt n)}$ & exponential\\
+unions, sums & $2^{\Theta(n)}$ & $2^{\Omega(k)}$ & $2^{\Omega(n^{0.63})}$ & exponential\\
 $+$ exchange of two coordinates & $n^{O(1)}$ & --- & bound fails & ---\\
-$+$ resets of a coordinate & open & --- & $2^{\Omega(\sqrt n)}$ & exponential\\
-$+$ affine maps on wires & $n^{O(1)}$ & --- & $O(\sqrt n)$ & open (\cref{prob:signs})\\
+$+$ resets of a coordinate & open & --- & $2^{\Omega(n^{0.63})}$ & exponential\\
+$+$ resets, and free rewriting of $3\%$ of the outputs & open & --- & $2^{\Omega(n^{0.63})}$ & exponential\\
+$+$ affine maps confined to dimension $<\frac m2$ & --- & --- & $2^{\Omega(m)}$, $m=\Omega(n^{0.63})$ & ---\\
+$+$ affine maps on wires & $n^{O(1)}$ & --- & $O(n^{0.63})$ & open (\cref{prob:signs})\\
 \hline
 \end{tabular}
 \medskip
 \caption{What is known, model by model; ``---'' means not studied here. The robustness of the Sidon bound under resets
-(\cref{thm:sidon}) is what gives explicit hard $3$-CNFs.}
+(\cref{thm:sidon}) is what gives explicit hard $3$-CNFs; the exponent $0.63$ is $\log_32$
+(\cref{cor:cnfshort}), and $m=\log_2$ of the number of models.}
 \label{tab:map}
 \end{table}
 
@@ -220,7 +226,11 @@ $+$ affine maps on wires & $n^{O(1)}$ & --- & $O(\sqrt n)$ & open (\cref{prob:si
 \cref{sec:intro-wm} this is a question about ranges of Boolean circuits.
 \item Whether permutation matrices, or Horn formulas of width three, have polynomial-size circuits with resets
 (\cref{prob:perm,prob:horn}).
-\item Explicit Sidon sets that stay hard for richer unary nodes (\cref{prob:sidon}).
+\item Explicit Sidon sets that stay hard for richer unary nodes (\cref{prob:sidon}); between the
+two relaxations of \cref{sec:relax}, the exact threshold for confined wire maps (between
+$\frac12\log_2\abs T$ and $\log_2\abs T$ dimensions for circuits; settled up to $\log_2(D+1)$ for chains
+by \cref{prop:chainconfined}) and their combination with resets.
+\item An explicit $3$-CNF needing $2^{\Omega(n)}$ nodes with resets (\cref{rem:fastmult}).
 \end{itemize}
 
 \subsection{Resets}
@@ -416,6 +426,23 @@ Sidon sets (\cref{rem:sidon-hyp}), and the corresponding questions remain open
 (\cref{prob:both,prob:perm}); so does the question whether $S_m$ itself, whose minimum
 distance is small, needs large $(\cup,\oplus,Z)$-circuits (\cref{prob:sidon}).
 
+\emph{Fewer variables, and two relaxations.} The quadratic number of variables of $F_m$ is not
+intrinsic. With a Reed--Solomon code concatenated with Justesen's inner maps, evaluated by the additive
+fast Fourier transform, and Karatsuba's product, the same model sets are cut out by $3$-CNFs $F'_m$
+with $n=O(m^{\log_23})$ variables, and need $2^{(m-3)/81}/3$ nodes (\cref{cor:cnfshort}); so the
+bound becomes $2^{\Omega(n^{\log_32})}$; \cref{rem:fastmult} explains why fast multiplication should give
+$2^{\Omega(n/\log^3n)}$, which we do not claim. The fragility of \cref{thm:sidon}\ref{sidon:full} under transvections and
+exchanges is also quantified (\cref{sec:relax}). First, the bound survives if a fixed set of a
+constant fraction of the visible coordinates (about $3\%$ for $T'_m$) may be rewritten by arbitrary
+affine maps on wires, together with resets everywhere else (\cref{cor:rewrite}). Second, for any
+Sidon target $T$ and arbitrary affine maps on wires, a circuit with $s$ nodes gives
+$\abs T\le2^k-1+2^{2k+2}s$, where $k$ is the dimension of the space spanned by the modifications that
+the wire maps make to the output (\cref{thm:confined}); for $\abs T=2^m$ this is exponential as long
+as $k\le(\frac12-\varepsilon)m$, while $k=m$ already allows $m+1$ nodes for the cubic parabola
+(\cref{cor:confined}). For chains, in which the two wires of every union come from the same node, the
+threshold is $m-\log_2(D+1)$ for length $D$ (\cref{prop:chainconfined}); the gap between $2^{2k}$ and $2^k$ for
+general circuits is open.
+
 \subsection{Affine maps on wires: a reformulation and partial results}\label{sec:intro-wm}
 With arbitrary affine maps on wires (\emph{circuits with wire maps}, \cref{sec:wire}) the
 model sets of \cref{cor:cnf} have circuits with $m+1$ nodes, so wire maps are exponentially
@@ -521,7 +548,15 @@ supports, and they contain every linear code as a single leaf, whereas some line
 DNNFs of exponential size (see the next paragraph). We do not know whether \cupxor-circuits
 simulate semantically multilinear circuits, so \cref{thm:perm} does not imply
 \cite[Lemma~7]{JuknaReadk}. What replaces disjointness of supports in the proof is the rows
-lemma (\cref{lem:row}).
+lemma (\cref{lem:row}). Like the theorem of Jerrum and Snir, \cref{thm:perm} is a bound for a model
+without the operations that make the problem easy (here, exchanges of coordinates on wires,
+\cref{obs:wiremaps}\ref{wm:orbit}); we do not know whether it survives resets
+(\cref{prob:perm}). The part of the paper that survives the operations missing from the model is the
+Sidon bound (\cref{thm:sidon}\ref{sidon:full}, \cref{sec:relax}).
+Two recent preprints, not refereed, treat the same set in models in which the combining operation acts on
+disjoint supports: Edwards~\cite{Edwards} transfers the bounds of Jerrum and Snir to join/union expressions of
+permutations, and Daugherty, Ward and Ryan~\cite{DWR} give Lean-checked DNNF bounds for bipartite perfect matching,
+including at least $n(2^{n-1}-1)$ $\wedge$-gates. Neither allows sums on overlapping supports.
 
 \emph{Sidon sets.} A set $A\subseteq\N^n$ is a Sidon set if $a+b=c+d$ with
 $a,b,c,d\in A$ forces $\{a,b\}=\{c,d\}$. Gashkov and Sergeev proved that Minkowski circuits
@@ -537,7 +572,14 @@ is the classical explicit Sidon set, due to Lindstr\"om~\cite[Appendix~D]{JuknaS
 lower bound of \cref{thm:sidon}\ref{sidon:full} for unions, sums and resets has no
 counterpart over $\N^n$ that we know of; its distance argument has the architecture of the
 proof of \cref{thm:write}, itself in the spirit of the distance arguments for read-$k$
-branching programs~\cite{Jukna95}.
+branching programs~\cite{Jukna95}. Over $\mathbb R$, Hrube\v s and Yehudayoff~\cite{HY21} bound monotone
+formulas from below by the \emph{shadow complexity} $\sigma$ of the Newton polytope (the largest
+number of vertices of a planar projection), and monotone circuits by $\Omega(\sigma)$ for
+\emph{transparent} polynomials, those whose monomials are mapped by one linear map to distinct convexly
+independent points of the plane, so that the bound is $\Omega$(number of monomials) (their Theorems~1
+and~2); without transparency the circuit version fails (their Theorem~30). That bound, Jukna's and ours are exact or
+almost exact counts for sets without additive structure; ours is the only one of the three that
+survives cancellations ($x\oplus x=0$), resets and confined affine maps (\cref{sec:relax}).
 
 \emph{An equivalent description.} With singleton leaves, a \cupxor-circuit is a monotone
 arithmetic circuit over the Boolean semiring computed modulo the relations $x_i^2=1$, that
@@ -2679,13 +2721,16 @@ for $N=420$ and exceeds $N$ only from $N=1008$ on; for~\ref{sets:explicit} see t
 after \cref{cor:cnf}.
 
 \begin{remark}[asymptotically good codes]\label{rem:justesen}
-In \cref{cor:sets}\ref{sets:explicit} the exponent is $\Omega(\sqrt N\log N)$ only because the code $E_m$ has
+\emph{This remark is made precise in \cref{sec:short}}: with the code of \cref{lem:justesen},
+$T'_m$ is an explicit Sidon set in $\F^N$ with $N=2qr<20m$ (as $q<8m/(r-1)$ and $r\ge5$) and
+$2^m$ words that needs more than $2^{(m-3)/81}/3=2^{\Omega(N)}$ nodes with unions, sums and resets
+(\cref{cor:cnfshort}), instead of $2^{\Omega(\sqrt N\log N)}$ in \cref{cor:sets}\ref{sets:explicit}. In \cref{cor:sets}\ref{sets:explicit} the exponent is $\Omega(\sqrt N\log N)$ only because the code $E_m$ has
 rate $\Theta(1/\sqrt N)$. With an explicit family of binary linear codes whose rate and
 relative distance are bounded below by positive constants, such as Justesen's
 codes~\cite{Justesen}, take for $E$ a code of dimension at least $2m$, length $O(m)$ and
 relative distance $\Omega(1)$; then $\abs T=2^m$ with $m=\Omega(N)$ and $\ceil{N/a}=O(1)$,
-and \cref{thm:sidon}\ref{sidon:full} gives $2^{\Omega(N)}$ for an explicit family. This is
-a sketch: we did not compute the constants, nor check which lengths the family provides.
+and \cref{thm:sidon}\ref{sidon:full} gives $2^{\Omega(N)}$ for an explicit family. The
+version below the remark was a sketch; \cref{lem:justesen} replaces it, with explicit constants.
 \end{remark}
 
 \emph{The formulas $F_m$.} Let $m=2\cdot3^l\ge18$ and $r,q,K,E_m$ as above. Consider the
@@ -2767,6 +2812,308 @@ linear codes are not Sidon sets.
 the reset circuits of $\Ind(G)$ although they have linear size; a lower bound for resets
 must count something else. \Cref{thm:awp} counts nodes, and it does so by showing that only
 $\ceil{N/a}$ nodes along a path matter for a Sidon set of distance $d$.
+
+\subsection{Formulas with fewer variables}\label{sec:short}
+In \cref{cor:cnf} the formulas have $n=\Theta(m^2)$ variables for $2^m$ models, for three reasons: the code
+$E_m$ has length $\Theta(m^2/\log^2m)$, its encoding and the product $x\cdot x^2$ are computed by quadratic
+circuits. We remove all three. This turns the bound $2^{\Omega(\sqrt n)}$ of \cref{cor:cnf} into
+$2^{\Omega(n^{\log_32})}$, and closes the sketch of \cref{rem:justesen}.
+
+\emph{The code.} Let $r\ge3$, $q=2^r$, fix an irreducible polynomial of degree $r$ and the basis
+$1,\theta,\dots,\theta^{r-1}$ of $\mathbb F_q$ over $\F$, and let $1\le K\le q/2$. Let
+$J_{r,K}\colon\mathbb F_q^K\to\F^{2qr}$ map $(\alpha_0,\dots,\alpha_{K-1})$ to the word whose block
+$\beta\in\mathbb F_q$ is $(f(\beta),\beta f(\beta))\in\F^r\times\F^r$, where $f=\sum_j\alpha_jY^j$
+(a Reed--Solomon code concatenated with the inner maps $\sigma\mapsto(\sigma,\beta\sigma)$, as in
+Justesen's construction~\cite{Justesen}). Let $W_r$ be the sum of the $q/2+1$ smallest weights of
+nonzero words of $\F^{2r}$.
+
+\begin{lemma}\label{lem:justesen}
+$J_{r,K}$ is $\F$-linear and injective, and its image has minimum distance at least $W_r$. With
+$N=2qr$ and $a_r=\ceil{W_r/2}-1$ we have $\ceil{N/a_r}\le35$ for $4\le r\le40$ and
+$\ceil{N/a_r}\le81$ for all $r\ge4$.
+\end{lemma}
+\begin{proof}
+Linearity is clear. A nonzero message gives a nonzero $f$ of degree less than $K$, hence at least
+$q-K+1\ge q/2+1$ positions $\beta$ with $f(\beta)\ne0$. The blocks at these positions are nonzero
+and pairwise distinct: $(\sigma,\beta\sigma)=(\sigma',\beta'\sigma')$ with $\sigma\ne0$ forces
+$\sigma=\sigma'$ and $\beta=\beta'$. So the weight is at least the sum of the weights of $q/2+1$
+distinct nonzero words of $\F^{2r}$, which is at least $W_r$; this also gives injectivity. For
+$4\le r\le40$ the values of $W_r$ and $\ceil{N/a_r}$ were computed exactly (integer arithmetic,
+\cref{rem:newchecks}); the largest is $35$. Let $r\ge33$, $w=\floor{r/5}$ and
+$V=\sum_{1\le i\le w}\binom{2r}i$. As $w/(2r)\le1/10$, the estimate in the proof of \cref{lem:gv}
+gives $V\le2^{2r\Hb(1/10)}<2^{0.938r}\le2^{r-2}=q/4$. Among $q/2+1$ distinct nonzero words at most
+$V$ have weight at most $w$, so $W_r\ge(q/4)(w+1)\ge qr/20=N/40$. Then $a_r\ge N/80-1\ge N/81$, as
+$N\ge6480$, and $\ceil{N/a_r}\le81$.
+\end{proof}
+
+\emph{Evaluating all symbols.} We use the additive fast Fourier transform~\cite{GM}, in the form
+written out in the companion paper~\cite[Lemma~4.2 and the remainder tree after it]{PaperJ}.
+Let $u_k=\theta^{k-1}$, $V_j=\langle u_1,\dots,u_j\rangle$ and $L_j(Y)=\prod_{a\in V_j}(Y-a)$. Then
+$L_j$ is a linearized polynomial with at most $j+1$ terms, monic of degree $2^j$, and
+$\prod_{a\in c+V_j}(Y-a)=L_j(Y)+L_j(c)$. Starting from $f$ at the root $V_r=\mathbb F_q$, the node
+$c+V_{j+1}$ of the tree has the children $c+V_j$ and $c+u_{j+1}+V_j$, each of which receives the
+remainder of its parent's polynomial (of degree $<2^{j+1}$) modulo its own polynomial
+$L_j(Y)+L_j(c')$; at the leaves this remainder is $f(c')$. Reducing a polynomial of degree
+$<2^{j+1}$ modulo a monic divisor of degree $2^j$ with at most $j+2$ terms costs at most $2^j(j+1)$
+multiplications by constants of $\mathbb F_q$ and as many additions; there are $q/2^j$ children at
+level $j$, so the whole tree uses at most $qr(r+1)/2$ of each. A multiplication by a constant is an
+$r\times r$ matrix over $\F$, computed by at most $r(r-1)$ XOR gates, an addition by $r$.
+
+\begin{lemma}\label{lem:shortcircuit}
+Let $m=2\cdot3^l\ge18$, $\mathbb F_{2^m}=\F[X]/(\Phi_{3^{l+1}})$ with its polynomial basis, $r$ the
+least integer with $r2^r\ge4m$, $q=2^r$ and $K=\ceil{2m/r}$. Then $K\le q/2$, and the map
+$x\mapsto J_{r,K}(x,x^3)$, where the $2m$ bits of $(x,x^3)$, padded by zeros, are cut into $K$
+symbols of $r$ bits, is computed by a circuit of fan-in-two XOR and AND gates with at most
+\[
+4(m-1)+7\cdot3^{\ceil{\log_2m}}+\tfrac12qr^3(r+1)+qr(r-1)
+\]
+gates, each of whose AND gates multiplies two $\F$-linear functions of $x$.
+\end{lemma}
+\begin{proof}
+$K\le q/2$ because $2m/r\le q/2$ and $q/2$ is an integer.
+\emph{Squaring.} $x^2=\sum_ix_iX^{2i}$ is reduced modulo $\Phi_{3^{l+1}}=X^m+X^{m/2}+1$ by processing
+the exponents $k=2m-2,\dots,m$ in decreasing order and adding the coefficient of $X^k$ to those of
+$X^{k-m/2}$ and $X^{k-m}$; both exponents are smaller than $k$, so each $k$ is processed once, with
+two XOR gates: at most $2(m-1)$ gates, and $y=x^2$ is linear in $x$.
+\emph{Product.} Pad $x$ and $y$ to $2^j$ coefficients, $j=\ceil{\log_2m}$, and multiply them by
+Karatsuba's method~\cite{KO}: with $G(1)=1$ (one AND gate) and
+$G(2k)\le3G(k)+8k-4$ (the sums $a_0+a_1$, $b_0+b_1$ cost $2k$, the middle product
+$P_1-P_0-P_2$ costs $2(2k-1)$, and the two overlaps in $P_0+X^kP_{\mathrm{mid}}+X^{2k}P_2$ cost
+$2(k-1)$), we get $G(2^j)\le7\cdot3^j-8\cdot2^j+2\le7\cdot3^j$. Every AND gate multiplies a sum of
+coefficients of $x$ by a sum of coefficients of $y$, two linear functions of $x$.
+\emph{Reduction} of the product, of degree at most $2m-2$, as for the square: at most $2(m-1)$ gates.
+\emph{Encoding.} The remainder tree above, then one multiplication by the constant $\beta$ per block:
+at most $\tfrac12qr(r+1)(r(r-1)+r)+qr(r-1)$ gates. All gates other than the AND gates of the product
+are XOR gates.
+\end{proof}
+
+\begin{corollary}\label{cor:cnfshort}
+For every $m=2\cdot3^l\ge18$ there is a satisfiable $3$-CNF $F'_m$ with
+\[
+n<21\,m^{\log_23}+8m(\log_2m+3)^3
+\]
+variables, computable in time polynomial in $m$, each of whose clauses contains a negative literal,
+such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item\label{short:lower} every $(\cup,\oplus,Z)$-circuit representing $\Mod(F'_m)$, as in
+\cref{cor:cnf}\ref{cnf:lower} (nodes setting a coordinate to $1$ and translations allowed, any number
+of auxiliary coordinates), has more than $2^{(m-3)/81}/3$ nodes, and more than $2^{(m-3)/35}/3$ nodes
+when $r\le40$; hence the least size is $2^{\Omega(n^{\log_32})}=2^{\Omega(n^{0.63})}$;
+\item\label{short:upper} $\Mod(F'_m)$ is produced over $\F^n$ by a circuit with affine maps on wires
+with one singleton leaf and $m$ union nodes.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$F'_m$ is Tseitin's encoding (as for $F_m$) of the circuit of \cref{lem:shortcircuit}, followed by
+one fresh output variable for each of the $N=2qr$ code bits (equal to its gate, or forced to $0$ if
+the bit is the constant $0$). Its variables are the $m$ inputs, the gates and the $N$ outputs. By the
+minimality of $r$, $(r-1)2^{r-1}<4m$, so $q<8m/(r-1)$, and $r\le\log_2m+3$; also $r\ge5$ as
+$4\cdot2^4<72$. Using $3^{\ceil{\log_2m}}<3m^{\log_23}$, $\tfrac12qr^3(r+1)<6mr^3$ and
+$qr(r-1)+2qr=qr(r+1)<12mr$ (as $(r+1)/(r-1)\le3/2$), we get
+$n<5m+21m^{\log_23}+6mr^3+12mr\le21m^{\log_23}+8mr^3$. Every clause of Tseitin's encoding contains a
+negative literal, the models are in bijection with $x\in\F^m$, and the projection of $\Mod(F'_m)$ on
+the output variables is $T'_m=J_{r,K}(\mathrm{pad}(S_m))$, the image of the cubic parabola under an
+injective linear map (\cref{lem:justesen}). So $T'_m$ is a Sidon set of distance at least $W_r$
+(\cref{lem:parabola,lem:image}), and \cref{thm:sidon}\ref{sidon:full} with $a=a_r$ gives
+$3s>(2^{m-3})^{1/\ceil{N/a_r}}$; \cref{lem:justesen} bounds $\ceil{N/a_r}$. As
+$8m(\log_2m+3)^3=O(m^{\log_23})$, $m=\Omega(n^{\log_32})$. For~\ref{short:upper}, every variable is a
+polynomial of degree at most two in $x$ by \cref{lem:shortcircuit}, and
+\cref{obs:wiremaps}\ref{wm:quad} applies as in \cref{cor:cnf}\ref{cnf:upper}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+\hline
+$m$ & $r$ & $n$ (exact, $F'_m$) & exponent $(m-3)/\ceil{N/a_r}$ & exponent $\sqrt n/67$ of \cref{cor:cnf} at the same $n$\\
+\hline
+$54$ & $6$ & $17\,852$ & $1.7$ & $2.0$\\
+$162$ & $7$ & $91\,536$ & $5.0$ & $4.5$\\
+$486$ & $8$ & $358\,956$ & $13.8$ & $8.9$\\
+$1458$ & $10$ & $3\,011\,121$ & $45.5$ & $25.9$\\
+\hline
+\end{tabular}
+\medskip
+\caption{Exact variable counts of $F'_m$ (Rust program, \cref{rem:newchecks}) and the exponent of the
+lower bound $2^{\text{exponent}}/3$ of \cref{cor:cnfshort}; the last column is the exponent that
+\cref{cor:cnf} guarantees for a formula with as many variables. Both are far from feasible sizes;
+the new family wins from about $10^5$ variables on.}
+\label{tab:short}
+\end{table}
+
+\begin{remark}[faster multiplication]\label{rem:fastmult}
+For~\ref{short:lower} only the circuit size matters. Schönhage's adaptation of the
+Schönhage--Strassen method to characteristic~$2$~\cite{Sch77} (computing modulo $X^{2N}+X^N+1$) is
+usually quoted as multiplying polynomials of degree less than $m$ over $\F$ with
+$O(m\log m\log\log m)$ operations; we have not read the paper and do not claim this count. If it
+holds for a straight-line program over $\F$, then with it in place of Karatsuba's product the
+remainder tree dominates, $n=O(m\log^3m)$, and the least size is $2^{\Omega(n/\log^3n)}$.
+Part~\ref{short:upper} would moreover need every product of the program to multiply two linear
+functions of the inputs, as in FFT-based bilinear algorithms. We state neither as a result. Whether some explicit $3$-CNF needs $2^{\Omega(n)}$ nodes with resets is open: our method
+needs an explicit Sidon set of $2^{\Omega(N)}$ words of linear distance whose words are computed by
+circuits of size $O(N)$.
+\end{remark}
+
+\subsection{Two relaxations: rewritten coordinates and confined wire maps}\label{sec:relax}
+The bound of \cref{thm:sidon}\ref{sidon:full} fails for transvections on wires
+(\cref{prop:cnot}) and for exchanges of coordinates (\cref{thm:permchain}). We show that it survives
+two weaker forms of these maps. In the first, a fixed set of a constant fraction of the visible
+coordinates may be rewritten at will; in the second, wires carry arbitrary affine maps whose
+modifications of the output lie in one common subspace of dimension less than $\frac12\log_2\abs T$.
+
+Call an affine map $x\mapsto Ax\oplus b$ of $\F^{N'}$ \emph{visibly coordinatewise} if
+$\pi(Ax)=\pi(x)\wedge\mu$ for some $\mu\in\F^V$: the visible part of the image depends only on the
+visible part of $x$, coordinate by coordinate, while the auxiliary part may be any affine function
+of all coordinates. It resets the visible coordinates $i$ with $\mu_i=0$. Compositions of visibly
+coordinatewise maps are visibly coordinatewise, with the product of the masks, and the visible
+parts satisfy~\eqref{eq:comp}.
+
+\begin{proposition}\label{prop:awpvis}
+\Cref{thm:awp} holds for affine write programs whose unary nodes are visibly coordinatewise maps
+that reset at most one visible coordinate.
+\end{proposition}
+\begin{proof}
+In the proof of \cref{thm:awp}, maps enter only through the words $\pi\psi\phi_\tau(y)$ and through
+the masks of their visible parts: the definition of $R_\psi$ and $r_\psi(\tau)$, the identity
+$A\oplus B\oplus C\oplus D=\pi(u\wedge\mu_\psi\wedge(\mu_\tau\oplus\mu_{\tau'}))$ of
+\cref{lem:light}, and the bound $r_j\le r_{j-1}\le r_j+1$ of \cref{lem:along}. All three only use
+$\pi(\phi(x))=(\pi(x)\wedge\mu)\oplus\pi(b)$ and the closure under composition, which hold for
+visibly coordinatewise maps. The remaining steps use only that unary maps are affine (the leaf case
+of Case~A) and that $\beta(S_{v_{j-1}})\subseteq S_{v_j}$.
+\end{proof}
+
+\begin{corollary}[rewritten coordinates]\label{cor:rewrite}
+Let $T\subseteq\F^N$ be a Sidon set of distance $d$, let $W\subseteq[N]$ have $k\le d-3$ elements and
+$a_W=\ceil{(d-k)/2}-1$. Consider circuits over $\F^{N'}$, $N'\ge N$, with affine leaves, $\cup$- and
+$\oplus$-nodes and unary nodes $x\mapsto Ax\oplus b$ such that, on the coordinates of $[N]\setminus W$,
+$x\mapsto Ax$ keeps or resets each coordinate and resets at most one. On $W$ and on the auxiliary
+coordinates the maps are arbitrary: for instance, any transvection or exchange of coordinates that
+writes only into $W$ or into auxiliary coordinates is allowed. If such a circuit with $s$ nodes
+represents $T$, then $\abs T<8\,(3s)^{\ceil{(N-k)/a_W}}$.
+\end{corollary}
+\begin{proof}
+The projection $\pi_W$ forgetting the coordinates of $W$ is injective on $T$ since $d>k$, and
+$\pi_W(T)$ satisfies~\ref{P1} and~\ref{P2} with $d-k\ge3$, so it is a Sidon set of distance $d-k$.
+Declare the coordinates of $W$ auxiliary. \Cref{thm:elim} with $\lambda=\pi_W$ (it allows arbitrary
+affine unary nodes) gives a circuit with at most $3s$ nodes and no $\oplus$-node representing
+$\pi_W(T)$, whose unary nodes are the old ones and translations, all visibly coordinatewise for the
+visible set $[N]\setminus W$ with at most one visible reset. Conclude by \cref{prop:awpvis}, as in
+the proof of \cref{thm:sidon}\ref{sidon:full}.
+\end{proof}
+
+For $T'_m$ (\cref{cor:cnfshort}) and any fixed set $W$ of at most $\floor{W_r/2}$ output variables,
+which is about $3\%$ of them, the exponent becomes $(m-3)/68$ for $4\le r\le40$ (computed as in
+\cref{lem:justesen}) and $(m-3)/161$ in general. All non-output variables of $F'_m$ are auxiliary and
+may be rewritten freely.
+
+\begin{theorem}[confined wire maps]\label{thm:confined}
+Let $T\subseteq\F^N$ be a nonempty Sidon set and $\lambda\colon\F^{N'}\to\F^N$ linear. Let $\Phi$ be a
+circuit over $\F^{N'}$ with affine leaves, $\cup$- and $\oplus$-nodes, and an affine map
+$x\mapsto M_ex\oplus b_e$ on every wire $e$, with $s$ nodes and $\lambda(S_{\mathrm{out}})=T$. Let $U$
+be the span of the images of the linear maps $\lambda M_e-\lambda$ over all wires, and $k=\dim U$.
+Then
+\[
+\abs T\ \le\ 2^k-1+2^{2k+2}s .
+\]
+\end{theorem}
+No distance is required, translations are free, and so is every map that changes only coordinates
+killed by $\lambda$, whatever it reads. Resets, transvections and exchanges are allowed as long as
+their effects on the output, $(\lambda M_e-\lambda)(\F^{N'})$, stay in one space of small dimension.
+\begin{proof}
+Let $\rho\colon\F^N\to\F^N/U$ be the quotient map and read every node $g$ through $\rho\lambda$:
+$A_g=\rho\lambda(S_g)$. Since $\rho\lambda M_e=\rho\lambda$, a wire acts on these sets as the
+translation by $\rho\lambda(b_e)$; unions and sums commute with the linear map $\rho\lambda$; leaves
+give affine subspaces. So the sets $A_g$ are produced by the same graph with translations on wires,
+and $A_{\mathrm{out}}=S:=\rho(T)$.
+
+\emph{Fibres.} If $t\ne t'$ in $T$ have $\rho(t)=\rho(t')$, then $t\oplus t'\in U\setminus\{0\}$, and
+by the Sidon property each element of $U\setminus\{0\}$ is the sum of at most one unordered pair of
+$T$. Summing $\ell-1\le\binom\ell2$ over the nonempty fibres (of sizes $\ell$) gives
+$\abs T-\abs S\le2^k-1$.
+
+\emph{Intersections.} Let $R=2^{k+1}$. For $\delta\ne0$ in $\F^N/U$, $\abs{S\cap(S\oplus\delta)}\le R$:
+fix a preimage $\hat\sigma\in T$ of each $\sigma\in S$; if $\sigma,\sigma\oplus\delta\in S$ then
+$\hat\sigma\oplus\widehat{\sigma\oplus\delta}$ lies in the coset $\hat\delta\oplus U$ of $2^k$
+words, and each word is the sum of at most two \emph{ordered} pairs of distinct elements of $T$.
+
+\emph{Covering.} Replace every node with $A_g=\emptyset$ by an empty leaf, then delete every node from
+which the output cannot be reached; no remaining set changes, and every remaining node other than an
+empty leaf has a nonempty set. Every remaining $A_g$ has a
+translate in $S$: follow a path to the output, adding the wire translations and, at each
+$\oplus$-node, a fixed word of the other input. Call $g$ \emph{large} if $\abs{A_g}>R$. A large set
+has only one translate in $S$: if $A_g\oplus c$ and $A_g\oplus c'$ lie in $S$ with $c\ne c'$, then
+$A_g\oplus c\subseteq S\cap(S\oplus c\oplus c')$, which has at most $R$ elements. Hence a leaf is never
+large (an affine subspace with at least two elements is invariant under a nonzero translation), and
+at a $\oplus$-node with a large input the other input is a singleton (two of its elements would give
+two translates of the large input). If the output is large, walk back from it: at a $\cup$-node with
+two large inputs continue into both; at a $\cup$-node with one large input record the (translated)
+small input and continue into the large one; at a $\oplus$-node with a large input continue into it;
+at a large node without large input record its own set, of size at most $\max(2R,R^2)=R^2$. Since the
+translate in $S$ of a large node is unique, the words of $S$ coming from a large node do not depend on
+the path by which it is reached, so each node is charged at most one recorded set, and the recorded
+sets cover $S$. Hence $\abs S\le sR^2$, which also holds if the output is small. Together,
+$\abs T\le2^k-1+s\,2^{2k+2}$.
+\end{proof}
+
+\begin{corollary}\label{cor:confined}
+Let $T$ be a Sidon set with $2^m$ words, for instance $S_m$, $T_m$ or $T'_m$, or the projection of
+$\Mod(F_m)$ or $\Mod(F'_m)$ on the output variables. If $k\le(\frac12-\varepsilon)m$, every circuit
+as in \cref{thm:confined} has at least $(2^m-2^k)2^{-2k-2}\ge2^{2\varepsilon m-3}$ nodes, whatever
+$N'$. Conversely, with $k=m$ one singleton leaf and $m$ unions suffice for $S_m$ and for $T'_m$.
+\end{corollary}
+\begin{proof}
+The lower bound is \cref{thm:confined}, using $2^k\le2^{m-1}$. For the converse, the chain of
+\cref{obs:wiremaps}\ref{wm:quad} for $S_m$ uses the maps $\mu_u(y,z)=(y\oplus\one_u,\
+z\oplus b_u\oplus\bigoplus_{v<u}y_va_{uv})$ (proof of \cref{prop:cnot}); their linear parts minus the
+identity have images in $\{0\}\times\F^m$, so $k\le m$. For $E(S_m)$ with $E$ injective linear and $D$
+linear with $DE=\mathrm{id}$, use the maps $E\mu_uD+(\mathrm{id}-ED)$, which act as $E\mu_uD$ on the
+image of $E$; their linear parts minus the identity have images in $E(\{0\}\times\F^m)$.
+\end{proof}
+
+For chains (\cref{def:chain}) confinement gives more, by the argument of \cref{thm:rank}.
+
+\begin{proposition}\label{prop:chainconfined}
+Let a chain of length $D$, $Z_0=\{v_0\}$, $Z_j=\mu_j(Z_{j-1})\cup\nu_j(Z_{j-1})$ with affine maps
+$\mu_j,\nu_j$, produce $T=\lambda(Z_D)$, a Sidon set, and let all the maps satisfy the hypothesis of
+\cref{thm:confined} with a space $U$ of dimension $k$. Then $\abs T\le(D+1)2^k$, and $\abs T\le2^k$ if
+all the maps are linear.
+\end{proposition}
+\begin{proof}
+For $c\in\F^D$ let $t(c)$ be the word obtained by applying $\mu_j$ if $c_j=0$ and $\nu_j$ if $c_j=1$,
+then $\lambda$. For $c\ne0$ let $b$ be the largest index with $c_b=1$, $c'=c\oplus\one_b$, $z$ the common
+word after step $b-1$, and $L$ the linear part of the composition of the maps chosen after step $b$.
+Then $t(c)\oplus t(c')=\lambda L(\mu_b(z)\oplus\nu_b(z))$. Since $\lambda M\equiv\lambda$ modulo $U$ for
+the linear part $M$ of every map, $\lambda Lw\equiv\lambda w$, and, writing $\mu_b(z)=M_bz\oplus e$ and
+$\nu_b(z)=N_bz\oplus e'$, $\lambda(\mu_b(z)\oplus\nu_b(z))\equiv\lambda z\oplus\lambda z\oplus
+\lambda(e\oplus e')=\lambda(e\oplus e')$. So the sum lies in $U_b=U+\langle\lambda(e\oplus e')\rangle$, and
+in $U$ if the maps are linear. As in the proof of \cref{thm:rank}, the pairs $\{t(c),t(c')\}$ with distinct
+ends form a connected graph on $T$, so at least $\abs T-1$ distinct pairs of $T$ occur, with nonzero sums
+in $\bigcup_bU_b$; by the Sidon property these sums are distinct. There are at most $2^k-1+D\,2^k$ nonzero
+words in $\bigcup_bU_b$, resp.\ $2^k-1$ in $U$.
+\end{proof}
+
+So for Sidon targets the dimension of the common space of modifications has a threshold between
+$\frac12\log_2\abs T$ and $\log_2\abs T$ for circuits, and of $\log_2\abs T-\log_2(D+1)$ for chains of
+length $D$ (and at least $\log_2\abs T$ for linear chains, by the second bound). Whether the
+factor $2^{2k}$ of \cref{thm:confined} can be replaced by $2^k$ for circuits, i.e.\ whether unions of two
+different nodes and sums can exploit confined maps better than chains, is open. \Cref{thm:confined} does not need the distance~\ref{P1}, so
+it applies to $S_m$ itself, on which \cref{prob:sidon}\ref{ps:parabola} asks about resets on all
+coordinates. It is incomparable with \cref{thm:sidon}\ref{sidon:full}: the latter allows resets of
+every coordinate (whose modifications span everything), the former arbitrary maps confined to $U$.
+Combining them (resets everywhere and arbitrary maps confined to $U$) is open; the proof of
+\cref{thm:awp} uses that visible coordinates evolve one by one.
+
+\begin{remark}[programs for this version]\label{rem:newchecks}
+The Rust programs of the folder \texttt{rust-checks/} check: the table of $W_r$ and $\ceil{N/a_r}$ of
+\cref{lem:justesen} for $4\le r\le40$ (exact integers), and the inequality $V\le q/4$ for
+$33\le r\le40$; the circuit of \cref{lem:shortcircuit} for $m\in\{6,18,54,162,486,1458\}$, with exact
+gate counts against the bounds, degree at most two in $x$, outputs equal to a direct computation in
+$\mathbb F_{2^m}$ and $\mathbb F_q$ for all $x$ ($m=6$) or $300$ random $x$ ($m=18,54$), and, for $m=6$,
+the Sidon property of the image and the minimum distance of the code by enumeration; for
+\cref{thm:confined}, the fibre and intersection bounds for $S_3$ and $S_4$ and every subspace $U$ of
+dimension at most $3$, resp.\ $2$ (both bounds are attained), and $|S|\le s\max(R,2)^2$ on $200\,000$
+random circuits with translations on wires over $\F^6$. They do not check the asymptotic statements.
+\end{remark}
 
 \section{Affine maps on wires: a reformulation and partial results}\label{sec:wm}
 
@@ -3547,7 +3894,9 @@ parabola $S_m$ satisfy $\sum_jr_j=\Omega(m^2)$, where $r_j$ is the rank of step 
 for chains of length exactly $m$, where the chain of \cref{obs:wiremaps}\ref{wm:quad} is
 optimal; the question concerns longer chains. Does \cref{thm:rank} extend
 to union-only circuits in which the two wires of a union may come from different nodes,
-with a suitable notion of rank?
+with a suitable notion of rank? For the dimension of the common space of modifications instead of ranks,
+\cref{thm:confined} is such an extension, with $2^{2k+2}s$ in place of the $(D+1)2^k$ of
+\cref{prop:chainconfined}; can $2^{2k}$ be lowered to $2^{(1+o(1))k}$?
 \end{enumerate}
 \end{problem}
 
@@ -3640,6 +3989,12 @@ The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
 \begin{itemize}
 \item \emph{Checked:} Lemma~\ref{lem:deriv}, Lemma~\ref{lem:context}, Lemma~\ref{lem:var}, Lemma~\ref{lem:free}, Lemma~\ref{lem:row}, Lemma~\ref{lem:affine}, Lemma~\ref{lem:edge}, Lemma~\ref{lem:six}, Lemma~\ref{lem:sidon-rigid}, Lemma~\ref{lem:sidon-affine}, Lemma~\ref{lem:fourwords}, Lemma~\ref{lem:image}, Lemma~\ref{lem:parabola}, Lemma~\ref{lem:sidon-live}, Lemma~\ref{lem:linctx}, Lemma~\ref{lem:children}, Theorem~\ref{thm:elim}, Theorem~\ref{thm:rank}; Theorem~\ref{thm:sidon} (part (a), for circuits with sharing, including the exact value for the cubic parabola).
 \item \emph{Partly checked:} Corollary~\ref{cor:rankparabola} (part (a)).
+\item \emph{Partly checked in this version} (file \texttt{C\_Confined.lean}, same toolchain, same three
+axioms; added in this version):
+Theorem~\ref{thm:confined}, its three counting steps (the fibre bound $\abs T\le\abs{\rho(T)}+2^k-1$, the
+intersection bound $\abs{S\cap(S\oplus\delta)}\le2^{k+1}$ and the uniqueness of the translate of a large set),
+for any abelian group of exponent two and any homomorphism in place of the quotient map; the covering
+argument is not formalized.
 \end{itemize}
 The other statements are proved in the text only.
 
@@ -3770,6 +4125,11 @@ A.~Darwiche and P.~Marquis,
 \emph{A knowledge compilation map},
 J. Artificial Intelligence Res. \textbf{17} (2002), 229--264.
 
+\bibitem{DWR}
+B.~W.~Daugherty, G.~Ward and S.~Ryan,
+\emph{Machine-checked exponential DNNF lower bounds for directed and undirected Hamiltonicity},
+preprint, Zenodo, 28 November 2026, \url{https://doi.org/10.5281/zenodo.24621015}.
+
 \bibitem{DHJSS}
 P.~\v{D}uri\v{s}, J.~Hromkovi\v{c}, S.~Jukna, M.~Sauerhoff and G.~Schnitger,
 \emph{On multi-partition communication complexity},
@@ -3779,6 +4139,11 @@ Inform. and Comput. \textbf{194} (2004), no.~1, 49--75.
 Z.~Dvir, A.~Gabizon and A.~Wigderson,
 \emph{Extractors and rank extractors for polynomial sources},
 Comput. Complexity \textbf{18} (2009), no.~1, 1--58.
+
+\bibitem{Edwards}
+D.~Edwards,
+\emph{Lower bounds for join/union expressions of permutations and Hamiltonian cycles},
+preprint, Zenodo, 14 November 2026, \url{https://doi.org/10.5281/zenodo.24229220}.
 
 \bibitem{FargierMarquis}
 H.~Fargier and P.~Marquis,
@@ -3851,6 +4216,15 @@ Electronic Colloquium on Computational Complexity, Report TR22-094, 2022, first 
 (Lemma~7 and Example~3.3 are cited from it; revised as \emph{Notes on Boolean read-$k$ and
 multilinear circuits}, arXiv:2207.08701).
 
+\bibitem{GM} S.~Gao, T.~Mateer, Additive fast Fourier transforms over finite fields, \emph{IEEE Trans.
+Inform. Theory} 56 (2010) 6265--6272.
+\bibitem{HY21} P.~Hrube\v s, A.~Yehudayoff, Shadows of Newton polytopes, \emph{CCC 2021}, LIPIcs 200, 9.
+\bibitem{KO} A.~Karatsuba, Yu.~Ofman, Multiplication of multidigit numbers on automata, \emph{Soviet Physics
+Doklady} 7 (1963) 595--596.
+\bibitem{PaperJ} S.~Mohamed, Monotone real circuits for unique $3$-SAT: bounds in the number of variables,
+preprint, 2026.
+\bibitem{Sch77} A.~Sch\"onhage, Schnelle Multiplikation von Polynomen \"uber K\"orpern der Charakteristik~2,
+\emph{Acta Informatica} 7 (1977) 395--398.
 \bibitem{Justesen}
 J.~Justesen,
 \emph{A class of constructive asymptotically good algebraic codes},

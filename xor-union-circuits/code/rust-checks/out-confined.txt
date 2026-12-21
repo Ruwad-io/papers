@@ -1,0 +1,14 @@
+(a) m=3: dim span of modifications of the chain = 3 (m = 3)
+(a) m=4: dim span of modifications of the chain = 4 (m = 4)
+(a) m=5: dim span of modifications of the chain = 5 (m = 5)
+(a) m=6: dim span of modifications of the chain = 6 (m = 6)
+(a) m=7: dim span of modifications of the chain = 7 (m = 7)
+(a) m=8: dim span of modifications of the chain = 8 (m = 8)
+(b) S_3, k=0: 1 subspaces; max |T|-|S| = 0 <= 0; max |S cap S+d| = 2 <= 2
+(b) S_3, k=1: 63 subspaces; max |T|-|S| = 1 <= 1; max |S cap S+d| = 4 <= 4
+(b) S_3, k=2: 651 subspaces; max |T|-|S| = 2 <= 3; max |S cap S+d| = 8 <= 8
+(b) S_3, k=3: 1395 subspaces; max |T|-|S| = 4 <= 7; max |S cap S+d| = 8 <= 16
+(b) S_4, k=0: 1 subspaces; max |T|-|S| = 0 <= 0; max |S cap S+d| = 2 <= 2
+(b) S_4, k=1: 255 subspaces; max |T|-|S| = 1 <= 1; max |S cap S+d| = 4 <= 4
+(b) S_4, k=2: 10795 subspaces; max |T|-|S| = 3 <= 3; max |S cap S+d| = 8 <= 8
+(c) 200000 random circuits (n=6, s<=10): |S|<=s*max(R,2)^2 always; non-vacuous cases 97614, min ratio bound/|S| = 3.00

@@ -8,3 +8,4 @@ import XorUnionCircuits.C_Free
 import XorUnionCircuits.C_Gadget
 import XorUnionCircuits.C_Rank
 import XorUnionCircuits.C_Sidon
+import XorUnionCircuits.C_Confined

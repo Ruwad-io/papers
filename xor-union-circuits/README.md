@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25446063](https://doi.org/10.5281/zenodo.25446063).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25506886](https://doi.org/10.5281/zenodo.25506886).
 
 ## In plain words
 
@@ -25,7 +25,7 @@ compress.
 
 ## Technical summary
 
-We study circuits whose gates take unions and XOR-sums $`A\oplus B=\{a\oplus b\}`$ of sets of binary words, starting from affine subspaces of $`\mathbb{F}_2^n`$: Minkowski circuits over the group $`\mathbb{F}_2^n`$, or monotone circuits modulo $`x_i^2=1`$. The model simulates DNNFs with linear overhead and gets every linear code at unit cost. Our main result is an analogue over $`\mathbb{F}_2`$ of the theorem of Jerrum and Snir on the permanent: every such circuit producing the $`n\times n`$ permutation matrices has $`2^{\Omega(n)}`$ nodes, while $`n2^n+n^2`$ suffice. We prove similar bounds for independent sets of bounded-degree expanders, and show that the smallest circuit producing a Sidon set $`T`$ has exactly $`2\lceil|T|/2\rceil-1`$ nodes. The first two bounds are fragile: exchanging two coordinates on wires, or resetting one coordinate to zero, gives polynomial size. The bound for Sidon sets survives resets and yields explicit satisfiable $`3`$-CNFs whose model sets need $`2^{\Omega(\sqrt n)}`$ nodes with unions, sums and resets. With arbitrary affine maps on wires these sets become easy, and whether every satisfiable $`3`$-CNF then has polynomial-size circuits is open; we give a reformulation in terms of range avoidance and partial results.
+We study circuits whose gates take unions and XOR-sums $`A\oplus B=\{a\oplus b\}`$ of sets of binary words, starting from affine subspaces of $`\mathbb{F}_2^n`$: Minkowski circuits over the group $`\mathbb{F}_2^n`$, or monotone circuits modulo $`x_i^2=1`$. The model simulates DNNFs with linear overhead and gets every linear code at unit cost. Our main result is an analogue over $`\mathbb{F}_2`$ of the theorem of Jerrum and Snir on the permanent: every such circuit producing the $`n\times n`$ permutation matrices has $`2^{\Omega(n)}`$ nodes, while $`n2^n+n^2`$ suffice. We prove similar bounds for independent sets of bounded-degree expanders, and show that the smallest circuit producing a Sidon set $`T`$ has exactly $`2\lceil|T|/2\rceil-1`$ nodes. The first two bounds are fragile: exchanging two coordinates on wires, or resetting one coordinate to zero, gives polynomial size. The bound for Sidon sets survives resets and yields explicit satisfiable $`3`$-CNFs whose model sets need $`2^{\Omega(n^{\log_32})}`$ nodes with unions, sums and resets instead of $`2^{\Omega(\sqrt n)}`$. It also survives the free rewriting of a fixed constant fraction of the coordinates, and arbitrary affine maps on wires whose modifications of the output span fewer than $`\frac12\log_2|T|`$ dimensions; for the cubic parabola, $`\log_2|T|`$ dimensions suffice to make it easy. With arbitrary affine maps on wires these sets become easy, and whether every satisfiable $`3`$-CNF then has polynomial-size circuits is open; we give a reformulation in terms of range avoidance and partial results.
 
 ## Contents
 
@@ -51,6 +51,13 @@ cd code && bash run_all.sh
 
 File names cited in the paper are relative to `code/`.
 
+Version 2 adds `code/rust-checks/` (Rust, exact integer arithmetic): the table of Justesen distances, the gate
+counts of the short circuit for m = 6, 18, …, 1458, and the exhaustive tests of the confined bound.
+
+```bash
+sh code/rust-checks/run_all.sh    # compares with the archived outputs out-*.txt
+```
+
 ## Check the Lean proofs
 
 Lean 4.37.0 and Mathlib v4.37.0 (pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`).
@@ -73,7 +80,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Exponential lower bounds for circuits of unions and XOR-sums, and a bound for Sidon sets that survives resets},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25446063},
+  doi    = {10.5281/zenodo.25506886},
   url    = {https://github.com/Ruwad-io/paper-xor-union-circuits}
 }
 ```
