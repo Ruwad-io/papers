@@ -1,0 +1,36 @@
+=== T1 : rigidite de nu (m_sortie=(1;1) decoule de l'exactitude sur 0/1 seule) ===
+n=2: 16 remplissages de ligne/colonne vide, violations nu(G+ligne)=nu(G)+1 : 0
+n=3: 384 remplissages de ligne/colonne vide, violations nu(G+ligne)=nu(G)+1 : 0
+
+=== T2 : fonctions {0,1} vs relations de rigidite (Prop. 8), n=2,3 exhaustif ===
+n=2 [nu>=1]                                  bidegres admissibles : 0
+n=2 [nu>=2]                                  bidegres admissibles : 0
+n=2 u=[G non vide]                           bidegres admissibles : 0
+n=2 neg x_00 sur G non vide (0 sur vide)     bidegres admissibles : 0
+n=2 neg x_01 sur G non vide (0 sur vide)     bidegres admissibles : 0
+n=2 x_00 (controle positif)                  bidegres admissibles : 1
+n=3 [nu>=1]                                  bidegres admissibles : 0
+n=3 [nu>=2]                                  bidegres admissibles : 0
+n=3 [nu>=3]                                  bidegres admissibles : 0
+n=3 u=[G non vide]                           bidegres admissibles : 0
+n=3 neg x_00 sur G non vide (0 sur vide)     bidegres admissibles : 0
+n=3 neg x_01 sur G non vide (0 sur vide)     bidegres admissibles : 0
+n=3 x_00 (controle positif)                  bidegres admissibles : 1
+
+=== T3 : degre minimal d'une porte de bidegre 0 non nulle = 4 ===
+min l1 d'une forme non nulle de bidegre 0 (n=3, coeffs dans {-1,0,1}) : 4
+
+=== T4 : borne d'architecture 'somme de portes {0,1}' : Delta >= n + 4*floor(n/2) ===
+n=2: graphe A x B, |A|=1, toutes portes arete vides=True, nu=1 -> au moins 1 portes bidegre 0 (deg>=4) ; Delta >= 6 (3n=6)
+n=3: graphe A x B, |A|=1, toutes portes arete vides=True, nu=1 -> au moins 1 portes bidegre 0 (deg>=4) ; Delta >= 7 (3n=9)
+n=4: graphe A x B, |A|=2, toutes portes arete vides=True, nu=2 -> au moins 2 portes bidegre 0 (deg>=4) ; Delta >= 12 (3n=12)
+n=5: graphe A x B, |A|=2, toutes portes arete vides=True, nu=2 -> au moins 2 portes bidegre 0 (deg>=4) ; Delta >= 13 (3n=15)
+n=6: graphe A x B, |A|=3, toutes portes arete vides=True, nu=3 -> au moins 3 portes bidegre 0 (deg>=4) ; Delta >= 18 (3n=18)
+
+=== T5 : construction graduee explicite, exacte sur {0,1}^(n x n), n=2,3 ===
+n=2: portes=137, Delta (degre formel)=130, bidegre sortie=([1, 1];[1, 1]), erreurs C(1_G)!=nu(G) sur 16 graphes : 0
+      covariance C(1_G + a+b) - C(1_G) - Sa - Sb : ecart max 4.44e-16
+      (controle) exact sur R^(n x n) ? ecart max sur 200 points gaussiens : 0.000
+n=3: portes=6133, Delta (degre formel)=195, bidegre sortie=([1, 1, 1];[1, 1, 1]), erreurs C(1_G)!=nu(G) sur 512 graphes : 0
+      covariance C(1_G + a+b) - C(1_G) - Sa - Sb : ecart max 2.66e-15
+      (controle) exact sur R^(n x n) ? ecart max sur 200 points gaussiens : 3.915

@@ -1,0 +1,1863 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\newtheorem{question}[theorem]{Question}
+\crefname{question}{Question}{Questions}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Gap}{\textsc{Gap}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sizeplus}{\operatorname{size}_+}
+\newcommand{\pmat}{\operatorname{pm}}
+\newcommand{\PM}{\operatorname{PM}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\lin}{lin}
+\DeclareMathOperator{\Pot}{Pot}
+\DeclareMathOperator{\Newt}{Newt}
+\DeclareMathOperator{\girth}{girth}
+\DeclareMathOperator{\nd}{nd}
+\allowdisplaybreaks[1]
+
+\title[The price of subtraction for the assignment problem]{The price of subtraction for the assignment problem:\\
+degree thresholds, Minkowski subtrahends,\\ and a dichotomy with spanning trees}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Without subtraction, every tropical circuit computing the value $f_n(w)=\max_\pi\sum_iw_{i\pi(i)}$ of the assignment
+problem has exponential size (Hertrich and Stargalla); with subtraction, a December 2026 preprint claims polynomial-size
+$(\max,+,-)$ circuits, i.e.\ bias-free ReLU networks with weights in $\{-1,0,1\}$. We measure what the subtraction costs,
+in two ways, and we determine where these measures become tight.
+
+\emph{Degree.} Give every input degree one and let sums add degrees. Polynomial-size circuits that are exact on $0/1$
+inputs exist if and only if the formal degree allowed is at least $2n-n^{1-o(1)}$: below, a monotone gap-matching bound
+forces superpolynomial size; at $2n$ we give a construction. Polynomial-size circuits exact on all of $\R^{n\times n}$ need degree $3n-n^{1-o(1)}$. This bound uses
+only a graded normal form and Boolean inputs, so it holds for every graded circuit that is right on $0/1$ inputs; the
+monotone-separator method behind it cannot pass $3n$ (Erdős--Szekeres separators), and Boolean inputs alone cannot pass
+$65n$. This part (the theorem with both thresholds, its reductions and the gap-matching bound) is
+checked in Lean~4 with Mathlib.
+
+\emph{Subtrahends.} Every such circuit writes $f_n=f_R-f_Q$ with $R=B_n+Q$ a Minkowski sum with the Birkhoff polytope.
+A family $Q$ for which $f_{B_n+Q}$ has polynomial-size monotone circuits must have zero-margin dimension $\Omega(n^2)$, a
+zero-margin edge with $\Omega(n\log\log n/\log n)$ non-zero entries, and $e^{\Omega(n\ln\ln n)}$ zero-margin edge directions.
+
+\emph{A dichotomy.} We show that every sum of lattice polynomials computed by a circuit of size $s$ is a difference
+of support functions of two generalized permutahedra, each computed by a constant-free $(\max,+)$ circuit of size $O(s)$;
+the existence of such a decomposition is classical, the point is the circuit size. For maximum spanning trees
+this gives explicit generalized-permutahedral subtrahends with circuits of size $O(n^3\log n)$, whereas for the assignment
+problem no generalized permutahedron is a working subtrahend: the circuits then need $\binom{n}{\lfloor n/3\rfloor}$ gates.
+Subtraction that only compares single weights suffices for spanning trees and provably fails for matchings.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The question}
+For a weight matrix $w\in\R^{n\times n}$ let
+\[
+f_n(w)=f_{B_n}(w)=\max_{\pi\in S_n}\ \sum_{i=1}^n w_{i\pi(i)}
+\]
+be the value of the assignment problem, the support function of the Birkhoff polytope $B_n$. A \emph{$(\max,+,-)$
+circuit} has gates $\max$ (any fan-in), $+$ (fan-in two) and unary negation, without constants or scalar multiplications;
+these circuits are the bias-free ReLU networks with integer weights, up to polynomial factors. A \emph{scalar tropical circuit}
+(STC) has $\max$, $+$, positive scalar gates and the constant $0$, but no negation \cite{HS}.
+
+Without negation, $f_n$ needs exponential size, even with scalars: every STC computing $f_{B_n}$ has
+$\sizeplus\ge\binom{n}{\lfloor n/3\rfloor}$ \cite{HS}. Whether polynomial-size circuits exist once subtraction is
+allowed was asked by Jukna \cite[Section~6.5, Problem~3]{Jukna}, by Hertrich and Stargalla \cite[Section~1.2]{HS} and by
+Black, Hertrich, Kober and Loho \cite{BHKL}. Kolman, Kore\v{c}ek and Tiwary \cite{KKT} (arXiv, December 13, 2026) claim a
+positive answer: polynomial-time optimization yields polynomial-size $(\max,+,-)$ circuits, equivalently ReLU networks with
+weights in $\{-1,0,1\}$ and no biases, for the tropical permanent and for matchings in general graphs. Two other preprints
+\cite{Barez,BHKLS} claim related statements. We have not checked these proofs, and nothing below depends on them
+(\cref{sec:related}). If they are right, subtraction makes the assignment problem easy, and the question becomes \emph{what
+the subtraction costs}. We measure the cost in two ways.
+
+\begin{itemize}
+\item \emph{By the size of the numbers.} The \emph{formal degree} $\Delta$ of a circuit gives each input degree $1$; a $\max$
+gate takes the largest degree of its arguments, a sum the sum, a negation the degree of its argument. Every gradient inside
+the circuit is an integer vector of $\ell_1$-norm at most $\Delta$ (\cref{lem:grad}). The function $f_n$ itself has degree $n$,
+and a circuit of fan-in two and depth $D$ has degree at most $2^D$; ReLU networks with weights $\pm1$ can therefore have
+exponential formal degree.
+\item \emph{By the subtracted polytope.} Every circuit with subtraction splits as $f_{B_n}=f_R-f_Q$ with $f_R,f_Q$ computed by
+STCs of comparable size and $R=B_n+Q$ (\cref{lem:split}, after Hertrich and Loho \cite{HL}). The polytope $Q$ is the
+\emph{subtrahend}.
+\end{itemize}
+The two measures are linked: a circuit of size $s$, degree $\Delta$ and negation depth $d$ yields a subtrahend with integer
+vertices of $\ell_1$-norm at most $\Delta((s+1)\Delta)^d$ (\cref{thm:diff}), and this dependence on $d$ is optimal
+(\cref{prop:diffopt}).
+
+\subsection{Thresholds in the degree}
+Write $\nu(G)$ for the size of a maximum matching of a bipartite graph $G\subseteq[n]\times[n]$ and $\one_G$ for its
+adjacency matrix, so that $f_n(\one_G)=\nu(G)$. The \emph{negative degree} $\eta\le\Delta$ is the largest number of
+negatively signed inputs in a formal expansion of the circuit (\cref{sec:model}).
+
+\begin{theorem}[Degree thresholds]\label{thm:main}
+There are absolute constants $c,c_0>0$ such that the following holds for $n$ large and every
+$\varepsilon\in[n^{-1/65},1]$. Let $C$ be a $(\max,+,-)$ circuit with $W$ wires, formal degree $\Delta$ and negative
+degree $\eta$, and put $g(n,\varepsilon)=\exp\bigl(c\log^2 n/(\log\log n+\log(4/\varepsilon))\bigr)$.
+\begin{enumerate}[label=(\roman*)]
+\item If $C$ computes $f_n$ on all of $\R^{n\times n}$, and $\Delta<(3-2\varepsilon)n$ or $\eta<(1-\varepsilon)n$, then
+$W\ge g(n,\varepsilon)/(c_0n^2)$.
+\item If $C(\one_G)=\nu(G)$ for every bipartite graph $G$, and $\Delta<(2-\varepsilon)n$ or $\eta<(1-\varepsilon)n$,
+then $W\ge g(n,\varepsilon)/(c_0n^2)$.
+\end{enumerate}
+In particular, for every $k$ there is $\delta_k>0$ such that every family of exact circuits of size $n^k$ has
+$\Delta\ge 3n-2n^{1-\delta_k}$, and every family that is exact on $0/1$ inputs has $\Delta\ge2n-n^{1-\delta_k}$.
+\end{theorem}
+
+On $0/1$ inputs the threshold is attained, so part (ii) is a characterization:
+
+\begin{proposition}[Tightness on $0/1$ inputs]\label{prop:tight}
+There are $(\max,+,-)$ circuits of polynomial size with $\Delta\le 2n$ and $\eta\le n$ such that $C(t\,\one_G)=t\,\nu(G)$
+for every bipartite graph $G$ and every $t\ge0$.
+\end{proposition}
+
+\begin{corollary}[Characterization on $0/1$ inputs]\label{cor:char01}
+Let $\Delta^*_k(n)$ be the least formal degree of a $(\max,+,-)$ circuit with at most $n^k$ wires that computes $\nu$ on
+$\{0,1\}^{n\times n}$ ($\infty$ if there is none). Then for every $k\ge k_0$ (an absolute constant) and $n$ large,
+$2n-n^{1-\delta_k}\le\Delta^*_k(n)\le2n$.
+\end{corollary}
+
+For exact circuits, the threshold $3n$ of part (i) comes from a graded normal form (\cref{prop:graded}), which every exact
+circuit admits. The proof uses nothing else about exactness, so it applies to every graded circuit that is right on Boolean
+inputs, and $3n$ is the end of the road for this argument:
+
+\begin{corollary}[Graded Boolean relaxation]\label{cor:graded01}
+Part (i) of \cref{thm:main} holds for every \emph{graded} circuit (\cref{prop:graded}) with output bidegree $(\one;\one)$ and
+$C(\one_G)=\nu(G)$ for all $G$, exact on $\R^{n\times n}$ or not. Conversely, the monotone reduction behind it cannot give any
+bound once $\Delta\ge3n-2\sqrt n$ (\cref{prop:ES}), and graded circuits of polynomial size and degree $65n$ that are right
+on all Boolean inputs exist (\cref{thm:boolbarrier}).
+\end{corollary}
+
+So every proof of superlinear degree bounds for exact circuits (\cref{conj:main} below) must use non-Boolean inputs.
+\Cref{fig:line} summarises what is known.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->,thick] (0.8,0) -- (12.4,0) node[right] {$\Delta/n$};
+\foreach \x/\l in {1.5/1,3.5/2,5.5/3,7.5/4,11/65} \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
+\draw (8.6,-0.2)--(8.8,0.2); \draw (8.8,-0.2)--(9.0,0.2);
+\node[anchor=west] at (0.8,2.3) {exact on $\R^{n\times n}$};
+\fill[orange!35] (1.5,1.6) rectangle (5.5,2.0); \node at (3.5,1.8) {superpolynomial};
+\fill[gray!20] (5.5,1.6) rectangle (12,2.0); \node at (8.75,1.8) {open (\cref{conj:main})};
+\node[anchor=west] at (0.8,1.2) {exact on $\{0,1\}^{n\times n}$};
+\fill[orange!35] (1.5,0.5) rectangle (3.5,0.9); \node at (2.5,0.7) {superpoly.};
+\fill[cyan!25] (3.5,0.5) rectangle (12,0.9); \node at (7.75,0.7) {polynomial size (\cref{prop:tight})};
+\draw[black,very thick] (5.5,0.15) -- (5.5,2.1); \node[anchor=north] at (5.5,-0.5) {\cref{prop:ES}};
+\draw[black,very thick,dotted] (11,0.15) -- (11,2.1); \node[anchor=north] at (11,-0.5) {\cref{thm:boolbarrier}};
+\end{tikzpicture}
+\caption{Polynomial-size circuits for $f_n$ as a function of the formal degree. Orange: no polynomial-size circuit. Blue:
+polynomial-size circuits exist. Grey: unknown. Solid line: the monotone reduction cannot pass $3n$ (\cref{prop:ES}); dotted
+line: no argument that only uses Boolean inputs can pass $65n$ (\cref{thm:boolbarrier}).}
+\label{fig:line}
+\end{figure}
+
+\begin{conjecture}[Bounded coefficients]\label{conj:main}
+Every $(\max,+,-)$ circuit of size $n^{O(1)}$ computing $f_n$ on $\R^{n\times n}$ has superpolynomial formal degree.
+\end{conjecture}
+
+If the construction of \cite{KKT} is correct, \cref{thm:main} says that its circuits have formal degree at least
+$3n-n^{1-o(1)}$; \cref{conj:main} says that their degree is necessarily superpolynomial.
+
+\subsection{The shape of a working subtrahend}
+We call a family $Q=Q_n$ of polytopes \emph{working} if $f_{B_n+Q}$ on all real inputs has polynomial-size STCs; we put no
+condition on the cost of $f_Q$. \Cref{sec:part2intro} states the results in full; in short:
+
+\begin{theorem}[Necessary conditions; \cref{thm:necessary,thm:count,cor:count}]\label{thm:shortE}
+If some STC computing $f_{B_n+Q}$ on $\R^{n\times n}$ has size $s=n^{O(1)}$, then the zero-margin directions of $Q$
+(directions with all row and column sums zero) span a space of dimension $\Omega(n^2)$, $Q$ has a zero-margin edge with
+$\Omega(n\log\log n/\log n)$ non-zero entries, and $Q$ has $e^{\Omega(n\ln\ln n)}$ pairwise non-parallel zero-margin edges,
+hence $e^{\Omega(n\ln\ln n)}$ vertices. Translations, generalized permutahedra, zonotopes with polynomially many generators
+and Minkowski sums of polynomially many small polytopes are never working.
+\end{theorem}
+
+\subsection{A dichotomy with spanning trees}
+Both measures have a positive counterpart for maximum spanning trees, which are also exponentially hard without subtraction
+\cite{A,HS}. The circuit of \cref{thm:trees} has all its gradients in $\{0,1,2\}^E$; and its subtrahend is of the kind that
+\cref{thm:shortE} excludes for matchings. A \emph{lattice polynomial} is a function computed by a circuit of binary $\max$
+and $\min$ gates. A \emph{generalized permutahedron} is a polytope all of whose edges are parallel to vectors $e_a-e_b$
+\cite{Postnikov,PRW}.
+
+\begin{theorem}[Generalized-permutahedral subtrahends; \cref{sec:gp}]\label{thm:gpintro}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $f=\sum_{k=1}^rg_k$ where $g_1,\dots,g_r$ are gates of a lattice circuit with $s$ gates over $\R^I$, then
+$f=f_R-f_Q$ for generalized permutahedra $Q,R\subset\R^I_{\ge0}$ with integer vertices, and $f_R$, $f_Q$ are computed by
+$(\max,+)$ circuits without scalars, with $s$ binary $\max$ gates and at most $3s+2r$ addition gates in total.
+\item In particular, for the spanning tree polytope $P_{\mathrm{ST}}(n)$ there are generalized permutahedra $Q_n,R_n$ with
+$P_{\mathrm{ST}}(n)+Q_n=R_n$ whose support functions have such circuits with $O(n^3\log n)$ gates.
+\item For the Birkhoff polytope, no generalized permutahedron $Q$ is working: every STC computing $f_{B_n+Q}$ has
+$2\sizeplus+W\ge\binom{n}{\lfloor n/3\rfloor}$.
+\end{enumerate}
+\end{theorem}
+
+Part (c) is \cref{cor:classes}(a). In (a), the existence of \emph{some} generalized permutahedra $Q,R$ with
+$f=f_R-f_Q$ is classical: $f$ is linear on every braid cone, hence the Lov\'asz extension of a set function; such a set
+function is a difference of two submodular functions, whose Lov\'asz extensions are support functions of generalized
+permutahedra (decompositions of piecewise linear functions on a fixed fan are studied in \cite{BGH}). What is new in (a)
+is that the pair produced by the circuit itself has circuits of size $O(s)$. Part (b) needs exactly this: $P_{\mathrm{ST}}(n)$
+is itself a generalized permutahedron, but $f_{P_{\mathrm{ST}}(n)}$ has no small monotone circuit. Together they say that the subtraction which spanning trees use
+(compare single weights, never sums) cannot work for matchings: a polynomial construction for $f_{B_n}$, such as the one
+claimed in \cite{KKT}, must subtract polytopes with long zero-margin edges, in exponentially many directions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,minimum height=1.1cm,text width=4.2cm,fill=gray!8},arr/.style={->,thick}]
+\node[box] (c) at (0,0) {$(\max,+,-)$ circuit for $f_n$\\ size $s$, degree $\Delta$, neg.\ depth $d$};
+\node[box] (deg) at (-3.4,-2.1) {degree: $\Delta\ge3n-n^{1-o(1)}$\\ (\cref{thm:main}, Lean)};
+\node[box] (sub) at (3.4,-2.1) {subtrahend $Q$: dim.\ $\Omega(n^2)$,\\ long edges, $e^{\Omega(n\ln\ln n)}$ directions};
+\node[box,fill=cyan!15] (tree) at (3.4,-4.2) {spanning trees: g.p.\ subtrahend,\\ $O(n^3\log n)$ (\cref{thm:gpintro})};
+\node[box,fill=cyan!15] (tree2) at (-3.4,-4.2) {spanning trees: gradients\\ in $\{0,1,2\}$ (\cref{thm:trees})};
+\draw[arr] (c)--(deg); \draw[arr] (c)--(sub) node[midway,above right] {\cref{lem:split}};
+\draw[arr,dashed] (deg)--(sub) node[midway,below] {\cref{thm:diff}};
+\draw[arr,dotted] (deg)--(tree2) node[midway,left] {contrast}; \draw[arr,dotted] (sub)--(tree) node[midway,right] {contrast};
+\end{tikzpicture}
+\caption{The two measures of the price of subtraction, the bridge between them, and the contrasts with spanning trees.}
+\label{fig:map}
+\end{figure}
+
+\subsection{What is new, and what is not}
+This paper merges two earlier manuscripts of the author on the same question \cite{L,E}. Its new results are
+\cref{cor:graded01} (the lower bound $3n$ was previously known to us only for sums of $\{0,1\}$-valued gates),
+the circuit-size statement \cref{thm:gpintro}(a),(b) and the dichotomy it gives with \cref{cor:classes}(a); the
+proof of (a) is short (a lattice gate is a coordinate on each braid cone), and we present it as an observation. We did not find a statement that combines
+the two measures and is stronger than each of them: the bridge \cref{thm:diff} bounds the vertices of the subtrahend, and our
+necessary conditions are insensitive to coefficient size (\cref{rem:countlimits}(ii)). The monotone lower bound for
+matchings with a gap (\cref{thm:gap}) is dominated by Rao \cite{Rao}; we include an elementary proof so that
+\cref{thm:main} does not depend on a preprint. The rectangle bound is Hertrich and Stargalla's \cite{HS}; face pruning is
+standard. The existence of polynomial $(\max,+,-)$ circuits for spanning trees follows from Fomin, Grigoriev and Koshevoy
+\cite{FGK}; what \cref{thm:gpintro} adds is the shape of the subtrahend. Further novelty statements are in
+\cref{sec:part2intro,sec:related}.
+
+\subsection*{Formal verification}
+\Cref{thm:main} (both parts, with the explicit constants $c=1/256$, $c_0=32$ and binary $\max$ gates), the reductions
+\cref{prop:red01,prop:redR}, the graded normal form \cref{prop:graded}, the gap theorem \cref{thm:gap} and
+\cref{thm:maxmin} and the new \cref{cor:graded01} are checked in Lean~4 with Mathlib; so are the rectangle bound and face selection of
+\cref{sec:rect,sec:select} and several statements of \cref{sec:part2intro} (\cref{sec:lean}). The new results of
+\cref{sec:gp} are proved in the text and tested by computer.
+
+\subsection*{Organisation}
+Part I (\cref{sec:model,sec:proof,sec:barriers,sec:negdepth,sec:contrast}) treats the degree. Part II
+(\cref{sec:part2intro,sec:prelim,sec:rect,sec:select,sec:subdiv,sec:count,sec:subtraction}) treats subtrahends.
+\Cref{sec:gp} proves the dichotomy. \Cref{sec:related,sec:open} discuss related work and open problems.
+
+\part*{Part I. The degree}
+
+\section{The model and three formal measures}\label{sec:model}
+%======================================================================
+
+Fix a finite set $E$ of $N$ variables ($E=[n]\times[n]$ for $f_n$). A \emph{$(\max,+,-)$ circuit} is a directed acyclic
+graph whose sources are input gates $w_e$, $e\in E$, and whose other gates are $\max$ (fan-in $\ge1$), $+$ (fan-in two)
+and $-$ (unary negation). Its \emph{size} $s$ is the number of gates and $W$ is the number of wires. A \emph{$(\max,+)$
+circuit} has no negation but may use the constant $0$. For each gate $g$ define recursively
+\begin{itemize}
+\item the \emph{formal degree} $\deg g$: $\deg w_e=1$, $\deg\max(a_i)=\max_i\deg a_i$, $\deg(a+b)=\deg a+\deg b$, $\deg(-a)=\deg a$;
+\item the \emph{positive and negative degrees} $(\pi(g),\eta(g))$: $(1,0)$ at an input, $(\eta(a),\pi(a))$ for $-a$,
+coordinatewise sums for $a+b$ and coordinatewise maxima for $\max$.
+\end{itemize}
+Clearly $\pi(g),\eta(g)\le\deg g$. We write $\Delta$ and $\eta$ for the values at the output.
+
+\begin{lemma}\label{lem:grad}
+Every gate $g$ is a continuous piecewise linear function whose gradients (where defined) lie in $\Z^E$ and have
+$\ell_1$-norm at most $\deg g$.
+\end{lemma}
+\begin{proof}
+Induction on the gates; a $\max$ selects the gradient of one argument, a sum adds, a negation changes signs.
+\end{proof}
+
+\subsection{Rails}
+Introduce variables $x,z\in\R^E$, where $x_e$ plays $w_e$ and $z_e$ plays $-w_e$, and define two functions $g^+,g^-$
+of $(x,z)$ for every gate: $(x_e,z_e)$ at an input; $(\max_i a_i^+,\min_i a_i^-)$ for $\max(a_i)$; $(a^++b^+,a^-+b^-)$
+for $a+b$; $(a^-,a^+)$ for $-a$. Then
+\begin{enumerate}[label=(F\arabic*)]
+\item $g^+$ and $g^-$ are non-decreasing in all $2N$ variables, and are computed by $(\max,\min,+)$ circuits;
+\item $g^+(w,-w)=g(w)$ and $g^-(w,-w)=-g(w)$.
+\end{enumerate}
+The \emph{positive rail} of a circuit $C$ is $C'(x)=\out^+(x,0)$: every negatively signed occurrence of an input is
+replaced by $0$.
+
+\begin{lemma}[Sandwich]\label{lem:sandwich}
+For every gate $g$ and every $x\in[0,1]^E$:
+\begin{enumerate}[label=(\alph*)]
+\item $g^+(x,0)\ge g(x)$ and $g^-(x,0)\ge-g(x)$;
+\item $g(x)\ge g^+(x,0)-\eta(g)$ and $-g(x)\ge g^-(x,0)-\pi(g)$;
+\item $g(x)\ge 2g^+(x,0)-\deg g$ and $-g(x)\ge 2g^-(x,0)-\deg g$;
+\item if $x\in\{0,1\}^E$ then $g^\pm(x,0)$ are integers with $0\le g^+(x,0)\le\pi(g)$ and $0\le g^-(x,0)\le\eta(g)$.
+\end{enumerate}
+In particular $C\le C'\le\min\bigl(C+\eta,(C+\Delta)/2\bigr)$ on $[0,1]^E$.
+\end{lemma}
+\begin{proof}
+(a) follows from (F1), (F2) and $0\ge-x$. (d) is immediate. For (b), induct on the gates. Input:
+$g^+(x,0)=x_e=g(x)$ and $\eta=0$; $g^-(x,0)=0$ and $-x_e\ge-1=0-\pi(g)$. Sums add. Negation $g=-a$:
+$g(x)=-a(x)\ge a^-(x,0)-\pi(a)=g^+(x,0)-\eta(g)$, and symmetrically. Maximum $g=\max_i a_i$: if $a_j^+(x,0)=g^+(x,0)$ then
+$g(x)\ge a_j(x)\ge a_j^+(x,0)-\eta(a_j)\ge g^+(x,0)-\eta(g)$; and $-g(x)=\min_i(-a_i(x))\ge\min_i a_i^-(x,0)-\max_i\pi(a_i)
+=g^-(x,0)-\pi(g)$. (c) is the same induction, using $x_e\ge2x_e-1$ and $-x_e\ge-1$ at the inputs.
+\end{proof}
+
+%======================================================================
+\section{Proof of the main theorem}\label{sec:proof}
+%======================================================================
+
+\subsection{From a circuit to a monotone separator}
+For $0\le\kappa<n$ say that a Boolean function $h$ on bipartite graphs $G\subseteq[n]\times[n]$ \emph{separates
+with slack $\kappa$} if $h(G)=1$ whenever $G$ has a perfect matching and $h(G)=0$ whenever $\nu(G)<n-\kappa$.
+
+\begin{proposition}[Monotone reduction, $0/1$ inputs]\label{prop:red01}
+Let $C$ be a $(\max,+,-)$ circuit with $W$ wires such that $C(\one_G)=\nu(G)$ for all $G$, and let
+$\kappa=\min(\eta,\Delta-n)$. Then $h(G)=[C'(\one_G)\ge n]$ separates with slack $\kappa$, and it is computed by a
+monotone Boolean circuit (fan-in two) with at most $c_0Wn^2$ gates.
+\end{proposition}
+\begin{proof}
+$h$ is monotone by (F1). If $G$ has a perfect matching, $C'(\one_G)\ge C(\one_G)=n$. If $C'(\one_G)\ge n$, the sandwich
+lemma gives $\nu(G)\ge n-\eta$ and $\nu(G)\ge 2n-\Delta$. To compute $h$, note that on $\{0,1\}^E$ every rail value is an
+integer in $[0,n]$ after truncation at $n$; for each gate and each $t\in\{1,\dots,n\}$ create the bit
+$T_{g^\pm,t}=[g^\pm(x,0)\ge t]$. A $\max$ becomes an OR, a $\min$ an AND, and
+$T_{a+b,t}=\bigvee_{i=0}^t(T_{a,i}\wedge T_{b,t-i})$, which only uses thresholds $\le t$. This costs $O(n^2)$ gates per wire.
+\end{proof}
+
+For exact circuits on $\R^{n\times n}$ we gain a factor $2$ from the following normal form. For $a,b\in\R^n$ write
+$(a\oplus b)_{ij}=a_i+b_j$; then $f_n(w+a\oplus b)=f_n(w)+\sum_ia_i+\sum_jb_j$.
+
+\begin{lemma}[Localisation]\label{lem:local}
+Let $C$ be a circuit and $c\in\R^E$. Let $C_c$ be obtained by deleting, at every gate $g=\max(a_i)$, the arguments with
+$a_i(c)<g(c)$, and let $g_c$ be the function of $g$ in $C_c$. For every $y$ there is $\varepsilon_0>0$ such that
+$g(c+\varepsilon y)=g(c)+\varepsilon g_c(y)$ for all gates and all $0\le\varepsilon\le\varepsilon_0$.
+\end{lemma}
+\begin{proof}
+Induction on the gates. At a $\max$ gate, the strict inequalities $a_i(c)<g(c)$ persist for small $\varepsilon$ because both
+sides are affine in $\varepsilon$; the remaining arguments all equal $g(c)+\varepsilon a_{i,c}(y)$.
+\end{proof}
+
+\begin{proposition}[Graded normal form]\label{prop:graded}
+Let $C$ compute $f_n$ on all of $\R^{n\times n}$. Then there is a circuit $C^\circ$ computing $f_n$ on $\R^{n\times n}$, with
+no more gates or wires, and degrees, $\pi$, $\eta$ and depth not larger than those of $C$, in which every gate $g$ has
+a \emph{bidegree} $m_g=(r_g,s_g)\in\Z^n\times\Z^n$ such that
+\begin{itemize}
+\item $m_{w_{ij}}=(e_i,e_j)$, $m_{-a}=-m_a$, $m_{a+b}=m_a+m_b$, and all arguments of a $\max$ gate have the same bidegree;
+\item $g(w+a\oplus b)=g(w)+\langle r_g,a\rangle+\langle s_g,b\rangle$ for all $w,a,b$;
+\item the output has bidegree $(\one;\one)$, and $\tau_g:=\sum_i(r_g)_i$ satisfies $|\tau_g|\le\deg g$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+Choose $a,b\in\R^n$ with $a_1,\dots,a_n,b_1,\dots,b_n$ linearly independent over $\mathbb Q$, put $c=a\oplus b$ and
+$C^\circ=C_c$. Every permutation is optimal at $c$, so $f_n(c+\varepsilon y)=f_n(c)+\varepsilon f_n(y)$ and, by
+\cref{lem:local}, $C^\circ$ computes $f_n$. Expand each gate of $C^\circ$ formally into a set of integer vectors
+$\mathcal F(g)$ (union at $\max$, sums at $+$, negation at $-$); every $v\in\mathcal F(g)$ satisfies $\langle v,c\rangle=g(c)$.
+If $\rho(v)\in\Z^{2n}$ denotes the row and column sums of $v$, then $\langle v,c\rangle=\langle\rho(v),(a,b)\rangle$, so
+by $\mathbb Q$-independence all $v\in\mathcal F(g)$ have the same $\rho(v)=:m_g$. The other properties follow by
+induction on the gates.
+\end{proof}
+
+\begin{lemma}[Graded sandwich]\label{lem:gsandwich}
+In a graded circuit, for $x\in[0,1]^E$: $g(x)\ge g^+(x,0)-(\deg g-\tau_g)/2$ and $-g(x)\ge g^-(x,0)-(\deg g+\tau_g)/2$.
+\end{lemma}
+\begin{proof}
+Induction. At an input $\tau=\deg=1$. Sums add, negation swaps the two inequalities and changes the sign of $\tau$, and
+at a $\max$ gate all arguments have the same $\tau$ and degree at most $\deg g$.
+\end{proof}
+
+\begin{proposition}[Monotone reduction, exact circuits]\label{prop:redR}
+If $C$ computes $f_n$ on $\R^{n\times n}$, the conclusion of \cref{prop:red01} holds with
+$\kappa=\min(\eta,\lfloor(\Delta-n)/2\rfloor)$.
+\end{proposition}
+\begin{proof}
+Replace $C$ by $C^\circ$; its output has $\tau=n$. The graded sandwich at the output gives $f_n(x)\ge C^{\circ\prime}(x)-(\Delta-n)/2$
+on $[0,1]^E$, and the rest of the proof of \cref{prop:red01} is unchanged.
+\end{proof}
+
+\subsection{Matchings with a gap}
+\begin{theorem}[Gap matching]\label{thm:gap}
+There is $c>0$ such that, for $n$ large and $\varepsilon\in[n^{-1/65},1]$, every monotone Boolean circuit that accepts all
+bipartite graphs on $n+n$ vertices with a perfect matching and rejects all those with $\nu(G)\le\varepsilon n$ has at
+least $g(n,\varepsilon)=\exp\bigl(c\log^2n/(\log\log n+\log(4/\varepsilon))\bigr)$ gates.
+\end{theorem}
+The proof, by the approximation method with sunflowers on vertex sets and complements of bicliques as negative
+test inputs, is in \cref{app:gap}. Rao \cite{Rao} proves the stronger bound $\exp(\Omega(q/\sqrt k))$ for ``matching
+of size $k$'' versus ``no matching of size $q$''.
+
+\begin{proof}[Proof of \cref{thm:main}]
+(ii) If $\eta<(1-\varepsilon)n$ or $\Delta<(2-\varepsilon)n$ then $\kappa<(1-\varepsilon)n$, so a graph with
+$\nu(G)\le\varepsilon n$ has $\nu(G)<n-\kappa$. By \cref{prop:red01} we obtain a monotone circuit of size $c_0Wn^2$
+that separates perfect matchings from $\nu\le\varepsilon n$; the constants $0,1$ it may contain are removed by
+propagation. Apply \cref{thm:gap}. (i) is identical with \cref{prop:redR}: $\Delta<(3-2\varepsilon)n$ gives
+$(\Delta-n)/2<(1-\varepsilon)n$. For the last claim, $g(n,\varepsilon)/(c_0n^2)>n^k$ as soon as
+$\log(4/\varepsilon)\le c\log n/(k+3)-\log\log n$, which allows $\varepsilon=n^{-\delta_k}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:char01}]
+The lower bound is the last assertion of \cref{thm:main}. For the upper bound, take $k_0$ such that the circuits of
+\cref{prop:tight} (with $t=1$) have at most $n^{k_0}$ wires for $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:graded01}]
+Let $C$ be graded with output bidegree $(\one;\one)$ and $C(\one_G)=\nu(G)$ for all $G$. \Cref{lem:gsandwich} uses only the
+properties listed in \cref{prop:graded}, so at the output, where $\tau=n$, it gives $C(x)\ge C'(x)-(\Delta-n)/2$ on
+$[0,1]^E$. The proof of \cref{prop:red01} then applies word for word with $\kappa=\min(\eta,\lfloor(\Delta-n)/2\rfloor)$:
+$[C'(\one_G)\ge n]$ accepts every graph with a perfect matching, rejects every graph with $\nu(G)<n-\kappa$, and has a
+monotone circuit with $c_0Wn^2$ gates. Conclude as in the proof of \cref{thm:main}(i). The converse statements are
+\cref{prop:ES,thm:boolbarrier}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:tight}]
+Let $u=\max_ew_e$ and use the literals $w_e$ (degree $1$) and $u-w_e$ (degree $2$, one negative leaf). For each
+$k\le n$ take a polynomial-size Boolean circuit for $[\nu(G)\ge k]$ in negation normal form and read it with
+AND$\mapsto\min$, OR$\mapsto\max$, $x_e\mapsto w_e$, $\neg x_e\mapsto u-w_e$, where $\min(a,b)=-\max(-a,-b)$. On
+$t\cdot\{0,1\}^E$ the result $\theta_k$ equals $t[\nu(G)\ge k]$. Output $\sum_k\theta_k$: degree $\le2n$ and $\eta\le n$.
+\end{proof}
+
+\begin{remark}
+The circuit of \cref{prop:tight} uses the global scale $u=\max_ew_e$, which has no bidegree; this is why exactness on
+$\R^{n\times n}$ (through \cref{prop:graded}) moves the threshold from $2n$ to $3n$.
+\end{remark}
+
+%======================================================================
+\section{Where the method stops}\label{sec:barriers}
+%======================================================================
+
+\begin{proposition}[Erdős--Szekeres separators]\label{prop:ES}
+For $k=\lceil\sqrt n\rceil$ there is a monotone Boolean circuit of size $O(n^2k)$ that accepts every bipartite graph with
+a perfect matching and rejects every graph with $\nu(G)<k$. Consequently \cref{prop:red01,prop:redR} cannot give any
+lower bound once $\eta\ge n-\sqrt n$ and $\Delta\ge2n-\sqrt n$ (on $0/1$ inputs), respectively $\Delta\ge3n-2\sqrt n$ (exact).
+\end{proposition}
+\begin{proof}
+Call a matching $\{(i_1,j_1),\dots,(i_k,j_k)\}$ increasing if $i_1<\dots<i_k$ and $j_1<\dots<j_k$. The bits
+``$G$ has an increasing matching of size $s$ ending at $(i,j)$'' and their prefix ORs satisfy a monotone dynamic
+programme of size $O(n^2k)$; the same holds for decreasing matchings. Output the OR of ``increasing of size $k$'' and
+``decreasing of size $k$''. A perfect matching is a permutation, which has a monotone subsequence of length
+$\lceil\sqrt n\rceil$ (Erdős--Szekeres).
+\end{proof}
+
+Between $\varepsilon=n^{-o(1)}$ (hard by \cref{thm:gap}) and $\varepsilon=n^{-1/2}$ (easy) Rao's theorem settles the matter
+up to a logarithm:
+
+\begin{theorem}[Conditional on \cite{Rao}]\label{thm:rao}
+Assume the statement of \cite[Theorem~1]{Rao}. Then for $1\le q<n$, an exact circuit with $\Delta<3n-2q$ or $\eta<n-q$
+(respectively a circuit exact on $0/1$ inputs with $\Delta<2n-q$) has $W\ge\exp(\Omega(q/\sqrt n))/(c_0n^2)$. In
+particular the size is $\exp(\Omega(\sqrt n))$ for $\Delta<2n$ (exact) and superpolynomial up to
+$\Delta=3n-\omega(\sqrt n\log n)$.
+\end{theorem}
+
+The second barrier concerns every argument that uses only Boolean inputs. Call a circuit \emph{graded} if it has the
+properties of \cref{prop:graded}.
+
+\begin{theorem}[Boolean barrier]\label{thm:boolbarrier}
+There are graded circuits of polynomial size, formal degree at most $65n$ and output bidegree $(\one;\one)$ that compute
+$\nu(G)$ on every $G\subseteq[n]\times[n]$. (They are not exact on $\R^{n\times n}$.)
+\end{theorem}
+\begin{proof}
+Put $w'_{ij}=w_{ij}-w_{i1}-w_{1j}+w_{11}$ (bidegree $0$, degree $4$). By covariance $\nu(G)=\sum_ix_{ii}+R(w')$ with
+$R(w')=f_n(w')-\sum_iw'_{ii}\in[0,n]$. A unit without constants: $s=\max_e|w'_e|$, $h=\max_e\min(|w'_e|,s-|w'_e|)$, $t=s-h$;
+on $\{0,1\}^E$ one has $w'\in t\cdot\{-2,\dots,2\}$ and $R\in t\Z$. The literals $t[w'_e\ge vt]$ and their complements, and
+a negation-normal-form Boolean circuit for the thresholds of the maximum-weight matching with weights in $\{-2,\dots,2\}$
+(which is in P), give gates $T_k=t[R\ge kt]$ of degree $\le64$, all of whose $\max$ gates compare gates of bidegree $0$.
+Output $\sum_iw_{ii}+\sum_kT_k$.
+\end{proof}
+
+Since every exact circuit becomes a graded circuit exact on $\{0,1\}^E$ (\cref{prop:graded}), an argument that only uses
+this information cannot prove a superlinear degree bound. The following structure shows that graded circuits are
+nevertheless rigid.
+
+\begin{proposition}[Translation rigidity]\label{prop:rigid}
+In a graded circuit, $g(\one_{G\cup\text{row }i})=g(\one_G)+(r_g)_i$ whenever row $i$ of $G$ is empty, and similarly for
+columns. Consequently, if the output is a sum of gates with values in $\{0,1\}$ on $\{0,1\}^E$, then
+$\Delta\ge n+4\lfloor n/2\rfloor$.
+\end{proposition}
+\begin{proof}
+The first claim is covariance with $a=e_i$, $b=0$. A $\{0,1\}$-valued gate therefore has bidegree $0$ or $(e_i,e_j)$;
+a non-zero gate of bidegree $0$ has formal degree $\ge4$, since its formal expansions are non-zero integer matrices with
+zero row and column sums. Exactly $n$ summands have edge type, along a permutation $\sigma$. On $G=A\times B$ with
+$|A|=\lfloor n/2\rfloor$ rows and $B$ the columns outside $\sigma(A)$, every edge-type summand vanishes, so the
+$\lfloor n/2\rfloor$ units of $\nu(G)$ come from summands of degree $\ge4$.
+\end{proof}
+
+%======================================================================
+\section{Negation depth}\label{sec:negdepth}
+%======================================================================
+
+The \emph{negation depth} is $\nd(w_e)=0$, $\nd(\max a_i)=\max\nd(a_i)$, $\nd(a+b)=\max(\nd a,\nd b)$,
+$\nd(-a)=\nd(a)+1$. Circuits with reciprocal inputs $\pm w_e$ \cite{JSS} have $\nd=1$.
+
+\begin{theorem}[Difference form]\label{thm:diff}
+A $(\max,+,-)$ circuit with $s$ gates, $W$ wires, formal degree $\Delta$ and negation depth $d$ computes $A-B$, where
+$A,B$ are computed by $(\max,+)$ circuits of total size at most $4(W+1)(s+1)(\lceil\log_2\Delta\rceil+2)+N+1$ and
+formal degree at most $\Delta\bigl((s+1)\Delta\bigr)^d$.
+\end{theorem}
+\begin{proof}
+Induct on the level $\ell=0,\dots,d$. The \emph{atoms} of level $\ell$ are the gates $t$ with $\nd(t)<\ell$ and the
+negation gates with $\nd(t)\le\ell$; each has a pair $t=P_t-Q_t$ from the previous level (for $t=-h$ take $(B_h,A_h)$).
+A gate $v$ of level $\ell$ that is not a negation is built from atoms by $\max$ and $+$; assign to it $K_v\in\N^m$ and
+$R_v$ with $v=R_v-\sum_tK_{v,t}Q_t$: an atom gets $(P_t,e_t)$, sums add, and at $v=\max_iu_i$ put $K_v=\max_iK_{u_i}$
+coordinatewise and $R_v=\max_i\bigl(R_{u_i}+\sum_t(K_{v,t}-K_{u_i,t})Q_t\bigr)$. All coefficients are non-negative, so
+$R_v$ is $(\max,+)$. Counting degrees with atoms of degree one gives $K_{v,t}\le\Delta$, $|K_v|\le s\Delta$, and
+$\deg R_v\le(\Delta+s\Delta)D_{\ell-1}$, whence $D_\ell=(s+1)\Delta D_{\ell-1}$. Multiples $kQ_t$ cost $O(\log\Delta)$
+additions by doubling.
+\end{proof}
+
+The naive gate-by-gate conversion $\max(A_1-B_1,A_2-B_2)=\max(A_1+B_2,A_2+B_1)-(B_1+B_2)$ is exponential in the depth;
+\cref{thm:diff} is exponential only in the negation depth, and this cannot be improved:
+
+\begin{proposition}[Optimality]\label{prop:diffopt}
+(a) For every $k$ there is a circuit $H_k$ on $k+1$ variables with $5k$ gates, degree $k+1$ and negation depth $k$ such
+that every writing $H_k=A-B$ with $(\max,+)$ circuits $A,B$ has $\deg A\ge2^k$ and $\deg B\ge2^k-1$.
+(b) For all $k,m$ there is a circuit of size $O(mk)$, degree $k+1$ and negation depth $3k$ for which every such writing
+has $\deg A+\deg B\ge(2m)^k-1$.
+\end{proposition}
+\begin{proof}
+(a) $h_0=w_1$, $h_i=|h_{i-1}-w_{i+1}|=\max(h_{i-1}-w_{i+1},w_{i+1}-h_{i-1})$. On the line $w_1=t$, $w_{i+1}=2^{k-i}$, the function
+$\varphi(t)=h_k$ is a zigzag on $[0,2^k]$ with $2^k$ pieces of slopes $-1,+1,\dots,+1$. Along the line, $A$ and $B$ are convex
+with integer slopes in $[0,\deg A]$ and $[0,\deg B]$ (exponents are non-negative). At each of the $2^{k-1}$ valleys the slope
+of $A$ jumps by at least $2$, at each of the $2^{k-1}-1$ peaks that of $B$ does, and $B'\ge1$ initially.
+(b) Level $i$ is $z\mapsto\min_{j\le m}|z-c_{i,j}|$ with fresh variables, and on a suitable line every level multiplies the
+number of pieces by $2m$; a convex function with integer slopes in $[0,D]$ has at most $D$ breakpoints.
+\end{proof}
+
+\begin{proposition}[Piece counting is blind to degree]\label{prop:pieces}
+The circuits $H_k$ have degree $k+1$, linear size and $2^k$ pieces on a line, while $t\mapsto f_n(u+tv)$ has at most $n!$
+pieces for all $u,v$. Hence no bound of the form ``size $s$ and degree $\Delta$ imply at most $F(s,\Delta)$ pieces on every
+line (or $2$-plane)'' with $F$ polynomial exists, and piece counting cannot prove degree lower bounds for $f_n$.
+\end{proposition}
+
+\begin{remark}[Consequences]
+For $f_n$, \cref{thm:diff} gives $B_n+\Newt B=\Newt A$, a subtrahend in the sense of Part~II with integer vertices of norm
+at most $\Delta((s+1)\Delta)^d$. Combined with depth reduction for semiring circuits \cite{VSBR}, a refutation of
+\cref{conj:main} by circuits of polynomial degree and constant negation depth would put the value of the assignment
+problem with binary-encoded weights in non-uniform NC, a question open since Mulmuley, Vazirani and Vazirani \cite{MVV}.
+We have not checked the semiring version of \cite{VSBR} at the source.
+\end{remark}
+
+%======================================================================
+\section{Contrasts: spanning trees, depth, and $(\max,\min,+)$}\label{sec:contrast}
+%======================================================================
+
+\begin{theorem}[Spanning trees with small gradients]\label{thm:trees}
+Let $T(w)$ be the maximum weight of a spanning tree of $K_n$ and $b(u,v)$ the bottleneck value (the largest, over
+$u$--$v$ paths, of the smallest weight on the path). For every ordering $v_1,\dots,v_n$ of the vertices
+\[
+T(w)=\sum_{k=2}^n\max_{j<k}b(v_k,v_j).
+\]
+Computing $b$ by $\lceil\log_2(n-1)\rceil$ squarings with $\min(a,b)=a+b-\max(a,b)$ gives a $(\max,+,-)$ circuit without
+constants or scalars, of size $O(n^3\log n)$ and depth $O(\log^2 n)$ in fan-in two, all of whose gradients lie in $\{0,1,2\}^E$.
+\end{theorem}
+\begin{proof}
+For a threshold $t$, ``$b\ge t$'' is the equivalence relation of connected components of $G_t=\{e:w_e\ge t\}$, so the number of
+$k$ with $\max_{j<k}b(v_k,v_j)\ge t$ is $n-c(G_t)$. For $w\ge0$ integrate in $t$ (the greedy algorithm); both sides increase by
+$(n-1)c$ when $c$ is added to all weights. At a generic point the $n-1$ terms select distinct edges forming a forest.
+\end{proof}
+
+\begin{theorem}[Depth]\label{thm:depth}
+Every fan-in-two $(\max,+,-)$ circuit computing $f_n$ on $\R^{n\times n}$, possibly with positive scalar gates, has depth at
+least $\frac12\log_2\sigma(B_n)-\frac12=\Omega(\log^2n)$, where $\sigma(B_n)\ge2^{\Omega(\log^2n)}$ is the shadow complexity
+of the Birkhoff polytope \cite{HY}.
+\end{theorem}
+\begin{proof}
+Along a line, the number of linear pieces satisfies $N(a\pm b)\le N(a)+N(b)-1$ and $N(\max(a,b))\le2(N(a)+N(b)-1)$, so a gate
+of depth $D$ has at most $(4^D+2)/3$ pieces; restricted to a $2$-plane the number of pieces of $f_{B_n}$ is the number of
+vertices of a projection of $B_n$, which can be $\sigma(B_n)$.
+\end{proof}
+
+\begin{theorem}[$(\max,\min,+)$ circuits]\label{thm:maxmin}
+Every $(\max,\min,+)$ circuit of size $s$ that agrees with $f_n$ on $\{0,1\}^{n\times n}$ has $s\ge M(n)/O(n^2)$, where
+$M(n)\ge2^{n^{1/3-o(1)}}$ \cite{CGRSS} is the monotone complexity of bipartite perfect matching.
+\end{theorem}
+\begin{proof}
+This is the case $\eta=0$ of \cref{prop:red01}.
+\end{proof}
+This is known in essence: Jukna, Seiwert and Sergeev \cite[Prop.~2]{JSS} prove $n^{\Omega(\log n)}$ for $(\min,+,\max)$
+circuits computing the tropical permanent; only the version for circuits exact on $0/1$ inputs is new here.
+
+%======================================================================
+\part*{Part II. Subtrahends}
+
+\section{Subtrahends: model and statements}\label{sec:part2intro}
+
+\subsection{Circuits and polytopes}
+A \emph{scalar tropical circuit} (STC) over variables $(w_i)_{i\in I}$ has input gates $w_i$ and $0$, maximum gates of
+arbitrary fan-in, binary addition gates and scalar gates $z\mapsto\lambda z$ with $\lambda>0$ \cite{HS}. We write $\sizeplus$
+for the number of addition gates and $W$ for the number of wires entering maximum gates. In the model of Hertrich and
+Stargalla maximum gates have fan-in two and the size of an STC is the number of maximum and addition gates
+\cite[Section~1.1]{HS}; then $2\sizeplus+W=2\,\mathrm{size}$. An STC computes the support function
+$f_K(w)=\max_{x\in K}\langle x,w\rangle$ of a polytope $K\subset\R^I_{\ge0}$. Hertrich and Stargalla proved that every STC
+computing the support function $f_{B_n}$ of the Birkhoff polytope $B_n\subset\R^{n\times n}$, i.e.\ the value of the
+assignment problem, has $\sizeplus\ge\binom{n}{\lfloor n/3\rfloor}$ \cite[Theorem~1.1 and its proof]{HS}.
+
+Allowing subtraction changes the picture. A $(\max,+,-)$ circuit, or a ReLU or maxout network, computing a positively
+homogeneous function $f$ splits as $f=g-h$, where $g$ and $h$ are computed by STCs of the same order of size
+\cite[Proposition~4.2]{HL}; see \cref{lem:split} for the circuit version with explicit constants. For $f=f_{B_n}$ this means
+$g=f_R$ and $h=f_Q$ with
+\[
+   B_n+Q=R .
+\]
+The question of Part~II is then:
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5,font=\small]
+  \draw[very thick] (0,0)--(1,0.6); \node[below] at (0.5,-0.3) {$B$};
+  \begin{scope}[xshift=1.9cm]
+    \filldraw[fill=blue!12] (0,0)--(0.8,-0.2)--(0.3,0.7)--cycle; \node[below] at (0.4,-0.3) {$Q$};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \filldraw[fill=blue!12] (0,0)--(0.8,-0.2)--(1.8,0.4)--(1.3,1.3)--(0.3,0.7)--cycle;
+    \draw[dashed] (0.8,-0.2)--(0.3,0.7); \draw[dashed] (1.8,0.4)--(1.3,1.3)--(1,0.6)--cycle;
+    \node[below] at (0.9,-0.3) {$R=B+Q$};
+  \end{scope}
+  \node at (1.45,0.3) {$+$}; \node at (3.15,0.3) {$=$};
+\end{tikzpicture}
+\caption{A Minkowski sum in the plane. Support functions add, $f_R=f_B+f_Q$, so a circuit for $f_R$ and a circuit for
+$f_Q$ give $f_B=f_R-f_Q$ with one subtraction. The question is which $Q$ make $f_{B_n+Q}$ cheap when $B=B_n$ is the
+Birkhoff polytope.}
+\label{fig:minkowski}
+\end{figure}
+
+\begin{question}\label{q:main}
+For which polytopes $Q$ does $f_{B_n+Q}$ have STCs of polynomial size? What must a working subtrahend look like?
+\end{question}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,fill=gray!8,text width=3.9cm,minimum height=1.1cm},arr/.style={->,thick}]
+\node[box,text width=3.1cm] (c) at (0,0) {$(\max,+,-)$ circuit\\ or ReLU network\\ for $f_{B_n}$, size $s$};
+\node[box,text width=2.9cm] (d) at (4.0,0) {$f_{B_n}=f_R-f_Q$\\ $R=B_n+Q$\\ (\cref{lem:split})};
+\node[box,fill=orange!20] (u) at (9.6,1.0) {\emph{useless} $Q$: translations,\\ permutahedra, few\\ zero-margin directions};
+\node[box,fill=cyan!20] (w) at (9.6,-1.0) {\emph{working} $Q$: zero-margin\\ dimension $\Omega(n^2)$,\\ long edges, $e^{\Omega(n)}$ vertices};
+\draw[arr] (c)--(d); \draw[arr] (d.east)--(u.west) node[pos=0.55,above,sloped] {\footnotesize size $2^{\Omega(n)}$}; \draw[arr] (d.east)--(w.west) node[pos=0.55,below,sloped] {\footnotesize size poly$(n)$};
+\end{tikzpicture}
+\caption{The question of Part~II. Every circuit with subtraction gives a subtrahend $Q$; \cref{thm:faces,thm:necessary,thm:count}
+say which subtrahends force exponential size and what a subtrahend of a polynomial-size circuit must look like.}
+\label{fig:question}
+\end{figure}
+
+
+We call a family $Q=Q_n$ \emph{working} if $f_{B_n+Q}$ on all real inputs has polynomial-size STCs.
+Our necessary conditions concern the size of the circuit for $f_{B_n+Q}$ alone, with no bound assumed on
+the cost of computing $f_Q$. The size restriction matters. Taking $Q=\{0\}$ and enumerating all permutations
+gives a finite circuit even though $Q$ has no edges.
+
+\subsection{Notation}
+$L=\{z\in\R^{n\times n}:\text{all row and column sums of $z$ vanish}\}$ is the direction space of $B_n$; its elements are
+\emph{zero-margin} matrices. An edge of a polytope $Q\subset\R^{n\times n}$ is a \emph{zero-margin edge} if its direction lies in
+$L$. For a bipartite graph $G$ with $N$ rows and $N$ columns, $\PM(G)$ is its perfect matching polytope, $\pmat(G)$ the number
+of its perfect matchings, and
+\begin{equation}\label{eq:beta}
+  \beta(G)=\frac{\pmat(G)}{\max\bigl\{\pmat(G[R,C])\,\pmat(G[\bar R,\bar C]):\ |R|=|C|\in(N/3,2N/3]\bigr\}},
+\end{equation}
+where $R$ ranges over sets of rows, $C$ over sets of columns, and bars denote complements. An edge of $G$ is \emph{forced}
+if it lies in every perfect matching. $L_G\subseteq L$ is the space of zero-margin matrices supported on $E(G)$ (the cycle
+space of $G$). For $K_{n,n}$, $\beta(K_{n,n})=\min_{n/3<k\le2n/3}\binom nk\ge\binom{n}{\lfloor n/3\rfloor}$.
+
+\subsection{Results}
+
+\begin{theorem}[Translations]\label{thm:transl}
+Let $n\ge3$, $q\in\R^{n\times n}$ and let $\Phi$ be an STC with $\Phi(w)=f_{B_n}(w)+\langle q,w\rangle$ for all
+$w\in\R^{n\times n}$. Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $2\sizeplus(\Phi)+W(\Phi)\ge\binom{n}{\lfloor n/3\rfloor}$; in particular $\Phi$ has at least
+$\frac12\binom{n}{\lfloor n/3\rfloor}$ maximum and addition gates if maximum gates have fan-in two;
+\item $\sizeplus(\Phi)\ge\frac12\binom{n}{\lfloor n/3\rfloor}^{1/2}-n^2-1$;
+\item if $\Phi$ is a formula, $\sizeplus(\Phi)\ge\binom{n}{\lfloor n/3\rfloor}$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is the Hertrich--Stargalla bound up to the factor $2$ in their own size measure, with no loss in the exponent. Part
+(b) bounds the additions alone and loses a square root; whether this loss is necessary is open (\cref{q:sqrt}). For integer
+weights and circuits without scalar gates, a bound of the type (b) also follows from Jukna, Seiwert and Sergeev's theorem on
+reciprocal inputs \cite{JSS} together with \cite{HS}.
+
+\Cref{thm:transl} is the case $G=K_{n,n}$ of a statement for faces (\cref{thm:face-rect}), which combined with face selection
+gives:
+
+\begin{theorem}[Faces]\label{thm:faces}
+Let $G$ be a bipartite graph on an $N\times N$ block of the $n\times n$ grid, $N\ge3$, with a perfect matching and no forced
+edge, and let $Q\subset\R^{n\times n}$ be a polytope none of whose edges is parallel to a non-zero element of $L_G$. Then every
+STC computing $f_{B_n+Q}$ on $\R^{n\times n}$ satisfies $2\sizeplus+W\ge\beta(G)$.
+\end{theorem}
+
+The hypothesis on $Q$ only involves zero-margin edges supported on $E(G)$, and a non-zero element of $L_G$ contains a cycle of
+$G$ in its support, so it has at least $\girth(G)$ non-zero entries. Choosing $G$ gives:
+
+\begin{corollary}[Useless subtrahends]\label{cor:classes}
+There are absolute constants $c>0$ and $C_0$ such that every STC computing $f_{B_n+Q}$ on $\R^{n\times n}$ satisfies:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $2\sizeplus+W\ge\binom{n}{\lfloor n/3\rfloor}$ if $Q$ has no zero-margin edge. This holds for every generalized
+permutahedron in $\R^{n\times n}$ (in particular sums of simplices with arbitrary supports and scales, matroid base polytopes on
+the $n^2$ cells, hypersimplices), every $Q$ whose edges have at most three non-zero entries, and every point.
+\item $2\sizeplus+W\ge\binom{n'}{\lfloor n'/3\rfloor}$ with $n'=\lfloor n^2/(n+u)\rfloor$, where
+$u=\dim(\lin(Q-Q)\cap L)$ is the zero-margin dimension of $Q$, if $n'\ge3$. Here $n'\ge n-u$, and the bound is at least
+$3^{n^2/(3(n+u))-1}$: it is $2^{\Omega(n)}$ when $u=O(n)$ and superpolynomial whenever $u=o(n^2/\log n)$.
+\item $2\sizeplus+W\ge e^{(\ln(9/5)/4-o(1))n}$ if every zero-margin edge of $Q$ has a $4$-cycle in its support, e.g.\ for the
+zonotope $Z_4=\sum_{i<i',\,j<j'}[0,\,e_{ij}+e_{i'j'}-e_{ij'}-e_{i'j}]$.
+\item $2\sizeplus+W\ge\exp\bigl(c\min\{n,\ (n/\ell)\ln(n/\ell)\}\bigr)$ if every zero-margin edge of $Q$ has at most $\ell$
+non-zero entries, $4\le\ell\le n/C_0$ and $n\ge C_0$. In particular $2^{\Omega(n)}$ for $\ell=O(\log n)$, and superpolynomial
+whenever $\ell=o(n\log\log n/\log n)$.
+\end{enumerate}
+In each case $\sizeplus\ge\frac12(\text{bound})^{1/2}-n^2-1$ by \cref{lem:normal}.
+\end{corollary}
+
+Part (b) uses that a subspace of dimension $u$ is determined by $u$ coordinates and that $u$ cells of the grid miss a block of
+side $\lfloor n^2/(n+u)\rfloor$ (\cref{lem:empty,lem:basis}).
+With subdivisions of complete bipartite graphs the hypothesis of part (d) gives only
+$2^{\Omega(\sqrt{n/\ell})}$; here we subdivide bounded-degree Ramanujan graphs
+(\cref{thm:subdiv}). Read contrapositively:
+
+\begin{theorem}[Shape of a working subtrahend]\label{thm:necessary}
+Suppose some STC computing $f_{B_n+Q}$ on $\R^{n\times n}$ has $2\sizeplus+W\le s$. Then, with absolute constants $c>0$ and
+$C_0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $k$ be the least integer with $\binom{k}{\lfloor k/3\rfloor}>s$; then $3\le k<4+3\log_3s$. If $k\le n$, then inside
+every $k\times k$ block $Q$ has an edge parallel to a non-zero zero-margin matrix supported in the block, and the zero-margin
+dimension $u=\dim(\lin(Q-Q)\cap L)$ of $Q$ satisfies
+\[
+  u>\frac{n^2}{k}-n\qquad\text{and}\qquad u>n^2-kn-n(n-k+1)\Bigl(\frac{k-1}{n}\Bigr)^{1/k}.
+\]
+In particular, if $s\le n^a$ for fixed $a>0$, then
+$u\ge\bigl(1-3^{-1/(3a)}-o(1)\bigr)n^2$.
+For $n\ge C_0$ and $\ln s\le n^{1/3}$ we have $u\ge c\,n^2\min\{1,\ln n/\ln s\}$.
+\item for every bipartite graph $G$ on a block with a perfect matching, no forced edge and $\beta(G)>s$, $Q$ has an edge in
+$L_G$;
+\item if $C_0\le s<e^{cn}$, then $Q$ has a zero-margin edge with at least $c\,n\ln\ln s/\ln s$ non-zero entries.
+\end{enumerate}
+\end{theorem}
+
+For a polynomial-size pair the zero-margin edges must thus be almost linear in length, $\Omega(n\log\log n/\log n)$, and the
+zero-margin directions of $Q$ must span a constant fraction of the $(n-1)^2$ dimensions of $L$; the edges of $B_n$ itself, alternating cycles, have
+up to $2n$ non-zero entries. The constructions of \cite{Barez,BHKLS,KKT}, if correct, produce such subtrahends.
+
+The conditions of \cref{thm:necessary}(b) hold simultaneously for all relabellings of a graph $G$, and a single edge of $Q$ can
+serve only few of them. Counting gives a lower bound on the number of edge directions. For a polytope
+$Q\subset\R^{n\times n}$ let $\delta(Q)$ be the number of lines $\R e$ spanned by the directions $e\in L\setminus\{0\}$ of
+zero-margin edges of $Q$, and for a graph $H$ let $c_\ell(H)$ be the number of its cycles of length $\ell$. Write
+$\Lambda(s)=\max\{1,\ln\ln s\}$ for $s\ge2$, and for $D\ge2$
+\[
+  \Theta_n(D)=\min\bigl\{n,\ x\max\{1,\ln x\}\bigr\},\qquad x=\frac{n\ln n}{\ln D}.
+\]
+\begin{theorem}[Counting edge directions]\label{thm:count}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $H$ be a bipartite graph with $N$ rows and $N$ columns, $3\le N\le n$, with a perfect matching and no forced edge. If
+some STC computing $f_{B_n+Q}$ on $\R^{n\times n}$ has $2\sizeplus+W<\beta(H)$, then
+\[
+  \delta(Q)\ \ge\ \min_{\ell:\ c_\ell(H)>0}\ \frac{\bigl(n(n-1)\cdots(n-\ell/2+1)\bigr)^2}{\ell\,c_\ell(H)} .
+\]
+\item There are absolute constants $c>0$ and $C$ such that for $n\ge C$ and $2\le s\le e^{n/C}$: if some STC computing
+$f_{B_n+Q}$ has $2\sizeplus+W\le s$, then $\delta(Q)\ge\exp\bigl(c\,n\ln n\cdot\Lambda(s)/\ln s\bigr)$.
+\item Consequently, for $n\ge C$ and $D\ge2$, every STC computing $f_{B_n+Q}$ for a polytope $Q$ with $\delta(Q)\le D$ has
+$2\sizeplus+W\ge\exp\bigl(c\,\Theta_n(D)\bigr)$.
+\end{enumerate}
+\end{theorem}
+For $s=n^{O(1)}$ part (b) gives $\delta(Q)\ge e^{\Omega(n\ln\ln n)}$, and part (c) gives $2^{\Omega(n)}$ for every $Q$ with at
+most $n^{O(\log n)}$ zero-margin edge directions, and a superpolynomial bound whenever $\ln D=o(n\ln\ln n)$. The factor
+$\Lambda(s)$ comes from the girth of the expander.
+\begin{corollary}[Vertices, Minkowski sums, sparse multipliers]\label{cor:count}
+Let $c,C$ be as in \cref{thm:count} and $n\ge C$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If some STC computing $f_{B_n+Q}$ has $2\sizeplus+W\le s$ with $2\le s\le e^{n/C}$, then $Q$ has at least
+$\exp(c\,n\ln n\,\Lambda(s)/\ln s)$ edges and at least $\exp(c\,n\ln n\,\Lambda(s)/(2\ln s))$ vertices.
+\item If $Q=Q_1+\dots+Q_r$, then $\delta(Q)\le\sum_i\delta(Q_i)$. Hence every STC computing $f_{B_n+Q}$ has
+$2\sizeplus+W\ge\exp(c\,\Theta_n(m))$ if $Q$ is a zonotope with $m\ge2$ generators, and
+$2\sizeplus+W\ge\exp(c\,\Theta_n(rv^2))$ if $Q$ is a Minkowski sum of $r$ polytopes with at most $v\ge2$ vertices each.
+\item Let $g=g_1\cdots g_r$, where each $g_i$ is a polynomial in the $x_{ij}$ with non-negative coefficients and at most
+$v\ge2$ monomials. Every monotone arithmetic circuit computing a polynomial $P$ with $\Newt P=B_n+\Newt g$, in particular
+$P=\mathrm{per}(X)\cdot g$, has at least $\frac12\exp\bigl(\frac c2\,\Theta_n(rv^2)\bigr)-n^2-1$ multiplication
+gates; this is $2^{\Omega(n)}$ when $r$ and $v$ are at most $n^{O(\log n)}$.
+\end{enumerate}
+\end{corollary}
+Parts (b) and (c) are not covered by \cref{cor:classes}: the zonotope generated by all alternating $4$-cycles and by $n^3$
+alternating cycles of every even length from $6$ to $2n$ satisfies none of the hypotheses there. The proof is still an
+application of \cref{thm:faces}, to a copy of an expander face that the counting argument finds. Since every STC computing
+$f_{B_n+Q}$ reads all $n^2$ inputs, $2\sizeplus+W\ge n^2$; as $\Lambda(s)/\ln s$ is non-increasing, the bound of
+\cref{thm:count}(b) never exceeds $\exp\bigl(\frac c2\,n\ln(2\ln n)\bigr)$. For comparison, $\delta(B_n)$ is the number of cycles of
+$K_{n,n}$, which is $e^{\Theta(n\ln n)}$; we do not know whether $e^{\Omega(n\ln\ln n)}$ can be improved to $e^{\Omega(n\ln n)}$ for
+polynomial $s$ (\cref{q:count}).
+
+\begin{corollary}[Monotone multiples of the permanent]\label{cor:multiples}
+Let $g$ be a polynomial with non-negative coefficients in the variables $x_{ij}$ ($i,j\in[n]$) whose Newton polytope satisfies
+one of the hypotheses of \cref{cor:classes}, e.g.\ $g$ Lorentzian, a product of linear forms with non-negative coefficients,
+the basis generating polynomial of a matroid on the cells, or $\prod_{i<i',j<j'}(x_{ij}x_{i'j'}+x_{ij'}x_{i'j})$. Then every
+monotone arithmetic circuit computing a polynomial $P$ with $\Newt P=B_n+\Newt g$, in particular $P=\mathrm{per}(X)\cdot g$,
+has $2^{\Omega(n)}$ multiplication gates.
+\end{corollary}
+
+\begin{proposition}[One subtraction gate is enough]\label{prop:onesub}
+Let $\Psi$ be a circuit with maximum, addition and positive scalar gates and exactly one subtraction gate $a-b$. Then
+$\Psi=F-c\,b$ for some $c\ge0$ and an STC $F$ with $\sizeplus(F)\le\sizeplus(\Psi)+W(\Psi)$. Conversely every circuit
+$f_R-f_Q$ has one subtraction gate. So the number of subtraction gates is not a useful parameter: a lower bound against
+circuits with one subtraction gate is a lower bound against all subtrahends $c\,Q$, and for spanning trees one subtraction
+gate already gives polynomial size \cite{FGK}. (The arithmetic analogue, that one division gate at the output can make
+monotone circuits exponentially smaller, is noted in \cite{JSS}.)
+\end{proposition}
+
+
+
+
+
+\subsection{Method and novelty}
+The proofs have two steps. \emph{Face selection} (\cref{lem:select}): for a direction $D$ in an open set of directions that
+keeps the face $\PM(G)$ of $B_n$ and is generic with respect to $Q$, deleting the wires into maximum gates that do not attain
+the maximum at $D$ turns an STC for $f_{B_n+Q}$ into an STC for $f_{\PM(G)}+\langle q,\cdot\rangle$, where $q$ is the vertex
+$Q^D$. This is possible exactly when no edge of $Q$ lies in $L_G$. \emph{Translation robustness} (\cref{thm:face-rect}): the
+rectangle argument of Hertrich and Stargalla survives the translation by $q$ after each coefficient set $A_g$ is shifted by its
+coordinatewise minimum $m^g$. The shift is free at addition gates, but at a maximum gate the measure that the walk balances
+can drop from $N$ to $0$ (the brute-force circuit does this), and we repair it with a baseline interpolated between the
+maximum gate and its child. The new observation here is that the interpolation parameter depends on the wire alone, so every
+wire into a maximum gate carries one rectangle; this removes a factor $n+1$ and makes (a) of
+\cref{thm:transl} loss-free. The graphs used in \cref{cor:classes}(d) are $t$-fold subdivisions of Ramanujan graphs: the
+subdivision raises the girth by the factor $2t+1$ and keeps the matchings, and a cut-path counting lemma (\cref{lem:cutpath})
+shows that every balanced rectangle forces a linear number of path states. For \cref{thm:count} we use that $\beta$ is invariant
+under relabelling rows and columns: every one of the copies of a subdivided expander $H$ in the grid needs an edge of $Q$ in its
+cycle space, a fixed zero-margin edge direction lies in the cycle space of a copy only if a fixed cycle in its support does, and
+a random copy contains a fixed long cycle with exponentially small probability (\cref{lem:embed}); the union bound is governed by
+the shortest cycles of $H$, so the girth of the expander enters the exponent. The dimension bounds
+(\cref{cor:classes}(b), \cref{thm:necessary}(a)) combine \cref{thm:faces} for complete blocks with a coordinate basis of the
+zero-margin space of $Q$ and a Zarankiewicz-type count of the blocks that avoid it (\cref{lem:empty}).
+
+\emph{What is new in Part~II.}
+The only published lower-bound technique we know that is robust under \emph{every} Minkowski summand is the shadow complexity
+of Hrube\v{s} and Yehudayoff \cite{HY}: the number of vertices of a planar projection can only grow under Minkowski sums,
+and it bounds formula size from below. For $B_n$ it gives a quasi-polynomial bound $2^{\Omega(\log^2n)}$ on the leaves of every
+STC \emph{formula} computing $f_{B_n+Q}$, for every $Q$ (\cref{rem:shadow}); whether the shadow complexity of $B_n$ is
+exponential is open \cite{HY}, and the technique says nothing about circuits. To our knowledge no published work gives
+exponential bounds on $f_{B_n+Q}$ for a class of subtrahends $Q$ other than points; for points the closest result is
+Jukna, Seiwert and Sergeev's theorem on reciprocal inputs \cite{JSS}, which for integer, scalar-free circuits handles
+translations with a quadratic loss. Face pruning is standard \cite{HS}, and the rectangle bound is Hertrich and Stargalla's
+\cite{HS}. New here: translation robustness of the rectangle bound with scalar gates, without loss in their size measure; the
+reduction of \cref{q:main} to the edges of $Q$ in $L_G$; the bounds for subdivided expander faces; the resulting necessary
+conditions; and the count of edge directions (\cref{thm:count}), which excludes all subtrahends that are combinatorially small
+(few edge directions, few vertices, or Minkowski sums of few small pieces) whatever their geometry. We expect specialists to find the techniques natural; the point of the paper is the answer it gives to
+\cref{q:main}, which has become the relevant question after \cite{Barez,BHKLS,KKT}.
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Coefficient sets and derivations}
+For an STC $\Phi$ define finite sets $A_g\subset\R^I_{\ge0}$ by $A_{w_i}=\{e_i\}$, $A_0=\{0\}$, $A_g=\bigcup_hA_h$ at a
+maximum gate with inputs $h$, $A_g=A_{h_1}+A_{h_2}$ (Minkowski sum) at an addition gate and $A_g=\lambda A_h$ at a scalar
+gate. By induction $f_g(w)=\max_{x\in A_g}\langle x,w\rangle$, so $\Phi=f_K$ on $\R^I$ if and only if $\conv A_\out=K$; in
+particular every vertex of $K$ lies in $A_\out$ \cite[Section~2]{HS}. We write $m^g$ for the coordinatewise minimum of $A_g$.
+
+A \emph{derivation} of $u\in A_\out$ is a rooted tree of nodes $\nu$ labelled by a gate $g_\nu$ and a vector $x_\nu\in
+A_{g_\nu}$, with root $(\out,u)$: a node of a maximum gate has one child $(h,x_\nu)$ with $h$ an input of $g_\nu$ and
+$x_\nu\in A_h$; a node of a scalar gate $\lambda h$ has the child $(h,x_\nu/\lambda)$; a node of an addition gate
+$h_1+h_2$ has the children $(h_1,x_1)$, $(h_2,x_2)$ with $x_1+x_2=x_\nu$, $x_i\in A_{h_i}$; input gates are leaves. Every
+$u\in A_\out$ has a derivation.
+
+\begin{lemma}[Substitution {\cite{HS}}]\label{lem:subst}
+Let $\nu$ be a node of a derivation of $u$. There are $\alpha>0$ and $y\in\R^I_{\ge0}$ with $u=\alpha x_\nu+y$ and
+$\alpha x'+y\in A_\out$ for every $x'\in A_{g_\nu}$. One can choose them so that a maximum gate passes $(\alpha,y)$ unchanged to
+its child, a scalar gate $\lambda$ passes $(\lambda\alpha,y)$ and an addition gate passes $(\alpha,y+\alpha x_{\mathrm{sib}})$
+to the child whose sibling carries $x_{\mathrm{sib}}$.
+\end{lemma}
+\begin{proof}
+Induction from the root, where $(\alpha,y)=(1,0)$. Maximum gate: $A_h\subseteq A_g$. Scalar gate $g=\lambda h$: the child
+carries $x/\lambda$, and for $x''\in A_h$ we have $\lambda x''\in A_g$, so $\lambda\alpha x''+y\in A_\out$. Addition gate: for
+$x'\in A_{h_1}$, $x'+x_2\in A_g$, so $\alpha x'+(y+\alpha x_2)\in A_\out$.
+\end{proof}
+
+\begin{lemma}[Face pruning]\label{lem:prune}
+Let $\Phi$ compute $f_K$ on $\R^I$ and $D\in\R^I$. Deleting every wire $h\to g$ into a maximum gate with $f_h(D)<f_g(D)$ gives
+an STC $\Phi^D$, with no more additions and maximum wires, that computes $f_{K^D}$ on $\R^I$, where $K^D$ is the face of $K$
+maximizing $\langle\cdot,D\rangle$. Replacing some inputs $w_i$ by the constant $0$ keeps $\sizeplus$ and $W$.
+\end{lemma}
+\begin{proof}
+Write $A^D=\operatorname{argmax}_{x\in A}\langle x,D\rangle$. By induction every gate of $\Phi^D$ has coefficient set
+$A_g^D$: at a maximum gate a point of $A_g^D$ lies in some $A_h$ with $f_h(D)=f_g(D)$, and points of $A_h^D$ for kept $h$
+attain $f_g(D)$; $(A+B)^D=A^D+B^D$ and $(\lambda A)^D=\lambda A^D$. Finally $\conv(A^D_\out)=(\conv A_\out)^D=K^D$.
+\end{proof}
+
+\begin{lemma}[Max-normalization]\label{lem:normal}
+Every STC with $\sizeplus=s$ over $d$ inputs is equivalent to an STC with $\sizeplus\le s$ and $W\le2(2s+1)(s+d+1)$.
+Consequently, if every STC computing a function $f$ on $\R^d$ has $2\sizeplus+W\ge B$, then each has
+$\sizeplus\ge\frac12B^{1/2}-d-1$.
+\end{lemma}
+\begin{proof}
+Call the inputs, the constant $0$ and the addition gates \emph{base gates}; there are at most $s+d+1$. By induction every other
+gate computes $\max_{(t,\lambda)\in S_g}\lambda f_t$ over base gates $t$ (a maximum of maxima; $\lambda\max=\max\lambda$).
+For a fixed real value $v$, $\max_{\lambda\in\Lambda}\lambda v=\max(\lambda_{\min}v,\lambda_{\max}v)$, so two scalings per base
+gate suffice. Replace every non-base gate that feeds an addition gate or is the output (at most $2s+1$ gates) by one maximum
+gate over at most $2(s+d+1)$ scalar gates $\lambda t$. For the second claim put $X=s+d+1$: then
+$2s+2(2s+1)(s+d+1)\le2X+2(2X-1)X=4X^2$, so $4X^2\ge B$.
+\end{proof}
+
+\section{The rectangle bound for translated faces}\label{sec:rect}
+
+Let $G$ be a bipartite graph with row set $R_G$ and column set $C_G$, $|R_G|=|C_G|=N$, with at least one perfect matching.
+Vectors in $\R^{E(G)}$ are $N\times N$ matrices vanishing off $E(G)$; row and column sums are \emph{margins}.
+
+\begin{theorem}[Translated faces]\label{thm:face-rect}
+Let $N\ge3$, assume that $G$ has no forced edge, let $q\in\R^{E(G)}$, and let $\Phi$ be an STC over $(w_e)_{e\in E(G)}$
+with $\Phi(w)=f_{\PM(G)}(w)+\langle q,w\rangle$ on $\R^{E(G)}$. Then $2\sizeplus(\Phi)+W(\Phi)\ge\beta(G)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 0.} $\conv A_\out=\PM(G)+q$. For every perfect matching $M$ of $G$, $u_M:=\one_M+q$ is a vertex, so $u_M\in
+A_\out$. Since $A_\out\subseteq\PM(G)+q$ we have $A_\out\ge q$, and every edge $e$ is avoided by some $M$, so
+$(u_M)_e=q_e$: hence $m^\out=q$ (and $q\ge0$).
+
+\emph{Step 1 (margins and admissible baselines).} Fix $M$, a derivation of $u_M$, a node $\nu$ with gate $g$ and vector $x$,
+and $(\alpha,y)$ from \cref{lem:subst}. For $x'\in A_g$, $\alpha x'+y-q\in\PM(G)$ has all margins $1$; so all elements of
+$A_g$ have the same margins (\emph{$g$ has constant margins}). Call $b\in\R^{E(G)}$ \emph{admissible at $\nu$} if $b\le m^g$
+and $y+\alpha b-q\ge0$. For admissible $b$,
+\begin{equation}\label{eq:rect}
+  \alpha(x-b)+(y+\alpha b-q)=\one_M,\qquad x-b\ge0,\quad y+\alpha b-q\ge0,
+\end{equation}
+so $\supp(x-b)\subseteq M$. The set $A_g-b$ lies in $\R^{E(G)}_{\ge0}$ and has constant margins, equal to the margins of
+$x-b$. As $x-b$ lives on $M$, row $i$ has positive margin if and only if column $M(i)$ has. Let $R(g,b)$ and $C(g,b)$ be the rows
+and columns of positive margin of $A_g-b$; they depend on $(g,b)$ only, and
+\begin{equation}\label{eq:mapsto}
+  M\bigl(R(g,b)\bigr)=C(g,b),\qquad |R(g,b)|=|\supp(x-b)|.
+\end{equation}
+The baseline $b=m^g$ is admissible: for a cell $e$ pick $x'\in A_g$ with $x'_e=m^g_e$; then
+$(\alpha m^g+y-q)_e=(\alpha x'+y-q)_e\ge0$.
+
+\emph{Step 2 (the walk).} For a gate $g$ with constant margins put $\sigma(g)=|R(g,m^g)|$; by \eqref{eq:mapsto}
+$\sigma(g_\nu)=|\supp(x_\nu-m^{g_\nu})|$ at every node $\nu$ of every derivation, so $\sigma$ is a function of the gate. At the
+root $\sigma=N$ (Step 0). At an addition gate $g=h_1+h_2$ with children $(h_1,x_1),(h_2,x_2)$ we have $m^g=m^{h_1}+m^{h_2}$ and
+$x-m^g=(x_1-m^{h_1})+(x_2-m^{h_2})$ with both terms $\ge0$, so $\sigma(g)\le\sigma(h_1)+\sigma(h_2)$. A scalar gate keeps
+$\sigma$. At a maximum gate the child carries the same vector and $A_h\subseteq A_g$, so $m^h\ge m^g$ and $\sigma(h)\le\sigma(g)$.
+Input gates have $\sigma=0$. Walk down from the root, at an addition gate into a child of larger $\sigma$, and stop at the first
+node $\nu$ with $\sigma(g_\nu)\le 2N/3$. Its parent $\pi$ has $\sigma(g_\pi)>2N/3$, so $\pi$ is an addition or a maximum gate.
+\begin{itemize}[leftmargin=2em]
+\item[(A)] $\pi$ an addition gate: $\sigma(g_\nu)\ge\sigma(g_\pi)/2>N/3$. Put $b=m^{g_\nu}$.
+\item[(B)] $\pi$ a maximum gate and $\sigma(g_\nu)>N/3$: put $b=m^{g_\nu}$.
+\item[(C)] $\pi$ a maximum gate and $\sigma(g_\nu)\le N/3$. Let $D_0=\{e:m^{g_\nu}_e>m^{g_\pi}_e\}$, listed in a fixed order of
+the cells, and let $b_r$ equal $m^{g_\pi}$ on the first $r$ cells of $D_0$ and $m^{g_\nu}$ elsewhere ($0\le r\le|D_0|$). Then
+$b_r\le m^{g_\nu}$, and $b_r$ is admissible at $\nu$: on the first $r$ cells of $D_0$ by Step~1 at $\pi$ (which has the same
+$\alpha$, $y$ and $x$ as $\nu$), elsewhere by Step~1 at $\nu$. On $D_0$, $x_e\ge m^{g_\nu}_e>m^{g_\pi}_e$, so
+$\supp(x-b_r)=\supp(x-m^{g_\nu})\cup\{\text{first $r$ cells of $D_0$}\}$. By \eqref{eq:mapsto} the integer
+$\varphi(r):=|R(g_\nu,b_r)|=|\supp(x-b_r)|$ depends only on the wire $\pi\to\nu$ and on $r$, is non-decreasing with steps at
+most $1$, and goes from $\varphi(0)=\sigma(g_\nu)\le N/3$ to $\varphi(|D_0|)=\sigma(g_\pi)>2N/3$ (off $D_0$,
+$m^{g_\nu}=m^{g_\pi}$). Let $r^*$ be the least $r$ with $\varphi(r)>N/3$; then $\varphi(r^*)\le\lfloor N/3\rfloor+1\le 2N/3$
+since $N\ge3$. Put $b=b_{r^*}$.
+\end{itemize}
+In every case the pair $(g_\nu,b)$ is determined by the wire $\pi\to\nu$: in (A) and (B) by its head, and in (C) by the wire,
+because $r^*$ depends on the wire only. Whether (B) or (C) occurs is decided by $\sigma(g_\nu)$, a function of the gate. So
+every wire carries at most one pair $(g,b)$; $b$ is admissible at $\nu$ and $k:=|R(g,b)|\in(N/3,2N/3]$.
+
+\emph{Step 3 (counting).} Charge $M$ to the wire $\pi\to\nu$. By \eqref{eq:mapsto}, $M$ maps $R(g,b)$ onto $C(g,b)$, so $M$ is
+the union of a perfect matching of $G[R,C]$ and one of $G[\bar R,\bar C]$ with $R=R(g,b)$, $C=C(g,b)$, $|R|=|C|=k$. At most
+$\max_{k}\pmat(G[R,C])\pmat(G[\bar R,\bar C])$ matchings are charged to one wire, and all $\pmat(G)$ matchings are charged.
+The wires used enter addition gates (at most $2\sizeplus$) or maximum gates (at most $W$).
+\end{proof}
+
+\begin{remark}
+Indexing case (C) by the pair (wire, $r$) would give $2\sizeplus+(N+1)W$. The point of Step~2 is that
+$|\supp(x-b_r)|$ is the number of rows of positive margin of the fixed set $A_{g_\nu}-b_r$, hence independent of the matching.
+The test \texttt{t1\_walk\_wire.py} checks this on circuits in which case (C) occurs with several matchings per wire.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:transl}]
+(a) is \cref{thm:face-rect} with $G=K_{n,n}$; with maximum gates of fan-in two, $W=2\cdot\#\max$. (b) follows from (a) and
+\cref{lem:normal} with $d=n^2$. (c) Let $\Phi$ be a formula (every gate other than the output has one outgoing wire). Choose
+shifts $c_g$ top-down: $c_\out=q=m^\out$; below a maximum gate $c_h=c_g$; below a scalar gate $\lambda$, $c_h=c_g/\lambda$; below
+an addition gate $c_{h_1}=\min(c_g,m^{h_1})$ (coordinatewise) and $c_{h_2}=c_g-c_{h_1}$. By induction $0\le c_g\le m^g$ (for
+$h_2$: if $(c_g)_e>m^{h_1}_e$ then $(c_{h_2})_e=(c_g)_e-m^{h_1}_e\le m^g_e-m^{h_1}_e=m^{h_2}_e$). At an input $w_e$ this means
+$c=\tau e_e$ with $\tau\in[0,1]$; replace it by the scalar gate $(1-\tau)w_e$, or by $0$ if $\tau=1$. In the new formula every
+gate has coefficient set $A_g-c_g$, so it computes $f_{B_n}$, with the same addition gates; apply \cite[Theorem~1.1]{HS}.
+\end{proof}
+
+\section{Face selection and the classes of useless subtrahends}\label{sec:select}
+
+\begin{lemma}[Face selection]\label{lem:select}
+Let $G$ be a bipartite graph on the rows $R'$ and columns $C'$ of an $N\times N$ block, let $Z$ be a perfect matching between
+$[n]\setminus R'$ and $[n]\setminus C'$, and let $Q\subset\R^{n\times n}$ be a polytope none of whose edges is parallel to a
+non-zero element of $L_G$. There is $D\in\R^{n\times n}$ with $B_n^D=\conv\{\one_{Z\cup\pi}:\pi\text{ a perfect matching of
+}G\}$ and $Q^D$ a single point.
+\end{lemma}
+\begin{proof}
+Let $V=\R^{\mathrm{cells}\notin R'\times C'}\oplus\bigl(\{a\oplus b\}+\R^{(R'\times C')\setminus E(G)}\bigr)$, where
+$(a\oplus b)_{ij}=a_i+b_j$ on the block. A matrix orthogonal to $V$ vanishes off the block and on the block cells outside $E(G)$,
+and has zero margins in the block; so $V^\perp=L_G$. Consider $D=\Lambda\one_Z+D_{\mathrm{off}}+(a\oplus b-s)$ with $s=0$ on
+$E(G)$, $s>0$ on the other block cells, $D_{\mathrm{off}}$ supported off the block with $\|D_{\mathrm{off}}\|_\infty<\delta$ and
+$\Lambda>2n(\delta+\|a\oplus b-s\|_\infty)$. These $D$ form a non-empty open subset $O$ of $V$. For $D\in O$ a perfect matching
+of maximal $D$-weight contains $Z$ (otherwise it loses at least $\Lambda$ and gains less), its block part $\pi$ has weight
+$\sum a_i+\sum b_j-s(\pi)$, maximal if and only if $\pi\subseteq E(G)$; such $\pi$ exist. Hence $B_n^D$ is as claimed. Every edge
+direction $e$ of $Q$ satisfies $e\notin V^\perp$, so $e^\perp\cap V$ is a proper subspace of $V$; the open set $O$ is not covered
+by finitely many proper subspaces, so some $D\in O$ is orthogonal to no edge of $Q$, and then the face $Q^D$ contains no edge:
+it is a vertex.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:faces}]
+Take $D$ from \cref{lem:select}; $(B_n+Q)^D=B_n^D+Q^D=\conv\{\one_{Z\cup\pi}\}+q$. By \cref{lem:prune} we get an STC with no
+more additions and maximum wires for $f_{(B_n+Q)^D}$; replacing every input off $E(G)$ by $0$ gives an STC on $\R^{E(G)}$
+computing $f_{\PM(G)}(w)+\langle q|_{E(G)},w\rangle$ (the cells of $Z$ and of $q$ off $E(G)$ meet only zero inputs). Apply
+\cref{thm:face-rect}.
+\end{proof}
+
+For the dimension bounds we need two elementary facts. Let $B$ be a set of cells of the $n\times n$ grid; a block
+$R'\times C'$ is \emph{empty} (for $B$) if it contains no cell of $B$.
+
+\begin{lemma}[Empty blocks]\label{lem:empty}
+Let $B$ be a set of $u$ cells of the $n\times n$ grid and $1\le k\le n$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $k(n+u)\le n^2$, there is an empty $k\times k$ block.
+\item If there is no empty $k\times k$ block, then
+$n^2-u<kn+n(n-k+1)\bigl(\frac{k-1}{n}\bigr)^{1/k}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The $k$ rows with the fewest cells of $B$ contain together at most $uk/n$ cells of $B$, which lie in at most
+$\lfloor uk/n\rfloor$ columns. At least $n-uk/n\ge k$ columns contain no cell of $B$ in these rows.
+
+(b) This is the classical double count for the Zarankiewicz problem. Let $F$ be the complement of $B$, $m=n^2-u=|F|$, and let
+$d_j$ be the number of cells of $F$ in column $j$, so $\sum_jd_j=m$. Count the pairs $(T,j)$ of a set $T$ of $k$ rows and a
+column $j$ with $T\times\{j\}\subseteq F$: there are $\sum_j\binom{d_j}{k}$, and every $T$ lies in at most $k-1$ pairs, since
+$k$ columns would give a $k\times k$ block inside $F$, i.e.\ an empty block. Hence $\sum_j\binom{d_j}k\le(k-1)\binom nk$. For
+integers $d,q\ge0$ we have $\binom dk\ge\binom qk+(d-q)\binom q{k-1}$: indeed
+$\binom dk-\binom qk=\sum_{i=q}^{d-1}\binom i{k-1}\ge(d-q)\binom q{k-1}$ if $d\ge q$, and
+$\binom qk-\binom dk=\sum_{i=d}^{q-1}\binom i{k-1}\le(q-d)\binom q{k-1}$ if $d<q$. With $q=\lfloor m/n\rfloor$ and
+$\sum_j(d_j-q)=m-nq\ge0$ this gives $n\binom qk\le\sum_j\binom{d_j}k\le(k-1)\binom nk$. If $q\le k-1$, then
+$m<n(q+1)\le kn$ and we are done. Otherwise $k\le q\le n$, and
+\[
+  \frac{k-1}{n}\ \ge\ \frac{\binom qk}{\binom nk}=\prod_{i=0}^{k-1}\frac{q-i}{n-i}\ \ge\ \Bigl(\frac{q-k+1}{n-k+1}\Bigr)^{k},
+\]
+because $(q-i)(n-k+1)-(q-k+1)(n-i)=(n-q)(k-1-i)\ge0$. So $q\le k-1+(n-k+1)\bigl(\frac{k-1}n\bigr)^{1/k}$ and
+$m<n(q+1)\le kn+n(n-k+1)\bigl(\frac{k-1}n\bigr)^{1/k}$.
+\end{proof}
+
+\begin{lemma}[Coordinate basis]\label{lem:basis}
+Let $U\subseteq\R^{n\times n}$ be a linear subspace of dimension $u$. There is a set $B$ of $u$ cells such that $0$ is the only
+element of $U$ that vanishes on $B$. In particular $U$ contains no non-zero matrix supported in a block that is empty for $B$.
+\end{lemma}
+\begin{proof}
+A $u\times n^2$ matrix whose rows form a basis of $U$ has rank $u$, hence $u$ linearly independent columns; let $B$ be the
+corresponding cells. The restriction map $U\to\R^B$ is then bijective.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:classes}(a)--(c)]
+(a) A non-zero zero-margin matrix has a support graph of minimum degree at least two, hence contains a cycle and has at least
+four non-zero entries. Edges of a generalized permutahedron are parallel to $e_a-e_b$ (two non-zero entries); sums of simplices,
+matroid base polytopes and hypersimplices are generalized permutahedra. Take $G=K_{n,n}$.
+(b) Let $U=\lin(Q-Q)\cap L$, $u=\dim U$, and take $B$ from \cref{lem:basis}. Since $n'(n+u)\le n^2$, \cref{lem:empty}(a) gives an
+empty $n'\times n'$ block. Let $G$ be the complete bipartite graph on this block (it has no forced edge, as $n'\ge2$) and $Z$ a
+matching of the remaining rows and columns. An edge of $Q$ parallel to a non-zero element of $L_G$ would give a non-zero
+element of $U$ supported in the empty block, which \cref{lem:basis} excludes. Apply \cref{thm:faces}:
+$\beta(K_{n',n'})\ge\binom{n'}{\lfloor n'/3\rfloor}$. Moreover $n'\ge n-u$ because $n^2\ge(n-u)(n+u)$; and since
+$\binom{m}{j}=\prod_{i<j}\frac{m-i}{j-i}\ge(m/j)^j$, we have $\binom{m}{\lfloor m/3\rfloor}\ge3^{\lfloor m/3\rfloor}\ge3^{(m-2)/3}$
+for all $m\ge1$, which with $n'>n^2/(n+u)-1$ gives the bound $3^{n^2/(3(n+u))-1}$.
+(c) is \cref{prop:expander} below with the incidence graph of a projective plane of prime order $q$, which is $(q+1)$-regular
+on $N=q^2+q+1$ rows, has second singular value $\sqrt q$ and girth $6$; a zero-margin matrix supported on its edges contains a
+cycle of length at least $6$, which has no $4$-cycle in its support, so it is not parallel to an edge of $Q$. Choose the
+largest prime $q$ with $q^2+q+1\le n$; then $N\ge(1-o(1))n/4$ by Bertrand's postulate, and the rate of
+\cref{prop:expander} tends to $\ln(9/5)$ as $q\to\infty$.
+\end{proof}
+
+\begin{proposition}[Expander faces]\label{prop:expander}
+Let $G$ be a $d$-regular bipartite graph on $N+N$ vertices ($d\ge2$) whose biadjacency matrix has second singular value
+$\lambda$. Then $\ln\beta(G)\ge N\bigl[\ln(d/e)-u(\tfrac59d+\tfrac49\lambda)\bigr]$, where $u(t)=\ln t-1+(1+\tfrac12\ln t)/t$.
+Moreover $G$ has no forced edge.
+\end{proposition}
+
+\begin{proof}
+A $d$-regular bipartite graph is the union of $d$ disjoint perfect matchings, so every edge is avoided by one of them. By the
+van der Waerden bound \cite{Egorychev,Falikman} applied to $A/d$, $\pmat(G)\ge N!\,(d/N)^N\ge(d/e)^N$. For a split $(R,C)$
+with $|R|=|C|=k\in(N/3,2N/3]$, Br\'egman's theorem \cite{Bregman} for the block-diagonal $0/1$ matrix
+$G[R,C]\oplus G[\bar R,\bar C]$ gives $\pmat(G[R,C])\pmat(G[\bar R,\bar C])\le\prod_i(d_i!)^{1/d_i}$, $d_i$ the degree of row $i$
+inside its part (the product is $0$ if some $d_i=0$). The sequence $t!\,e^t/t^{t+1/2}$ decreases from $e$ at $t=1$, so
+$\ln(t!)/t\le u(t)$ for integers $t\ge1$; $u$ is increasing and concave on $[1,\infty)$ since
+$u'(t)=1/t-(1+\ln t)/(2t^2)>0$ and $u''(t)=(\tfrac12+\ln t-t)/t^3<0$. By Jensen, $\sum_iu(d_i)\le Nu(d-\mathrm{cut}/N)$ with
+$\mathrm{cut}=\sum_i(d-d_i)=e(R,\bar C)+e(\bar R,C)$. \emph{Mixing:} for row and column sets $S,T$ write
+$\one_S=\frac{|S|}N\one+s'$, $\one_T=\frac{|T|}N\one+t'$ with $s',t'\perp\one$; since $\one$ is a top singular vector on both
+sides, $e(S,T)=\one_S^\top A\one_T=d|S||T|/N+s'^\top At'$ and $|s'^\top At'|\le\lambda\|s'\|\|t'\|$, with
+$\|s'\|^2=|S|(1-|S|/N)$. Hence
+\begin{equation}\label{eq:mixing}
+  \bigl|e(S,T)-d|S||T|/N\bigr|\le\lambda\sqrt{|S|(1-|S|/N)\,|T|(1-|T|/N)} .
+\end{equation}
+With $S=R$, $T=\bar C$: $e(R,\bar C)\ge(d-\lambda)k(N-k)/N\ge\frac29(d-\lambda)N$, likewise $e(\bar R,C)$; so
+$\mathrm{cut}\ge\frac49(d-\lambda)N$ and the logarithm of the product is at most $Nu(\frac59d+\frac49\lambda)$.
+\end{proof}
+
+\section{Subdivided Ramanujan faces}\label{sec:subdiv}
+
+Let $H$ be a bipartite graph with rows $U$ and columns $V$, $|U|=|V|=k$, and let $t\ge1$. The \emph{alternating
+$t$-subdivision} $G=H^{(t)}$ replaces every edge $\epsilon=uv$ of $H$ ($u\in U$, $v\in V$) by the path
+\[
+  P_\epsilon:\quad u-c_{\epsilon,1}-r_{\epsilon,1}-c_{\epsilon,2}-r_{\epsilon,2}-\dots-c_{\epsilon,t}-r_{\epsilon,t}-v
+\]
+with new columns $c_{\epsilon,s}$ and new rows $r_{\epsilon,s}$. So $G$ is bipartite with $N=k+t|E(H)|$ rows and as many columns.
+The path has $2t+1$ edges, split into the \emph{used state} $\{uc_{\epsilon,1},r_{\epsilon,1}c_{\epsilon,2},\dots,
+r_{\epsilon,t}v\}$ and the \emph{unused state} $\{r_{\epsilon,s}c_{\epsilon,s}:s\le t\}$; every edge of $P_\epsilon$ lies in
+exactly one state.
+
+\begin{lemma}\label{lem:subdiv-basic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every perfect matching of $G$ contains exactly one state of every path, and $M\mapsto\{\epsilon:\text{$P_\epsilon$ used}\}$
+is a bijection onto the perfect matchings of $H$. So $\pmat(G)=\pmat(H)$, and $G$ has no forced edge if $H$ has none and every
+edge of $H$ lies in a perfect matching.
+\item $\girth(G)=(2t+1)\girth(H)$, and every non-zero element of $L_G$ has at least $(2t+1)\girth(H)$ non-zero entries.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $uc_{\epsilon,1}\in M$, then $r_{\epsilon,1}$ cannot use $c_{\epsilon,1}$, so it uses $c_{\epsilon,2}$, and so on: the
+path is used. Otherwise $c_{\epsilon,1}$ is matched to $r_{\epsilon,1}$, then $c_{\epsilon,2}$ to $r_{\epsilon,2}$, and so on, and
+$v$ is not matched inside $P_\epsilon$: the path is unused. The used paths form a perfect matching of $H$, and every perfect
+matching of $H$ arises from exactly one $M$. An edge of $G$ is avoided by the matchings that put its path in the other state.
+(b) Internal vertices of the paths have degree $2$, so the cycles of $G$ are the subdivisions of the cycles of $H$. The support
+of a non-zero zero-margin matrix has minimum degree $\ge2$ and contains a cycle.
+\end{proof}
+
+\begin{lemma}[Cut paths]\label{lem:cutpath}
+Let $(R,C)$ be a split of $G$ with $|R|=|C|$, and call $R\cup C$ the first side. Let $A_1=U\cap R$, $B_1=V\cap C$, $a=|A_1|$,
+$A_2=U\setminus A_1$, $B_2=V\setminus B_1$, $E_{11}=e_H(A_1,B_1)$, $E_{22}=e_H(A_2,B_2)$,
+$\mathrm{Cross}=e_H(A_1,B_2)+e_H(A_2,B_1)$, and let $X$ be the number of paths $P_\epsilon$ with vertices on both sides (cut
+paths). Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every cut path has an edge between a row and a column on different sides; hence every perfect matching $M$ of $G$ with
+$M(R)=C$ puts each cut path in a state determined by $(R,C)$ (the \emph{forced state});
+\item $X\ge\mathrm{Cross}$, $|R|\le a+t(E_{11}+X)$ and $N-|R|\le(k-a)+t(E_{22}+X)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Consecutive vertices of a path on different sides give such an edge; $M(R)=C$ forbids it, and since it lies in exactly one
+state, the other state is forced (if both states contain such edges, no $M$ with $M(R)=C$ exists). (b) An edge of $H$ between
+$A_1$ and $B_2$ or $A_2$ and $B_1$ has its two end vertices on different sides. A path with an internal row in $R$ is either cut
+or lies entirely on the first side, in which case its end rows and columns are in $A_1$ and $B_1$; each path has $t$ internal
+rows. The same holds for $\bar R$.
+\end{proof}
+
+\begin{theorem}[Subdivided expanders]\label{thm:subdiv}
+Let $H$ be a simple $d$-regular bipartite graph on $k+k$ vertices with second singular value $\lambda\le d/10$, let $t\ge1$
+with $td\ge20$, and $G=H^{(t)}$, so $N=k(1+dt)$. Then $G$ has no forced edge and
+\[
+  \ln\beta(G)\ \ge\ \rho(d)\,k,\qquad \rho(d)=\ln\frac de-\max\Bigl\{\tfrac{23}{24}\,u(d),\ u\bigl(\tfrac{11}{12}d+\tfrac1{24}\bigr)\Bigr\},
+\]
+with $u$ as in \cref{prop:expander}. For $d=402$, $\rho(d)>0.076$; $\rho(d)>0$ for $d\ge35$, and $\rho(d)\to\ln(12/11)$.
+\end{theorem}
+
+\begin{proof}
+No forced edge: \cref{lem:subdiv-basic}(a) and the decomposition of $H$ into $d$ disjoint perfect matchings. By van der
+Waerden, $\ln\pmat(G)=\ln\pmat(H)\ge k\ln(d/e)$. Fix a split $(R,C)$ with $|R|=|C|\in(N/3,2N/3]$ and use the notation of
+\cref{lem:cutpath}, with $\alpha=a/k$, $\beta_1=|B_1|/k$, $\mu=\lambda/d\le1/10$ and
+$\theta=\sqrt{\alpha(1-\alpha)\beta_1(1-\beta_1)}\le\frac14$.
+
+\emph{Claim: $X\ge kd/6$.} Suppose $X<kd/6$. From \cref{lem:cutpath}(b), $|R|>N/3$ and $a\le k$,
+\[
+  E_{11}>\frac{N/3-k}{t}-X=\frac{kd}3-\frac{2k}{3t}-X>kd\Bigl(\frac16-\frac2{3td}\Bigr)\ge\frac{2}{15}kd,
+\]
+and likewise $E_{22}>\frac2{15}kd$, using $N-|R|\ge N/3$. By \eqref{eq:mixing} (with $k$ in place of $N$),
+$E_{11}\le dk\alpha\beta_1+\lambda k\theta$ and $E_{22}\le dk(1-\alpha)(1-\beta_1)+\lambda k\theta$, so both $\alpha\beta_1$ and
+$(1-\alpha)(1-\beta_1)$ exceed $\frac2{15}-\mu\theta$. Their product is $\theta^2$, so $\theta>\frac2{15}-\mu\theta$, i.e.\
+$\theta>\frac{2}{15(1+\mu)}$. Again by \eqref{eq:mixing} and the AM--GM inequality,
+\begin{multline*}
+ X\ge\mathrm{Cross}\ge dk\bigl[\alpha(1-\beta_1)+\beta_1(1-\alpha)\bigr]-2\lambda k\theta\ge2dk\theta-2\lambda k\theta\\
+ =2dk\theta(1-\mu)>\frac{4(1-\mu)}{15(1+\mu)}\,kd\ \ge\ 0.218\,kd,
+\end{multline*}
+a contradiction.
+
+\emph{Counting.} By \cref{lem:cutpath}(a) and \cref{lem:subdiv-basic}(a), the perfect matchings $M$ of $G$ with $M(R)=C$
+correspond to perfect matchings of $H$ that contain a set $F_1$ of edges (the paths forced used) and avoid a set $F_0$ (forced
+unused), with $|F_1|+|F_0|=X\ge kd/6$. If $F_1$ is not a matching there are none. Let $f=|F_1|$ and let $H'$ be $H$ with the
+rows and columns of $F_1$ deleted, a $(k-f)\times(k-f)$ graph with row degrees at most $d$.
+
+If $f\ge k/24$: by Br\'egman the number is at most $\pmat(H')\le\prod_{\text{rows of }H'}(d!)^{1/d}$, whose logarithm is at most
+$(k-f)u(d)\le\frac{23}{24}k\,u(d)$ (note $u\ge0$ on $[1,\infty)$).
+
+If $f<k/24$: at most $2fd$ edges of $H$ meet the deleted rows and columns, so $H''=H'-F_0$ is obtained from $H'$ by deleting at
+least $kd/6-f-2fd\ge kd/12-k/24$ edges. Its row degrees $d_i$ sum to at most $(k-f)d-(kd/12-k/24)$; if some $d_i=0$ the number is
+$0$. Otherwise Br\'egman, $\ln(t!)/t\le u(t)$ and Jensen give the bound $\sum_iu(d_i)\le(k-f)\,u(\bar d)$ with
+\[
+\bar d\le d-\frac{kd/12-k/24}{k-f}\le\frac{11}{12}d+\frac1{24},
+\]
+so the logarithm is at most $k\,u(\frac{11}{12}d+\frac1{24})$ ($u$ increasing and non-negative). Thus every balanced rectangle
+contains at most $\exp\bigl(k\max\{\frac{23}{24}u(d),u(\frac{11}{12}d+\frac1{24})\}\bigr)$ perfect matchings, and
+$\ln\beta(G)\ge\rho(d)k$. The numerical values are checked in \texttt{t5\_constants.py}.
+\end{proof}
+
+We use the bipartite Ramanujan graphs of Lubotzky, Phillips and Sarnak \cite{LPS}: for distinct primes $p,q\equiv1\pmod4$ with
+$\bigl(\frac pq\bigr)=-1$, the Cayley graph $X^{p,q}$ is a simple $(p+1)$-regular bipartite graph on $q(q^2-1)$ vertices whose
+non-trivial eigenvalues have absolute value at most $2\sqrt p$ and whose girth is at least $4\log_pq-\log_p4$
+\cite[Theorems~3.4 and~4.1]{LPS}. We fix $p=401$, the least prime $\equiv1\pmod 4$ with $2\sqrt p\le(p+1)/10$; then $d=402$,
+$\lambda\le d/10$, and $k=q(q^2-1)/2$, $\girth\ge4\log_pq-\log_p4\ge\frac43\log_pk-1$. By quadratic reciprocity
+$\bigl(\frac{401}q\bigr)=\bigl(\frac q{401}\bigr)$, so the admissible $q$ form a union of residue classes modulo $1604$; by the
+prime number theorem for arithmetic progressions there is such a $q$ in $[z,2z]$ for all large $z$. Hence:
+\begin{equation}\label{eq:lpssizes}
+\text{for every } y\ge y_0 \text{ there is an LPS graph with $d=402$ and } y/16\le k\le y .
+\end{equation}
+
+\begin{proof}[Proof of \cref{cor:classes}(d)]
+A zero-margin edge of $Q$ with at most $\ell$ non-zero entries cannot lie in $L_G$ if every non-zero element of $L_G$ has more
+than $\ell$ non-zero entries; by \cref{lem:subdiv-basic}(b) it suffices that $\girth(G)>\ell$. Let $p=401$, $d=402$,
+$r_0=\ln(d/e)-u(\frac59d+\frac49\cdot2\sqrt p)>0.49$ (the rate of \cref{prop:expander}) and $\rho=\rho(402)>0.076$.
+
+\emph{Short edges, $\ell<\ell_0:=\frac43\log_p(n/16)-1$.} Take an LPS graph $H$ with $n/16\le k\le n$ (\cref{eq:lpssizes}) on a
+$k\times k$ block, $t=0$: its girth exceeds $\frac43\log_pk-1\ge\ell_0>\ell$, and \cref{prop:expander} with \cref{thm:faces}
+give $2\sizeplus+W\ge e^{r_0k}\ge e^{r_0n/16}$.
+
+\emph{Long edges, $\ell_0\le\ell\le n/C_0$.} Put $x=n/\ell$ and $y=x\ln x/A$ for a constant $A$ fixed below, and take an LPS graph
+$H$ with $y/16\le k\le y$. If $x\ge\max\{(16A)^2,p^6\}$ then $\log_p k\ge\log_p(x/(16A))\ge\frac12\log_px$ and
+$g:=\girth(H)\ge\frac23\log_px-1\ge\frac12\log_p x$. Let $t=\lceil\ell/(2g)\rceil\ge1$; then $\girth(H^{(t)})=(2t+1)g\ge\ell+g>\ell$
+and $td\ge20$. The block has side
+\[
+  k(1+dt)\le y\Bigl(1+d+\frac{d\ell}{2g}\Bigr)\le\frac{(1+d)\,n\ln x}{A\,\ell}+\frac{d\,n\ln p}{A}\le n,
+\]
+using $\ln x\le\ln n\le 2\ln p\cdot\ell_0\le2\ln p\cdot\ell$ for large $n$ and choosing $A=2(1+d)\ln p+2d\ln p$. Then
+\cref{thm:subdiv} and \cref{thm:faces} give $2\sizeplus+W\ge e^{\rho k}\ge\exp(\rho\,x\ln x/(16A))$. Both cases give the claim
+with $c=\min\{r_0/16,\rho/(16A)\}$, after enlarging $C_0$ so that $x\ge\max\{(16A)^2,p^6\}$ and $y\ge y_0$.
+\end{proof}
+
+\begin{remark}[Comparison with the complete subdivision]
+With $H=K_{k,k}$, $N=k+k^2t$, and the same cut-path lemma, one obtains $\beta\ge(12/11)^k/\mathrm{poly}(k)$ and hence
+only $2^{\Omega(\sqrt{n/\ell})}$: a dense $H$ wastes the block on $k^2t$ internal vertices. The constant degree of $H$ is what
+makes the block side linear in $k$. The bound cannot exceed $\pmat(H)\le e^{k\ln d}$, so for fixed $d$ the order
+$\exp(\Theta(n/\ell))$ is the limit of subdivisions of bounded-degree graphs of bounded girth, and the extra factor
+$\ln(n/\ell)$ comes from the logarithmic girth of $H$.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:necessary}]
+(a) We have $s\ge2$, because $f_{B_n+Q}$ is not linear, so some maximum gate has two inputs; hence $k\ge3$. By minimality of
+$k$ and $\binom{m}{\lfloor m/3\rfloor}\ge3^{\lfloor m/3\rfloor}$ (proof of \cref{cor:classes}(b)),
+$3^{\lfloor(k-1)/3\rfloor}\le s$, so $k<4+3\log_3s$. Let $k\le n$. If a $k\times k$ block contained no edge of $Q$ parallel to a
+non-zero zero-margin matrix supported in the block, then
+\cref{thm:faces} with the complete graph on the block would give $2\sizeplus+W\ge\binom{k}{\lfloor k/3\rfloor}>s$. So
+$U=\lin(Q-Q)\cap L$ contains a non-zero matrix supported in every $k\times k$ block. Take $B$ from \cref{lem:basis}, $|B|=u$: no
+$k\times k$ block is empty for $B$, and \cref{lem:empty} gives $k(n+u)>n^2$ and
+$n^2-u<kn+n(n-k+1)\bigl(\frac{k-1}n\bigr)^{1/k}$, the two inequalities. (Disjoint blocks alone give only
+$u\ge\lfloor n/k\rfloor^2$, which is never more than the first inequality.)
+
+For the two consequences put $\varphi(k)=\bigl(\frac{k-1}n\bigr)^{1/k}=\exp\bigl(-\frac1k\ln\frac n{k-1}\bigr)$, which is
+non-decreasing in $k$ for $2\le k\le n+1$; the second inequality gives $u>n^2(1-\varphi(k))-kn$. If $s\le n^a$, then
+$k<K:=4+3a\log_3n$ and $\varphi(k)\le\varphi(K)\to3^{-1/(3a)}$ as $n\to\infty$, while $kn=o(n^2)$. If
+$\ln s\le n^{1/3}$, then $k<4+3\log_3s\le9\ln s\le9n^{1/3}$ (recall $s\ge2$), and for $n\ge9^6$: $\ln\frac n{k-1}\ge\frac12\ln n$, so
+$x:=\frac1k\ln\frac n{k-1}\ge\frac{\ln n}{18\ln s}$ and $1-\varphi(k)=1-e^{-x}\ge\frac12\min\{1,x\}\ge\frac1{36}\min\{1,\ln n/\ln s\}$,
+while $kn\le9n^{4/3}\le\frac1{72}n^{5/3}\ln n\le\frac1{72}n^2\min\{1,\ln n/\ln s\}$ (as $n^{1/3}\ln n\ge648$). So
+$u\ge\frac1{72}n^2\min\{1,\ln n/\ln s\}$. (b) is \cref{thm:faces}.
+(c) If $Q$ had no zero-margin edge, \cref{cor:classes}(a) would give $s\ge\binom{n}{\lfloor n/3\rfloor}\ge e^{cn}$
+($c$ small). Otherwise let $\ell\ge4$ be the largest number of non-zero entries of a zero-margin edge. If $\ell\le n/C_0$,
+\cref{cor:classes}(d) gives $s\ge\exp(c\min\{n,x\ln x\})$, $x=n/\ell$; as $s<e^{cn}$ this forces $x\ln x\le c^{-1}\ln s$, i.e.\
+$x\le 2c^{-1}\ln s/\ln\ln s$ for $s$ large, so $\ell\ge\frac c2 n\ln\ln s/\ln s$. If $\ell>n/C_0$, then $\ell\ge c'n\ln\ln s/\ln s$ for every $c'\le1/C_0$, since
+$\ln\ln s\le\ln s$. Renaming $c$ as $\min\{c/2,1/C_0\}$ gives the claim.
+\end{proof}
+
+\section{Counting zero-margin edge directions}\label{sec:count}
+
+We prove \cref{thm:count} and \cref{cor:count}. A \emph{copy} of a bipartite graph $H$ with rows $U$ and columns $V$,
+$|U|=|V|=N\le n$, is the image $G=(\varphi,\psi)(H)$ of $H$ under injections $\varphi:U\to[n]$ and $\psi:V\to[n]$; it is a graph on
+the $N\times N$ block $\varphi(U)\times\psi(V)$, isomorphic to $H$, so it has a perfect matching and no forced edge if $H$ does, and
+$\beta(G)=\beta(H)$. Write $(n)_m=n(n-1)\cdots(n-m+1)$.
+
+\begin{lemma}[Random copies]\label{lem:embed}
+Let $H$ be a bipartite graph with $N\le n$ rows and $N$ columns, let $C$ be a cycle of length $\ell\ge4$ in $K_{n,n}$, and let
+$\varphi,\psi$ be independent and uniformly distributed among the
+injections. Then
+\[
+  \Pr\bigl[C\subseteq E((\varphi,\psi)(H))\bigr]=\frac{\ell\,c_\ell(H)}{\bigl((n)_{\ell/2}\bigr)^2}.
+\]
+\end{lemma}
+\begin{proof}
+There are $((n)_N)^2$ pairs $(\varphi,\psi)$. The copy contains $C$ if and only if $(\varphi,\psi)$ maps some cycle $C'$ of $H$
+onto $C$, and $C'$ is then unique. A cycle $C'$ of length $\ell$ in $H$ has $\ell/2$ rows and $\ell/2$ columns, and there are exactly
+$\ell$ graph isomorphisms $C'\to C$ mapping rows to rows ($\ell/2$ rotations and $\ell/2$ reflections); each extends to
+$\bigl((n-\ell/2)_{N-\ell/2}\bigr)^2$ pairs $(\varphi,\psi)$. So the probability is
+$c_\ell(H)\,\ell\,\bigl((n-\ell/2)_{N-\ell/2}\bigr)^2/((n)_N)^2=\ell\,c_\ell(H)/((n)_{\ell/2})^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:count}(a)]
+A graph with a perfect matching and no forced edge has a cycle (the union of two distinct perfect matchings), so the minimum
+is over a non-empty set. The support of a non-zero zero-margin matrix has minimum degree at least two, so it contains a cycle. For every line $\R e$
+counted by $\delta(Q)$ fix one cycle $C_e\subseteq\supp(e)$. Let $G$ be any copy of $H$. Since $2\sizeplus+W<\beta(H)=\beta(G)$,
+\cref{thm:faces} shows that $Q$ has an edge parallel to a non-zero element $e$ of $L_G$; then $\supp(e)\subseteq E(G)$ and hence
+$C_e\subseteq E(G)$. So every copy contains one of the at most $\delta(Q)$ cycles $C_e$ (in particular $\delta(Q)\ge1$), and for a random copy the union bound and
+\cref{lem:embed} give
+\[
+  1\le\sum_{\R e}\Pr[C_e\subseteq E(G)]=\sum_{\R e}\frac{|C_e|\,c_{|C_e|}(H)}{((n)_{|C_e|/2})^2}
+  \le\delta(Q)\cdot\max_{\ell:\ c_\ell(H)>0}\frac{\ell\,c_\ell(H)}{((n)_{\ell/2})^2}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:count}(b),(c)]
+(b) Let $d=402$, $\rho=\rho(402)>0.076$ and $y_0$ be as in \cref{thm:subdiv} and \eqref{eq:lpssizes}. Put
+$y=\max\{y_0,16(\ln s/\rho+1)\}$ and take an LPS graph $H_0$ with $d=402$ and $y/16\le k\le y$; then $\rho k>\ln s$ and
+$k\le C_1\ln s$ for a constant $C_1$ (as $s\ge2$). Let $t=\lfloor(n/(2k)-1)/d\rfloor$. If $C$ is large enough, $s\le e^{n/C}$ gives
+$n\ge4k(1+d)$, hence $t\ge n/(4kd)\ge1$, and $H=H_0^{(t)}$ has $N=k(1+dt)\le n/2$ rows. By \cref{thm:subdiv} and
+\cref{lem:subdiv-basic}(a), $H$ has a perfect matching, no forced edge and $\beta(H)\ge e^{\rho k}>s$, so (a) applies.
+The cycles of $H$ are the subdivisions of the cycles of $H_0$ (\cref{lem:subdiv-basic}(b)), so
+$c_{(2t+1)j}(H)=c_j(H_0)$ and $c_\ell(H)=0$ for all other $\ell$. A cycle of length $j$ of $H_0$ is determined by a start
+vertex and a walk of $j-1$ steps, and arises from $2j$ such choices, so $c_j(H_0)\le2k\,d^{j-1}/(2j)$; and $c_j(H_0)=0$ for
+$j<g_0:=\girth(H_0)$, where $g_0\ge\max\{4,\frac43\log_pk-1\}$ with $p=401$ (see the discussion before \eqref{eq:lpssizes}).
+For $\ell=(2t+1)j$ we have $\ell/2\le N\le n/2$, so $((n)_{\ell/2})^2\ge(n/2)^\ell$ and, for $j\ge g_0$,
+\[
+  \frac{\ell\,c_\ell(H)}{((n)_{\ell/2})^2}\le(2t+1)k\,d^{j-1}\Bigl(\frac2n\Bigr)^{(2t+1)j}
+  \le\frac n2\Bigl(d\Bigl(\frac2n\Bigr)^{2t+1}\Bigr)^{j}\le\frac n2\Bigl(\frac2n\Bigr)^{2tg_0},
+\]
+using $(2t+1)k\le N\le n/2$, $2d\le n$ (as $n\ge4k(1+d)$) and $j\ge g_0$. By (a), $\delta(Q)\ge(n/2)^{2tg_0-1}$. Since
+$t\ge n/(4kd)$, $g_0\ge4$ and $n\ge4kd$, we get $2tg_0-1\ge ng_0/(2kd)-1\ge ng_0/(4kd)$. Finally $k\ge y/16\ge\ln s/\rho+1>\ln s$ (as $\rho<1$), so with
+$a=4/(3\ln p)<1$ we have $g_0\ge\max\{4,a\ln\ln s-1\}\ge\frac a2\Lambda(s)$: if $\ln\ln s\ge2/a$, then
+$a\ln\ln s-1\ge\frac a2\ln\ln s=\frac a2\Lambda(s)$; otherwise $\Lambda(s)\le2/a$ and $4\ge\frac a2\Lambda(s)$. With
+$k\le C_1\ln s$ this gives
+\[
+  \delta(Q)\ \ge\ \Bigl(\frac n2\Bigr)^{a\,n\Lambda(s)/(8C_1d\ln s)}\ \ge\ \exp\bigl(c\,n\ln n\cdot\Lambda(s)/\ln s\bigr)
+\]
+with $c=a/(16C_1d)$, as $\ln(n/2)\ge\frac12\ln n$ for $n\ge4$.
+
+(c) We may assume $c\le\min\{1/C,1/e\}$ in (b). Let $s=2\sizeplus+W$ for an STC computing $f_{B_n+Q}$; $s\ge2$, because
+$f_{B_n+Q}$ is not linear, so some maximum gate has two inputs. If $s>e^{n/C}$ the claim holds, since $\Theta_n(D)\le n$.
+Otherwise (b) gives $D\ge\delta(Q)\ge\exp(c\,n\ln n\,\Lambda(s)/\ln s)$, i.e.\ $\ln s\ge c\,x\,\Lambda(s)\ge cx$ with
+$x=n\ln n/\ln D$. If $x\le c^{-2}$, then $\max\{1,\ln x\}\le2\ln(1/c)$ and $\ln s\ge cx\ge\frac{c}{2\ln(1/c)}\,x\max\{1,\ln x\}$.
+If $x>c^{-2}$, then $\ln s\ge cx>1/c\ge e$, so $\Lambda(s)=\ln\ln s\ge\ln(cx)\ge\frac12\ln x>\ln(1/c)\ge1$ and
+$\ln s\ge\frac c2\,x\max\{1,\ln x\}$. In both cases $\ln s\ge c'\,\Theta_n(D)$ with $c'=c/(2\ln(1/c))\le c$; the theorem holds
+with $c'$ in place of $c$ in all its parts.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:count}]
+(a) Parallel edges are counted once in $\delta(Q)$, so $Q$ has at least $\delta(Q)$ edges, and a polytope with $V$ vertices has at
+most $V^2/2$ edges. (b) A face of $Q_1+\dots+Q_r$ is a sum of faces of the $Q_i$ (for a direction $D$, $(\sum_iQ_i)^D=\sum_iQ_i^D$): for an edge, every summand face
+is a point or a parallel segment, so every edge of the sum is parallel to an edge of some $Q_i$. A zonotope with $m$ generators
+has $\delta\le m$, and a polytope with at most $v$ vertices has $\delta\le v^2/2$; apply \cref{thm:count}(c) with $D=m$ and
+$D=rv^2$. (c) $\Newt g=\sum_i\Newt g_i$ and $\Newt g_i$ has at most $v$ vertices. As in the proof of \cref{cor:multiples}, a
+monotone arithmetic circuit for $P$ gives an STC for $f_{B_n+\Newt g}$ whose $\sizeplus$ is the number of multiplication
+gates; apply (b) and \cref{lem:normal} with $n^2$ inputs.
+\end{proof}
+
+\begin{remark}[What the count does and does not see]\label{rem:countlimits}
+(i) The constants are those of \cref{thm:subdiv} with $d=402$: for $s=n^{10}$ the parameter choice in the proof of
+\cref{thm:count}(b) needs $n\ge2^{26}$, even ignoring $y_0$ (script \texttt{t9\_counting.py}). The statement is asymptotic.
+This is even more so for the factor $\Lambda(s)$: with $p=401$ the girth bound $\frac43\log_pk-1$ exceeds the trivial value $4$
+only for $k>401^{15/4}\approx5.8\cdot10^9$ (script \texttt{t11\_count\_girth.py}); a family of expanders with $\lambda\le d/10$,
+smaller degree and logarithmic girth would improve the constants, not the form of the bound.
+As an illustration of the covering condition behind (a), for $n=4$ the smallest set of cycles meeting every graph $G$ on a block
+with a perfect matching, no forced edge and $\beta(G)>s$ has $32,3,2,1$ elements for $s=2,3,4,5$ (exact covers, same script);
+these values of $s$ are below the trivial bound $2\sizeplus+W\ge n^2$, so this says nothing about actual circuits.
+
+(ii) A large $\delta$ is not expensive by itself, and the count does not distinguish circuits with small coefficients from
+circuits with large ones. Let $\Gamma_m$ be the layered directed graph with layers $\{a\},\{x_1,x'_1\},\dots,\{x_m,x'_m\},\{z\}$
+and all arcs between consecutive layers, and let $G_m$ be the bipartite graph on $n=2m+2$ rows and columns indexed by the
+vertices of $\Gamma_m$, whose cells are the arcs $(u,v)$ of $\Gamma_m$, the diagonal cells $(v,v)$ of the $2m$ internal vertices
+and the cell $(z,a)$. The perfect matchings of $G_m$ correspond to the $2^m$ paths from $a$ to $z$ (the arcs of the path, the
+cell $(z,a)$ and the diagonal cells of the vertices off the path), so $\PM(G_m)$ is a face of $B_n$ with zero-margin edge
+directions, and the dynamic program over the layers is an STC for $f_{\PM(G_m)}$ with $O(m)$ gates, no scalar gate and
+$0/1$ coefficient vectors. Two matchings whose paths are complementary (they differ in every layer) span an edge of
+$\PM(G_m)$: the direction that is $1$ on the cells of the two matchings and $0$ elsewhere is maximized by these two only. These
+$2^{m-1}$ edges are pairwise non-parallel, so $\delta(\PM(G_m))\ge2^{m-1}=2^{n/2-2}$. Hence a bound on $\delta$ does not by
+itself give a lower bound for $(\max,+,-)$ circuits with $\mathrm{poly}(n)$-Lipschitz gates (\cref{q:lip}); what
+\cref{thm:count} shows is that every working subtrahend has exponentially many zero-margin edge directions.
+The proof uses a cycle contained in the support of each direction. The direction itself need not be supported
+on that cycle.
+\end{remark}
+
+\section{Subtraction}\label{sec:subtraction}
+
+\begin{lemma}[Splitting, after Hertrich and Loho {\cite[Proposition~4.2]{HL}}]\label{lem:split}
+Let $\Psi$ be a circuit with input gates $w_i$, gates $\max$, $+$, $-$ of fan-in two and scalar gates $z\mapsto\lambda z$,
+$\lambda\in\R\setminus\{0\}$, with $s$ gates in total. Then $\Psi=g-h$ for STCs $g,h$ over the same inputs, and the STC for
+$g$ has $2\sizeplus+W\le8s$. If $\Psi=f_P$ then $g=f_R$, $h=f_Q$ with $P+Q=R$, $Q,R\subset\R^I_{\ge0}$.
+\end{lemma}
+\begin{proof}
+Replace every gate $v$ by a pair $(g_v,h_v)$ with $v=g_v-h_v$: inputs $(w_i,0)$; $a+b\mapsto(g_a+g_b,h_a+h_b)$;
+$a-b\mapsto(g_a+h_b,h_a+g_b)$; $\max(a,b)\mapsto(\max(g_a+h_b,g_b+h_a),h_a+h_b)$; $\lambda a\mapsto(\lambda g_a,\lambda h_a)$
+for $\lambda>0$ and $(|\lambda|h_a,|\lambda|g_a)$ for $\lambda<0$. A maximum gate costs three additions and two maximum wires,
+every other gate at most two additions. Support functions of polytopes in $\R^I_{\ge0}$ are exactly the functions computed by
+STCs, and $f_P+f_Q=f_{P+Q}$.
+\end{proof}
+
+So for a circuit $\Psi$ of size $s$ computing $f_{B_n}$ the polytope $Q_\Psi$ with $f_{Q_\Psi}=h$ is a subtrahend whose
+STC for $B_n+Q_\Psi$ has $2\sizeplus+W\le8s$, and \cref{cor:classes}, \cref{thm:necessary} and \cref{thm:count} apply to
+$Q_\Psi$ with $s$ replaced by $8s$. Note that $Q_\Psi$ is itself computed by an STC of size $O(s)$, and that it need not be the
+polytope $Q$ of a virtual extended formulation obtained by other means (as in \cite[Theorem~1.2]{KKT}): our conditions concern
+subtrahends $Q$ for which $B_n+Q$ has a small STC. The same holds, with the constants of \cite[Theorem~4.1]{HL}, for maxout and ReLU networks.
+
+\begin{proof}[Proof of \cref{prop:onesub}]
+In topological order every gate computes $F_v-c_v\,b$ with an STC $F_v$ and $c_v\ge0$: gates below or beside the subtraction
+gate have $c_v=0$; the subtraction gate has $(F,c)=(a,1)$; addition adds, a scalar $\lambda>0$ multiplies both; at a maximum gate
+with inputs $F_j-c_jb$ put $c=\max_jc_j$ and $\max_j(F_j-c_jb)=\max_j\bigl(F_j+(c-c_j)b\bigr)-cb$, at the cost of one scalar
+and one addition gate per wire with $c_j<c$. The circuit $b$ itself contains no subtraction. Conversely $f_R-f_Q$ has one
+subtraction gate. For spanning trees, the polynomial $(\max,+,-)$ circuits obtained by tropicalizing the subtraction-free
+circuits of Fomin, Grigoriev and Koshevoy \cite{FGK} can be rewritten with one subtraction gate by \cref{lem:split}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:multiples}]
+Replace $+$ by $\max$, $\times$ by $+$, positive constants by $0$ and delete zero constants. Since all coefficients are
+non-negative there is no cancellation, and the resulting $(\max,+)$ circuit computes $f_{\Newt P}=f_{B_n+\Newt g}$, with
+$\sizeplus$ equal to the number of multiplications and $W$ to the number of wires into addition gates of the original circuit.
+A Lorentzian polynomial has M-convex support \cite{BH}, whose convex hull is a generalized permutahedron; a product of
+linear forms with non-negative coefficients has as Newton polytope a sum of simplices; the Newton polytope of the last example
+is a translate of $Z_4$. Apply \cref{cor:classes} and \cref{lem:normal}.
+\end{proof}
+
+\begin{remark}[Positive rational functions]
+Replace the gates $\max,+,-$ of a constant-free circuit by addition, multiplication and division, respectively.
+On positive inputs the new circuit computes a ratio $F=P/P'$ of polynomials with nonnegative coefficients.
+By \cite[Proposition~4]{HKL}, its tropicalization is $f_{\Newt P}-f_{\Newt P'}$.
+Thus if the original circuit computes $f_{B_n}$, then $\Newt P=B_n+\Newt P'$ and our bounds constrain
+the denominator through its Newton polytope.
+
+With arbitrary positive real scalar gates, the corresponding operations on positive inputs are real powers.
+The tropical identity still follows by taking the limit of $t^{-1}\log F(e^{tw})$ as $t\to\infty$,
+with exponentials taken coordinatewise. At each addition gate the discrepancy from the maximum of the two
+scaled logarithms is at most $(\log 2)/t$, and a power multiplies the scaled logarithm by its exponent.
+This argument does not require $F$ to be rational. For instance, raising $1+x$ to the power $1/2$
+gives a nonrational function. In this setting \cref{lem:split} supplies the polytopes directly.
+\end{remark}
+
+\begin{remark}[Spanning trees and the limits of the method]\label{rem:trees}
+The hypotheses of \cref{thm:faces} use only the margin structure of $B_n$: $\mathrm{aff}\,B_n$ has codimension $2n-1$ and the
+edges $e_a-e_b$ of generalized permutahedra leave it. For the spanning tree polytope $P_{\mathrm{ST}}(n)$, whose affine hull has
+codimension one and contains every $e_a-e_b$, the analogous hypotheses are empty, consistently with the polynomial
+$(\max,+,-)$ circuits of \cite{FGK} and with the generalized-permutahedral subtrahends of \cref{cor:dich}(a). We do not treat translation robustness of the spanning-tree lower bound of \cite{A} here.
+\end{remark}
+
+\begin{remark}[Connection to machine learning]\label{rem:ml}
+A ReLU network with real weights computes a continuous piecewise linear function, and Zhang, Naitzat and Lim
+\cite{ZNL} showed that feedforward ReLU networks are exactly the tropical rational maps, i.e.\ differences of two
+$(\max,+)$ polynomials. Hertrich and Loho made this decomposition size-preserving: a rank-$k$ maxout network of size $s$
+(ReLU networks are the case $k=2$) computes $g-h$ with $g,h$ computed by monotone rank-$k$ maxout networks of size $s$
+\cite[Proposition~4.2]{HL}. For the assignment value $f_{B_n}$, which is positively homogeneous, the networks may be
+taken bias-free \cite[Lemma~3.1]{HS}, so $g=f_R$ and $h=f_Q$ are support functions with $R=B_n+Q$, and
+\cite[Lemma~3.3]{HS} turns the two monotone networks into STCs whose size is polynomial in $s$ and $n$. Hence
+\cref{thm:necessary,thm:count} and \cref{cor:count} apply verbatim to every exact ReLU or maxout network for $f_{B_n}$ on
+$\R^{n\times n}$, with $s$ replaced by that polynomial: if the network has polynomial size, its ``convex part'' $h$ is the
+support function of a polytope $Q$ whose zero-margin directions span $\Omega(n^2)$ dimensions and which has
+$e^{\Omega(n\ln\ln n)}$ zero-margin edge directions. Our results do not decide whether polynomial-size exact ReLU networks for $f_{B_n}$ exist (see
+\cref{sec:related} for the preprints that claim them); they constrain the shape of the convex part of any such network. \end{remark}
+
+
+\part*{Part III. Where the two measures meet, and a dichotomy}
+
+\section{Generalized-permutahedral subtrahends}\label{sec:gp}
+
+\subsection{Statement}
+For a permutation $\sigma$ of a finite set $I$ with $|I|=N$, the \emph{braid cone} is
+$K_\sigma=\{w\in\R^I: w_{\sigma(1)}\ge w_{\sigma(2)}\ge\dots\ge w_{\sigma(N)}\}$. The braid cones are full-dimensional,
+cover $\R^I$ and form the braid fan. A polytope $P\subset\R^I$ is a \emph{generalized permutahedron} if its normal fan is
+coarsened by the braid fan, i.e.\ if its support function $f_P$ is linear on every braid cone; equivalently, every edge of
+$P$ is parallel to some $e_a-e_b$ \cite[Section~3]{PRW}, \cite{Postnikov}. Matroid base polytopes, hypersimplices and
+Minkowski sums of simplices are examples; so is the spanning tree polytope.
+
+A \emph{lattice circuit} over $(w_i)_{i\in I}$ has input gates $w_i$ and binary gates $\max$ and $\min$; the functions it
+computes are the \emph{lattice polynomials}. Every circuit below is a DAG and is measured by its number of gates.
+
+\begin{lemma}[Lattice gates are coordinates on braid cones]\label{lem:latcoord}
+For every gate $g$ of a lattice circuit and every permutation $\sigma$ there is $e=e(g,\sigma)\in I$ with $g(w)=w_e$ for all
+$w\in K_\sigma$.
+\end{lemma}
+\begin{proof}
+Induction on the gates. If $g=\max(a,b)$ and, on $K_\sigma$, $a=w_e$ and $b=w_{e'}$, then $w_e-w_{e'}$ has a constant sign on
+$K_\sigma$ (it is $\ge0$ there if $e$ precedes $e'$ in $\sigma$, $\le0$ otherwise), so $g$ is $w_e$ or $w_{e'}$ on all of
+$K_\sigma$. The same holds for $\min$.
+\end{proof}
+
+\begin{theorem}[Generalized-permutahedral splitting]\label{thm:gp}
+Let $C$ be a lattice circuit with $s$ gates over $\R^I$ and let $g_1,\dots,g_r$ be gates of $C$. Then there are polytopes
+$Q,R\subset\R^I_{\ge0}$ with integer vertices such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sum_{k=1}^rg_k=f_R-f_Q$ on $\R^I$;
+\item $f_R$ and $f_Q$ are computed by $(\max,+)$ circuits with the constant $0$, without scalar gates, with at most $s$
+binary $\max$ gates and at most $3s+2r$ addition gates in total;
+\item $Q$ and $R$ are generalized permutahedra.
+\end{enumerate}
+If moreover $\sum_kg_k=f_P$ for a polytope $P$, then $P+Q=R$.
+\end{theorem}
+
+\begin{proof}
+We use the conversion of \cref{lem:split}, written for $\min$ as well. Give every gate $v$ a pair $(A_v,B_v)$ of
+$(\max,+)$ gates with $v=A_v-B_v$: an input $w_i$ gets $(w_i,0)$; if $v=\max(a,b)$,
+\[
+A_v=\max(A_a+B_b,\,A_b+B_a),\qquad B_v=B_a+B_b,
+\]
+which is correct because $\max(A_a-B_a,A_b-B_b)=\max(A_a+B_b,A_b+B_a)-B_a-B_b$; if $v=\min(a,b)$,
+\[
+A_v=A_a+A_b,\qquad B_v=\max(A_a+B_b,\,A_b+B_a),
+\]
+which is correct because $\min(x,y)=x+y-\max(x,y)$ gives $\min(a,b)=A_a+A_b-\max(A_a+B_b,A_b+B_a)$. Each non-input
+gate costs three additions and one binary $\max$, and summing $r$ pairs costs $2(r-1)$ additions. Put
+$A=\sum_kA_{g_k}$, $B=\sum_kB_{g_k}$; this proves (i) and (ii) with $f_R=A$, $f_Q=B$.
+
+A $(\max,+)$ circuit with the constant $0$ and no scalar gates computes $w\mapsto\max_{x\in V}\langle x,w\rangle$ for a finite
+set $V\subset\Z^I_{\ge0}$ (expand the circuit formally), which is the support function of the lattice polytope $\conv V$.
+So $A=f_R$ and $B=f_Q$ for lattice polytopes $R,Q\subset\R^I_{\ge0}$.
+
+For (iii) we show by induction that every $A_v$ and every $B_v$ is linear on every braid cone $K_\sigma$. Inputs and the
+constant $0$ are linear, and sums of linear functions are linear. At a gate $v=\max(a,b)$ or $v=\min(a,b)$ the new
+$\max$ compares $A_a+B_b$ and $A_b+B_a$, both linear on $K_\sigma$ by induction, and
+\[
+(A_a+B_b)-(A_b+B_a)=a-b=w_e-w_{e'}\qquad\text{on }K_\sigma
+\]
+by \cref{lem:latcoord}. This difference has a constant sign on $K_\sigma$, so the $\max$ equals one of its two arguments on
+all of $K_\sigma$ and is linear there. Hence $f_R$ and $f_Q$ are linear on every braid cone, i.e.\ $R$ and $Q$ are
+generalized permutahedra. Finally, $f_P+f_Q=f_R$ means $f_{P+Q}=f_R$, and a polytope is determined by its support function.
+\end{proof}
+
+\begin{remark}
+Without the restriction to lattice gates the conclusion fails: $\max(w_1+w_2,\,w_3+w_4)$ is the support function of a segment
+in direction $e_1+e_2-e_3-e_4$, which is not a generalized permutahedron. What the proof uses is that every comparison made
+by the circuit compares two single weights.
+\end{remark}
+
+\subsection{The dichotomy}
+
+\begin{corollary}[Spanning trees versus assignment]\label{cor:dich}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $T_n(w)$ be the maximum weight of a spanning tree of $K_n$, $w\in\R^{E(K_n)}$. There are generalized permutahedra
+$Q_n,R_n\subset\R^{E(K_n)}_{\ge0}$ with integer vertices and $P_{\mathrm{ST}}(n)+Q_n=R_n$, whose support functions are
+computed by $(\max,+)$ circuits without scalars with $O(n^3\log n)$ gates in total.
+\item For every generalized permutahedron $Q\subset\R^{n\times n}$, every STC computing $f_{B_n+Q}$ on $\R^{n\times n}$ has
+$2\sizeplus+W\ge\binom{n}{\lfloor n/3\rfloor}$, and $\sizeplus\ge\frac12\binom{n}{\lfloor n/3\rfloor}^{1/2}-n^2-1$.
+\item $f_n$ is not linear on every braid cone, i.e.\ $B_n$ is not a generalized permutahedron, for any $n\ge2$; in
+particular $f_n$ is not a sum of lattice polynomials.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) By \cref{thm:trees}, $T_n=\sum_{k=2}^n\max_{j<k}b(v_k,v_j)$, where the bottleneck values $b(u,v)$ are computed by
+$\lceil\log_2(n-1)\rceil$ rounds of $b'(u,v)=\max\bigl(b(u,v),\max_{z\ne u,v}\min(b(u,z),b(z,v))\bigr)$, starting from
+$b(u,v)=w_{uv}$. This is a lattice circuit with $O(n^3\log n)$ binary gates, and its $n-1$ outputs $\max_{j<k}b(v_k,v_j)$ are
+gates of it. Apply \cref{thm:gp} with $P=P_{\mathrm{ST}}(n)$, whose support function is $T_n$.
+(b) Generalized permutahedra have no zero-margin edge: a non-zero zero-margin matrix has at least four non-zero entries,
+while $e_a-e_b$ has two. Apply \cref{cor:classes}(a) and \cref{lem:normal}.
+(c) By \cref{lem:latcoord} a sum of lattice polynomials is linear on every braid cone, so it is additive on each cone:
+$F(x+y)=F(x)+F(y)$ for $x,y\in K_\sigma$. Let $K_\sigma$ order the cells as
+$w_{11}\ge w_{12}\ge w_{21}\ge w_{22}\ge(\text{all other cells})$. For $c\ge10$, a point of $K_\sigma$ whose four first cells
+lie in $[0,7]$ and whose other cells all equal $-c$ satisfies $f_n(w)=\max(w_{11}+w_{22},w_{12}+w_{21})-c(n-2)$: a permutation
+that does not map $\{1,2\}$ onto $\{1,2\}$ uses at least $n-1$ other cells and loses. Take $y$ with first cells $(3,3,3,0)$ and
+$z$ with $(3,1,0,0)$, other cells $-10$; both lie in $K_\sigma$, and so does $y+z$, with first cells $(6,4,3,0)$ and other
+cells $-20$. Then $f_n(y)=6-10(n-2)$, $f_n(z)=3-10(n-2)$ and $f_n(y+z)=7-20(n-2)\ne f_n(y)+f_n(z)$.
+\end{proof}
+
+The proof of (c) shows more: on a braid cone, $f_n$ compares the sums $w_{11}+w_{22}$ and $w_{12}+w_{21}$, which a lattice
+polynomial never does. \Cref{cor:dich} thus separates two kinds of subtraction. For spanning trees, subtracting a
+generalized permutahedron, i.e.\ correcting comparisons between single weights, reduces the size from $e^{\Omega(n)}$
+\cite{A} to $O(n^3\log n)$. For matchings, such subtrahends are useless (b), and by \cref{thm:necessary,thm:count} every
+working subtrahend has $\Omega(n^2)$ independent zero-margin directions, zero-margin edges with
+$\Omega(n\log\log n/\log n)$ non-zero entries and $e^{\Omega(n\ln\ln n)}$ zero-margin edge directions.
+
+\begin{remark}[Tests]
+The script \texttt{code/gpsplit} (Rust, exact integer arithmetic) builds the pairs $(A_v,B_v)$ of the proof for $300$ random
+lattice circuits with $40$ gates and for the bottleneck circuit of spanning trees, $n=3,\dots,8$; it checks
+$\sum_kg_k=A-B$ on random integer inputs, $T_n=A-B$ against Kruskal's algorithm on $2000$ inputs per $n$, and additivity of
+$A$ and $B$ on random pairs of points of random braid cones; a negative control ($\max(w_1+w_2,w_3+w_4)$) is detected as
+non-additive. For $n=8$ the pair has $3099$ additions and $1029$ binary maxima. These are tests, not proofs.
+\end{remark}
+
+\section{The bridge between degree and subtrahend}\label{sec:bridge}
+
+\begin{proposition}\label{prop:bridge}
+Let $C$ be a $(\max,+,-)$ circuit with $s$ gates, $W$ wires, formal degree $\Delta$ and negation depth $d$ that computes
+$f_n$ on $\R^{n\times n}$, and let $f_n=A-B$ be the decomposition of \cref{thm:diff}. Put $Q=\Newt B$ and $R=\Newt A$.
+Then $B_n+Q=R$, and:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every vertex of $Q$ is an integer vector of $\ell_1$-norm at most $\Delta((s+1)\Delta)^d$;
+\item $f_R=A$ is computed by a $(\max,+)$ circuit, hence an STC, with $S=O(Ws\log\Delta)$ gates and wires (\cref{thm:diff}),
+so $Q$ satisfies the conclusions of \cref{thm:necessary,thm:count} with $s$ replaced by $2S$;
+\item if $W$ is polynomial in $n$, then $\Delta\ge3n-n^{1-o(1)}$ (\cref{thm:main}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$A$ and $B$ are $(\max,+)$ circuits with the constant $0$ and without scalars, so $A=f_{\Newt A}$ and $B=f_{\Newt B}$, and
+$f_{B_n}+f_Q=f_R$ gives $B_n+Q=R$. The STC for $A$ has $2\sizeplus+W\le2S$. (a), (b) are \cref{thm:diff}; (c) is
+\cref{thm:main}.
+\end{proof}
+
+We looked for a consequence of (a)--(c) together that is stronger than each of them, and found none: the conditions of
+Part~II concern the directions of the edges of $Q$ and are insensitive to the size of its vertices (\cref{rem:countlimits}(ii)),
+while (a) bounds only the size of the vertices. A lower bound that uses both, for instance that a subtrahend with
+polynomially bounded vertices cannot have the shape required by \cref{thm:count}, would prove \cref{conj:main} for bounded
+negation depth; we state this as \cref{q:bridge}.
+\section{Related work}\label{sec:related}
+
+\emph{STCs and the Birkhoff polytope.} Hertrich and Stargalla introduced STCs and proved $\sizeplus\ge\binom{n}{\lfloor
+n/3\rfloor}$ for $f_{B_n}$ and an exponential bound for directed spanning trees \cite{HS}; the companion paper \cite{A} proves an
+exponential bound for undirected spanning trees. Their rectangles $X+Y\subseteq B_n$ with constant margins on $X$
+\cite[Lemmas~4.1, 4.2]{HS} are the starting point of \cref{sec:rect}. They do not consider translations or Minkowski summands.
+
+\emph{Subtraction and virtual extended formulations.} Hertrich and Loho \cite{HL} defined the virtual extension complexity
+$\mathrm{vxc}(P)=\min\{\mathrm{xc}(Q)+\mathrm{xc}(R):P+Q=R\}$ and showed $\mathrm{vxc}(P)\le4\,\mathrm{nnc}(P)$
+\cite[Theorem~4.1]{HL}, via the splitting of a network into a difference of monotone networks \cite[Proposition~4.2]{HL}. Black, Hertrich, Kober and Loho \cite{BHKL}
+(October~2026) showed that vxc can be exponentially smaller than xc, gave matroid base polytopes of exponential vxc, and
+listed polynomial networks for the support function of the (perfect) matching polytope as open, even for $B_n$.
+Negation-limited circuits \cite{Kardes} are another way to measure how much non-monotonicity a computation needs;
+the formal degree of Part~I is a third one.
+
+\emph{The December 2026 preprints.} Kolman, Kore\v{c}ek and Tiwary \cite{KKT} (arXiv, December~13) state that polynomial-time
+optimization over an integral polytope with integer objectives yields polynomial $(\max,+,-)$ circuits for its support function
+on all real objectives, and polynomial vxc also for rational polytopes; their Corollary~1.3 gives polynomial circuits for the
+tropical permanent and for matchings in general graphs, answering Jukna's question. Barez \cite{Barez} (Hexagon,
+November~30) compiles a Boolean optimizer that returns a maximizing point into an exact ReLU network with integer weights of
+polynomial bit length. Black, Hertrich, Kober, Loho and Stargalla \cite{BHKLS} (Hexagon, December~4) prove, for positively
+homogeneous CPWL families with integer coefficients of polynomial bit length, the equivalence of evaluation in
+$\mathsf{FP/poly}$, polynomial ReLU networks, polynomial $(\max,+,-)$ circuits and polynomial vxc. According to \cite[Section~1.3]{KKT},
+all three resolve successively finer comparisons with short integer directions and handle rounding continuously. By their own
+provenance statements, most of the mathematics of \cite{KKT} was produced by AI systems and then rewritten by the authors, and
+\cite{Barez,BHKLS} are largely AI-written (the Hexagon identifiers are not arXiv identifiers). We have not checked their
+proofs. Our results do not depend on them: if they are correct, the
+subtrahends they produce satisfy \cref{thm:necessary}; if they are not, \cref{thm:faces} and its corollaries are still lower
+bounds for the restricted question. In either case the unrestricted lower-bound question for $f_{B_n}$ is closed or, by
+\cite{BHKLS}, equivalent to Boolean circuit lower bounds for families that are $\mathsf{NP}$-hard; our results concern only
+the shape of subtrahends and have no bearing on $\mathsf P$ versus $\mathsf{NP}$.
+
+\emph{Reciprocal inputs.} Jukna, Seiwert and Sergeev \cite{JSS} show that reciprocal inputs (in the tropical setting, negated
+inputs) speed up monotone arithmetic and tropical $(\min,+)$ or $(\max,+)$ circuits at most quadratically. For integer,
+scalar-free circuits this covers the point case $Q=\{q\}$ of our question with a quadratic loss; \cref{thm:transl}(a) has no loss
+in the exponent and allows scalar gates.
+
+\emph{Shadows of Newton polytopes.} Hrube\v{s} and Yehudayoff \cite{HY} define the shadow complexity $\sigma(P)$ as the
+largest number of vertices of a linear projection of $P$ to the plane, show $\sigma(\Newt f)\le\sigma(\Newt g)$ whenever $f$
+divides $g$ \cite[Lemma~2.6]{HY}, bound monotone formulas for every multiple of $f$ by $\sigma(\Newt f)$ \cite[Theorem~6.1]{HY},
+and prove $2^{\Omega(\log^2n)}\le\sigma(B_n)\le2^{O(n)}$ \cite[Proposition~3.11]{HY}, leaving open whether $\sigma(B_n)$ is
+exponential. They also observe that a monotone circuit with division of size $s$ for $f$ yields $fh=g$ with division-free
+monotone circuits of size $O(s)$ for $g,h$, and ask for explicit $f$ all of whose non-zero multiples are hard for monotone
+circuits \cite[Section~6]{HY}. \Cref{cor:multiples} is a partial answer for $f=\mathrm{per}$ and multipliers $h$ in the
+listed classes, for circuits rather than formulas.
+
+\begin{remark}[Shadows give a weak bound for all subtrahends]\label{rem:shadow}
+Let $\Phi$ be an STC formula computing $f_{B_n+Q}$ with $L$ leaves (inputs and constants), $Q$ any polytope. For a linear map
+$\pi:\R^{n\times n}\to\R^2$, the polygon $\pi(\conv A_g)$ has at most as many vertices as there are leaves below $g$ (a
+union at a maximum gate and a Minkowski sum at an addition gate at most add the vertex counts of planar polygons, scalar gates
+keep them), and $\pi(B_n+Q)=\pi(B_n)+\pi(Q)$ has at least as many vertices as $\pi(B_n)$ (every edge direction of a summand is
+one of the sum). Hence $L\ge\sigma(B_n)\ge2^{\Omega(\log^2n)}$ by \cite[Proposition~3.11]{HY}. This holds for every $Q$, but
+only for formulas and only quasi-polynomially; our bounds are exponential and hold for circuits, for restricted $Q$.
+\end{remark}
+
+\emph{Monotone arithmetic circuits.} \Cref{cor:multiples} extends the classical exponential lower bound for monotone
+circuits computing the permanent (Jerrum and Snir, see \cite{HS}) to all polynomials whose Newton polytope is $B_n+\Newt g$
+for the listed $g$; it cannot extend to all $g$ if the tropical constructions \cite{Barez,BHKLS,KKT} are correct, since those
+yield cheap positive polynomials $P$ with $\Newt P=B_n+\Newt g$ for some $g$ (though not $P=\mathrm{per}\cdot g$).
+
+\emph{Expanders and permanents.} We use the van der Waerden bound \cite{Egorychev,Falikman}, Br\'egman's bound \cite{Bregman},
+the expander mixing lemma in its bipartite form, and the LPS graphs \cite{LPS}; Marcus, Spielman and Srivastava
+\cite{MSS} give bipartite Ramanujan (multi)graphs of every size, which would remove the number-theoretic step
+\eqref{eq:lpssizes} if one controls multiple edges.
+
+
+\section{Open problems}\label{sec:open}
+
+\subsection*{Degree}
+
+\begin{enumerate}[label=\arabic*.]
+\item \Cref{conj:main}. Even the following is open: is there an exact polynomial-size $(\max,+,-)$ circuit for $f_n$ of
+\emph{any} polynomial formal degree? Is $\Delta\ge(3+\delta)n$ forced?
+\item\label{q:alpha} \emph{The Boolean graded constant.} Let $\alpha^*$ be the infimum of $\alpha$ such that graded
+polynomial-size circuits of degree $\alpha n$ compute $\nu$ on $\{0,1\}^{n\times n}$. We know $3\le\alpha^*\le65$: the upper bound is \cref{thm:boolbarrier}, and the lower bound holds for all graded circuits
+(\cref{cor:graded01}), not only for sums of $\{0,1\}$-valued gates as in \cref{prop:rigid}. Any lower bound $\alpha^*>3$
+would improve \cref{thm:main}; an upper bound $\alpha^*=3$ would show that \cref{thm:main}(i) is the best bound obtainable
+from Boolean inputs.
+\item \emph{Grids.} Does the graded relaxation on $\{0,\dots,m\}^{n\times n}$ have circuits of degree $O(n\operatorname{poly}(m))$?
+If so for all $m=n^{O(1)}$, a proof of \cref{conj:main} must use inputs of superpolynomial precision.
+\item \emph{Lipschitz model.} Is a circuit of polynomial size whose gates are all $n$-Lipschitz and which equals $\nu$ on
+$\{0,1\}^{n\times n}$ necessarily of superpolynomial size?
+\item \emph{Deep negations.} By \cref{prop:diffopt}, reducing to bounded negation depth costs exponential degree in general;
+is there a reduction that uses the fact that the circuit computes $f_n$?
+\end{enumerate}
+
+\subsection*{Subtrahends}
+\begin{question}\label{q:sqrt}
+Does every STC computing $f_{B_n}+\langle q,\cdot\rangle$ have $\sizeplus\ge2^{\Omega(n)}$ with the exponent of
+\cite{HS}, i.e.\ can the square root in \cref{thm:transl}(b) be removed for circuits with maximum gates of unbounded fan-in?
+The obstacle is the interpolation step: below one maximum gate there may be many scaled copies of the same base gate.
+\end{question}
+
+\begin{question}
+Close the gap between $\Omega(n\log\log n/\log n)$ and $2n$ for the length of the zero-margin edges of a polynomial-size
+subtrahend. Faces of $B_n$ cannot do it alone: a face $\PM(G)$ with $\girth(G)>\ell$ and $\beta(G)\ge e^{ck}$ needs about $k\ell$
+rows. Is there a working subtrahend all of whose zero-margin edges have $O(n)$ non-zero entries? What do the subtrahends of
+\cite{Barez,BHKLS,KKT} look like? If the claimed polynomial-size constructions are correct,
+\cref{thm:necessary} and \cref{thm:count} imply that the subtrahends $Q_\Psi$ of their circuits
+(\cref{sec:subtraction}) have zero-margin dimension $\Omega(n^2)$, zero-margin edges with $\Omega(n\log\log n/\log n)$
+non-zero entries, and $e^{\Omega(n\ln\ln n)}$ zero-margin edge directions and vertices; we have not computed them. Must the
+zero-margin dimension of a polynomial-size subtrahend be $(1-o(1))n^2$? \Cref{thm:necessary}(a) gives the fraction
+$1-3^{-1/(3a)}$ for $s=n^a$.
+\end{question}
+
+\begin{question}\label{q:count}
+Does every subtrahend $Q$ for which $f_{B_n+Q}$ has an STC of polynomial size satisfy $\delta(Q)\ge e^{\Omega(n\ln n)}$, as $B_n$
+does? The union bound of \cref{thm:count} only uses one cycle in the support of each edge direction and one isomorphism type of
+faces. As we run it, it gives $(n/2)^{\Omega(g)}$, where $g$ is the girth of the face, and our faces with $\beta>s$ on at most
+$n$ rows have girth $O(n\ln\ln s/\ln s)$ (compare the previous question); so $e^{\Omega(n\ln\ln n)}$ is what this argument gives
+for polynomial $s$, and a better bound needs either faces of larger girth or a count that uses more than one cycle per direction.
+\end{question}
+
+\begin{question}\label{q:lip}
+Scalar-free $(\max,+,-)$ circuits whose gates are $\mathrm{poly}(n)$-Lipschitz: as far as we can tell from their
+overviews, the constructions of \cite{Barez,BHKLS,KKT} encode integers of polynomial bit length at exponentially large scales,
+so some gates have exponentially large slopes. Is $f_{B_n}$ hard in this model? By \cref{rem:countlimits}(ii), counting edge
+directions does not by itself decide this; one needs an argument that is sensitive to the size of the coefficient vectors.
+\end{question}
+
+\begin{question}\label{q:bridge}
+Does a polynomial bound on the $\ell_1$-norm of the vertices of a subtrahend (\cref{prop:bridge}(a)) restrict its zero-margin
+edge directions enough to contradict \cref{thm:count}? A positive answer would prove \cref{conj:main} for circuits of bounded
+negation depth.
+\end{question}
+
+\begin{question}
+\Cref{thm:gp} shows that comparisons of single weights produce generalized-permutahedral subtrahends. Which subtrahends do
+circuits produce whose comparisons involve sums of at most $k$ weights? For $k=2$ the zonotope $Z_4$ of \cref{cor:classes}(c)
+is a natural candidate, and it is not working either.
+\end{question}
+
+\appendix
+
+%======================================================================
+\section{Proof of the gap theorem}\label{app:gap}
+%======================================================================
+
+Let $q=\varepsilon/4$, and integers $r\ge1$, $l\ge2$ with $r+1\le n$; put $L=l(r+1)^r$ and $m=r!\,(2r)!\,(L-1)^{2r}$.
+
+\emph{Test inputs.} Positive tests: the $n!$ perfect matchings, uniformly; a fixed matching with $j$ edges lies in a fraction
+$(n-j)!/n!$ of them. Negative tests: for $S\subseteq U$, $T\subseteq V$ the graph $N(S,T)=(U\times V)\setminus(S\times T)$,
+which has $\nu\le2n-|S|-|T|$ (its edges are covered by $(U\setminus S)\cup(V\setminus T)$). Let $\mu$ put every vertex into
+$S$ or $T$ independently with probability $1-q$. By Hoeffding, $\mu(|S|+|T|<2n-\varepsilon n)\le\exp(-\varepsilon^2n/4)$.
+A \emph{term} is a matching $E$ with $|E|\le r$; it accepts $G$ if $E\subseteq G$, and $\mu(E\text{ accepts }N(S,T))\ge q^r$.
+An \emph{approximator} is an OR of at most $m$ terms.
+
+\begin{lemma}[Plucking]\label{lem:pluck}
+Every family of more than $m$ distinct terms contains $E_1,\dots,E_l$ and a term $Z\subseteq E_i$ for all $i$ with
+$\mu(Z\text{ accepted and no }E_i\text{ accepted})\le(1-q^r)^l$.
+\end{lemma}
+\begin{proof}
+A vertex set carries at most $r!$ perfect matchings, so the terms have more than $(2r)!(L-1)^{2r}$ distinct vertex sets of
+size $\le2r$, and the Erdős--Rado sunflower lemma gives $L$ of them, $X_1,\dots,X_L$, with common core $W$. Let $Z_i$ be the
+edges of $E_i$ inside $W$; there are at most $(r+1)^r$ possibilities, so $l$ indices share $Z_i=Z$. For $i\le l$ every edge
+of $D_i=E_i\setminus Z$ has an endpoint $x_d$ in the petal $X_i\setminus W$. The events $A_i$ = ``no $x_d$ lies in $S\cup T$''
+are independent, have probability $\ge q^r$, and $Z$ accepted together with $A_i$ implies $E_i$ accepted.
+\end{proof}
+
+\emph{Approximation.} Inputs are single-edge terms. At an OR gate, join and pluck until at most $m$ terms remain: the
+approximator can only grow, and the new false acceptances have measure $\le m e^{-lq^r}$. At an AND gate take pairwise
+unions, delete those that are not matchings (no perfect matching contains them) or have more than $r$ edges (each lies in a
+fraction $\le(n-r-1)!/n!$ of perfect matchings), and pluck. As usual, an error at the output is an error introduced at some
+gate. If the final approximator is empty, all $n!$ perfect matchings are errors: $t\,m^2(n-r-1)!/n!\ge1$. Otherwise it accepts
+a $\mu$-measure $\ge q^r$ of negative tests: $t\,m^2e^{-lq^r}\ge q^r-e^{-\varepsilon^2n/4}$.
+
+\emph{Parameters.} With $B=\log\log n+\log(1/q)$, $r=\lfloor\log n/(64B)\rfloor$, $l=\lceil4(r+1)\log n\cdot q^{-r}\rceil$, and
+$\varepsilon\ge n^{-1/65}$, one checks $m^2\le n^{r/4}$, and both alternatives give $t\ge n^{r/2}\ge\exp(\log^2n/(256B))$.
+\qed
+
+\begin{remark}
+The bound is asymptotic: for $\varepsilon=1/2$ the explicit form exceeds $n^4$ only for $n\approx2^{400}$.
+\end{remark}
+
+%======================================================================
+\section{Computer checks}\label{app:checks}
+%======================================================================
+
+The scripts in \texttt{code/} test the statements on small cases (\texttt{code/tests-degree} for Part~I, \texttt{code/tests-summands} for Part~II); they are tests, not proofs.
+\begin{itemize}
+\item \Cref{prop:ES}: exhaustively for $n\le4$ ($65\,536$ graphs), all perfect matchings for $n=5,6$, random graphs for $n=9$.
+\item \Cref{lem:pluck} and the approximation step: $208$ configurations with exact measures ($n=5,6$), $120$ random circuits with
+$4800$ gates ($n=4$), and an independent re-implementation run on all graphs with $n=4$.
+\item \Cref{thm:diff}: $4000$ random circuits, $80\,000$ integer evaluations, no discrepancy and no violation of the bounds.
+\item \Cref{prop:diffopt}: $k\le8$ in exact rationals; minimal degrees along the line by integer programming ($k\le3$).
+\item \Cref{thm:boolbarrier}: $n=2$ ($137$ gates, $\Delta=130$) and $n=3$ ($6133$ gates, $\Delta=195$), exact on all graphs.
+\item \Cref{prop:rigid}: $n=2,\dots,6$.
+\item \Cref{thm:gp} and \cref{cor:dich}(a): see the remark at the end of \cref{sec:gp} (\texttt{code/gpsplit}, Rust).
+\item Part~II: the scripts \texttt{t1}--\texttt{t9} test the walk of \cref{thm:face-rect} (including an
+independent re-implementation), \cref{lem:normal}, the formula shift of \cref{thm:transl}(c), \cref{lem:subdiv-basic,lem:cutpath},
+the constants of \cref{thm:subdiv}, face selection on $n=6,7$, \cref{prop:onesub} and \cref{lem:embed}.
+\end{itemize}
+
+\section{Lean formalization}\label{sec:lean}
+The Lean~4 project in \texttt{lean/} (Lean and Mathlib v4.37.0) accompanies the paper, with one library for each part; it uses no \texttt{sorry}, and \texttt{\#print axioms}
+reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked when the
+Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too; results cited from
+other works are never axioms (when needed they are explicit hypotheses, as Rao's theorem in \cref{thm:rao}).
+
+\emph{Part I} (library \texttt{BoundedCoefficients}). Circuits are terms with binary $\max$, binary $+$ and negation; sharing is
+accounted for by counting distinct sub-terms, which changes the number of wires by at most a factor $2$, absorbed in $c_0$.
+\emph{Checked:} \cref{thm:main} (both parts and the final assertion, with $c=1/256$ and $c_0=32$),
+\cref{lem:grad,lem:sandwich,lem:local,prop:graded,lem:gsandwich,prop:red01,prop:redR,thm:gap,lem:pluck,thm:maxmin},
+\cref{thm:rao} under Rao's theorem as a hypothesis, and the new \cref{cor:graded01} (file \texttt{L\_GradedBool.lean}, theorem
+\texttt{cor\_graded01}; the hypothesis ``output bidegree $(\one;\one)$'' is replaced by the weaker $\tau_{\out}=n$).
+\emph{Partly checked:} \cref{prop:rigid} (the translation identities, not the bound $\Delta\ge n+4\lfloor n/2\rfloor$).
+For \cref{thm:main} and \cref{cor:graded01} we compared the Lean statements with the text line by line; for the other
+items we compared the statements and their documentation strings. In \cref{prop:graded} the $\mathbb Q$-independent point is replaced by
+$a_i=M^i$, $b_j=M^{n+j}$ with $M=2\Delta+1$.
+
+\emph{Part II} (library \texttt{MinkowskiSummands}). \emph{Checked:} \cref{thm:face-rect,thm:faces,lem:select,lem:prune,lem:empty,lem:basis,lem:split};
+\cref{thm:transl}(a); \cref{cor:classes}(a),(b); \cref{thm:necessary}(b). \emph{Partly checked:} \cref{thm:necessary}(a) (the
+bounds on $k$ and $u$, not the asymptotic forms); \cref{cor:count} (the inequalities on $\delta$).
+
+The other statements, in particular those of \cref{sec:gp,sec:bridge,sec:negdepth} and
+\cref{thm:subdiv,thm:count}, are proved in the text only.
+
+\section*{Acknowledgements and provenance}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full
+responsibility for its content. This paper merges two earlier manuscripts, ``Which subtrahends can compute the assignment
+problem?'' \cite{E} and ``How much degree does subtraction need?'' \cite{L}; a section of the first on satisfiability is not included.
+
+\begin{thebibliography}{99}
+\bibitem{A} S.~Mohamed, Spanning trees are exponentially hard for tropical circuits with scalar gates, Zenodo preprint, 2026, \url{https://doi.org/10.5281/zenodo.25435817}.
+
+\bibitem{E} S.~Mohamed, Which subtrahends can compute the assignment problem? Lower bounds for $(\max,+,-)$ circuits through Minkowski summands, Zenodo preprint, 2026, \url{https://doi.org/10.5281/zenodo.25459468}. Superseded by the present paper.
+
+\bibitem{L} S.~Mohamed, How much degree does subtraction need? Thresholds $2n$ and $3n$ for $(\max,+,-)$ circuits computing the assignment problem, Zenodo preprint, 2026, \url{https://doi.org/10.5281/zenodo.25435963}. Superseded by the present paper.
+
+\bibitem{A3} S.~Mohamed, \emph{Approximating spanning trees and matchings with tropical circuits}, Zenodo preprint, 2026, \url{https://doi.org/10.5281/zenodo.25446041}.
+
+\bibitem{Barez} S.~Barez, Exact polynomial-size ReLU networks for maximum-weight matching, Hexagon preprint
+hexagon:2611.01434v1, November 30, 2026, \url{https://hexagonmath.org/2611.01434v1}.
+\bibitem{BHKL} A.~E.~Black, C.~Hertrich, S.~Kober, G.~Loho, Two linear programs are better than one, arXiv:2610.15909, 2026.
+\bibitem{BHKLS} A.~Black, C.~Hertrich, S.~Kober, G.~Loho, M.~Stargalla, Two linear programs suffice for polynomial-time
+optimization, Hexagon preprint hexagon:2612.00451v1, December 4, 2026, \url{https://hexagonmath.org/2612.00451v1}.
+\bibitem{BH} P.~Br\"and\'en, J.~Huh, Lorentzian polynomials, Ann.\ of Math.\ 192 (2020), 821--891; arXiv:1902.03719.
+\bibitem{Bregman} L.~M.~Br\'egman, Some properties of nonnegative matrices and their permanents, Soviet Math.\ Dokl.\ 14 (1973),
+945--949.
+\bibitem{Egorychev} G.~P.~Egorychev, The solution of van der Waerden's problem for permanents, Adv.\ Math.\ 42 (1981), 299--305.
+\bibitem{Falikman} D.~I.~Falikman, Proof of the van der Waerden conjecture regarding the permanent of a doubly stochastic
+matrix, Math.\ Notes 29 (1981), 475--479.
+\bibitem{FGK} S.~Fomin, D.~Grigoriev, G.~Koshevoy, Subtraction-free complexity, cluster transformations, and spanning trees,
+Found.\ Comput.\ Math.\ 16 (2016), 1--31.
+\bibitem{HKL} C.~Hertrich, S.~Kober, G.~Loho, Arithmetic circuits and neural networks for regular matroids, arXiv:2511.02406,
+2025.
+\bibitem{HL} C.~Hertrich, G.~Loho, Neural networks and (virtual) extended formulations, arXiv:2411.03006v4.
+\bibitem{HS} C.~Hertrich, M.~Stargalla, Tropical circuits with scalar multiplication gates, arXiv:2607.11540v2, 2026; to
+appear in Proc.\ SODA 2027.
+\bibitem{HY} P.~Hrube\v{s}, A.~Yehudayoff, Shadows of Newton polytopes, Proc.\ CCC 2021, LIPIcs 200, 9:1--9:23; Israel J.\
+Math.\ 256 (2023), 311--343; ECCC TR20-189.
+\bibitem{Jukna} S.~Jukna, Tropical circuit complexity: limits of pure dynamic programming, SpringerBriefs in Mathematics,
+Springer, 2023.
+\bibitem{J} S.~Mohamed, Monotone real circuits for unique $3$-SAT: bounds in the number of variables, manuscript in
+preparation, 2026.
+\bibitem{Kardes} G.~Karde\c s, Nearly optimal negation bounds for monotone Boolean functions, arXiv:2612.00464 (2026).
+\bibitem{JSS} S.~Jukna, H.~Seiwert, I.~Sergeev, Reciprocal inputs in arithmetic and tropical circuits, ECCC TR20-178, 2020.
+\bibitem{KKT} P.~Kolman, M.~Kore\v{c}ek, H.~R.~Tiwary, Virtual extended formulations from efficient optimization,
+arXiv:2612.21167v1, December 13, 2026.
+\bibitem{LPS} A.~Lubotzky, R.~Phillips, P.~Sarnak, Ramanujan graphs, Combinatorica 8 (1988), 261--277.
+\bibitem{MSS} A.~W.~Marcus, D.~A.~Spielman, N.~Srivastava, Interlacing families IV: bipartite Ramanujan graphs of all sizes,
+arXiv:1505.08010 (FOCS 2015; SIAM J.\ Comput.\ 2018).
+\bibitem{ZNL} L.~Zhang, G.~Naitzat, L.-H.~Lim, Tropical geometry of deep neural networks, Proc.\ 35th ICML (2018), PMLR 80,
+5824--5832; arXiv:1805.07091.
+
+\bibitem{CGRSS} B.~Cavalar, M.~Göös, A.~Riazanov, A.~Sofronova, D.~Sokolov, Monotone circuit complexity of matching,
+arXiv:2507.16105; Proc.\ STOC 2026.
+\bibitem{JS20} S.~Jukna, H.~Seiwert, Sorting can exponentially speed up pure dynamic programming, Inform.\ Process.\ Lett.\ 2020;
+arXiv:2012.12838.
+\bibitem{MPCB} G.~Montúfar, R.~Pascanu, K.~Cho, Y.~Bengio, On the number of linear regions of deep neural networks,
+NeurIPS 2014; arXiv:1402.1869.
+\bibitem{MVV} K.~Mulmuley, U.~Vazirani, V.~Vazirani, Matching is as easy as matrix inversion, Combinatorica 7 (1987), 105--113.
+\bibitem{Rao} A.~Rao, Monotone circuit lower bounds from spread matchings, ECCC TR26-129, 2026.
+\bibitem{Tel} M.~Telgarsky, Benefits of depth in neural networks, COLT 2016; arXiv:1602.04485.
+\bibitem{VSBR} L.~G.~Valiant, S.~Skyum, S.~Berkowitz, C.~Rackoff, Fast parallel computation of polynomials using few
+processors, SIAM J.\ Comput.\ 12 (1983), 641--644.
+\bibitem{BGH} M.-C.~Brandenburg, M.~Grillo, C.~Hertrich, Decomposition polyhedra of piecewise linear functions, arXiv:2410.04907v2, 2026.
+\bibitem{Postnikov} A.~Postnikov, Permutohedra, associahedra, and beyond, Int.\ Math.\ Res.\ Not.\ IMRN 2009, no.~6, 1026--1106.
+\bibitem{PRW} A.~Postnikov, V.~Reiner, L.~Williams, Faces of generalized permutohedra, Doc.\ Math.\ 13 (2008), 207--273; arXiv:math/0609184.
+\end{thebibliography}
+\end{document}

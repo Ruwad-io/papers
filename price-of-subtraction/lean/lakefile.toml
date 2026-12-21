@@ -1,0 +1,25 @@
+name = "priceofsubtraction"
+version = "1.0.0"
+keywords = ["math"]
+defaultTargets = ["BoundedCoefficients", "MinkowskiSummands"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+# Part I of the paper (degree thresholds)
+[[lean_lib]]
+name = "BoundedCoefficients"
+globs = ["BoundedCoefficients.+"]
+
+# Part II of the paper (Minkowski subtrahends)
+[[lean_lib]]
+name = "MinkowskiSummands"
+globs = ["MinkowskiSummands.+"]

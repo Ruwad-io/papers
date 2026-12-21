@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees"
+authors:
+  - family-names: Mohamed
+    given-names: Sameh
+    affiliation: "Ruwad, Paris, France"
+    email: abonur@ruwad.io
+    orcid: "https://orcid.org/0009-0005-2774-8718"
+doi: "10.5281/zenodo.25506431"
+date-released: "2026-12-21"
+license: Apache-2.0
+repository-code: "https://github.com/Ruwad-io/paper-price-of-subtraction"
+type: software
+preferred-citation:
+  type: article
+  title: "The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees"
+  authors:
+    - family-names: Mohamed
+      given-names: Sameh
+      orcid: "https://orcid.org/0009-0005-2774-8718"
+  year: 2026
+  notes: "arXiv: to be added"
+  doi: "10.5281/zenodo.25506431"

@@ -1,0 +1,20 @@
+c_j(H0) <= k d^(j-1)/j on random regular bipartite graphs: ok
+inequality chain of Thm count(b): 17505 parameter tuples, violations: 0
+g0 >= (a/2) Lambda(s), a = 4/(3 ln 401) = 0.2224: worst ratio 1.600 (>= 1 needed)
+the bound (4/3)log_401(k)-1 exceeds 4 only when k > 401^(15/4) = 5.778e+09; i.e. ln s of that order
+step of Thm count(c): 21000 cases, violations: 0
+exponent of delta(Q) >= exp(c n ln n Lambda(s)/ln s), relative to the old exponent (factor Lambda(s)):
+  n=1e3, s=n^2: Lambda = max(1, ln ln s) = 2.63
+  n=1e3, s=n^10: Lambda = max(1, ln ln s) = 4.24
+  n=1e6, s=n^2: Lambda = max(1, ln ln s) = 3.32
+  n=1e6, s=n^10: Lambda = max(1, ln ln s) = 4.93
+  n=1e9, s=n^2: Lambda = max(1, ln ln s) = 3.72
+  n=1e9, s=n^10: Lambda = max(1, ln ln s) = 5.33
+  n=1e30, s=n^2: Lambda = max(1, ln ln s) = 4.93
+  n=1e30, s=n^10: Lambda = max(1, ln ln s) = 6.54
+  n=1e100, s=n^2: Lambda = max(1, ln ln s) = 6.13
+  n=1e100, s=n^10: Lambda = max(1, ln ln s) = 7.74
+  D=n^(ln n), n=1e2: x max(1,ln x)/n = 0.668
+  D=n^(ln n), n=1e4: x max(1,ln x)/n = 0.759
+  D=n^(ln n), n=1e8: x max(1,ln x)/n = 0.842
+rho(402) = 0.07617

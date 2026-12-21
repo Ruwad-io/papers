@@ -1,0 +1,254 @@
+### Output of the Part II test scripts (Python 3.12.7).
+
+===== python3 t1_walk_wire.py
+PASS 0 end {'n': 3, 'size_plus': 18, 'W': 9, 'budget_2s_plus_W': 45, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 0 row {'n': 3, 'size_plus': 30, 'W': 9, 'budget_2s_plus_W': 69, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 0 inside {'n': 3, 'size_plus': 27, 'W': 9, 'budget_2s_plus_W': 63, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 0 noise {'n': 3, 'size_plus': 27, 'W': 10, 'budget_2s_plus_W': 64, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 0 brute {'n': 3, 'size_plus': 66, 'W': 6, 'budget_2s_plus_W': 138, 'indices': 6, 'worst': 1, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 0, 'C': 12}}
+PASS 1 end {'n': 3, 'size_plus': 13, 'W': 9, 'budget_2s_plus_W': 35, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 1 row {'n': 3, 'size_plus': 17, 'W': 9, 'budget_2s_plus_W': 43, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 1 inside {'n': 3, 'size_plus': 22, 'W': 9, 'budget_2s_plus_W': 53, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 1 noise {'n': 3, 'size_plus': 22, 'W': 11, 'budget_2s_plus_W': 55, 'indices': 4, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 1 brute {'n': 3, 'size_plus': 36, 'W': 6, 'budget_2s_plus_W': 78, 'indices': 6, 'worst': 1, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 0, 'C': 12}}
+PASS 2 end {'n': 3, 'size_plus': 17, 'W': 9, 'budget_2s_plus_W': 43, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 2 row {'n': 3, 'size_plus': 27, 'W': 9, 'budget_2s_plus_W': 63, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 2 inside {'n': 3, 'size_plus': 26, 'W': 9, 'budget_2s_plus_W': 61, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 2 noise {'n': 3, 'size_plus': 17, 'W': 11, 'budget_2s_plus_W': 45, 'indices': 3, 'worst': 2, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 12, 'C': 0}}
+PASS 2 brute {'n': 3, 'size_plus': 60, 'W': 6, 'budget_2s_plus_W': 126, 'indices': 6, 'worst': 1, 'per_index_bound': 2, 'cases': {'A': 0, 'B': 0, 'C': 12}}
+PASS 0 end {'n': 4, 'size_plus': 44, 'W': 28, 'budget_2s_plus_W': 116, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 0 row {'n': 4, 'size_plus': 88, 'W': 28, 'budget_2s_plus_W': 204, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 0 inside {'n': 4, 'size_plus': 72, 'W': 28, 'budget_2s_plus_W': 172, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 0 noise {'n': 4, 'size_plus': 72, 'W': 35, 'budget_2s_plus_W': 179, 'indices': 15, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 0 brute {'n': 4, 'size_plus': 456, 'W': 24, 'budget_2s_plus_W': 936, 'indices': 24, 'worst': 1, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 0, 'C': 48}}
+PASS 1 end {'n': 4, 'size_plus': 36, 'W': 28, 'budget_2s_plus_W': 100, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 1 row {'n': 4, 'size_plus': 58, 'W': 28, 'budget_2s_plus_W': 144, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 1 inside {'n': 4, 'size_plus': 64, 'W': 28, 'budget_2s_plus_W': 156, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 1 noise {'n': 4, 'size_plus': 64, 'W': 32, 'budget_2s_plus_W': 160, 'indices': 13, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 1 brute {'n': 4, 'size_plus': 264, 'W': 24, 'budget_2s_plus_W': 552, 'indices': 24, 'worst': 1, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 0, 'C': 48}}
+PASS 2 end {'n': 4, 'size_plus': 39, 'W': 28, 'budget_2s_plus_W': 106, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 2 row {'n': 4, 'size_plus': 67, 'W': 28, 'budget_2s_plus_W': 162, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 2 inside {'n': 4, 'size_plus': 67, 'W': 28, 'budget_2s_plus_W': 162, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 2 noise {'n': 4, 'size_plus': 67, 'W': 30, 'budget_2s_plus_W': 164, 'indices': 12, 'worst': 2, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 48, 'C': 0}}
+PASS 2 brute {'n': 4, 'size_plus': 336, 'W': 24, 'budget_2s_plus_W': 696, 'indices': 24, 'worst': 1, 'per_index_bound': 4, 'cases': {'A': 0, 'B': 0, 'C': 48}}
+PASS 0 end {'n': 5, 'size_plus': 100, 'W': 75, 'budget_2s_plus_W': 275, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 0 row {'n': 5, 'size_plus': 230, 'W': 75, 'budget_2s_plus_W': 535, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 0 inside {'n': 5, 'size_plus': 175, 'W': 75, 'budget_2s_plus_W': 425, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 0 noise {'n': 5, 'size_plus': 175, 'W': 82, 'budget_2s_plus_W': 432, 'indices': 21, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 1 end {'n': 5, 'size_plus': 93, 'W': 75, 'budget_2s_plus_W': 261, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 1 row {'n': 5, 'size_plus': 185, 'W': 75, 'budget_2s_plus_W': 445, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 1 inside {'n': 5, 'size_plus': 168, 'W': 75, 'budget_2s_plus_W': 411, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 1 noise {'n': 5, 'size_plus': 185, 'W': 81, 'budget_2s_plus_W': 451, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 2 end {'n': 5, 'size_plus': 88, 'W': 75, 'budget_2s_plus_W': 251, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 2 row {'n': 5, 'size_plus': 148, 'W': 75, 'budget_2s_plus_W': 371, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 2 inside {'n': 5, 'size_plus': 163, 'W': 75, 'budget_2s_plus_W': 401, 'indices': 20, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 2 noise {'n': 5, 'size_plus': 163, 'W': 80, 'budget_2s_plus_W': 406, 'indices': 23, 'worst': 6, 'per_index_bound': 12, 'cases': {'A': 0, 'B': 240, 'C': 0}}
+PASS 0 semi (n=6, case C with 2 matchings per wire) {'n': 6, 'size_plus': 10110, 'W': 390, 'budget_2s_plus_W': 20610, 'indices': 360, 'worst': 2, 'per_index_bound': 48, 'cases': {'A': 0, 'B': 0, 'C': 720}}
+PASS 1 semi (n=6, case C with 2 matchings per wire) {'n': 6, 'size_plus': 9390, 'W': 390, 'budget_2s_plus_W': 19170, 'indices': 360, 'worst': 2, 'per_index_bound': 48, 'cases': {'A': 0, 'B': 0, 'C': 720}}
+ALL PASS (44 circuits)
+----- exit code 0
+
+===== python3 t2_normalization.py
+300 random STCs: function preserved, size_+ not increased, W bound holds; max W2/bound = 0.8
+PASS arithmetic 2s+2(2s+1)(s+D+1) <= 4(s+D+1)^2 for s < 3000
+ALL PASS
+----- exit code 0
+
+===== python3 t3_formula_shift.py
+PASS n=3 trial=0: size_+=28, max wires=9 unchanged; shifted formula = f_B_n
+PASS n=3 trial=1: size_+=36, max wires=9 unchanged; shifted formula = f_B_n
+PASS n=3 trial=2: size_+=24, max wires=9 unchanged; shifted formula = f_B_n
+PASS n=3 trial=3: size_+=22, max wires=9 unchanged; shifted formula = f_B_n
+PASS n=3 trial=4: size_+=41, max wires=9 unchanged; shifted formula = f_B_n
+PASS n=3 trial=5: size_+=23, max wires=9 unchanged; shifted formula = f_B_n
+PASS n=4 trial=0: size_+=131, max wires=40 unchanged; shifted formula = f_B_n
+PASS n=4 trial=1: size_+=246, max wires=40 unchanged; shifted formula = f_B_n
+PASS n=4 trial=2: size_+=183, max wires=40 unchanged; shifted formula = f_B_n
+PASS n=4 trial=3: size_+=192, max wires=40 unchanged; shifted formula = f_B_n
+PASS n=4 trial=4: size_+=240, max wires=40 unchanged; shifted formula = f_B_n
+PASS n=4 trial=5: size_+=176, max wires=40 unchanged; shifted formula = f_B_n
+PASS n=5 trial=0: size_+=811, max wires=205 unchanged; shifted formula = f_B_n
+PASS n=5 trial=1: size_+=877, max wires=205 unchanged; shifted formula = f_B_n
+PASS n=5 trial=2: size_+=554, max wires=205 unchanged; shifted formula = f_B_n
+PASS n=5 trial=3: size_+=1169, max wires=205 unchanged; shifted formula = f_B_n
+PASS n=5 trial=4: size_+=1139, max wires=205 unchanged; shifted formula = f_B_n
+PASS n=5 trial=5: size_+=689, max wires=205 unchanged; shifted formula = f_B_n
+ALL PASS (18 formulas)
+----- exit code 0
+
+===== python3 t4_subdivision.py
+PASS (a) K33, t=1: N=12, pm(G)=pm(H)=6, two states, no forced/unused edge, girth 12=(2t+1)*4
+PASS (a) K33, t=2: N=21, pm(G)=pm(H)=6, two states, no forced/unused edge, girth 20=(2t+1)*4
+PASS (a) K44-PM, t=1: N=16, pm(G)=pm(H)=9, two states, no forced/unused edge, girth 12=(2t+1)*4
+PASS (a) K44-PM, t=2: N=28, pm(G)=pm(H)=9, two states, no forced/unused edge, girth 20=(2t+1)*4
+PASS (a) 3reg k=5, t=1: N=20, pm(G)=pm(H)=13, two states, no forced/unused edge, girth 12=(2t+1)*4
+PASS (a) 3reg k=5, t=2: N=35, pm(G)=pm(H)=13, two states, no forced/unused edge, girth 20=(2t+1)*4
+PASS (b) H random 3-regular on 5+5 (lambda=1.618), t=1: 150 splits, cut-path lemma and all inequalities hold
+PASS (b) H random 3-regular on 6+6 (lambda=2.000), t=2: 150 splits, cut-path lemma and all inequalities hold
+PASS (b) H random 4-regular on 7+7 (lambda=2.247), t=1: 100 splits, cut-path lemma and all inequalities hold
+PASS (c) K33, t=1: N=12, pm=6, max matchings in one balanced rectangle=2, beta=6/2=3.000
+PASS (c) K33, t=2: N=21, pm=6, max matchings in one balanced rectangle=2, beta=6/2=3.000
+PASS (c) K44-PM, t=1: N=16, pm=9, max matchings in one balanced rectangle=4, beta=9/4=2.250
+ALL PASS (12 checks)
+----- exit code 0
+
+===== python3 t5_constants.py
+PASS (1) ln(t!)/t <= u(t) for t <= 1e5 (max difference 0.00e+00; equality at t = 1)
+PASS (1) u'(t) = 1/t - (1 + ln t)/(2t^2) > 0 and u''(t) = (1/2 + ln t - t)/t^3 < 0 on a grid of [1, 7.4e5]
+PASS (2) 2(1-mu)(2/15)/(1+mu) = 0.2182 > 1/6 at mu = 1/10 (decreasing in mu)
+PASS (3) rho(402) = 0.07617 > 0; least d with rho(d) > 0 is 35; rho -> ln(12/11) = 0.08701
+PASS (4) least prime p = 1 mod 4 with 2 sqrt(p) <= (p+1)/10: p = 401 (d = 402, 2 sqrt(p) = 40.050)
+      projective plane q=9: d=10, lambda=sqrt(q): rate 0.0874
+      projective plane q=16: d=17, lambda=sqrt(q): rate 0.2185
+      projective plane q=64: d=65, lambda=sqrt(q): rate 0.4223
+      projective plane q=256: d=257, lambda=sqrt(q): rate 0.5158
+      LPS p=13: d=14, lambda<=2sqrt(p): rate 0.0426
+      LPS p=401: d=402, lambda<=2sqrt(p): rate 0.4956
+PASS (5) the expander rate is positive for the projective plane of order 9 and for LPS with p = 401
+ALL PASS (6 checks)
+----- exit code 0
+
+===== python3 t6_face.py
+PASS n=6, block side 4: 20 random (G, Z, D, Q): B_n^D = Z + PM(G), Q^D a vertex, L_G orthogonal to D
+PASS n=7, block side 5: 10 random (G, Z, D, Q): B_n^D = Z + PM(G), Q^D a vertex, L_G orthogonal to D
+ALL PASS (30 instances)
+----- exit code 0
+
+===== python3 t7_subtraction.py
+PASS (1) 200 random circuits with one subtraction gate: Psi = F - c*b, F subtraction-free, size_+(F) <= size_+ + W
+PASS (2) 200 random (max,+,-,scalar) circuits: f = g - h with STCs, 2 size_+(g) + W(g) <= 8 s
+ALL PASS
+----- exit code 0
+
+===== python3 t8_independent_walk.py
+PASS n=3 brute     size+=65 W=16 wires used=8 cases={'A': 0, 'B': 7, 'C': 11}
+PASS n=3 plain     size+=24 W=9 wires used=3 cases={'A': 0, 'B': 25, 'C': 11}
+PASS n=3 brute     size+=59 W=16 wires used=9 cases={'A': 0, 'B': 35, 'C': 19}
+PASS n=3 brute     size+=93 W=16 wires used=8 cases={'A': 0, 'B': 43, 'C': 29}
+PASS n=3 redundant size+=51 W=20 wires used=6 cases={'A': 0, 'B': 61, 'C': 29}
+PASS n=3 redundant size+=63 W=20 wires used=6 cases={'A': 0, 'B': 79, 'C': 29}
+PASS n=3 brute     size+=59 W=16 wires used=9 cases={'A': 0, 'B': 85, 'C': 41}
+PASS n=3 redundant size+=57 W=20 wires used=6 cases={'A': 0, 'B': 103, 'C': 41}
+PASS n=3 plain     size+=25 W=9 wires used=3 cases={'A': 0, 'B': 121, 'C': 41}
+PASS n=3 plain     size+=25 W=9 wires used=3 cases={'A': 0, 'B': 139, 'C': 41}
+PASS n=3 plain     size+=23 W=9 wires used=3 cases={'A': 0, 'B': 157, 'C': 41}
+PASS n=3 plain     size+=35 W=9 wires used=3 cases={'A': 0, 'B': 175, 'C': 41}
+PASS n=4 brute     size+=383 W=53 wires used=33 cases={'A': 0, 'B': 209, 'C': 79}
+PASS n=4 redundant size+=120 W=58 wires used=21 cases={'A': 0, 'B': 281, 'C': 79}
+PASS n=4 redundant size+=143 W=58 wires used=21 cases={'A': 0, 'B': 353, 'C': 79}
+PASS n=4 redundant size+=125 W=58 wires used=22 cases={'A': 0, 'B': 425, 'C': 79}
+PASS n=4 plain     size+=59 W=28 wires used=12 cases={'A': 0, 'B': 497, 'C': 79}
+PASS n=4 brute     size+=381 W=53 wires used=27 cases={'A': 0, 'B': 540, 'C': 108}
+ALL PASS (18 circuits)
+----- exit code 0
+
+===== python3 t9_counting.py
+ok   Lemma 6.1  K33              n=3 l= 4 c_l(H)=  9  enumeration=1  formula=1
+ok   Lemma 6.1  K33              n=3 l= 6 c_l(H)=  6  enumeration=1  formula=1
+ok   Lemma 6.1  C6               n=3 l= 6 c_l(H)=  1  enumeration=1/6  formula=1/6
+ok   Lemma 6.1  K33              n=4 l= 4 c_l(H)=  9  enumeration=1/4  formula=1/4
+ok   Lemma 6.1  K33              n=4 l= 6 c_l(H)=  6  enumeration=1/16  formula=1/16
+ok   Lemma 6.1  C6               n=4 l= 6 c_l(H)=  1  enumeration=1/96  formula=1/96
+ok   Lemma 6.1  K33              n=5 l= 4 c_l(H)=  9  enumeration=9/100  formula=9/100
+ok   Lemma 6.1  K33              n=5 l= 6 c_l(H)=  6  enumeration=1/100  formula=1/100
+ok   Lemma 6.1  C6               n=5 l= 6 c_l(H)=  1  enumeration=1/600  formula=1/600
+ok   Lemma 6.1  K22^(1) = C12    n=6 l=12 c_l(H)=  1  enumeration=1/43200  formula=1/43200
+ok   cycles of K22^(1) (N=6): {12: 1}
+ok   cycles of K22^(2) (N=10): {20: 1}
+ok   cycles of K33^(1) (N=12): {12: 9, 18: 6}
+ok   cycles of K33^(2) (N=21): {20: 9, 30: 6}
+ok   n=4: 204 cycles of K44, 7347 graphs G
+ok   n=4, s=2: |F_s|=2241, minimal=112, exact minimum number of directions = 32
+ok   n=4, s=2: best union bound of Thm 1.6(a) over the graphs of F_s = 32.00 <= exact 32
+ok   n=4, s=3: |F_s|=89, minimal=72, exact minimum number of directions = 3
+ok   n=4, s=3: best union bound of Thm 1.6(a) over the graphs of F_s = 1.89 <= exact 3
+ok   n=4, s=4: |F_s|=17, minimal=16, exact minimum number of directions = 2
+ok   n=4, s=4: best union bound of Thm 1.6(a) over the graphs of F_s = 1.33 <= exact 2
+ok   n=4, s=5: |F_s|=1, minimal=1, exact minimum number of directions = 1
+ok   n=4, s=5: best union bound of Thm 1.6(a) over the graphs of F_s = 1.00 <= exact 1
+     s = n^2: the proof of Theorem 1.6(b) applies from n = 2^24
+     s = n^10: the proof of Theorem 1.6(b) applies from n = 2^26
+     s = n^50: the proof of Theorem 1.6(b) applies from n = 2^29
+ok   inequality chain of the proof of Theorem 1.6(b) on the grid n = 2^26..2^59, s = n^1, n^2, n^10, n^50
+ok   path polytope m=2: 2 pairwise non-parallel edges between complementary paths
+ok   path polytope m=3: 4 pairwise non-parallel edges between complementary paths
+ok   path polytope m=5: 16 pairwise non-parallel edges between complementary paths
+ok   path polytope m=8: 128 pairwise non-parallel edges between complementary paths
+ALL PASS
+----- exit code 0
+
+===== python3 t10_empty_blocks.py
+n=2: all 16 sets B checked for (a) and (b)
+n=3: all 512 sets B checked for (a) and (b)
+n=4: all 65536 sets B checked for (a) and (b)
+n=5: 60000 random + circulant sets checked
+n=6: 20000 random + circulant sets checked
+n=7: 5000 random + circulant sets checked
+least u found with no empty kxk block, vs the two lower bounds  n^2/k-n  and  n^2-kst_rhs:
+  n=2 k=1: min u=4  (a): >2.00  (b): >2.00  exhaustive=True
+  n=2 k=2: min u=1  (a): >0.00  (b): >-1.41  exhaustive=True
+  n=3 k=1: min u=9  (a): >6.00  (b): >6.00  exhaustive=True
+  n=3 k=2: min u=3  (a): >1.50  (b): >-0.46  exhaustive=True
+  n=3 k=3: min u=1  (a): >0.00  (b): >-2.62  exhaustive=True
+  n=4 k=1: min u=16  (a): >12.00  (b): >12.00  exhaustive=True
+  n=4 k=2: min u=7  (a): >4.00  (b): >2.00  exhaustive=True
+  n=4 k=3: min u=3  (a): >1.33  (b): >-2.35  exhaustive=True
+  n=4 k=4: min u=1  (a): >0.00  (b): >-3.72  exhaustive=True
+  n=5 k=2: min u=13  (a): >7.50  (b): >6.06  exhaustive=False
+  n=5 k=3: min u=5  (a): >3.33  (b): >-1.05  exhaustive=False
+  n=6 k=2: min u=22  (a): >12.00  (b): >11.75  exhaustive=False
+  n=6 k=3: min u=11  (a): >6.00  (b): >1.36  exhaustive=False
+  n=7 k=2: min u=33  (a): >17.50  (b): >19.13  exhaustive=False
+  n=7 k=3: min u=20  (a): >9.33  (b): >4.95  exhaustive=False
+tangent and product inequalities: ok
+coordinate-basis lemma: 2925 (U, empty block) pairs checked, U ∩ R^block = 0 in all
+C(m,floor(m/3)) >= 3^floor(m/3), and 3 <= k < 4+3 log_3 s: ok
+floor(n^2/(n+u)) >= n-u: ok
+least integer > n^2/k-n  >=  floor(n/k)^2 for 3<=k<=n<300: ok
+polynomial s = n^a:  exact bound / n^2   vs  limit 1-3^(-1/(3a))  [and old floor(n/k)^2/n^2]
+  a=1 n=1e3: k=14  new=0.2622  simple(n^2/k-n)/n^2=0.0704  limit=0.3066  old=5.04e-03
+  a=1 n=1e4: k=18  new=0.2977  simple(n^2/k-n)/n^2=0.0555  limit=0.3066  old=3.08e-03
+  a=1 n=1e6: k=25  new=0.3465  simple(n^2/k-n)/n^2=0.0400  limit=0.3066  old=1.60e-03
+  a=1 n=1e9: k=36  new=0.3793  simple(n^2/k-n)/n^2=0.0278  limit=0.3066  old=7.72e-04
+  a=1 n=1e12: k=48  new=0.3907  simple(n^2/k-n)/n^2=0.0208  limit=0.3066  old=4.34e-04
+  a=2 n=1e3: k=25  new=0.1343  simple(n^2/k-n)/n^2=0.0390  limit=0.1673  old=1.60e-03
+  a=2 n=1e4: k=33  new=0.1592  simple(n^2/k-n)/n^2=0.0302  limit=0.1673  old=9.18e-04
+  a=2 n=1e6: k=48  new=0.1875  simple(n^2/k-n)/n^2=0.0208  limit=0.1673  old=4.34e-04
+  a=2 n=1e9: k=69  new=0.2127  simple(n^2/k-n)/n^2=0.0145  limit=0.1673  old=2.10e-04
+  a=2 n=1e12: k=91  new=0.2245  simple(n^2/k-n)/n^2=0.0110  limit=0.1673  old=1.21e-04
+  a=5 n=1e3: k=59  new=0.0434  simple(n^2/k-n)/n^2=0.0159  limit=0.0706  old=2.56e-04
+  a=5 n=1e4: k=77  new=0.0608  simple(n^2/k-n)/n^2=0.0129  limit=0.0706  old=1.66e-04
+  a=5 n=1e6: k=114  new=0.0766  simple(n^2/k-n)/n^2=0.0088  limit=0.0706  old=7.69e-05
+  a=5 n=1e9: k=168  new=0.0887  simple(n^2/k-n)/n^2=0.0060  limit=0.0706  old=3.54e-05
+  a=5 n=1e12: k=222  new=0.0953  simple(n^2/k-n)/n^2=0.0045  limit=0.0706  old=2.03e-05
+  a=10 n=1e3: k=114  new=0.0158  simple(n^2/k-n)/n^2=0.0078  limit=0.0360  old=6.40e-05
+  a=10 n=1e4: k=150  new=0.0271  simple(n^2/k-n)/n^2=0.0066  limit=0.0360  old=4.36e-05
+  a=10 n=1e6: k=222  new=0.0372  simple(n^2/k-n)/n^2=0.0045  limit=0.0360  old=2.03e-05
+  a=10 n=1e9: k=331  new=0.0441  simple(n^2/k-n)/n^2=0.0030  limit=0.0360  old=9.13e-06
+  a=10 n=1e12: k=440  new=0.0478  simple(n^2/k-n)/n^2=0.0023  limit=0.0360  old=5.17e-06
+general claim u >= c n^2 min(1, ln n/ln s) for n>=4e5, ln s <= n^(1/3): worst ratio on grid = 0.3342 (the paper uses c = 1/72 for n >= 9^6)
+constants 9 ln s, 9^6, 648 and 1-e^-x >= min(1,x)/2: ok
+----- exit code 0
+
+===== python3 t11_count_girth.py
+c_j(H0) <= k d^(j-1)/j on random regular bipartite graphs: ok
+inequality chain of Thm count(b): 17505 parameter tuples, violations: 0
+g0 >= (a/2) Lambda(s), a = 4/(3 ln 401) = 0.2224: worst ratio 1.600 (>= 1 needed)
+the bound (4/3)log_401(k)-1 exceeds 4 only when k > 401^(15/4) = 5.778e+09; i.e. ln s of that order
+step of Thm count(c): 21000 cases, violations: 0
+exponent of delta(Q) >= exp(c n ln n Lambda(s)/ln s), relative to the old exponent (factor Lambda(s)):
+  n=1e3, s=n^2: Lambda = max(1, ln ln s) = 2.63
+  n=1e3, s=n^10: Lambda = max(1, ln ln s) = 4.24
+  n=1e6, s=n^2: Lambda = max(1, ln ln s) = 3.32
+  n=1e6, s=n^10: Lambda = max(1, ln ln s) = 4.93
+  n=1e9, s=n^2: Lambda = max(1, ln ln s) = 3.72
+  n=1e9, s=n^10: Lambda = max(1, ln ln s) = 5.33
+  n=1e30, s=n^2: Lambda = max(1, ln ln s) = 4.93
+  n=1e30, s=n^10: Lambda = max(1, ln ln s) = 6.54
+  n=1e100, s=n^2: Lambda = max(1, ln ln s) = 6.13
+  n=1e100, s=n^10: Lambda = max(1, ln ln s) = 7.74
+  D=n^(ln n), n=1e2: x max(1,ln x)/n = 0.668
+  D=n^(ln n), n=1e4: x max(1,ln x)/n = 0.759
+  D=n^(ln n), n=1e8: x max(1,ln x)/n = 0.842
+rho(402) = 0.07617
+----- exit code 0

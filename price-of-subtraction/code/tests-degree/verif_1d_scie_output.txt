@@ -1,0 +1,8 @@
+{'k': 1, 'taille': 9, 'Delta': 3, 'nd': 2, 'cassures': 1, 'attendu': 1, 'pentes': ['-1', '1'], 'degB_w1': 2, 'degA_w1': 1, 'degB': 2, 'AmoinsB_ok': True}
+{'k': 2, 'taille': 17, 'Delta': 5, 'nd': 4, 'cassures': 3, 'attendu': 3, 'pentes': ['-1', '1'], 'degB_w1': 4, 'degA_w1': 3, 'degB': 6, 'AmoinsB_ok': True}
+{'k': 3, 'taille': 25, 'Delta': 7, 'nd': 6, 'cassures': 7, 'attendu': 7, 'pentes': ['-1', '1'], 'degB_w1': 8, 'degA_w1': 7, 'degB': 14, 'AmoinsB_ok': True}
+{'k': 4, 'taille': 33, 'Delta': 9, 'nd': 8, 'cassures': 15, 'attendu': 15, 'pentes': ['-1', '1'], 'degB_w1': 16, 'degA_w1': 15, 'degB': 30, 'AmoinsB_ok': True}
+{'k': 5, 'taille': 41, 'Delta': 11, 'nd': 10, 'cassures': 31, 'attendu': 31, 'pentes': ['-1', '1']}
+{'k': 6, 'taille': 49, 'Delta': 13, 'nd': 12, 'cassures': 63, 'attendu': 63, 'pentes': ['-1', '1']}
+{'k': 7, 'taille': 57, 'Delta': 15, 'nd': 14, 'cassures': 127, 'attendu': 127, 'pentes': ['-1', '1']}
+{'k': 8, 'taille': 65, 'Delta': 17, 'nd': 16, 'cassures': 255, 'attendu': 255, 'pentes': ['-1', '1']}
