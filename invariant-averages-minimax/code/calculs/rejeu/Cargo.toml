@@ -1,0 +1,10 @@
+[package]
+name = "o-rejeu"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+num-rational = "0.4"
+num-bigint = "0.4"
+num-traits = "0.2"
+[profile.release]
+opt-level = 3

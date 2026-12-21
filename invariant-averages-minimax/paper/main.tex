@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{153856}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathcal I}
+\setlength{\emergencystretch}{2em}
+\author{Sameh Mohamed\\[2pt]\small Ruwad, Paris, France \quad \texttt{abonur@ruwad.io}}
+\date{\small 21 December 2026}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title{\color{ink}\bfseries Information and proof for invariant averages:\\ an exact minimax law with coupled transverse dynamics}
+\begin{document}
+\maketitle
+\begin{abstract}
+A known dynamical system is observed through noisy point values of an unknown Lipschitz observable. We ask for a lower bound on its minimum invariant average together with one Lipschitz potential of prescribed slope that proves the bound for every observable compatible with the data. For an arbitrary bounded system and a fixed design, the worst loss is an explicit transport quantity: an optimal transport cost through the measured sites, minus the slope times the jumps of cyclic lists. Under adaptation the loss is pinched between the sampling cost of invariant laws and the full-information cost of the proof. On a cyclic section with an arbitrary compact parameter space and arbitrary transverse dynamics whose only invariant law is the zero state, nonlinear and cross-coupled modes included, we compute the adaptive minimax loss exactly. It is the covering radius, plus twice the noise level, plus a phase penalty, plus an intrinsic transverse penalty $T_G(L)$. This penalty equals the full-information loss of the observable $-\|z\|$ and vanishes exactly beyond the least slope of a Lipschitz Lyapunov function. A nilpotent shear shows that coupling changes this threshold from one to $1+k$, and contracting rotations show that single-point tests can underestimate it. Exact rational replays check the phase, shear and product formulas on finite models.
+\end{abstract}
+
+\section{The question}
+Let $(X,d)$ be a nonempty bounded metric space and $F:X\to X$ continuous. Let $\I$ be the set of invariant Borel probabilities. We assume throughout that there is a compact $K\subset X$ with $\mu(K)=1$ for all $\mu\in\I$ and that $\I\neq\emptyset$; both hold if $X$ is compact. Then $\I$ is weak-$*$ compact and convex. For a 1-Lipschitz $b:X\to\R$ and $0\le L<\infty$ put
+\[
+ a(b)=\min_{\mu\in\I}\int b\,d\mu,\qquad
+ A_L(b)=\sup_{\Lip\phi\le L}\ \inf_{x\in X}\{b(x)+\phi(Fx)-\phi(x)\},\qquad
+ D_L=\sup_{\Lip b\le 1}\big(a(b)-A_L(b)\big).
+\]
+Integrating a certificate against $\mu\in\I$ gives $A_L(b)\le a(b)$. Each query at a point $x$ returns $v$ with $|v-b(x)|\le\eps$; errors may be adversarial and queries adaptive. The output is a number $\alpha$ and a single potential $\phi$, $\Lip\phi\le L$, with
+\begin{equation}\label{certificate}
+ b+\phi\circ F-\phi\ge\alpha\quad\text{on }X\quad\text{for every }b\text{ compatible with the record.}
+\end{equation}
+The \emph{loss} is $a(b)-\alpha$. We measure two resources separately: the observations, and the slope $L$ of the proof. Neither is a bound on running time.
+
+The ingredients are classical: optimal recovery and covering in the tradition of Sukharev~\cite{S}, Lipschitz extension~\cite{M}, the equivalence of Lipschitz potentials with cyclic inequalities penalized by jumps (Bousch's Lemma~1.1~\cite{B}), auxiliary functions for extremal averages~\cite{T}, and Kantorovich duality~\cite{Villani}. Calibrated sub-actions of ergodic optimization are the full-information, unbounded-slope version of our potentials; see Contreras, Lopes and Thieullen~\cite{CLT} and Garibaldi's monograph~\cite{G}. Motonaga~\cite{Mo} obtains the duality $\max_{\mu\in\I}\int b\,d\mu=\inf_{\psi}\sup_x(b+\psi-\psi\circ F)$ over continuous $\psi$, and formulas for the same quantity by time averages, from minimax theorems; Guo and McGoff~\cite{GM} prove the duality under linear constraints on $\mu$. In both works the observable is known and the slope of $\psi$ is not bounded; ``minimax'' refers there to the exchange of an infimum and a supremum, not to a worst-case loss. When $F$ is the identity our question reduces to the certified minimization of a Lipschitz function from point values, whose instance-dependent sample complexity is studied by Bachoc, Cesari and Gerchinovitz~\cite{BCG} and, in a recent preprint, by Zhao~\cite{Z}; no dynamics and no potential enter there. We found no treatment of the joint cost of noisy sampling and bounded slope. We claim the explicit laws and their sharpness, not the tools.
+
+Sections~\ref{sec:cycle}--\ref{sec:law} hold for arbitrary coupling. Section~\ref{sec:section} computes the adaptive minimax exactly on a cyclic section with general transverse dynamics. Section~\ref{sec:penalty} studies the transverse penalty and shows by examples that coupling matters.
+
+\section{Cyclic lists}\label{sec:cycle}
+A \emph{cyclic list} is $C=(x_0,\dots,x_{n-1})$ in $X$, $n\ge1$, indices mod $n$, not necessarily an orbit. Write $\nu_C$ for its empirical law (with repetitions) and $j(C)=n^{-1}\sum_i d(Fx_i,x_{i+1})$ for its mean jump.
+
+\begin{lemma}[Cycle formula]\label{cycle}
+For every Lipschitz $g$ on $X$, $A_L(g)=\inf_C\{\nu_Cg+L\,j(C)\}$, and the supremum defining $A_L(g)$ is attained.
+\end{lemma}
+\begin{proof}
+If $g+\phi\circ F-\phi\ge\alpha$ and $\Lip\phi\le L$, then $\phi(Fx_i)\le\phi(x_{i+1})+L\,d(Fx_i,x_{i+1})$; summing around $C$ gives $\alpha\le\nu_Cg+Lj(C)$. Conversely let $\beta$ be the infimum and give the step $x\to y$ the cost $g(x)+Ld(Fx,y)-\beta$. Every cycle has nonnegative total cost. Let $U(y)$ be the infimum of the costs of finite paths ending at $y$, the empty path of cost $0$ included. Closing a path with one step back to its origin shows $U\ge-(\sup|g|+L\operatorname{diam}X+|\beta|)>-\infty$; $g$ is bounded since $X$ is bounded. Varying the last endpoint shows $\Lip U\le L$. Appending the step $x\to Fx$ gives $U(Fx)\le U(x)+g(x)-\beta$, so $\phi=-U$ attains the level $\beta$.
+\end{proof}
+
+\section{The strongest statement supported by one record}\label{sec:law}
+Let a record consist of sites $s\in S$ (finite, nonempty) and readings $v_s$, and set
+\[
+ g(x)=\max_{s}(v_s-\eps-d(x,s)),\qquad f(x)=\min_{s}(v_s+\eps+d(x,s)),\qquad
+ c_S(x,y)=\min_{s\in S}\{d(x,s)+d(s,y)\}.
+\]
+\begin{theorem}[Record and design]\label{record}
+\textup{(i)} A record is consistent iff $v_s-\eps\le v_t+\eps+d(s,t)$ for all $s,t$. Then the possible values of $a(b)$ form $[a(g),a(f)]$, the best common level in \eqref{certificate} is $A_L(g)$, and the worst loss on the record is $\big(a(f)-a(g)\big)+\big(a(g)-A_L(g)\big)$: uncertainty of the answer plus loss in the proof.\\
+\textup{(ii)} For a fixed design $S$, the worst loss over all records is
+\begin{equation}\label{design}
+ \mathcal R_S(L,\eps)=2\eps+\sup_C\Big[\min_{\mu\in\I}W_{c_S}(\mu,\nu_C)-L\,j(C)\Big],
+\end{equation}
+where $W_c$ is the optimal transport cost for the ground cost $c$. With full knowledge,
+$D_L=\sup_C[\min_{\mu\in\I}W_1(\mu,\nu_C)-Lj(C)]$.\\
+\textup{(iii)} Let $\mathcal R_m$ be the adaptive minimax loss with $m$ point queries and $Q_m=\inf_{|S|\le m}\max_{\mu\in\I}\int\dist(\cdot,S)\,d\mu$. Then $\max(Q_m,D_L)\le\mathcal R_m-2\eps\le 2Q_m+D_L$.
+\end{theorem}
+\begin{proof}
+(i) The inequalities are necessary by the Lipschitz bound; under them $g$ and $f$ are consistent, 1-Lipschitz and bracket every consistent input. Monotonicity of $a$ and $A_L$, and the segment from $g$ to $f$, give the interval. A common proof must serve $g$, and any proof for $g$ serves every $b\ge g$.
+
+(ii) By Lemma~\ref{cycle}, $a(f)-A_L(g)=\sup_C[\min_\mu\mu f-\nu_Cg-Lj(C)]$. For each $s$, $f(x)-g(y)\le 2\eps+d(x,s)+d(s,y)$, hence $f(x)-g(y)\le2\eps+c_S(x,y)$; integrating against a coupling of $\mu$ and $\nu_C$ gives ``$\le$''. For ``$\ge$'' fix $C$ and a compact $K'$ containing $K$, $S$ and $C$. Glue two copies of $K'$ along $S$: distances inside a copy are $d$, across copies $c_S$; this is a compact metric space. A 1-Lipschitz $h$ on it gives $u=h(\cdot,1)$, $w=h(\cdot,2)$, 1-Lipschitz, equal on $S$; extend both to $X$~\cite{M}. Readings $v_s=u(s)=w(s)$ are compatible with $u+\eps$ and $w-\eps$, so any common proof loses at least $2\eps+\min_\mu(\mu u-\nu_Cw)-Lj(C)$ by Lemma~\ref{cycle}. Anchor $h$ at one site: the admissible $h$ form a compact convex set (Arzel\`a--Ascoli), the payoff is bilinear and continuous, and Sion's theorem~\cite{Sion} exchanges $\sup_h$ and $\min_\mu$. Kantorovich--Rubinstein duality on the glued space gives $\sup_h(\mu u-\nu_Cw)=W_{c_S}(\mu,\nu_C)$, because every coupling transports copy one to copy two at cost $c_S$. The full-information identity is the same argument on one copy.
+
+(iii) Answer $0$ to every query; with the resulting sites $S$, the inputs $\eps$ and $-\eps-\dist(\cdot,S)$ give loss at least $2\eps+Q_m$. Answering with the values of a fixed $b$ and using $b\pm\eps$ gives $2\eps+a(b)-A_L(b)$. For the upper bound use $c_S(x,y)\le d(x,y)+2\dist(x,S)$ in \eqref{design}.
+\end{proof}
+Block queries, which return values at several points at once, are covered by (i)--(ii) with $S$ the union of the blocks. The exact section law below is a closed-form evaluation of \eqref{design}. For a finite rational metric space with a functional graph, $a$ is a minimum cycle mean and $A_L$ a minimum cycle mean of the complete graph with weights $g(x)+Ld(Fx,y)$~\cite{K}; this is how all replays below are computed.
+
+\section{An exact adaptive minimax law on a cyclic section}\label{sec:section}
+Let $(Y,d_Y)$ be nonempty compact, $C_p=\Z/p\Z$ with the cycle distance $d_p$, $p\ge2$, and $(Z,d_Z)$ a compact metric space with a point $0$; write $\|z\|=d_Z(z,0)$. Let $G:Z\to Z$ be continuous with
+\begin{equation}\label{H}
+ \text{the Dirac mass }\delta_0\text{ is the only }G\text{-invariant probability on }Z.
+\end{equation}
+For example $G^n\to0$ uniformly; $G$ may be nonlinear and need not be a contraction. Take the sum metric on $X=Y\times C_p\times Z$ and $F(y,i,z)=(y,i+1,Gz)$. The $Z$-marginal of an invariant law is $G$-invariant, hence $\delta_0$, and so
+\begin{equation}\label{average}
+ a(b)=\min_{y\in Y}\ \frac1p\sum_{i\in C_p} b(y,i,0).
+\end{equation}
+A query chooses $y$ and returns the $p$ values $b(y,i,0)$, $i\in C_p$, each within $\eps$; queries may depend on all previous replies. Let $R_m$ be the optimal covering radius of $Y$ by $m$ centers and
+\[
+ K_p=\frac1p\sum_{i\in C_p}d_p(i,0)=\frac{\lfloor p^2/4\rfloor}{p},\qquad
+ T_G(L)=\sup_{\text{cyclic lists }(z_k)\text{ in }Z}\ \frac1n\sum_{k}\Big(\|z_k\|-L\,d_Z(Gz_k,z_{k+1})\Big).
+\]
+By Lemma~\ref{cycle} applied to $(Z,G)$ and the observable $-\|z\|$, $T_G(L)=-A^{Z,G}_L(-\|\cdot\|)=a^{Z,G}(-\|\cdot\|)-A^{Z,G}_L(-\|\cdot\|)$ is the full-information loss of $-\|z\|$ on the transverse system alone. It is attained by a potential $\psi$ with $\Lip\psi\le L$ and $-\|z\|+\psi(Gz)-\psi(z)\ge-T_G(L)$.
+
+\begin{theorem}[Exact minimax law]\label{joint}
+The infimum over adaptive algorithms of the worst loss over inputs and errors is
+\begin{equation}\label{value}
+ \boxed{\ R_m+2\eps+(K_p-L)_++T_G(L)\ }.
+\end{equation}
+An optimal nonadaptive design attains it with an explicit level and a potential built from the readings and $\psi$. For a scalar estimate of $a(b)$ alone the minimax error is $R_m/2+\eps$.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Take a design $(y_1,\dots,y_m)$ of radius $R$, readings $v_{ji}$, and $M=\min_jp^{-1}\sum_iv_{ji}$. Put
+$B_i(y)=\max_{j,k}\{v_{jk}-\eps-d_Y(y,y_j)-d_p(i,k)\}$ and $\bar B=p^{-1}\sum_iB_i$. Each $B$ is 1-Lipschitz in $(y,i)$, the true input satisfies $b(y,i,z)\ge B_i(y)-\|z\|$, and a nearest center with $k=i$ gives $\bar B\ge M-\eps-R$. With $c_k=((p-1)/2-k)/p$ set
+\[
+ U_i(y)=\sum_{k=0}^{p-1}c_kB_{i+k}(y),\qquad \phi(y,i,z)=\lambda U_i(y)+\psi(z),\qquad \lambda=\min(1,L/K_p).
+\]
+Then $U_{i+1}-U_i=\bar B-B_i$, $U$ is $K_p$-Lipschitz in $y$ since $\sum|c_k|=K_p$, and $|U_{i+1}-U_i|\le p^{-1}\sum_k d_p(k,i)=K_p$. In the sum metric $\Lip\phi\le\max(\lambda K_p,L)\le L$. Hence
+\[
+ b+\phi\circ F-\phi\ \ge\ \bar B+(1-\lambda)(B_i-\bar B)-\|z\|+\psi(Gz)-\psi(z)\ \ge\ M-\eps-R-(K_p-L)_+-T_G(L).
+\]
+This level is valid for every compatible input, and $a(b)\le M+\eps$ by \eqref{average}. Take $R=R_m$. For the scalar estimate use the midpoint of $[M-\eps-R,M+\eps]$.
+\end{proof}
+
+\begin{proof}[Matching adversary]
+Answer every query by $v_{ji}=+d_p(i,0)$. The algorithm thus fixes centers $C\subset Y$ of radius $R\ge R_m$; let $y_*$ be a farthest point. The inputs
+\[
+ b^+=d_p(i,0)+\eps,\qquad b^-=d_p(i,0)-\eps-d_Y(y,C)-\|z\|
+\]
+are 1-Lipschitz and compatible with all replies; $a(b^+)=K_p+\eps$ and $a(b^-)=K_p-\eps-R$, which proves the scalar lower bound. Let $\alpha,\phi$ be any common output. By Lemma~\ref{cycle} applied to $b^-$, $\alpha\le\nu_{C'}b^-+Lj(C')$ for every cyclic list $C'$ in $X$. Fix a cyclic list $(z_k)_{k<n}$ in $Z$ with value $\tau=n^{-1}\sum_k(\|z_k\|-Ld_Z(Gz_k,z_{k+1}))$.
+
+If $L<K_p$, take $C'=((y_*,0,z_k))_{k<n}$. Phase $0$ is the \emph{minimum} of $d_p(\cdot,0)$, every step jumps by $d_p(1,0)=1$ in phase, so
+$\alpha\le-\eps-R-n^{-1}\sum\|z_k\|+L+Ln^{-1}\sum d_Z(Gz_k,z_{k+1})$ and the loss on $b^+$ is at least $R+2\eps+(K_p-L)+\tau$.
+
+If $L\ge K_p$, take the list of length $pn$ with entries $(y_*,k\bmod p,z_{k\bmod n})$. It has no phase jumps, every phase occurs equally often, and its transverse part is the list $(z_k)$ repeated $p$ times. Thus $\alpha\le K_p-\eps-R-n^{-1}\sum\|z_k\|+Ln^{-1}\sum d_Z(Gz_k,z_{k+1})$ and the loss is at least $R+2\eps+\tau$.
+
+Taking the supremum over lists gives \eqref{value}.
+\end{proof}
+
+\begin{remark}[The sign of the adversary]\label{sign}
+The sign of the replies matters. Suppose the adversary answers $-d_p(i,0)$ instead, a profile that is \emph{maximal} at phase $0$. For odd $p$ this gives a strictly smaller loss: at $p=3$, $L=0$ and no transverse factor, the profile $(0,-1,-1)$ has mean $-2/3$ and minimum $-1$, a gap of $1/3$ instead of $K_3=2/3$. For even $p$ both signs happen to give $K_p$, because $-d_p(i,0)=d_p(i,p/2)-p/2$. The replay of Section~\ref{sec:replay} checks both facts exactly for $2\le p\le8$.
+\end{remark}
+
+\begin{corollary}[Full information]\label{full}
+$\sup_{\Lip b\le1}(a(b)-A_L(b))=(K_p-L)_++T_G(L)$ on $X$.
+\end{corollary}
+\begin{proof}
+Use $B_i(y)=b(y,i,0)$ in the construction, and $b=d_p(i,0)-\|z\|$ with any $y_*$ in the adversary.
+\end{proof}
+
+\begin{corollary}[Independent contracting modes]\label{diag}
+Let $Z=\prod_{l\le h}Z_l$ with the sum of norms, $Z_l$ compact and star-shaped about $0$ in normed spaces, $r_l=\max_{Z_l}\|z_l\|$, and $G(z)=(q_lz_l)_l$ with $0\le q_l<1$. Then $T_G(L)=\sum_lr_l\big(1-(1-q_l)L\big)_+$, and \eqref{value} becomes $R_m+2\eps+(K_p-L)_++\sum_lr_l(1-(1-q_l)L)_+$.
+\end{corollary}
+\begin{proof}
+The potential $\psi=\sum_l\mu_l\|z_l\|$, $\mu_l=\min(L,1/(1-q_l))$, has slope at most $L$ and gives $\|z\|-\psi(z)+\psi(Gz)=\sum_l(1-(1-q_l)\mu_l)\|z_l\|$. The one-point list with $\|z_l\|=r_l$ when $1-(1-q_l)L>0$ and $z_l=0$ otherwise attains the value.
+\end{proof}
+Theorem~\ref{joint} does not need the product structure of Corollary~\ref{diag}: only \eqref{H} and the intrinsic number $T_G(L)$ remain.
+
+\section{The transverse penalty}\label{sec:penalty}
+\begin{proposition}\label{prop:T}
+Let $r=\max_Z\|z\|$.
+\begin{enumerate}
+\item $T_G$ is convex and nonincreasing, $T_G(0)=r$, and $\sup_z(\|z\|-L\,d_Z(Gz,z))\le T_G(L)\le r$.
+\item $T_G(L)=0$ iff $L\ge L^*_G$, where $L^*_G\in[0,\infty]$ is the infimum of the Lipschitz constants of functions $\psi$ with $\psi(z)-\psi(Gz)\ge\|z\|$ on $Z$ (Lipschitz Lyapunov functions with unit decrease rate), and $L^*_G=\infty$ if there is none. When $L^*_G<\infty$ the infimum is attained.
+\item If $V(z)=\sum_{n\ge0}\|G^nz\|$ is finite and $\Lambda$-Lipschitz, then $T_G(L)\le r(1-L/\Lambda)_+$ and $L^*_G\le\Lambda$.
+\item For every $z$ and $n\ge1$, $L^*_G\ge\sum_{k<n}\|G^kz\|/d_Z(G^nz,z)$ whenever the denominator is positive.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) A supremum of affine functions of $L$; one-point lists give the lower bound; lists at $0$ give $T\ge0$. (2) Lemma~\ref{cycle} (attainment) for $-\|z\|$; the set of admissible $L$ is closed by Arzel\`a--Ascoli. (3) Use $\psi=(L/\Lambda)V$ for $L\le\Lambda$; then $\|z\|-\psi(z)+\psi(Gz)=(1-L/\Lambda)\|z\|$. (4) The orbit list $z,Gz,\dots,G^{n-1}z$ has all jumps zero except the last one, $d_Z(G^nz,z)$.
+\end{proof}
+
+\begin{example}[A nilpotent shear: coupling moves the threshold]\label{shear}
+Let $k>0$, $Z=[-k,k]\times[-1,1]$ with the $\ell^1$ norm, and $G(a,b)=(kb,0)$. Then $G^2=0$, so \eqref{H} holds, and
+\[
+ T_G(L)=(1+k-L)_+,\qquad L^*_G=1+k.
+\]
+The one-point list $z=(k,1)$ gives $\|z\|-L\|Gz-z\|=1+k-L$. Conversely $\psi(a,b)=\alpha|a|+\beta|b|$ has $\ell^1$ slope $\max(\alpha,\beta)$ and gives $\|z\|-\psi(z)+\psi(Gz)=(1-\alpha)|a|+(1+\alpha k-\beta)|b|$. With $\alpha=\beta=L$ for $L\le1$ and $\alpha=1,\beta=L$ for $1\le L\le1+k$, the maximum over $Z$ is $1+k-L$. A mode-by-mode reading of the nilpotent map (both ``rates'' zero) would predict $(1+k)(1-L)_+$ and threshold $1$. The true threshold grows with the coupling $k$.
+\end{example}
+
+\begin{example}[Contracting rotations: one-point tests are not enough]\label{rot}
+Let $Z$ be the closed ball of radius $r>0$ of a finite-dimensional normed space, $R$ a linear isometry and $G=qR$ with $0\le q<1$. Then $L^*_G=1/(1-q)$ for every isometry $R$. Indeed $V(z)=\|z\|/(1-q)$ gives ``$\le$'' by Proposition~\ref{prop:T}(3). For ``$\ge$'', part (4) with $\|z\|=r$ gives $L^*_G\ge(1-q^n)/((1-q)(1+q^n))\to1/(1-q)$. In the plane with $R$ a rotation by $\theta$, one-point lists vanish as soon as $L\ge1/|1-qe^{i\theta}|$, which is much smaller than $1/(1-q)$ when $q$ is close to $1$ and $\theta$ is not small. Long cyclic lists are then essential.
+\end{example}
+\begin{example}[Slow nonlinear contraction: no finite threshold]\label{slow}
+Let $Z=[0,1/2]$ and $G(z)=z-z^2$. Orbits decrease to $0$, so \eqref{H} holds. The one-point list at $z=1/(2L)$ gives $T_G(L)\ge 1/(4L)>0$ for every $L\ge1$, hence $L^*_G=\infty$: no Lipschitz potential of any finite slope certifies the exact transverse average, although every orbit converges. In Theorem~\ref{joint} the floor $T_G(L)$ then decays no faster than $1/(4L)$.
+\end{example}
+For general $G$ we do not have a closed form of $T_G$ between the two bounds of Proposition~\ref{prop:T}; on finite rational models it is a minimum cycle mean.
+
+\section{What the formula predicts}
+Take $Y=[0,1]^s$ with the maximum norm and $m=n^s$; then $R_m=1/(2n)$. To reach a target loss $\delta$ with $u=\delta-2\eps-(K_p-L)_+-T_G(L)>0$ the least number of complete-cycle queries is $\max\{1,\lceil1/(2u)\rceil\}^s$: distinct points of a regular grid with $\lceil 1/(2u)\rceil$ points per axis, endpoints included, are more than $2u$ apart, and cell centers give the upper bound. If $u\le0$ no design suffices.
+
+For $p=4$, one transverse interval of radius one with $q=1/2$, $\eps=1/100$ and $L=3/2$, Corollary~\ref{diag} gives the floor $0.27$; at $L=2$ it is $0.02$, and a loss of $0.07$ needs exactly $10^s$ queries. If the transverse interval is replaced by the shear of Example~\ref{shear} with $k=1$, the floor at $L=2$ becomes $2\eps=0.02$ again, but at $L=3/2$ it is $0.02+1/2=0.52$ instead of $0.02$ predicted by treating the two nilpotent modes separately.
+
+The construction uses $mp$ readings, the distances to the centers and one transverse potential $\psi$, computed once for the model. Optimal centers for a general $Y$ may be hard to find; any certified cover of radius $R$ gives the upper bound with $R$ in place of $R_m$.
+
+\section{Exact replays}\label{sec:replay}
+The directory \texttt{calculs/rejeu} contains a Rust program in exact rational arithmetic; its output is archived in \texttt{calculs/rejeu\_sortie.txt}. It computes $A_L$ by Karp's minimum cycle mean~\cite{K} on finite models.
+\begin{enumerate}
+\item Phase cycle alone, $2\le p\le8$, $L\in\frac14\Z\cap[0,p]$: the observable $+d_p(i,0)$ has full-information loss exactly $(K_p-L)_+$; at $L=0$ the observable $-d_p(i,0)$ gives $1/3,4/5,9/7$ for $p=3,5,7$, below $K_p$ (Remark~\ref{sign}).
+\item The shear of Example~\ref{shear} for $k=1/2,1,2$ on a $7\times7$ grid closed under $G$ and containing $(k,1)$: the grid value of $T_G(L)$ equals $(1+k-L)_+$ for $L\in\frac14\Z\cap[0,3]$. The grid value is a lower bound of $T_G$ and the potential of Example~\ref{shear} an upper bound, so this is a consistency check of the lower bound.
+\item The product $C_3\times$ shear ($k=1/2$, $5\times5$ grid) with $b=d_3(i,0)-\|z\|_1$: the loss equals $(K_3-L)_++(1+k-L)_+$ for $L\in\frac14\Z\cap[0,2]$, as in Corollary~\ref{full}.
+\end{enumerate}
+An exploratory linear program on grids (\texttt{calculs/shear\_lp.py}, a solver call, not part of any proof) found the same values of $T_G$ for $k=1$.
+
+\section{Scope}
+Theorem~\ref{record} holds for arbitrary coupling but its supremum over lists is not computed in general. Theorem~\ref{joint} computes it when the parameter is frozen, the phase is a cycle and the transverse factor satisfies \eqref{H}; the transverse factor may be nonlinear, non-normal and infinite-dimensional, but may not depend on $(y,i)$. General maps $G_{y,i}$ without positivity, drifting parameters, observations off the invariant section, random noise and randomized algorithms pose different problems. The covering problem behind $Q_m$ is the subject of the companion paper on uniform local covers~\cite{GR}.
+
+\paragraph{Acknowledgements.}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+\begin{thebibliography}{99}
+\bibitem{BCG} F. Bachoc, T. R. Cesari and S. Gerchinovitz, \emph{Instance-dependent bounds for zeroth-order Lipschitz optimization with error certificates}, NeurIPS 2021. \href{https://arxiv.org/abs/2102.01977}{arXiv:2102.01977}.
+\bibitem{B} T. Bousch, \emph{Le lemme de Ma\~n\'e--Conze--Guivarc'h pour les syst\`emes amphidynamiques rectifiables}, Ann. Fac. Sci. Toulouse Math. 20 (2011), 1--14. \href{https://doi.org/10.5802/afst.1284}{doi:10.5802/afst.1284}.
+\bibitem{CLT} G. Contreras, A. O. Lopes and Ph. Thieullen, \emph{Lyapunov minimizing measures for expanding maps of the circle}, Ergodic Theory Dynam. Systems 21 (2001), 1379--1409.
+\bibitem{G} E. Garibaldi, \emph{Ergodic Optimization in the Expanding Case}, SpringerBriefs in Mathematics, Springer, 2017.
+\bibitem{GM} S. Guo and K. McGoff, \emph{Ergodic optimization with linear constraints}, preprint, 2026. \href{https://arxiv.org/abs/2608.02435}{arXiv:2608.02435}.
+\bibitem{K} R. M. Karp, \emph{A characterization of the minimum cycle mean in a digraph}, Discrete Math. 23 (1978), 309--311.
+\bibitem{M} E. J. McShane, \emph{Extension of range of functions}, Bull. Amer. Math. Soc. 40 (1934), 837--842.
+\bibitem{GR} S. Mohamed, \emph{The optimal exponent of uniform local covers and finite certificates for time averages}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25507065}{doi:10.5281/zenodo.25507065}.
+\bibitem{Mo} S. Motonaga, \emph{Minimax aspects of optimizations in ergodic theory}, preprint, 2024. \href{https://arxiv.org/abs/2411.17615}{arXiv:2411.17615}.
+\bibitem{Sion} M. Sion, \emph{On general minimax theorems}, Pacific J. Math. 8 (1958), 171--176.
+\bibitem{S} A. G. Sukharev, \emph{Optimal strategies of the search for an extremum}, USSR Comput. Math. Math. Phys. 11 (1971), 119--137. \href{https://doi.org/10.1016/0041-5553(71)90008-5}{doi:10.1016/0041-5553(71)90008-5}.
+\bibitem{T} I. Tobasco, D. Goluskin and C. R. Doering, \emph{Optimal bounds and extremal trajectories for time averages in nonlinear dynamical systems}, Phys. Lett. A 382 (2018), 382--386. \href{https://arxiv.org/abs/1705.07096}{arXiv:1705.07096}.
+\bibitem{Villani} C. Villani, \emph{Optimal Transport: Old and New}, Springer, 2009.
+\bibitem{Z} R. Zhao, \emph{The instance-dependent price of certified Lipschitz optimization}, preprint, 2026. \href{https://arxiv.org/abs/2612.00986}{arXiv:2612.00986}.
+\end{thebibliography}
+\end{document}
