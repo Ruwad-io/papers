@@ -1,0 +1,858 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153D5A}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Dimension and entropy in flow time for Lorenz horseshoes},pdfauthor={Sameh Mohamed}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\flow}{\varphi}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ent}{h_{\rm top}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\theoremstyle{remark}\newtheorem{rem}[theorem]{Remark}
+\usepackage{url}
+
+\begin{document}
+\title[Dimension and entropy for Lorenz horseshoes]{Dimension and entropy in flow time\\ for horseshoes of the Lorenz flow}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 21, 2026}
+\keywords{Lorenz system, Hausdorff dimension, topological entropy, special flow, validated integration, real computation}
+\begin{abstract}
+For the classical Lorenz equations we draw two quantitative conclusions from one computer-assisted horseshoe with
+two induced return branches. A localized subset of the global attractor has positive Hausdorff measure in dimension
+$2+s$, where $(976/10^9)^s+(23/10^{12})^s=1$ and $s>10/269$. The bi-infinite itineraries of the same horseshoe
+sweep out a compact invariant set whose flow has topological entropy greater than $0.57696$ per unit of time. The entropy bound uses the flight-time enclosures of the same horseshoe, an
+Abramov-type argument for special flows, and a single exact integer inequality. The dimension bound persists under small
+$C^1$ perturbations of the field, even when they break the Lorenz symmetry. The resulting bound $2+10/269$ for the global attractor
+is weaker than bounds announced in December 2026, but it is attained on an explicit localized subset. As a consequence,
+membership in the global attractor is not semidecidable in the real field machine model.
+A second example, at $r=18$ in the regime of transient chaos, applies the same flow-clock principle to a graph of
+85 polynomial tubes and gives entropy greater than $0.296197$ per unit time.
+\end{abstract}
+\maketitle
+
+\section{Global and local statements}
+
+Consider the Lorenz equations at the classical parameter values,
+\begin{equation}\label{lor}
+ \dot x=10(y-x),\qquad \dot y=x(28-z)-y,\qquad
+ \dot z=xy-\tfrac83z .
+\end{equation}
+Write $\flow$ for the flow and $\A$ for the union of all bounded complete
+orbits. For a compact $E$, its forward limit set means
+\[
+ \omega(E)=\bigcap_{h>0}\overline{\bigcup_{t\ge h}\flow_t(E)} .
+\]
+This construction allows a different starting point of $E$ at each time.
+Indeed the result below does not concern the forward limit of an individual
+typical orbit. To see dissipativity, use $W=x^2+y^2+(z-38)^2$. Then
+\[
+ \dot W=-20x^2-2y^2-\tfrac{16}3z(z-38)
+      \le -2W+\tfrac83\,38^2.
+\]
+The ball $B=\{W\le 100^2\}$ is forward invariant and absorbs
+bounded sets. Its forward images are nested and their intersection equals
+$\A$, by uniqueness and the estimate applied from the distant past.
+Consequently $\omega(E)\subset\A$ for every compact $E$.
+
+Let $P$ denote the next strictly future intersection with the descending
+section $\Sigma=\{z=27,\ xy<72\}$, on its domain. The involution
+$S(x,y,z)=(-x,-y,z)$ commutes with the flow and preserves the section.
+We use two disjoint closed rectangles $R_1,R_2$ in curved coordinates
+specified in Section~\ref{numerics}, and the piecewise return
+\[
+ F|_{R_1}=F_1=SP,\qquad F|_{R_2}=F_2=SP^2 .
+\]
+For a nonempty finite word $\alpha=\alpha_0\ldots\alpha_{m-1}$ in $\{1,2\}$ write
+$C_\alpha$ for the compact set of points with $F^j p\in R_{\alpha_j}$ for
+$0\le j<m$. Only these finitely many positions are prescribed.
+
+\begin{theorem}\label{thm}
+Set $a_1=976/10^9$, $a_2=23/10^{12}$ and let $s>0$ solve
+$a_1^s+a_2^s=1$. Then
+\begin{equation}\label{main}
+ \HH\A\ \ge\ \HH\left(
+ \bigcap_{\alpha,\ e\in\{0,1\}}\omega(S^e C_\alpha)
+ \right)\ \ge\ 2+s\ >\ 2+10/269 .
+\end{equation}
+The intersection has positive $(2+s)$-dimensional Hausdorff measure.
+Moreover $\HH\A\le 3-13/210$.
+\end{theorem}
+
+There is a version for vector fields $Y$ defined on a neighborhood
+of $B$, sufficiently close to \eqref{lor} in $C^1(B)$. Write $P_Y$ for
+the first descending return to $z=27$. The two physical charts are the
+rectangles and their reflections. From a chart of parity $e$, use
+\[
+ F_{i,e}=S^{e+1}P_Y^i S^e\quad\text{on } R_i .
+\]
+This gives coordinates of parity $1-e$ at the next induced step.
+Define $C_{\alpha,e}^Y$ as before with initial parity $e$ and alternating
+parities thereafter, using $F_{i,e'}$ for current symbol $i$ and parity
+$e'$. For the classical field these maps are independent of parity.
+
+\begin{theorem}\label{extension}
+The conclusions of Theorem~\ref{thm} persist with $\A$ replaced by
+$\A_Y$, the maximal complete invariant set in $B$, and with the
+intersection taken over $\omega_Y(S^e C_{\alpha,e}^Y)$.
+No symmetry of $Y$ is required. We give no explicit perturbation radius.
+\end{theorem}
+
+\begin{theorem}\label{entropy}
+There is a compact set $K\subset\A$, invariant under the flow and under $S$, with
+\[
+ \ent(\flow_1|_K)\ \ge\ h_*\ >\ 0.57696,
+\]
+where $h_*$ solves $e^{-0.877321\,h}+e^{-1.600236\,h}=1$. The set $K$ is the flow saturation of the points with a
+bi-infinite itinerary in $R_1\cup R_2$ and their reflections.
+\end{theorem}
+We do not claim that $K$ lies in the intersection of Theorem~\ref{thm}; both sets lie in $\A$, so
+$\ent(\flow_1|_\A)\ge h_*$ as well.
+
+The constants $0.877321$ and $1.600236$ are the certified upper bounds of the two flight times in
+Lemma~\ref{bounds}. Per induced step the horseshoe carries a full two-shift. A step of type $2$ costs almost twice
+as long as a step of type $1$, and the standard special-flow argument of Lemma~\ref{special} turns the two flight-time
+bounds into a bound per unit time. For comparison, Galias and Tucker \cite{GTu} rigorously enclose all periodic orbits of the Poincar\'e
+map up to period $16$ and estimate the flow entropy at $0.91$--$0.95$ from their flow times. That estimate rests on
+the prime orbit theorem for Axiom~A flows and is not a rigorous bound. We did not find a rigorous lower bound for
+the topological entropy of the classical Lorenz flow per unit time in the literature we consulted.
+
+
+The estimate measures Hausdorff dimension in physical coordinates.
+Galias and Zgliczy\'nski \cite{GZ} obtained symbolic dynamics by a
+computer-assisted argument for the Lorenz equations. Tucker \cite{T}
+established the existence of a strange attractor at the classical parameters.
+Moreira, Pacifico and Roma\~na \cite{MPR} proved strict dimension excess
+over two for geometric Lorenz attractors. Rego and Varandas \cite{RV}
+obtain such excess for a class of three-dimensional flows under an
+inducing hypothesis. Two recent unrefereed, AI-generated solutions of Physics Commons problem PC-90406 give larger lower
+bounds for Tucker's attractor: dimension at least $2.0565$ \cite{PC3756}, and between $2.0605$ and $2.0651$ \cite{PC3799}.
+Since Tucker's attractor lies in $\A$, their lower bounds also hold for $\A$ and improve the numerical value in
+Theorem~\ref{thm}; their upper bound concerns Tucker's attractor only. Our contribution on dimension is the localization,
+the positive Hausdorff measure and the persistence without symmetry.
+We seek a numerical lower bound with an explicit
+localization. We construct a measure directly, without inferring dimension
+from a symbolic factor. The set $\A$ includes every equilibrium, and
+we do not identify the intersection in \eqref{main} with Tucker's attractor.
+\section{From two branches to a measure}
+
+Use section coordinates $(u,w)$ in which $R_i=I_i\times[-\epsilon,\epsilon]$.
+Here $u$ is a linear function of the physical section coordinates.
+The following are the finite inputs to the lower bound. For the perturbed
+case assume them separately at each parity, suppressing the parity
+index in this list. All section rectangles in either chart lie in
+the forward invariant ball $B$.
+\begin{enumerate}
+\item Each $F_i$ extends to a $C^1$ embedding of an open neighborhood $W_i$
+of $R_i$ in the section. Its least singular value in the Euclidean
+$(x,y)$ metric is at least $a_i$ there. The two compact images
+$F_i(R_i)$ are disjoint.
+\item The left and right sides of each rectangle map strictly beyond
+opposite ends of the interval hull of $I_1\cup I_2$. Whenever the
+image coordinate $u'$ belongs to $I_1\cup I_2$, $|w'|<\epsilon$.
+\item The arcs realizing the branches have continuous strictly positive
+flight times on the rectangles.
+\end{enumerate}
+
+\begin{lemma}\label{sep}
+There is a common $r_0>0$ such that
+\[
+ |F_i p-F_i q|\ \ge\ a_i\min(r_0,|p-q|)
+ \qquad(p,q\in R_i).
+\]
+\end{lemma}
+\begin{proof}
+Choose $r_0$ so that every closed Euclidean ball of that radius around
+a point of $R_i$ lies in $W_i$. When the left side is less than $a_ir_0$,
+lift the segment between the images from $p$ by the local inverse.
+Every partial lift has length at most the length of the partial segment
+divided by $a_i$. It therefore stays in a compact ball inside $W_i$,
+has a limit at any potential endpoint, and can be continued by local
+inversion. Injectivity identifies its endpoint with $q$.
+\end{proof}
+
+\subsection*{A free coordinate for every past}
+For each left-infinite word $\xi=(\ldots,i_{-1},i_0)$ let $L_\xi$ be the set
+of possible present positions $p_0$ with a past
+$p_{-j}\in R_{i_{-j}}$, $F_{i_{-j},\, j\bmod 2}(p_{-j})=p_{-j+1}$ for every $j\ge1$.
+Thus the present chart has parity zero.
+For any $u\in I_{i_0}$ this set contains a point with first coordinate $u$.
+Indeed, for a finite past start with a horizontal crossing of the earliest
+rectangle. The image of any crossing path contains a crossing subpath of
+the desired next rectangle. Take the first hit of the far end of its
+horizontal interval and the last preceding hit of its near end, using
+the appropriate orientation. Between them the vertical condition keeps
+the image path in the rectangle. Iterating gives the assertion for each
+finite past. The sets of present positions with the requested abscissa
+are nested nonempty compact sets. Compactness of the product of past
+coordinates gives a consistent infinite history. The relation
+$\{(\xi,p):p\in L_\xi\}$ is compact by the same argument.
+
+\subsection*{Separation and mass}
+Let $L=\bigcup_\xi L_\xi$, and choose $b>0$ at most $r_0$, the distance
+between the rectangles and the distance between their images at
+either fixed parity.
+If present symbols differ, the distance of the points is at least $b$.
+If present symbols agree and precisely $j$ preceding symbols agree before
+the first difference, the distance is at least
+\begin{equation}\label{past}
+ b\prod_{\ell=1}^{j} a_{i_{-\ell}} .
+\end{equation}
+At the first common position the two points lie in distinct branch images.
+Now propagate the lower bound forward by Lemma~\ref{sep}. Every intermediate
+lower bound is at most $r_0$. This also proves uniqueness of the symbolic past.
+
+Choose $\xi$ by independent symbols with probabilities $p_i=a_i^s$.
+Conditionally on $\xi$, choose $u$ uniformly in $I_{i_0}$ and take the
+smallest $w$ realizing the past with that $u$. This is a Borel selection
+since non-strict sublevel sets of the minimum are compact projections.
+It defines a probability $\mu$ on $L$. For a ball of radius $r<b/2$
+meeting $L$, fix one point of intersection and its past. Stop at the
+smallest $j\ge1$ with $b\prod_{\ell=1}^j a_{i_{-\ell}}\le2r$.
+By \eqref{past}, every point of the intersection shares the current
+symbol and at least these $j$ past symbols. The probability of this
+prefix is at most $(2r/b)^s$. Given a past, the linear projection
+to $u$ and the positive interval lengths bound the conditional probability
+by $Cr$. We have shown
+\[
+ \mu(B(p,r))\le C' r^{1+s}.
+\]
+
+\subsection*{Simultaneous localization}
+For each realization the physical section points at depth $j$ are
+$S^j p_{-j}$. The chart changes parity on every induced step, regardless of the
+number of returns, by the definition of $F_{i,e}$. Flight times are bounded above
+and away from zero by compactness, so these points are visited at
+times tending to $-\infty$. The entire past lies on a compact union
+of flow arcs and the future stays in $B$.
+
+Fix a word $\alpha$ and parity $e$. Choose disjoint blocks in the past
+starting at depths $j$ of parity $e$ and separated by a fixed even
+integer greater than the word length. Each block equals $\alpha$ with
+the same strictly positive probability. The events are independent, so
+almost surely infinitely many occur. Intersect these probability-one
+events over both parities and all finite words. At each occurrence
+the physical point $S^jp_{-j}$ belongs to $S^e C_{\alpha,e}^Y$ (to $S^e C_\alpha$ in the classical case). Hence for
+$\mu$-almost every present point, every fixed finite flow displacement
+of that point lies in the corresponding intersection of forward limit sets.
+
+On $L\times[0,\tau]$, for small enough $\tau>0$, the flow-box map
+$(p,t)\mapsto\flow_t(p)$ is bi-Lipschitz. Local smooth inversion follows
+from transversality. If injectivity failed for arbitrarily small $\tau$,
+compactness would yield colliding pairs converging to the same point
+$(p,0)$, contrary to local inversion. Local estimates and compactness
+then give global Lipschitz bounds for the map and its inverse.
+Pushing $\mu$ times uniform time forward gives a probability of full mass
+on the intersection, assigning at most $C''r^{2+s}$ to each small
+ball of radius $r$. Summing this bound over covers proves the asserted positivity
+of Hausdorff measure and the lower dimension estimate. Finally the strict integer comparisons
+\[
+ 5978^{269}10^{90}<10000^{269}976^{10},\qquad
+ 4022^{269}10^{120}<10000^{269}23^{10}
+\]
+imply $a_1^{10/269}+a_2^{10/269}>1$. This gives the last strict
+inequality of \eqref{main}.
+
+\begin{corollary}
+If a closed forward invariant set contains $\flow_t(S^e C_\alpha)$ for some
+word, parity and $t\ge0$, its maximal complete invariant subset has
+Hausdorff dimension at least $2+s$.
+\end{corollary}
+\begin{proof}
+It contains $\omega(S^e C_\alpha)$, which is invariant in both directions
+by compactness of the forward orbit closure and continuity of the flow.
+\end{proof}
+
+
+\section{Entropy in flow time}\label{clock}
+
+The following principle converts a symbolic factor and upper bounds on flight times into entropy of the flow.
+It applies equally to a full shift and to a subshift of finite type.
+
+\begin{lemma}\label{special}
+Let $\Lambda$ be a compact set of points transverse to a flow $\flow$, and $G:\Lambda\to\Lambda$ a homeomorphism
+with $G(p)=\flow_{\tau(p)}(p)$, where $\tau$ is continuous, positive, and $\flow_s(p)\notin\Lambda$ for
+$0<s<\tau(p)$. Let $\pi:\Lambda\to\Sigma_A$ be a continuous surjection onto a subshift of finite type with
+$\pi\circ G=\sigma\circ\pi$. Suppose $\tau(p)\le U_i$ whenever $\pi(p)_0=i$. If a positive vector $v$ satisfies
+$M(h)v>v$ componentwise, where $M(h)_{ij}=e^{-hU_i}A_{ij}$, then the compact invariant set
+$K=\{\flow_s(p):p\in\Lambda,\ 0\le s\le\tau(p)\}$ satisfies $\ent(\flow_1|_K)>h$.
+\end{lemma}
+
+\begin{proof}
+By the Collatz--Wielandt inequality, $M(h)v>v$ with $v>0$ gives spectral radius $\rho(M(h))>1$. For the potential
+$f=-hU_{x_0}$, which depends on the first symbol only, the topological pressure of $\sigma$ on $\Sigma_A$ equals
+$\log\rho(M(h))$ \cite[Ch.~9]{Walters}. By the variational principle there is a $\sigma$-invariant probability $\nu$
+with $h_\nu(\sigma)-h\int U_{x_0}\,\dd\nu>0$. Since $\pi$ is a continuous surjection between compact spaces, $\nu$
+lifts to a $G$-invariant probability $\mu$ with $\pi_*\mu=\nu$, and $h_\mu(G)\ge h_\nu(\sigma)$ because $\sigma$ is a
+factor. Also $\int\tau\,\dd\mu\le\int U_{x_0}\,\dd\nu$. Hence $h_\mu(G)>h\int\tau\,\dd\mu$.
+
+The map $(p,s)\mapsto\flow_s(p)$ from $\{(p,s):0\le s\le\tau(p)\}$, with $(p,\tau(p))$ identified with $(G(p),0)$, is a
+continuous bijection onto $K$. Injectivity is the hypothesis that the orbit of $p$ does not meet $\Lambda$ before
+time $\tau(p)$. Thus $\flow$ on $K$ is topologically conjugate to the special flow over $G$ with roof $\tau$. By
+Abramov's formula \cite{Abramov} the induced flow-invariant measure $\tilde\mu$ satisfies
+$h_{\tilde\mu}(\flow_1)=h_\mu(G)/\int\tau\,\dd\mu>h$. The variational principle for $\flow_1$ on the compact set
+$K$ concludes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+Consider the classical field first. Let $\Lambda_0$ be the set of points of $R_1\cup R_2$ with a bi-infinite
+itinerary under $F$, and $\Lambda=\Lambda_0\cup S\Lambda_0$ in physical coordinates. Bi-infinite itineraries exist
+for every word in $\{1,2\}^{\Z}$: the crossing argument of Section~2 realizes each finite segment, and nested
+compact sets give the limit. The set $\Lambda_0$ is compact by the same closed relations, and $F$ restricted to it is
+a homeomorphism, since the branches are injective with disjoint images. On $\Lambda$ let $G(p)=P^{i}(p)$ when
+$p\in R_i\cup SR_i$. This is a homeomorphism, conjugate to $F$ up to the symmetry. The itinerary map $\pi$ onto the
+full two-shift is continuous, because the four rectangles are disjoint, and surjective.
+
+The roof $\tau$ is the flight time of the branch, continuous by Lemma~\ref{bounds}. An orbit from $p\in\Lambda$
+meets $\Sigma$ before $\tau(p)$ only for $i=2$, at the intermediate point $P(p)$. Lemma~\ref{bounds} places its
+positive-$v$ representative at $u\in[-1.830,-0.938]$, outside the interval hull of $I_1\cup I_2$, so
+$P(p)\notin\Lambda$. All hypotheses of Lemma~\ref{special} hold with $A$ the $2\times2$ matrix of ones and
+$U_1=0.877321$, $U_2=1.600236$.
+
+For the full shift take $v=(b_1,b_2)$ with $b_i\le 10^9e^{-hU_i}$. Then $(M(h)v)_i=e^{-hU_i}(b_1+b_2)>b_i$ as soon
+as $b_1+b_2>10^9$. At $h=576960/10^6$ let $b_i$ be $\lfloor10^9T_{15}(hU_i)\rfloor$, where $T_{15}$ is the Taylor
+polynomial of $e^{-x}$ of degree $15$. Its remainder is nonnegative for $x\ge0$, so $b_i\le10^9e^{-hU_i}$. Exact
+rational arithmetic gives
+\[
+ b_1=602794386,\qquad b_2=397217153,\qquad b_1+b_2=1000011539>10^9 .
+\]
+Thus $e^{-hU_1}+e^{-hU_2}>1$ at $h=0.57696$, so $h_*>0.57696$, and Lemma~\ref{special} applies at every $h<h_*$.
+
+\end{proof}
+
+\begin{rem}
+For a perturbed field $Y$ as in Theorem~\ref{extension}, the branches $F_{i,e}$ alternate parity, and the flight-time
+bounds, the disjointness and the location of the intermediate image persist with strict slack. We expect the same
+bound $h_*$ for $Y$, but we have not written out the construction of $\Lambda$ on two non-symmetric charts, and we
+make no claim.
+\end{rem}
+
+\begin{rem}
+The bound per induced step is $\log2$. Counting each descending return instead, a step of type $i$ uses $i$ returns
+and the same argument gives $\log\frac{1+\sqrt5}2$ per return. We do not compare this with the symbolic dynamics of
+\cite{GZ} on other sections, and make no claim about it.
+\end{rem}
+
+\section{Validated input for the classical equations}\label{numerics}
+
+All quantities in this section concern $z=27$. Use
+\[
+ \binom{x}{y}=C\binom{u}{v},\qquad C=
+ \begin{pmatrix}1&-5/4\\5/4&1\end{pmatrix},\qquad
+ v=h(u)+w .
+\]
+The following coefficients of $h$, in descending degree starting at seven,
+are interpreted as their nearest binary64 values. They specify only the
+section coordinates.
+\begin{center}\small
+\begin{tabular}{rlrl}
+\toprule
+$7$ & $-1.1144859996204967\cdot10^{-7}$ & $3$ & $-0.0014276876687249022$\\
+$6$ & $-1.3685462093169995\cdot10^{-6}$ & $2$ & $-0.01937057374892354$\\
+$5$ & $-9.547815598531622\cdot10^{-6}$ & $1$ & $0.04374748729530071$\\
+$4$ & $-0.00010580568494680124$ & $0$ & $1.8513893713355825$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $D=2^{38}$, take $D\epsilon=137438953$, $D\eta=54975600$ and
+\[
+ DI_1=[-87466149990,165036695610],\qquad
+ DI_2=[215311864509,384444240909].
+\]
+The closed enlarged rectangles extend both ends of each interval and the
+two vertical bounds by $\eta$ in $(u,w)$. Their interiors are $W_i$.
+Throughout both, $|u|<1.5$ and $|w|<0.001$. The constant coefficient
+of $h$ exceeds $1.85$, and the nonconstant terms in absolute value sum
+to less than $0.14$ there, by substitution of $1.5$ into the polynomial
+of absolute coefficients. Hence $v>1.7$. In particular $x<0$, $y>-0.175$
+and $|x|<5$, so $xy<72$.
+
+\begin{lemma}[Computer-assisted input]\label{bounds}
+On the enlarged rectangles the return maps through $i$ downward
+crossings exist, are $C^1$ and have transverse crossing sequences.
+With $F_i=SP^i$ and flight time $\tau_i$ the following bounds hold.
+The side columns are for the unexpanded rectangles. The $|w'|$ bound
+is required there only when $u'\in I_1\cup I_2$. The last two columns
+hold throughout the enlarged rectangles and use physical coordinates
+for the differential.
+\[
+\begin{array}{c c c c c c}
+\toprule
+ i& u'_{\rm left} &u'_{\rm right}& |w'| &\tau_i &\sigma_{\min}(DF_i)\\
+\midrule
+ 1 & >1.5619 & <-0.6367 & <0.000432661 & <0.877321 & >976\cdot10^{-9}\\
+ 2 & >1.5604 & <-0.6365 & <0.000499978 & <1.600236 & >23\cdot10^{-12}\\
+\bottomrule
+\end{array}
+\]
+On the second enlarged rectangle the intermediate image $P(p)$ has
+nonzero $v$ and its representative with positive $v$ (applying $S$ if
+needed) has $u$ in $[-1.830,-0.938]$.
+\end{lemma}
+
+\begin{proof}
+The supplied \texttt{horseshoe3.cpp} calls CAPD::DynSys \cite{CAPD}
+with an interval enclosure of $8/3$, order 16 and the downward
+\texttt{PlusMinus} crossing option. Computations are on the full sets
+described below. The integrator leaves the initial section before
+looking for a descending return. It monitors transversality through
+steps where a section contact is possible. For two crossings the
+trajectory enclosure, elapsed time and variational equation continue
+through the first return. Projecting the transported variation along
+the vector field at the final section gives the derivative of $P^i$.
+The time recorded for branch 2 is the total one.
+
+We detail the reduction from the output of the interval calls.
+For a section cell $J\times K$ in $(u,w)$ choose $u_0$ the midpoint of
+$J$ and enclose it in the parallelogram
+\[
+ C\left[\binom{u_0}{h(u_0)}
+ +\binom{J-u_0}{h(J)-h(u_0)+K}\right],
+\]
+where $h(J)$ is an interval Horner evaluation. All occurrences of the
+center polynomial value are enclosed. The images of this convex set
+and its midpoint are enclosed separately. Write
+$G=C^{-1}DP^i C$ for the tangent block in unsheared coordinates,
+and let $d$ denote displacement in those coordinates from the midpoint.
+The image $(u',v')$ under $SP^i$ belongs to the intersection of its
+direct interval image and the mean-value enclosure using $-Gd$.
+The vertical coordinate $w'$ is enclosed by adding
+\[
+ -(G_{2,\cdot}-h'(u')G_{1,\cdot})d
+\]
+to its value at the midpoint. Here $u'$ ranges over the whole
+parallelogram image. The implementation uses the positive-$v$
+representative at output. Its sign is checked to be the same negative
+flip on all covering cells and both faces, so the resulting branch is $SP^i$.
+
+For the derivative bound, Liouville's formula and section projection give
+\begin{equation}\label{jac}
+ |\det DF_i(p)|=\exp(-41\tau_i(p)/3)
+     \frac{|\dot z(p)|}{|\dot z(F_i(p))|}.
+\end{equation}
+Indeed, transport two section-tangent vectors and the field itself.
+Adding a multiple of the transported field to either vector to correct
+the return time leaves their three-dimensional determinant unchanged.
+The endpoint normal factors give the quotient in \eqref{jac}, and
+the symmetry preserves the normal component. A lower bound on
+\eqref{jac} divided by the Frobenius norm upper bound of the
+Cartesian tangent block gives the last column. This calculation
+uses no derivatives of the section chart.
+
+Each branch uses 600 closed horizontal pieces and four vertical
+slices for covering. The program bisects horizontally if the output
+sign is undecided or the vertical test fails on a possible target
+intersection. The allowed depth is six. There are 731 and 962 final
+horizontal pieces with no failed checks. Each end face is checked
+separately. For intermediate returns and derivative bounds use all
+600 enlarged horizontal pieces with the full enlarged vertical width
+and no target filter. The output enclosures are rounded outwards in
+the statement.
+
+For clarity, the ordinary binary64 operations producing the mesh
+have exact dyadic results even if the rounding mode changes during
+interval calls. In units $1/D$ the two horizontal steps are
+$420838076$ and $281887294$, each increased by $183252$ on the
+enlarged mesh. All intermediate index products and endpoints are
+exact. Vertical quartering and six bisections use only dyadic
+subdivisions of these bounds, with fewer than 53 significant bits
+even in the midpoint calculations. Closed pieces thus meet exactly.
+The appendix to the reproduction instructions gives the software
+revision and the source locations for the time and orientation checks.
+\end{proof}
+
+\begin{proof}[Verification of the branch hypotheses]
+The table gives strict horizontal crossings and a vertical bound
+less than $\epsilon$. The first descending return is injective
+where defined. Two antecedents of a point with different travel times
+would insert a descending crossing before the longer first return,
+and equal travel times force equality by uniqueness. Thus each branch
+is injective and has a smooth local inverse by the derivative bounds.
+If $F_1(p)=F_2(q)$, return injectivity implies $p=P(q)$. The intermediate
+image estimate excludes this, since $p$ has positive $v$ and its $u$
+does not lie in the stated intermediate range. The hypotheses of
+Section 2 all hold.
+
+The estimates extend to a sufficiently small $C^1(B)$ neighborhood.
+Transverse finite crossing sequences persist locally, and compactness of
+the closed enlarged rectangles gives a uniform neighborhood where the
+same branches and derivatives depend continuously on the field. Here
+we use strict inward pointing on $\partial B$ and apply the return
+argument separately to both physical charts.
+All lower derivative thresholds have strict slack. Disjointness persists
+by compactness. The vertical implication also persists since the failure
+conditions $u'\in I_1\cup I_2$ and $|w'|\ge\epsilon$ are closed.
+Both parities therefore meet the hypotheses.
+For any compact $E\subset B$ the forward limit set of $E$ remains in
+$\A_Y$ by nestedness of the images of $B$. This finishes the lower bounds.
+\end{proof}
+
+\section{An elementary upper bound and a real-computation consequence}
+
+\begin{proof}[Upper bounds in Theorems~\ref{thm} and~\ref{extension}]
+In $B$, the Frobenius norm of the classical Jacobian is at most
+$\sqrt{100+100+110^2+1+3\cdot100^2+8}<210$ and the divergence is
+$-41/3$. Thus $\|DY\|<210$ and $\operatorname{div}Y<-13$ persist.
+For each such field write $\psi$ for its flow. The set $\A_Y$ lies
+inside $\psi_1(B)\subset\operatorname{int} B$. Let $\delta$ be half
+its distance to $\partial B$. For $t>0$ the $\rho$-neighborhood
+of $\A_Y$, with $\rho=\delta e^{-210t}$, lies in $\psi_t(B)$.
+Indeed, going backwards, its points stay within $\delta$ of an orbit
+in $\A_Y$ up to time $t$ by Gronwall's inequality. Liouville's formula
+bounds this neighborhood's volume by
+$\operatorname{vol}(B)e^{-13t}=O(\rho^{13/210})$.
+A maximal $\rho$-separated family in $\A_Y$ thus has size
+$O(\rho^{-3+13/210})$, by disjoint balls of radius $\rho/2$.
+The balls of radius $\rho$ cover, giving the desired upper bound.
+\end{proof}
+This coarse bound serves only to exclude dimension three. A much sharper bound, about $2.4013$, follows from the Lyapunov
+dimension formula for the global attractor \cite{LKKK}.
+Palmer \cite{Palmer} discusses fractal attractors in connection with
+real computation \cite{BCSS}. Here the preceding estimates give the
+geometric premise for two concrete invariant sets.
+
+\begin{corollary}
+Neither $\A$ nor the intersection in \eqref{main} is semidecidable
+by a Blum--Shub--Smale machine over the reals with field operations
+and sign tests. The conclusion persists in Theorem~\ref{extension}.
+\end{corollary}
+\begin{proof}
+The dimension upper bound implies zero volume. For each finite accepting computation of such a machine
+\cite{BSS}, its path conditions describe a semialgebraic set by
+clearing denominators with the required nonvanishing and sign tests.
+If contained in the invariant set, it has empty interior, so it lies
+in a finite union of zero sets of nonzero polynomials. Indeed away
+from those zeros all test signs are locally constant. Each zero lies
+on a regular zero surface of some partial derivative of the polynomial,
+possibly the polynomial itself, by taking a derivative one order below
+the first nonzero Taylor term. These smooth surfaces have Hausdorff
+dimension two. A countable union
+of these sets still has Hausdorff dimension at most two, contrary
+to \eqref{main}.
+\end{proof}
+
+This concerns exact point membership and has no implication here for
+computable approximation in a Turing model. For the latter question
+see Gra\c ca, Rojas and Zhong \cite{GRZ} on geometric Lorenz attractors.
+
+
+\section{A second example: a tube graph at \texorpdfstring{$r=18$}{r=18}}\label{r18}
+
+The flow-clock principle does not need integration of the variational equation. We illustrate this in the regime
+of transient chaos, $13.926<r<24.06$, where the chaotic set is not an attractor. Consider
+\[
+ V(x,y,z)=(10(y-x),x(18-z)-y,xy-8z/3),
+\]
+write $P$ for the next strictly future intersection with $\Sigma=\{z=17,\ 3xy<136\}$ on its domain, and keep the
+involution $S$.
+
+\begin{theorem}\label{thm18}
+Under the finite checks of Section~\ref{c18-data}, there are a compact $\Lambda\subset\Sigma$ with $P\Lambda=\Lambda$
+and $P$ continuous there, and its compact flow saturation $K$, satisfying
+\[
+ \ent(P|_\Lambda)>\tfrac12\log(2.09064),\qquad
+ \ent(\flow_1|_K)>296197/10^6 .
+\]
+\end{theorem}
+
+Mrozek, Srzednicki and Wanner \cite[Theorem~5.6]{MSW} prove, without integrating the field, that the first return to
+a section of the invariant part of their block at $r=18$ is semiconjugate to the full two-shift. Their result is
+stronger on its own return clock. Our first bound counts every downward crossing of the plane; identifying the two
+clocks would require tracking intervening crossings, and we make no such identification. A block without
+integration carries no information on flight time. The second bound uses an explicit cost in ODE time for each tube,
+which is what the present method adds.
+
+\subsection{From local tests to genuine itineraries}\label{c18-proof}
+
+A slice has coordinates
+$\Phi(t,\xi)=\gamma(t)+E(t)\xi$ on $[0,1]\times Q$ with
+$Q=[-1,1]^2$. The variable $t$ is a longitudinal coordinate.
+Write $D=\det D\Phi$ and $D_j$ for this determinant with column $j$
+replaced by $V(\Phi)$, numbering the $t$ column zero. On the whole box require
+\[
+ D>0,\quad D_0>0,\quad D_0\ge cD,\quad c>0 .
+\]
+On each face $\xi_1=\pm1$ require $\xi_1D_1>0$, and on each face
+$\xi_2=\pm1$ require $\xi_2D_2<0$. These conditions include corners.
+A tube is a chain of such slices. For every successive pair require an affine
+map $J$ with $\Phi_{\rm out}(1,\xi)=\Phi_{\rm in}(0,J\xi)$. A directed
+edge between tubes has the same condition with a symmetry $g\in\{I,S\}$
+applied to the outgoing point. In either case $J_1$ takes the two opposite
+first-coordinate faces into $(-\infty,-1]$ and $[1,\infty)$, in either
+order, and $|J_1|\le1$ implies $|J_2|\le1$ on $Q$.
+
+\begin{lemma}
+Every bi-infinite path in this finite graph is realized by a complete
+trajectory after transporting the tubes by the successive symmetries.
+The time in a tube $i$ is at most $U_i=\sum_{\rm slices}1/c$.
+\end{lemma}
+\begin{proof}
+The pullback vector field has components $D_j/D$ near the closed box by
+Cramer's rule. Its longitudinal speed is at least $c$. The chain rule
+takes trajectories to physical trajectories without any global injectivity
+assumption on $\Phi$. A path in the entrance square joining the two
+first-coordinate faces stretches across the exit square in the following
+sense. Stop each starting point at $t=1$ or at the first encounter with
+either outgoing side $\xi_1=\pm1$, whichever comes first. The inward
+second-coordinate signs preclude any other exit. Stopping is continuous
+by strict transversality, including a tie where the minimum of the two
+local hitting times is taken. At initial points on an outgoing side the
+outward derivative gives immediate exit and stopping times tend to zero.
+All times are bounded above by $1/c$.
+
+The stopped first coordinate is continuous, with endpoint values $-1,1$
+after a possible reversal. Take the first time on the path it reaches
+$1$ and the last preceding time it reaches $-1$. In between, all stopped
+points lie on $t=1$, and so do the endpoints by continuity. The subpath
+thus crosses the exit square. The same restriction of the path parameter
+using $J_1$ gives a crossing of the next entrance by the condition on $J_2$.
+Iterating gives a realization of any finite chain.
+
+The relation of full traversal of a closed slice, including its traversal
+time, is compact. Indeed the vector field is smooth near the box, the
+arcs remain there for uniformly bounded times, and a limit of such arcs
+still joins the two faces by continuous dependence. Equivalently extend
+the pullback smoothly with a cutoff outside a neighborhood of the box.
+Traversal times have a positive lower bound by the maximum longitudinal
+speed. Compactness in the product over all indices now gives bi-infinite
+realizations. They are physical orbits when an incoming transporter $H$
+is updated by $H_{\rm next}=Hg^{-1}$. These identities glue the physical
+endpoints, and equivariance preserves the vector field. Either initial
+transporter is allowed. Uniform lower time bounds ensure completeness.
+\end{proof}
+
+For a slice assign $-$ or $+$ if strictly below or above the plane.
+Otherwise assign D or U if every possible contact is strictly downward
+or upward, respectively. All the tubes below start and end on the plane.
+After repetitions of identical consecutive letters are removed, the word is
+\begin{equation}\label{c18-word}
+ \mathrm D\ {-}\ \mathrm U\ {+}\ \mathrm D\ {-}\ \mathrm U\ {+}\ \mathrm D.
+\end{equation}
+Each D run contains at most one contact, since on the compact run
+all zeros of $z-17$ are isolated, and two consecutive downward zeros
+are impossible. The same argument applies to U. The first and last
+D contacts are prescribed, and the intervening signs force one contact
+in each remaining oriented run. Therefore exactly two future downward
+contacts occur through the exit, which is the second. The argument is
+unchanged by either transporter.
+
+Take the compact set $\Lambda_0$ of transported entrances in all bi-infinite
+realizations of the strongly connected component used below. Compactness
+follows by imposing the closed incidence and traversal relations above
+together with the finite transporter choices. Shifting gives
+$P^2\Lambda_0=\Lambda_0$. The finitely many transverse contacts on each
+tube arc vary continuously. More explicitly, on the complement of small
+neighborhoods of those times there is a positive gap to the plane.
+At each contact the implicit function theorem preserves the orientation
+and uniqueness of the crossing, also excluding a spurious immediate
+return near the initial point. Hence the next two return times are
+continuous locally at each entrance. Put $\Lambda=\Lambda_0\cup P\Lambda_0$.
+Its return time is continuous, bounded and bounded away from zero.
+Sweeping from each point to the next return gives the compact invariant $K$.
+
+\subsection{Two clocks}\label{c18-clocks}
+
+Let $A$ be the adjacency matrix on the component. Each ordered pair
+has at most one edge. All 170 transported entrance rectangles are
+disjoint. Thus a symbol difference at step $j$ separates the section
+points at time $2j$ by a uniform positive distance. Every admissible finite
+path in the component extends to a bi-infinite path. If $v=A^{31}\mathbf1$
+satisfies $Av>2.09064v>0$ componentwise, the number of paths of length $n$
+is at least $C q^n$ with $q=\min_i(Av)_i/v_i>2.09064$. Taking one point
+per path gives the return estimate by separation over $2n+1$ observations.
+
+To compare with flow time, put $M(h)_{ij}=e^{-hU_i}A_{ij}$.
+Suppose $M(h)v>v$ componentwise for a positive vector $v$. By strictness
+the same holds at some $h'>h$. Starting at any fixed vertex, branch the
+tree of all paths until the sum of the $U_i$ over completed steps first
+exceeds $T$. A path of cost $u$ ending at $j$ has weight
+$e^{-h'u}v_j$. Expanding an internal vertex increases total weight.
+This finite tree therefore has at least $C'e^{h'T}$ leaves. Set
+$T_*=T+\max_i U_i$. Each leaf costs at most $T_*$ since its parent
+costs at most $T$. Distinct leaves are incomparable and differ in a
+symbol reached by time $T_*$ in both realizations. The extra step
+allows the first difference to occur at the terminal vertex.
+
+We justify separation in the same physical time coordinate. For every
+complete orbit in $K$ all plane contacts are transverse with a common
+positive lower bound on $|\dot z|$. Hence contact times are uniformly
+separated, by bounded $\ddot z$. Around each contact take a uniform small
+time window of radius $a$ with strict monotonicity and a uniform gap
+to the plane at its endpoints. Off these windows there is a uniform
+gap to the plane as well. Otherwise a limit point in compact $K$ on the
+plane would force a nearby contact by transversality. Choose $a$ so
+small that travel for time $a$ covers less than one third the minimum
+entrance separation. Two orbits starting on $\Sigma$ and sufficiently
+close throughout $[0,T_*+2a]$ must have matching contacts up to $T_*$,
+with the same orientation and times differing by at most $a$. Indeed
+each complete window forces a crossing, at most one by the separation
+of contact times, and no contact can be inserted in a gap. The common
+initial crossing is counted once. This contradicts the differing entrance
+symbols. Uniform continuity of $\flow_t$ for $0\le t\le1$ on $K$ converts
+this separation to separation at integer times up to $\lceil T_*+2a\rceil$,
+at a possibly smaller fixed distance. Since $T_*/T\to1$, this proves
+$\ent(\flow_1|_K)\ge h'>h$.
+
+\subsection{Finite certificate and replay}\label{c18-data}
+
+The supplementary manifest fixes the compressed rational graph.
+The 85 tubes comprise 18,681 slices with longitudinal degree at most five,
+two transverse coordinates and unit scale factors. There are 150 directed
+edges. The following computational inputs are used.
+\begin{enumerate}
+\item The tube verifier checks the determinant and speed inequalities on
+the full boxes, the four side signs and the affine junction conditions of
+Section~\ref{c18-proof}, including the stated symmetry on each edge.
+The verification uses polynomial bounds in Bernstein form and a
+rational fallback. The program also checks equality of the field with
+the displayed Lorenz field, terminal planes and separation of the 170
+entrances by projection onto planar edge normals.
+\item A first contact check uses the constant coefficient plus the interval
+of all possible higher powers on $[0,1]$, enlarged by the sum of absolute
+transverse coefficients. A second check takes the convex hull of degree-five
+Bernstein coefficients on all four longitudinal edges. In each coordinate
+this gives bounds for the whole slice by transverse affinity.
+The second check leaves 430 candidate slices for $z=17$ and proves
+$|xy-136/3|>45$ on their horizontal boxes by inspecting the four extreme
+products. Both methods give \eqref{c18-word} on all tubes.
+\item Mutual reachability gives the 38-vertex component listed in
+\texttt{pressure.txt}. The return estimate in Section~\ref{c18-clocks} uses only
+integer matrix-vector products. Each speed floor $c$ is positive and
+constant over the slices of its tube. The resulting $U_i$ are at most
+$2.576$. At $h=296197/10^6$ form
+\[
+ b_i=\left\lfloor10^9\sum_{k=0}^{11}\frac{(-hU_i)^k}{k!}\right\rfloor,
+ \qquad B_{ij}=b_i A_{ij}.
+\]
+Taylor's remainder has positive sign. Thus $M(h)\ge10^{-9}B$ entrywise.
+The positive vector $v=B^{30}\mathbf1$ satisfies $Bv>10^9v$.
+Table~\ref{c18-mult} lists all 38 multipliers and their destinations to
+check this last inequality independently with integer arithmetic.
+\end{enumerate}
+This completes the proof under the stated finite checks. The integer
+pressure calculation has a different role from the geometric verification.
+Items 1 and 2 are performed by the open-source library \texttt{dynacert}
+\cite{dynacert}. The second check in item 2 does not verify item 1.
+Lemma~\ref{special} gives an alternative to the counting argument of
+Section~\ref{c18-clocks} once one checks that no intermediate contact of an
+orbit of $K$ lies in the entrance set.
+
+\begin{table}[ht]
+\caption{Component and integer multipliers at the reported lower bound.
+Each destination receives the full row multiplier. Entries outside the
+listed destinations are zero. Indices start at zero.}\label{c18-mult}
+\centering\small
+\begin{tabular}{rrl@{\qquad}rrl}
+\toprule
+$i$ & $b_i$ & destinations & $i$ & $b_i$ & destinations\\
+\midrule
+3 & 505288744 & 79 & 44 & 477564787 & 76, 77\\
+5 & 503468544 & 70, 71 & 45 & 477353350 & 70\\
+7 & 501538008 & 62, 63 & 46 & 477051580 & 58, 59, 60, 62\\
+8 & 500534015 & 58, 59 & 48 & 476182818 & 57\\
+12 & 496166450 & 55 & 49 & 475606582 & 48, 49\\
+14 & 493739721 & 45, 46 & 54 & 471016514 & 39, 40, 41\\
+21 & 483334920 & 39, 40 & 55 & 469663542 & 28, 30, 31\\
+22 & 481500071 & 30, 31 & 57 & 466330614 & 21, 22, 25, 26\\
+25 & 475131273 & 22, 25 & 58 & 471107026 & 8, 12\\
+26 & 472622618 & 12, 14 & 59 & 473762208 & 21\\
+27 & 469848545 & 3, 5, 7 & 60 & 476171070 & 26, 27\\
+28 & 467143012 & 25, 26, 27 & 62 & 480427223 & 28, 30\\
+30 & 470284991 & 30, 31, 35 & 63 & 482336905 & 35, 36\\
+31 & 471563087 & 40, 41 & 70 & 493051462 & 44, 45\\
+35 & 475264295 & 44, 45, 46 & 71 & 494314497 & 49\\
+36 & 475904647 & 54 & 72 & 495532732 & 54, 55\\
+39 & 477255408 & 60, 62, 63 & 76 & 499984893 & 58\\
+40 & 477525644 & 70, 71, 72 & 77 & 501011445 & 62\\
+41 & 477705656 & 77, 79 & 79 & 502970182 & 70, 71\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Reproduction and disclosure}
+For $r=28$ the computer-assisted input uses CAPD 6.1.0 \cite{CAPD} and directed interval arithmetic; the verifier,
+its parameters and the reference transcript accompany this paper. The entropy inequality of
+Theorem~\ref{entropy} is checked by a separate dependency-free Rust program in exact rational arithmetic. For $r=18$
+the tube checks use the open-source library \texttt{dynacert} \cite{dynacert}, and the integer pressure test can be
+redone by hand from Table~\ref{c18-mult}. Guarantees depend on these implementations and on the build environment.
+No computation has been formalized in a proof assistant.
+
+\subsection*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full
+responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{Abramov}
+L. M. Abramov, \emph{On the entropy of a flow}, Dokl. Akad. Nauk SSSR \textbf{128} (1959), 873--875.
+\bibitem{BCSS}
+L. Blum, F. Cucker, M. Shub and S. Smale, \emph{Complexity and Real
+Computation}, Springer, 1998.
+\href{https://doi.org/10.1007/978-1-4612-0701-6}{DOI}.
+\bibitem{BSS}
+L. Blum, M. Shub and S. Smale, \emph{On a theory of computation and complexity
+over the real numbers: NP-completeness, recursive functions and universal
+machines}, Bull. Amer. Math. Soc. \textbf{21} (1989), 1--46.
+\href{https://doi.org/10.1090/S0273-0979-1989-15750-9}{DOI}.
+\bibitem{dynacert}
+Ruwad, \emph{dynacert}, open-source Rust library for certified dynamics,
+\url{https://github.com/Ruwad-io/dynacert}; the replay of Section~6 used commit \texttt{59c6add}.
+\bibitem{GTu}
+Z. Galias and W. Tucker, \emph{Validated study of the existence of short cycles for chaotic systems using
+symbolic dynamics and interval tools}, Internat. J. Bifur. Chaos \textbf{21} (2011), 551--563.
+\bibitem{GZ}
+Z. Galias and P. Zgliczy\'nski, \emph{Computer assisted proof of chaos in
+the Lorenz equations}, Physica D \textbf{115} (1998), 165--188.
+\href{https://doi.org/10.1016/S0167-2789(97)00233-9}{DOI}.
+\bibitem{GRZ}
+D. Gra\c ca, C. Rojas and N. Zhong, \emph{Computing geometric Lorenz
+attractors with arbitrary precision},
+\href{https://arxiv.org/abs/1702.04059}{arXiv:1702.04059}.
+\bibitem{CAPD}
+T. Kapela, M. Mrozek, D. Wilczak and P. Zgliczy\'nski,
+\emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis
+of dynamical systems}, Commun. Nonlinear Sci. Numer. Simul. \textbf{92}
+(2021), 105578. \href{https://doi.org/10.1016/j.cnsns.2020.105578}{DOI}.
+\bibitem{LKKK}
+G. A. Leonov, N. V. Kuznetsov, N. A. Korzhemanova and D. V. Kusakin, \emph{Lyapunov dimension formula for the global
+attractor of the Lorenz system}, Commun. Nonlinear Sci. Numer. Simul. \textbf{41} (2016), 84--103.
+\href{https://doi.org/10.1016/j.cnsns.2016.04.032}{DOI}.
+\bibitem{MSW}
+M. Mrozek, R. Srzednicki and T. Wanner, \emph{On detecting periodic orbits and Lorenz-like chaotic
+dynamics}, preprint (2026), \href{https://arxiv.org/abs/2612.02185}{arXiv:2612.02185}.
+\bibitem{MPR}
+C. G. Moreira, M. J. Pacifico and S. Roma\~na, \emph{Hausdorff dimension,
+Lagrange and Markov dynamical spectra for geometric Lorenz attractors},
+\href{https://arxiv.org/abs/1611.01174}{arXiv:1611.01174}.
+\bibitem{PC3756}
+H-Freax (GitHub submitter), \emph{Rigorous lower bound $\dim_H(\Lambda)\ge 4113/2000=2.0565$ for the classical Lorenz
+attractor}, solution to Physics Commons problem PC-90406, submitted 19 December 2026 and accepted on Physics Commons
+21 December 2026; AI-generated, not peer reviewed. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/3756}.
+\bibitem{PC3799}
+QingyunQian (GitHub submitter), \emph{Rigorous bounds $4121/2000\le\dim_H(\Lambda)\le 20651/10000$ for the classical Lorenz
+attractor}, solution to Physics Commons problem PC-90406, submitted 19 December 2026 and accepted on Physics Commons
+21 December 2026; AI-generated, not peer reviewed. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/3799}.
+\bibitem{Palmer}
+T. N. Palmer, \emph{Bell's theorem, non-computability and conformal cyclic
+cosmology: a top-down approach to quantum gravity},
+\href{https://arxiv.org/abs/2108.10902}{arXiv:2108.10902}, pp.~5--7.
+\bibitem{RV}
+E. Rego and P. Varandas, \emph{Hausdorff dimension and flexibility for
+attractors of non-uniformly hyperbolic flows}, preprint (2026),
+\href{https://arxiv.org/abs/2610.13160}{arXiv:2610.13160}.
+\bibitem{Walters}
+P. Walters, \emph{An Introduction to Ergodic Theory}, Graduate Texts in Mathematics 79, Springer, 1982.
+\bibitem{T}
+W. Tucker, \emph{A rigorous ODE solver and Smale's 14th problem},
+Found. Comput. Math. \textbf{2} (2002), 53--117.
+\end{thebibliography}
+\end{document}
