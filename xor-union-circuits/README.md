@@ -65,11 +65,6 @@ bash check_axioms.sh    # every constant uses only propext, Classical.choice, Qu
 No `sorry` and no `axiom`. Results cited from other works are explicit hypotheses of the
 Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
 
-## Use of AI
-
-The author used generative AI tools in the preparation of this work, including for proofs
-and code, and takes full responsibility for its content.
-
 ## Cite
 
 ```bibtex
