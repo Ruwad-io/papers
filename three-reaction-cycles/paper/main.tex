@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,amssymb,newtxtext,newtxmath,microtype}
+\usepackage[inner=27mm,outer=27mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{booktabs,mathtools,xcolor,tikz,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{15374F}
+\definecolor{sea}{HTML}{006957}
+\definecolor{rust}{HTML}{96451F}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Sameh Mohamed},pdftitle={Global classification of limit cycles in planar three-reaction quadratic mass-action systems}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Limit cycles in planar three-reaction systems}
+\fancyhead[R]{\small\color{ink}S. Mohamed}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\mg}{\mu_{\mathrm g}}
+\newcommand{\mh}{\mu_{\mathrm H}}
+\newcommand{\md}{\mu_{\mathrm d}}
+\newcommand{\lglo}{\lambda_{\mathrm g}}
+\newcommand{\lh}{\lambda_{\mathrm H}}
+\newcommand{\res}{\mathcal R}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\ddoi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=*}
+\setlength{\emergencystretch}{18pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{\vspace{-1.3cm}\color{ink}\bfseries Global classification of limit cycles in planar\\ three-reaction quadratic mass-action systems}
+\author{Sameh Mohamed}
+\date{\small Ruwad, Paris, France \enspace$\cdot$\enspace \texttt{abonur@ruwad.io} \enspace$\cdot$\enspace 21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Banaji, Boros and Hofbauer classified the planar three-reaction networks with at most bimolecular reactants that admit a nondegenerate Hopf bifurcation. They asked whether the remaining networks in their last two source configurations could have a limit cycle. A negative answer was given in a public, unrefereed repository in October 2026; we give an independent proof and determine the complete picture at fixed rates. For every two-species network that does admit such a bifurcation, the ratio of the first two rate constants, in a specified order, ranges over a single bounded open interval of oscillation. Throughout that interval the positive periodic orbit is unique, hyperbolic and attracting. Its maximum in a normalized concentration coordinate and its normalized period diverge at the lower endpoint. We give explicit endpoints except in one subfamily, where the lower endpoint is a computable real for rational shape parameters. There it is constant up to a critical shape and then decreases strictly. On the decreasing branch, neither the critical trajectory nor the graph of the threshold is algebraic. A comparison of divergence integrals, a modified energy and polynomial barriers give the proofs. No upper bound on product molecularity is imposed. Exact equality to the implicit threshold for rational inputs remains an open decision problem.
+\end{abstract}
+\noindent\textit{Keywords.} Mass-action kinetics, planar quadratic systems, limit cycle, Liénard equation, separatrix, bifurcation curve.
+
+\section{Introduction}
+
+How many reactions are needed for a chemical system to sustain an isolated oscillation? At a positive equilibrium, the reaction vectors must have a positive linear dependence. A planar system of rank two therefore needs at least three reactions. At this minimum, the distinction between the molecularities of reactants and products matters. If only the reactants are restricted to molecularity at most two, the differential equations are quadratic, but their coefficients still encode an infinite collection of networks.
+
+Consider, for instance,
+\[
+ 2X\longrightarrow4X+Y,\qquad X+Y\longrightarrow Y,\qquad
+ Y\longrightarrow X .
+\]
+Changing the rate of the middle reaction can remove an oscillation in either direction. With $\lambda=\kappa_2/\kappa_1$, this network has a limit cycle precisely for $1<\lambda<3$, independently of $\kappa_3>0$. At the upper endpoint the cycle shrinks into the equilibrium. As the lower endpoint is approached it grows unboundedly, even though the equilibrium stays in the interior. Both effects occur across entire families.
+
+Banaji, Boros and Hofbauer (BBH) classified the possible source configurations and determined the networks admitting a Hopf bifurcation \cite[Theorem~3]{BBH}. Their Cases 1--6 exclude periodic orbits, and Cases 7 and 8 allow centers but no isolated periodic orbits. In Cases 9 and 10 the Hopf bifurcations are supercritical. The question in \cite[Section~6]{BBH} concerns the converse for these last two configurations. Could a network incapable of a Hopf bifurcation still have a limit cycle? The answer is negative. This was proved earlier, in the public repository \cite{BPrepo} (24 October 2026), by a Li\'enard comparison; Theorem~\ref{main} contains an independent proof. The new part here is the global count at fixed rates, including rates far from a local bifurcation: uniqueness, hyperbolicity, the window of rates and the nature of its lower endpoint.
+
+The two boundaries have different mathematical descriptions. Linearization detects the upper one. To locate the lower one we follow a trajectory from a concentration minimum and ask whether it turns back. In one family this leads to a boundary value problem on an unbounded interval. Its solutions explain why a fixed finite list of polynomial tests on the reaction data and rates cannot capture the entire transition.
+
+\clearpage
+\subsection{The network statement}
+
+We consider two species and work in the open positive quadrant. A limit cycle means an isolated nonconstant periodic orbit, counted as a geometric orbit. The two ordered triples of source complexes are
+\begin{equation}\label{sources}
+ (2X,X+Y,Y)\quad\text{in Case 9},\qquad
+ (2X,X+Y,0)\quad\text{in Case 10}.
+\end{equation}
+Write the corresponding reaction vectors (product minus source) as
+$(A,d),(c,n),(m,j)$. These are nonzero integer vectors of rank two. Products have nonnegative integer coordinates. Thus $A\ge-2$, $d,m\ge0$, $c,n\ge-1$, and $j\ge-1$ in Case 9 or $j\ge0$ in Case 10. The rate constants $\kappa_i$ are positive. As in BBH, the order in \eqref{sources} fixes the notation for the rates. We use the following conditions, equivalent to their Hopf conditions.
+
+\begin{itemize}
+\item In both cases require $c=-1$ and $A,d>0$.
+\item In Case 9 require
+\[
+  D=d+An>0,\quad e=-nm-j>0,\qquad q=Ae/D>m .
+\]
+\item In Case 10 require
+\[
+  n=-1,\quad d>A,\quad m>0,\qquad k=(m-j)/(d-A)>m/A .
+\]
+\end{itemize}
+When $m=0$ in Case 9 these conditions force $j=-1$. In Case 9 with $m>0$ they force $n\in\{-1,0\}$ and amount, apart from the common conditions, to $(d/A+j/m)/2<-n<d/A$. Denote the applicable list by \textup{(H)}. It is a property of the network.
+
+\begin{theorem}[Global classification]\label{main}
+For either triple in \eqref{sources}, failure of \textup{(H)} excludes every positive periodic orbit at every choice of rates. Under \textup{(H)} there are constants $0<\lglo<\lh$ depending only on the reaction vectors such that a positive periodic orbit exists exactly when
+\begin{equation}\label{window}
+             \lglo<\lambda=\kappa_2/\kappa_1<\lh .
+\end{equation}
+It is unique, hyperbolic and attracting. The upper endpoint is the supercritical Hopf value. At the lower endpoint the equilibrium is still a source. The maximum of the coordinate $s$ defined below and the period in the time of \eqref{norm} both tend to infinity as $\lambda\downarrow\lglo$.
+\end{theorem}
+
+Combining Theorem~\ref{main} with the exclusions and center alternatives of BBH gives the isolated-cycle count for the whole two-species three-reaction class with at most bimolecular reactants. In Case 7, with sources $(X,X+Y,Y)$ and reaction vectors $(c_i,d_i)$, division by $xy$ gives divergence $-\kappa_3c_3/x^2-\kappa_1d_1/y^2$. Both coefficients $c_3,d_1$ are nonnegative. If both vanish the divided field has a stream function on the quadrant, so regular closed orbits occur in families. In Case 8 the sources $(2X,X+Y,X)$ yield an affine system after division by $x$, again excluding isolated periodic orbits.
+
+If the three source vectors are collinear, a common positive monomial can be removed and the remaining vector field depends on one monomial only. A periodic orbit would enclose an equilibrium, whose entire monomial level curve would then be stationary and would have to cross the orbit. A monomial level curve in the positive quadrant is a line in logarithmic coordinates. The constant-field case is immediate. Rank less than two also excludes a cycle.
+
+\subsection{The rate window in normalized variables}
+
+For reference, the mass-action vector field at concentrations $(x_{\rm old},y_{\rm old})$ is the sum of the three reaction vectors multiplied by their rates and source monomials. Divide both concentrations by $\sigma$ and multiply physical time by $\kappa_1\sigma$, where $\sigma=\kappa_3/\kappa_1$ in Case 9 and $\sigma=\sqrt{\kappa_3/\kappa_1}$ in Case 10. The resulting variables $(x,y)$ satisfy
+\begin{equation}\label{raw}
+ (\dot x,\dot y)=(A,d)x^2+\lambda(c,n)xy+(m,j)
+ \begin{cases}y&\text{in Case 9},\\1&\text{in Case 10}.\end{cases}
+\end{equation}
+The quadrant is forward invariant for as long as a solution exists, by the mass-action sign condition on each axis and local uniqueness. Under (H) put
+\[
+\begin{array}{c|c|c|c|c}
+ &s&Y&\text{shape parameters}&\text{rate parameter}\\ \hline
+ 9&(\lambda x-m)/q&\lambda^2 y/(Aq)&a=m/q,\ b=-nq/e&\mu=\lambda e/(Aq)\\[2pt]
+ 10&x/\sqrt{k}&\lambda y/(A\sqrt{k})&a^2=m/(Ak),\ \gamma=(d-A)/A&\mu=\lambda/A
+\end{array}
+\]
+In Case 9, $\dot x>0$ on $\lambda x\le m$, so a periodic orbit lies in $s>0$. Multiply the time of \eqref{raw} by $Aq/\lambda$ or $A\sqrt{k}$, respectively. Direct substitution yields
+\begin{equation}\label{norm}
+ \dot s=s(h-Y),\qquad \dot Y=\mu(R-SY),\qquad B=Sh-R,
+\end{equation}
+where
+\begin{equation}\label{table}
+\begin{array}{c|c|c|c|c}
+ &h&R&S&B\\ \hline
+ 9 &(s+a)^2/s &(1+b)(s+a)^2&1+bs&(1-s)h\\[2pt]
+ 10&s+a^2/s&(1+\gamma)s^2+a^2-\gamma&s&\gamma(1-s^2).
+\end{array}
+\end{equation}
+We will prove the results on the following continuous parameter ranges:
+\begin{align}
+ &0\le a<1,\quad b>-1,\quad b\ge0\ \text{if } a>0 &&\text{(Case 9)},\label{shape}\\
+ &0<a<1,\quad 0<\gamma\le a^2 &&\text{(Case 10)}.\nonumber
+\end{align}
+Indeed $1+b=d/D$ in Case 9 and $a^2-\gamma=j/(Ak)$ in Case 10. The unique equilibrium is $(1,h(1))$. Its determinant is $-\mu B'(1)>0$ and its trace is $h'(1)-\mu S(1)$. Write $\mg,\mh$ for the endpoints in $\mu$ and set
+\begin{equation}\label{rates}
+\begin{array}{c|c|c|c|c}
+ &\mh&\md&\ell&K\\ \hline
+9 &(1-a^2)/(1+b)&(1+\sqrt{1+b})^{-2}&1-\mu b&\mu\\
+10&1-a^2&(\sqrt{1+\gamma}-\sqrt\gamma)^2&1-\mu&\mu\gamma .
+\end{array}
+\end{equation}
+The value $\md$ marks the disappearance of a direction of escape. For $0<\mu\le\md$ let $\alpha\le C$ be the two roots of $Q(v)=v^2-\ell v+K$. Both are in $(0,1)$, as shown in Section~\ref{shoot}.
+
+\begin{theorem}[Endpoints]\label{endpoints}
+In the ranges \eqref{shape}, $0<\mg\le\md$ and $\mg<\mh$. For $0<\mu<\mh$, there is one periodic orbit if $\mu>\md$. For $\mu\le\md$ in this same trace range the following rules apply.
+\begin{enumerate}[label=(\roman*)]
+\item In Case 10 there is a cycle exactly when $C<a^2$.
+\item In Case 9 with $a=0$ there is no cycle. With $a>0$ and $b=0$ there is a cycle exactly when $C<a$.
+\item In Case 9 with $a,b>0$, set $z_0=1-\alpha$, $H=a^2-Cz_0$. There is no cycle if $a\le C$, and one if $a\ge z_0$. In $C<a<z_0$ there is no cycle for $H\le0$, and one for $H\ge\alpha(z_0-a)^2$. Throughout this family, including the intervening strip, the lower endpoint is the supremum of the rational rates admitting the strict lower polynomial certificate in Theorem~\ref{cert}.
+\end{enumerate}
+\end{theorem}
+
+In (i) and the $b=0$ part of (ii), let $c_0$ be the comparison value $a^2$ or $a$. If $c_0$ is at most the double root, then $\mg=\md$. Otherwise insert $c_0$ for $v$ in \eqref{rootfunction} below. For $a=0$ one always has $\mg=\md$. The example opening this paper has $a=1/2$, $b=0$ and $\mu=\lambda/4$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9.6cm,y=4.7cm,font=\small]
+\fill[sea!13] (0,.25)--(.5,.25) -- plot[domain=.5:1,samples=60](\x,{\x*(1-\x)}) -- plot[domain=1:0,samples=70](\x,{1-\x*\x})--cycle;
+\draw[->] (0,0)--(1.075,0) node[right]{$a$};
+\draw[->] (0,0)--(0,1.1) node[above]{$\mu$};
+\draw[densely dotted,gray] (.5,0)--(.5,.75) (0,.25)--(1,.25);
+\draw[ink,very thick] plot[domain=0:1,samples=70](\x,{1-\x*\x});
+\draw[rust,very thick] (0,.25)--(.5,.25) -- plot[domain=.5:1,samples=60](\x,{\x*(1-\x)});
+\node[ink,above right] at (.62,.62) {$\mu_{\rm H}=1-a^2$};
+\node[rust,below] at (.25,.245) {$\mu_{\rm g}=1/4$};
+\node[rust] at (.665,.075) {$a(1-a)$};
+\draw[rust,thin,->] (.74,.083)--(.805,.15);
+\node[sea] at (.255,.55) {one attracting cycle};
+\node[left] at (0,1){$1$};
+\node[left] at (0,.25){$1/4$};
+\node[below] at (.5,0){$1/2$};
+\node[below] at (1,0){$1$};
+\node[below left] at (0,0){$0$};
+\end{tikzpicture}
+\caption{Exact rate window in Case 9 with $b=0$. Both boundaries are excluded. The lower boundary separates from the double-root value at $a=1/2$. The shaded region is open relative to $0\le a<1$. For positive $b$ the corresponding transition is described by Theorem~\ref{plateau}.}\label{fig}
+\end{figure}
+
+\subsection{Related results and the organization of the proof}
+
+The network criterion for Hopf bifurcation and its criticality are due to BBH \cite{BBH}. Their later work \cite{BBH2} concerns local bifurcations with few reactions and low product molecularity. The particular network singled out in their earlier conclusion was also treated by a power-law Dulac multiplier in \cite{TAC}. The exclusion of periodic orbits for all networks that fail the Hopf condition is proved in \cite{BPrepo}, an AI-generated and unrefereed manuscript. It concerns only those networks; for the networks that satisfy the condition, uniqueness, hyperbolicity, the rate window and the nature of its lower endpoint are the subject of this paper. Criteria for at most one or two limit cycles of generalized Li\'enard systems were given recently in \cite{CCT}. We give a uniform argument for all networks in \eqref{sources}. The number of reactions matters. Broader classes of planar chemical systems admit much richer cycle counts \cite{CE}.
+
+There is also a connection with the study of quadratic vector fields up to affine transformations. For instance, for $a,b>0$ and $ab\ne1$, the continuation of Case 9 outside the quadrant has a finite saddle-node at $(-a,0)$ and a second finite singularity. Indeed on a local center manifold at the former, $\dot s=(1+a)(s+a)^2/(1-ab)+O((s+a)^3)$ and the transverse eigenvalue is $\mu(ab-1)$. The vertical direction at infinity is a saddle-node as well. In coordinates $p=s/Y$, $w=1/Y$, multiplying the field by $w$ gives a nonzero eigenvalue $-1$ in the $p$ direction and $w'=\mu w^2+O(w^3)$ on a center manifold $p=O(w^2)$. This connects the family to the setting of Artés, Mota and Rezende \cite{AMR}, who study the larger family with a finite and an infinite saddle-node. They give minimum cycle counts and leave open the possibility of additional pairs in general. Our count uses the coefficient restrictions of \eqref{table}.
+
+The proof of uniqueness draws on the Liénard comparison of Zhang \cite{Zhang} and Brechmann and Rendall \cite[Theorems 2 and 3]{BR}. We include a proof of the form needed here. In Case 9 the usual monotonicity quotient can fail on one side of the equilibrium. An energy estimate places two cuts inside the projection of each cycle, and we change the differential form used on one outer strip. This yields a strict comparison even in the event of a neutral return multiplier. Other sufficient conditions for quadratic systems appear in \cite{LZ}.
+
+The lower endpoint raises a separate global question. Connections at infinity also occur in the Selkov oscillator \cite{BR2}. Algebraic bounds for a global bifurcation curve were developed for the Bogdanov--Takens system in \cite{Gasull}. We use polynomial inequalities on a compactified shooting interval and prove their completeness away from the threshold. In Sections~\ref{algcurve}--\ref{obstruction} we distinguish two algebraic questions, one about a single trajectory and the other about a parameter locus. Nonalgebraic bifurcation sets for quadratic fields have a long history \cite{Coppel,DF,ALSV}. In our setting a polynomial relation for the threshold would give one for a limiting integral with a logarithmic singularity. This leads to an obstruction even for integral stoichiometry. Corollary~\ref{boolean} specifies which finite tests it excludes. Section~\ref{examples} gives exact integer examples and explains why equality for rational rates is a separate question.
+
+\input{local}
+\input{uniqueness}
+\input{shooting}
+\input{certificates}
+\input{algebra}
+\input{examples}
+\input{references}
+\end{document}

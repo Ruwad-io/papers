@@ -1,0 +1,83 @@
+\section{Exclusions and the Hopf endpoint}
+
+\subsection{Two identities}
+On a strip with coordinates $(z,Y)$ consider an analytic system
+\[
+ V=\dot z=Y-h(z),\qquad \dot Y=R_0(z)+S_0(z)Y .
+\]
+Write $X$ for the field, $f=h'-S_0$, $g=-R_0-S_0h$, and $w=Y-\int S_0(z)\,\dd z$.
+Then $\dot V=-g-fV$, $\dot w=-g$. For any real number $r$ set $k_r=f-rg$.
+We have
+\begin{equation}\label{weighted}
+ \diver(e^{-rw}X)=-e^{-rw} k_r,\qquad
+ I(\Gamma):=\oint_\Gamma -f\,\dd t=\oint_\Gamma -k_r\,\dd t
+\end{equation}
+on every periodic orbit $\Gamma$. In particular, if $k_r$ has one weak sign throughout the strip and is not identically zero, Green's theorem excludes periodic orbits.
+
+On the section $z=z_*$, $V=\eta>0$, denote a local first return by $P(\eta)$ and its time by $T(\eta)$. Liouville's formula and the normal velocities $\eta,P(\eta)$ give
+\begin{equation}\label{logreturn}
+ J(\eta):=\int_0^{T(\eta)}-k_r\,\dd t
+ =\log\frac{P'(\eta)P(\eta)}{\eta}-r(P(\eta)-\eta).
+\end{equation}
+Indeed, the determinant of the transported tangent to the section and the field changes by the factor $\exp\int -f\,\dd t$. Differentiating the return time adds only a multiple of the field. The last term follows from integrating $-\dot w=g$.
+
+\subsection{Networks failing (H)}
+We first work in \eqref{raw}. For a multiplier $M>0$ put $\Delta_M=xy\,\diver(MX)/M$. If $c\ge0$, take $M=x^{-2}y^{-1}$. Then
+\[
+ \Delta_M=-dx^3-\lambda cxy^2-
+ \begin{cases}2my^2&\text{in Case 9},\\2my+jx&\text{in Case 10}.\end{cases}
+\]
+If this vanishes identically, $\dot x=Ax^2$ precludes a cycle even when $A=0$. Otherwise Green's theorem applies. Hence assume $c=-1$.
+
+\paragraph{Case 9.}
+If $A\le0$ and $m=0$, $x$ decreases. For $A\le0$ and $m>0$ the multiplier $M=x^{-2}y^{-1}\exp(\lambda x/m)$ gives
+\[
+ \Delta_M=\lambda Ax^3y/m-dx^3-\big((\lambda x-m)^2/m+m\big)y^2<0.
+\]
+Let $A>0$. At an extremum of $x$ on a periodic orbit we have $t_0:=\lambda x-m>0$, so this holds on its entire disk. In coordinates $z=-\lambda^{-1}\log t_0$, $Y=y$, we have $h=Ax^2/t_0$, $R_0=dx^2$, $S_0=nt_0-e$, whence
+\[
+ f=e-nt_0+\frac A\lambda(m^2/t_0-t_0),\qquad
+ g=\frac{(Ae-Dt_0)(t_0+m)^2}{\lambda^2t_0}.
+\]
+An equilibrium requires $g=0$, $Y=h$. When $D=0$, either there is none or $e=0$ and the reaction vectors are collinear. At an isolated zero the determinant $g_z$ has the sign of $D$. A periodic orbit has index one, so it requires $D>0$ and $q=Ae/D>0$.
+
+For $m=0$ this forces $j=-1$. If $d=0$ then $\diver(X/(xy))=A/y>0$, settling the sole remaining exception to (H) here. For $m>0$, integrality and $e>0$ imply $n\le0$, hence $d>0$. If $q\le m$, take $r=\lambda A/(2mD)$. Then
+\[
+ k_r=e-nt_0+\frac{A(t_0+m)}{2m\lambda t_0}
+ \big[(m-t_0)^2+(m-q)(t_0+m)\big]>0.
+\]
+This covers in particular the example $(A,d,c,n,m,j)=(1,2,-1,-1,1,0)$ of \cite[Section~6]{BBH}, where $q=m$.
+
+\paragraph{Case 10.}
+If $n\ge0$, $y$ increases, since rank two excludes $d=n=j=0$. Thus $n=-1$. For $A\le0$, $\Delta_{1/(xy)}=Ax^2y-dx^3-my-jx<0$ by nontriviality of the third reaction. For $A>0$, take $z=-\lambda^{-1}\log x$, $Y=y$, so that $h=(Ax^2+m)/(\lambda x)$, $R_0=dx^2+j$, $S_0=-\lambda x$. Then
+\[
+ f=(\lambda-A)x+m/x,\qquad g=m-j-(d-A)x^2 .
+\]
+The same index argument forces $d>A$ and $m>j$. If both differences vanish, the rank is one. When $Ak\le m$ use $r=m/((d-A)k\sqrt{k})$ to obtain
+\[
+ k_r=\lambda x+(m/k-A)x+\frac m k(k-x^2)(1/x-1/\sqrt{k})>0 .
+\]
+This proves the exclusion in Theorem~\ref{main}.
+
+\subsection{Trace zero and the stable side}
+
+Henceforth use \eqref{norm} with $z=-\log s$, $z_*=0$, $R_0=\mu R$, $S_0=-\mu S$. Thus $g=\mu B$ has the sign of $z$, $g_z(0)>0$, and
+\begin{equation}\label{damping}
+ f=\mu S-sh_s=
+ \begin{cases}\mu(1+bs)+a^2/s-s &\text{in Case 9},\\
+ \mu s-s+a^2/s &\text{in Case 10}.\end{cases}
+\end{equation}
+We use the argument $s$ for these functions when convenient, writing $f(1)$ for the value at equilibrium. Put $H_f=f/g$ away from the zero of $g$. A star indicates $\mu=\mh$.
+
+In Case 10, $H_{f,*}=a^2/(\mh\gamma s)$ extends through $s=1$. In Case 9 with $a>0$ the extension is
+\[
+ H_{f,*}=\frac{(1-\mh b)s+a^2}{\mh(s+a)^2}.
+\]
+Here $0<1-\mh b\le1$. The derivative has the sign of $(1-\mh b)(a-s)-2a^2$, so the function decreases strictly for $s\ge1$ and its minimum on $[0,1]$ is at an endpoint. Its value at zero is strictly larger than its value at one.
+In both cases $r_*=H_{f,*}(1)$ gives $k_{r_*,*}>0$ off $s=1$, with a zero of exact order two there. For $\mu\ge\mh$, taking $r=r_*\mh/\mu$ adds $(\mu-\mh)S\ge0$ to this expression. Finally in Case 9 with $a=0$, including negative $b$, use
+\[
+ k_1=\mu(1-s)^2+s f(1).
+\]
+Equation \eqref{weighted} now excludes a cycle for every $\mu\ge\mh$.
+
+For completeness we recover the criticality of BBH in the full continuous ranges \eqref{shape}. At $\mh$, $k_r=L_0z^2+O(z^3)$ with $L_0>0$ for the indicated multiplier. With $\nu^2=g_z(0)>0$, linearization gives $z(t)=\eta\sin(\nu t)/\nu+O(\eta^2)$ and $T=2\pi/\nu+O(\eta)$. The return extends analytically to $\eta=0$ by polar coordinates in the linear center coordinates, where the angular velocity is bounded away from zero. Thus $J=-L\eta^2+O(\eta^3)$ with $L>0$. Substituting $P=\eta+p_2\eta^2+p_3\eta^3+O(\eta^4)$ into \eqref{logreturn} gives $3p_2=0$, then $4p_3=-L$. The trace derivative is $-S(1)<0$, so the derivative of the linear return multiplier in $\mu$ is strictly negative as well. The implicit function theorem applied to $(P-\eta)/\eta$ gives a supercritical branch on $\mu<\mh$.

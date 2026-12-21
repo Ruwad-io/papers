@@ -1,0 +1,62 @@
+\section{Two integer examples and the scope of decision}\label{examples}
+
+\begin{example}[A simple-root threshold]\label{integer}
+Take Case 9 with $(A,d,c,n,m,j)=(5,9,-1,-1,3,-1)$. Then $D=e=4$, $q=5$, $a=3/5$, $b=5/4$, $\mu=4\lambda/25$, $\md=4/25$ and $\mh=64/225$. The rate window is $(25\mg/4,16/9)$ in $\lambda$, where
+\begin{equation}\label{bracketone}
+ \frac{460289273}{3019898880}<\mg<\frac{1150723183}{7549747200}.
+\end{equation}
+The width in $\mu$ is $1/15099494400$. The two endpoints are certified by columns $L_1,U_1$ of Table~\ref{controltable} and Theorem~\ref{cert}.
+\end{example}
+
+\begin{example}[A double-root threshold]\label{platex}
+At $b=3$, $\md=1/9$ and $r=1/3$. Columns $L_2,U_2$ certify
+\begin{equation}\label{brackettwo}
+ \frac{12248791978}{25769803776}<a_*(3)<\frac{12248791981}{25769803776}.
+\end{equation}
+Indeed, Lemma~\ref{deflated} gives ordinary escape on the left and a cycle on the right, so Theorem~\ref{plateau} gives strict bounds of width $2^{-33}$. For $(A,d,c,n,m,j)=(3,4,-1,-1,57,17)$ we obtain $e=40$, $q=120$, $a=19/40$, $\mu=\lambda/9$, hence $\lglo=1$ exactly. Changing $(m,j)$ to $(357,107)$ gives $e=250$, $q=750$ and $a=119/250$. Now there is a cycle at $\lambda=1$ since $a>a_*(3)$ and $\mh>1/9$.
+\end{example}
+
+\paragraph{Exact verification.}
+The table gives Bernstein coefficients $p_i$ of a degree $n$ polynomial $p$. Set $t=x/(1-x)$, $d_0=1+t$ and $P=\sum_{i=0}^n\binom ni p_i t^i$. Thus $p=P/d_0^n$. For a lower column use $\sigma=1$, for an upper column $\sigma=-1$. Form
+\begin{align*}
+ W&=\sigma d_0^{2n+2}\res(p)\\
+ &=\sigma\big[-t^2(P^2-\ell P d_0^n+\mu d_0^{2n})
+  +(\mu/a)t((1-a)d_0^{2n}-P d_0^n)\\
+ &\hspace{35mm}+(\mu/a)d_0^{2n}-P d_0^n-t^2P(d_0P'-nP)\big],
+\end{align*}
+where $P'$ is in $t$. Substituting the respective endpoints of \eqref{bracketone} or \eqref{brackettwo} and collecting coefficients gives the checks below. Each lower bound is for the smallest $[t^i]W/\binom{D_0}{i}$, $0\le i\le D_0=\deg W$.
+\[
+\begin{array}{c|rrrr}
+ &L_1&U_1&L_2&U_2\\\hline
+ n &8&8&16&16\\
+ D_0 &18&18&33&33\\
+ \text{strict lower bound}&10^{-11}&10^{-13}&10^{-12}&10^{-13}
+\end{array}
+\]
+These are the signed Bernstein coefficients after removal of $(1-x)^{2n+2-D_0}$. The upper columns also have $2p_n<\ell$ and $2p_n=\ell$, respectively. All numbers needed to check the examples by integer arithmetic are included here. The accompanying data allow replay in \texttt{dynacert}. Numerical search for coefficients is separate from the exact check.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact controls for Examples~\ref{integer} and \ref{platex}. Divide the integers in the first two data columns by $2^{54}$ and in the last two by $2^{55}$. A star denotes $1/3$ without scaling.}\label{controltable}
+\small\setlength{\tabcolsep}{6pt}
+\makeatletter\let\ControlRows\@@input\makeatother
+\begin{tabular}{r r r r r}
+\toprule
+$i$ & $L_1$ & $U_1$ & $L_2$ & $U_2$\\\midrule
+\ControlRows controls.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Rates specified by approximation]\label{halting}
+Even for the fixed network in Example~\ref{integer} there is no algorithm that always recognizes equality to the lower threshold when a real rate is given by a program producing rational approximations with requested error $2^{-n}$.
+\end{proposition}
+\begin{proof}
+Given any program set $\mu=\mg+\delta$, where $\delta=0$ if the program never halts and $\delta=2^{-k-10}$ if it halts at step $k\ge0$. This rate stays below $\md$ by \eqref{bracketone}. Approximate $\mg$ within $2^{-n-1}$ by Theorem~\ref{cert} and simulate steps zero through $n$, adding the correction if detected. This gives the required approximation uniformly. Equality would decide nonhalting. The same reduction applies after rational rescaling to $\lambda$, increasing the requested precision by a fixed number of bits.
+\end{proof}
+
+\paragraph{What remains open.}
+Corollary~\ref{boolean} concerns a uniform finite formula and Proposition~\ref{halting} concerns programs naming real numbers. Neither rules out a terminating arithmetic procedure of unbounded complexity for rational data. Nonalgebraicity of the graph also says nothing about irrationality at a particular rational shape. We leave open whether rational data can lie on the simple-root threshold of Case 9 with $a,b>0$ and how to decide exact equality for all rational inputs, including the end of the plateau.
+
+\paragraph{Acknowledgements.}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.

@@ -1,0 +1,73 @@
+\section{Uniqueness for positive trace}\label{unique}
+
+We now have $f(1)<0$. In the $(z,V)$ plane the equilibrium is a source. Each periodic orbit surrounds it by the index theorem, so distinct orbits are nested. Each crosses each half of $V=0$ exactly once, since the crossings are transverse and in the same direction on each half. The Jordan curve theorem gives the same conclusion on $z=0$, $V>0$. Thus $z$ has one minimum and one maximum per circuit, and the orientation in $(z,Y)$ is clockwise. By \eqref{weighted}, for \emph{every} $r$ the projection of each cycle contains a point with $k_r>0$, since $k_r<0$ near $z=0$.
+
+\begin{lemma}[Comparison across two cuts]\label{cuts}
+Suppose for each cycle $K$ one can choose $r$ and two cuts $z_-<0<z_+$ strictly inside its projection such that $k_r$ vanishes at both cuts and is negative between them. On each outer strip suppose there is a smooth one-form $\omega$ vanishing at the cut, with $\omega(X)=-k_r$ and $\dd\omega\ge0$ relative to $\dd z\wedge\dd Y$. It suffices to have the forms near $K$ and between $K$ and every outer cycle. Then every cycle is hyperbolic attracting and there is at most one.
+\end{lemma}
+
+\begin{proof}
+In the middle strip outside the disk of $K$ and in a neighborhood of its boundary, $V\ne0$. Indeed the intervening segment of $V=0$ is inside $K$. Use
+\[
+ \omega=-\frac{k_r}V\,\dd z,\qquad
+ \dd\omega=-\frac{k_r}{V^2}\,\dd z\wedge\dd Y .
+\]
+This joins the other forms continuously. For an outer cycle $L$, Stokes' theorem on the three pieces of the annulus gives $I(L)-I(K)=-\iint\dd\omega<0$, strictly by the middle strip.
+
+To treat a possible neutral cycle take the section of \eqref{logreturn} at $z_*=0$ and let $\eta_0$ represent $K$. Then $P'(\eta_0)=e^{I(K)}$. If $I(K)=0$, \eqref{logreturn} gives $P''(\eta_0)=J'(\eta_0)$. Parametrize the returning arcs by
+\[
+ \sigma(\eta,u)=\Phi_{uT(\eta)}(0,h(1)+\eta),\qquad 0\le u\le1,
+\]
+where $\Phi$ is the flow and $h(1)$ denotes the value at $s=1$. Differentiation gives
+\[
+ J'(\eta_0)=\int_0^1\dd\omega(\sigma_\eta,\sigma_u)\,\dd u<0 .
+\]
+The endpoint terms vanish on the section and cancel at the transverse cuts. The determinant of the ordered pair in the integrand has the sign of $\det((0,1),X)=-\eta_0$ because the flow preserves orientation and the term in $T'$ is tangent. Strictness again comes from the middle arcs.
+
+If $I(K)\ge0$, the return therefore repels from inside, including when $P'=1$ by the negative second derivative. A nonperiodic trajectory just inside stays in the disk and cannot tend to $K$. A small strictly outgoing neighborhood excludes the source from its positive limit set. By Poincaré--Bendixson it tends to an inner cycle, whose multiplier is at most one. Comparison with $K$ gives $I(K)<0$, a contradiction. Finally two attracting cycles would bound a compact invariant annulus without equilibria. A nonperiodic trajectory there would have a cycle as its negative limit set, impossible for an attracting hyperbolic cycle.
+\end{proof}
+
+If $H_f$ increases strictly in $z$ on either side of zero, take $\omega=(H_f-r)\,\dd w$ outside, so $\dd\omega=(H_f)_z\,\dd z\wedge\dd Y$. For a projection $[l,u]$ take $r_0=H_f(l)$. Then $k_{r_0}\le0$ on $[l,0]$, so it is positive somewhere in $(0,u)$. This persists for $r>r_0$ sufficiently close, while $k_r(l)>0$. The monotonicities give the cuts. This proves the version of the Zhang criterion we need. In Case 10,
+\[
+ H_f=\frac{a^2}{\mu\gamma s}
+       -\frac{(\mh-\mu)s}{\mu\gamma(1-s^2)}
+\]
+decreases strictly in $s$ on each side, which proves uniqueness and hyperbolicity there.
+
+\subsection{An energy estimate for Case 9}
+
+Write $T=\max_K s>1$. We first show that $0<H_f(T)<\rho$, with $\rho=1/\mu$ for $a>0$ and $\rho=+\infty$ for $a=0$. Since $f(1)<0$, $1-\mu b>0$ and $f$ decreases in $s$, giving the lower bound. For $a>0$,
+\[
+ k_\rho=s^2+(\mu b-2+2a)s+\mu+a^2-2a.
+\]
+It has roots $l_0<1<u_0$, with $1-l_0>u_0-1$ since its axis is left of one. A primitive $G$ of $g$ in $z$ satisfies
+\[
+ G_s=(s-1)W(s),\qquad W(s)=\mu(1+a/s)^2.
+\]
+Suppose $T\le u_0$. Positivity of $k_\rho$ somewhere forces $\min_K s<l_0$, in particular $l_0>0$. Follow the increasing arc from $l_0$ to $T$. On it $U=1+\rho V$ satisfies $\dot U+fU=k_\rho\le0$, with terminal value one. An integrating factor gives $U>0$ all along this arc. Hence
+\[
+ E=G+\frac{\rho V-\log(1+\rho V)}{\rho^2},
+ \qquad \dot E=-\frac{k_\rho V^2}{1+\rho V}\ge0 .
+\]
+At the start $E\ge G(l_0)$ and at the end $E=G(T)$. But $W$ is positive and nonincreasing, so
+\[
+ G(l_0)-G(1)=\int_0^{1-l_0}uW(1-u)\,\dd u
+ >\int_0^{u_0-1}uW(1+u)\,\dd u=G(u_0)-G(1).
+\]
+Since $G(u_0)\ge G(T)$ this is impossible. Thus $k_\rho(T)>0$, giving the upper bound since $g(T)<0$.
+
+\subsection{Changing the form on one side}
+For $0\le r<\rho$, $k_r$ is convex in $s$. For $a>0$ interpolate between $f$ and $k_\rho$. For $a=0$, $f$ is affine and $g$ concave. Consequently
+\begin{equation}\label{tangent}
+ M_r=(H_f-r)h=\frac{k_r}{\mu(1-s)},\qquad
+ (M_r)_s=\frac{(1-s)(k_r)_s+k_r}{\mu(1-s)^2}
+ \le\frac{f(1)}{\mu(1-s)^2}<0
+\end{equation}
+by the supporting tangent inequality. On $s>1$, $M_0>0$ and $h$ increases, so $H_f=M_0/h$ decreases. Put $r_0=H_f(T)$. Then $k_{r_0}\le0$ on $[1,T]$ and is positive somewhere in the projection with $s<1$. For $r$ slightly larger, still below $\rho$, the latter property persists and $k_r(T)>0$. Monotonicity of $H_f$ on $s>1$ and of $M_r$ on $s<1$ supplies the two interior cuts.
+
+Keep $(H_f-r)\,\dd w$ on the outer strip with $s>1$. On the other outer strip $M_r>0$ and we use
+\[
+ \omega=\frac{M_r}{Y}\left(\dd Y+\frac{\mu R}h\,\dd z\right),\qquad
+ \dd\omega=\left(\frac{(M_r)_z}{Y}+\frac{\mu R M_r}{hY^2}\right)\dd z\wedge\dd Y>0 .
+\]
+Indeed $\dot Y+(\mu R/h)\dot z=-(g/h)Y$, and $(M_r)_z>0$ by \eqref{tangent}. The form vanishes at the cut and is regular for $Y>0$. Lemma~\ref{cuts} finishes the proof for all amplitudes.

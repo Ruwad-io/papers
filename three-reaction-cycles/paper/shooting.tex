@@ -1,0 +1,121 @@
+\section{Shooting from a minimum}\label{shoot}
+
+Fix $0<\mu<\mh$. We first give two complementary ways to determine the cycle count. Here and below a shot starts at $(\varepsilon,h(\varepsilon))$, $0<\varepsilon<1$, and follows the field forward while $s$ increases. We call it escaping if it reaches arbitrarily large $s$ on this arc, possibly in finite time.
+
+\begin{lemma}\label{compact}
+If $s$ stays bounded above on a forward trajectory, the trajectory stays in a compact subset of the open quadrant and extends to all positive times.
+\end{lemma}
+\begin{proof}
+Both components point inward or are tangent at their respective axes. In Case 9,
+\[
+ (Y-\mu b s)^{\displaystyle\cdot}=\mu((s+a)^2-Y)
+\]
+bounds $Y$ from above. If $a>0$, then $\dot s>0$ near zero for bounded $Y$. If $a=0$, then
+\[
+ (\log s-2Y/\mu)^{\displaystyle\cdot}
+ =s-2(1+b)s^2+(1+2bs)Y>0
+\]
+for all sufficiently small $s$. At entry into this region $\log s-2Y/\mu$ has a uniform lower bound, giving one for $\log s$ as well.
+In Case 10 choose $1-\gamma/a^2<\theta<1$. Then
+\[
+ (Y-\mu\theta s)^{\displaystyle\cdot}
+ =\mu\big((1+\gamma-\theta)s^2+(1-\theta)a^2-\gamma-(1-\theta)sY\big).
+\]
+The right side is uniformly negative for large $Y$ and bounded $s$, first by the negative constant near zero and then by the last term. Again $Y$ is bounded and $\dot s>0$ near zero. In either case $R$ now has a positive lower bound and $S$ is bounded, so $\dot Y>0$ for small $Y$. Continuation proves the assertion.
+\end{proof}
+
+At a turning point $\ddot s=\mu sB$. Thus a shot passes $s=1$, then escapes or turns at a maximum $T(\varepsilon)>1$. After a turn it reaches a new minimum $P(\varepsilon)<1$. Indeed a bounded monotone arc continuing forever would have a nonempty invariant limit set on a vertical line by Lemma~\ref{compact}, necessarily the equilibrium, which is a source. The same reasoning applies to increasing arcs started at $s=1$ below $h(1)$. On an increasing arc put $u=h-Y>0$. Then
+\begin{equation}\label{u}
+ u_s=h_s-\mu S/s+\mu B/(su).
+\end{equation}
+Smaller starts give strictly larger $u$ on the common interval by uniqueness. Their maxima, if finite, are strictly larger by backward uniqueness at the turn. The domain of return is therefore an open interval $(\varepsilon_c,1)$, possibly empty. Transversality to the curve $Y=h$ makes $P,T$ continuous there.
+
+\begin{lemma}\label{shot}
+If every shot turns with a common upper bound on the maxima, there is a cycle. If any shot escapes, there is no cycle.
+\end{lemma}
+\begin{proof}
+In the first case successive returns give a bounded $s$ coordinate. The returns cannot accumulate in finite time by transversality away from the equilibrium and uniqueness at it. Lemma~\ref{compact} and Poincaré--Bendixson give the result.
+
+In the second case suppose a cycle has minimum $\varepsilon_*$. Then $0<\varepsilon_c<\varepsilon_*$ and $T(\varepsilon)\to\infty$ as $\varepsilon\downarrow\varepsilon_c$, by continuous dependence along the escaping shot from $\varepsilon_c$. On the descending arc for $s>1$,
+\begin{equation}\label{descent}
+ \frac{\dd Y}{\dd s}=\frac\mu s\left(S+\frac{B}{Y-h}\right)\le\frac{\mu S}s,
+ \qquad Y_d:=Y(1)\ge h(T)-\mu\int_1^T S(s)\,\frac{\dd s}s .
+\end{equation}
+The leading coefficient of $T$ on the right is $\ell>0$, so $Y_d\to\infty$. On each interval $[\delta,1]$, $\delta>0$, the derivative stays bounded above while $Y\ge1+\max_{[\delta,1]}h$. Hence for sufficiently large $Y_d$ the descent continues to $\delta$, giving $P(\varepsilon)\to0$. Thus $P(\varepsilon)<\varepsilon$ near $\varepsilon_c$ while $P(\varepsilon)>\varepsilon$ just to the left of the attracting hyperbolic fixed point $\varepsilon_*$. Another fixed point contradicts Section~\ref{unique}.
+\end{proof}
+
+\subsection{Directions at infinity and constant barriers}
+
+For $r=Y/s$ and bounded $r$, $\dot r=sQ(1-r)+O(1)$ as $s\to\infty$, uniformly on compact $r$ intervals. Here $Q$ is defined after \eqref{rates}, $\ell>0$ and $Q(1)>0$. Any zero with argument $v\le1$ must lie in $(0,1)$, and there
+\begin{equation}\label{rootfunction}
+ Q(v)=0\quad\Longleftrightarrow\quad
+ \mu=\begin{cases}v(1-v)/(1+bv)&\text{in Case 9},\\
+ v(1-v)/(\gamma+v)&\text{in Case 10}.\end{cases}
+\end{equation}
+Each function increases then decreases strictly, with maximum $\md$ by differentiation. Thus $\alpha$ increases and $C$ decreases up to the double root. If $\mu>\md$, at large $s$ and $0\le r\le2$ we have $\dot r\ge c_1s$ and $(\log s)^{\displaystyle\cdot}\le c_2s$ for positive constants $c_i$. For $r\ge2$ we have $\dot s<0$ there. Integrating the two inequalities up to $r=2$ bounds the increase in $\log s$ by $2c_2/c_1$. All shots turn uniformly, so there is a cycle.
+
+Let $\mu\le\md$. Put $v=u/L$ with $L=s+a$ in Case 9 and $L=s$ in Case 10. Equation \eqref{u} becomes
+\begin{equation}\label{v}
+ L v v_s=-Q(v)+F(s,v),\qquad
+ F=\begin{cases}
+ \mu(1-a-v)/s+a(\mu-av)/s^2 &\text{in Case 9},\\
+ (\mu\gamma-a^2v)/s^2 &\text{in Case 10}.
+ \end{cases}
+\end{equation}
+At $v=\alpha$ the sign of $F$ is the sign of
+\[
+ C(1-\alpha-a)s+a(C-a)\quad\text{or}\quad C-a^2,
+\]
+respectively. If strictly positive at every $s>0$, sufficiently small starts cross $\alpha$ before one. In fact for $s<1$ the right side solved for $v_s$ is strictly decreasing in $v>0$ by \eqref{u}, $B>0$ and $L'=1$. Until crossing, $v_s\ge F(s,\alpha)/(L\alpha)$, whose integral diverges at zero. Once above $\alpha$ the shot stays above and escapes.
+
+If strictly negative for all $s>0$, every shot stays below $\alpha$. Write $Z=\alpha^2-v^2$ and $J_0=-F_v\ge0$. Since $Q(v)\ge0$,
+\begin{equation}\label{gap}
+ Z'\ge-\frac{2J_0}{L\alpha}Z-\frac{2F(s,\alpha)}L .
+\end{equation}
+Integration on $[1,2]$ gives a uniform positive lower bound for $Z(2)$ for shots getting that far. Since $\int_2^\infty J_0/L<\infty$, the bound persists up to a constant factor. Thus $Q(v)$ is bounded below by a positive constant even for a double root, and eventually $(v^2)'\le-c_1/L$. All turns are uniformly bounded.
+
+In Case 10 and in Case 9 with $b=0$, equality $F(s,\alpha)\equiv0$ excludes a cycle by hyperbolic persistence, because at slightly smaller rates the sign is positive. For $a=0$ it is always positive. This proves parts (i) and (ii) of Theorem~\ref{endpoints} and the formulas following it, using local existence below $\mh$. For $a,b>0$ we have $C<z_0=1-\alpha$, so the strict tests cover $a\le C$ and $a\ge z_0$.
+
+\subsection{A single transition for positive shape parameters}\label{gain}
+In Case 9 with $a,b>0$, compare $w=u/\mu$ at different rates. We have
+\[
+ w_s=\frac1\mu\left(h_s+\frac B{sw}\right)-\frac Ss,\qquad
+ w_0=-\frac B{sh_s}=\frac{(s-1)(s+a)}{s-a}.
+\]
+On $(0,a)$, $w_0$ increases from one to infinity. A shot starting there stays below it since at contact $w_s=-S/s$. The parenthesis is positive here and on $[a,1]$. On $(1,\infty)$, $w_0$ increases from zero to infinity. After meeting it, $w$ stays below and $w_s\le-S/s$, forcing a turn. Thus the parenthesis stays positive until the first meeting on the right and throughout any escape.
+
+Fix $0<\mu<\nu<\mh$. At the same start $w_\mu>w_\nu$ up to the first meeting for $\nu$, with weak inequality sufficient at the meeting. Indeed $(w_\mu^2)'$ at departure is $2B(\varepsilon)/(\mu\varepsilon)$, strictly larger than for $\nu$. At any first contact before the meeting the difference would have positive derivative. Thus escape at $\nu$ implies escape at $\mu$.
+
+Suppose all shots turn at $\mu$. We show their maxima at $\nu$ are uniformly bounded. Fix $a<\delta<1$. For $\varepsilon\le\delta/2$, on $[\delta,1]$ both solutions are bounded below by their respective positive shots from $\delta/2$. For $E=w_\mu-w_\nu$,
+\[
+ E'=(1/\mu-1/\nu)(h_s+B/(sw_\mu))-\frac{BE}{\nu s w_\mu w_\nu}
+ \ge c_1-c_2 E
+\]
+with positive constants independent of the start. Thus $E(1)\ge\eta>0$. Since $\sup_\varepsilon w_\mu(1)\le h(1)/\mu$, one shot at $\mu$ dominates at one every shot at $\nu$, including larger starts by ordering. It meets $w_0$ at some $s_0>1$. The same comparison on the right forces all shots at $\nu$ to meet $w_0$ by $s_0$. Then $w_s\le-1/s$ gives the common bound $s_0\exp(w_0(s_0))$.
+
+Define $\mg$ as the supremum of rates in $(0,\mh)$ admitting an escaping shot. It is positive by the small-rate test $a\le C$, at most $\md$, and strictly below $\mh$ by the local branch and Lemma~\ref{shot}. Below $\mg$ some shot escapes. Above it and below $\mh$, insert an intermediate rate and use the uniform bound just proved, then Lemma~\ref{shot}. At $\mg$ a cycle would persist to smaller rates, which is impossible.
+
+For $C<a<z_0$, put $H=a^2-Cz_0$, $p=\alpha(s+a)/(s+z_0)$. Direct substitution gives
+\begin{equation}\label{trial}
+ -Q(p)+F(s,p)-Lpp'=
+ \frac{\alpha(s+a)}{s^2(s+z_0)}
+ \left[\alpha(z_0-a)^2\left(\frac{s}{s+z_0}\right)^2-H\right].
+\end{equation}
+For $H<0$ the residual is positive and $p(0)<\mu/a$. Until crossing on $s<1$, $(v-p)'$ is bounded below by this residual divided by $Lp$, with divergent integral at zero. Thus some shot escapes. For $H=0$ use persistence since $H$ increases strictly with $\mu$. For $H\ge\alpha(z_0-a)^2$ the residual is strictly negative at finite $s$, so $v<p<\alpha$. Apply \eqref{gap} to $p^2-v^2$ with $F(s,\alpha)$ replaced by the residual and $\alpha$ in the denominator by $p$. This works since $Q(v)\ge Q(p)$ and $\inf_{s\ge1}p>0$. This proves the claimed algebraic tests.
+
+\subsection{Size and period at the lower endpoint}
+We return to both cases. At $\mg$ the source has a common strictly outgoing ellipsoidal neighborhood for nearby parameters. Indeed if $J_g$ is its Jacobian at the threshold, the positive definite matrix $D=\int_0^\infty e^{-tJ_g^T}e^{-tJ_g}\,\dd t$ satisfies $J_g^TD+DJ_g=I$. The corresponding quadratic form centered at the equilibrium increases strictly near it, uniformly in the parameter. No cycle can enter this neighborhood. If a sequence of maxima $T$ remained bounded as $\mu\downarrow\mg$, a subsequence of $(T,h(T))$ would converge to an interior point distinct from the source. By continuous dependence its forward orbit would have bounded $s$ throughout its maximal interval. Lemma~\ref{compact} and Poincaré--Bendixson would yield a cycle at $\mg$. Hence $T\to\infty$.
+
+\begin{proposition}\label{period}
+For the period $\mathcal P$ in \eqref{norm}, as $\mu\downarrow\mg$,
+\[
+ \liminf\frac{\mathcal P}{\log T}\ge\frac{1}{\mg(1+\max(b,0))}
+ \quad\text{in Case 9},\qquad
+ \liminf\frac{\mathcal P}{T}\ge\frac{1-\mg}{\mg\gamma}
+ \quad\text{in Case 10}.
+\]
+\end{proposition}
+\begin{proof}
+From \eqref{descent}, $Y_d\ge\ell T-O(\log T+1)$ uniformly, with $\ell$ having a positive limit. At the next upward crossing of one, $Y_u<h(1)$. Between the two crossings $s\le1$. In Case 9, $(\log Y)^{\displaystyle\cdot}\ge-\mu(1+\max(b,0))$. In Case 10, $(Y-\mu s)^{\displaystyle\cdot}=-\mu\gamma(1-s^2)\ge-\mu\gamma$, and the $s$ terms cancel between the endpoints. Integrating gives both bounds.
+\end{proof}
+This completes Theorem~\ref{main}. We next supply the certificate characterization in Theorem~\ref{endpoints}.
