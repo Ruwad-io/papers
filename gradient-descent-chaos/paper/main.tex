@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{153856}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{2em}
+\author{Sameh Mohamed\\[2pt]\small Ruwad, Paris, France \quad \texttt{abonur@ruwad.io}}
+\date{\small 21 December 2026}
+\title{\color{ink}\bfseries Symbolic dynamics visible in the training loss\\ of quadratic regression, over a range of step sizes}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two nonorthogonal examples suffice for gradient descent to realize a subshift of finite type through a single threshold on the total training loss. First, on an explicit five-parameter box of data and step sizes, every binary sequence with at least eight zeros between consecutive ones is realized, at every positive network width. Second, and uniformly over a two-dimensional family, for unit inputs with labels $1$ and $3/2$, \emph{every} normalized step size $\alpha\in[1,6/5]$ and \emph{every} cosine $c\in[3/10,37/100]$ between the two inputs give a compact invariant set of rank-one weights on which gradient descent has topological entropy greater than $0.2509$ per update. On that whole rectangle the loss record read through the fixed threshold $0.445$, with arbitrary readout errors up to $0.085$, codes the dynamics exactly. A scaling symmetry transports the rectangle to every label scale. All finite inequalities are checked in exact rational arithmetic by two standalone programs with no private dependency. The invariant sets lie in a plane of weight space, so they have measure zero as soon as the network has more than two weights. We make no assertion about the prevalence of chaos under random initialization.
+\end{abstract}
+
+\section{A question about the observation}
+A chaotic weight trajectory need not leave a chaotic loss record. Squaring, for example, identifies opposite outputs. Large step sizes are now central to the analysis of training: Cohen et al.~\cite{cohen} observed that full-batch gradient descent on neural networks typically operates at the edge of stability, and Kalra, He and Barkeshli~\cite{kalra} describe a period-doubling route to chaos in a minimal model of sharpness dynamics. Hofmann~\cite{hofmann} studies gradient descent on deep linear chains through an explicit cubic map with a period-doubling cascade, and Itin~\cite{itin} studies period-two orbits and chaos for optimizers with momentum. Ghosh et al.~\cite{ghosh} analyse deep linear networks beyond the edge of stability, where the loss oscillations follow a period-doubling route to chaos. Chen et al.~\cite{chen} describe five phases of the step-size dependence, one of them chaotic, for a cubic map arising in quadratic regression with orthogonal data. They observe similar phases numerically for nonorthogonal data and leave their analysis open. Liang and Mont\'ufar~\cite{liang} prove an entropy lower bound $\log 3$ for the factorization loss $\frac12(u^\top v-y)^2$ (their v3). Here the examples interact through a nonzero inner product, and the conclusion holds on a whole rectangle of step sizes and angles. We ask which infinite records can be read from just one scalar, the sum of the two losses. We give a specific language of such records and a certified interval separating its two symbols.
+
+For $x_1,x_2\in\R^d$, $y_1,y_2\in\R$, train $U\in\R^{m\times d}$ by iterating
+\[
+  \Phi(U)=U-\eta\nabla L(U),\qquad
+  L(U)=\frac14\sum_{j=1}^2\big(\|Ux_j\|^2-y_j\big)^2,\quad \eta>0.
+\]
+Write $A=\eta\|x_1\|^2$, $B=\eta\|x_2\|^2$ and $D=\eta\langle x_1,x_2\rangle$. Put
+\begin{equation}\label{box}
+ \left\|(A,B,D,y_1,y_2)-
+ (19/20,19/20,19/60,1,3/2)\right\|_\infty\le 11/50000 .
+\end{equation}
+This box has positive definite scaled Gram matrix by strict diagonal dominance. For each $\eta$, its interior has nonempty open preimage in the data when $d\ge2$. At its center one can take two vectors of squared norm $19/(20\eta)$ with cosine $1/3$.
+
+\begin{theorem}\label{main}
+Assume \eqref{box}, $d\ge2$ and $m\ge1$. There is a compact set $K$ with $\Phi(K)=K$, consisting of matrices of rank at most one, with the following properties.
+\begin{enumerate}
+\item As $U$ ranges over $K$, the sequences
+$b_t=\mathbf 1_{\{L(\Phi^t U)>1/2\}}$ are exactly the one-sided binary sequences with consecutive ones separated by at least eight zeros.
+\item Every periodic sequence of least period $n$ has a lift in $K$ of least period $n$. In particular, all integers $n\ge9$ occur as least periods of both weights and losses.
+\item The shift on the compact set of real loss records, and $\Phi$ on $K$, have topological entropy at least $\log\rho>0.19322$ per step, where $\rho>1$ solves $\rho^8(\rho-1)=1$.
+\item With arbitrary errors $|e_t|\le0.09$, the test $L(\Phi^t U)+e_t>0.46$ returns the exact same symbols for all $t$.
+\end{enumerate}
+\end{theorem}
+The errors concern observations only. The gradient itself uses the original data. The open set in \eqref{box} concerns training data. No open set of initial weights is required.
+
+\section{The map and its finite certificate}
+Fix a unit vector $a\in\R^m$. On $U=av^\top$ with $v\in\mathrm{span}(x_1,x_2)$ the coordinates $p_i=\langle v,x_i\rangle$ are invertible coordinates for $v$. Since
+$\nabla L(U)=\sum_i(\|Ux_i\|^2-y_i)Ux_i x_i^\top$, this subspace is invariant. The map and observation become
+\[
+ F(p)=p-\begin{pmatrix}A&D\\D&B\end{pmatrix}
+ \binom{p_1^3-y_1p_1}{p_2^3-y_2p_2},\qquad
+ \ell(p)=\tfrac14\sum_i(p_i^2-y_i)^2 .
+\]
+The graph consists of the loop $0\to0$ and the excursion
+$0\to1\to\cdots\to8\to0$. Use $Q=[-1,1]^2$.
+
+\begin{lemma}[Finite calculation]\label{finite}
+The nine affine charts $P_i(z)=c_i+M_i z$ in the accompanying file \texttt{checker/witness.json} have invertible linear parts and disjoint images $N_i=P_i(Q)$. For every edge $i\to j$ and each coordinate $k=1,2$ there is $s_{ijk}\in\{-1,1\}$ such that, for $H_{ij}=P_j^{-1}FP_i$,
+\[
+ s_{ijk}\sigma H_{ij,k}(z)>1
+ \quad\text{if }z\in Q,\ z_k=\sigma,\quad\sigma=\pm1.
+\]
+Throughout the box, $\ell\le0.3693490082$ on $N_0,\ldots,N_7$ and $\ell\ge0.5525314097$ on $N_8$.
+\end{lemma}
+
+\begin{proof}
+The verifier uses exact rational entries for $c_i,M_i$. It inverts the matrices and checks disjointness by separating each pair with a face normal, testing the four vertices of the opposite parallelogram. For each edge and face the chart expression is affine separately in each parameter, hence is the convex interpolation of its values at the 32 corners of \eqref{box}. In a face parameter $t\in[0,1]$ its degree is at most three. For $p=(1-t)x+tz$ the cubic Bernstein coefficients of $p^3$ are $x^3,x^2z,xz^2,z^3$, and those of $p$ are $((3-k)x+kz)/3$ for $0\le k\le3$. Apply the affine combinations above coefficient by coefficient. The following strict lower bounds round down the recorded rational minima.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Test & Count & Lower bound\\\midrule
+Chart separation in normalized coordinates & 36 & $0.06486$\\
+Oriented face coefficients minus one & $10\cdot2\cdot2\cdot4\cdot32$ & $0.000144$\\
+\bottomrule\end{tabular}
+\end{center}
+The signs are $(+,-)$ on the loop and $(+,+)$ elsewhere. The Bernstein basis is nonnegative and sums to one. The smallest face margin occurs on $6\to7$ in the second coordinate. Vertex tests also put $|p_1|\le0.12$, $-1.48\le p_2\le-0.98$ on charts 0 through 7 and $|p_1|\le0.13$, $|p_2|\le0.62$ on chart 8. Put $r=11/50000$. An upper bound in the first case and a lower bound in the second are respectively
+\[
+ \frac{(1+r)^2+(1.48^2-1.5+r)^2}{4},\qquad
+ \frac{(1-r-0.13^2)^2+(1.5-r-0.62^2)^2}{4}.
+\]
+These give the stated endpoints. The exact output is in \texttt{verification.txt}.
+\end{proof}
+
+\section{From face inequalities to loss records}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $S_{ij}$ be the diagonal matrix of the two signs and let $\Pi$ clamp each coordinate to $[-1,1]$. For any $w\in Q$, Brouwer's theorem applied to
+\[
+ z\longmapsto\Pi\big(z-S_{ij}(H_{ij}(z)-w)\big)
+\]
+gives a fixed point. On either boundary face the corresponding coordinate moves strictly away from that face by Lemma~\ref{finite}. Thus the fixed point is interior and $H_{ij}(z)=w$. In particular $F(N_i)\supset N_j$.
+
+Every finite path can be lifted by successive preimages. For an infinite path its prefix realization sets are nested nonempty compact sets, hence have a common point. All points following the graph forever form a compact forward invariant set in $\bigcup_i N_i$. Each such point has a preimage there since each vertex has an incoming covering edge. Transfer the resulting compact set to weights to obtain $K$. Disjointness gives a continuous itinerary map.
+
+The bit is one precisely on chart 8. Successive visits there are separated by at least nine steps. Conversely, if the next one is $j$ steps ahead with $0\le j\le7$, assign vertex $8-j$ to the present position. Otherwise assign vertex zero. This finite rule produces the path with the prescribed bit record. The two bounds in Lemma~\ref{finite} also give
+$0.3693490082+0.09<0.46<0.5525314097-0.09$, proving the error guarantee.
+
+For a periodic code take the periodic path given by this rule. On $Q^n$ use the same clamped map in each component, now taking $w=z_{t+1}$ in component $t$ with indices modulo $n$. A fixed point is interior in every component and satisfies every edge equation including the last. Its least period cannot be smaller than that of the code. Repeat the word consisting of one 1 and $n-1$ zeros to obtain every claimed period.
+
+Finally the observation into the space of real records with product topology is continuous and intertwines $\Phi$ with the shift. On its compact image the threshold is continuous because of the strict gap. The binary shift is therefore a factor of both systems. Closed paths of length $n$ at zero are concatenations of loops of lengths 1 and 9. Their counts satisfy $a_0=1$, $a_n=a_{n-1}+a_{n-9}$ with negative indices zero. By induction $a_n\ge\rho^{n-8}$ for $n\ge0$. Extending by short loops gives distinct length-$n$ records since the longer loop visits vertex 8 before its end. This gives the entropy lower bound. For $x=12131497/10^7$ and $t=(x-1)/(x+1)$ the verifier checks $x^8(x-1)<1$ and $2(t+t^3/3+t^5/5)>19322/10^5$. The latter polynomial is below $\log x$ by the positive series for $2\operatorname{artanh}t$.
+\end{proof}
+
+\section{A whole rectangle of step sizes and angles}
+Take unit inputs $\|x_1\|=\|x_2\|=1$ with $\langle x_1,x_2\rangle=c$, labels $y=(1,3/2)$ and step $\eta=\alpha$. Then $A=B=\alpha$, $D=\alpha c$, and on the invariant plane
+\[
+ F_{\alpha,c}(p)=p-\alpha\begin{pmatrix}1&c\\c&1\end{pmatrix}\binom{p_1^3-p_1}{p_2^3-\tfrac32p_2}.
+\]
+\begin{theorem}\label{rect}
+Let $d\ge2$, $m\ge1$ and $(\alpha,c)\in[1,6/5]\times[3/10,37/100]$. There are an integer $n=n(\alpha,c)\in\{4,5,6\}$ and a compact set $K_{\alpha,c}$ of matrices of rank at most one with $\Phi(K_{\alpha,c})=K_{\alpha,c}$ such that:
+\begin{enumerate}
+\item the sequences $b_t=\mathbf 1_{\{L(\Phi^tU)>0.445\}}$, $U\in K_{\alpha,c}$, are exactly the one-sided binary sequences whose consecutive ones are separated by at least $n-1$ zeros;
+\item every periodic such sequence lifts to a point of $K_{\alpha,c}$ of the same least period; all least periods $\ge n$ occur;
+\item the topological entropy of $\Phi$ on $K_{\alpha,c}$, and of the shift on its real loss records, exceeds $0.2509$ per step;
+\item with arbitrary errors $|e_t|\le 0.085$, the test $L(\Phi^tU)+e_t>0.445$ returns the same symbols.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Finite calculation on 101 leaves]\label{leaves}
+The file \texttt{checker-rectangle/rectangle.json} lists 101 closed rectangles (leaves) that tile $[1,6/5]\times[3/10,37/100]$ exactly, with total area $7/500$ counted with multiplicity. For each leaf it lists $n\in\{4,5,6\}$ affine charts $P_i(z,s)=c_i+M_i(z,s)$, $(z,s)\in[-1,1]^2\times[-1,1]^2$, whose two parameter rows are common to all charts, diagonal, and map $[-1,1]^2$ onto a rectangle containing the leaf. The state blocks are invertible. For each leaf:
+\begin{enumerate}
+\item[(a)] the chart images are pairwise disjoint, separated by a face normal of one of them with margin at least $0.023$ in normalized coordinates, uniformly in the common parameter coordinates;
+\item[(b)] for the graph with the loop $0\to0$ and the cycle $0\to1\to\cdots\to n-1\to0$, every edge $i\to j$ and every state axis $k$ admit a sign $s$ with $s\sigma H_k>1$ on the face $z_k=\sigma$, $\sigma=\pm1$, uniformly in the other state coordinate and both parameters, where $H=P_j^{-1}F_{\alpha,c}P_i$ acts on the common parameter coordinates as the identity;
+\item[(c)] $L\le 0.359357$ on the images of charts $0,\dots,n-2$ and $L\ge0.530694$ on the image of chart $n-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The standalone program \texttt{checker-rectangle} reads every number as an exact rational. It checks the tiling by sorting all abscissae and verifying, on each vertical strip, that the active closed $c$-intervals cover $[3/10,37/100]$ without gaps. For (a) it evaluates the affine change of chart at the 16 vertices of the four-cube. For (b), on each face the expression $s\sigma H_k-1$ is a polynomial in the free state coordinate and the two normalized parameters, of degrees at most $3,4,4$. The program computes its exact tensor Bernstein coefficients on $[-1,1]^3$; a positive minimum proves positivity. De Casteljau subdivision is available but was not needed: all $2380$ face polynomials are positive at the first level, with smallest Bernstein coefficient $0.00111$. For (c) it computes the Bernstein coefficients of $L=\frac14((p_1^2-1)^2+(p_2^2-3/2)^2)$ on the four-cube of each chart. The exact rational output, including the comparisons $0.359357+0.085<0.445<0.530694-0.085$, is archived in \texttt{verification.txt}. Unit tests check the Bernstein conversion and the subdivision against direct evaluation, and two corrupted inputs (a deleted leaf and a shifted chart centre) are rejected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rect}]
+Fix $(\alpha,c)$ and a leaf containing it. Its normalized parameter coordinates $s$ are the same in all charts. On the slice $s$ the state parallelograms $N_i$ are disjoint by (a), and (b) gives the strict face inequalities of Lemma~\ref{finite} at this fixed $s$. The argument of Section~3 applies verbatim to the graph with a loop at $0$ and an $n$-cycle, with chart $n-1$ in place of chart $8$. Visits to vertex $n-1$ are at least $n$ steps apart, and the rule ``vertex $n-1-j$ if the next one is $j\le n-2$ steps ahead, vertex $0$ otherwise'' reconstructs the path. Closed paths at $0$ are concatenations of loops of lengths $1$ and $n$, so the growth rate is the root $\rho_n>1$ of $\rho^{n-1}(\rho-1)=1$. The program checks $\log\rho_4>0.3222$, $\log\rho_5>0.2811$ and $\log\rho_6>0.2509$ by the series of Section~3. Part (c) of the lemma gives the readout and the error margin, since $L$ on $K$ is bounded by its values on the chart images.
+\end{proof}
+
+\paragraph{Scaling.} If $p=\lambda q$ with $\lambda>0$, then $F(p)=\lambda\bigl(q-\lambda^2G(q^3-(y/\lambda^2)q)\bigr)$ and $\ell(p)=\lambda^4\cdot\frac14\sum_i(q_i^2-y_i/\lambda^2)^2$, where $G$ is the scaled Gram matrix. Thus the data $(G,y)$ and $(\lambda^2G,y/\lambda^2)$ give conjugate dynamics with losses in the ratio $\lambda^4$. With $\lambda^2=1/\tau$, Theorem~\ref{rect} holds for labels $(\tau,3\tau/2)$, $\tau>0$, unit inputs, steps $\alpha\in[1/\tau,6/(5\tau)]$, threshold $0.445\,\tau^2$ and errors up to $0.085\,\tau^2$. The relevant dimensionless quantity is the product of step size, squared input norm and label.
+
+\section{Reproduction and scope}
+From \texttt{checker/}, run
+\begin{verbatim}
+cargo test --release --locked
+cargo run --release --locked -- witness.json
+\end{verbatim}
+The first command includes rejection of a corrupted chart. The second prints the exact minima. For Theorem~\ref{rect}, run in \texttt{checker-rectangle/}
+\begin{verbatim}
+cargo test --release
+cargo run --release -- rectangle.json > actual.txt
+diff verification.txt actual.txt
+\end{verbatim}
+which takes about five minutes on one core. Both checkers use rational arithmetic and require no search engine or private dependency; the charts were found by a separate search program that is not needed for the proof. They check the finite inequalities. The topological argument is given above.
+
+What is not claimed. The sets $K$ and $K_{\alpha,c}$ lie in a two-dimensional invariant plane of weight space. The face inequalities stretch both directions of this plane, so they give no attraction. We prove none, neither within the plane nor transversally. We do not bound the Lebesgue measure of initializations whose loss record follows the symbolic dynamics. Hence the results say nothing about the frequency of chaos under random initialization, in contrast with the empirical studies cited above. No period-doubling cascade, global bifurcation diagram or unique attracting cycle is asserted. The rectangle is a robust region in the space of data and step sizes, not in the space of initial weights.
+\paragraph{Acknowledgements.}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+\begin{thebibliography}{9}
+\bibitem{cohen} J. M. Cohen, S. Kaur, Y. Li, J. Z. Kolter and A. Talwalkar,
+\emph{Gradient descent on neural networks typically occurs at the edge of stability}, ICLR 2021, \href{https://arxiv.org/abs/2103.00065}{arXiv:2103.00065}.
+\bibitem{kalra} D. S. Kalra, T. He and M. Barkeshli,
+\emph{Universal sharpness dynamics in neural network training: fixed point analysis, edge of stability, and route to chaos}, ICLR 2025, \href{https://arxiv.org/abs/2311.02076}{arXiv:2311.02076}.
+\bibitem{chen} X. Chen, K. Balasubramanian, P. Ghosal and B. Agrawalla,
+\emph{From stability to chaos: analyzing gradient descent dynamics in quadratic regression}, \href{https://arxiv.org/abs/2310.01687}{arXiv:2310.01687}.
+\bibitem{liang} S. Liang and G. Mont\'ufar,
+\emph{Gradient descent with large step sizes: chaos and fractal convergence region}, \href{https://arxiv.org/abs/2509.25351}{arXiv:2509.25351}.
+\bibitem{hofmann} T. Hofmann,
+\emph{The map behind the flow: finite-step gradient descent as a dynamical system}, \href{https://arxiv.org/abs/2607.04993}{arXiv:2607.04993} (2026).
+\bibitem{itin} A. Itin,
+\emph{Physics-inspired optimizers beyond the edge of stability: period-two orbits and delayed instability}, \href{https://arxiv.org/abs/2610.27321}{arXiv:2610.27321} (2026).
+\bibitem{ghosh} A. Ghosh, S. M. Kwon, R. Wang, S. Ravishankar and Q. Qu,
+\emph{Learning dynamics of deep linear networks beyond the edge of stability}, \href{https://arxiv.org/abs/2502.20531}{arXiv:2502.20531} (2025).
+\end{thebibliography}
+\end{document}

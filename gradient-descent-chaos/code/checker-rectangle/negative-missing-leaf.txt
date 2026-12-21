@@ -1,0 +1,10 @@
+cycle length 4: 1380277/1000000 < rho < 690139/500000, log rho > 0.3222834 > 0.2509
+cycle length 5: 1324717/1000000 < rho < 662359/500000, log rho > 0.2811986 > 0.2509
+cycle length 6: 1285199/1000000 < rho < 3213/2500, log rho > 0.2509134 > 0.2509
+100 leaves: cycle length 4: 16, 5: 79, 6: 5
+GAP strip (1,321/320) c in (3/10,127/400)
+GAP strip (321/320,161/160) c in (3/10,127/400)
+GAP strip (161/160,81/80) c in (3/10,127/400)
+tiling: area with multiplicity 441/32000, defects 3
+FAIL tiling
+exit 1
