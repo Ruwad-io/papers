@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The optimal exponent of uniform local covers and finite certificates for time averages"
+authors:
+  - family-names: Mohamed
+    given-names: Sameh
+    affiliation: "Ruwad, Paris, France"
+    email: abonur@ruwad.io
+    orcid: "https://orcid.org/0009-0005-2774-8718"
+doi: "10.5281/zenodo.25507065"
+date-released: "2026-12-21"
+license: CC-BY-4.0
+repository-code: "https://github.com/Ruwad-io/paper-local-covers-time-averages"
+type: software
+preferred-citation:
+  type: article
+  title: "The optimal exponent of uniform local covers and finite certificates for time averages"
+  authors:
+    - family-names: Mohamed
+      given-names: Sameh
+      orcid: "https://orcid.org/0009-0005-2774-8718"
+  year: 2026
+  notes: "arXiv: to be added"
+  doi: "10.5281/zenodo.25507065"

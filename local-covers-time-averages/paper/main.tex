@@ -1,0 +1,381 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{d_{\mathrm{loc}}}
+\newcommand{\Ball}{\overline B}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\spanop}{span}
+\numberwithin{equation}{section}
+\begin{document}
+\title[Local covers and certificates for time averages]{The optimal exponent of uniform local covers\\ and finite certificates for time averages}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 21, 2026}
+\keywords{volume growth, restoration entropy, robust time averages,
+minimum cycle mean, Hilbert space, Allen--Cahn equation}
+\begin{abstract}
+How many smaller balls are needed to follow the image of every sufficiently small ball under a fixed iterate? On a bounded closed convex subset of a Hilbert space we express the optimal logarithmic cost per unit of radius reduction in terms of maximal exterior volume growth. The derivative may be noncompact.
+Given a finite initial cover after a transient, each exponent $s$ above this optimum yields a common graph with $O(h^{-s})$ vertices at resolution $h$. A minimum cycle mean gives a lower bound for perturbed trajectories and a periodic witness for a nearby autonomous map. We construct a common graph for a periodic Allen--Cahn equation and all sufficiently high Fourier truncations. The optimal local exponent is five for zero forcing. An infinite-dimensional polynomial example separates local covering cost, eventual state coverage and the number of observable samples needed for exact stationary minima.
+\end{abstract}
+\maketitle
+
+\section{What does a covering exponent measure?}
+
+A calculation of a worst long-time average can be much smaller than a description of all possible trajectories. To quantify one source of this discrepancy, we study an intermediate task. A single block of iterates must convert each small uncertainty ball into at most $B$ balls, each smaller by a fixed factor $\theta$. We charge $\log B/\log(1/\theta)$, so that repeated use gives a power of the inverse resolution. Both the duration of a block and its reduction factor are free, but they must be fixed before the resolution tends to zero.
+
+Our first result identifies the infimum of this cost, even when the state space has empty relative interior in its closed affine hull and derivatives are noncompact. Our second result gives a finite graph construction under an additional global hypothesis. The graph preserves the original one-step time unit regardless of the block duration. Its two certificates have opposite directions. A potential bounds all admissible averages from below. A cycle realizes a near match under a specified enlargement of the perturbation radius.
+
+The examples delimit the conclusions. A smooth map with rank at most one everywhere can lack even a finite initial cover at small scales. On a polynomial family with noncompact derivative the uniform local exponent can be arbitrarily large, the eventual covering exponent is one, and two point evaluations suffice for all stationary minima. For Allen--Cahn we compute an exact local exponent and explain how to obtain a common graph from finite-dimensional calculations. No lower bound on the complexity of unrestricted proofs follows from the covering formula.
+
+\subsection*{Related results}
+The local image-covering problem has a direct precedent in the restoration entropy of Matveev and Pogromsky \cite{MP}. In the finite-dimensional setting of Kawan, Matveev and Pogromsky \cite[eq.~(5) and Assumption 2.3]{KMP}, the rate for restoring the original radius is obtained from the positive finite-time singular exponents. In natural logarithms the associated rate is $\max_j\lambda_j$ with the notation below, including $j=0$. Requiring instead an output radius scaled by $e^{-\beta p}$ adds $j\beta$ to the rate in dimension $j$ in the linearized calculation. We optimize the ratio of this shifted rate to $\beta$. Kawan \cite{Kawan} shows that restoration entropy exceeds topological entropy for most systems, and Kawan, Hafstein and Giesl \cite{KHG} estimate it numerically through adapted Riemannian metrics. These works keep the output radius equal to the input radius and do not treat the exponent below. The finite-dimensional shift is elementary. The proof below also addresses infinite rank, the order of the supremum and limits, and boundary points of a general convex set.
+
+Volume contraction, ellipsoid coverings and dimension estimates for attractors have a long history \cite[Ch.~12]{Robinson}, \cite[Sec.~6]{Zelik}. The numbers $\lambda_j$ below also define the uniform Lyapunov dimension, which bounds the box dimension of a compact strictly invariant set \cite[Sec.~6.4]{Zelik}. The exponent $\dd$ of Theorem~\ref{th:exponent} is never smaller than this dimension computed on $K$. Indeed, if $(1-\alpha)\lambda_j+\alpha\lambda_{j+1}\ge0$ with $0\le\alpha<1$, then for every $\beta>0$ the larger of $j+\lambda_j/\beta$ and $j+1+\lambda_{j+1}/\beta$ is at least $j+\alpha$. It can be strictly larger. In Proposition~\ref{pr:example} the dimension is at most $1+\ell/(\ell+c)$ while $\dd=1+\ell/c$. The difference is the price of a single number of children and a single radius ratio at every center. Our uniform local requirement probes the whole domain. Even its small-scale limit can depend on transients. For graph approximations and invariant flows see Osipenko \cite{Osipenko}. The finite optimization uses the classical minimum cycle mean \cite{Karp}. There are close antecedents for the dual function inequalities. Bousch's Lemma~1.1 \cite{Bousch} already equates a Lipschitz potential with cyclic inequalities penalized by total jump length. Tobasco, Goluskin and Doering \cite{TGD} study auxiliary functions for extremal averages of flows. Here each jump has a hard bound and we quantify the added radius needed to turn a single graph cycle into an orbit of one continuous perturbation. We give all estimates used below.
+
+\section{The cost of shrinking a local cover}\label{sec:geometry}
+
+Let $K$ be a nonempty bounded closed convex subset of a real Hilbert space, and $F:K\to K$ have a $C^1$ extension to a neighborhood, with bounded uniformly continuous derivative on $K$. Translate $K$ into $H=\overline{\spanop}(K-K)$. Each $DF(x)$ preserves $H$, as is seen by differentiating segments from $x$ to $z\in K$ from the right and taking linear combinations and limits. Work on $H$ throughout. For each fixed $p$, $F^p$ has a uniform first order expansion on $K$ by the chain rule, convexity and uniform continuity.
+
+A triple $(p,\theta,B)$ with $p,B$ positive integers and $0<\theta<1$ is admissible if some $a_0>0$ works simultaneously for every $c\in K$ and $0<a\le a_0$ in
+\[
+  F^p(K\cap\Ball(c,a))\ \subset\
+       \bigcup_{i=1}^{B}\Ball(c_i,\theta a),\qquad c_i\in K .
+\]
+The output centers may depend on $c,a$. Write
+\[
+  \dd=\inf_{\text{admissible }(p,\theta,B)}
+                 \frac{\log B}{\log(1/\theta)},\qquad \inf\varnothing=+\infty .
+\]
+For a bounded linear operator $A$, let $v_j(A)$ denote the supremum of the $j$-volumes of images of orthonormal $j$-frames, with $v_0=1$ and $v_j=0$ above the dimension. The volume is the square root of the Gram determinant. By orthogonalization any $j$-volume grows by at most $v_j(A)$, which gives submultiplicativity. Thus
+\[
+ M_j(p)=\sup_{x\in K}v_j(D(F^p)(x)),\qquad
+ \lambda_j=\lim_{p\to\infty}\frac{\log M_j(p)}p
+          =\inf_{p\ge1}\frac{\log M_j(p)}p
+\]
+are well defined by subadditivity, with $\log 0=-\infty$ and $\lambda_0=0$.
+
+\begin{theorem}\label{th:exponent}
+For the uniform local covering problem,
+\begin{equation}\label{eq:d}
+ \boxed{\displaystyle \dd=\inf_{\beta>0} D(\beta),\qquad
+ D(\beta)=\sup_{j\ge0}\left(j+\lambda_j/\beta\right).}
+\end{equation}
+For each finite $s>\dd$, one may choose a triple of cost less than $s$ for which the output radii can in fact be taken to be $\theta a/2$.
+\end{theorem}
+
+\begin{proof}
+Fix an admissible triple. Suppose that a $j$-plane through $x$ has a relative neighborhood of $x$ in $K$. If the derivative of $F^p$ on this plane has rank $j$, project the cover onto its linear image, after subtracting $F^p(x)$ and dividing by $a$. The derivative image of the unit ball in the plane lies in $B$ balls of radius $\theta+o(1)$ as $a\to0$. Comparing volumes bounds the expansion on this plane by $B\theta^j$. A rank drop gives zero volume.
+
+For any orthonormal frame in $H$, approximate it by orthonormalizing finite linear combinations of differences from $K$. Take the convex hull of all their endpoints together with $x$. Its relative interior is dense in this finite-dimensional hull. At such interior points the preceding argument applies in the approximating directions. First pass to $x$ by continuity, then to the original frame. This gives
+\[
+ M_j(p)\le B\theta^j,\qquad
+ p\lambda_j\le\log B+j\log\theta.
+\]
+Use $\beta=-\log\theta/p$ to obtain the lower bound in \eqref{eq:d}.
+
+Conversely, fix $\beta>0$ with $D(\beta)<\infty$. For $0<\beta'<\beta$,
+\[
+ \lambda_j+j\beta'\le\beta D(\beta)-j(\beta-\beta').
+\]
+Choose an integer $m\ge0$ such that $\lambda_{m+1}+(m+1)\beta'<0$. For every sufficiently large $p$, with $\theta=e^{-p\beta'}$,
+\[
+ M_{m+1}(p)<(\theta/8)^{m+1}.
+\]
+Fix a center and write $A=D(F^p)(c)$. Starting with the zero subspace, choose a unit vector whose image is farther than $\theta/8$ from the span of the images already chosen, while possible. There are at most $m$ choices. Otherwise the volume of $m+1$ output vectors exceeds $(\theta/8)^{m+1}$, whereas their preimages have volume at most one. Orthogonal projection $P$ onto the final span satisfies $\|(I-P)A\|\le\theta/8$.
+
+Let $\sigma_i$ be the nonzero singular values of $PA$ in decreasing order. For $m\ge1$ subdivide each axis interval $[-\sigma_i,\sigma_i]$ into $\max(1,\lceil 8\sqrt{m}\,\sigma_i/\theta\rceil)$ equal intervals. Their midpoint grid approximates the projected ellipsoid with error at most $\theta/8$. The omitted component costs at most another $\theta/8$. When $m=0$ use just the origin. The number of points is at most
+\[
+ Q_p=\max_{0\le j\le m}
+       (16\sqrt{\max(1,m)}/\theta)^j M_j(p).
+\]
+Indeed, axes requiring more than one interval form a prefix, the ceiling there is at most twice its argument, and $v_j(PA)\le v_j(A)$. Translate the scaled grid by $F^p(c)$ and project onto $K$. Projection is nonexpansive. The linearization error is at most $\theta a/4$ for all uniformly small $a$, proving the spare-radius statement with $B=\lfloor Q_p\rfloor$.
+Since $m$ is fixed, the upper limit of $\log Q_p/(p\beta')$ is bounded by $D(\beta')\le\beta D(\beta)/\beta'$. Let $\beta'$ increase to $\beta$, then take the infimum.
+\end{proof}
+
+\begin{corollary}\label{co:finite}
+The local exponent is finite exactly when some $j\ge1$ and some $p\ge1$ satisfy $M_j(p)<1$.
+\end{corollary}
+\begin{proof}
+Finiteness in \eqref{eq:d} forces a negative $\lambda_j$. Conversely $v_{k+l}(A)\le v_k(A)v_l(A)$ by splitting a frame and projecting the second group orthogonally to the first image span. Thus $\lambda_{qj+r}\le q\lambda_j+\lambda_r$ for $0\le r<j$. Choose $\beta>0$ with $\lambda_j+j\beta<0$ to bound $D(\beta)$.
+\end{proof}
+
+
+\section{A certificate with an explicit converse}\label{sec:graph}
+
+Write $L=\Lip(F)$ and $S_q=\sum_{i=0}^{q-1}L^i$, with $S_0=0$. We require
+\begin{equation}\label{eq:start}
+ \text{for every } a>0\text{ some }F^\ell(K)\text{ admits a finite cover by balls of radius }a
+ \text{ centered in }K.
+\end{equation}
+This holds if $F(K)$ is relatively compact. It also allows every finite iterate to have a nonprecompact image.
+
+For $t\ge0$, let $V_b(t)$ be the infimum of lower limiting means of $b$ over infinite sequences in $K$ with $\|x_{i+1}-F(x_i)\|\le t$ at every step. Write $P_b(t)$ for the infimum of the means over periodic orbits of all continuous $G:K\to K$ with $\|G-F\|_\infty\le t$. Use $+\infty$ if there are no such orbits. In particular $V_b(t)\le P_b(t)$. The observable is always evaluated on the states, with the same function $b$.
+
+\begin{theorem}\label{th:graph}
+Assume \eqref{eq:start} and fix $s>\dd$ finite. There exist $\kappa>0$ and $h_*>0$ such that for every $0<h<h_*$ and $0\le t\le\kappa h$ there is a graph, independent of the observable, on $N=O_s(h^{-s})$ centers in $K$. For every $J$-Lipschitz observable $b:K\to\R$ the graph supplies a number $\alpha$, a potential on its vertices, and a simple cycle with
+\begin{equation}\label{eq:graph}
+ P_b(R)-Jh-2\eta\le \alpha\le V_b(t),\qquad
+ R=t+(L+1)h+2\eps+\omega.
+\end{equation}
+Here $\eps,\eta$ bound errors in $F,b$ at the centers and $\omega$ bounds excess in upper distance estimates as specified below. Some map in the left-hand infimum has a cycle of length at most $N$ and mean at most $\alpha+Jh+2\eta$. Moreover, for every admissible sequence and $n\ge1$,
+\begin{equation}\label{eq:transient}
+ \sum_{i=0}^{n-1} b(x_i)\ge n\alpha-(q+N-1)\osc_K b,\qquad
+ q=O_s(1+\log(1/h)).
+\end{equation}
+The constants may depend on the map, the chosen block and the initial cover.
+\end{theorem}
+
+\begin{proof}
+Choose a triple of cost $s'<s$ with the spare radius in Theorem~\ref{th:exponent}. Begin with a finite cover of $F^\ell(K)$ of radius $a_0/2$ and cardinality $N_0$. An admissible sequence differs at step $j$ from the exact orbit with the same initial state by at most $tS_j$. For small enough $h$, $tS_\ell\le a_0/2$.
+Put $a_i=a_0\theta^i$ and take $k$ minimal with $a_k\le h$, so $a_k>\theta h$.
+Take $\kappa=\theta/(4S_p)$. At each block the additional error $tS_p$ is at most $a_k/4$. Thus output balls enlarged to radius $a_{i+1}$ cover the perturbed images. The final $N\le N_0 B^k=O(h^{-s'})$ centers cover $x_j$ within $h$ for every $j\ge q=\ell+kp$, by applying the same construction to its last $q$ steps.
+
+Denote the centers by $c_i$. Use approximations $\widehat F_i,\widehat b_i$ of absolute errors at most $\eps,\eta$, and numbers
+\[
+  \|\widehat F_i-c_j\|\le d_{ij}\le\|\widehat F_i-c_j\|+\omega .
+\]
+Draw $i\to j$ if $d_{ij}\le t+(L+1)h+\eps+\omega$. Put $w_i=\widehat b_i-\eta-Jh$. Successive covered states always yield an edge, and their source cost dominates $w_i$. Every edge satisfies $\|F(c_i)-c_j\|\le R$.
+
+The graph contains a cycle by considering any infinite exact orbit. Take $\alpha$ to be the minimum cycle mean of the source weights. The edge costs $w_i-\alpha$ have no negative cycle. Shortest path distances $p_i$ from a new vertex joined to all vertices with cost zero therefore satisfy
+\[
+ p_j-p_i\le w_i-\alpha\qquad(i\to j).
+\]
+Conversely, these inequalities and a cycle of mean $\alpha$ certify optimality by summation. A minimum is attained on a simple cycle. Erase cycles from a path of $n-q$ edges when $n>q$. Each erased edge contributes at least $\alpha$ on average. At most $N-1$ remaining source states and the first $q$ terms cost at least $\inf b$ each. Since $\alpha\le\sup b$, this proves \eqref{eq:transient} also for $n\le q$, and gives the upper inequality in \eqref{eq:graph}.
+
+On a minimizing cycle, real center costs average at most $\alpha+Jh+2\eta$. If equal centers occur, split the closed walk into cycles of distinct centers and keep one of least real mean. For each of its sources $c_i$ with successor $c_j$ choose a continuous tent $\chi_i:K\to[0,1]$ equal to one at $c_i$, with the supports pairwise disjoint. On this support define
+\[
+ G(x)=F(x)+\chi_i(x)(c_j-F(x))\min\{1,R/\|c_j-F(x)\|\},
+\]
+using factor one at zero distance. Elsewhere put $G=F$. For $R=0$ simply take $F$. Convexity ensures that $G$ takes values in $K$. This continuous map realizes the cycle within the stated radius.
+\end{proof}
+
+\subsection*{Use with a margin}
+Given $\tau\in\R$ and budgets $r,\gamma>0$, require $R\le t+r$ and $Jh+2\eta\le\gamma$. A graph value $\alpha\ge\tau$ certifies every lower limiting mean at tolerance $t$. If $\alpha<\tau$, the graph exhibits a periodic orbit of a nearby autonomous map with mean strictly below $\tau+\gamma$. In particular the promise $P_b(t+r)\ge\tau+\gamma$ ensures success. The two possible scientific conclusions can overlap. A nearby periodic orbit need not be an orbit of $F$.
+
+After the covers are supplied, a dense graph needs at most $N^2$ distance tests. Minimum cycle mean can be computed in $O(N^3)$ arithmetic operations by Karp's algorithm \cite{Karp} on the cyclic strongly connected components. Shortest paths and a cycle in the tight-edge graph recover witnesses. Checking the inequalities and the cycle uses $O(N^2)$ operations. These counts exclude the construction and verification of geometric covers, evaluation of the map and observable, and bit lengths. Theorem~\ref{th:exponent} alone gives no algorithm to approximate an infimum over arbitrarily long blocks.
+
+\begin{corollary}\label{co:convergence}
+Under the assumptions of Theorem~\ref{th:graph}, if $h\downarrow0$ and all evaluation errors tend to zero, then for every fixed Lipschitz $b$,
+\[
+ \alpha\longrightarrow V_b(0)=\min_{\mu\ \mathrm{invariant}}\int b\,d\mu
+        =\lim_{r\downarrow0}P_b(r).
+\]
+Here invariant probabilities are taken to be Radon. No rate of convergence to the nominal value is asserted.
+\end{corollary}
+\begin{proof}
+For any sequence of the realized cycles with radii $R_i\to0$, the union of their points is totally bounded. Indeed, given $a>0$, choose $\ell$ and a finite $a/2$-cover as in \eqref{eq:start}. Each point of every sufficiently late cycle has an $\ell$-step predecessor, so is within $R_i S_\ell\le a/2$ of $F^\ell(K)$. Earlier cycles contribute finitely many points. On the compact closure take a weakly convergent subsequence of cycle laws, along a subsequence realizing the lower limit of $\alpha$. Its limit $\mu$ is invariant by testing against bounded Lipschitz functions, since the one-step invariance errors are bounded by their Lipschitz constants times $R_i$. Thus $\int b\,d\mu\le\liminf\alpha$. Conversely, for any invariant probability $\nu$, integrating the nominal finite-time averages and using Fatou gives $V_b(0)\le\int b\,d\nu$. Now use $\alpha\le V_b(t)\le V_b(0)$ and the realized nearby cycles. Monotonicity of $P_b$ gives the last identity.
+\end{proof}
+
+\begin{remark}[Why a starting cover matters]
+On the closed unit ball of $\ell^2$, put $F(x)=\sum_i e_i\chi(\|x-e_i\|^2)$ for the standard unit vectors $e_i$. Take a smooth $[0,1]$-valued bump on $\R$ with $\chi(0)=1$ vanishing for arguments at least $1/16$. The supports in space are uniformly separated. This defines a smooth map with uniformly bounded first two derivatives on the ball and derivative rank at most one. Hence $\dd<\infty$ by Corollary~\ref{co:finite}. Yet each $e_i$ is fixed, precluding \eqref{eq:start}. In fact no deterministic finite point-query method can approximate all stationary minima for $1$-Lipschitz observables to error strictly below $1/8$. Answer zero to all queries. Some $e_i$ has distance at least $1/4$ from every queried point, and $b(x)=-(1/4-\|x-e_i\|)_+$ gives the same transcript but has stationary minimum $-1/4$.
+\end{remark}
+
+
+\section{Stationary information versus local covers}
+
+For a single probability, quadrature of Lipschitz functions is closely related to quantization \cite{DMR}. Here we allow an entire family of laws. Consider estimating $m(b)=\inf_{\mu\in\mathcal M}\int b\,d\mu$ for an unknown $1$-Lipschitz observable, where $\mathcal M\ne\varnothing$ is the set of invariant Radon probabilities. The map and $\mathcal M$ are given for free in this information model. Write $e_N$ for the infimum, over deterministic estimators using at most $N\ge1$ adaptive exact point evaluations, of the worst absolute error. All other operations, including optimization over $\mathcal M$, are unrestricted. Define
+\[
+ Q_N=\inf_{C\subset K,\ 1\le |C|\le N}
+         \sup_{\mu\in\mathcal M}\int\dist(x,C)\,d\mu(x).
+\]
+
+\begin{proposition}\label{pr:oracle}
+For every such system, $\tfrac12Q_N\le e_N\le Q_N$. Both constants are sharp on bounded metric spaces. Under \eqref{eq:start} and the hypotheses of Theorem~\ref{th:exponent}, $e_N=O_s(N^{-1/s})$ for each finite $s>\dd$.
+\end{proposition}
+\begin{proof}
+For the upper bound replace $b(x)$ by its value at a nearest member of $C$, breaking ties by a fixed ordering. This Borel function integrates with error at most the displayed supremum, uniformly over $\mathcal M$. For the lower bound follow the all-zero transcript of any algorithm, padding if needed. If $C$ is its set of queries, the zero function and $-\dist(\cdot,C)$ agree on that transcript, but their values of $m$ differ by the supremum for $C$.
+
+For the identity map, $m$ is the infimum over points. The midpoint between the least sample value and that value minus the covering radius attains the lower bound in the infimum.  For the upper constant use the unique invariant probability on a two-point space interchanged by the map. The two functions $\pm\dist(\cdot,C)$ on the zero transcript give the factor one for $N=1$. This last sharpness example uses only a bounded metric space, which is sufficient for the two point-query inequalities.
+
+Finally $F^q(K)$ lies in the $h$-neighborhood of the final centers in Theorem~\ref{th:graph} with $t=0$. Integrating the distance after $q$ iterates gives $Q_N\le h$ at cost $N=O_s(h^{-s})$. Inverting the bound proves the assertion.
+\end{proof}
+
+\subsection*{A polynomial example with noncompact derivative}
+
+Let $Y$ be an infinite-dimensional real Hilbert space, and take $K=[0,1]\times\Ball_Y(0,1)$ with the Hilbert product norm. For $1/2\le b_*<1$ put
+\[
+ F(x,y)=(f(x),a(x)y),\qquad f(x)=x+\tfrac12x(1-x)^2,\quad
+ a(x)=\tfrac14+(b_*-\tfrac14)x.
+\]
+Write $\ell=\log(3/2)$ and $c=-\log b_*$. Every finite iterate has nonprecompact image since the fiber at $x=1$ contains the ball of radius $b_*^n$ at time $n$.
+
+\begin{proposition}\label{pr:example}
+For this map $\dd=1+\ell/c$. The smallest number of radius $h$ balls covering some $F^n(K)$, with $n$ allowed to depend on $h$, is $\Theta(h^{-1})$. Two samples suffice for every stationary minimum and one is insufficient. The local exponent tends to infinity as $b_*\uparrow1$.
+\end{proposition}
+\begin{proof}
+The scalar map is increasing onto $[0,1]$ since $f'\ge5/6$ and both endpoints are fixed. Every image contains the horizontal segment and the transverse width is at most $b_*^n$. Take $b_*^n\le h/2$ and a mesh of step at most $h$ on the segment. Projection gives the matching lower bound.
+
+Invariance forces the integral of $f(x)-x$ to vanish and the integral of $\|y\|$ to be at most $b_*$ times itself. Hence every invariant law is supported on the two fixed endpoints of the horizontal segment. Both point masses occur. The minimum of the two samples is exact, whereas $Q_1=1/2$ gives $e_1\ge1/4$.
+
+For each positive continuous scalar function $g$ on the interval the maximal growth rate of $\prod_{i=0}^{n-1}g(f^i(x))$ is $\max(\log g(0),\log g(1))$. Outside arbitrarily small endpoint neighborhoods the increment $f(x)-x$ is bounded below by a positive constant, hence only boundedly many iterates occur there. This yields a uniform bound $C_\eta e^{n(\lambda+\eta)}$ at any rate above the stated maximum $\lambda$. Fixed endpoints give equality.
+
+On the $j$th Hilbert exterior power, splitting the component containing the horizontal direction from the purely vertical one gives a triangular derivative with scalar diagonal blocks $f'a^{j-1}$ and $a^j$ and bounded off-diagonal block for fixed $j$. For clarity, the exterior operator norm equals $v_j$ since any finite sum of simple wedges belongs to the exterior power of a finite-dimensional input space, where the singular-value formula applies. Such sums are dense. A product of $n$ triangular operators has off-diagonal block given by $n$ terms, each with a single bounded off-diagonal factor between two scalar products. The preceding growth bound thus applies with only a polynomial prefactor. At the two fixed endpoints the diagonal rates are attained. Consequently
+\[
+ \lambda_1=\ell,\qquad
+ \lambda_j=\max\{\ell-(j-1)\log 4,-(j-1)c\}=-(j-1)c\quad(j\ge2).
+\]
+The vertical block never raises this maximum. In \eqref{eq:d} every $\beta>c$ yields infinity. For $0<\beta\le c$ the term $1+\ell/\beta$ dominates and is smallest at $c$.
+\end{proof}
+
+The analytic determination of the invariant support is essential for the two-sample calculation. A separate obstruction arises even for the observable $b=-\dist(\cdot,\{(0,0),(1,0)\})$. If $\Lip(g)\le L$ for $L>2$, evaluation at $(1-1/L,0)$ gives
+\[
+ \inf_K(b+g-g\circ F)\le -1/L+(1-1/L)/(2L)<-1/(2L).
+\]
+Thus reducing the support, bounding the slope of a global potential and building a common cover lead to distinct costs.
+
+
+\section{Allen--Cahn on the circle}\label{sec:pde}
+
+Consider the real equation on the circle of length $2\pi$
+\begin{equation}\label{eq:pde}
+ u_t=\tfrac12u_{xx}+u-u^3+f,\qquad
+ f=f_0+f_1\cos x+f_2\sin x,\qquad \|f\|_{H^1}\le\tfrac12.
+\end{equation}
+Use normalized Lebesgue measure and $\|u\|_{H^1}^2=\sum_k(1+k^2)|\widehat u_k|^2$. Set $K=\{\|u\|_{H^1}\le2\}$. Write $P_m$ for orthogonal projection onto frequencies $|k|\le m$, $S_t^m$ for the flow of the projected equation on $P_m K$ with the exact cubic projection, and $S_t$ for the full semiflow. We take $F=S_1$. This unit time is a choice of sampling interval.
+
+\begin{theorem}\label{th:ac}
+For \eqref{eq:pde} the exponent $\dd$ is at most five, with equality at zero forcing. For every fixed $\delta>0$ and small $h>0$ one graph with $O_\delta(h^{-5-\delta})$ vertices covers the full time-one dynamics and all Galerkin dynamics with $m\ge n(h)$, where $n(h)=O_\delta(h^{-1/2})$. More precisely, for a $J$-Lipschitz $\Psi:K\to\R$ let
+\[
+ b(u)=\int_0^1\Psi(S_tu)\,dt .
+\]
+The graph supplies a bound $\alpha_h$ with constants independent of $m,h$ such that
+\begin{align}
+  P_b(C h)-C'(1+J)h&\le\alpha_h,\label{eq:aclower}\\
+  \alpha_h&\le\liminf_{\tau\to\infty}
+     \frac1\tau\int_0^\tau\Psi(S_t^m u)\,dt,\quad u\in P_mK .\label{eq:acupper}
+\end{align}
+Here $m=\infty$ includes the full flow, and $P_b$ allows arbitrary continuous perturbations of the full time-one map in the $H^1$ metric. A single graph works for all $\Psi$, with weights chosen separately. For rational forcing, positive rational $h,\delta$ and a polynomial in finitely many real Fourier coordinates with rational coefficients, the construction is effective.
+\end{theorem}
+
+\subsection{Uniform bounds and finite approximation}
+For this section unmarked norms are in $H^1$. Put $B(u)=u-u^3+f$ and $H_t=\exp(t\partial_{xx}/2)$. Cauchy--Schwarz gives $\sum_k|\widehat u_k|\le\sqrt5\|u\|$. Applying the triangle inequality to the Fourier weight of a sum of frequencies and then the convolution inequality gives $\|uv\|\le2\sqrt5\|u\|\|v\|$. Thus the mild equation
+\[
+ u(t)=H_tu_0+\int_0^t H_{t-s}B(u(s))\,ds
+\]
+is locally contractive on a bounded ball of continuous paths for short enough times, uniformly under Fourier projection.
+
+On each Galerkin space let $E=\|u\|^2$ and $z=\|u\|_{L^2}^2$. Integration by parts gives
+\[
+ \tfrac12 E'=z+\tfrac12\|u_x\|_{L^2}^2-\tfrac12\|u_{xx}\|_{L^2}^2
+       -\int(u^4+3u^2u_x^2)+\langle f,u\rangle_{H^1}.
+\]
+Using $3k^2/2-k^4/2\le1$ for integer $k$ gives
+$\tfrac12 E'\le3z-z^2-E+\sqrt E/2\le9/4-E+\sqrt E/2<0$ for $E\ge4$. Hence both balls of radii two and three are invariant. The same holds for the full equation. Indeed, the projected fixed points with projected initial data converge on each short interval by the contraction estimate and uniform projection convergence on the compact image of the limiting path. Iterate these intervals to obtain global existence on both balls.
+
+On the radius-three ball we can take $\|B\|\le544=:M_0$, $\|DB\|\le541=:A$ and $\|D^2 B\|\le360=:D$. The flow and its projected versions have first and second derivative bounds $e^{At}$ and $Dt e^{2At}$ on this ball (at its boundary take the limiting bounds). For detail, the first variation has initial datum $v_0$ and integrand $DB(u)v$ in the mild equation. The second has zero initial value and additional forcing $D^2B(u)[v_1,v_2]$. Applying Gronwall gives the stated bounds. These derivatives follow by differentiating the short-interval contraction, whose linearized fixed point equation is invertible by the Neumann series. In particular the hypotheses of Theorem~\ref{th:exponent} hold on $K$.
+
+For $\nu_m=(m+1)^2/2$, the high-frequency tail of the full solution on the larger ball satisfies
+\[
+ \|(I-P_m)u(t)\|\le3e^{-\nu_m t}+M_0/\nu_m .
+\]
+The error between $P_m u(t)$ and $S_t^mP_m u_0$ is bounded, for $0\le t\le T$, by $A e^{AT}(3+M_0T)/\nu_m$, by subtracting the low-mode equations and integrating the tail. For fixed $T>0$ it follows that, with $U=S_T$ and $U_m=S_T^mP_m$,
+\begin{equation}\label{eq:tail}
+ \sup_{\|u\|\le3}\|U(u)-U_m(u)\|\le C_T/\nu_m,\quad
+ C_T=3/T+M_0+A e^{AT}(3+M_0T).
+\end{equation}
+For $T=1$ the same bound holds for the integral of the norm difference from zero to one. In particular $F(K)$ is relatively compact, and at unit time the observable error is at most $J C_1/\nu_m$ for initial states in $P_m K$.
+For a unit direction and $0<d\le1$ a forward difference quotient on $K$ gives
+\begin{equation}\label{eq:deriv}
+ \sup_{u\in K}\|DU(u)-DU_m(u)\|
+ \le DT e^{2AT}d+2C_T/(d\nu_m).
+\end{equation}
+First choose $d$ small, then $m$ large. This proves convergence in operator norm for each fixed $T$.
+
+\subsection{The five-dimensional volume balance}
+The variational equation on a Galerkin subspace is
+\[
+ v_t=\tfrac12 v_{xx}+P_m[(1-3u^2)v].
+\]
+The logarithmic derivative of the $L^2$ volume of $j$ independent variations equals the trace of the generator compressed to their span. To see this, write $V$ for the matrix of columns and $A_t$ for the generator. Differentiating $\tfrac12\log\det(V^*V)$ gives $\operatorname{tr}(A_tV(V^*V)^{-1}V^*)$. The negative multiplication term can only reduce the trace. Write $\ell_i=0,1,1,2,2,3,3,\ldots$ for the ordered absolute frequencies. The diagonal masses of a rank $j$ orthogonal projector lie in $[0,1]$ and sum to $j$. Their weighted sum with weights $\ell_i^2$ is at least $\sum_{i\le j}\ell_i^2$. Thus the $L^2$ volume grows at most by $e^{\Lambda_j t}$, where
+\[
+ \Lambda_j=j-\tfrac12\sum_{i=1}^j\ell_i^2.
+\]
+
+For trajectories in $K$, the last unit of time maps $L^2$ variations into $H^1$ with norm at most $1024$, uniformly in $m$. Indeed $\|v(t)\|_{L^2}\le e^t\|v(0)\|_{L^2}$, $\|1-3u^2\|_\infty\le61$ and $\|H_t\|_{L^2\to H^1}\le1+t^{-1/2}$. The variation formula gives $2+61\cdot3e<1024$. The initial embedding in $L^2$ has norm one. For integers $p\ge1$ this gives
+\[
+ v_j(D(S_p^mP_m)(u))\le1024^j e^{\Lambda_j(p-1)} .
+\]
+It passes to the limit by \eqref{eq:deriv}, so $\lambda_j\le\Lambda_j$. Since $\Lambda_j+j$ has increments $2-\ell_j^2/2$, its maximum is five. Theorem~\ref{th:exponent} at $\beta=1$ gives $\dd\le5$. For $f=0$ the equilibrium zero has linearized flow diagonal in Fourier coordinates. On its first five real modes the determinant is $e^{p\Lambda_5}=1$. Therefore $\lambda_5=0$ and every $\beta>0$ costs at least five.
+
+\subsection{One effective graph for all large truncations}
+We detail the construction because a variational infimum need not supply an algorithm. Choose $b_0$ an integer at least $\max(32,132/\delta)$, put $\theta=2^{-b_0}$ and $p=\lceil b_0\log 2\rceil$. For the derivative of any projected time-$p$ map on $K$ the eighth singular value is at most
+\[
+ 1024 e^{-7(p-1)/4}<\theta/16,
+\]
+by $\Lambda_8=-14$, with missing singular values zero. Discard axes beyond seven and divide the remaining intervals into $\max(1,\lceil32\sigma_i/\theta\rceil)$ pieces. The midpoint grid has error at most $\theta(\sqrt7/32+1/16)<\theta/6$ and cardinality at most
+\[
+ \max_{0\le j\le7}(64/\theta)^j 1024^j e^{\Lambda_j(p-1)}
+ \le 2^{5b_0+132}=:B_* .
+\]
+For the last inequality use $\theta^{-1}\le e^p$, $p-1\le b_0\log 2$, and $2^{16j}e^j\le2^{132}$.
+
+Fix $M\ge1$ a rational upper bound on $Dp e^{2Ap}$. By \eqref{eq:deriv} choose a fixed projection order so the derivative error is below $\theta/32$. At a center $u$ the projected derivative depends only on the projection of $u$. Replace this projection by a point of a fixed rational net of the projected ball within $\theta/(32M)$. The resulting matrix is within $\theta/16$ of $D(S_p)(u)$. Each of these finitely many matrices admits a rational output net of cardinality at most $B_*$ and error strictly below $\theta/4$ on the unit ball. To compute it, interleave candidate rational lists and successively finer certified rational input nets, bounding the matrix norm by $e^{Ap}$. Accept once the maximum distance on the input net plus numerical error and the input radius times this norm is strictly below $\theta/4$. The slack from $\theta/6$ ensures termination without a test for equal singular values.
+
+For $a\le a_0=\min(1,\theta/(4M))$, scale the net by $a$ and translate by $S_p(u)$. The Taylor remainder is at most $\theta a/8$. Allow $\theta a/16$ for translation error and $\theta a/16$ for rounding the projected centers inward to rational finite Fourier series in $K$. With the derivative replacement, the total is at most $9\theta a/16$. Projection onto $K$ is nonexpansive. All radii and slack tests can use rational strict bounds. Finite Galerkin flows and their variations on fixed time intervals are computable to any prescribed tolerance. For instance, bound the polynomial vector field and its derivative on a bounded box containing the exact path with a unit margin, using the energy and derivative estimates above. The Euler local error is bounded by the product of those bounds times half the squared step. A geometric sum gives the global error and keeps the iterates inside the box for sufficiently small steps. Equation \eqref{eq:tail} supplies the full-flow tolerance. Quadrature of a fixed polynomial observable follows by adding its integral as an extra coordinate to the projected system.
+
+Use the tail bound at time one and a finite low-mode net to start with a cover of $F(K)$ of radius $a_0/2$. Apply the block construction in Theorem~\ref{th:graph} with an upper bound $L\ge e^A$ and rational $0<\kappa\le\theta/(4S_p)$. The spare radius $7\theta a/16$ still absorbs the block error. For $t=\kappa h$, every projected trajectory of order $m\ge n(h)$ qualifies as a $t$-perturbed sequence when $C_1/\nu_{n(h)}\le t$. Take the least such positive integer using a fixed rational upper bound for $C_1$. The number of vertices is $O_\delta(h^{-5-132/b_0})$. Choose graph evaluation errors at most $h$ and use a Lipschitz bound $J e^A$ for $b$. Subtract $Jt$ from the graph value to define $\alpha_h$. The comparison of step integrals and \eqref{eq:graph} give \eqref{eq:aclower}--\eqref{eq:acupper}, for instance with $C=\kappa+L+4$ and $C'=e^A+\kappa+2$. A final fractional unit of time contributes a vanishing error by boundedness of $\Psi$. This proves Theorem~\ref{th:ac}.
+
+The fixed tables can be prohibitively large. The proof gives a vertex bound and termination under the specified data assumptions. It makes no claim of a practical runtime for the PDE, or of robustness under changes of forcing inferred from an arbitrary perturbation of a time map.
+
+
+\section{Scope and further questions}
+The exponent in Theorem~\ref{th:exponent} charges a common number of children for every domain center and radius. Allowing the block duration or the contraction factor to depend on the center could give a smaller cost. Proposition~\ref{pr:example} shows that choosing a different question, even with no change in coordinates, can drastically reduce the information required. A useful next step would be a constructive bound on stationary sampling cost from the equation alone that avoids an a priori description of invariant probabilities. For \eqref{eq:pde}, achieving the exponent with manageable constants remains a separate problem.
+
+\subsection*{Acknowledgement}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{Bousch} T. Bousch,
+\emph{Le lemme de Ma\~n\'e--Conze--Guivarc'h pour les syst\`emes amphidynamiques rectifiables},
+Ann. Fac. Sci. Toulouse Math. (6) 20 (2011), 1--14.
+\href{https://doi.org/10.5802/afst.1284}{doi:10.5802/afst.1284}.
+\bibitem{DMR} S. Dereich, T. M\"uller-Gronbach and K. Ritter,
+\emph{Infinite-dimensional quadrature and quantization},
+\href{https://arxiv.org/abs/math/0601240}{arXiv:math/0601240}.
+\bibitem{Karp} R. M. Karp,
+\emph{A characterization of the minimum cycle mean in a digraph},
+Discrete Math. 23 (1978), 309--311.
+\href{https://doi.org/10.1016/0012-365X(78)90011-0}{doi:10.1016/0012-365X(78)90011-0}.
+\bibitem{Kawan} C. Kawan,
+\emph{On the relation between topological entropy and restoration entropy},
+Entropy 21 (2019), no.~1, 7.
+\href{https://doi.org/10.3390/e21010007}{doi:10.3390/e21010007}.
+\bibitem{KHG} C. Kawan, S. Hafstein and P. Giesl,
+\emph{A subgradient algorithm for data-rate optimization in the remote state estimation problem},
+\href{https://arxiv.org/abs/2103.11131}{arXiv:2103.11131}.
+\bibitem{KMP} C. Kawan, A. Matveev and A. Pogromsky,
+\emph{Remote state estimation problem: towards the data-rate limit along the avenue of the second Lyapunov method},
+\href{https://arxiv.org/abs/2005.02112}{arXiv:2005.02112}.
+\bibitem{MP} A. Matveev and A. Pogromsky,
+\emph{Observation of nonlinear systems via finite capacity channels, Part II: Restoration entropy and its estimates},
+Automatica 103 (2019), 189--199.
+\href{https://doi.org/10.1016/j.automatica.2019.01.019}{doi:10.1016/j.automatica.2019.01.019}.
+\bibitem{Osipenko} G. Osipenko,
+\emph{Symbolic images and invariant measures of dynamical systems},
+Ergodic Theory Dynam. Systems 30 (2010), 1217--1237.
+\href{https://doi.org/10.1017/S0143385709000431}{doi:10.1017/S0143385709000431}.
+\bibitem{Robinson} J. C. Robinson, \emph{Dimensions, Embeddings, and Attractors},
+Cambridge University Press, 2011.
+\bibitem{TGD} I. Tobasco, D. Goluskin and C. R. Doering,
+\emph{Optimal bounds and extremal trajectories for time averages in nonlinear dynamical systems},
+Phys. Lett. A 382 (2018), 382--386.
+\bibitem{Zelik} S. V. Zelik, \emph{Attractors. Then and now},
+Russian Math. Surveys 78 (2023), 635--777.
+\end{thebibliography}
+\end{document}
