@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435834](https://doi.org/10.5281/zenodo.25435834).
 
+<!-- figure -->
+![Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.](figure.png)
+
+*The 240 roots of the lattice E8, seen along its thirtyfold axis. Networks with smallest eigenvalue at least −2 are built from such lattices.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Split the people of a network into two teams so that as many pairs of rivals as possible
