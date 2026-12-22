@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25446130](https://doi.org/10.5281/zenodo.25446130).
 
+<!-- figure -->
+![Nine unknowns on a circle, each rule drawn as a triangle joining three of them.](figure.png)
+
+*15 rules on 9 unknowns, each drawn as a triangle. Exactly one assignment obeys them all.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Take a logic puzzle on n yes/no unknowns, written as many small rules of three unknowns
