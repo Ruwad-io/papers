@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435979](https://doi.org/10.5281/zenodo.25435979).
+Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25545142](https://doi.org/10.5281/zenodo.25545142).
 
 <!-- figure -->
 ![The Fano plane: seven numbered points on six straight lines and a circle; three points not on one line are joined in gold.](figure.png)
@@ -68,7 +68,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Tropical circuits for matroids: branch-width decides, but the exponent is quadratic},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25435979},
+  doi    = {10.5281/zenodo.25545142},
   url    = {https://github.com/Ruwad-io/paper-matroids-branch-width}
 }
 ```
