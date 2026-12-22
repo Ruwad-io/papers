@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25535621](https://doi.org/10.5281/zenodo.25535621).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25545419](https://doi.org/10.5281/zenodo.25545419).
 
 <!-- figure -->
 ![Three rows of circles, one row per state, with the best scores written inside. A thick line follows the best run from left to right and ends at a star with the final score, minus one.](figure.png)
@@ -33,7 +33,7 @@ computer in the proof assistant Lean.
 
 ## Technical summary
 
-We prove that it is undecidable whether a max-plus automaton with three states gives a nonnegative value to every nonempty word. The alphabet is fixed, the weights lie in $`\mathbb Z\cup\{-\infty\}`$, and all states are initial and final with zero weight. The best previous bound was 553 states, and 554 when all states are initial and final, due to Daviaud, Guillon and Merlet, who asked what happens between 2 and 552 states. Only one letter depends on the instance, and its matrix is a tropical outer product. For our instances the tropical joint spectral radius is $`-1/(L+1)`$, where $`L`$ is the length of a shortest encoding of a halting computation. It follows that its sign is undecidable for finite sets of $`3\times3`$ matrices, and that the shortest word of negative value has no computable length bound. The same matrices, read in ordinary arithmetic, show that it is undecidable whether the lower spectral radius of a finite set of nonnegative dyadic $`3\times 3`$ matrices is less than one. These three theorems are formalized in Lean 4.
+We prove that it is undecidable whether a max-plus automaton with three states gives a nonnegative value to every nonempty word. The alphabet is fixed, the weights lie in $`\mathbb Z\cup\{-\infty\}`$, and all states are initial and final with zero weight. The best previous bounds, due to Daviaud, Guillon and Merlet, were 553 states in general and 554 states in this setting, and they asked what happens between 2 and 552 states. For our instances the tropical joint spectral radius is $`-1/(L+1)`$, where $`L`$ is the length of a shortest encoding of a halting computation. It follows that its sign is undecidable for finite sets of $`3\times3`$ matrices, and that the shortest word of negative value has no computable length bound. The same matrices, read in ordinary arithmetic, show that it is undecidable whether the lower spectral radius of a finite set of nonnegative dyadic $`3\times 3`$ matrices is less than one. These three theorems are formalized in Lean 4.
 
 ## Contents
 
@@ -79,7 +79,7 @@ No `sorry` and no `axiom`. `lean/ETAT.md` lists the statements of the paper chec
   title  = {Positivity of max-plus automata is undecidable with three states},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25535621},
+  doi    = {10.5281/zenodo.25545419},
   url    = {https://github.com/Ruwad-io/paper-three-state-max-plus}
 }
 ```

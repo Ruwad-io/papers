@@ -32,10 +32,9 @@
 We prove that it is undecidable whether a max-plus automaton with three states
 gives a nonnegative value to every nonempty word. The alphabet is fixed, the
 weights lie in $\mathbb Z\cup\{-\infty\}$, and all states are initial and final
-with zero weight. The best previous bound was 553 states, and 554 when all
-states are initial and final, due to Daviaud, Guillon and Merlet, who asked
-what happens between 2 and 552 states. Only one letter depends on the instance,
-and its matrix is a tropical outer product. For our instances the tropical joint
+with zero weight. The best previous bounds, due to Daviaud, Guillon and Merlet,
+were 553 states in general and 554 states in this setting, and they asked
+what happens between 2 and 552 states. For our instances the tropical joint
 spectral radius is $-1/(L+1)$, where $L$ is the length of a shortest encoding of
 a halting computation. It follows that its sign is undecidable for finite sets
 of $3\times3$ matrices, and that the shortest word of negative value has no
@@ -47,6 +46,11 @@ theorems are formalized in Lean~4.
 \maketitle
 
 \section{Introduction}
+
+How many states does a max-plus automaton need before no algorithm can predict its behavior? In such an automaton
+a run adds integer weights, and a word receives the value of its best run. These machines model schedules, costs and
+the running time of programs, and the most basic question about them is whether every word has a nonnegative value.
+We prove that three states already make this question undecidable. The best earlier bound was 553 states.
 
 Let $\Zm=(\Z\cup\{-\infty\},\max,+)$. A max-plus automaton with $d$ states over
 a finite alphabet $\Sigma$ assigns to each letter $\ell$ a matrix
@@ -147,21 +151,33 @@ no matrix has a zero row or a zero column. On the instances that we construct,
 $\rholow(\mathcal P_x)=2^{-1/(L_x+1)}$ with $L_x$ as in Theorem~\ref{th:radius}.
 \end{theorem}
 
-The mechanism behind these results is a conservation law. We carry three integer scores whose sum
+\subsection*{Idea of the proof} The mechanism behind these results is a conservation law. We carry three integer scores whose sum
 is preserved by every letter, except when two of the scores should be equal and are not. In that case the sum
 increases strictly and never comes back. A run without error ends with three zero scores. After any error
 the sum is positive, so some score is at least one. A single extra letter then removes the initial and final weights
-without a new state. Section~\ref{sec:counter} describes the machine, Section~\ref{sec:gadget} the three
-scores, and Section~\ref{sec:reset} the extra letter. Section~\ref{sec:lower} replaces sums of scores by products of masses.
+without a new state.
+
+\subsection*{Plan} Section~\ref{sec:counter} encodes a two-counter machine into a graph that acts on one integer.
+Section~\ref{sec:gadget} builds the three scores, and Section~\ref{sec:reset} adds the extra letter and proves
+Theorems~\ref{th:main} and~\ref{th:radius}. Section~\ref{sec:lower} replaces sums of scores by products of masses and proves
+Theorem~\ref{th:lower}. Section~\ref{sec:lean} describes the formal proofs and the numerical tests, and Section~\ref{sec:end} states what
+remains open.
 
 \subsection*{Related work} Undecidability for max-plus series goes back to Krob~\cite{Krob}. The use of two-counter machines, a
 reset letter and the link with the joint spectral radius already appear in \cite{DGM}. What is new here is the
-control of a computation by three coordinates. Tropical images of counter machines
+control of a computation by three coordinates.
+
+Several recent works are close in spirit. Tropical images of counter machines
 are also used by Moosbrugger~\cite{Moos}, who proves that positivity is undecidable for a
 single polynomial map (14 December 2026). That paper iterates one map and does not bound the number of states of an automaton.
-The big-$O$ version of comparison is decidable~\cite{BigO}. For real matrices, Tsitsiklis and Blondel~\cite{TB}
+The big-$O$ version of comparison is decidable~\cite{BigO}.
+
+For real matrices, Tsitsiklis and Blondel~\cite{TB}
 studied the hardness of the lower spectral radius, and Blondel and Tsitsiklis~\cite{BT} the undecidability of
-boundedness for products of nonnegative matrices. A search on 22 December 2026 (arXiv, journals, OpenAlex citations of \cite{DGM},
+boundedness for products of nonnegative matrices. For products of stochastic matrices, Cao and Xiao~\cite{CX} announce that exact equality with a cutpoint
+and isolation of a cutpoint are undecidable with three states and two letters. These problems concern the acceptance probability of a word, not the rate of decay of a product.
+
+A search on 22 December 2026 (arXiv, journals, OpenAlex citations of \cite{DGM},
 Zenodo, GitHub and the general web) found no result for three states, and no earlier version of
 Theorem~\ref{th:lower}. Such a search cannot establish priority.
 
@@ -383,8 +399,7 @@ has a negative total. This is decided by a shortest path algorithm that detects 
 
 \begin{remark}
 The initial and final weights play no role in the lower bound. The number of letters in Theorem~\ref{th:main} is a fixed
-number that we have not computed. Reducing the alphabet to two letters by a standard block code needs further states. So
-the case of three states and two letters remains open, as does the equivalence of two automata with three states each.
+number that we have not computed. Reducing the alphabet to two letters by a standard block code needs further states.
 \end{remark}
 
 \section{Ordinary products of nonnegative matrices}\label{sec:lower}
@@ -489,6 +504,27 @@ As an independent test, the short program \texttt{code/check.py} compares the sc
 of the Lean files. On 1,268,076 words, of which 110 are valid, it confirms Proposition~\ref{prop:score}, and on a sample that contains all these valid words it confirms Proposition~\ref{prop:prob} in exact arithmetic.
 It also checks Lemma~\ref{lem:closed}, Proposition~\ref{prop:all} and \eqref{eq:trace} on 11,952 words with resets.
 
+\section{Conclusion}\label{sec:end}
+
+Three states are enough to make positivity of max-plus automata undecidable, with a fixed alphabet and with only one letter that depends
+on the instance. This lowers the bound of 553 states from~\cite{DGM} to three. If the decision procedure announced in~\cite{Oka} for two
+states is correct, the threshold is exactly three.
+
+The same three coordinates give more than undecidability. On our instances the tropical joint spectral radius and the lower spectral radius have the explicit values
+$-1/(L+1)$ and $2^{-1/(L+1)}$, where $L$ is the length of a shortest valid word. The distance to the critical value thus measures the
+length of a halting computation, and no computable function of the instance bounds it from below when it is positive.
+
+Some limits of the result should be kept in mind. Theorems~\ref{th:main}, \ref{th:radius} and~\ref{th:lower} are checked in Lean, but most of Corollary~\ref{cor:cons} and
+Proposition~\ref{prop:sharp} are proved on paper only. The number of letters is fixed but we have not computed it, and we made no attempt to reduce it.
+
+We do not settle the following questions.
+\begin{enumerate}
+\item Is positivity undecidable for three states and two letters? What is the least number of letters for three states?
+\item Is the equivalence of two automata with three states each undecidable? Corollary~\ref{cor:cons}(3) needs a fourth state on one side.
+\item Is it decidable whether $\rholow(\mathcal P)<1$ for finite sets of nonnegative rational $2\times2$ matrices? Our construction uses three
+coordinates and says nothing in dimension two.
+\end{enumerate}
+
 \section*{Acknowledgments}
 The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
 
@@ -496,6 +532,7 @@ The author used generative AI tools in the preparation of this work, including f
 \bibitem{ABK} S. Almagor, U. Boker and O. Kupferman, \emph{What's decidable about weighted automata?}, in: ATVA 2011, Springer, 2011, 482--491.
 \bibitem{BT} V. D. Blondel and J. N. Tsitsiklis, \href{https://doi.org/10.1016/S0167-6911(00)00049-9}{\emph{The boundedness of all products of a pair of matrices is undecidable}}, Systems Control Lett. \textbf{41} (2000), 135--140.
 \bibitem{BigO} L. Daviaud, D. Purser and M. Tcheng, \href{https://doi.org/10.46298/lmcs-21(3:3)2025}{\emph{The big-O problem for max-plus automata is decidable (PSPACE-complete)}}, Log. Methods Comput. Sci. \textbf{21} (2025), no.~3. \href{https://arxiv.org/abs/2304.05229}{arXiv:2304.05229}.
+\bibitem{CX} X. Cao and W. Xiao, \emph{Small probabilistic automata with undecidable acceptance problems}, preprint, Zenodo, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25327136}.
 \bibitem{DGM} L. Daviaud, P. Guillon and G. Merlet, \href{https://doi.org/10.4230/LIPIcs.MFCS.2017.19}{\emph{Comparison of max-plus automata and joint spectral radius of tropical matrices}}, in: MFCS 2017, LIPIcs \textbf{83}, 19:1--19:14. Theorem and section numbers refer to \href{https://arxiv.org/abs/1612.02647v2}{arXiv:1612.02647v2}.
 \bibitem{Krob} D. Krob, \emph{The equality problem for rational series with multiplicities in the tropical semiring is undecidable}, in: ICALP 1992, Lecture Notes in Comput. Sci. \textbf{623}, Springer, 1992, 101--112.
 \bibitem{Minsky} M. L. Minsky, \emph{Computation: finite and infinite machines}, Prentice-Hall, 1967.
