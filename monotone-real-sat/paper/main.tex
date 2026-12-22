@@ -62,6 +62,8 @@ circuit lower bounds, and that for monotone Boolean formulas the answer is $2^{\
 
 \section{Introduction}
 
+How hard is satisfiability for monotone circuits, when the size is measured in the number of variables and not in the number of input bits? We encode a $3$-CNF on $n$ variables by one bit for each possible clause, and we ask a monotone circuit to separate the formulas with exactly one model from the formulas with none. Even when the gates compute arbitrary non-decreasing real functions of boundedly many arguments, we prove that $2^{\Omega(n^{3/4}/\log n)}$ gates are needed. We also show that the exponent $3/4$ is the limit of such encodings. None of this bears on P versus NP.
+
 \subsection{The model}
 For $n\ge3$ let $\cC_n$ be the set of \emph{strict} $3$-clauses on variables $z_1,\dots,z_n$: three
 literals on three distinct variables. There are $M=M_n=8\binom n3$ of them. A \emph{deletion
