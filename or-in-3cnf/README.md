@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459499](https://doi.org/10.5281/zenodo.25459499).
 
+<!-- figure -->
+![One hundred detectors on a ring; fifteen helper switches inside, each detector tied to a pair of helpers.](figure.png)
+
+*100 detectors on the ring, 15 helper switches inside. Fifteen helpers have 105 pairs, enough to give each detector its own pair: that is why about √(2n) can work, and why fewer than 15 cannot.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Imagine a building with 100 smoke detectors and one rule: "the alarm rings if at least one
