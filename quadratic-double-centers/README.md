@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25535875](https://doi.org/10.5281/zenodo.25535875).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543835](https://doi.org/10.5281/zenodo.25543835).
 
 <!-- figure -->
 ![Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.](figure.png)
@@ -63,7 +63,7 @@ non-rigorous illustrations of Section 15. They are not part of any proof.
   title  = {Limit cycles in the whole plane near a line of quadratic double centers},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25535875},
+  doi    = {10.5281/zenodo.25543835},
   url    = {https://github.com/Ruwad-io/paper-quadratic-double-centers}
 }
 ```
