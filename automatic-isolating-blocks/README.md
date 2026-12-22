@@ -4,6 +4,12 @@
 
 Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508167](https://doi.org/10.5281/zenodo.25508167).
 
+<!-- figure -->
+![Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.](figure.png)
+
+*Lorenz system at r = 18, side view (x across, height z up). Gold band: the block around the loop; vermilion: the three cuts; star: the resting point the loop winds around; thin lines: paths started near the loop, which drift away. The loop itself is computed numerically, for illustration.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 A numerical simulation suggests a repeating motion in the Lorenz equations at a parameter
