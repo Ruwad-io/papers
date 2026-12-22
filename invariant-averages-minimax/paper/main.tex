@@ -19,17 +19,19 @@
 \newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\eps}{\varepsilon}
-\title[Information and proof for invariant averages]{Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics}
+\title[Information and proof for invariant averages]{Certified bounds on invariant averages from noisy samples: an exact minimax law}
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{22 December 2026 (version 3)}
+\date{22 December 2026 (version 4)}
 \begin{document}
 \begin{abstract}
 A known dynamical system is observed through noisy point values of an unknown Lipschitz observable. We ask for a lower bound on its minimum invariant average together with one Lipschitz potential of prescribed slope that proves the bound for every observable compatible with the data. For an arbitrary bounded system and a fixed design, the worst loss is an explicit transport quantity: an optimal transport cost through the measured sites, minus the slope times the jumps of cyclic lists. Under adaptation the loss is pinched between the sampling cost of invariant laws and the full-information cost of the proof. On a cyclic section with an arbitrary compact parameter space and arbitrary transverse dynamics whose only invariant law is the zero state, nonlinear and cross-coupled modes included, we compute the adaptive minimax loss exactly. It is the covering radius, plus twice the noise level, plus a phase penalty, plus an intrinsic transverse penalty $T_G(L)$. This penalty equals the full-information loss of the observable $-\|z\|$ and vanishes exactly beyond the least slope of a Lipschitz Lyapunov function. A nilpotent shear shows that coupling changes this threshold from one to $1+k$, and contracting rotations show that single-point tests can underestimate it. Exact rational replays check the phase, shear and product formulas on finite models.
 \end{abstract}
 \maketitle
-\section{The question}
+\section{Introduction}
+Suppose that we know a dynamical system but not the observable: we can only measure it at chosen points, with noise. How well can we bound its smallest invariant average from below, if the bound must come with a proof? Here a proof is one Lipschitz potential of slope at most $L$ whose coboundary inequality holds for every observable compatible with the measurements. Two resources are in play, the measurements and the slope of the proof, and this paper computes what each one costs. For a fixed design the worst loss is an explicit transport quantity. On a cyclic section with general transverse dynamics the adaptive minimax loss is known exactly, as a sum of four terms. We now fix the notation.
+
 Let $(X,d)$ be a nonempty bounded metric space and $F:X\to X$ continuous. Let $\I$ be the set of invariant Borel probabilities. We assume throughout that there is a compact $K\subset X$ with $\mu(K)=1$ for all $\mu\in\I$ and that $\I\neq\emptyset$; both hold if $X$ is compact. Then $\I$ is weak-$*$ compact and convex. For a 1-Lipschitz $b:X\to\R$ and $0\le L<\infty$ put
 \[
  a(b)=\min_{\mu\in\I}\int b\,d\mu,\qquad
