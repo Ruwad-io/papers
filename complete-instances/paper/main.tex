@@ -58,6 +58,8 @@ $q=O(n\log^2n)$, with the exact Vapnik--Chervonenkis dimension of the solution s
 
 \section{Introduction}
 
+Which families of constraint scopes make satisfiability easy? When there is a constraint on every triple of variables, the problem is decidable in polynomial time, by a theorem of Anand, Lee, Mazzali and Sharma. We study the most rigid family beyond this case: one $3$-clause on every line of $\F_p^k$. Our main result is that this problem is NP-complete, and that the exponent of its complexity is a constant of additive combinatorics: the cap-set exponent when $p=3$, and the tri-coloured sum-free exponent otherwise.
+
 \subsection{Satisfiability on the lines of \texorpdfstring{$\F_p^k$}{Fp\^{}k}}\label{sec:intro-lines}
 Let $p$ be a prime and $k\ge1$.  The \emph{points} are the elements of $P_{p,k}=\F_p^k$ if $p$ is odd and of $P_{2,k}=\F_2^k\setminus\{0\}$; we put $N=p^k$.  A \emph{line} is a $3$-subset $\{x,y,z\}\subseteq P_{p,k}$ with $x+y+z=0$, and $\cL_{p,k}$ is the set of lines.  Two points lie on at most one line.  For $p=2$ the lines are those of the projective geometry $\mathrm{PG}(k-1,2)$: every two of the $n=2^k-1$ points lie on exactly one line, so $\cL_{2,k}$ is a Steiner triple system with $n(n-1)/6$ lines.  For $p=3$ the lines are the lines $\{x,x+v,x+2v\}$, $v\ne0$, of the affine geometry $\mathrm{AG}(k,3)$, again a Steiner triple system.  For $p\ge5$ they form a partial triple system: the pairs $\{x,-2x\}$ with $x\ne0$ lie on no line.  For $S\subseteq P_{p,k}$, $\cL(S)$ is the set of lines contained in $S$ and, for $x\in S$, $d_S(x)$ is the number of lines of $\cL(S)$ through $x$; always $d_S(x)\le(N-1)/2$.
 
