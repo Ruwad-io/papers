@@ -4,6 +4,12 @@
 
 Paper. arXiv: *to be added*. DOI: [10.5281/zenodo.25507170](https://doi.org/10.5281/zenodo.25507170).
 
+<!-- figure -->
+![The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.](figure.png)
+
+*The rule x → 5x(1 − x) (black curve) and a cycle of length 3 (vermilion staircase). The sum of x along this cycle is 1.317157… Below, the points that survive 1 to 5 steps: the dust is what stays forever.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Take the rule "multiply x by 5 and by 1 − x": from 0.2 you get 0.8, then 0.8, and so on. With a
