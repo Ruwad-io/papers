@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459444](https://doi.org/10.5281/zenodo.25459444).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25544801](https://doi.org/10.5281/zenodo.25544801).
 
 <!-- figure -->
 ![Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.](figure.png)
@@ -82,7 +82,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Vertex sets with prescribed induced-degree parities: the optimal lower bound 2^(n/2)},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25459444},
+  doi    = {10.5281/zenodo.25544801},
   url    = {https://github.com/Ruwad-io/paper-parity-sets}
 }
 ```

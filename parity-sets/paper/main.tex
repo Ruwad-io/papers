@@ -39,7 +39,7 @@
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 20, 2026}
+\date{22 December 2026 (version 3)}
 
 \setlength{\emergencystretch}{2em}
 \begin{document}
@@ -61,6 +61,8 @@ over graphs on $n$ vertices.
 \maketitle
 
 \section{Introduction}\label{sec:intro}
+
+Fix a graph and prescribe a parity at every vertex. A set of vertices is admissible if, in the subgraph that it induces, every vertex has a degree of the prescribed parity. How many admissible sets must a graph have? For graphs with $n$ vertices and no isolated vertex we prove the optimal answer: at least $2^{n/2}$ when $n$ is even, for every prescription. This improves the bound $3^{n/4}$ of Gutin, Hao and Zhou~\cite{GHZ}. The proof is a three-term recursion; it also gives the extremal cases and an algorithm. We then relate the count to local complementation and to the interlace polynomial.
 
 All graphs are finite and simple. For a graph $G=(V,E)$ with $n=|V|$ vertices let $A$ be its adjacency matrix over
 $\F_2$. A \emph{prescription} (or labelling) is a vector $\ell\in\F_2^V$. Following Ai, Guo, Gutin, Hao
@@ -1158,6 +1160,9 @@ The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
 \item \emph{Partly checked:} Corollary~\ref{cor:lcspec}, Theorem~\ref{thm:lc-intro} (local complementation, not the pivot); Corollary~\ref{cor:max} (parts (i), (ii)); Proposition~\ref{prop:upper}, Theorem~\ref{thm:Q4} (part (a)); Lemma~\ref{lem:rankone} (one direction).
 \end{itemize}
 The other statements are proved in the text only.
+
+\section{Conclusion}
+Every graph on $n$ vertices without isolated vertices has at least $2^{n/2}$ admissible sets when $n$ is even, and at least $3\cdot2^{(n-3)/2}$ when $n$ is odd, whatever parities are prescribed. The bound is optimal, the extremal pairs are characterised recursively, and the proof yields a polynomial-time algorithm that finds an admissible set outside a short list. The main bound and its equality cases are checked in Lean. The exact minimum of the interlace polynomial $Q(G;4)$ over graphs on $n$ vertices remains open: we determine it only asymptotically.
 
 \section*{Acknowledgements}
 The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
