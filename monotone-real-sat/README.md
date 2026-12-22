@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25446130](https://doi.org/10.5281/zenodo.25446130).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25521056](https://doi.org/10.5281/zenodo.25521056).
 
 <!-- figure -->
 ![Nine unknowns on a circle, each rule drawn as a triangle joining three of them.](figure.png)
@@ -77,7 +77,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Monotone real circuits for unique 3-SAT: bounds in the number of variables},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25446130},
+  doi    = {10.5281/zenodo.25521056},
   url    = {https://github.com/Ruwad-io/paper-monotone-real-sat}
 }
 ```
