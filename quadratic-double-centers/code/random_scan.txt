@@ -1,0 +1,1 @@
+random Counter({(np.int64(0), np.int64(0)): 41, (np.int64(1), np.int64(0)): 19, (np.int64(0), np.int64(1)): 18, (np.int64(2), np.int64(0)): 15, (np.int64(2), np.int64(1)): 15, (np.int64(1), np.int64(1)): 12})
