@@ -4,6 +4,12 @@
 
 Paper, computer checks and a small Lean 4 file. Version 2. arXiv: *to be added*. DOI: [10.5281/zenodo.25507619](https://doi.org/10.5281/zenodo.25507619).
 
+<!-- figure -->
+![A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.](figure.png)
+
+*Training with step size 0.95 and cosine 1/3 between the two inputs, seen through the two squared outputs. Gold box: starts covered by the theorem; from each, training stays forever in an explicit region. Vermilion: the first steps; the star marks the perfect fit. Below, the loss over the first 80 steps. Floating point, for illustration: the paper proves the trap, that almost every start never converges, and thin chaotic sets, not chaos for typical starts.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Training a neural network means repeating a simple step, gradient descent, that lowers an error
