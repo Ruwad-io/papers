@@ -26,7 +26,7 @@
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 21, 2026}
+\date{22 December 2026 (version 3)}
 \keywords{multiplicative weights, learning in games, basin boundary, metric entropy, initial uncertainty, computer-assisted proof}
 \begin{abstract}
 For simultaneous exponential multiplicative weights in every strict two-player,
@@ -448,6 +448,11 @@ entropy orders hold for independent uniform perturbations of both
 coordinates by at most $\delta$, by conditioning also on the first
 perturbation in the vertical-section argument. The equal basin probabilities
 are asserted only for the single-coordinate experiment.
+
+\section{Conclusion}
+In every strict two-player, two-action anti-coordination game, exponential multiplicative weights with constant positive learning rates has a simple global picture: the profiles that avoid both strict pure equilibria in the limit form one curve, the graph of an increasing homeomorphism. For an explicit box of costs and unequal rates this curve carries chaos, a compact set conjugate to a one-sided shift of entropy $\log\rho$. The chaos sits on a basin boundary: the chaotic set and its basin of approach have Hausdorff dimension less than $1/2$. It is nevertheless visible. One bit per step retains the whole entropy, and a small uncertainty $\delta$ in one initial coordinate produces a transient whose observable entropy grows like $\log(1/\delta)$.
+
+The chaotic statement is proved for one explicit box of games, not for all anti-coordination games. The transient estimate gives no prediction for a process with fresh noise at every step, and the equal basin probabilities are asserted only for the single-coordinate experiment. Larger games and more players are not addressed here, and no formal verification is claimed.
 
 \section*{Verification and disclosure}
 The supplementary verifier uses Python with \texttt{python-flint} 0.9.0.
