@@ -1,8 +1,8 @@
-# Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition
+# When is a vector field on a polytope a mass-action system? A three-level classification
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25508665](https://doi.org/10.5281/zenodo.25508665).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25543463](https://doi.org/10.5281/zenodo.25543463).
 
 <!-- figure -->
 ![Sketch of a motion that circles inside a triangle without ever crossing its walls; dashed lines show the distances to the walls.](figure.png)
@@ -92,10 +92,10 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
 ```bibtex
 @misc{Mohamed2026KineticRepresentations,
   author = {Sameh Mohamed},
-  title  = {Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition},
+  title  = {When is a vector field on a polytope a mass-action system? A three-level classification},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25508665},
+  doi    = {10.5281/zenodo.25543463},
   url    = {https://github.com/Ruwad-io/paper-kinetic-representations}
 }
 ```

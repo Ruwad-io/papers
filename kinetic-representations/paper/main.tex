@@ -35,12 +35,12 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}
 
-\title[Kinetic realizations on polytopes]{Kinetic realizations on polytopes and stoichiometric classes:\\ a three-level classification, its cost in degree,\\ and its recognition}
+\title[When is a vector field on a polytope a mass-action system?]{When is a vector field on a polytope a mass-action system? A three-level classification}
 
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 20, 2026}
+\date{22 December 2026 (version 3)}
 
 \subjclass[2020]{Primary 92C42; Secondary 34C14, 52B11, 14P10, 68Q17}
 \keywords{chemical reaction network, mass-action kinetics, kinetic differential equation, conservation law, invariant polytope, hyperplane arrangement, Handelman representation, degree lower bound}
@@ -53,19 +53,15 @@ three-level answer. Every admissible field has such a realization (i) by catalys
 affinely a product of simplices; (ii) without auxiliary species iff the arrangement of facet hyperplanes is simple,
 intersections outside $P$ included; (iii) with auxiliary species iff $P$ is a simple polytope, and then one auxiliary
 species suffices.
-For a stoichiometric compatibility class $\{y\ge0:\Omega y=\omega\}$ of a reaction network, condition (ii) says that no
-elementary (support-minimal) conservation law has total $0$. So on every class with generic totals, every dynamics that
-respects the boundary of the class is a mass-action system on the same species with the same conservation laws, and when
-all elementary laws are sign-definite its molecularity is at most $d+\delta_0$ on every class, where $d$ is the number of
-laws and $\delta_0$ the degree of the boundary certificates.
+For a stoichiometric compatibility class of a reaction network, condition (ii) says that no elementary conservation law
+has total $0$. So on every class with generic totals, every dynamics that respects the boundary of the class is a
+mass-action system on the same species with the same conservation laws.
 We also measure the cost. The degree of a realization without auxiliary species is bounded below by the inverse distance
-of a nearby exterior intersection of facet hyperplanes, and above by a sum of inverse totals of mixed elementary laws. On
-the Michaelis--Menten class with totals $e<s$ the least degree for a simple relaxation of the product is between
-$1+e/(s-e)$ and $\lceil e/(s-e)\rceil+3$, and exactly $1+e/(s-e)$ for integer ratios at least $2$, while one auxiliary species brings it
-down to $3$. Recognizing level (i) is polynomial; recognizing level (ii) is coNP-complete for general
-descriptions by inequalities, and polynomial for a fixed number of conservation laws. As an application, the invariant region of a known trap of the Ercsey-Ravasz--Toroczkai
-SAT solver is a conversion network with $22$ channels on $16$ slacks, and (ii) explains why this certificate is specific to
-the field.
+of a nearby exterior intersection of facet hyperplanes. On the Michaelis--Menten class with totals $e<s$ the least degree
+for a simple relaxation of the product is between $1+e/(s-e)$ and $\lceil e/(s-e)\rceil+3$, while one auxiliary species
+brings it down to $3$. Recognizing level (i) is polynomial; recognizing level (ii) is coNP-complete for general
+descriptions by inequalities, and polynomial for a fixed number of conservation laws. As an application, (ii) explains
+why the kinetic certificate of a known trap of the Ercsey-Ravasz--Toroczkai SAT solver is specific to its field.
 \end{abstract}
 
 \maketitle
