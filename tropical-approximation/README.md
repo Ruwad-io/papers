@@ -4,6 +4,12 @@
 
 Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25446041](https://doi.org/10.5281/zenodo.25446041).
 
+<!-- figure -->
+![Eight towns on a circle; a wide gold tree is the best network, a thin coloured tree is the quick one, which is at least half as good.](figure.png)
+
+*Eight towns, random road values. Wide gold: the best tree (57). Thin line: the better of the two quick trees, where each town keeps its best road to an earlier town, or to a later one (53). Never below half: 93 % here.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Imagine 100 towns linked by roads. You want a network that connects all towns, but you
