@@ -1,4 +1,4 @@
-# The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees
+# The price of subtraction for the assignment problem
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
@@ -93,7 +93,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
 ```bibtex
 @misc{Mohamed2026PriceOfSubtraction,
   author = {Sameh Mohamed},
-  title  = {The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees},
+  title  = {The price of subtraction for the assignment problem},
   year   = {2026},
   note   = {arXiv: to be added},
   doi    = {10.5281/zenodo.25543329},

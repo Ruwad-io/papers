@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees"
+title: "The price of subtraction for the assignment problem"
 authors:
   - family-names: Mohamed
     given-names: Sameh
@@ -15,7 +15,7 @@ repository-code: "https://github.com/Ruwad-io/paper-price-of-subtraction"
 type: software
 preferred-citation:
   type: article
-  title: "The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees"
+  title: "The price of subtraction for the assignment problem"
   authors:
     - family-names: Mohamed
       given-names: Sameh
