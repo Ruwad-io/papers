@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543902](https://doi.org/10.5281/zenodo.25543902).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25544263](https://doi.org/10.5281/zenodo.25544263).
 
 <!-- figure -->
 ![A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.](figure.png)
@@ -77,7 +77,7 @@ The time bounds of Table 1, and hence the constant 0.060185, come from the CAPD 
   title  = {A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25543902},
+  doi    = {10.5281/zenodo.25544263},
   url    = {https://github.com/Ruwad-io/paper-yang-mills-chaos}
 }
 ```
