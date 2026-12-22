@@ -4,6 +4,12 @@
 
 Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435979](https://doi.org/10.5281/zenodo.25435979).
 
+<!-- figure -->
+![The Fano plane: seven numbered points on six straight lines and a circle; three points not on one line are joined in gold.](figure.png)
+
+*The Fano plane: seven points, seven lines (the circle is a line too). A basis is three points not on one line. In gold, the heaviest basis for these weights: total 17.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Imagine a pile of arrows in space and a value on each arrow. You want to keep the most
