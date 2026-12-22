@@ -15,7 +15,7 @@ from math import comb
 from multiprocessing import Pool
 import numpy as np
 
-S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs-automatiques', 'lorenz-preuve-s10'))
+S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs', 'lorenz-preuve-s10'))
 OUT = os.path.dirname(os.path.abspath(__file__))
 _M = {}
 
@@ -35,13 +35,14 @@ def _init(name, d, rc, h):
     lo.Rr = float(rc)
     import lorenz_maillage_conforme  # noqa
     import lorenz_exact as E
+    import pinned; pinned.install(E, rc)                       # PINNED integer data (review)
     import lorenz_global as G
     fr, P, tets, quad, dims = E.build()
     p, na, nb = dims
     PQ = [tuple(F(int(c), 2 ** 30) for c in row) for row in np.round(P * 2 ** 30).astype(np.int64)]
-    dk = np.load(os.path.join(OUT, 'faces_tube', f'd_k_rc{float(rc)}.npy'))
+    dk = pinned.dk(rc)                                          # PINNED
     DQ = [tuple(F(int(round(c * 2 ** 24)), 2 ** 24) for c in row) for row in dk]
-    x = np.load(os.path.join(OUT, 'faces_tube', f'{name}_d{d}_rc{float(rc)}_h{float(h)}.npy'))
+    x = pinned.face(rc, name)                                   # PINNED
     ex = G.monos(d); n = len(ex)
     q = lambda c: F(int(round(float(c) * 2 ** 34)), 2 ** 34)
     g0 = [q(c) for c in x[:n]]; g1 = [q(c) for c in x[n:]]

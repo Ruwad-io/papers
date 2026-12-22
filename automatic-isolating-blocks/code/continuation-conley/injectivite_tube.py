@@ -13,7 +13,7 @@ from fractions import Fraction as F
 from multiprocessing import Pool
 import numpy as np
 
-S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs-automatiques', 'lorenz-preuve-s10'))
+S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs', 'lorenz-preuve-s10'))
 OUT = os.path.dirname(os.path.abspath(__file__))
 G = {}
 sub = lambda a, b: (a[0] - b[0], a[1] - b[1], a[2] - b[2])
@@ -29,9 +29,10 @@ def _init(rc, hn, hd):
     lo.Rr = float(rc)
     import lorenz_maillage_conforme  # noqa
     import lorenz_exact as E
+    import pinned; pinned.install(E, rc)                       # PINNED integer data (review)
     fr, P, tets, quad, dims = E.build()
     p, na, nb = dims
-    dk = np.load(os.path.join(OUT, 'faces_tube', f'd_k_rc{float(rc)}.npy'))
+    dk = pinned.dk(rc)                                          # PINNED
     DQ = np.round(dk * 2 ** 24).astype(np.int64)                     # d_k = DQ / 2^24
     P30 = np.round(P * 2 ** 30).astype(np.int64)
     assert np.all(P30 == P * 2 ** 30)

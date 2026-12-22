@@ -16,7 +16,7 @@ import sys, os, json, time
 from fractions import Fraction as F
 from multiprocessing import Pool
 
-S10 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs-automatiques', 'lorenz-preuve-s10')
+S10 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs', 'lorenz-preuve-s10')
 S10 = os.path.normpath(S10)
 
 

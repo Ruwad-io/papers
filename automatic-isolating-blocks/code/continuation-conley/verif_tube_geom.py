@@ -28,13 +28,14 @@ def _init(rc, h, name=None, d=None):
     lo.Rr = float(rc)
     import lorenz_maillage_conforme  # noqa
     import lorenz_exact as E
+    import pinned; pinned.install(E, rc)                       # PINNED integer data (review)
     import lorenz_global as G
     import lorenz_preuve as P
     _M.update(E=E, G=G, P=P, PQ=P.PQ, nanb=P.na * P.nb, tets=P.tets, quad=P.quad, rc=F(rc), h=F(h), SC=G.SC, CEN=G.CEN)
-    dk = np.load(os.path.join(OUT, 'faces_tube', f'd_k_rc{float(rc)}.npy'))
+    dk = pinned.dk(rc)                                          # PINNED
     _M['DQ'] = [tuple(F(int(round(c * 2 ** 24)), 2 ** 24) for c in row) for row in dk]
     if name is not None:
-        x = np.load(os.path.join(OUT, 'faces_tube', f'{name}_d{d}_rc{float(rc)}_h{float(h)}.npy'))
+        x = pinned.face(rc, name)                               # PINNED
         ex = G.monos(d); n = len(ex)
         q = lambda c: F(int(round(float(c) * 2 ** 34)), 2 ** 34)
         _M.update(ex=ex, d=d, g0=[q(c) for c in x[:n]], g1=[q(c) for c in x[n:]], name=name)
@@ -100,6 +101,11 @@ def tranches(ks):
         A0, A1, A2 = M['PQ'][k * nanb], M['PQ'][k * nanb + 1], M['PQ'][k * nanb + nb]
         e1 = [A1[d] - A0[d] for d in range(3)]; e2 = [A2[d] - A0[d] for d in range(3)]
         n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
+        # (H6) coplanarity, exact, at s = -1, 0, +1 (all vertices of slice k move by the same s h d_k, so the plane is
+        # translated and coplanarity at one s gives it for all s; the three values are a redundant check)  [review]
+        cop = all(sum(n[d] * (pos(k * nanb + m, s)[d] - pos(k * nanb, s)[d]) for d in range(3)) == 0
+                  for s in (F(-1), F(0), F(1)) for m in range(nanb))
+        same_shift = len({tuple(M['DQ'][(k * nanb + m) // nanb]) for m in range(nanb)}) == 1
         cen = [sum(M['PQ'][k * nanb + i * nb + j][d] for i in (2, 3) for j in (2, 3)) / 4 for d in range(3)]
         V0 = (10 * (cen[1] - cen[0]), cen[0] * (M['rc'] - cen[2]) - cen[1], cen[0] * cen[1] - F(8, 3) * cen[2])
         sgn = 1 if sum(n[d] * V0[d] for d in range(3)) > 0 else -1
@@ -132,8 +138,8 @@ def tranches(ks):
                     x0 = pos(k * nanb, s); xv = pos(v, s)
                     if sgn * want * sum(n[d] * (xv[d] - x0[d]) for d in range(3)) <= 0: ok_side = False
         nn = float(sum(float(c) ** 2 for c in n) ** 0.5)
-        res[k] = dict(signe=sgn, T_min_normalise=float(Tmin) / nn, T_positif=bool(Tmin > 0), tests_cotes=cnt, cotes_ok=ok_side,
-                      ok=bool(Tmin > 0 and ok_side))
+        res[k] = dict(signe=sgn, coplanaire=bool(cop and same_shift), T_min_normalise=float(Tmin) / nn, T_positif=bool(Tmin > 0),
+                      tests_cotes=cnt, cotes_ok=ok_side, ok=bool(cop and same_shift and Tmin > 0 and ok_side))
     return res
 
 

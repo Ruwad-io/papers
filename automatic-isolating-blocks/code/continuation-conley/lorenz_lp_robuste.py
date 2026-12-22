@@ -14,7 +14,7 @@ import sys, os, json, time
 import numpy as np
 from scipy.optimize import linprog
 
-S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs-automatiques', 'lorenz-preuve-s10'))
+S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs', 'lorenz-preuve-s10'))
 OUT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(S10); sys.path.insert(0, S10)
 import lorenz_maillage_conforme  # noqa

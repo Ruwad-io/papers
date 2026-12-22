@@ -3,7 +3,7 @@ période, multiplicateur instable, distance min à l'équilibre C+ et max |x|. B
 r_H = σ(σ+β+3)/(σ−β−1) et l'homocline (r ≈ 13,93), où la branche se termine. Section z = r − 1 ... non : section fixe
 y = x (plan qui coupe l'orbite) n'est pas utilisée ; on garde la section z = z0 de lorenz_orbit, z0 suivi avec r."""
 import sys, os, json, numpy as np
-S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs-automatiques', 'lorenz-preuve-s10'))
+S10 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs', 'lorenz-preuve-s10'))
 sys.path.insert(0, S10)
 import lorenz_orbit as lo
 

@@ -1,0 +1,26 @@
+cone_produit_rc18.0_h0.5.json                 ok=True identical_to_previous=True
+exact_s+_rc18.0_h0.5.json                     ok=True identical_to_previous=True
+exact_s-_rc18.0_h0.5.json                     ok=True identical_to_previous=True
+exact_u+_rc18.0_h0.5.json                     ok=True identical_to_previous=True
+exact_u-_rc18.0_h0.5.json                     ok=True identical_to_previous=True
+geom_face_s+_rc18.0_h0.5.json                 ok=True identical_to_previous=True
+geom_face_s-_rc18.0_h0.5.json                 ok=True identical_to_previous=True
+geom_face_u+_rc18.0_h0.5.json                 ok=True identical_to_previous=True
+geom_face_u-_rc18.0_h0.5.json                 ok=True identical_to_previous=True
+geom_orient_rc18.0_h0.5.json                  ok=True identical_to_previous=True
+geom_theta_rc18.0_h0.5.json                   ok=True identical_to_previous=True
+geom_tranches_rc18.0_h0.5.json                ok=True identical_to_previous=True
+injectivite_rc18.0_h1_2.json                  ok=None identical_to_previous=True
+exact_s+_rc19.0_h0.5.json                     ok=True identical_to_previous=True
+exact_s-_rc19.0_h0.5.json                     ok=True identical_to_previous=True
+exact_u+_rc19.0_h0.5.json                     ok=True identical_to_previous=True
+exact_u-_rc19.0_h0.5.json                     ok=True identical_to_previous=True
+geom_face_s+_rc19.0_h0.5.json                 ok=True identical_to_previous=True
+geom_face_s-_rc19.0_h0.5.json                 ok=True identical_to_previous=True
+geom_face_u+_rc19.0_h0.5.json                 ok=True identical_to_previous=True
+geom_face_u-_rc19.0_h0.5.json                 ok=True identical_to_previous=True
+geom_orient_rc19.0_h0.5.json                  ok=True identical_to_previous=True
+geom_theta_rc19.0_h0.5.json                   ok=True identical_to_previous=True
+geom_tranches_rc19.0_h0.5.json                ok=True identical_to_previous=True
+injectivite_rc19.0_h1_2.json                  ok=None identical_to_previous=True
+25 files compared, 0 differ

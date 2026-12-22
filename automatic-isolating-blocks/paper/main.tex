@@ -42,7 +42,7 @@ a periodic orbit of the Lorenz system\\ from four polynomial faces and three sli
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 20, 2026}
+\date{December 21, 2026}
 
 \begin{document}
 
@@ -51,11 +51,14 @@ An \emph{isolating block} is a compact set whose boundary the flow crosses in a 
 its faces by solving one linear program per face. Bernstein coefficients turn differential inequalities
 into finitely many linear constraints, and a Lefschetz criterion forces a periodic orbit in a loop of
 isolating segments. For the Lorenz system at $(\sigma,\beta,r)=(10,8/3,18)$ this gives a block bounded by four
-polynomial surfaces (degrees $3,3,4,4$ with 110 coefficients) and cut by three planar slices, against 3\,200 slices in the
-construction of Mrozek, Srzednicki and Wanner. Exact rational checks and a Lefschetz number of $-1$ prove
-the existence of a periodic orbit winding once around the block. Its uniqueness and Floquet multipliers
-remain uncertified. In the plane the same tools prove that the van der Pol cycle has amplitude at most
-$2.0598$ for every $\mu\in[1,10]$.
+polynomial surfaces (degrees $3,3,4,4$ with 110 coefficients) and cut by three planar slices. In the
+block of Mrozek, Srzednicki and Wanner, which proves more (symbolic dynamics), each tube is also cut along three slices, but its
+faces are assembled from $3\,200$ slabs. Exact rational checks and a Lefschetz number of $-1$ prove
+the existence of a periodic orbit winding once around the block. Two blocks that move with the
+parameter, each with faces affine in $r$ and checked with Bernstein coefficients in $r$, extend the
+conclusion to every $r\in[17.5,19.5]$. Uniqueness and Floquet multipliers remain uncertified. As a planar test, the same tools
+bound the amplitude of the van der Pol cycle by $2.0598$ for $\mu\in[1,10]$; a recent preprint of Yan announces the
+sharper bound $2.0235$ for all $\mu>0$.
 \end{abstract}
 
 \maketitle
@@ -75,8 +78,9 @@ faces $\{g=0\}$.
 
 The difficulty is to find the block. In 2015 the author and coauthors verified, by sums of squares, blocks whose
 faces were fixed by hand, and concluded that an invariant set is non-empty \cite{FGMMP15,FGMMP21,FGPM16}; optimising the
-faces was left for later. For the Lorenz orbit at $r=18$, the tube of Mrozek, Srzednicki and Wanner \cite{MSW26} is cut
-into 3\,200 slices with affine faces. \emph{Can the faces be computed by convex optimisation, with few pieces and an
+faces was left for later. For the Lorenz system at $r=18$, each of the two tubes in the block of Mrozek, Srzednicki and
+Wanner \cite{MSW26} is a stack of 3\,200 slabs, made of $51\,200$ prisms with ruled lateral faces and built from numerically computed
+trajectories; three slices cut it into segments. \emph{Can the faces be computed by convex optimisation, with few pieces and an
 exact certificate, around a numerical candidate of saddle type?}
 
 \subsection{Main result}
@@ -155,7 +159,16 @@ unknown without a bilinear problem. (ii) Validated blocks without integration \c
 decompositions transverse to the flow \cite{BKM07,MSTW22} have the topology of mixed faces, but their candidate sets are
 supplied by the user or by mesh heuristics. (iii) Piecewise affine Lyapunov functions and contraction metrics are
 computed by linear or semidefinite programming \cite{Haf07,GH15,GH13}, but they only reach attracting sets, so a saddle
-orbit escapes them by construction. For the Lorenz orbit at $r=18$ the comparison point is \cite{MSW26}. Rigorous
+orbit escapes them by construction. Thorpe and Wanner \cite{TW26} derive isolating blocks, and a criterion for periodic
+orbits, from any finite cellular decomposition of a region; there the cells are the input and no face is optimised.
+
+For the Lorenz system at $r=18$ the comparison point is \cite{MSW26}, which proves more than we do: its block joins two
+tubes and gives a semiconjugacy to the full shift on two symbols, with periodic orbits for all periodic sequences. The number of slices
+is the same for one tube, three in both cases. What differs is the description of the faces, four polynomials
+with 110 coefficients found by linear programs here, and the certified interval of parameters. The two tubes are not the
+same set, so the sizes of the meshes ($15\,000$ tetrahedra here, $51\,200$ prisms for one tube there) are only an indication.
+For families of periodic orbits, validated continuation by Newton-type arguments \cite{BQ21,CDHLV25} also gives local
+uniqueness, which our theorem does not. Rigorous
 integration \cite{Tuc02,ZG04,CAPD} can also prove existence and, with additional tests, local uniqueness.
 Our literature search used open indexes only.
 
@@ -606,17 +619,63 @@ semi-algebraic, hence simultaneously triangulable. \Cref{thm:lef}(ii) gives $\Le
 orbit in $B$ running once through the loop. It is not an equilibrium since $\dot\theta>0$ on $B$.
 \end{proof}
 
-\begin{remark}[Other values of $r$]\label{rem:continuation}
-The field is affine in $r$, $V=V_0+rV_1$ with $V_1=(0,x,0)$, and the conditions (L), (I), (O), (H5), (H6) are Bernstein
-coefficients affine in $r$, while (H0)--(H4) do not depend on $r$. Rerunning the fixed-block checker at
-$r=4499/250$ and $r=4501/250$ passes all twelve checks, so by convexity the same block $B$ gives a periodic orbit for
-every $r\in[17.996,18.004]$. A block that moves with $r$ goes further: translating each slice of the mesh along the
-numerical derivative of the orbit in $r$ and taking faces $g^0+s\,g^1$, $s=2(r-18)$, all of (H0)--(H6) were certified in
-exact arithmetic for every $s\in[-1,1]$ in the moving-tube computation. This would give a periodic orbit for every
-$r\in[17.5,18.5]$. The fixed-block checker accepts the frozen blocks at $r=17.5$, $18$, $18.5$.
-The moving-tube checkers themselves still require review. The underlying principle is that of \cite{ContNotes}.
-Files are in \texttt{code/continuation-conley/} of this paper's repository,
-\url{https://github.com/Ruwad-io/paper-automatic-isolating-blocks}.
+\subsection{A family of periodic orbits}
+The field is affine in $r$: $V=V_0+rV_1$ with $V_1=(0,x,0)$. Fixing the block, the conditions (L), (I),
+(O), (H5), (H6) become Bernstein coefficients affine in $r$, while (H0)--(H4) do not depend on $r$.
+Rerunning the fixed-block checker at $r=4499/250$ and $r=4501/250$ passes all twelve checks, so by
+convexity the same block $B$ gives a periodic orbit for every $r\in[17.996,18.004]$. A block that moves
+with $r$ goes much further.
+
+\begin{theorem}[a certified family]\label{thm:family}
+For every $r\in[17.5,19.5]$ the Lorenz system with $\sigma=10$, $\beta=8/3$ has a periodic orbit in a solid
+torus $B(r)$, along which the angular coordinate of the block increases by $100$ in one period.
+\end{theorem}
+
+\begin{proof}
+Take a centre $r_c\in\{18,19\}$ and $s=2(r-r_c)\in[-1,1]$. Each slice $\theta=k$ of the mesh is translated
+by a dyadic vector $d_k$ (a rounded numerical derivative of the orbit in $r$, on the $2^{-24}$ grid), so
+the vertices are affine in $s$, and each face is $g^0_f+s\,g^1_f$ with coefficients on the $2^{-34}$ grid,
+found by one linear program per face. Then every quantity in (H0)--(H6) is a polynomial in the barycentric
+coordinates of a tetrahedron and in $s$. The checkers expand it in the tensor Bernstein basis of the
+simplex times $[-1,1]$, with the degree in $s$ read off the construction: $d+2$ for (L), $d+1$ for (I),
+(O), (H3) and the numerators of (H4), $4$ for (H5), $2$ for $n_k\cdot V$ in (H6). (H0) is affine in $s$,
+since each tetrahedron spans two consecutive layers, so its two endpoints suffice; the same holds for the
+side conditions of (H6), whose normals do not move. In (H1), separating planes with a fixed normal give
+tests affine in $s$; moving normals give polynomials of degree at most $4$, checked in degree $6$. All
+decisions are taken in exact rational arithmetic. Thus for each fixed $r$ in the interval the frozen block
+satisfies (H0)--(H6) with the margins of \cref{tab:family}, and the proof of \cref{thm:lorenz} applies
+verbatim. The two intervals meet at $r=18.5$ and are closed.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+condition & $r_c=18$ ($r\in[17.5,18.5]$) & $r_c=19$ ($r\in[18.5,19.5]$)\\
+\midrule
+(H1) pairs tested / failures & 5\,302\,030 / 0 & 5\,469\,752 / 0\\
+(H2) (L) margins $u+,u-,s+,s-$ & 0.2683, 0.2905, 1.810, 1.947 & 0.3066, 0.2471, 1.954, 1.902\\
+(H2) (I),(O) margins & $\ge0.038$ & $\ge0.049$\\
+(H4) $\lambda_u\lambda_s$ & $\le0.0317$ & $\le0.0173$\\
+\bottomrule
+\end{tabular}
+\caption{Moving-tube certificates (rounded display of exact rationals). Files in
+\texttt{code/continuation-conley/} and \texttt{code/tube-review/}.}
+\label{tab:family}
+\end{table}
+
+\begin{remark}[status of the family certificate]\label{rem:continuation}
+The moving-tube checkers were reviewed line by line on 21 December 2026 and re-run for both centres
+(about 25 minutes per centre on one machine). A random-point test compares each tensor Bernstein expansion
+with direct exact evaluation, and detects a degree in $s$ lowered by one. Two defects were found and corrected for this version. First, the checkers rebuilt the mesh by a
+floating-point integration in each process. On another machine the rebuilt mesh differed from the archived
+one at $36$ vertices of slice $75$, by a few units of $2^{-30}$. The integer data (vertices, $d_k$, face
+coefficients) are now frozen in \texttt{code/tube-review/pinned/}; the checkers load them, verify their
+SHA-256 digests and cannot run any floating-point integration. Second, the coplanarity of the slices was
+not tested by the tube checker; it is now tested exactly at $s=-1,0,1$. With these corrections the full
+exact chain was re-run for both centres; every check passes with the same exact rationals as before.
+For $r_c=17$ the four linear programs are infeasible: the continuation lost the orbit (slice displacement
+about $64$). Nothing is claimed below $r=17.5$.
 \end{remark}
 
 \begin{remark}[one slice]
@@ -641,8 +700,12 @@ of the certificate and not an afterthought.
 For $\mu>0$ the van der Pol equation $\ddot x-\mu(1-x^2)\dot x+x=0$ has a unique limit cycle; let $A(\mu)$ be its
 amplitude, the maximum of $|x|$ on it. Odani \cite{Oda00} suggested from numerical experiments that
 $2<A(\mu)<2.0235$ for every $\mu>0$; the lower bound has recently been proved by Liu and Zhuang \cite{LZ26}, also with
-Bernstein coefficients in exact arithmetic. Upper bounds valid for all $\mu>0$ are $\sqrt5$ \cite{YZ15} and $2.0976$
+Bernstein coefficients in exact arithmetic. Published upper bounds valid for all $\mu>0$ are $\sqrt5$ \cite{YZ15} and $2.0976$
 \cite{CL17}; the value $2.0672$ of \cite{TMS15} rests in part on numerical evidence, by its authors' own account.
+A preprint of Yan \cite{Yan26}, dated 5 December 2026 and not refereed as far as we know, announces a proof of the full
+conjecture, $2<A(\mu)<2.0235$ for all $\mu>0$, and of the uniqueness of the maximum of $A$. If it is correct, it
+supersedes the bound below, which we keep as a test of the linear programs of \cref{sec:planar}. The method is different:
+\cite{Yan26} encloses the two half-orbits by polynomial barriers and we compute one trapping polygon per parameter interval.
 
 \begin{proposition}\label{prop:vdp}
 Let $\mu$ range over an interval $[\mu_0,\mu_1]$, and let $C$ be a closed polygon around the origin such that the field
@@ -689,7 +752,7 @@ $\mu=3.3$, where it is about $2.0234$, so the gap to the truth is about $0.036$,
 $2.0976$ of \cite{CL17}.
 
 \begin{remark}
-\Cref{thm:vdp} is not a uniform bound: \cite{YZ15,CL17} hold for all $\mu>0$, ours only on $[1,10]$. The ranges $\mu<1$
+\Cref{thm:vdp} is not a uniform bound: \cite{YZ15,CL17,Yan26} hold for all $\mu>0$, ours only on $[1,10]$. The ranges $\mu<1$
 and $\mu>10$ need an asymptotic argument (or a different chart for the relaxation regime). Reaching Odani's $2.0235$
 would need faces that follow the cycle more closely, for instance polynomial arcs of degree $2$ or $3$ in place of
 straight edges; we have not tried. The $100$ certificates were checked a second time, in exact arithmetic, by
@@ -700,9 +763,10 @@ $4638243747506025/2^{51}\approx2.0597940009$.
 \section{Conclusion}\label{sec:conclusion}
 An isolating block need not be designed by hand: each of its faces can be the unknown of a linear program, and
 Bernstein coefficients make every sign condition a finite list of rational inequalities. For the Lorenz system at
-$r=18$ this replaces thousands of slices by four polynomial surfaces and three slices, and in the plane it gives the
-amplitude bound $2.0598$ for the van der Pol cycle on $\mu\in[1,10]$. For Lorenz the certificate proves existence
-and one winding around the block. Uniqueness and hyperbolicity remain open for this certificate.
+$r=18$ this gives a block with four polynomial faces, cut by three slices, and in the plane it gives the
+amplitude bound $2.0598$ for the van der Pol cycle on $\mu\in[1,10]$, weaker than the bound announced in \cite{Yan26}. For Lorenz the certificate proves existence
+and one winding around the block, and two moving blocks extend this to every $r\in[17.5,19.5]$.
+Uniqueness and hyperbolicity remain open for these certificates.
 Further directions include
 global positivity certificates instead of a mesh, the classical parameter $r=28$, orbits with several unstable
 directions, and a formal proof of the certificates.
@@ -749,9 +813,13 @@ the certificate files.
 \begin{thebibliography}{99}
 \bibitem{BKM07} E.~Boczko, W.~D.~Kalies, K.~Mischaikow, Polygonal approximation of flows,
 Topology Appl.\ 154 (2007), 2501--2520. \doi{10.1016/j.topol.2006.04.033}
+\bibitem{BQ21} J.~B.~van den Berg, E.~Queirolo, A general framework for validated continuation of periodic orbits in
+systems of polynomial ODEs, J.\ Comput.\ Dyn.\ 8 (2021), 59--97. \doi{10.3934/jcd.2021004}
 \bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczyński, CAPD::DynSys: a flexible C++ toolbox for rigorous
 numerical analysis of dynamical systems, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 101 (2021), 105578.
 \doi{10.1016/j.cnsns.2020.105578}
+\bibitem{CDHLV25} K.~E.~M.~Church, J.-Y.~Dai, O.~Hénot, P.~Lappicy, N.~Vassena, Global continuation of stable periodic
+orbits in systems of competing predators, arXiv:2504.03058, 2025.
 \bibitem{CL17} Y.~Cao, C.~Liu, The estimate of the amplitude of limit cycles of symmetric Liénard systems, J.\
 Differential Equations 262 (2017), 2025--2038. \doi{10.1016/j.jde.2016.10.034}
 \bibitem{ContNotes} Companion notes, \emph{Certified continuation of isolating blocks along a parameter}, research
@@ -801,6 +869,10 @@ Phys.\ Rev.\ E 91 (2015), 012927. \doi{10.1103/PhysRevE.91.012927}
 December 2026, unpublished.
 \bibitem{Tuc02} W.~Tucker, A rigorous ODE solver and Smale's 14th problem, Found.\ Comput.\ Math.\ 2 (2002), 53--117.
 \doi{10.1007/s002080010018}
+\bibitem{TW26} J.~Thorpe, T.~Wanner, Global dynamics via multivector fields on Lefschetz complexes, arXiv:2612.08978,
+December 2026.
+\bibitem{Yan26} Z.~Yan, Strict unimodality of the limit-cycle amplitude of the van der Pol oscillator, preprint, Zenodo,
+5 December 2026. \doi{10.5281/zenodo.24857297}
 \bibitem{YZ15} L.~Yang, X.~Zeng, An upper bound for the amplitude of limit cycles in Liénard systems with symmetry, J.\
 Differential Equations 258 (2015), 2701--2710. \doi{10.1016/j.jde.2014.12.021}
 \bibitem{ZG04} P.~Zgliczyński, M.~Gidea, Covering relations for multidimensional dynamical systems, J.\ Differential
