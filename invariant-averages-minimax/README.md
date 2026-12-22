@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25507134](https://doi.org/10.5281/zenodo.25507134).
 
+<!-- figure -->
+![Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.](figure.png)
+
+*4 measured points (stars) on a cycle. Every state lies within the dashed radius of some measurement; the vermilion point is the farthest. This radius is the first term of the exact loss. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 A machine runs a known process, but you can only measure a quantity at a few points, with a small
