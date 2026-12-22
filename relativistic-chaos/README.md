@@ -4,6 +4,12 @@
 
 Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508676](https://doi.org/10.5281/zenodo.25508676).
 
+<!-- figure -->
+![Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.](figure.png)
+
+*The black hole (dark disc), the lines of the magnetic field (faint gold) and the path of a charged particle at the paper’s values (L = 10, E² = 31/50), seen slightly from above; the part behind the hole is fainter. Integrated numerically, for illustration.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Imagine recording the successive crossings of a surface. In the Mixmaster model, a
