@@ -4,6 +4,12 @@
 
 Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459454](https://doi.org/10.5281/zenodo.25459454).
 
+<!-- figure -->
+![A three-by-three board of move pairs; a seven-step loop joins seven squares, with two consecutive steps by the same player drawn in gold.](figure.png)
+
+*Vermilion steps: player one changes row. Blue steps: player two changes column. In gold, player two moves twice in a row. Each tour takes about 21.5 times longer than the last (slowed down here).* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 In a two-player game, can one player switch strategies twice in a row during a stable cycle?
