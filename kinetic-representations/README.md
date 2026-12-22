@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25508665](https://doi.org/10.5281/zenodo.25508665).
 
+<!-- figure -->
+![Sketch of a motion that circles inside a triangle without ever crossing its walls; dashed lines show the distances to the walls.](figure.png)
+
+*A motion that never leaves a triangle. Rewritten as reactions between the three distances to the walls (dashed), it can never make a distance negative. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Chemists describe how substances turn into one another with reaction rules such as
