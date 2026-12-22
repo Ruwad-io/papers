@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459508](https://doi.org/10.5281/zenodo.25459508).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508676](https://doi.org/10.5281/zenodo.25508676).
 
 ## In plain words
 
@@ -11,32 +11,15 @@ trajectory can follow a short loop of two crossings or a long loop of 28. Any pr
 order of these choices occurs. Repeating a pattern gives a periodic trajectory. Counting
 the patterns by the number of crossings gives a lower bound on topological entropy.
 
-The second model describes a charged particle near a magnetised black hole. Here each
-choice takes nine upward crossings of the equatorial plane. The proof follows the radial
+The second model describes a charged particle near a magnetised black hole. Here the
+particle can either return at once to the same crossing point, or follow a loop of nine
+upward crossings of the equatorial plane, in any order. This gives an entropy bound of
+0.19321 per crossing, 2.5 times the earlier bound of this paper. The proof follows the radial
 and polar motion. A periodic pattern in these variables can still precess in azimuth.
 
 ## Technical summary
 
-For Hořava–Lifshitz Bianchi IX at $`v=0`$, fix $`N_1N_2N_3=c`$ with
-$`\Delta=3c^{2/3}\in\{1,3\}`$. The symmetry-reduced return map $`P`$ has two
-loops based at the same set. Taking all intermediate iterates on both loops gives a compact
-invariant set $`\widehat\Lambda`$. On it,
-
-```math
-h_{\mathrm{top}}(P|_{\widehat\Lambda}) \ge \log\rho \approx 0.07183,
-\qquad \rho^{-2}+\rho^{-28}=1,\quad \rho>1.
-```
-
-The flow has positive topological entropy and infinitely many periodic orbits.
-For the charged particle around a Schwarzschild black hole of mass 1 in Wald's field,
-take $`qB/2=1`$, $`L=10`$ and $`E^2=31/50`$. The reduced equatorial return map has
-a fixed point and its ninth iterate has the full two-shift as a factor on a compact
-invariant set. The entropy per return is at least $`(\log 2)/9`$ on the union of its
-first nine levels.
-
-Both proofs use covering relations checked with CAPD interval arithmetic. The numerical
-homoclinic candidates guide the placement of the sets. The verified coverings suffice
-for the entropy bounds and leave the measure of the chaotic regions open.
+We prove positive topological entropy at explicit parameter values in two relativistic models. For the Bianchi IX cosmology of Hořava–Lifshitz gravity at $`v=0`$, we fix $`N_1N_2N_3=c`$ with $`\Delta=3c^{2/3}\in\{1,3\}`$. Two loops of the symmetry-reduced return map take $`2`$ and $`28`$ returns. Their concatenations give an entropy lower bound of $`\log \rho`$ per return on a compact invariant set, where $`\rho>1`$ solves $`\rho^{-2}+\rho^{-28}=1`$. The flow has positive topological entropy and infinitely many periodic orbits. For a charged particle around a Schwarzschild black hole of mass $`1`$ in Wald's uniform magnetic field, we take $`qB/2=1`$, angular momentum $`L=10`$ and energy $`E^2=31/50`$. The reduced return map to the upward equatorial section has a fixed point and a loop of nine returns through it. Their concatenations give an entropy lower bound of $`\log\rho_9>0.19321`$ per return, where $`\rho_9>1`$ solves $`\rho^{-1}+\rho^{-9}=1`$; this is $`2.5`$ times the bound $`(\log2)/9`$ obtained from the ninth iterate alone. Both proofs use covering relations verified by interval integration with CAPD.
 
 ## Contents
 
@@ -71,6 +54,15 @@ a failed check with a zero exit status. The black-hole driver reports the ten re
 and the disjointness check. The archived results are in the two Mixmaster certificate
 directories and in `code/black-hole/certificat/journal_o20_c0.json`.
 
+Version 3 adds `code/bornes/` (Rust, exact arithmetic) for the root bound log ρ₉ > 0.19321, and
+`code/replay-21dec/`, the logs of a replay of both CAPD proofs with the unchanged verifier sources.
+
+```bash
+cd code/bornes && cargo run --release --locked -- loops "1:1,9:9"
+```
+
+Expected output: `code/replay-21dec/bornes_bh.txt` (the two loops of lengths 1 and 9 of the proof of the black-hole theorem).
+
 ## Cite
 
 ```bibtex
@@ -79,7 +71,7 @@ directories and in `code/black-hole/certificat/journal_o20_c0.json`.
   title  = {Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25459508},
+  doi    = {10.5281/zenodo.25508676},
   url    = {https://github.com/Ruwad-io/paper-relativistic-chaos}
 }
 ```

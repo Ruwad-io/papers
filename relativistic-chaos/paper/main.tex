@@ -41,7 +41,7 @@ a Hořava--Lifshitz Mixmaster universe and a charged particle\\ around a magneti
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 20, 2026}
+\date{December 21, 2026}
 
 \begin{document}
 
@@ -53,8 +53,9 @@ Their concatenations give an entropy lower bound of $\log \rho$ per return on a 
 $\rho>1$ solves $\rho^{-2}+\rho^{-28}=1$. The flow has positive topological entropy and infinitely many
 periodic orbits. For a charged particle around a Schwarzschild black hole of mass $1$ in Wald's uniform
 magnetic field, we take $qB/2=1$, angular momentum $L=10$ and energy $E^2=31/50$. The reduced return map to
-the upward equatorial section has a fixed point. Its ninth iterate admits the full two-shift as a factor
-on a compact invariant set, giving an entropy lower bound of $(\log 2)/9$ per return. Both proofs use covering
+the upward equatorial section has a fixed point and a loop of nine returns through it. Their
+concatenations give an entropy lower bound of $\log\rho_9>0.19321$ per return, where $\rho_9>1$
+solves $\rho^{-1}+\rho^{-9}=1$; this is $2.5$ times the bound $(\log2)/9$ obtained from the ninth iterate alone. Both proofs use covering
 relations verified by interval integration with CAPD.
 \end{abstract}
 
@@ -104,9 +105,15 @@ compact sets $H_1,H_2$ such that every sequence in $\{1,2\}^{\Z}$ is realised by
 by a periodic point, and $F$ is semi-conjugate to the full shift on a compact invariant set $\Lambda$.
 \item $\htop(P|_{\Lambda'})\ge(\log2)/9\approx0.077$ on the compact set $\Lambda'=\bigcup_{i=0}^8P^i(\Lambda)$, and $P$
 has periodic orbits of unbounded periods.
+\item On a compact invariant set $\hat\Lambda$, $\htop(P|_{\hat\Lambda})\ge\log\rho_9>0.19321$, where $\rho_9>1$
+solves $\rho^{-1}+\rho^{-9}=1$, and $P^n$ has at least $\rho_9^{\,n-8}$ fixed points for every $n\ge1$.
 \end{enumerate}
 \end{theoremB}
-
+\begin{remark}
+Statement (4) uses the same nine sets and the same ten relations as (2)--(3). Only the counting changes:
+(3) compares two words of nine returns each, while (4) counts every concatenation of the short
+loop (one return) and the long loop (nine returns).
+\end{remark}
 The reduction fixes $E$ and $L$ and removes the azimuthal coordinate. The lifted trajectory can precess
 in azimuth. Numerically, the fixed point near the box of Theorem~B(1) gives a proper-time period of about
 $37.47$. The numerical orbit ranges from $r\approx2.93$ to $r\approx5.15$ and from
@@ -124,9 +131,11 @@ The proofs require no assumption of hyperbolicity or homoclinic intersection.
 To our knowledge, no proof of chaos for the Hořava--Lifshitz Bianchi~IX flow at fixed volume was available;
 \cite{CHLLS22} proved periodic orbits of this model by computer assistance and asked about its global dynamics.
 Hell, Lappicy and Uggla \cite{HLU22} studied bifurcations and chaos in Hořava--Lifshitz cosmology near the initial
-singularity, where the dynamics is described through a Kasner-type map and its symbolic dynamics. Our theorem is of a
+singularity, where the dynamics is described through a Kasner-type map and its symbolic dynamics. Lappicy and Daniel \cite{LD22}
+proved that this Kasner map is chaotic in the subcritical range $v\in(0,1/2)$. Our theorem is of a
 different kind: it concerns the flow at fixed volume, for $\Delta\in\{1,3\}$, and is proved by covering relations. For a
-charged particle in Wald's field, chaos of bound orbits is well documented numerically \cite{FS10,KKKS10,KST15}, and
+charged particle in Wald's field, chaos of bound orbits is well documented numerically \cite{FS10,KKKS10,KST15}, also for spinning particles
+\cite{SKZL26}, and
 the only proof we know of is the perturbative one of \cite{SC02}. A computer-assisted proof of chaotic geodesics in the
 Manko--Novikov spacetime has recently been announced \cite{Pal26}; it treats a different system.
 
@@ -421,7 +430,7 @@ There are nine h-sets $N_0,A_0,\dots,A_7\subset\Sigma^+$, with $N_0\cap A_0=\emp
 \[
 N_0\Rightarrow N_0,\qquad N_0\Rightarrow A_0\Rightarrow A_1\Rightarrow\dots\Rightarrow A_7\Rightarrow N_0,
 \]
-each relation by one step of $P$. Consequently the three statements of Theorem~B hold.
+each relation by one step of $P$. Consequently the four statements of Theorem~B hold.
 \end{theorem}
 
 \begin{proof}
@@ -446,6 +455,20 @@ $P(\Lambda')=\Lambda'$. Since $\htop(T^m)=m\,\htop(T)$ and entropy is monotone u
 \]
 A periodic sequence of minimal period $n$ has a periodic realisation. Its least period under $F$
 is a multiple of $n$ by disjointness of the labels. Its least period under $P$ is therefore at least $n$.
+
+For (4) we repeat the proof of \cref{cor:hl} with the two loops $A=(N_0,N_0)$ and
+$B=(N_0,A_0,\dots,A_7,N_0)$ of lengths $1$ and $9$, each edge taking one return. \Cref{thm:zg} realises
+every admissible finite or bi-infinite itinerary, and periodic ones by periodic points. The set
+$\hat\Lambda=\Lambda_A\cup\bigcup_{j=0}^{8}P^j(\Lambda_B)$, built from bi-infinite realisations exactly as
+there, is compact, $P$ is continuous on it and $P(\hat\Lambda)=\hat\Lambda$. Let $a_n$ count ordered words of
+complete loops of total length $n$. Then $a_n=a_{n-1}+a_{n-9}$ for $n\ge9$ and $a_n=1$ for $0\le n\le8$, so
+$a_n\ge\rho_9^{\,n-8}$ by induction from $\rho_9^{-1}+\rho_9^{-9}=1$. Two different words share an initial
+block of length $t<n$ and then take different loops. At time $t+1\le n$ the two realisations lie in $N_0$
+and in $A_0$, which are disjoint. Hence, for $0<\varepsilon<\operatorname{dist}(N_0,A_0)$, the $a_n$ realisations
+are $(n,\varepsilon)$-separated and also give $a_n$ distinct fixed points of $P^n$. Thus
+$\htop(P|_{\hat\Lambda})\ge\limsup_n(\log a_n)/n\ge\log\rho_9$. Exact rational arithmetic gives
+$\rho_9>r=1213149/10^6$, since $r^{-1}+r^{-9}>1$, and the series $2\operatorname{arctanh}((r-1)/(r+1))$ gives
+$\log r>0.19321$ (\texttt{code/bornes}). Only the disjointness of $N_0$ and $A_0$ is used, as in (2).
 \end{proof}
 
 The coded orbits remain bound. The successive section points lie in a finite union of compact
@@ -524,7 +547,9 @@ uses the full interval endpoints.}
 \label{tab:wald}
 \end{table}
 
-The chain also passes at Taylor order $25$ and with $C^1$ sets. A separate checker uses an initial
+The chain also passes at Taylor order $25$ and with $C^1$ sets. On 21 December 2026 both chains were
+re-run: the archived verifier sources were recompiled, unchanged, against an existing x86-64 install of CAPD~6.1 (\texttt{code/replay-21dec/}). All ten
+black-hole relations, the disjointness of $N_0$ and $A_0$ and both Mixmaster chains passed again; the black-hole box counts are those of \cref{tab:wald}. A separate checker uses an initial
 $7\times5$ grid, nine subdivisions per side and exact rational comparisons. It confirms all ten
 relations and checks disjointness by a separating axis. Negative tests include a shifted target
 band, a widened target, the false relation $A_0\Rightarrow A_2$ and an $A_0$ overlapping $N_0$.
@@ -532,8 +557,9 @@ band, a widened target, the false relation $A_0\Rightarrow A_2$ and an $A_0$ ove
 \section{Conclusion}\label{sec:conclusion}
 For Hořava--Lifshitz Bianchi~IX at $v=0$ and $\Delta\in\{1,3\}$, two loops of lengths $2$ and $28$
 give $\htop(P|_{\hat\Lambda})\ge\log\rho$ per reduced return and positive entropy for the flow.
-For the charged particle at $qB/2=1$, $L=10$ and $E^2=31/50$, two loops of length nine give
-a lower bound of $(\log2)/9$ per reduced equatorial return. Both arguments yield infinitely many
+For the charged particle at $qB/2=1$, $L=10$ and $E^2=31/50$, a loop of one return and a loop of
+nine returns give a lower bound of $\log\rho_9>0.19321$ per reduced equatorial return, where
+$\rho_9^{-1}+\rho_9^{-9}=1$. Both arguments yield infinitely many
 periodic orbits of the respective return maps. Extending the parameter ranges and estimating
 the measure of the chaotic sets remain open questions.
 
@@ -576,6 +602,8 @@ magnetized coronae near compact objects, Astrophys.\ J.\ 722 (2010), 1240--1259,
 \bibitem{KST15} M.~Kološ, Z.~Stuchlík, A.~Tursunov, Quasi-harmonic oscillatory motion of charged particles around a
 Schwarzschild black hole immersed in a uniform magnetic field, Class.\ Quantum Grav.\ 32 (2015), 165009,
 \doi{10.1088/0264-9381/32/16/165009}.
+\bibitem{LD22} P.~Lappicy, V.~H.~Daniel, Chaos in spatially homogeneous Hořava--Lifshitz subcritical cosmologies,
+Class.\ Quantum Grav.\ 39 (2022), 135017, \doi{10.1088/1361-6382/ac6d3d}; \arxiv{2112.13894}.
 \bibitem{Pal26} S.~Pal, Chaotic geodesics in the Manko--Novikov spacetime: a computer-assisted proof and a Melnikov
 theorem (AI-assisted), Zenodo preprint, November 2026, \doi{10.5281/zenodo.24623275} (version~4 of 4 December 2026:
 \doi{10.5281/zenodo.24817698}).
@@ -583,6 +611,9 @@ theorem (AI-assisted), Zenodo preprint, November 2026, \doi{10.5281/zenodo.24623
 \arxiv{0704.2328}, 2007.
 \bibitem{SC02} M.~Santoprete, G.~Cicogna, Chaos in black holes surrounded by electromagnetic fields, Gen.\ Relativ.\
 Gravit.\ 34 (2002), 1107--1119, \doi{10.1023/A:1016570106387}.
+\bibitem{SKZL26} M.~Shahzadi, M.~Kološ, O.~Zelenka, G.~Lukes-Gerakopoulos, Spinning charged test particle dynamics
+around a Schwarzschild black hole embedded in a homogeneous magnetic field, Phys.\ Rev.\ D 114 (2026), 024085,
+\doi{10.1103/jp9y-5qwl}; \arxiv{2605.02084}.
 \bibitem{Wal74} R.~M.~Wald, Black hole in a uniform magnetic field, Phys.\ Rev.\ D 10 (1974), 1680--1685,
 \doi{10.1103/PhysRevD.10.1680}.
 \bibitem{Wal82} P.~Walters, An Introduction to Ergodic Theory, Graduate Texts in Mathematics 79, Springer, 1982.
