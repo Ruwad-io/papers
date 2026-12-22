@@ -4,6 +4,12 @@
 
 Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459494](https://doi.org/10.5281/zenodo.25459494).
 
+<!-- figure -->
+![Sketch of a flow in a square in which a region of paths spirals into the centre.](figure.png)
+
+*The square of spin values; corners are answers. Paths starting in the vermilion region turn into the centre and never reach a corner. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Some researchers build computers that solve logic puzzles not step by step, but like a
