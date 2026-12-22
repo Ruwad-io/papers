@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25506886](https://doi.org/10.5281/zenodo.25506886).
 
+<!-- figure -->
+![Eight rooks on a patterned board, one in each row and column.](figure.png)
+
+*One of the 40,320 ways to place 8 rooks with none attacking another: one per row and per column.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Picture a chessboard of size 10 × 10 and 10 rooks placed so that no two attack each other:
