@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
+\usepackage{xcolor,hyperref}
+\definecolor{navy}{HTML}{18395B}\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Six limit cycles in a box of planar cubic vector fields},pdfauthor={Sameh Mohamed}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}S. Mohamed}\fancyhead[R]{\small\color{navy}Six limit cycles in a cubic family}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\dd}{\mathrm d}\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda}\newcommand{\R}{\mathbb R}
+\newcommand{\ee}[1]{10^{#1}}
+\newcommand{\rowid}[1]{\textsf{\color{teal}#1}}
+\allowdisplaybreaks\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{navy} Six limit cycles in a box of planar cubic vector fields}\\[5pt]
+{\large A global bound, prescribed multiplicities and a nominal fold}\\[10pt]
+Sameh Mohamed\\[2pt]
+{\small Ruwad, Paris, France \quad$\cdot$\quad \texttt{abonur@ruwad.io}}\\[4pt]
+{\footnotesize\color{teal} Computer-assisted proof \quad$\cdot$\quad 21 December 2026}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof of a sharp upper bound of six limit cycles, counted with multiplicity in the entire real plane, in explicit coefficient boxes around a rational cubic field. A signed return map pairs the two sections of each inner cycle. A positive thirteenth derivative bounds their total multiplicity. Interpolation excludes an additional outer cycle in the saturated case. On a six-parameter slice we prescribe any sufficiently small multiset of up to six positive section coordinates, including collisions, with no further cycles. The unperturbed radial family has a unique fold at a parameter between $1.96443$ and $1.96446$ times $\ee{-19}$. The numerical hypotheses are listed separately from the mathematical arguments that use them.
+\end{abstract}
+
+\section{A rational family and three counting problems}
+For $z=x+iy$, define the real vector field $F_\lambda$ by
+\[
+ \dot z=(\lambda+i)z+a x^2-2fxy+g y^2+
+ i(-fx^2+hxy+fy^2)-(p+iq)\bar z^3 ,
+\]
+with the following exact coefficients.
+\[
+\begin{aligned}
+ (a,f,g,h)&=10^{-12}(1096511051039,165771198382,360933666437,3264422615398),\\
+ p&=68325970639/888762623067,\qquad q=18706492486/465828638127 .
+\end{aligned}
+\]
+Put $\delta=10^{-9}$, $L=1.2\cdot10^{-6}$ and $A=13/50$. In the main box
+\[
+ X=F_\lambda+E,\qquad |\lambda|\le L,\qquad
+ E=\sum_{1\le i+j\le3} e_{ij}x^iy^j,\qquad e_{ij}\in[-\delta,\delta]^2 .
+\]
+All eighteen scalar errors are independent and fixed along each trajectory. A cycle means a nonconstant periodic orbit, counted by the order of the displacement zero on a transverse section. The argument will also exclude period annuli.
+
+\begin{thm}[Sharp global bound]\label{main}
+Every field in the main box has at most six cycles, counted with multiplicity. If $-L\le\lambda\le-5\delta$ there is exactly one, simple and repelling. If $5\delta\le\lambda\le L$ there are none.
+For each fixed $-\delta<\lambda\le\delta$, any multiset of $j$ sufficiently small positive section coordinates, $0\le j\le6$, is realized by a field in this box. Each distinct entry is the positive section coordinate of a cycle of the indicated multiplicity, and there are no other cycles. At $\lambda=-\delta$ the assertion holds up to $j=5$, which is optimal.
+\end{thm}
+
+\begin{thm}[Nominal field]\label{nom}
+For $E=0$ the complete count on $[-L,L]$ is as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Parameter & Nonconstant periodic orbits in the plane\\\midrule
+$-L\le\lambda\le0$ & One simple repeller\\
+$0<\lambda<\lambda_*$ & One inner simple attractor and one outer simple repeller\\
+$\lambda=\lambda_*$ & One double cycle\\
+$\lambda_*<\lambda\le L$ & None\\\bottomrule
+\end{tabular}
+\end{center}
+The fold satisfies $0.0376843<x_*<0.0376844$ and
+$1.96443\cdot10^{-19}<\lambda_*<1.96446\cdot10^{-19}$.
+\end{thm}
+
+\begin{thm}[Free constant terms]\label{frame}
+Take $|\lambda|\le1.1987\cdot10^{-6}$. Around each of the following fields allow all twenty real coefficients of degrees zero through three to vary independently within the indicated half-width.
+\[
+\begin{array}{ll}
+ F_\lambda & 5.51\cdot10^{-10},\\
+ 2M F_\lambda(M^{-1}(X-c)) & 4.82\cdot10^{-11},
+\end{array}\qquad
+ M=\begin{pmatrix}1&1\\0&-1\end{pmatrix},\quad c=\binom{1}{-1}.
+\]
+In each box the maximum total cycle multiplicity is six, attained by six simple cycles at $\lambda=0$.
+\end{thm}
+
+High local cyclicity in cubic systems is known, including examples with twelve small cycles around one equilibrium \cite{torregrosa} and, in a recent preprint, thirteen \cite{LTY}. Lower bounds for the number of cycles of a cubic system are well above six, for instance twenty-five in the preprint \cite{CHJ}. Exact counts in the whole plane by rigorous computation are also known for particular fields. Galias and Tucker proved that the quadratic Songling system has exactly four limit cycles \cite{GT}. An unrefereed preprint of Gerko, described there as mainly AI-generated, announces a rational cubic field with exactly thirty cycles, all hyperbolic, and states that this count persists in an explicit box of all twenty coefficients \cite{Gerko}. In that box the number of cycles is constant. A related family with at least thirty hyperbolic cycles, whose exact count is left open, is given by Be\v{s}evi\'c~\cite{Besevic}. The boxes below contain a weak focus and fields with different numbers of cycles, and six is the maximum, with multiplicity, over the whole box. Realization results with adjustable polynomial degree allow prescribed configurations, multiplicities and other data \cite{realization}. The problem here is to prescribe section coordinates in a fixed small cubic family while controlling the entire plane. The count gives no upper bound for unrestricted cubics. The fold in Theorem~\ref{nom} concerns the exact rational field, which differs from the weak focus used for attainment.
+
+\paragraph{Status of the proof.}
+The numerical assertions below are labelled by rows of the verification table in Section~\ref{verification}. They depend on validated integration, rational arithmetic and the stated coverage of parameters. All of them use one numerical kernel. Its enclosures have not been checked with an independent implementation.
+
+\section{One section for the entire plane}
+Write $X=(P,Q)$. In the main box, $Q(t,0)/t\ge1-ft-qt^2-\delta(1+t+t^2)>0$ for $0<t\le0.51$. A periodic orbit intersects this segment at most once. Indeed, consecutive transverse crossings of a Jordan curve along the segment alternate orientations, and all these crossings would have the same orientation.
+
+\paragraph{Indices and the saddle.}
+For the larger range $|\lambda|\le10^{-4}$, computation \rowid{I} encloses nine simple complex equilibria in disjoint boxes, five real. The four real equilibria other than zero have negative determinant, and zero has positive determinant. To check exhaustion, a common factor of positive degree would leave two residual polynomials of degree at most two, with at most four isolated simple intersections by B\'ezout. A point on a common component cannot be simple. Thus the nine boxes exhaust all equilibria. The planar index theorem forces any periodic orbit to surround zero and no saddle.
+
+For the main box, computation \rowid{S} supplies an arc of a stable separatrix from a saddle to $(b,0)$ with $0<b<0.465635$. It suffices that the arc exists on each parameter subinterval. By uniqueness it misses every periodic orbit. Its endpoint lies outside every such orbit since the saddle does. Hence every orbit has a crossing in $(0,b)$.
+
+\paragraph{Removing the end of the segment.}
+Suppose an orbit arc joins two points on this transverse segment. A periodic orbit cannot contain both points and cannot cross the arc by uniqueness. The endpoints therefore lie on the same side of any periodic orbit, and no such orbit crosses the closed interval between them. The case where one endpoint belongs to the periodic orbit would put the entire arc on it, which is impossible. Computation \rowid{A} supplies consecutive overlapping intervals of this kind from $0.45$ through $0.465635$. The chains cover each parameter separately. Consequently every periodic orbit has a unique crossing in $(0,0.45)$.
+
+\section{Pairing and saturation of the signed return}
+For $u=(\cos\theta,\sin\theta)$ and $v=(-\sin\theta,\cos\theta)$ put
+\[
+ W=v\cdot X(ru)/r,\qquad \frac{\dd r}{\dd\theta}=\frac{u\cdot X(ru)}W .
+\]
+The singularity of $W$ at zero is removable since $X(0)=0$. Write $r(\theta;x)$ for the solution starting at $x$, allow negative $x$, and put $H(x)=-r(\pi;x)$ and $d(x)=r(2\pi;x)-x$. The parameter dependence is suppressed. In all applications to positive crossings, $W>0$ throughout the computed turn and the endpoint remains in the transverse segment. The return is primitive on a closed turn, and a periodic orbit through a starting point must close at that turn by the alternating crossing argument.
+
+In $|\lambda|\le5\delta$, computation \rowid{W} on $[-A,A]$ gives
+\[
+ d^{(13)}/13!>0.04887,\qquad H(A)+A>0.00842.
+\]
+The signed polar identity $(-r,\theta)=(r,\theta+\pi)$ in the plane gives $H^2=\mathrm{id}+d$ wherever the compositions occur. The scalar variational equation implies $H'<0$. For any positive root $x\le A$, $-A<H(x)<0$, so $H(x)$ is another root. Local conjugacy by $H$ preserves its order. This also applies at $A$ by local extension of the flow about a compact turn. Distinct positive roots have distinct partners.
+
+Computation \rowid{B} gives a single graph $\lambda=\Lambda_E(x)$ of zeros for $A\le x\le0.45$ in $|\lambda|\le10^{-4}$. It certifies $d_\lambda>1/16$, $d_x>5.68\cdot10^{-9}$ at the zeros, and
+\[
+ -5\delta<\Lambda_E(A)<1.58\delta,\qquad
+ \Lambda_E(0.45)<-6.37\cdot10^{-6}.
+\]
+Thus $\Lambda_E$ is strictly decreasing. A zero strictly beyond $A$ is simple, repelling, unique there and implies $d(A)<0$.
+
+\begin{lem}[Saturation excludes an extra outer root]\label{sat}
+Under these pairing and exterior hypotheses, if $d^{(2n+1)}>0$ on $[-A,A]$ and $\nu$ is the order at zero, then the total multiplicity on the positive section is at most $(2n+1-\nu)/2$ provided $\nu$ is odd.
+\end{lem}
+\begin{proof}
+Let $m$ count the positive roots up to and including $A$ with multiplicities. Repeated Rolle gives $\nu+2m\le2n+1$. If there is a strictly outer root, $A$ is not a root. In the case of equality, let $\omega$ be monic with the $2n+1$ zeros just counted, including multiplicities. Then $\omega(A)>0$. Apply repeated Rolle to $d-d(A)\omega/\omega(A)$ to obtain
+\[
+ d(A)=\omega(A)d^{(2n+1)}(\xi)/(2n+1)!>0,
+\]
+a contradiction. The deficit in the count is therefore at least two by parity, enough to accommodate the outer root.
+\end{proof}
+
+For the linearization at zero let the eigenvalues be $\tau/2\pm i\beta$ with $\beta>0$, where $\tau=2\lambda+e_{10,1}+e_{01,2}$. The linear return gives $d'(0)=\exp(\pi\tau/\beta)-1$. If $\tau=0$, then $H'(0)=-1$ and the leading term of $d$ has odd degree by comparing $H(x+d(x))=H(x)+d(H(x))$. Its order is at least three. In all cases the order is finite by \rowid{W}. Lemma~\ref{sat} with $n=6$ gives the bound six, reduced to five when $\tau=0$. Since $d(0.45)>0$, a negative trace forces odd total multiplicity and therefore at most five. In particular at $\lambda=-\delta$ the trace is nonpositive.
+
+\section{An elementary confinement estimate and the nominal branch}
+We give a single confinement argument for both the nominal and perturbed cases. Put $R=0.026$, $c_1=\cos\theta$, $s_1=\sin\theta$. Write
+\[
+ \dot r/r=\lambda+r A_2+r^2 C_3+e_r,\quad
+ W=1+r B_2+r^2D_3+e_\theta ,
+\]
+where $|e_r|,|e_\theta|\le\sqrt2\delta(2+3R+4R^2)<3\delta$ for $0<r\le R$. Here
+\[
+ A_2=a c_1+(g+h-a)c_1s_1^2-f\sin(3\theta),\quad
+ B_2=-f c_1^3+(h-a)c_1^2s_1+3f c_1s_1^2-gs_1^3.
+\]
+Using $|c_1s_1^2|,|c_1^2s_1|\le2/5$ gives $|A_2|<2.30$, $|B_2|<1.60$. Also $|C_3|,|D_3|\le |p+iq|<0.088$. Thus $W>0.958$ on this disk. For $|\lambda|\le10^{-4}$ in the annulus $0.016\le r\le R$,
+\[
+ \left|\frac{\dd(1/r)}{\dd\theta}\right|
+ \le\frac{(10^{-4}+3\delta)/0.016+2.30+0.088R}{0.958}<2.42 .
+\]
+Since $2.42(2\pi)<1/0.016-1/R$, no solution starting at $0<x\le0.016$ can reach $R$ during its first turn. This also covers a trajectory which enters and leaves the smaller disk by considering its last crossing before a proposed escape.
+
+\paragraph{Exact finite potential.}
+For the nominal field at $\lambda=0$ construct $V=\sum_{k=2}^{40}V_k$, with homogeneous $V_k$ and $V_2=z\bar z$. Denote by $L_j$ the derivation for the degree-$j$ part of $F_0$. For $k\ge3$ compute $L_2 V_{k-1}+L_3 V_{k-2}$, taking $V_1=0$. Divide its coefficients on $z^l\bar z^m$ by $-i(l-m)$ when $l\ne m$ to obtain $V_k$, and put the resonant coefficient of $V_k$ equal to zero. This preserves reality. The resulting identity is
+\[
+ F_0 V=\sum_{j=2}^{20}v_{2j}r^{2j}
+       +L_2 V_{40}+L_3 V_{39}+L_3 V_{40}.
+\]
+Computation \rowid{V} gives $v_4=0$, $v_6=-\kappa$ with
+$2.94299\cdot10^{-13}<\kappa<2.94300\cdot10^{-13}$. Put $h_0=V/r^2$,
+$F_0V=-\kappa r^6(1+w)$, $D=r\partial_r$. The following bounds hold on the punctured disk, with $W_0$ denoting nominal angular speed:
+\[
+\begin{array}{c|ccc}
+ & |\,\cdot\,| & |D(\,\cdot\,)| & |D^2(\,\cdot\,)|\\\hline
+ h_0-1&0.109532&0.115768&0.129174\\
+ w&0.098878&2.090940&\\
+ W_0-1&0.065774&0.065853&
+\end{array}
+\]
+To reproduce the bounds, sum absolute real and imaginary parts of the complex coefficients by degree, weighting radial power $r^m$ by $m^\ell R^m$ for derivative order $\ell$. For the three tail terms use
+$|L_j V_k|\le k\|F_j\|_1\|V_k\|_1 r^{k+j-1}$, with $F_j$ here denoting the homogeneous complex component. This procedure includes the full residual.
+
+For $5\delta\le|\lambda|\le L$ the disk contains no cycle of the perturbed family. Indeed $DV>1.66r^2$, $\|\nabla V\|<2.34r$ from the same weighted coefficient sums (differentiating a degree $k$ monomial costs at most $k$ on the unit circle), and $|F_0V|<10^{-18}r^2$. Thus $\lambda DV$ dominates $F_0V+E\cdot\nabla V$ since $\|E\|<3\delta r$. Computation \rowid{G} encloses every closing parameter for $0.016\le x\le A$ strictly between $-5\delta$ and $5\delta$. Together with \rowid{B} and the global section, this proves both outer bands of Theorem~\ref{main}.
+
+\paragraph{Monotonicity at zero for the nominal field.}
+In $Z=\log V$ coordinates, $p_0=D\log V$ is positive and
+\[
+ Z'=\lambda U-B,\qquad U=p_0/W_0,\qquad
+ B=\kappa r^4(1+w)/(h_0 W_0),
+\]
+where the prime denotes angular time. Set $b_0=0.115768/(1-0.109532)$ and $p_\pm=2\pm b_0$. Then $p_-\le p_0\le p_+$ and
+$|Dp_0|\le0.129174/(1-0.109532)+b_0^2$. Since $\partial_Z=D/p_0$, the table gives
+\[
+\begin{aligned}
+ |\partial_Z\log U|&\le \frac{\sup|Dp_0|/p_-+0.065853/(1-0.065774)}{p_-}<1/2,\\
+ \partial_Z\log B&\ge
+ \frac{4-2.090940/(1-0.098878)-0.065853/(1-0.065774)-b_0}{p_+}>1/2 .
+\end{aligned}
+\]
+Also $0<B/U<10^{-19}$. Hence each starting point $0<x\le0.016$ has a closing parameter in $(0,10^{-19})$. It is unique because the radial equation has partial derivative $r/W_0>0$ with respect to $\lambda$, giving $d_\lambda>0$ by variation of constants. On the closed turn the logarithm of the multiplier is
+\[
+ \int_0^{2\pi}\big(\lambda U\partial_Z\log U-B\partial_Z\log B\big)\,\dd\theta
+ < \tfrac12\int_0^{2\pi}(\lambda U-B)\,\dd\theta=0 .
+\]
+Thus $d_x<0$ and the closing graph is strictly increasing. Its extension to zero has value zero by applying the implicit function theorem to $d/x$ with limiting value $\exp(2\pi\lambda)-1$ there.
+
+\paragraph{Continuation and fold.}
+Computation \rowid{N} gives one closing graph $\lambda=\Lambda(x)$ on $[0.016,0.459]$ in $|\lambda|\le10^{-4}$, matching the inner graph by uniqueness. Let $f_*(x)=d_x(x,\Lambda(x))$. On $[0.016,0.126]$ the sign at the left endpoint is negative and at the right positive. Only on $[0.0376,0.0377]$ can $f_*$ vanish, and $d_{xx}>1.5\cdot10^{-15}$ there at closure. At any zero $\Lambda'=0$, so $f_*'=d_{xx}>0$. All crossings have the same orientation and there is exactly one. There $\Lambda''=-d_{xx}/d_\lambda<0$. On $[0.126,0.459]$, $f_*>0$. Computation \rowid{N} on a finer grid gives the two enclosures in Theorem~\ref{nom}. Since $\Lambda(0.45)<-L$ by \rowid{B}, reading the levels on both sides of the maximum proves the table. The multiplier is $1+f_*>0$.
+
+\section{Prescribing section coordinates, including collisions}
+\paragraph{A full rank focus.}
+At $\lambda=0$ vary only $P_{20},P_{11},Q_{02},Q_{21},P_{30}$ by $u\in[-10^{-12},10^{-12}]^5$. Use the homogeneous recurrence for $V$ above, now for the perturbed field on this slice. Let $f_j=-v_{2j+2}$, $1\le j\le5$. Computation \rowid{F} uses the exact rational value at $u=0$ and an interval enclosure of the Jacobian on the box $\mathcal B$. With a dyadic preconditioner $Y$, the enclosure of $-Yf(0)+(I-YDf(\mathcal B))\mathcal B$, in units of $10^{-12}$, lies in
+\[
+ [-.457,-.446]\times[.570,.594]\times[-.273,-.243]\times[-.800,-.797]\times[-.254,-.216].
+\]
+These strict inclusions imply a contraction in the maximum norm by the row sums of the interval radii. Thus $u-Yf(u)$ has a fixed point, $Y$ and $Df$ are invertible, and $f$ vanishes at an interior $u_*$. The same contraction test is used for \rowid{I} on four real coordinates for each complex root.
+
+When earlier $f_i$ vanish, integration of the potential over a turn gives an increment $-2\pi f_j x^{2j+2}+O(x^{2j+3})$, since $r=x+O(x^2)$ and $W=1+O(x)$. The divided difference of $V$ between the endpoints is $2x+O(x^2)$. Consequently $d=-\pi f_j x^{2j+1}+O(x^{2j+2})$. At $u_*$, $d=O(x^{13})$ and \rowid{W} makes this order exact with positive leading coefficient.
+
+\paragraph{Analytic prescription.}
+Add $\mu(x,y)$ to the vector field at zero nominal radial parameter, i.e.\ use both diagonal errors equal to $\mu-\lambda$. Local coordinates are $p'=(\mu,f_1,\ldots,f_5)$, with the $f_j$ always computed at $\mu=0$. Suppress the subscript $p'$ on the signed half-turn. The change $\phi(x)=(x-H(x))/2$ is locally increasing and has an analytic inverse $J$. Define the odd germ
+\[
+ G(y)=J(y)-J(-y)-2y=H(J(y))-J(-y).
+\]
+Since $\phi(H(J(y)))-\phi(J(-y))=-d(J(y))/2$, the positive analytic divided difference of $\phi$ gives $d(J(y))=yR(y^2)$ times a positive analytic unit, where $R(y^2)=-G(y)/y$. At $p'=0$ the order of $R$ is six. By Weierstrass preparation,
+\[
+ R(t)=U_{p'}(t)\left(t^6+\sum_{i=0}^5 b_i(p')t^i\right),\qquad U_0(0)>0.
+\]
+The Jacobian of the first six coefficients of $R$ at $p'=0$ is triangular with nonzero diagonal. The constant term has nonzero $\mu$ derivative by $d'(0)=e^{2\pi\mu}-1$, and the other pivots follow from the first nonzero focal term computed above. Multiplication by $U_0$ is invertible modulo $t^6$, so $Db(0)$ is invertible.
+
+For $0\le j\le6$ prescribe the polynomial on the right to equal
+\[
+ t^{6-j}\prod_{i=1}^{j}\big(t-\phi_{p'}(x_i)^2\big).
+\]
+At $x_1=\dots=x_j=0$ the product including its prefactor is $t^6$ independently of $p'$. The implicit function theorem gives a unique nearby analytic choice of $p'$ for all small ordered inputs, including collisions. On the positive axis $\phi(x)^2$ is strictly increasing with nonzero derivative. Thus all multiplicities are exact and the order at zero is $13-2j$. Lemma~\ref{sat} excludes any further cycle. For $j<6$ the constant term vanishes, hence $\mu=0$. For $j=6$ it is positive, hence $\mu>0$, arbitrarily small. The bounds $|\mu-\lambda|\le\delta$ now give exactly the claimed parameter restrictions. This proves Theorem~\ref{main}. The radius of prescription is existential.
+
+\section{Moving the focus when the constant terms vary}
+Apply the inverse fixed coordinate change and its positive time factor to the second box in Theorem~\ref{frame}. Both problems now have the form $P=F_\lambda+\widetilde E$ with possibly nonzero constant terms. For each physical monomial the fixed affine substitution is expanded exactly before taking absolute values. Computation \rowid{T} verifies a contraction for the map $z\mapsto z-YP(z)$ on a square around zero, with $Y$ the inverse central linearization. This gives a small equilibrium $h_*$. The certificate chooses a parameter-dependent frame
+\[
+ U=I+\sum_i(h_*)_i M_i,\quad T=1+\sum_i t_i(h_*)_i,\quad
+ \lambda'=\lambda+\sum_i b_i(h_*)_i.
+\]
+The checks give $\|U-I\|_\infty<1$, $T>0$ and $|\lambda'-\lambda|<1.27\cdot10^{-9}$. Expand
+\[
+ U^{-1}\left(TP(h_*+Uz)-U F_{\lambda'}(z)\right).
+\]
+The constant term vanishes exactly. The largest coefficient bound divided by $\delta$ is below $0.999714$ in the first case and $0.999716$ in the second. These checks use the full polynomial in the displacement of the equilibrium, an inverse norm bound from the geometric series and both endpoints for affine dependence on $\lambda$. The change is invertible globally, so Theorem~\ref{main} applies with multiplicities.
+
+For sharpness take $\lambda=0$ and use the five-coefficient slice above with $0<\mu<10^{-12}$. Its direct perturbations are inside the first box. Under $M^{-1}(X-c)$ the old variables are $x=X_1+X_2$, $y=-X_2-1$. Each coefficient of $x^2,xy,y^2,x^2y,x^3$ after substitution has absolute value at most $2,1,2,2,3$, respectively. The two linear terms cost at most another two units. Applying $2M$ gives an error bounded by $24\cdot10^{-12}$ per coefficient, inside the second box. Six simple choices therefore prove Theorem~\ref{frame}.
+
+\section{Numerical obligations and reproducibility}\label{verification}
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.36\linewidth}p{.52\linewidth}@{}}
+\toprule
+ID & Input stems & Required check\\\midrule
+\rowid{I} & \texttt{a0} & Nine disjoint complex boxes of coordinate radius $1/200$, five real, four saddles.\\[3pt]
+\rowid{S} & \texttt{s-10} through \texttt{s8} by twos, \texttt{sep-moins}, \texttt{sep-plus} & Ten intervals of width $2\cdot10^{-7}$ covering $[-10^{-6},10^{-6}]$ and both end bands of width $2\cdot10^{-7}$. Stable hit $<465.635$ in scaled coordinates.\\[3pt]
+\rowid{A} & \texttt{avant}, \texttt{chaine}, \texttt{fin0} through \texttt{fin7}, then \texttt{avant}, \texttt{chaine}, \texttt{fin} with suffixes \texttt{-moins}, \texttt{-plus} & Cuts at $0.45,0.459,0.4654,0.465635$. In the middle parameter range $410+132+8\cdot4$ arcs (last group over eight equal subintervals). Each end band uses $410+132+4$. All clearances exceed $10^{-6}$.\\[3pt]
+\rowid{W} & \texttt{compte}, field \texttt{wall} & 52 adjacent signed intervals, width $1/100$, positive angular speed, order 13, paired endpoints.\\[3pt]
+\rowid{B} & \texttt{compte}, field \texttt{outer} & 110 intervals, $[0.26,0.45]$, opposite face signs, monotonicity in $\lambda$ and repelling closures.\\[3pt]
+\rowid{F} & \texttt{compte}, field \texttt{focal} & Strict five-dimensional inclusion for the nonlinear slice.\\[3pt]
+\rowid{V} & \texttt{origine} & Degree 40 finite potential and weighted norms on $r\le0.026$.\\[3pt]
+\rowid{G} & \texttt{graphe}, \texttt{cible} & 61 intervals on $[0.016,0.26]$ with unique closing parameter in $|\lambda|\le10^{-4}$. First 58 within $5\delta$. Twelve tighter intervals on $[0.248,0.26]$ give opposite signs at $\pm 5\delta$.\\[3pt]
+\rowid{N} & \texttt{pli}, \texttt{haut}, \texttt{loupe} & 82 and 186 intervals split at $0.126$ for $|\lambda|\le10^{-4}$, then 15 finer intervals for $|\lambda|\le10^{-10}$. Unique zero of $d_x$ on the closing graph.\\[3pt]
+\rowid{T} & \texttt{etendu-central}, \texttt{etendu-oblique} & Rational moving-frame bounds with parameter shift and positive clock.\\\bottomrule
+\end{tabular}
+\end{center}
+The companion file \texttt{cases.txt} lists each command, input and report. The commands are those of the open-source library dynacert, \url{https://github.com/Ruwad-io/dynacert}, commit \texttt{59c6add}. The optional \texttt{demi} run is redundant because of the elementary confinement estimate. For \rowid{S}, multiplying coordinates by $1000$ multiplies degree-$k$ error radii by $1000^{1-k}$. In local saddle coordinates $(u,s)$ the block test checks outward $u$-faces and inward $s$-faces and positivity of the symmetric part of $\operatorname{diag}(1,-1)$ times the local Jacobian. The face signs give degree $-1$. The quadratic form $\Delta u^2-\Delta s^2$ increases strictly between distinct solutions inside the block by integrating the Jacobian on the joining segment. This ensures uniqueness of the saddle and forces the selected stable branch through its corresponding $s$-face in backward time. The entire face is followed to the section. In \rowid{A}, each rational start and target are compared to an enclosed transverse impact. The lower displacement bound must strictly exceed their separation.
+
+\paragraph{Integration and derivatives.}
+The numerical kernel uses outward interval operations. On a step of size $h$ it encloses the trajectory in a Picard tube $B$ by checking $Y_0+[0,h]f(B)\subseteq B$ with the required domain and positivity tests. Taylor coefficients at the initial box and the last Taylor remainder on the tube then enclose the endpoint. Cartesian sections use moving bases to limit wrapping. Polar returns integrate cosine and sine together with the radius, enclosing the angular denominator away from zero. The independent physical errors also enter differentiated equations. Addition of the two projections produces coefficient radii $\delta$ at extreme powers of sine and cosine, $2\delta$ at interior powers, which covers all correlated choices.
+
+For \rowid{W}, spatial series track $r(\theta;x+\sigma X)$ with $\sigma=1/16$, over 256 steps per turn with order ten time Taylor expansions. Half-turn endpoints use enclosures of $\pi$. Alongside degree 22 interval coefficients $W_i$ on a cell $J$, a degree 21 jet $C$ at its midpoint $m$ allows intersection for $j<22$ with
+\[
+ \sum_{i=j}^{21}\binom ij C_i\Delta^{i-j}
+   +\binom{22}j W_{22}\Delta^{22-j},\qquad \Delta=(J-m)/\sigma .
+\]
+This follows from Taylor's theorem applied to derivative $j$ for each fixed field. The central jet enclosure $c+B E$ in the truncated series algebra is advanced through a scalar step map $\Phi$ by enclosing $Y=\Phi\circ c$ and $J_1=\Phi'\circ y$ along the segment from $c$ to each jet $y$. For new midpoint choices $c_+,B_+$ the new error is enclosed by
+\[
+ B_+^{-1}(Y-c_+)+B_+^{-1}(J_1 B)E .
+\]
+This uses the integral mean value formula. One extra coefficient permits computation of $J_1=(\Phi\circ y)'/y'$ with verified divisions in the truncated algebra. The final displacement jet subtracts the identity and divides each coefficient by $\sigma^j$.
+
+For \rowid{B}, \rowid{G} and \rowid{N}, mixed jets bound derivatives with respect to the initial radius and the radial parameter. With $J$ the spatial cell, $I$ the parameter interval and $\lambda_0$ its chosen reference, the enclosures use
+\[
+ \Lambda-\lambda_0\in-d(J,\lambda_0)/d_\lambda(J,I),\qquad
+ d_x(x,\Lambda)\in d_x(J,\lambda_0)+(\Lambda-\lambda_0)d_{x\lambda}(J,I),
+\]
+and the analogous formula for $d_{xx}$. These steps follow the opposite face signs and the strict derivative test. Near the nominal fold, compensated arithmetic retains residuals from additions and fused products. At zero reference parameter, an additional intersection uses $b=r(2\pi;x)$, $v(s)=V(s,0)$ and
+\[
+ v(b)-v(x)=\int_0^{2\pi}\frac{F_0V}{W_0}\,\dd\theta .
+\]
+Its derivative is evaluated by the radial variational equation under the integral. The identity and its derivative enclose $d$ and $d_x$ by the mean value theorem when the relevant interval divisors exclude zero. The potential is used only for the nominal field.
+
+\paragraph{Scope.}
+The small numerical bounds, particularly the nominal fold, require the unrounded interval tests. Agreement with archived reports checks reproduction on the same implementation. No formal verification of the integrator or independent reconstruction of all enclosures is claimed. The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{CHJ} H. Chen, H. He and M. Jia, Three configurations of twenty-five limit cycles in cubic systems, preprint, 10 December 2026. \href{https://arxiv.org/abs/2612.15971}{arXiv:2612.15971}.
+\bibitem{GT} Z. Galias and W. Tucker, The Songling system has exactly four limit cycles, \emph{Appl. Math. Comput.} \textbf{415} (2022), 126691. \href{https://doi.org/10.1016/j.amc.2021.126691}{doi:10.1016/j.amc.2021.126691}.
+\bibitem{Besevic} I. Be\v{s}evi\'c, Thirty hyperbolic limit cycles in a planar cubic family, preprint, Zenodo, 12 December 2026. \href{https://doi.org/10.5281/zenodo.25109666}{doi:10.5281/zenodo.25109666}.
+\bibitem{Gerko} A. Gerko, A rational planar cubic vector field with exactly 30 limit cycles, preprint, Hexagon 2612.01066, version 1, 10 December 2026. \href{https://hexagonmath.org/2612.01066}{hexagonmath.org/2612.01066}.
+\bibitem{LTY} F. Li, Y. Tian and P. Yu, Thirteen limit cycles around a single singular point in a planar cubic polynomial system, preprint, 12 December 2026. \href{https://arxiv.org/abs/2612.20120}{arXiv:2612.20120}.
+\bibitem{torregrosa} J. Torregrosa, Cubic planar vector fields with high local cyclicity, \emph{S\~ao Paulo J. Math. Sci.} \textbf{19} (2025), article 4. \href{https://doi.org/10.1007/s40863-024-00486-9}{doi:10.1007/s40863-024-00486-9}.
+\bibitem{realization} J. Margalef-Bentabol and D. Peralta-Salas, Realization problems for limit cycles of planar polynomial vector fields, \emph{J. Differential Equations} \textbf{260} (2016), 3844--3859. \href{https://doi.org/10.1016/j.jde.2015.10.044}{doi:10.1016/j.jde.2015.10.044}.
+\end{thebibliography}
+\end{document}
