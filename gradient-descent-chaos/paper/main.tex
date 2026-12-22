@@ -15,16 +15,18 @@
 \newcommand{\C}{\mathbb C}
 \setlength{\emergencystretch}{2em}
 \author{Sameh Mohamed\\[2pt]\small Ruwad, Paris, France \quad \texttt{abonur@ruwad.io}}
-\date{\small 21 December 2026}
-\title{\color{ink}\bfseries Symbolic dynamics visible in the training loss\\ of quadratic regression, over a range of step sizes}
+\date{\small 22 December 2026 (version 2)}
+\title{\color{ink}\bfseries A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes\\ for gradient descent on two nonorthogonal examples}
 \begin{document}
 \maketitle
 \begin{abstract}
-Two nonorthogonal examples suffice for gradient descent to realize a subshift of finite type through a single threshold on the total training loss. First, on an explicit five-parameter box of data and step sizes, every binary sequence with at least eight zeros between consecutive ones is realized, at every positive network width. Second, and uniformly over a two-dimensional family, for unit inputs with labels $1$ and $3/2$, \emph{every} normalized step size $\alpha\in[1,6/5]$ and \emph{every} cosine $c\in[3/10,37/100]$ between the two inputs give a compact invariant set of rank-one weights on which gradient descent has topological entropy greater than $0.2509$ per update. On that whole rectangle the loss record read through the fixed threshold $0.445$, with arbitrary readout errors up to $0.085$, codes the dynamics exactly. A scaling symmetry transports the rectangle to every label scale. All finite inequalities are checked in exact rational arithmetic by two standalone programs with no private dependency. The invariant sets lie in a plane of weight space, so they have measure zero as soon as the network has more than two weights. We make no assertion about the prevalence of chaos under random initialization.
+We study full-batch gradient descent on a quadratic-activation network trained on two nonorthogonal examples, a model whose dynamics does not decouple into one-dimensional maps. Five statements are proved. Statements (i), (ii) and (iv) rest on finite certificates checked by standalone programs, in rational arithmetic for (i) and in integer arithmetic with outward rounding for (ii) and (iv). (i) For unit inputs with labels $1$ and $3/2$, every normalized step size $\alpha\in[1,6/5]$ and every cosine $c\in[3/10,37/100]$ between the inputs give a compact invariant set of weights of rank at most one on which gradient descent has topological entropy greater than $0.2509$ per update, and on which the loss record read through the fixed threshold $0.445$, with arbitrary readout errors up to $0.085$, takes exactly the sequences of a subshift of finite type. (ii) For $(\alpha,c)$ in $[22/25,97/100]\times[3/10,37/100]$ or in $[97/100,101/100]\times[3/10,33/100]$, at every width and input dimension, every initialization with $\|Ux_1\|^2\le 23/16$ and $\|Ux_2\|^2\le 21/8$ stays bounded forever: it lies in an explicit forward-invariant region, which also contains all global minimizers and, when $\alpha\ge1$, the chaotic set of (i). (iii) On the same parameter set, the initializations whose trajectory converges form a set of Lebesgue measure zero. Hence, from almost every point of an explicit open set of initial weights, gradient descent neither diverges nor converges. (iv) For every step size $\alpha\in[19/20,24/25]$ and $c$ within $10^{-6}$ of $1/3$, so below the step sizes of (i), and every width at least two, the region of (ii) contains a compact forward-invariant set of weights of rank two on which gradient descent has topological entropy greater than $0.0319$; the certificate is a chain of $699$ witnesses that covers the interval. The set is built on covering relations with one exit direction in the three-dimensional Gram dynamics, along a periodic orbit that is a saddle in floating point, not a repeller. (v) For the parameters of (ii) with $\alpha<1$, the loss tends to zero only from a null set of initializations; this last proof is by hand. For $\alpha\ge1$ the region of (ii) contains the chaotic orbits of (i). All these chaotic sets lie in a proper subspace of weight space, hence are null sets, as soon as the input dimension is at least three (for (i), as soon as the network has more than two weights); in the remaining cases we expect them to be null but do not prove it. We prove no positive Lyapunov exponent for typical orbits. Floating-point experiments, reported as such, suggest one. At $c=1/3$ the step sizes in (ii) cover about half of the range ($0.88$ to $0.97$ out of $0.88$ to $1.04$) where these experiments show a chaotic attractor of rank two. The experiments also show that most of the rectangle in (i) lies in a regime where typical trajectories diverge.
 \end{abstract}
 
 \section{A question about the observation}
-A chaotic weight trajectory need not leave a chaotic loss record. Squaring, for example, identifies opposite outputs. Large step sizes are now central to the analysis of training: Cohen et al.~\cite{cohen} observed that full-batch gradient descent on neural networks typically operates at the edge of stability, and Kalra, He and Barkeshli~\cite{kalra} describe a period-doubling route to chaos in a minimal model of sharpness dynamics. Hofmann~\cite{hofmann} studies gradient descent on deep linear chains through an explicit cubic map with a period-doubling cascade, and Itin~\cite{itin} studies period-two orbits and chaos for optimizers with momentum. Ghosh et al.~\cite{ghosh} analyse deep linear networks beyond the edge of stability, where the loss oscillations follow a period-doubling route to chaos. Chen et al.~\cite{chen} describe five phases of the step-size dependence, one of them chaotic, for a cubic map arising in quadratic regression with orthogonal data. They observe similar phases numerically for nonorthogonal data and leave their analysis open. Liang and Mont\'ufar~\cite{liang} prove an entropy lower bound $\log 3$ for the factorization loss $\frac12(u^\top v-y)^2$ (their v3). Here the examples interact through a nonzero inner product, and the conclusion holds on a whole rectangle of step sizes and angles. We ask which infinite records can be read from just one scalar, the sum of the two losses. We give a specific language of such records and a certified interval separating its two symbols.
+A chaotic weight trajectory need not leave a chaotic loss record. Squaring, for example, identifies opposite outputs. Large step sizes are now central to the analysis of training: Cohen et al.~\cite{cohen} observed that full-batch gradient descent on neural networks typically operates at the edge of stability, and Kalra, He and Barkeshli~\cite{kalra} describe a period-doubling route to chaos in a minimal model of sharpness dynamics. Hofmann~\cite{hofmann} studies gradient descent on deep linear chains through an explicit cubic map with a period-doubling cascade, and Itin~\cite{itin} studies period-two orbits and chaos for optimizers with momentum. Chen et al.~\cite{chen} describe five phases of the step-size dependence, one of them chaotic, for a cubic map arising in quadratic regression with orthogonal data. They observe similar phases numerically for nonorthogonal data and leave their analysis open. Liang and Mont\'ufar~\cite{liang} prove an entropy lower bound $\log 3$ for the factorization loss $\frac12(u^\top v-y)^2$ (their v3). Kong and Tao~\cite{kongtao} prove Li--Yorke chaos for gradient descent on multiscale objectives in one variable, and Ghosh et al.~\cite{ghosh} analyse the period-two regime of deep linear networks beyond the edge of stability. Gan~\cite{gan} gives a bifurcation framework for the edge of stability in overparameterized networks. Sveleba et al.~\cite{sveleba} construct bifurcation diagrams of adaptive optimizers from weight-update trajectories of a multilayer perceptron on image data. Here the examples interact through a nonzero inner product, and the conclusion holds on a whole rectangle of step sizes and angles. We ask which infinite records can be read from just one scalar, the sum of the two losses. We give a specific language of such records and a certified interval separating its two symbols.
+
+The chaotic sets of Theorems~\ref{main} and~\ref{rect} are special: they consist of weights of rank at most one and are of repelling type within the plane that contains them (both chart directions are stretched). Section~\ref{sec:trap} addresses what happens to an open set of initializations. Ahn, Zhang and Sra~\cite{ahn} showed that gradient descent converges to stationary points that have a negative curvature or a sharpness above $2/\eta$ only from a null set of initializations, provided the update map pulls null sets back to null sets and is invertible to first order at these points; see also \cite{craciun,craciun2}. Such a statement is empty if trajectories diverge. Theorem~\ref{trap} supplies the missing half in the coupled model: an explicit region of weights, with nonempty interior at every width, that gradient descent never leaves. Chen et al.~\cite{chen} obtain boundedness in the orthogonal case from a one-dimensional cubic map; with a nonzero inner product we know no such reduction and use a finite certificate. Section~\ref{sec:shoe} then shows that this region contains chaotic dynamics on weights of rank two at step sizes below those of Theorem~\ref{rect}, and that for $\alpha<1$ the loss almost never tends to zero there.
 
 For $x_1,x_2\in\R^d$, $y_1,y_2\in\R$, train $U\in\R^{m\times d}$ by iterating
 \[
@@ -138,8 +140,175 @@ Fix $(\alpha,c)$ and a leaf containing it. Its normalized parameter coordinates 
 
 \paragraph{Scaling.} If $p=\lambda q$ with $\lambda>0$, then $F(p)=\lambda\bigl(q-\lambda^2G(q^3-(y/\lambda^2)q)\bigr)$ and $\ell(p)=\lambda^4\cdot\frac14\sum_i(q_i^2-y_i/\lambda^2)^2$, where $G$ is the scaled Gram matrix. Thus the data $(G,y)$ and $(\lambda^2G,y/\lambda^2)$ give conjugate dynamics with losses in the ratio $\lambda^4$. With $\lambda^2=1/\tau$, Theorem~\ref{rect} holds for labels $(\tau,3\tau/2)$, $\tau>0$, unit inputs, steps $\alpha\in[1/\tau,6/(5\tau)]$, threshold $0.445\,\tau^2$ and errors up to $0.085\,\tau^2$. The relevant dimensionless quantity is the product of step size, squared input norm and label.
 
+\section{A region that traps an open set of initial weights}\label{sec:trap}
+Keep unit inputs with $\langle x_1,x_2\rangle=c$, labels $(1,3/2)$ and step $\alpha$. For $U\in\R^{m\times d}$ write $v_i=Ux_i$ and
+\[
+ g(U)=(s_1,s_2,b)=\big(\|v_1\|^2,\ \|v_2\|^2,\ \langle v_1,v_2\rangle\big),\qquad s_1s_2\ge b^2 .
+\]
+\begin{theorem}\label{trap}
+Let $d\ge2$, $m\ge1$ and $(\alpha,c)\in P$, where
+\[
+ P=\big([22/25,97/100]\times[3/10,37/100]\big)\ \cup\ \big([97/100,101/100]\times[3/10,33/100]\big).
+\] There is a set $D=D_{\alpha,c}$, a finite union of closed cubes of side $1/32$ contained in $[0,7/2]\times[0,4]\times[-15/4,15/4]$, such that $T=\{U:\ g(U)\in D\}$ has the following properties.
+\begin{enumerate}
+\item $\Phi(T)\subset T$. Hence $\|Ux_1\|^2\le 7/2$ and $\|Ux_2\|^2\le4$ along every trajectory that starts in $T$, and such a trajectory is bounded.
+\item $T$ contains every $U$ with $\|Ux_1\|^2\le 23/16$ and $\|Ux_2\|^2\le 21/8$. In particular $T$ has nonempty interior, and it contains a neighbourhood of $U=0$ and all global minimizers of $L$.
+\item If $\alpha\ge1$, then $T$ contains the chaotic set $K_{\alpha,c}$ of Theorem~\ref{rect}.
+\item The set of $U\in\R^{m\times d}$ for which $\Phi^t(U)$ converges as $t\to\infty$ has Lebesgue measure zero.
+\end{enumerate}
+Consequently, for Lebesgue-almost every initialization in the open set $\{\|Ux_1\|^2<23/16,\ \|Ux_2\|^2<21/8\}$, gradient descent stays bounded and does not converge.
+\end{theorem}
+
+\paragraph{The Gram map.} Put $e_1=s_1-1$, $e_2=s_2-3/2$. Since $\nabla L(U)=\sum_i e_i\,Ux_ix_i^\top$,
+\begin{equation}\label{vmap}
+ v_1'=p\,v_1+q\,v_2,\quad v_2'=r\,v_1+t\,v_2,\qquad
+ p=1-\alpha e_1,\ q=-\alpha c\,e_2,\ r=-\alpha c\,e_1,\ t=1-\alpha e_2 ,
+\end{equation}
+where primes denote the values after one step. Hence $g\circ\Phi=R\circ g$ with the polynomial map
+\[
+ R(s_1,s_2,b)=\big(p^2s_1+2pq\,b+q^2s_2,\ \ r^2s_1+2rt\,b+t^2s_2,\ \ pr\,s_1+(pt+qr)\,b+qt\,s_2\big).
+\]
+$R$ maps the cone $\mathcal C=\{s_1,s_2\ge0,\ s_1s_2\ge b^2\}$ into itself, because it is a congruence of the Gram matrix. If $m\ge2$ then $g(\R^{m\times d})=\mathcal C$. If $m=1$ the image is the boundary $\{s_1s_2=b^2\}$, and $R$ there is the map $F_{\alpha,c}$ of Section~4 seen through $p\mapsto(p_1^2,p_2^2,p_1p_2)$. The part of $U$ that acts on the orthogonal complement of $\mathrm{span}(x_1,x_2)$ does not enter $L$ and is constant in time.
+
+\begin{lemma}[Finite calculation on sixteen parameter boxes]\label{traplemma}
+The directories \texttt{witnesses}, \texttt{witnesses-b} and \texttt{witnesses-c} of \texttt{checker-trap} contain $6$, $3$ and $7$ files. Their parameter boxes cover $[1,101/100]\times[3/10,33/100]$, $[97/100,1]\times[3/10,33/100]$ and $[22/25,97/100]\times[3/10,37/100]$ respectively, hence $P$. Each file lists a set $D$ of grid cubes of side $1/32$, each of which meets $\mathcal C$, such that for every $(\alpha,c)$ in the box of the file:
+\begin{enumerate}
+\item[(a)] $R(S)$ lies in a cube of $D$ for every $S\in\mathcal C$ that lies in a cube of $D$;
+\item[(b)] every $S\in\mathcal C$ with $s_1\le 46/32$ and $s_2\le84/32$ lies in a cube of $D$;
+\item[(c)] if the box lies in $\{\alpha\ge1\}$: for every leaf of Lemma~\ref{leaves} that meets the box, and every point $p$ of the image of one of its charts, $(p_1^2,p_2^2,p_1p_2)$ lies in a cube of $D$. These leaves cover the box.
+\end{enumerate}
+Each $D$ has at least $889\,558$ cubes, of which at least $845\,259$ lie in the interior of $\mathcal C$.
+\end{lemma}
+\begin{proof}
+The program \texttt{checker-trap} represents every number as an integer multiple of $2^{-40}$ and rounds every product outward, so each computed interval contains the exact range. No floating-point operation enters a decision. For a cube $Q$ of $D$ it first shrinks the $b$-interval to $|b|\le\sqrt{\overline{s_1}\,\overline{s_2}}$, which removes no point of $\mathcal C$; the square root is an integer upper bound. It cuts the result into eight boxes. On each box $B$ with centre $z$ it encloses $R(B)$, uniformly in the parameter box, by the intersection of the natural interval extension and the mean value form $R(z)+J(B)(B-z)$, where $J$ is the interval Jacobian. Since $R(\mathcal C)\subset\mathcal C$, the enclosure may be intersected with $\{s_1,s_2\ge0,\ |b|\le\sqrt{\overline{s_1}\,\overline{s_2}}\}$. The program then checks that the resulting box lies strictly inside the grid and that every grid cube that meets both this box and $\mathcal C$ belongs to $D$. This proves (a). Parts (b) and (c) are direct enumerations; for (c) the exact bounding box of each chart is cut into $16\times16$ pieces. The covering of $P$ is checked by a sweep over the abscissae, as in Lemma~\ref{leaves}. Unit tests compare the enclosure with exact rational values of $R$ at $2000$ points, compare the interval Jacobian with the exact derivative, and check that a corrupted witness is rejected. The output is archived in \texttt{checker-trap/verification.txt}, and the output of a run with one witness removed, which fails, in \texttt{negative-missing-witness.txt}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{trap}]
+Choose a witness whose box contains $(\alpha,c)$ and let $D$ be the union of its cubes. Parts 1 to 3 follow from (a), (b), (c) and $g\circ\Phi=R\circ g$; for part 3 recall that $K_{\alpha,c}$ consists of rank-one matrices $av^\top$ whose coordinates $p$ lie in the chart images. The bounds in part 1 are those of the grid. A trajectory in $T$ is bounded because $v_1,v_2$ are bounded and the remaining component of $U$ is constant. The set in part 2 contains $U=0$ in its interior, and the global minimizers are the $U$ with $s_1=1$, $s_2=3/2$.
+
+Part 4. A convergent trajectory converges to a stationary point of $L$. Since $x_1,x_2$ are independent, $\nabla L(U)=0$ means $e_i\,Ux_i=0$ for $i=1,2$. There are four families: (A) $e_1=e_2=0$, the global minimizers; (B) $Ux_1=0$, $e_2=0$; (C) $e_1=0$, $Ux_2=0$; (D) $Ux_1=Ux_2=0$. The Hessian is
+\[
+ \nabla^2L(U)[H,H]=\sum_{i}\Big(2\langle Ux_i,Hx_i\rangle^2+e_i\|Hx_i\|^2\Big).
+\]
+A direction $H$ supported on the data plane is determined by $h_i=Hx_i$, and $\|H\|_F^2=\sum_{ij}(\Gamma^{-1})_{ij}\langle h_i,h_j\rangle$ with $\Gamma=\left(\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right)$. The nonzero eigenvalues of $\nabla^2L$ are therefore those of $\Gamma A$, where $A$ is the $2\times2$ matrix of the form in the coordinates of $h_1,h_2$ along each direction of $\R^m$. One finds:
+\begin{center}
+\begin{tabular}{ll}\toprule
+Family & Eigenvalues of $\nabla^2L$ other than $0$\\\midrule
+(A), with $b=\langle Ux_1,Ux_2\rangle$, $b^2\le3/2$ & $\tfrac52\pm\sqrt{\tfrac14+4c^2b^2}$\\
+(B) & $-1$ (if $m\ge2$) and $1\pm\sqrt{4-3c^2}$\\
+(C) & $-\tfrac32$ (if $m\ge2$) and $\tfrac14\pm\sqrt{\tfrac1{16}+3(1-c^2)}$\\
+(D) & the two negative eigenvalues of $-\Gamma\,\mathrm{diag}(1,\tfrac32)$\\
+\bottomrule\end{tabular}
+\end{center}
+For (A) the form is $2\sum_i\varphi_i(H)^2$ with $\varphi_i(H)=\langle Ux_i,Hx_i\rangle$, so its nonzero eigenvalues are those of twice the Gram matrix of $\varphi_1,\varphi_2$, which is $\left(\begin{smallmatrix}2&2cb\\2cb&3\end{smallmatrix}\right)$; for (B) along $Ux_2$, $A=\mathrm{diag}(-1,3)$; for (C) along $Ux_1$, $A=\mathrm{diag}(2,-\tfrac32)$. On $P$ we have $1/\alpha\in[100/101,25/22]$, so $1/\alpha<1.14$ and $2/\alpha<2.28$, and $c\le37/100$. In family (A) the larger eigenvalue is at least $3>2/\alpha$, and the smaller one is at least $\tfrac52-\sqrt{\tfrac14+6c^2}>1.46$. Families (B), (C), (D) have a negative eigenvalue, and their positive eigenvalues lie in $(2.89,3)$ and $(1.87,1.93)$. So at every stationary point $D\Phi=I-\alpha\nabla^2L$ has an eigenvalue of modulus greater than one, and $1/\alpha$ is not an eigenvalue of $\nabla^2L$, that is, $D\Phi$ is invertible there.
+
+The map $\Phi$ is polynomial and $D\Phi(0)=I-\alpha\nabla^2L(0)$ is invertible, so $\det D\Phi$ vanishes only on a proper algebraic set $Z$, which is null. Off $Z$ the map is a local diffeomorphism, and $\R^{m\times d}\setminus Z$ is covered by countably many open sets on which it is a diffeomorphism onto its image. Hence preimages of null sets are null. These are the hypotheses of \cite[Theorem~1 and Assumption~1]{ahn}, whose proof combines the centre-stable manifold theorem at each stationary point with a countable cover. It gives a null set outside of which no trajectory converges to a stationary point.
+\end{proof}
+
+\paragraph{What the theorem does not say.} The region $T$ is forward invariant, not attracting, and we do not describe the attractor inside it. Part 4 excludes convergence of the weights. It does not exclude an attracting periodic orbit. That the loss does not tend to zero, for almost every initialization, is proved in Theorem~\ref{loss}, for $\alpha<1$ only. The chaotic set $K_{\alpha,c}\subset T$ repels in the rank-one plane, and it lies in the boundary face of $\mathcal C$ when $m\ge2$. The search that produced the witnesses takes the largest union of cubes that passes test (a) on a parameter box and bisects the box when this union is empty. With this grid it did not terminate near the corners $(\alpha,c)=(1,0.34)$ and $(1.01,0.34)$, which is why $P$ is not a rectangle. We did not try $\alpha<22/25$.
+
+\paragraph{Floating-point observations (not proofs).} We iterated $R$ in double precision at $c=1/3$ from $100$ random full-rank initializations for each step size, for $2\cdot10^4$ steps, and $F_{\alpha,c}$ likewise.
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+$\alpha$ & $0.86$ & $0.90$ & $0.96$ & $1.00$ & $1.04$ & $1.06$\\\midrule
+bounded runs, $m\ge2$ (of 100) & 100 & 100 & 95 & 94 & 96 & 0\\
+median largest Lyapunov exponent, $m\ge2$ & $-0.06$ & $0.28$ & $0.42$ & $0.47$ & $0.33$ & --\\
+median largest Lyapunov exponent, $m=1$ & $0.42$ & $0.51$ & $0.60$ & $0.62$ & $0.67$ & --\\
+\bottomrule\end{tabular}
+\end{center}
+At $\alpha=1$ the bounded runs stayed bounded for $10^6$ steps, for $c\in\{0.30,1/3\}$, and the few unbounded runs left within five steps. For $1.06\le\alpha\le1.30$ every sampled run diverged. So the experiments suggest a chaotic attractor of rank two for $\alpha$ between about $0.88$ and $1.04$. Theorem~\ref{trap} keeps orbits that start in $T$ bounded for $0.88\le\alpha\le1.01$ when $0.30\le c\le0.33$, and for $0.88\le\alpha\le0.97$ at $c=1/3$, but does not describe the attractor. The experiments also indicate that for most of the rectangle of Theorem~\ref{rect} typical trajectories diverge while the chaotic repeller persists. A window with a negative exponent was seen at $\alpha=1.04$, so attracting cycles do occur.
+
+
+\section{A rank-two horseshoe inside the trapping region}\label{sec:shoe}
+The chaotic sets of Theorems~\ref{main} and~\ref{rect} sit on the boundary face $\{s_1s_2=b^2\}$ of the cone $\mathcal C$ and need $\alpha\ge1$ in Theorem~\ref{rect}. This section gives chaotic dynamics in the interior of $\mathcal C$, that is, at rank two, for a whole interval of step sizes below one. Note first that
+\begin{equation}\label{det}
+ s_1's_2'-b'^2=(pt-qr)^2\,(s_1s_2-b^2),
+\end{equation}
+because \eqref{vmap} multiplies the pair $(v_1,v_2)$ by a $2\times2$ matrix of determinant $pt-qr$. So $R$ preserves the boundary face, and maps the interior of $\mathcal C$ into itself off the surface $\{pt=qr\}$.
+
+Let $\ell\ge6$ and let $Y_\ell\subset\{0,1\}^{\N}$ be the set of sequences in which the distance between any two consecutive ones belongs to $\{\ell+5k:\ k\ge0\}$. It is closed and invariant under the shift $\sigma$.
+
+\begin{theorem}\label{shoe}
+Let $d\ge2$, $m\ge2$, $|c-1/3|\le10^{-6}$ and $19/20\le\alpha\le24/25$. There are $\ell\in\{40,45,50,55,60\}$, depending on $\alpha$ and $c$, and a compact set $\Lambda$ with $R(\Lambda)\subset\Lambda$ and
+\[
+ \Lambda\subset\{s_1>0,\ s_2>0,\ s_1s_2>b^2,\ s_1\le 23/16,\ s_2\le 21/8\},
+\]
+and a continuous surjection $\pi:\Lambda\to Y_\ell$ with $\pi\circ R=\sigma\circ\pi$. Moreover:
+\begin{enumerate}
+\item $R|_\Lambda$ has topological entropy at least $\log X_\ell$, where $X_\ell>1$ solves $X^{-5}+X^{-\ell}=1$; $\log X_{40}>0.0417$ and, in all cases, $\log X_\ell\ge\log X_{60}>0.0319$.
+\item For every $k\ge0$, $R$ has a periodic point in $\Lambda$ of least period $\ell+5k$.
+\item Let $\mathcal K$ be the set of $U\in\R^{m\times d}$ with $g(U)\in\Lambda$ that vanish on the orthogonal complement of $\mathrm{span}(x_1,x_2)$. Then $\mathcal K$ is compact, $\Phi(\mathcal K)\subset\mathcal K$, every $U\in\mathcal K$ has rank two, $\mathcal K$ lies in the region $T$ of Theorem~\ref{trap}, and $\Phi|_{\mathcal K}$ has topological entropy at least $\log X_\ell$.
+\end{enumerate}
+\end{theorem}
+A periodic point of $R$ lifts to weights $U$ with $\Phi^n(U)=OU$ for an orthogonal matrix $O$ of size $m$: the Gram data and the loss record are periodic, the weights need not be. We claim no periodic weight trajectory in $\mathcal K$. The set $\Lambda$ is built separately on each of finitely many parameter boxes; we claim no continuity of $\Lambda$ in $(\alpha,c)$, and $\ell$ may differ between neighbouring boxes.
+
+\paragraph{Covering relations with one exit direction.} We use the notion of Gidea and Zgliczy\'nski~\cite{gz}, in the form recalled in \cite[Definitions 1, 2 and Theorem 1]{cz}. Here an \emph{h-set} is a parallelepiped $N=\{x\in\R^3:\ \|B_N(x-x_N)\|_\infty\le1\}$ with $B_N$ invertible; $z=B_N(x-x_N)$ are its coordinates, $z_1$ is the exit coordinate and $(z_2,z_3)$ are the entry coordinates. (The definition in \cite{gz} uses Euclidean balls. A radial homeomorphism of the plane that maps the square onto the disc, applied to $(z_2,z_3)$, passes from one to the other and preserves every condition below.)
+\begin{lemma}\label{cover}
+Let $N,M$ be h-sets and $f:N\to\R^3$ continuous, and write $y=B_M(f(x)-x_M)$. Assume that $|y_2|<1$ and $|y_3|<1$ for every $x\in N$, and that one of the faces $\{z_1=-1\}$, $\{z_1=1\}$ of $N$ is mapped into $\{y_1<-1\}$ and the other into $\{y_1>1\}$. Then $N$ $f$-covers $M$ in the sense of \cite{gz}.
+\end{lemma}
+\begin{proof}
+Let $a=2$ if the face $\{z_1=1\}$ goes to $\{y_1>1\}$ and $a=-2$ otherwise. In coordinates put $h_\tau(z)=(1-\tau)\,y(z)+\tau\,(az_1,0,0)$ for $\tau\in[0,1]$. On each of the two exit faces of $N$ the first coordinate of $y$ and the number $az_1=\pm2$ lie on the same side of $[-1,1]$, so $h_\tau$ maps the exit faces off $M$. The entry coordinates of $h_\tau(z)$ are $(1-\tau)(y_2,y_3)$, of sup norm less than one, so $h_\tau(N)$ never meets the entry faces of $M$. Finally $h_1(z)=(az_1,0,0)$ with $|a|>1$. These are the conditions of \cite[Definition 2]{cz}.
+\end{proof}
+By \cite[Theorem 1]{cz}, due to \cite{gz}, a closed chain $N_0\Rightarrow N_1\Rightarrow\dots\Rightarrow N_n=N_0$ of covering relations for continuous maps $f_i$ yields a point $x\in N_0$ with $f_i\circ\dots\circ f_1(x)\in N_i$ for all $i$ and $f_n\circ\dots\circ f_1(x)=x$.
+
+\begin{lemma}[Finite calculation on a chain of witnesses]\label{shoelemma}
+The directory \texttt{checker-shoe/witnesses-interval} contains $699$ files. Each file lists a parameter box $[\alpha^-,\alpha^+]\times[c^-,c^+]$, h-sets $N_i$, ordered pairs $(i,j)$ and one index $*$; all numbers are integer multiples of $2^{-40}$. The intervals $[\alpha^-,\alpha^+]$ of the $699$ files cover $[19/20,24/25]$, and every $[c^-,c^+]$ contains $[1/3-10^{-6},1/3+10^{-6}]$. For each file there is $\ell\in\{40,45,50,55,60\}$ such that the following hold for every $(\alpha,c)$ in the box of that file.
+\begin{enumerate}
+\item[(E)] For every listed pair $(i,j)$, the map $R$ and the sets $N_i$, $N_j$ satisfy the hypotheses of Lemma~\ref{cover}.
+\item[(R)] Every $N_i$ lies in $\{s_1>0,\ s_2>0,\ s_1s_2>b^2,\ s_1\le23/16,\ s_2\le21/8\}$.
+\item[(G)] The pairs form a cycle $N_0\to N_1\to\dots\to N_4\to N_0$ and one further closed path of length $\ell$ from $N_0$ to $N_0$ through the remaining sets, each visited once.
+\item[(D)] The set $N_*$ is one of the remaining sets of that path, so $N_*\ne N_0$, and it is disjoint from every other $N_i$.
+\item[(X)] There is a multiple $X$ of $2^{-40}$ with $X^{-5}+X^{-\ell}\ge1$, and $X\ge1146372549309\cdot2^{-40}$ if $\ell=40$, $X\ge1135156499101\cdot2^{-40}$ in all cases.
+\end{enumerate}
+The value $\ell$ is $40$ for $422$ files, $45$ for $18$, $50$ for $4$, $55$ for $252$ and $60$ for $3$. In total there are $34726$ sets and $35425$ pairs.
+\end{lemma}
+\begin{proof}
+The program \texttt{checker-shoe} uses the same integer arithmetic with outward rounding as \texttt{checker-trap}. A set is stored as $x_N$, $B_N$ and an approximate inverse $A_N$ of $B_N$. The program bounds $\varepsilon=\|B_NA_N-I\|_\infty$ and requires $\varepsilon<1/4$; then $B_N$ is invertible and $N\subset\{x_N+A_Nz:\ \|z\|_\infty\le1+2\varepsilon\}$, and each face of $N$ lies in the corresponding slab of thickness $4\varepsilon$. On a box of such $z$ with centre $\bar z$ it encloses $y$ by the mean value form $B_M(R(x_N+A_N\bar z)-x_M)+B_MJA_N(z-\bar z)$, where $J$ is the interval Jacobian of $R$ over a box containing the corresponding points $x$, uniformly in the parameters of the file. It bisects the box until the inequalities of Lemma~\ref{cover} hold on every piece, and reports failure beyond a fixed number of pieces. Tests (R) and (D) use the same enclosure of $N_i$ and bisection, and (D) checks that some coordinate of $B_{N_*}(x-x_{N_*})$ exceeds one in modulus on each piece. Test (G) is a traversal of the graph and (X) is an inequality between integer intervals. The command \texttt{verify-all} runs these tests on every file with the parameter box written in that file, checks that the cycle has length five, that $\ell$ is in the list, that set $0$ has exactly two outgoing pairs, and that $X$ is at least an upper bound of $e^{0.0417}$ (if $\ell=40$) or of $e^{0.0319}$, computed from the exponential series in integers; it checks that every $c$-interval contains $[\lfloor 2^{40}/3\rfloor-1099512,\ \lceil 2^{40}/3\rceil+1099512]\cdot2^{-40}$, and checks by a sweep over the sorted $\alpha$-intervals that they cover $[19/20,24/25]$ without gap. The $\alpha$-intervals have length at most $4\cdot10^{-5}$, which the program also checks.
+
+The witnesses were found in floating point by the commands \texttt{build} and \texttt{chain}: Newton's method for a saddle of period five of $R$, whose multipliers go from about $(-3.63,\ 0.61,\ -0.29)$ at $\alpha=19/20$ to $(-6.48,\ 0.52,\ -0.24)$ at $\alpha=24/25$, a search for a homoclinic orbit on its unstable curve, and sets placed along both orbits; \texttt{chain} repeats this on consecutive intervals of step sizes, with several sizes of sets, and keeps the first witness that passes. This search is not part of the proof. The output of \texttt{verify-all} is archived in \texttt{checker-shoe/verification.txt}. The files \texttt{negative-*.txt} and unit tests show that the program rejects a witness with one centre moved by $2^{-10}$, a directory with one file removed, a file whose stated $\alpha$-interval was shortened, and a witness with one pair leaving set $0$ listed twice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shoe}]
+Call a sequence $(i_n)_{n\ge0}$ of indices a path if every $(i_n,i_{n+1})$ is a listed pair. Let $\Lambda$ be the set of $x$ for which some path satisfies $R^n(x)\in N_{i_n}$ for all $n\ge0$. The set of pairs (point, path) with this property is closed in a compact product space, so $\Lambda$ is compact, and $R(\Lambda)\subset\Lambda$ by shifting the path. By (R), $\Lambda$ lies in the stated set.
+
+Every path is followed by a point. Indeed the graph of (G) is strongly connected, so each finite path extends to a closed one, which by (E), Lemma~\ref{cover} and the theorem quoted after it is followed by a periodic point of $R$. A limit of such points for longer and longer initial segments follows the whole path.
+
+By (D), the function equal to $1$ on $N_*$ and to $0$ on the other sets is well defined and continuous on $\bigcup_iN_i$. Let $\pi(x)$ be its sequence of values along the orbit of $x\in\Lambda$. Then $\pi$ is continuous and $\pi\circ R=\sigma\circ\pi$. Along a path, two consecutive visits to $N_*$ are separated by the rest of the long closed path, some number $k\ge0$ of turns of the cycle of length five, and the beginning of the long path; that is $\ell+5k$ steps. So $\pi(\Lambda)\subset Y_\ell$. Conversely the first visit can occur at any time: a path may start at $N_*$, at any set of the long closed path before $N_*$, or at any of the five sets of the cycle and turn any number of times before it enters the long path. Every $k$ can then be chosen freely, and after its last visit to $N_*$ a path may turn in the cycle forever; so every element of $Y_\ell$ is the record of a path, and $\pi(\Lambda)=Y_\ell$.
+
+Part 1. Entropy does not increase under a factor map, so it suffices to bound the entropy of $Y_\ell$. Let $a_n$ be the number of words of length $n+1$ that begin and end with $1$ and occur in $Y_\ell$, for $n$ a multiple of five, and $a_0=1$. Splitting at the last gap gives $a_n\ge a_{n-5}+a_{n-\ell}$ for $n\ge\ell$ (a last gap $\ell+5k$ with $k\ge1$ is the last gap $\ell+5(k-1)$ of a word counted by $a_{n-5}$, lengthened by five; a last gap $\ell$ gives $a_{n-\ell}$), with $a_j=0$ for $j<0$ and for $0<j<\ell$. Choose $C>0$ with $a_n\ge CX^n$ for the finitely many multiples of five $n\ge\ell$ below $2\ell$. These $a_n$ are positive. If $X^{-5}+X^{-\ell}\ge1$, induction gives $a_n\ge CX^n$ for all multiples of five $n\ge\ell$, so the entropy of $Y_\ell$ is at least $\log X$. This applies to $X=X_\ell$. By (X) and monotonicity of $X^{-5}+X^{-\ell}$, $X_\ell$ is at least the number $X$ of (X), and $\log(1146372549309\cdot2^{-40})>0.0417$, $\log(1135156499101\cdot2^{-40})>0.0319$; the program checks $X\ge e^{0.0417}$, respectively $X\ge e^{0.0319}$, for every file through the exponential series, and the two numbers above are the smallest $X$ it reports. Since $X^{-5}+X^{-\ell}$ decreases in $\ell$ for $X>1$, $X_\ell$ decreases in $\ell$, so $X_\ell\ge X_{60}$.
+
+Part 2. The sequence of period $n=\ell+5k$ with one symbol $1$ per period is the record of a closed path of length $n$. The periodic point that follows it has $R^n(x)=x$, and its least period is $n$ because its record has least period $n$.
+
+Part 3. Since $m\ge2$, every point of $\mathcal C$ is the Gram triple of some $U$, so $g(\mathcal K)=\Lambda$; $\mathcal K$ is closed and bounded, and invariant because $g\circ\Phi=R\circ g$ and $\Phi$ preserves the vanishing on the orthogonal complement. On $\mathcal K$, $s_1s_2>b^2$ says that $Ux_1,Ux_2$ are independent, and $U$ has rank exactly two. The inclusion in $T$ is Theorem~\ref{trap}, part 2, together with (R). The entropy bound holds because $R|_\Lambda$ is a factor of $\Phi|_{\mathcal K}$ through $g$.
+\end{proof}
+
+\begin{theorem}\label{loss}
+Let $d\ge2$, $m\ge1$ and $(\alpha,c)\in P$ with $\alpha<1$. The set of $U\in\R^{m\times d}$ with $L(\Phi^t(U))\to0$ has Lebesgue measure zero.
+\end{theorem}
+\begin{proof}
+\emph{Linear part.} The points $S_b=(1,3/2,b)$ are fixed by $R$, so in the coordinates $(e_1,e_2,b)$ the derivative of $R$ at $S_b$ has the form $\left(\begin{smallmatrix}A(b)&0\\ *&1\end{smallmatrix}\right)$ with a $2\times2$ block $A(b)$. We claim that the eigenvalues of $A(b)$ are $\lambda_\pm(b)=1-\alpha\theta_\pm(b)$, with $\theta_\pm=\tfrac52\pm\sqrt{\tfrac14+4c^2b^2}$ as in the table above, for every real $b$. Indeed let $b^2<3/2$, let $U$ be a minimizer with $g(U)=S_b$, in some width $m\ge2$, and let $H$ be an eigenvector of $D\Phi(U)=I-\alpha\nabla^2L(U)$ for $\lambda_\pm$. From $g\circ\Phi=R\circ g$ we get $DR(S_b)\,Dg(U)H=\lambda_\pm\,Dg(U)H$. If $Dg(U)H$ were zero, then $H$ would satisfy $\langle Ux_i,Hx_i\rangle=0$ for $i=1,2$, hence $\nabla^2L(U)H=0$ by the formula for the Hessian with $e_i=0$, which contradicts $\lambda_\pm\ne1$. So $\lambda_\pm$ are eigenvalues of $DR(S_b)$ different from one, hence of $A(b)$. Thus the trace and determinant of $A(b)$, which are polynomials in $b$, equal $2-5\alpha$ and $(1-\tfrac52\alpha)^2-\alpha^2(\tfrac14+4c^2b^2)$ on an interval, hence everywhere. Let $I=[-5/4,5/4]$. For $(\alpha,c)\in P$ with $\alpha<1$ and $b\in I$ we have $\theta_+\ge3$ and $1.44<\theta_-\le2$, so $\lambda_\pm<0$ and
+\[
+ |\lambda_+(b)|\ge\mu:=1.64,\qquad |\lambda_-(b)|\le\kappa:=2\alpha-1<1 .
+\]
+(A direct computation gives the same: $A(b)=\left(\begin{smallmatrix}1-2\alpha&-2\alpha cb\\-2\alpha cb&1-3\alpha\end{smallmatrix}\right)$, a symmetric matrix.) Choose unit eigenvectors $u(b)$, $w(b)$ of $A(b)$ for $\lambda_+$, $\lambda_-$, smooth in $b$ on $I$; they are orthogonal. Write $e=\xi\,u(b)+\eta\,w(b)$. Since $R$ is a polynomial map, $b'-b=O(|e|)$ and $e'=A(b)e+O(|e|^2)$ uniformly for $b\in I$ and $|e|\le1$. Because $u,w$ are evaluated at $b'$ after one step, there is a constant $C$ such that, whenever $b$ and $b'$ both lie in $I$ and $|e|\le1$, with $\rho=|\xi|$ and $\sigma=|\eta|$,
+\begin{equation}\label{cone}
+ \rho'\ \ge\ \mu\rho-C(\rho+\sigma)^2,\qquad \sigma'\ \le\ \kappa\sigma+C(\rho+\sigma)^2 .
+\end{equation}
+\emph{An orbit that stays near the minimizers converges.} Fix $\varepsilon\in(0,1/2]$ with $4C\varepsilon<\min(\mu-1,1-\kappa)/2$ and consider an orbit of $R$ in $\mathcal C$ with $\rho_n,\sigma_n\le\varepsilon$ and $b_n\in I$ for all $n\ge n_0$. If $\rho_n\ge\sigma_n$ and $\rho_n>0$ for some $n\ge n_0$, then \eqref{cone} gives $\rho_{n+1}\ge(\mu-4C\varepsilon)\rho_n$ and $\sigma_{n+1}\le(\kappa+4C\varepsilon)\rho_n\le\rho_n\le\rho_{n+1}$, so the same holds at time $n+1$, and $\rho$ grows geometrically, which contradicts $\rho\le\varepsilon$. Hence $\rho_n<\sigma_n$ or $e_n=0$ for all $n\ge n_0$, and then $\sigma_{n+1}\le(\kappa+4C\varepsilon)\sigma_n$. So $|e_n|$ decays geometrically.
+
+\emph{Conclusion.} Let $L(\Phi^t(U))\to0$. Then $e(\Phi^tU)\to0$, and $|b|\le\sqrt{s_1s_2}<5/4$ eventually, so the Gram orbit satisfies the assumptions above for large times, and $\sum_t|e(\Phi^tU)|<\infty$. Since $\Phi(U)-U=-\alpha\sum_ie_i\,Ux_ix_i^\top$ and $\|Ux_i\|$ is bounded along the orbit, $\sum_t\|\Phi^{t+1}(U)-\Phi^t(U)\|<\infty$ and $\Phi^t(U)$ converges. By Theorem~\ref{trap}, part 4, such $U$ form a null set.
+\end{proof}
+For $\alpha\ge1$ the minimizers with $b$ near zero have $1-\alpha\theta_-\le-1$ and this argument does not apply. The proof shows more: the minimizers form a normally hyperbolic family of fixed points, with one expanding and one contracting normal direction. For scalar factorization, Liang and Mont\'ufar~\cite{liang} show that above a critical step size the global minimizers attract only a null set; Theorem~\ref{loss} is a statement of this kind for the coupled model, on the loss, together with boundedness from Theorem~\ref{trap}.
+
+\paragraph{What this section does not say.} For $d\ge3$ the set $\mathcal K$ lies in a proper subspace and is a null set. For $d=2$ we expect it to be null but do not prove it, since only a topological covering is certified. In floating point the periodic orbit behind the construction is a saddle with one expanding and two contracting directions, and the sets were built accordingly; we certify the covering with one exit direction, not hyperbolicity, and we do not describe which initializations approach $\mathcal K$. The inclusion $\Phi(\mathcal K)\subset\mathcal K$ is not claimed to be an equality. The weights in $\mathcal K$ have rank two; they are not of full rank when $m,d\ge3$. The entropy bound $0.0319$ is small; it comes from one homoclinic loop of length forty to sixty and could be raised with more loops. The step sizes fill the interval $[0.95,0.96]$, but the cosine stays within $10^{-6}$ of $1/3$: the parameter set of Theorem~\ref{shoe} is a thin strip, not a region comparable to the set $P$ of Theorem~\ref{trap}. Covering relations are stable under small perturbations, so each witness has an open set of validity, but we certified only this strip. A strip of visible width in $c$ would need far more witnesses of the present size, or larger sets, and we did not compute it. The interval of step sizes is where the search succeeds without change. The same search still gives a witness at $\alpha=0.949$ and $0.961$. It fails, with the settings we tried, at the other step sizes we tested between $0.945$ and $0.948$ and between $0.962$ and $0.98$, where the continued periodic orbit is still a saddle in floating point; at $0.94$ and below, and at $0.985$ and above, the continued orbit is lost or has a complex pair of contracting multipliers, which the construction does not handle. Other step sizes need other orbits or other sets. Theorem~\ref{loss} excludes $L\to0$ but not $\liminf L=0$.
+
+\paragraph{More floating-point observations (not proofs).} The program \texttt{explore/src/bin/spectrum.rs} iterates $R$ at $c=1/3$ for $2\cdot10^5$ steps from one full-rank point. The Lyapunov exponents it reports are about $(0.19,-0.12,-0.13)$ at $\alpha=0.88$, $(0.28,-0.10,-0.10)$ at $0.90$, $(0.42,-0.05,-0.06)$ at $0.95$, $(0.42,-0.05,-0.07)$ at $0.96$ and $(0.33,-0.04,-0.12)$ at $0.98$: one expanding direction and two weakly contracting ones. Along these runs $s_1s_2-b^2$ stayed above $0.45$, $0.37$, $0.16$, $0.12$ and $0.06$ respectively, so the observed attractor stays away from rank one. The entropy bound of Theorem~\ref{shoe} is more than ten times smaller than the observed exponent.
+
 \section{Reproduction and scope}
-From \texttt{checker/}, run
+\begin{sloppypar}
+The companion files are in the repository \url{https://github.com/Ruwad-io/paper-gradient-descent-chaos} (tag \texttt{v2}) and are archived with this text at \url{https://doi.org/10.5281/zenodo.25507619}. The checkers named below are in its folder \texttt{code/}.
+\end{sloppypar}
+\noindent From \texttt{checker/}, run
 \begin{verbatim}
 cargo test --release --locked
 cargo run --release --locked -- witness.json
@@ -150,12 +319,18 @@ cargo test --release
 cargo run --release -- rectangle.json > actual.txt
 diff verification.txt actual.txt
 \end{verbatim}
-which takes about five minutes on one core. Both checkers use rational arithmetic and require no search engine or private dependency; the charts were found by a separate search program that is not needed for the proof. They check the finite inequalities. The topological argument is given above.
+which takes about five minutes on one core. For Theorem~\ref{trap}, run in \texttt{checker-trap/}
+\begin{verbatim}
+cargo test --release
+sh replay.sh > actual.txt
+diff verification.txt actual.txt
+\end{verbatim}
+which runs \texttt{verify-all} on the three directories and takes about half a minute. For Theorem~\ref{shoe}, run the same three commands in \texttt{checker-shoe/}; this takes a few seconds and the crate has no dependency. The directory \texttt{lean/} contains a Lean~4 file, checked against Mathlib, with three elementary steps of the proofs: identity~\eqref{det} together with the Gram formulas behind $R$, the sequence argument that derives geometric decay from \eqref{cone}, and the induction $a_n\ge CX^n$ of the entropy bound. To check it, run \texttt{lake exe cache get}, \texttt{lake build} and \texttt{bash check\_axioms.sh} in \texttt{lean/}. It does not cover the covering relations, the topological theorem of \cite{gz}, the trapping region, or the measure-theoretic statements. The first two checkers use rational arithmetic and the last two use integers with outward rounding. None requires a search engine or a private dependency; the charts were found by a separate search program, and the witnesses by the \texttt{tile} command of the third checker and the \texttt{build} and \texttt{chain} commands of the fourth. No search is needed for the proofs. The programs check the finite inequalities. The topological and measure-theoretic arguments are given above.
 
-What is not claimed. The sets $K$ and $K_{\alpha,c}$ lie in a two-dimensional invariant plane of weight space. The face inequalities stretch both directions of this plane, so they give no attraction. We prove none, neither within the plane nor transversally. We do not bound the Lebesgue measure of initializations whose loss record follows the symbolic dynamics. Hence the results say nothing about the frequency of chaos under random initialization, in contrast with the empirical studies cited above. No period-doubling cascade, global bifurcation diagram or unique attracting cycle is asserted. The rectangle is a robust region in the space of data and step sizes, not in the space of initial weights.
+What is not claimed. The sets $K$ and $K_{\alpha,c}$ lie in a two-dimensional invariant plane of weight space. The face inequalities stretch both directions of this plane, so they give no attraction. We prove none, neither within the plane nor transversally. We do not bound the Lebesgue measure of initializations whose loss record follows the symbolic dynamics, and we expect it to be zero. Theorem~\ref{trap} gives boundedness and non-convergence for almost every initialization of an open set, on a parameter set that meets the rectangle of Theorem~\ref{rect} only in a small corner. Theorem~\ref{shoe} adds chaotic orbits of rank two inside the trapping region, on a set that is null for $d\ge3$ and that we expect to be null for $d=2$. None of these results gives a positive Lyapunov exponent or an invariant measure for typical initializations. Proving that would require the theory of nonuniformly expanding maps with folds, which we do not attempt. No period-doubling cascade, global bifurcation diagram or unique attracting cycle is asserted. The labels are fixed at $(1,3/2)$ up to the scaling symmetry, and the inputs have equal norms in Theorems~\ref{rect}, \ref{trap}, \ref{shoe} and~\ref{loss}.
 \paragraph{Acknowledgements.}
 The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{cohen} J. M. Cohen, S. Kaur, Y. Li, J. Z. Kolter and A. Talwalkar,
 \emph{Gradient descent on neural networks typically occurs at the edge of stability}, ICLR 2021, \href{https://arxiv.org/abs/2103.00065}{arXiv:2103.00065}.
 \bibitem{kalra} D. S. Kalra, T. He and M. Barkeshli,
@@ -168,7 +343,23 @@ The author used generative AI tools in the preparation of this work, including f
 \emph{The map behind the flow: finite-step gradient descent as a dynamical system}, \href{https://arxiv.org/abs/2607.04993}{arXiv:2607.04993} (2026).
 \bibitem{itin} A. Itin,
 \emph{Physics-inspired optimizers beyond the edge of stability: period-two orbits and delayed instability}, \href{https://arxiv.org/abs/2610.27321}{arXiv:2610.27321} (2026).
+\bibitem{kongtao} L. Kong and M. Tao,
+\emph{Stochasticity of deterministic gradient descent: large learning rate for multiscale objective function}, NeurIPS 2020, \href{https://arxiv.org/abs/2002.06189}{arXiv:2002.06189}.
 \bibitem{ghosh} A. Ghosh, S. M. Kwon, R. Wang, S. Ravishankar and Q. Qu,
-\emph{Learning dynamics of deep linear networks beyond the edge of stability}, \href{https://arxiv.org/abs/2502.20531}{arXiv:2502.20531} (2025).
+\emph{Learning dynamics of deep linear networks beyond the edge of stability}, ICLR 2025, \href{https://arxiv.org/abs/2502.20531}{arXiv:2502.20531}.
+\bibitem{ahn} K. Ahn, J. Zhang and S. Sra,
+\emph{Understanding the unstable convergence of gradient descent}, ICML 2022, \href{https://arxiv.org/abs/2204.01050}{arXiv:2204.01050}.
+\bibitem{craciun} A. Cr\u{a}ciun and D. Ghoshdastidar,
+\emph{On the convergence of gradient descent for large learning rates}, \href{https://arxiv.org/abs/2402.13108}{arXiv:2402.13108}.
+\bibitem{craciun2} A. Cr\u{a}ciun and D. Ghoshdastidar,
+\emph{Non-singularity of the gradient descent map for neural networks with piecewise analytic activations}, \href{https://arxiv.org/abs/2510.24466}{arXiv:2510.24466}.
+\bibitem{gan} E. Gan,
+\emph{A bifurcation theory framework for gradient descent on the edge of stability}, \href{https://arxiv.org/abs/2606.15551}{arXiv:2606.15551} (2026).
+\bibitem{sveleba} S. Sveleba, I. Katerynchuk, I. Kunyo, V. Kotsun and N. Sveleba,
+\emph{Bifurcation-based analysis of adaptive neural network optimizers using weight-update dynamics}, preprint, Zenodo, 21 December 2026, \url{https://doi.org/10.5281/zenodo.25496999}.
+\bibitem{gz} M. Gidea and P. Zgliczy\'nski,
+\emph{Covering relations for multidimensional dynamical systems}, J. Differential Equations 202 (2004), 32--58.
+\bibitem{cz} M. J. Capi\'nski and P. Zgliczy\'nski,
+\emph{Covering relations and non-autonomous perturbations of ODEs}, \href{https://arxiv.org/abs/math/0309034}{arXiv:math/0309034}.
 \end{thebibliography}
 \end{document}

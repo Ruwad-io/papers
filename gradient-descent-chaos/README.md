@@ -1,36 +1,61 @@
-# Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes
+# A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25507619](https://doi.org/10.5281/zenodo.25507619).
+Paper, computer checks and a small Lean 4 file. Version 2. arXiv: *to be added*. DOI: [10.5281/zenodo.25507619](https://doi.org/10.5281/zenodo.25507619).
 
 ## In plain words
 
 Training a neural network means repeating a simple step, gradient descent, that lowers an error
 called the loss. With a large step size the loss does not always go down smoothly: it can jump up and
-down. This paper shows that even the smallest network, with two training examples, can produce every
-pattern of jumps of a given kind.
+down. This paper studies the smallest network where two training examples interact. Its results are
+of three kinds.
 
-Write 1 when the loss is above 0.445 and 0 when it is below. For training inputs with labels 1 and
-3/2, every step size in a whole range (from 1 to 6/5 in normalised units) and every angle between the
-two inputs in a range (cosine between 0.30 and 0.37), the record of 0s and 1s behaves like a random
-sequence, with entropy above 0.25 per step. Reading errors up to 0.085 on the loss do not change the
-code. A second example realises every 0/1 sequence with at least eight 0s between two 1s, at every
-network width.
+First, the jumps can be genuine chaos. Write 1 when the loss is above 0.445 and 0 when it is below.
+For training inputs with labels 1 and 3/2, every step size from 1 to 6/5 (in normalised units) and
+every angle between the two inputs with cosine between 0.30 and 0.37, for suitably chosen starting
+weights, the record of 0s and 1s can follow any sequence of a large family, as rich as a random one
+(entropy above 0.25 per step).
+
+Second, training can stay bounded and never settle. Think of a ball that never leaves a bowl and
+never comes to rest. For step sizes from 0.88 to 1.01 and the same angles (for step sizes above 0.97, only cosines from 0.30 to 0.33), every start in an explicit region stays in
+that region forever, and almost every start in it never converges. For step sizes below 1 the loss
+does not even tend to zero, except from a negligible set of starts.
+
+Third, the bowl contains chaotic motion in which the network sends the two inputs to two different
+directions (weights of rank two), where the first kind of chaos uses weights of rank at most one: for every step size
+from 0.95 to 0.96, at one angle between the inputs (cosine 1/3), for networks of width at least two.
 
 Why it matters: people watch the loss curve to decide if training works. The result shows that
-erratic loss curves can be genuine chaos, over a whole range of settings, and not a bug. The paper
-does not claim that random starts usually lead there.
+erratic loss curves can be genuine chaos (first and third results), and training can stay bounded
+without ever settling over whole ranges of settings (second result); it is not a bug. The paper does not prove that a random start usually follows a chaotic path: the chaotic
+sets found are negligible in size as soon as the inputs have three or more coordinates, and only
+computer experiments suggest chaos for typical starts.
 
 ## Technical summary
 
-Two nonorthogonal examples suffice for gradient descent to realize a subshift of finite type through a single threshold on the total training loss. First, on an explicit five-parameter box of data and step sizes, every binary sequence with at least eight zeros between consecutive ones is realized, at every positive network width. Second, and uniformly over a two-dimensional family, for unit inputs with labels $`1`$ and $`3/2`$, *every* normalized step size $`\alpha\in[1,6/5]`$ and *every* cosine $`c\in[3/10,37/100]`$ between the two inputs give a compact invariant set of rank-one weights on which gradient descent has topological entropy greater than $`0.2509`$ per update. On that whole rectangle the loss record read through the fixed threshold $`0.445`$, with arbitrary readout errors up to $`0.085`$, codes the dynamics exactly. A scaling symmetry transports the rectangle to every label scale. All finite inequalities are checked in exact rational arithmetic by two standalone programs with no private dependency. The invariant sets lie in a plane of weight space, so they have measure zero as soon as the network has more than two weights. We make no assertion about the prevalence of chaos under random initialization.
+Full-batch gradient descent on a quadratic-activation network trained on two nonorthogonal examples (unit inputs with inner product $`c`$, labels $`1`$ and $`3/2`$, normalized step size $`\alpha`$). Five statements are proved.
+
+1. For every $`\alpha\in[1,6/5]`$ and $`c\in[3/10,37/100]`$ there is a compact invariant set of weights of rank at most one with topological entropy greater than $`0.2509`$ per update, on which the loss record read through the threshold $`0.445`$, with readout errors up to $`0.085`$, takes exactly the sequences of a subshift of finite type. Separately, on a five-parameter box of data and with the threshold $`1/2`$, every binary sequence with at least eight zeros between consecutive ones is realized.
+2. For $`(\alpha,c)`$ in $`[22/25,97/100]\times[3/10,37/100]`$ or $`[97/100,101/100]\times[3/10,33/100]`$, at every width, every initialization with $`\|Ux_1\|^2\le 23/16`$ and $`\|Ux_2\|^2\le 21/8`$ lies in an explicit forward-invariant region.
+3. On the same parameter set, the initializations whose trajectory converges form a null set.
+4. For every $`\alpha\in[19/20,24/25]`$ and $`|c-1/3|\le 10^{-6}`$, and every width at least two, that region contains a compact forward-invariant set of rank-two weights with entropy greater than $`0.0319`$, built on covering relations with one exit direction along a periodic orbit of the three-dimensional Gram dynamics that is a saddle in floating point. The certificate is a chain of 699 witnesses of covering relations.
+5. For the parameters of 2 with $`\alpha<1`$, the loss tends to zero only from a null set of initializations (proof by hand).
+
+Statements 1, 2 and 4 rest on finite certificates checked by four standalone Rust programs, in exact rational arithmetic or in integer arithmetic with outward rounding. Three elementary steps are also checked in Lean 4. The chaotic sets are null sets when the input dimension is at least three (the rank-one sets: when the network has more than two weights); otherwise this is expected but not proved. No positive Lyapunov exponent is proved for typical orbits; floating-point experiments, reported as such, suggest one. In statement 4 the cosine stays within $`10^{-6}`$ of $`1/3`$: the parameter set is a thin strip.
+
+Version 1 of this repository (tag `v1`) contained statement 1 only, under the title *Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes*.
 
 ## Contents
 
 ```
 paper/   main.tex, main.pdf
-code/    the two exact checkers (Rust, rational arithmetic) and their expected outputs
+code/    checker/            five-parameter box (rational arithmetic)
+         checker-rectangle/  rectangle of step sizes and cosines (rational arithmetic)
+         checker-trap/       forward-invariant region (integers, outward rounding)
+         checker-shoe/       rank-two horseshoe, 699 witnesses (integers, outward rounding)
+         explore/            floating-point experiments quoted in the paper (not proofs)
+lean/    three elementary lemmas (Lean 4, Mathlib)
 ```
 
 ## Build the paper
@@ -41,8 +66,7 @@ cd paper && latexmk -pdf main.tex
 
 ## Run the computer checks
 
-Both checkers are standalone Rust programs in exact rational arithmetic (no search engine, no private
-dependency). For the five-parameter box:
+The four checkers are standalone Rust programs with no private dependency. For the five-parameter box:
 
 ```bash
 cd code/checker
@@ -59,14 +83,32 @@ cargo run --release -- rectangle.json > actual.txt
 diff verification.txt actual.txt
 ```
 
+For the forward-invariant region (about half a minute) and for the rank-two horseshoe (a few seconds),
+run in `code/checker-trap` and then in `code/checker-shoe`:
+
+```bash
+cargo test --release
+sh replay.sh > actual.txt
+diff verification.txt actual.txt
+```
+
+In `code/checker-shoe`, `sh negative.sh` rebuilds the three files `negative-*.txt`, the outputs of the program on
+three damaged copies of the chain of witnesses (each ends with FAIL).
+
+For the Lean file (the first build downloads Mathlib):
+
+```bash
+cd lean && lake exe cache get && lake build && bash check_axioms.sh
+```
+
 ## Cite
 
 ```bibtex
 @misc{Mohamed2026GradientDescentChaos,
   author = {Sameh Mohamed},
-  title  = {Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes},
+  title  = {A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples},
   year   = {2026},
-  note   = {arXiv: to be added},
+  note   = {Version 2. arXiv: to be added},
   doi    = {10.5281/zenodo.25507619},
   url    = {https://github.com/Ruwad-io/paper-gradient-descent-chaos}
 }

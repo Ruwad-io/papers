@@ -1,0 +1,10 @@
+directory witnesses-interval: 699 witnesses, 34726 sets, 35425 covering relations
+every witness passes (E), (R), (D), (G), (X), has period 5, loop length in {40,45,50,55,60}, alpha-interval of length <= 4e-5 and the c-box [366502776413, 366504975438] / 2^40: true
+log X > 0.0417 for loop length 40 and log X > 0.0319 in all cases (X >= 1146330655151 resp. 1135151482148 >= exp of these numbers) is part of the previous test
+alpha-boxes cover [19/20, 24/25]: true
+  loop length 40: 422 witnesses, smallest X = 1146372549309 / 2^40 (about 1.042619760, log X about 0.041737)
+  loop length 45: 18 witnesses, smallest X = 1142832718559 / 2^40 (about 1.039400303, log X about 0.038644)
+  loop length 50: 4 witnesses, smallest X = 1139867228440 / 2^40 (about 1.036703205, log X about 0.036046)
+  loop length 55: 252 witnesses, smallest X = 1137340210528 / 2^40 (about 1.034404896, log X about 0.033826)
+  loop length 60: 3 witnesses, smallest X = 1135156499101 / 2^40 (about 1.032418822, log X about 0.031904)
+PASS

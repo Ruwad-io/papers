@@ -1,0 +1,37 @@
+== verify-all witnesses 1 101/100 3/10 33/100
+model: unit inputs, labels (1, 3/2); Gram coordinates s1 = |U x1|^2, s2 = |U x2|^2, b = <U x1, U x2>
+grid: s1 in [0, 112/32], s2 in [0, 128/32], b in [-120/32, 120/32], cell side 1/32; arithmetic: integers times 2^-40, outward rounding
+w000.txt: alpha in [1, 201/200], c in [3/10, 63/200]: 902803 cells (858207 strictly inside the cone), invariance failures 0, largest image box 36x36x32 cells, charts inside: true -> ok
+w001.txt: alpha in [1, 201/200], c in [63/200, 33/100]: 893791 cells (849519 strictly inside the cone), invariance failures 0, largest image box 36x36x33 cells, charts inside: true -> ok
+w002.txt: alpha in [201/200, 101/100], c in [3/10, 63/200]: 893899 cells (849644 strictly inside the cone), invariance failures 0, largest image box 36x36x33 cells, charts inside: true -> ok
+w003.txt: alpha in [201/200, 403/400], c in [63/200, 33/100]: 890617 cells (846432 strictly inside the cone), invariance failures 0, largest image box 32x32x28 cells, charts inside: true -> ok
+w004.txt: alpha in [403/400, 101/100], c in [63/200, 129/400]: 894198 cells (849765 strictly inside the cone), invariance failures 0, largest image box 22x22x19 cells, charts inside: true -> ok
+w005.txt: alpha in [403/400, 101/100], c in [129/400, 33/100]: 889558 cells (845259 strictly inside the cone), invariance failures 0, largest image box 22x22x18 cells, charts inside: true -> ok
+6 witnesses; their parameter boxes cover [1, 101/100] x [3/10, 33/100]: true
+smallest region: 889558 cells, 845259 strictly inside the cone (volume at least 845259/32768)
+common to all witnesses: every PSD Gram matrix with s1 <= 46/32 and s2 <= 85/32 lies in D
+PASS
+== verify-all witnesses-b 97/100 1 3/10 33/100
+model: unit inputs, labels (1, 3/2); Gram coordinates s1 = |U x1|^2, s2 = |U x2|^2, b = <U x1, U x2>
+grid: s1 in [0, 112/32], s2 in [0, 128/32], b in [-120/32, 120/32], cell side 1/32; arithmetic: integers times 2^-40, outward rounding
+w000.txt: alpha in [97/100, 197/200], c in [3/10, 33/100]: 919903 cells (875044 strictly inside the cone), invariance failures 0, largest image box 55x59x56 cells, charts inside: not applicable -> ok
+w001.txt: alpha in [197/200, 1], c in [3/10, 63/200]: 907867 cells (863238 strictly inside the cone), invariance failures 0, largest image box 46x47x43 cells, charts inside: not applicable -> ok
+w002.txt: alpha in [197/200, 1], c in [63/200, 33/100]: 898896 cells (854588 strictly inside the cone), invariance failures 0, largest image box 47x49x45 cells, charts inside: not applicable -> ok
+3 witnesses; their parameter boxes cover [97/100, 1] x [3/10, 33/100]: true
+smallest region: 898896 cells, 854588 strictly inside the cone (volume at least 854588/32768)
+common to all witnesses: every PSD Gram matrix with s1 <= 53/32 and s2 <= 86/32 lies in D
+PASS
+== verify-all witnesses-c 22/25 97/100 3/10 37/100
+model: unit inputs, labels (1, 3/2); Gram coordinates s1 = |U x1|^2, s2 = |U x2|^2, b = <U x1, U x2>
+grid: s1 in [0, 112/32], s2 in [0, 128/32], b in [-120/32, 120/32], cell side 1/32; arithmetic: integers times 2^-40, outward rounding
+w000.txt: alpha in [22/25, 37/40], c in [3/10, 37/100]: 979451 cells (933601 strictly inside the cone), invariance failures 0, largest image box 83x93x100 cells, charts inside: not applicable -> ok
+w001.txt: alpha in [37/40, 97/100], c in [3/10, 67/200]: 930579 cells (885820 strictly inside the cone), invariance failures 0, largest image box 71x86x83 cells, charts inside: not applicable -> ok
+w002.txt: alpha in [37/40, 379/400], c in [67/200, 37/100]: 957721 cells (911803 strictly inside the cone), invariance failures 0, largest image box 67x79x75 cells, charts inside: not applicable -> ok
+w003.txt: alpha in [379/400, 97/100], c in [67/200, 141/400]: 934845 cells (889419 strictly inside the cone), invariance failures 0, largest image box 55x64x60 cells, charts inside: not applicable -> ok
+w004.txt: alpha in [379/400, 767/800], c in [141/400, 37/100]: 948789 cells (902669 strictly inside the cone), invariance failures 0, largest image box 48x49x46 cells, charts inside: not applicable -> ok
+w005.txt: alpha in [767/800, 97/100], c in [141/400, 289/800]: 937598 cells (891753 strictly inside the cone), invariance failures 0, largest image box 37x39x35 cells, charts inside: not applicable -> ok
+w006.txt: alpha in [767/800, 97/100], c in [289/800, 37/100]: 930506 cells (884996 strictly inside the cone), invariance failures 0, largest image box 38x39x35 cells, charts inside: not applicable -> ok
+7 witnesses; their parameter boxes cover [22/25, 97/100] x [3/10, 37/100]: true
+smallest region: 930506 cells, 884996 strictly inside the cone (volume at least 884996/32768)
+common to all witnesses: every PSD Gram matrix with s1 <= 46/32 and s2 <= 84/32 lies in D
+PASS

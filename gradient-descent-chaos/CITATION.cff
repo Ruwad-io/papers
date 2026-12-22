@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes"
+version: "2"
+title: "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples"
 authors:
   - family-names: Mohamed
     given-names: Sameh
@@ -14,7 +15,7 @@ repository-code: "https://github.com/Ruwad-io/paper-gradient-descent-chaos"
 type: software
 preferred-citation:
   type: article
-  title: "Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes"
+  title: "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples"
   authors:
     - family-names: Mohamed
       given-names: Sameh
