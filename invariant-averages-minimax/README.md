@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25507134](https://doi.org/10.5281/zenodo.25507134).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25520892](https://doi.org/10.5281/zenodo.25520892).
 
 <!-- figure -->
 ![Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.](figure.png)
@@ -66,7 +66,7 @@ of any proof; its output is `code/calculs/shear_lp_sortie.txt`.
   title  = {Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25507134},
+  doi    = {10.5281/zenodo.25520892},
   url    = {https://github.com/Ruwad-io/paper-invariant-averages-minimax}
 }
 ```
