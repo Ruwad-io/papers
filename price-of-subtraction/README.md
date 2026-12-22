@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25506431](https://doi.org/10.5281/zenodo.25506431).
 
+<!-- figure -->
+![A five-by-five table of values, the best assignment marked in gold, one cell in each row and each column.](figure.png)
+
+*Workers (letters) and jobs (numbers), with a value for each pair. In gold, the best of the 120 assignments: total 37. The paper measures what a network that adds, takes the larger and subtracts must pay to find it.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Three workers and three jobs: each worker is good at some jobs. There are 6 ways to give
