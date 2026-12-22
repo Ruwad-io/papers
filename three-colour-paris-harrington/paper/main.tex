@@ -1,0 +1,1481 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\IS}[1]{\mathsf I\Sigma_{#1}}
+\newcommand{\PI}{\mathrm{Th}_{\Pi_1}(\N)}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\farg}[1]{\langle #1\rangle}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Three colours suffice for long proofs of Paris-Harrington instances},
+ pdfauthor={Sameh Mohamed},pdfsubject={Combinatorics and proof theory}}
+\title[Three colours for long proofs]{Three colours suffice for long proofs of Paris--Harrington instances}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+Freund asked whether the Paris--Harrington instances of arity $n$, minimum size $n+1$ and a constant
+number of colours still have only very long proofs in $\IS{n-2}$, in particular with eight colours.
+We answer yes, and show that three colours suffice. For any fixed number of
+colours at least three, the codes of all proofs eventually exceed $J(F_{\eps_0}(n-3))$ for
+every function $J$ provably total in Peano arithmetic. Two colours do not suffice: for every minimum size, proofs in the same fragment can then be
+constructed primitive recursively. The lower bound combines a descending sequence of ordinals with a local Ramsey argument that keeps
+the arity and reduces the palette to three colours. The bounds on witnesses are verified in Lean, for two and for three colours. The bound on codes
+is verified too, for a coded one-sided calculus with all axioms of $\IS{n-2}$ and any true $\Pi_1$ axioms, and for a prenex form of the statement.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Some true statements about finite sets have only extremely long proofs. The classical source of examples is the principle of
+Paris and Harrington \cite{PH}, a finite Ramsey theorem with one additional condition on the size of the homogeneous set. Peano arithmetic does not
+prove the principle. It does prove each single instance, because a finite calculation suffices. So the question becomes
+quantitative: how long is a proof of one instance, and how many colours are needed to make all proofs long?
+
+Freund \cite{FreundPH} showed that the proofs are long in a natural fragment of arithmetic when the number of colours grows with the arity.
+He asked whether a constant number is enough, for example eight. We show that three colours are enough and that two are not.
+
+\subsection*{The instances} Take $c\ge1$ throughout. Write $[N]=\{0,\ldots,N-1\}$ and $[A]^d$ for the $d$-element subsets
+of $A$. A nonempty finite set $S\subseteq\N$ is \emph{large} if
+$|S|\ge\min S$. Write $\PH(c,m,n,N)$ if every map $[[N]]^n\to[c]$
+has a large homogeneous set of cardinality at least $m$. Put
+\[
+ P_c(n,m)=\min\{N:\PH(c,m,n,N)\},\qquad \sigma(n,c)=P_c(n,n+1).
+\]
+Here and below the size condition and the starting point $0$ matter.
+For instance, an $(n+1)$-set containing $0$ is automatically large.
+We use the ordinal conventions of Freund \cite{FreundPH}. To fix indices, let
+\[
+ T_0(k)=k,\qquad T_{j+1}(k)=\omega^{T_j(k)},\qquad
+ \omega_j=T_j(1),\qquad H_r=F_{\omega_r}.
+\]
+Superscripts on functions denote iteration. Thus
+$F_{\eps_0}(r-1)=H_r(r-1)$ for $r\ge1$.
+
+\subsection*{What was known} The question here is the
+size of proofs when the arity grows and the number of colours stays
+fixed. Freund \cite[Theorem 2.7]{FreundPH} obtained a lower bound in
+$\IS{n-2}$ with $10^{35(n-2)^2}$ colours, and in $\IS{n-3}$ with eight
+colours. He asked whether the first fragment still gives long proofs
+with a constant palette, in particular with eight colours
+\cite[pp.~2, 14]{FreundPH}.
+
+For the uniform statement the role of the number of colours is known. Quinsey \cite[Chapter~VII]{Quinsey} proved in 1980 that
+$\forall n\,\exists N\,\PH(3,n+1,n,N)$ is not provable in $\PA$, even with all true $\Pi_1$ sentences, and that
+$n\mapsto\sigma(n,3)$ eventually exceeds every function provably total in $\PA$. The proof reduces an arbitrary palette in arity $e$
+to three colours in a larger arity $n$, where $n+e+7$ is at least an ordinary Ramsey number for arity $e$. This loss of arity
+gives no information on $\IS{n-2}$ for the instance of arity $n$, which is the subject of Freund's question. We keep the arity.
+Quinsey also showed that two colours suffice for independence when the minimum size is $n+2$. Page numbers for both papers by Freund
+refer to the preprints cited below.
+
+\subsection*{Results} Our main theorem answers the question of Freund.
+
+\begin{theorem}\label{th:main}
+For every $n\ge10$, put $r=n-2$. For every $m\ge n+1$,
+\begin{equation}\label{eq:size}
+                         P_3(n,m)>H_r^{\,r-2}(m).
+\end{equation}
+For each fixed $c\ge3$ and each $J$ provably total in $\PA$, for all
+sufficiently large $n$ and all $m\ge n+1$, every $\IS r$-proof of
+$\exists N\,\PH(c,m,n,N)$ has code greater than
+\begin{equation}\label{eq:code}
+                              J\bigl(H_r^{\,r-4}(m)\bigr).
+\end{equation}
+The same holds over $\IS r+\PI$ when the additional sentences used
+are included in the proof text. In particular, at $m=n+1$ the codes
+eventually exceed $J(F_{\eps_0}(n-3))$ for every such $J$.
+\end{theorem}
+
+\begin{theorem}\label{th:binary}
+\begin{enumerate}
+\item For $n\ge1$ one has $P_2(n,n+1)\le n+2+R(n,2n,2^{2^{n+2}})$, where $R$ is the Ramsey bound of Lemma~\ref{lem:boolean}. The sentence
+$\forall n\ge1\,\exists N\,\PH(2,n+1,n,N)$ is provable in $\IS1$.
+\item There is a primitive recursive function that maps $(n,m)$ with $n\ge3$ to an
+$\IS{n-2}$-proof of $\exists N\,\PH(2,m,n,N)$. Moreover, for $4\le n\le m$,
+\begin{equation}\label{eq:two}
+ P_2(n,m)\le F_{T_{n-3}(2(m-n)+2)}\bigl(\max\{4n+5,\,2(m-n)+5\}\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Part (1) is known. Quinsey \cite[p.~77]{Quinsey} left open whether $\PA$ proves this sentence. The provability in $\IS1$, with a sketch of the argument that we
+use below, is stated in the documentation of a formalization project \cite{Alpha}, which refers to Kaye \cite[p.~218]{Kaye}. We have not been able to consult that page of
+\cite{Kaye}. We include a proof because we need the convention on the size, and the bound is checked in Lean. Part (2) is new to our knowledge for $m\ge n+2$. There a single proof for all $n$ cannot exist
+in $\PA$, by the result of Quinsey for $m=n+2$ quoted above.
+
+For every fixed $c$ the corresponding construction of proofs in $\IS{n-1}$ is
+classical \cite[p.~2, formula (2)]{FreundPH}. At arity $n$ and in $\IS{n-2}$ the change thus occurs between two and three colours, for every $m\ge n+1$. In
+the normalized calculus of Appendix~\ref{sec:cut} the contrast is quantitative. The following statement is checked in Lean.
+
+\begin{theorem}\label{th:price}
+For a derivation of $\exists N\,\PH(c,m,n,N)$ in the calculus of Appendix~\ref{sec:cut} with cut and induction rank $n-2$, let
+its cost be the maximum of its height and its term depth.
+\begin{enumerate}
+\item There is a constant $C$ such that for all $4\le n\le m$ and $c=2$ some derivation has cost at most $C+n+4m$.
+Every derivation has cost at least $m-4n-10$.
+\item For $n\ge10$, $m\ge n+1$ and $c\ge3$, every derivation has cost greater than $U^{n-5}(G(m))$, where $G=F_{\omega_{n-2}+1}$ and $U=F_{\omega_{n-2}+\omega}$.
+\end{enumerate}
+\end{theorem}
+
+The cost in Theorem~\ref{th:price} does not count the length of the atoms, which are interpreted. So this theorem is not a statement on the number of symbols.
+Theorems~\ref{th:main} and \ref{th:binary} are.
+
+\subsection*{Conventions on proofs} We count ordinary proofs in a fixed finite alphabet with primitive
+recursive translations to the arithmetical calculus of
+\cite[Section 1]{FreundR}. Theorem~\ref{th:main} also holds with the
+length in symbols in place of the code, since the maximum code of all
+texts of bounded length admits a primitive recursive majorant.
+The argument gives no bound on the number of inference lines if
+individual terms can have arbitrary length at unit cost.
+
+By a provably total function we mean a computation with a
+$\Sigma_1$ graph whose totality is proved in the indicated theory.
+The computation record may be chosen to bound its output. For ordinary
+$\IS r$ proofs the code assertion also covers the convention of
+\cite[p.~3 and Remark 1.4]{FreundPH}. If a modified proof predicate
+is $\Delta_1$ in $\IS1$ and the two provability predicates are
+provably equivalent there uniformly in $r$ and the sentence, a
+procedure which returns a dummy value on invalid inputs and searches
+for a standard proof on valid inputs is provably total in $\IS1$.
+It thus admits a primitive recursive bound. The additional true
+universal sentences, when present, are always charged as text.
+
+\para{The case $m=n+1$.}
+We prove Theorem~\ref{th:binary}(1). Let $b$ be a binary colouring of the $n$-sets of $[N]$, where $N$ is the stated bound, and let $K=\{0,\ldots,n+1\}$.
+Colour each $n$-set $V$ of points above $n+1$ by the function that maps $S\subseteq K$, $|S|\le n$, to $b(S\cup W)$, where $W$ consists of the $n-|S|$ least elements of $V$.
+There are at most $2^{2^{n+2}}$ such functions, so some set of $2n$ points is homogeneous. Let $H$ be the set of its $n$ least elements. Each
+$W\subseteq H$ with $n-|S|$ elements can be completed by points above $H$. Hence $b(S\cup W)=c(S)$ depends only on $S$.
+Suppose that no large homogeneous set with at least $n+1$ elements exists. We show by induction on $t\le n$ that $c$ is constant on the $t$-subsets of $K$. This is clear for $t=0$.
+Let $T\subseteq K$ have $t+1\le n$ elements and let $W\subseteq H$ have $n-t$ elements. The set $T\cup W$ has $n+1$ elements and its minimum is at most $n+1$, so it is large.
+Its $n$-subsets have the colours $c(T)$ and $c(T\setminus\{x\})$ for $x\in T$. The latter all equal the value $i$ at level $t$, so $c(T)=1-i$. This completes the induction.
+At $t=n$ we find that $b$ is constant on $[K]^n$. But $K$ is large and has $n+2$ elements, a contradiction.
+The argument uses the finite Ramsey theorem and induction on bounded statements about coded finite sets. So it can be carried out in $\IS1$, where the finite Ramsey theorem is provable \cite[II.1]{HP}. \qed
+
+For later use we also record a simple implication which does not enlarge $N$.
+One has, uniformly in $\IS1$,
+\begin{equation}\label{eq:link}
+ \PH(3,n+1,n-1,N)\ \Longrightarrow\ \PH(2,n+1,n,N).
+\end{equation}
+Given a binary colouring $b$ of the $n$-sets, colour an $(n-1)$-set
+$U$ by $b(U\cup\{0\})$ when $0\notin U$, and by $2$ otherwise.
+A homogeneous set $S$ supplied by the premise avoids $0$, since
+otherwise it would have faces of both types. Write $a\in\{0,1\}$ for
+its colour. If any $n$-set $V$ of $S$ has $b(V)=a$, then
+$V\cup\{0\}$ works. Otherwise $b$ is constant on $[S]^n$.
+The operations on finite sets and colour tables are primitive
+recursive. Bounded induction on the coded lists proves the case
+distinction uniformly, so a single proof of \eqref{eq:link} can be
+specialized at each $n$. By H\'ajek and Pudl\'ak \cite[II.1.9 and II.2(c)]{HP},
+as recorded in \cite[p.~2, formula (2)]{FreundPH}, there is a primitive
+recursive construction of $\IS{d-1}$-proofs of
+$\forall m\,\exists N\,\PH(c,m,d,N)$ for $d\ge2$ and fixed $c$.
+Neither argument extends to $m\ge n+2$. That case is treated in Section~\ref{sec:binary}.
+
+\subsection*{Strategy and plan} At a large starting point we can afford an arbitrary finite palette
+in arity $n-1$ followed by a binary test in arity $n$. The cost of this
+test is an ordinary finite Ramsey number. An earlier interval pays for
+that cost by forcing the next interval to start sufficiently far out.
+A separate rule on mixed tuples uses one additional colour, independently
+of the number of stages up to $n-2$. Appendix~\ref{sec:iteration}
+removes that restriction and raises the bound in \eqref{eq:code}
+to the same expression with $F_{\omega_r+\omega}^{n-5}
+(F_{\omega_r+1}(m))$ as the argument of $J$.
+
+Sections~\ref{sec:descent} and~\ref{sec:palette} give the colouring on a late interval and the two palette operations.
+Section~\ref{sec:growth} deduces the bound \eqref{eq:size} on witnesses. Section~\ref{sec:binary} treats two colours, and Section~\ref{sec:proofs}
+passes from witnesses to proofs. Section~\ref{sec:stream} gives an application to a sequence of questions. Section~\ref{sec:scope} says
+which statements are checked in Lean, and Section~\ref{sec:end} states what remains open.
+
+\section{A colouring on a late interval}\label{sec:descent}
+
+Put $F_0(y)=y+1$ and
+$F_{\alpha+1}(y)=F_\alpha^{y+1}(y)$. At limits use
+$F_\lambda(y)=F_{\{\lambda\}(y)}(y)$. In Cantor normal form the
+fundamental sequences below $\eps_0$ are
+\begin{align*}
+ \{\rho+\omega^{\nu+1}(a+1)\}(y)
+       &=\rho+\omega^{\nu+1}a+\omega^\nu(y+1),\\
+ \{\rho+\omega^\nu(a+1)\}(y)
+       &=\rho+\omega^\nu a+\omega^{\{\nu\}(y)}
+                         &&(\nu\text{ a nonzero limit}).
+\end{align*}
+The exponents in $\rho$ are larger than the last exponent.
+We use $\{\eps_0\}(y)=\omega_{y+1}$. In particular
+\begin{equation}\label{eq:first}
+           H_r(y)=F_{T_{r-1}(y+1)}(y)\qquad(r\ge1).
+\end{equation}
+
+The use of large intervals and ordinal descents goes back to work
+including Ketonen and Solovay \cite{KS} and Loebl and Ne\v{s}et\v{r}il
+\cite{LN}. The comparison of successive exponents is also used in
+the exposition of Salo and T\"orm\"a \cite[Sections 5--6]{ST}.
+For weak homogeneity on successive tuples see, for example,
+Omata and Pelupessy \cite{OP}. We give the parameters and proof
+because the arity, loss in cardinality and fundamental sequences
+are all relevant here.
+
+For a nonzero ordinal $\alpha=\sum_{i=1}^s\omega^{\eta_i}a_i$ below
+$\eps_0$, with strictly decreasing exponents and positive finite
+coefficients, define
+\[
+       C(0)=0,\qquad C(\alpha)=\max\{s,a_i,C(\eta_i):1\le i\le s\}.
+\]
+Thus $C(T_h(k))=k$ for positive integers $h,k$.
+For $\alpha>\alpha'$ let $\Delta(\alpha,\alpha')$ be the greatest
+exponent at which their coefficients differ, counting absence as
+coefficient zero. Its coefficient in $\alpha$ is strictly larger,
+so $\Delta(\alpha,\alpha')$ occurs in $\alpha$ and has norm at most
+$C(\alpha)$.
+
+\begin{lemma}\label{lem:windows}
+For positive $h,k$, strictly decreasing $(h+1)$-tuples of ordinals
+below $T_h(k)$ can be coloured with $q=k+3(h-1)$ colours so that
+every nonempty descending sequence $a_0>\cdots>a_{\ell-1}$ whose
+consecutive $(h+1)$-tuples have the same colour satisfies
+\[
+                               \ell\le C(a_0)+2h.
+\]
+\end{lemma}
+
+\begin{proof}
+For $h=1$ the colour of a pair is its greatest differing exponent,
+an integer below $k$. A constant exponent along the sequence gives
+a strictly decreasing sequence of coefficients, hence
+$\ell\le C(a_0)+1$.
+
+For $h>1$ take the $h$ adjacent differences
+$\delta_i=\Delta(a_i,a_{i+1})$ in the tuple. They lie below
+$T_{h-1}(k)$. Use three fresh colours according to the following rules.
+\begin{enumerate}
+\item $\delta_0<\delta_1$.
+\item $\delta_0=\delta_1$.
+\item $\delta_0>\delta_1$ but the list of differences fails to be
+strictly decreasing.
+\end{enumerate}
+On a strictly decreasing list of differences, use the colouring for
+height $h-1$ on that list.
+
+It suffices to treat $\ell\ge h+1$. In the first case,
+$\delta_0<\cdots<\delta_{\ell-h}$. Each of these exponents occurs
+in $a_0$, since the earlier steps leave all higher coefficients
+unchanged. Thus $\ell-h+1\le C(a_0)$. In the second case the same
+coefficient drops at each of $\ell-h+1$ steps. In the third case
+$\ell\ge2h-1$ would force
+$\delta_0>\cdots>\delta_{h-1}$ by the first $h-1$ windows, contrary
+to the colour of the first window. Finally, if all windows use the
+old palette, all adjacent comparisons of the difference sequence
+are strict decreases and its $h$-windows have the same old colour.
+Induction gives $\ell-1\le C(\delta_0)+2(h-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:interval}
+Fix positive $h,k,x$ and put $\beta=T_{h-1}(k)$ and $b=\max(k,x)$.
+If $P\ge b+2h+2$, there is a colouring of the $(h+1)$-sets of
+$[P,F_\beta(x))$ in $k+3(h-1)$ colours such that each nonempty
+homogeneous set $S$, with $p=\min S$, satisfies
+\begin{equation}\label{eq:gap}
+                       |S|\le p-P+b+1+2h<p .
+\end{equation}
+It suffices for homogeneity to hold on consecutive windows of $S$.
+\end{lemma}
+
+\begin{proof}
+Start a Hardy descent at $(\gamma_0,y_0)=(\omega^\beta,x)$.
+Replace $(\rho+1,y)$ by $(\rho,y+1)$, and
+$(\lambda,y)$ by $(\{\lambda\}(y),y)$ at a limit, stopping at zero.
+This descent terminates by well-foundedness. The terminal counter
+starting from $(\omega^\xi,y)$ is $F_\xi(y)$.
+Indeed, writing $D_\alpha(y)$ for the terminal counter, one has
+$D_{\omega^\xi m}=D_{\omega^\xi}^m$ since the earlier copies are
+unchanged during the descent of the last copy. Induction on $\xi$
+now gives the assertion. The zero exponent adds one, a successor
+exponent produces $y+1$ copies at its first step, and a limit
+exponent selects its fundamental sequence.
+
+Write $J$ for the number of steps. Only successor steps change the
+counter, hence $J\ge F_\beta(x)-x$. A successor step never increases
+$C$. At a limit,
+\[
+                 C(\{\lambda\}(y))\le\max(C(\lambda)+1,y+1).
+\]
+At the last monomial one adds at most one summand and possibly a
+coefficient $y+1$. For a limit exponent apply the same bound inside
+that exponent. Taking maxima over the levels is important here.
+Since $y_j\le x+j$, we have $C(\gamma_j)\le b+j$.
+
+Assign to $p\in[P,F_\beta(x))$ the ordinal
+$\alpha_p=\gamma_{p-P+1}$. Its index lies in $[1,J]$, and omitting
+$\gamma_0$ makes $\alpha_p<T_h(k)$. These ordinals are strictly
+decreasing in $p$ and $C(\alpha_p)\le b+p-P+1$. Apply
+Lemma~\ref{lem:windows} to the resulting ordered lists.
+\end{proof}
+
+\section{Two palette operations}\label{sec:palette}
+
+\begin{lemma}\label{lem:boolean}
+Let $1\le d<s$, $q\ge1$, and let $f$ colour the $d$-sets of a finite interval
+in $q$ colours. Give each $s$-set the bit $1$ if it is homogeneous
+for $f$, and $0$ otherwise. Every set $S$ of size at least
+$R(d,s,q)$ homogeneous for this bit is homogeneous for $f$, where
+$R$ is a primitive recursive bound for the ordinary Ramsey number.
+\end{lemma}
+
+\begin{proof}
+One $s$-set in $S$ has bit $1$ by Ramsey, hence all do. Two $d$-sets
+differing by a single exchange are contained in a common $s$-set,
+so have the same colour. Any two $d$-sets in $S$ are connected by
+such exchanges.
+
+For precision one may take
+\[
+ R(1,s,q)=q(s-1)+1,\qquad
+ R(d,s,q)=(t+1)q^{t^d},\quad t=R(d-1,s,q)\quad(d\ge2).
+\]
+Select $t$ vertices in increasing order from a reservoir. After
+selecting a vertex, refine the reservoir by the colour of each
+extension of a newly formed $(d-1)$-set by one future vertex.
+For each refinement keep a largest class. There are at most
+$\binom{t}{d-1}\le t^d$ refinements and $t$ removals, leaving at
+least one future vertex. The colour of a $d$-set of the selected
+vertices now depends just on its first $d-1$ vertices. Apply the
+bound for arity $d-1$.
+\end{proof}
+
+The freedom to apply this test only after some initial interval
+is essential. We next give a way to combine the resulting bits.
+
+\begin{lemma}\label{lem:glue}
+Let $n\ge6$ and partition a finite interval into at most $n-2$
+consecutive blocks. Any binary colourings of the $n$-sets within
+the separate blocks extend to a three-colouring of all the $n$-sets
+such that every homogeneous set of size at least $n+1$ lies in one block.
+\end{lemma}
+
+\begin{proof}
+For a mixed $n$-set record the positive block multiplicities in order,
+omitting zeros. If a block occurs $n-1$ times use colour $2$.
+Otherwise write the list uniquely as
+\[
+        \underbrace{1,\ldots,1}_{\ell},\ a,\ b_1,\ldots,b_j,
+              \qquad a\ge2,\qquad s=\sum_{i=1}^j b_i .
+\]
+There is a repeated block since there are at most $n-2$ blocks.
+Use the colour
+\begin{equation}\label{eq:glue}
+   \begin{cases}
+     a\bmod 2 &\text{if }\ell=0,\\
+     1+((\ell+\mathbf 1_{s=1})\bmod 2)&\text{if }\ell>0 .
+   \end{cases}
+\end{equation}
+The correction for $s=1$ gives the list $(1,n-2,1)$ colour $1$.
+
+It is enough to find two different colours by deleting one point
+from a mixed $(n+1)$-set. If a block has size $n$, deletions give a
+pure set and a set of colour $2$. If the largest size is $n-1$,
+deleting outside that block gives $2$, while deleting inside it gives
+a list with maximum $n-2$ and colour at most $1$. Indeed the only such
+lists starting in a singleton are $(1,1,n-2)$ and $(1,n-2,1)$.
+
+Suppose now that all sizes are at most $n-2$. Every deletion gives
+a mixed set governed by \eqref{eq:glue}. Use $\ell,a,s$ for the
+multiplicities \emph{before} deletion.
+\begin{itemize}
+\item If $\ell=0$, delete in the first block or later. For $a\ge3$
+the two parities differ. For $a=2$ the first deletion gives a leading
+singleton and a positive colour, whereas the other gives $0$.
+\item If $\ell>0$ and $s=1$, then $a\ge3$. Deleting the last point or
+one of the $a$ points preserves $\ell$ and changes the indicator.
+\item If $\ell>0$ and $s\ne1$, make a deletion preserving $\ell$
+and keeping the indicator zero. For $s\ge3$ delete in the tail.
+For $s=0$ or $2$ delete in the block of size $a$, which has $a\ge3$.
+Compare this with deleting the first singleton. The parities differ
+if $\ell\ge2$. If $\ell=1$, the first choice gives $2$ and removing
+the singleton gives at most $1$.
+\end{itemize}
+The uses of $a\ge3$ are valid since $a=2$ and $s\le2$ in a list
+of sum $n+1$ would require at least $n-1$ blocks. Any larger mixed
+set contains a mixed $(n+1)$-set.
+\end{proof}
+
+\section{Growth of the minimum witness}\label{sec:growth}
+
+We first record which comparisons in the fast-growing hierarchy
+will be needed. We use descents to a successor's predecessor or to
+a member of a limit's fundamental sequence. If all indices are at
+most $y$, descending from $\alpha$ to $\beta$ gives
+$F_\alpha(y)\ge F_\beta(y)$. The functions are increasing in the
+argument and exceed it. These are the standard comparison properties
+for this system of fundamental sequences
+\cite[Definition 2.1, Lemma 2.3, Proposition 3.7 and Lemma 3.8]{FreundR}.
+
+For $j\ge0$, $b\ge1$ there is a descent
+\begin{equation}\label{eq:step}
+                       T_j(b+1)\ \longrightarrow\ T_j(b)+1
+\end{equation}
+with indices at most one. For $j=0$ this is equality. Lift the
+preceding descent into the exponent, giving $\omega^{T_j(b)+1}$.
+Index one gives $\omega^{T_j(b)}\cdot2$. Keep the first copy fixed
+and descend in the second to $1$, stopping before its final successor
+step. Here lifting a successor step in the exponent uses the
+fundamental sequence at zero. This also shows how to descend from
+a positive-height tower to $\omega$ by reducing its exponent to $1$.
+In particular, for $r\ge2,\ y\ge1$, \eqref{eq:first} and
+\eqref{eq:step} give
+\begin{equation}\label{eq:extra}
+ F_{T_{r-1}(y+2)}(y)\ \ge\
+ F_{T_{r-1}(y+1)}^{\,y+1}(y)\ \ge\ F_\omega(H_r(y)).
+\end{equation}
+The first iterate is $H_r(y)$, and there is at least one further
+iterate. This argument only compares ordinals connected by specified
+descents.
+
+\begin{proof}[Proof of \eqref{eq:size}]
+Fix $m\ge n+1$, $r=n-2$, and define
+\[
+        y_0=m,\qquad y_{i+1}=H_r(y_i),\qquad
+        B_n(y)=10y+R\bigl(n-1,n,y+2+3(r-1)\bigr).
+\]
+Write $P_i=B_n(y_i)$. We record an explicit growth estimate to avoid an unspecified
+threshold in the combinatorial result. If $y\ge n\ge10$, then
+\begin{equation}\label{eq:finite}
+          B_n(y)\le F_3(10y)\le F_4(\lfloor y/2\rfloor)
+                    \le F_\omega(\lfloor y/2\rfloor).
+\end{equation}
+Indeed, $F_1(t)=2t+1$ and $F_2(t)\ge(t+1)2^t$. Each recursion
+step for $R$ starting with a bound $t\ge1$ on the previous answer,
+the arity and the palette, costs at most four iterates of $F_2$.
+To see this, write $u=F_2(t)$, $v=F_2(u)$ and $w=F_2(v)$.
+Then
+\[
+ t(t+1)\le 2^{2t+1}\le 2^u\le v,\qquad
+ t\,t^t\le 2^{t(t+1)}\le w,\qquad
+ (t+1)t^{\,t^t}\le(w+1)2^w\le F_2(w).
+\]
+The case of arity one satisfies the same bound from $t=10y$, which
+also covers $n$ and the palette. Thus $4(n-1)+1$ iterates starting
+at $10y$ cover $B_n(y)$, including its initial summand. This proves
+the first inequality. For $x=\lfloor y/2\rfloor\ge5$,
+$F_3(x)\ge F_2^5(x)\ge32x>10y$, proving the second by iteration.
+The last follows from $F_\omega(x)=F_{x+1}(x)$.
+
+The construction uses $2+(r-2)=n-2$ intervals, each with a binary
+colouring.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Interval & Test on an $n$-set & Source of the bound\\
+\midrule
+$[0,2m-2)$ & parity of the sum & two parity classes\\
+$[2m-2,P_0)$ & bit on the first four points & $F_\omega(\lfloor m/2\rfloor)$\\
+$[P_i,P_{i+1})$, $0\le i<r-2$ & bit on all $n$ points &
+$F_{T_{r-1}(y_i+2)}(y_i)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first interval each parity class has size $m-1$. A set of
+size $m$ contains two points of opposite parity and at least $n-1$
+other points. Exchanging the two gives different colours.
+
+For the second interval take $h=2,k=1,x=\lfloor m/2\rfloor$ in
+Lemma~\ref{lem:interval}. The available endpoint is $F_\omega(x)\ge P_0$
+by \eqref{eq:finite}. The resulting colouring of triples takes
+values determined by the comparisons $<,=,>$ of adjacent
+differences. The third fresh colour in Lemma~\ref{lem:windows}
+cannot occur at height two, and the recursive pair colour is unique.
+Test whether the first four points of each $n$-set are homogeneous
+for those triples. If a large homogeneous set of minimum $p\ge2m-2$
+existed, remove its last $n-4$ points. Every quadruple of the
+remaining set extends using these last points. The remaining set
+is therefore homogeneous for the bit on quadruples. Its size is at
+least $p-n+4\ge n+4\ge14$. By Lemma~\ref{lem:fourteen} below there
+is a quadruple with bit $1$. As in Lemma~\ref{lem:boolean}, the
+remaining set is homogeneous on triples. Its minimum is still $p$, so \eqref{eq:gap} gives
+\[
+             p-n+4\ \le\ p-(2m-2)+\lfloor m/2\rfloor+5,
+\]
+which fails for $m\ge n+1$ and $n\ge10$.
+
+On $[P_i,P_{i+1})$ use Lemma~\ref{lem:interval} with
+$(h,k,x)=(r,y_i+2,y_i)$. The starting point $P_i$ pays for both
+the norm allowance and the Ramsey bound of Lemma~\ref{lem:boolean}
+at arities $n-1,n$. The endpoint is sufficient since
+\[
+             F_{T_{r-1}(y_i+2)}(y_i)
+                    \ \ge\ F_\omega(y_{i+1})\ \ge\ B_n(y_{i+1})
+\]
+by \eqref{eq:extra} and \eqref{eq:finite}.
+Thus no large homogeneous set occurs in this interval for the
+resulting binary test.
+
+Apply Lemma~\ref{lem:glue}. Every homogeneous set of size at least
+$m$ would be in a single block. It follows that
+$P_3(n,m)>P_{r-2}>y_{r-2}$, as required.
+\end{proof}
+
+For the asymptotic result any ordinary bound $R(3,4,4)$ would
+suffice in the first use of Lemma~\ref{lem:boolean}. The following
+special estimate explains the explicit cutoff $n=10$.
+
+\begin{lemma}\label{lem:fourteen}
+In every strictly decreasing sequence of fourteen ordinals there
+are four entries on which all triples give the same comparison
+between their two adjacent differences.
+\end{lemma}
+\begin{proof}
+For $a>b>c$ one has
+$\Delta(a,c)=\max\{\Delta(a,b),\Delta(b,c)\}$, including the case
+of equal differences. This follows by comparing coefficients at the
+greatest changed exponent. It suffices to find three consecutive
+nonempty segments of the list of thirteen adjacent differences whose
+maxima strictly increase, strictly decrease or are all equal. The
+segments need only cover a contiguous sublist.
+
+Let $T(i,j)$ bound the length of a list avoiding $i$ consecutive
+segments with strictly increasing maxima, $j$ with strictly decreasing
+maxima and three with equal maxima. Take $T(1,j)=T(i,1)=0$.
+A global maximum occurs at most twice. Split at its occurrences
+into left, middle and right sublists, omitting the middle if it occurs
+only once. On the left one could extend any increasing chain by the
+maximum, on the right any decreasing chain, and in the middle either.
+This gives the valid recursion
+\[
+   T(i,j)=2+T(i-1,j)+T(i-1,j-1)+T(i,j-1).
+\]
+Thus $T(2,2)=2$, $T(2,3)=T(3,2)=4$, and $T(3,3)=12$.
+The endpoints of the three segments yield the required four entries.
+\end{proof}
+
+\section{Two colours}\label{sec:binary}
+
+We prove Theorem~\ref{th:binary}(2). Since $\PH(2,m,n,N)$ becomes weaker when $m$ decreases, we may assume $m=n+k$ with $k\ge0$. Put $q=2k+1$.
+For a finite set $S$ of integers, a \emph{trace} on $S$ below an ordinal $\alpha$ with control $g$ is a map $w$ from $S$ to the ordinals below $\alpha$ that is strictly
+decreasing along $S$ and satisfies $C(w(x))\le g(x)$.
+
+\begin{proposition}\label{prop:trace}
+There is a function $g_{k,n}$, primitive recursive uniformly in $k,n$ and nondecreasing, such that for all $n\ge3$, $k\ge0$ and $N$ with $\neg\PH(2,n+k,n,N)$ there is a trace on $[n+k,N)$ below $T_{n-2}(q)$ with control $g_{k,n}$.
+\end{proposition}
+
+A general palette gives a tower with one more exponential at this place. The gain comes from the point zero, which makes every homogeneous set that contains it large.
+
+\subsection*{Keeping zero}
+Let $f$ be a binary colouring of the $d$-sets of $\{0\}\cup S$, where $S\subseteq[m,N)$. Say that $f$ \emph{$s$-avoids} on $S$ if there is no large $Y\subseteq\{0\}\cup S$ homogeneous for $f$ with $|Y|\ge d+k$ and with at least $s$ elements of $S$ above $\max Y$.
+A counterexample to $\PH(2,n+k,n,N)$ is a colouring of the $n$-sets that $0$-avoids on $[m,N)$.
+
+A finite set $Z$ is \emph{stable} for a colouring $f$ of the $(d+1)$-sets if $f(V)$ depends only on the $d$ smallest points of $V$, for $V\subseteq Z$. Suppose that $f$ $s$-avoids on $T$ and that $\{0\}\cup T$ is stable. Colour a $d$-set $V$ not containing $\max T$ by
+$g(V)=f(V\cup\{\max T\})$, and arbitrarily otherwise. Then $g$ $(s+1)$-avoids on $T$. Indeed, let $Y$ violate this and let $z\in T$ be the least point above $\max Y$. By stability every $(d+1)$-subset of $Y\cup\{z\}$ has as $f$-colour the $g$-colour of its $d$ smallest points, which lie in $Y$. So $Y\cup\{z\}$ is homogeneous
+for $f$, it is large, it has at least $d+1+k$ points, and $s$ points of $T$ lie above it.
+
+\subsection*{Pairs}
+Let $f$ be a colouring of pairs that $(n-2)$-avoids on $S\subseteq[m,N)$, and let $R(x)$ be a nondecreasing primitive recursive bound for the Ramsey number for pairs in two colours and target $x$, with $R(x)\ge x$. We claim that $S$ is a union of $q$ sets $A$, each empty or with $|A|\le R(\min A)$.
+
+Put the last $n-2$ points of $S$ in one set, or all of $S$ if there are fewer. This is allowed since all points are at least $m>n-2$. The set $T$ of the remaining points contains no large homogeneous set with at least $k+2$ points, even with zero added. Let $T_i$ be the set of $x\in T$ with $f(\{0,x\})=i$. A clique of colour $i$ in $T_i$ has at most
+$k$ points, because adding zero makes it large. It remains to split a set $T'\subseteq T$ without a clique of colour $i$ on $j+1$ points into $j$ sets of the required kind, for $j\le k$. For $j=0$ the set is empty. For $j>0$ and $T'\neq\varnothing$ let $p=\min T'$. The points joined to $p$ in colour $i$ contain no clique of colour $i$ on $j$ points, so induction applies to them. Let $A$ be the set of the other points, including $p$.
+If $|A|>R(p)$ there is a clique $K\subseteq A$ with $p$ points. Its colour is not $i$, since $p\ge m>j$. So $K\cup\{p\}$ is a clique of the other colour. It has at least $p\ge m\ge k+2$ points and minimum $p$, so it is large, a contradiction. This proves the claim, with $2k+1=q$ sets.
+
+For $x\in S$ let $a(x)$ be the number of these sets whose minimum is greater than $x$, and $b(x)$ the number of points greater than $x$ in the other sets. Then $a(x)<q$, $b(x)\le qR(x)$, and the pairs $(a(x),b(x))$ decrease strictly in the lexicographic order.
+
+\subsection*{The tree}
+Let $f$ be a colouring of the $(d+1)$-sets of $\{0\}\cup S$, with $d\ge2$. We build a tree whose nodes $\nu$ carry a prefix $A_\nu$ and a nonempty set $B_\nu\subseteq S$ above $A_\nu$. The root has $A=\{0\}$ and $B=S$. For a node put $x_\nu=\min B_\nu$ and divide $B_\nu\setminus\{x_\nu\}$ according to the function $V\mapsto f(V\cup\{x_\nu,y\})$ of the
+$(d-1)$-subsets $V$ of $A_\nu$. The nonempty classes are the sets $B$ of the children, whose prefix is $A_\nu\cup\{x_\nu\}$. Every point of $S$ is $x_\nu$ for exactly one node. All sets $A_\nu\cup\{x_\nu\}$ are stable for $f$. A node with $|A_\nu|=u$ has at most
+$2^{\binom{u}{d-1}}$ children, and $u\le x_\nu$.
+
+At a point $y\in S$ call $\nu$ \emph{visited} if $x_\nu\le y$, and \emph{pending} if it is not visited but its parent is. When we pass from $y$ to the next point $y'$ of $S$, exactly one pending node becomes visited, namely the one with $x_\nu=y'$, and its children become pending. At most $(y+1)2^{(y+1)^{d-1}}$ nodes are pending at $y$.
+
+\emph{From arity $d\ge3$ to $d+1$.} Let $f$ $s$-avoid on $S$ and suppose that all colourings of $d$-sets that $(s+1)$-avoid on a subset of $[m,N)$ admit a trace below $\alpha$ with a nondecreasing control $g$. So for each $Y\subseteq S$ such that $\{0\}\cup Y$ is stable, $Y$ has a trace below $\alpha$ with control $g$. Define bounds $a_\nu$ from the root down so that the following holds. For each $Y\subseteq B_\nu$ with $A_\nu\cup Y$ stable, $Y$ has a trace
+below $a_{\nu}^-$, where $a_\nu^-$ is $a_\mu$ for the parent $\mu$ of $\nu$, and $\alpha$ for the root. Given this at $\nu$, let $a_\nu$ be the greatest ordinal below $a_\nu^-$ of norm at most $g(x_\nu)$. It exists, since the ordinals below $\alpha$ of bounded norm form a finite set, and the trace on $\{x_\nu\}$ provides one. For a set $Y$ admissible at a child of $\nu$, the set $\{x_\nu\}\cup Y$ is admissible at $\nu$. The first value of its trace is at most $a_\nu$,
+so the later values are below $a_\nu$. This is the condition at the child. Now let $w(y)$ be the natural sum of $\omega^{a_{\nu}^-}$ over the nodes $\nu$ pending at $y$. When $\nu$ is visited, one term $\omega^{a_\nu^-}$ is replaced by finitely many terms $\omega^{a_\nu}$ with $a_\nu<a_\nu^-$. So $w$ decreases strictly, and it starts below $\omega^\alpha$. We have
+$C(w(y))\le\max\{(y+1)2^{(y+1)^{d-1}},g(y)\}$. Hence $w$ is a trace on $S$ below $\omega^\alpha$.
+
+\emph{From pairs to triples.} Use the same tree with $d=2$ and with the pairs $(a,b)$ above in place of ordinals, starting from the bound $(q,0)$. Here $a_\nu^-$ is a pair, and we choose the greatest pair below it with second component at most $qR(x_\nu)$. Let a pending node with $a_\nu^-=(a,b)$ and $|A_\nu|=u$ contribute
+\[
+          \omega^a D(u,b),\qquad D(u,b)=(2^{u+b}+1)^b .
+\]
+When $\nu$ is visited, at most $2^u$ children appear, with prefixes of size $u+1$ and a pair $(a',b')<(a,b)$. If $a'<a$ the sum decreases. If $a'=a$ and $b'<b$ it decreases as well, because
+\[
+   2^uD(u+1,b')\le 2^u(2^{u+b}+1)^{b-1}<D(u,b).
+\]
+Initially the sum is below $\omega^q$. Its coefficients are bounded by a primitive recursive function of $y$ and $q$. So $S$ has a trace below $\omega^q=T_1(q)$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:trace}]
+By induction on $d=3,\ldots,n$, every binary colouring of $d$-sets that $(n-d)$-avoids on some $S\subseteq[m,N)$ gives a trace on $S$ below $T_{d-2}(q)$, with a control given by the displayed recursion. The case $d=3$ is the step from pairs to triples, and the later cases are the general step. Take $d=n$ and $S=[m,N)$.
+\end{proof}
+
+\subsection*{The explicit bound}
+The estimate \eqref{eq:two} follows from Proposition~\ref{prop:trace} by counting the length of a controlled descent. With the control of the Lean development, the descent on $[m,N)$ ends before $F_{T_{n-3}(q+1)}(t)$ for $t=\max\{4n+5,2k+5\}$. We refer to the formal proof \texttt{GPalette.ramsey\_binary} for this computation. The construction of proofs below does not use the explicit form.
+
+\subsection*{Proofs in $\IS{n-2}$}
+Put $r=n-2$, $\alpha=T_{r-1}(q)$ and $g=g_{k,n}$, so that Proposition~\ref{prop:trace} gives traces below $\omega^\alpha$. The proof of the proposition is a finite combinatorial argument on coded sets. For given $N$ all colourings, trees, traces and ordinals of the relevant bounded norm lie in finite tables whose size is primitive recursive in $N,k,n$. The induction on $d$ is over a primitive recursive statement on these tables. So $\IS1$ proves Proposition~\ref{prop:trace} by one proof with $n,k,N$ as variables. No well-ordering is used here,
+only comparisons of codes.
+
+It remains to prove in $\IS r$ that there is no trace on $[m,N)$ below $\omega^\alpha$ with control $g$ if $N$ is large. For codes $\beta\le\alpha$ let $\mathcal G(\beta)$ be the statement
+\[
+ \forall x\,\exists y>x\ \text{(there is no trace on $[x,y)$ below $\omega^\beta$ with control $g$)}.
+\]
+The matrix is primitive recursive, since only finitely many ordinals are allowed at each point. So $\mathcal G$ is a $\Pi_2$ formula.
+
+\begin{lemma}\label{lem:progress}
+$\IS1$ proves that $\mathcal G$ is progressive: if $\mathcal G(\delta)$ holds for all $\delta<\beta$, then $\mathcal G(\beta)$ holds.
+\end{lemma}
+\begin{proof}
+Fix $x$. There are finitely many possible values $w(x)<\omega^\beta$ of norm at most $g(x)$. By $\Sigma_1$ collection it suffices to bound the traces with a given first value. If $w(x)=0$ take $y=x+2$. Otherwise let $\delta<\beta$ be the leading exponent of $w(x)$. All later values are below $\omega^{\delta+1}$. Their coefficients $e$ at $\omega^\delta$ do not increase, and the first one is at most $g(x)$. While $e$ is constant, the parts
+below $\omega^\delta$ form a trace with control $g$. Use $\mathcal G(\delta)$ to choose $x_0=x<x_1<\cdots<x_{g(x)+1}$ such that no trace below $\omega^\delta$ with control $g$ exists on $[x_j,x_{j+1})$. This finite list exists by $\Sigma_1$ induction. If the given trace were defined on $[x,x_{g(x)+1})$, the coefficient $e$ would drop inside each of the $g(x)+1$ intervals. This is impossible.
+\end{proof}
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{th:binary}(2)]
+If $r=1$ then $\alpha=q$ is a number, and $q+1$ applications of Lemma~\ref{lem:progress} prove $\mathcal G(q)$ in $\IS1$. Let $r\ge2$. We use Gentzen's method to prove transfinite induction for the $\Pi_2$ formula $\mathcal G$ up to $T_{r-1}(q+1)>\alpha$. For a progressive formula $A$ of class $\Pi_e$, write $B(b)$ for $\forall a<b\,A(a)$ and let $D(\xi)$ be
+$\forall b\,(B(b)\to B(b+\omega^\xi))$. This is a $\Pi_{e+1}$ formula up to equivalence. It is progressive. At zero this is the progressivity of $A$. At a successor $\xi+1$ one proves $B(b+\omega^{\xi}i)$ by $\Pi_e$ induction on $i$. At a limit every element below $b+\omega^\xi$ is below $b+\omega^{\xi'}$ for some $\xi'<\xi$. So induction for $D$ up to $\eta$ yields induction for $A$ up to $\omega^\eta$.
+After $r-2$ such steps it remains to prove induction up to $T_1(q+1)=\omega^{q+1}$ for a $\Pi_r$ formula. This follows from $q+1$ nested ordinary inductions on $\Pi_r$ formulas, which are available in $\IS r$. In the steps before the last, $e<r$, so the inductions used are available too.
+
+Hence $\IS r$ proves $\mathcal G(\alpha)$. Apply it at $x=m$ to obtain some $y>m$. By Proposition~\ref{prop:trace}, $\PH(2,m,n,y)$ holds. The proofs of the proposition and of Lemma~\ref{lem:progress} are fixed texts with parameters. The remaining steps apply a fixed finite list of transformations of formulas and proofs, $r-2$ and $q+1$ times. The complete proof is therefore a primitive recursive function of $n$ and $k$.
+\end{proof}
+
+\begin{remark}
+The order of the quantifiers matters. For fixed $n\ge4$ the sentence $\forall m\,\exists N\,\PH(2,m,n,N)$ is provable in $\IS{n-1}$ but not in $\IS{n-2}$. In fact, with $r=n-2$, $P_2(n,m)>F_{T_{r-1}(j)}(x)$ whenever $j\ge1$ and $2x+j+4r+6\le m$. This is the Lean declaration \texttt{ramsey\_binary\_linear\_lower}. With $m=3x$ and $j$ growing with $x$, these values dominate every function
+provably total in $\IS{r}$. So each instance has a proof that is easy to construct, but the proofs cannot come from a single general one.
+\end{remark}
+
+\section{From witnesses to proofs}\label{sec:proofs}
+
+We give a quantitative extraction argument. We use the finite
+calculus of Freund \cite[Definition 1.1]{FreundR} and include a
+separate proof of the ordinal bound in Appendix~\ref{sec:cut}.
+One feature of that proof is that the same norm $C$ which controls
+the colouring also controls the cut reductions.
+
+\begin{lemma}\label{lem:extract}
+Let $r\ge2$ and let $\exists v\,A(v)$ be a closed $\Sigma_1$
+sentence with bounded matrix. From a proof in $\IS r+\PI$ one
+gets a bound $v\le H_r(U)$ on some witness. Here $U$ is primitive
+recursive in $r$ and the written proof, uniformly in $r$.
+More precisely, if the normalized one-sided derivation has height
+$a$ and term depth $t$, and $M=\max(4,a,t)$, one can take
+\begin{equation}\label{eq:ceiling}
+             v\le F_{T_{r-1}(a+1)}(4M)\le H_r(4M).
+\end{equation}
+The same bound holds for every output bounded by that witness.
+\end{lemma}
+
+\begin{proof}
+Move the finitely many additional true $\Pi_1$ sentences used
+in the proof to the right as false existential alternatives,
+renaming eigenvariables as needed. Normalize the resulting sequent
+proof as in \cite[Section 1]{FreundR}. The relevant features of
+this translation are worth specifying. The language has terms
+built from $0$, variables and successor. Addition and multiplication
+are relations. Bounded matrices receive relation names. Blocks of
+quantifiers are coded by single quantifiers and lower ranks can be
+padded. To replace a term by its graph at the end of a prefix, use
+the existential or universal version according to the polarity of
+the last block. Totality and uniqueness of the term value make both
+versions equivalent. This preserves the induction ranks. Free cuts are eliminated so that every cut is on an atomic
+formula or on an alternating formula of rank at most $r$.
+The resulting proof uses no unboxed binary connective. Indeed, read
+upwards from the existential end formulas. Cuts and induction
+introduce only alternating formulas and all other upper formulas
+are instances, subformulas or copies. This also accounts for
+weakenings, since a premise is allowed to be a subsequent of the
+one displayed in the rule.
+
+These finite transformations admit primitive recursive bounds
+uniformly in $r$. The logical translations use recursion on syntax.
+For partial cut elimination use the corrected theorem of Beckmann
+and Buss \cite[Theorem 10]{BB}. Take the class of atoms and alternating
+formulas of either polarity of rank at most $r$. It is closed under
+subformulas and term substitutions. The principal formulas of
+the nonlogical inferences lie in the class, including the instances
+in the induction rule. This gives the required restriction and a
+tower bound on height with depth bounded by the initial cut
+complexity. For the uniform bound on the translation, including the
+sizes of the instantiating terms, use the formalization in $\IS1$ cited in
+\cite[pp.~9--10]{FreundR} and the characterization of the provably
+total functions of $\IS1$ by primitive recursion. We measure $t$
+on the terms instantiating the existential and induction rules.
+Renaming eigenvariables and enumerating the parameters with the
+newest variable first gives the finite rules of Appendix~\ref{sec:cut}.
+Axioms contain a true atom at every valuation. The bound there
+applies to the whole end sequent.
+Since the other alternatives are false it supplies a witness for
+$A$. The second inequality follows by \eqref{eq:first} and descent
+from $4M+1$ to $a+1$ lifted through $r-1$ exponents.
+\end{proof}
+
+A second way to obtain the qualitative form $v\le H_r(U)$ is to
+use the proof of \cite[Theorem 3.12]{FreundR}. With the indexing of
+that paper the infinitary term
+$\mathcal E^{r-2}\mathcal E_0[d]_t$ has cut rank at most one and
+ordinal $T_{r-1}(2a+1)$. The extra end formulas $j\notin N$ have
+$j\le t$. At $K=F_{T_{r-1}(2a+1)}(3^{\max(1,t)+1})$, failure of
+bounded truth would yield a bad pair, excluded by
+\cite[Definitions 3.2 and 3.4, Corollary 3.11]{FreundR}.
+Increasing the input to $2a+3^{t+3}+3$ gives a suitable $U$.
+
+In translating an existential sentence, retain the original value
+as a projection of the new witness. For example, when a term is replaced
+by its graph, pair its value and the computation record with the
+original witness using a pairing function majorizing both components.
+Do this before normalizing the proof. Equivalence of the closed
+sentences alone would not ensure the required inequality.
+
+All tests of $\PH$ on supplied finite tables are primitive recursive.
+The usual $\Delta_1$ presentation in $\IS1$ lets us put the table
+calculation together with $N$ in an existential witness whose code
+bounds $N$. The translation is uniform in the numerical parameters. Alternative
+table predicates may be used if the equivalence at the same $N$ is
+uniformly provable in $\IS1$, or if the translation carries a
+provably bounded projection onto a valid $N$.
+The same convention applies to encoded computations below.
+
+\begin{corollary}\label{cor:parameter}
+Let $n\ge10$, $m\ge n+1$, $c\ge3$ and $r=n-2$.
+In the normalized derivation of the existential assertion above,
+the maximum of height and term depth exceeds
+$v=H_r^{\,r-4}(m)$.
+\end{corollary}
+\begin{proof}
+Suppose both parameters are at most $v$. Since $v\ge11$, we have
+$4M\le 4v\le F_2(v)\le H_r(v)$. Equation~\eqref{eq:ceiling}
+then gives $N\le H_r^2(v)<P_c(n,m)$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:dom}
+For each function $G$ provably total in $\PA$ there are $s_0,u_0$
+such that $H_s(u)>G(u)$ whenever $s\ge s_0$ and $u\ge u_0$.
+\end{lemma}
+\begin{proof}
+A proof of totality uses some fixed induction rank $t\ge2$.
+Specialize at $u$ and apply Lemma~\ref{lem:extract} to obtain
+$G(u)\le H_t(Q(u))$ for some primitive recursive $Q$. For $s>t$,
+descend first to $\omega_{t+1}$, then via $T_t(2)$ and
+\eqref{eq:step} to $\omega_t+1$. Thus for $u\ge2$,
+\[
+                 H_s(u)\ge H_t^{\,u+1}(u)>H_t(Q(u))
+\]
+eventually, since $H_t(u)\ge F_\omega(u)>Q(u)$ eventually.
+For the last standard domination, every primitive recursive function
+is bounded by a fixed level of the Ackermann function. In the
+convention $A_0(z)=z+1$ and $A_{i+1}(z)=A_i^{z+1}(1)$,
+induction gives $A_i(z)\le F_i(z)$ for $z\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of the proof bound in Theorem~\ref{th:main}]
+Put $v=H_r^{\,r-4}(m)$. If a proof of code at most $J(v)$ existed,
+the witness bound of Lemma~\ref{lem:extract} would give
+\[
+              N\le H_r(G(v))\le H_r^2(v)
+                    <P_3(n,m)\le P_c(n,m)
+\]
+for a fixed $G$ provably total in $\PA$ and all sufficiently large $n$.
+Indeed $n,m\le v$, so we may maximize the primitive recursive
+translation bound over these parameters and all codes up to $J(v)$.
+The second inequality uses Lemma~\ref{lem:dom}. The strict inequality
+is exactly \eqref{eq:size}. This contradicts the choice of a witness.
+For $m=n+1$ we have $v\ge H_r(r-1)=F_{\eps_0}(n-3)$ for $r\ge5$.
+Replace $J$ by its running maximum to conclude even when $J$ is
+not monotone.
+\end{proof}
+
+
+\subsection*{A second derivation through reflection}
+
+Lemma~\ref{lem:extract} depends on the normalization of arbitrary proofs. We now give a different route to the lower bound which avoids normalization and Appendix~\ref{sec:cut}. It uses a published
+characterization of reflection as a black box, together with Theorem~\ref{th:limit}. It loses one iterate of $U$, which does not matter for Freund's question.
+
+\begin{proposition}\label{prop:second}
+There are a constant $k$ and a primitive recursive function $Q$ with the following property. If $r\ge1$ and $p$ is a proof of a closed $\Sigma_1$ sentence $\varphi$ in $\IS r+\PI$, then $\varphi$ has a witness at most $F_{\omega_r+k}(Q(r,p))$.
+\end{proposition}
+\begin{proof}
+First let $p$ be a proof in $\IS r$. By \cite[Proposition 3.1]{FreundPH}, whose uniformity in $r$ is proved in \cite{FreundR},
+\begin{equation}\label{eq:refl}
+ \IS1\vdash\forall r\,\bigl(F_{\omega_r}\text{ is total}\ \leftrightarrow\ \text{every $\Sigma_1$ sentence provable in }\IS r\text{ is true}\bigr).
+\end{equation}
+Add a function symbol $h$ to the language and to the induction schema of $\IS1$. The graph of $F_\alpha$ has a $\Delta_0$ definition, uniformly in $\alpha<\eps_0$ \cite[Section~2]{FreundPH}. By \eqref{eq:refl} the extended theory proves the following. For all $r$, $p$ and $\varphi$, either $h(y)\ne F_{\omega_r}(y)$ for some $y$, or $p$ is not an $\IS r$-proof of $\varphi$, or $\varphi$ has a witness $z$.
+After moving the unbounded quantifiers to the front this is a $\Pi_2$ sentence in the language with $h$. By the relativized form of Parsons' theorem, $y$ and $z$ can be bounded by a functional which is primitive recursive in $h$. Now interpret $h$ as $F_{\omega_r}$ in the standard model. The first alternative is false, so $z$ is bounded by $f_{r}(r,p)$, where $f_r$ is defined from $F_{\omega_r}$ by a scheme of primitive recursion that is the same for all $r$. As in the classical comparison for
+primitive recursive functions, each composition and each recursion in the scheme raises the index by a constant. More precisely, by induction on the scheme there is a $k$, independent of $r$, such that $f_r(x)\le F_{\omega_r+k}(x+2)$ for all $r\ge2$ and all $x$. This step is checked in Lean. Here $x$ is the code of the pair $(r,p)$. The case $r=1$ changes only $k$. This gives the bound $F_{\omega_r+k}(Q(r,p))$.
+
+If $p$ uses additional true $\Pi_1$ sentences, let $\pi$ be their conjunction. The deduction theorem yields an $\IS r$-proof of the $\Sigma_1$ sentence $\neg\pi\vee\varphi$, primitive recursively in $p$. Since $\neg\pi$ is false, a witness for this sentence is a witness for $\varphi$.
+\end{proof}
+
+\begin{corollary}\label{cor:second}
+Let $c\ge3$ and let $J$ be provably total in $\PA$. For all sufficiently large $n$ and all $m\ge n+1$, every proof of $\exists N\,\PH(c,m,n,N)$ in $\IS{n-2}+\PI$ has code greater than $J(U^{n-6}(G(m)))$, with $G,U$ as in Theorem~\ref{th:price}.
+\end{corollary}
+\begin{proof}
+Put $r=n-2$ and $v=U^{n-6}(G(m))$, and suppose that a proof has code $p\le J(v)$. By the classical theorem of Kreisel, Wainer and Schwichtenberg, $J$ is eventually dominated by some $H_s$, and hence by $H_r$ for large $r$, at arguments $v\ge m>r$. So $Q(r,p)$ is bounded by $H_r^2(v)$ for large $r$, and
+\[
+   N\le F_{\omega_r+k}(H_r^2(v))\le F_{\omega_r+k+1}(v)\le U(v)=U^{n-5}(G(m))<P_c(n,m)
+\]
+by Theorem~\ref{th:limit}. This is a contradiction. The third inequality uses $U(v)=F_{\omega_r+v+1}(v)$ and $v\ge k$.
+\end{proof}
+
+Since $U^{n-6}(G(m))>F_{\eps_0}(n-3)$, this again gives the assertion of Theorem~\ref{th:main} at $m=n+1$, and so a second answer to Freund's question.
+
+\section{A sequence of questions with all previous answers available}\label{sec:stream}
+
+The uniformity in $m$ allows an application to reasoning with a
+growing archive. Let
+\[
+        g_r(y)=P_3(r+2,y),\qquad z_0=r+3,\qquad z_{j+1}=g_r(z_j).
+\]
+Question $j$ asks for the existence of the initial segment through
+$z_{j+1}$, with each step certified to be the \emph{least} witness.
+This is a $\Sigma_1$ question. Indeed, checking a given list amounts
+to checking $\PH$ at the indicated value and its failure at every
+smaller candidate, all by bounded finite calculations.
+The previous lists ending at $z_0,\ldots,z_j$ may be supplied in full
+with their minimality statements in this fixed format.
+
+\begin{corollary}\label{cor:stream}
+Let $J$ be provably total in $\PA$. For every sufficiently large
+$r$, simultaneously for all $j\ge0$, there is no $\IS r+\PI$-proof
+of question $j$ of length at most $J(z_j)$ even with the earlier
+numerical lists available as facts. This remains true if one may
+import at unit cost any sentence with a proof in the same theory
+of length at most $J(z_j)$ measured before any such imports.
+The universal assertion
+for all $j$ has a primitive recursively constructible proof in
+$\IS{r+1}$, as a function of $r$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:size}, $z_j\ge r+3+j$ and
+$z_{j+1}>H_r^2(z_j)$ for all sufficiently large $r$ and all $j$.
+The earlier numerical facts have $\IS1$-proofs primitive recursively
+bounded in $z_j$. This uses the supplied outputs, not a search for
+an unknown witness. Expand the at most $J(z_j)$ imported proofs.
+The resulting length has a majorant provably total in $\PA$ in
+the single variable $z_j$. The texts of all extra axioms are counted.
+Lemmas~\ref{lem:extract} and \ref{lem:dom} yield
+$z_{j+1}\le H_r(G(z_j))\le H_r^2(z_j)$ for a fixed such majorant
+$G$, a contradiction.
+
+For the upper bound use the uniform proof in the required size
+at arity $r+2$ recalled after \eqref{eq:link}.
+The least witness can be selected by checking the finite range below
+any supplied witness. A $\Sigma_1$ induction on lists yields all the
+iterations, with primitive recursive proof construction in $r$.
+\end{proof}
+
+For each sufficiently large fixed $r$, even $\IS r+\PI$ does not
+prove the universal assertion of Corollary~\ref{cor:stream}. Otherwise
+specializing that fixed proof would give a primitive recursive bound
+in $z_j$ on the translated proof, for all $j$. For this fixed $r$,
+$H_r$ already dominates every primitive recursive function, so the
+same witness contradiction applies as $j$ tends to infinity.
+Each closed question separately is provable in $\IS1$ by a finite
+calculation. Thus the novelty of a reusable assertion for the lower
+fragment can be witnessed by a sequence of questions already
+individually decidable by search. We make no claim that finding the
+first witness in this example is computationally feasible.
+
+\section{Scope of the machine check}\label{sec:scope}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Lean declaration & Status\\
+\midrule
+\eqref{eq:size}, for all $n\ge10$, $m\ge n+1$ & \texttt{GPalette.three\_iterates} & Lean\\
+\eqref{eq:link} & \texttt{GPalette.two\_thresholds} & Lean\\
+Theorem~\ref{th:limit}, bound on witnesses & \texttt{GPalette.Mix.cycles\_iterates} & Lean\\
+Theorem~\ref{th:binary}(1), bound on witnesses & \texttt{GPalette.binary\_diagonal} & Lean\\
+\eqref{eq:two} & \texttt{GPalette.ramsey\_binary} & Lean\\
+First bound of \eqref{eq:ceiling}, normalized calculus & \texttt{GCut.Syntax.Z.extract} & Lean\\
+Corollary~\ref{cor:parameter} & \texttt{GPalette.Z\_explicit} & Lean\\
+Theorem~\ref{th:price}(1), upper bound & \texttt{GPalette.binary\_ZProof\_tight} & Lean\\
+Theorem~\ref{th:price}(1), lower bound & \texttt{GPalette.binary\_Z\_linear\_floor} & Lean\\
+Theorem~\ref{th:price}(2) & \texttt{GPalette.Mix.Z\_cycles} & Lean\\
+Growth estimate in Proposition~\ref{prop:second} & \texttt{GPalette.Mix.scheme\_bound} & Lean\\
+Corollary~\ref{cor:second} from \eqref{eq:hyp} & \texttt{GPalette.Mix.reflect\_price} & Lean, conditional\\
+Freund's question from \eqref{eq:hyp} & \texttt{GPalette.Mix.reflect\_freund} & Lean, conditional\\
+Witness bound for coded proofs, uniform in $n$ & \texttt{exists\_uniform\_bound} & Lean\\
+Theorem~\ref{th:main}, codes, prenex form & \texttt{GPalette.genuine\_price} & Lean\\
+Other presentations of proofs and of $\PH$ & --- & paper\\
+Hypothesis \eqref{eq:hyp} for arithmetical proofs & --- & paper\\
+Theorem~\ref{th:binary}(1), provability in $\IS1$ & --- & paper\\
+Theorem~\ref{th:binary}(2), construction of proofs & --- & paper\\
+\bottomrule
+\end{tabular}
+\caption{What is formalized.}\label{tab:lean}
+\end{table}
+
+Table~\ref{tab:lean} separates the formal results from the paper arguments. Two lines are conditional. For a fixed number $c\ge3$ of colours and
+a relation $P(n,m,p)$, the hypothesis is that there is one scheme $f$ of primitive recursion in an oracle such that, for all $n\ge4$, $m\ge n+1$ and $p$,
+\begin{equation}\label{eq:hyp}
+ P(n,m,p)\ \Longrightarrow\ \exists N\le f^{H_{n-2}}(\langle n-2,p\rangle)\quad \PH(c,m,n,N).
+\end{equation}
+Here $f^{H}$ is the function that the scheme defines from the oracle $H$.
+When $P$ says that $p$ codes a proof of $\exists N\,\PH(c,m,n,N)$ in $\IS{n-2}+\PI$, this is what the proof of Proposition~\ref{prop:second} shows before the last estimate. The functions $J$ in these two lines are those bounded by $H_t\circ q$ for some fixed $t$ and some primitive recursive $q$.
+By the classical theorem of Kreisel, Wainer and Schwichtenberg every function provably total in $\PA$ has such a bound. The rest of the argument, from \eqref{eq:hyp} to the bound on codes, is formal.
+
+\para{Arithmetical proofs.}
+The bound on codes is also formalized for proofs in arithmetic, without hypothesis \eqref{eq:hyp}. This part is a separate package
+in the directory \texttt{lean-arithmetic/}. It builds on the library AlphaCentauri \cite{AlphaLib}, which contains cut elimination, a formalized version of
+the infinitary proofs of \cite{FreundR} and, for each fixed $n$, the resulting bound on provably total functions. The library gives no bound that is uniform
+in $n$, and this uniformity is what Theorem~\ref{th:main} needs. We obtain it as follows. A proof with code $p$ is turned into a
+finite list of inferences in pure logic whose side formulas are the negated axioms, with every induction axiom replaced by a prenex form. No rank occurs in the description of this list.
+So one instance of Parsons' theorem gives one primitive recursive bound for the cut-free proofs, for all $n$ at once. The rank enters
+only afterwards, in the ordinal $T_{n-3}(2d+1)$ attached to a cut-free proof with code $d$.
+
+The formal statement is the following. For every $c\ge3$ there is a prenex $\Sigma_1$ formula $\varphi_c(m,n)$ which $\IS1$ proves equivalent to an explicit formula
+$\exists N\,\pi_c(N,m,n)$. In the standard model $\pi_c(N,m,n)$ holds if and only if $\PH(c,m,n,N)$, and this is checked too. For each $J$ whose totality is provable in $\PA$ there is $n_0$ such that,
+for all $n\ge n_0$ and $m\ge n+1$, every proof of $\varphi_c(m,n)$ in $\IS{n-2}$ with any true $\Pi_1$ axioms has code greater than $J(H_{n-2}^{\,n-6}(m))$.
+This is \eqref{eq:code}. Such proofs exist whenever $\PH(c,m,n,N)$ holds for some $N$, and this is checked too. The proofs are those of the coded one-sided calculus of the library, and a true $\Pi_1$ axiom is the universal closure of a bounded formula.
+The passage to another presentation of proofs, or from $\varphi_c$ to another formula for the same statement, is the translation argument of Section~\ref{sec:proofs} and remains on paper.
+
+The development uses finite-height
+Cantor normal forms for the hierarchy. The files are in the directories \texttt{lean/} and \texttt{lean-arithmetic/} of the repository
+\begin{center}\url{https://github.com/Ruwad-io/paper-three-colour-paris-harrington}.\end{center}
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status. The 211 modules of \texttt{lean/} and the 7 modules of \texttt{lean-arithmetic/} compile with Lean 4.37.0 and Mathlib 4.37.0.
+The axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+AlphaCentauri also states some results from the literature as Lean axioms. A script checks that none of our declarations depends on them.
+
+The finite calculus allows arbitrary interpreted atomic predicates
+and requires a true atom at every instance of an initial sequent.
+Its rules explicitly track terms, substitution and eigenvariables.
+The identification of ordinary bounded formula codes with these
+atoms, the direct proof of Lemma~\ref{lem:extract} for unrestricted proofs, hypothesis \eqref{eq:hyp} and the construction of proofs in Section~\ref{sec:binary}
+are paper arguments. The second package does not use this calculus.
+
+As an independent test, the short program \texttt{code/check.py} verifies the colouring of Lemma~\ref{lem:glue} on all
+lists of block sizes for $6\le n\le14$, and Lemma~\ref{lem:boolean} and \eqref{eq:link} on random colourings.
+
+For comparison, Morris \cite{Morris} has formalized the independence
+of the uniform Paris--Harrington principle in Lean, including a descent
+colouring for arity $d+1$ with $k+\sum_{i<d}3^i$ colours and minimum
+size $2d+k+4$ on $\{1,\ldots,N\}$. Our formalization uses the
+domain of \cite{FreundPH}, keeps the palette fixed, and targets
+the fragment one step below the known primitive recursive construction.
+
+\section{Conclusion}\label{sec:end}
+
+The question of Freund has a positive answer, already with three colours. In arity $n$ and in the fragment $\IS{n-2}$, the change from short to long proofs
+occurs exactly between two and three colours, for every minimum size $m\ge n+1$. With two colours a primitive recursive procedure writes down a proof.
+With three or more, the codes of all proofs eventually exceed every function provably total in $\PA$, evaluated at $F_{\eps_0}(n-3)$.
+
+The combinatorial point is that the arity is preserved. Earlier reductions of the palette raise the arity and lose the information on the fragment. Here a
+late interval pays for the reduction, and one additional colour controls the sets that meet several intervals.
+
+The bounds on witnesses and the bound on codes for one standard calculus are checked in Lean. The transfer to other presentations of proofs
+and the construction of proofs for two colours are paper arguments. Table~\ref{tab:lean} gives the exact limits.
+
+We do not settle the following questions.
+\begin{enumerate}
+\item What is the exact growth of $P_3(n,m)$? Theorem~\ref{th:limit} improves \eqref{eq:size}, and we do not know whether it is close to optimal. The condition $n\ge10$ is technical.
+\item For two colours and $m\ge n+2$, which is the weakest fragment that still has short proofs? We only treat $\IS{n-2}$.
+\item Do the lower bounds hold for the number of inference lines? Our argument bounds the length of the text and the code.
+\end{enumerate}
+
+\appendix
+\section{An extraction argument with local numerical bounds}\label{sec:cut}
+
+Here is a direct proof of \eqref{eq:ceiling} for normalized derivations.
+It is useful that the argument works over arbitrary interpretations of
+atomic predicates on $\N$. This lets us isolate exactly where a coding
+of bounded truth is used. Our calculus is a variant of the infinitary
+methods of \cite{FreundR}. We need an external bound on standard
+witnesses. We do not need to arithmetize infinitary proof terms.
+
+\para{Finite rules.}
+Sequents are read disjunctively. Write $\bar A$ for the dual, obtained
+by negating atoms and exchanging quantifiers. A positive formula of
+rank zero is an atom. One of rank $s+1$ has the form $\exists i\,B_i$
+with $\bar B_i$ positive of rank $s$. In the finite syntax the $B_i$
+are instances of one formula with an extra free variable. Terms use
+variables, zero and successor. Atomic predicates may depend on the
+free variables. Substitutions in an atom act on its arguments.
+
+An initial sequent has a true atom at every valuation. This includes
+the elementary axioms and the axioms for bounded logic of
+\cite[Section 1]{FreundR}. Any premise may be replaced by a subsequence
+of the displayed premise. There is repetition, and the quantifier
+rules keep the principal in the context. To infer $\Gamma$ containing
+$\exists i\,B_i$, use $\Gamma,B_t$ for a term $t$. For
+$\forall i\,B_i$ use $\Gamma,B_y$ with a fresh variable $y$.
+A cut of rank $s$ uses $\Gamma,A$ and $\Gamma,\bar A$ for positive
+$A$ of rank $s$. For induction with $A_t\in\Gamma$ use
+\[
+                        \Gamma,A_0\qquad \Gamma,\bar A_y,A_{Sy}
+\]
+with $y$ fresh and $A$ positive. Cut and induction ranks are at most
+$r$. Each premise has smaller natural height. The term depth bound
+$t$ in \eqref{eq:ceiling} counts successors in instantiating terms.
+
+\para{The labelled trees.}
+Write $D_d(u,\alpha,\Gamma)$ for a tree with cut rank at most $d$,
+local allowance $u\ge4$ and $C(\alpha)\le u$. Use interpreted formulas
+and sets of formulas as sequents. The ordinal labels of all children
+are strictly smaller than the parent label. A leaf has a true atom.
+An ordinary child has allowance $2u$. The rules are repetition, cut,
+existential introduction with a witness $i\le u$, and the $\omega$-rule
+for a universal formula. The latter has a child for each $i\in\N$
+with allowance $2u+i$ and the instance at $i$ adjoined. Each premise
+retains the context of its conclusion. There is no induction rule.
+Weakening the context or increasing the allowance is immediate by
+induction on a tree.
+
+\para{Reduction.}
+Inversion of a universal formula at $i$ replaces it by its instance
+at no height cost and with allowance $u+i$. To see this, retain all
+other rules, carrying the instance along. At the principal
+$\omega$-rule keep only child $i$ and use a repetition after inversion
+in that child. The required allowance there is $(2u+i)+i=2(u+i)$.
+A false atom can likewise be erased. This cannot remove the witnessing
+atom of a leaf.
+
+Write $\alpha\mathbin{\#}\beta$ for the natural sum, obtained by adding
+coefficients of equal powers. It is strictly increasing in each
+argument and its norm is at most $C(\alpha)+C(\beta)$. If $A$ is
+positive of rank $d+1$, then
+\[
+ D_d(u,\alpha,\Gamma\cup\{A\}),\
+ D_d(v,\beta,\Gamma\cup\{\bar A\})
+ \quad\Longrightarrow\quad
+ D_d(u+v,\alpha\mathbin{\#}\beta,\Gamma).
+\]
+Induct on the first tree. Commute past a nonprincipal rule and weaken
+the second tree by any new side formulas. At an $\omega$-child one
+uses $2u+i+v\le2(u+v)+i$. If the last rule introduces $A=\exists i\,B_i$
+with witness $j\le u$, first apply the induction hypothesis to its
+child, which still contains $A$, using the extra side formula $B_j$.
+This gives $\Gamma,B_j$ at height $\alpha'\mathbin{\#}\beta$
+with $\alpha'<\alpha$. Invert the second tree at $j$, obtaining
+$\Gamma,\bar B_j$ at height $\beta$ and allowance $v+j$.
+Cut on $\bar B_j$ at rank $d$. Both heights are strictly below
+$\alpha\mathbin{\#}\beta$ and both allowances are at most $2(u+v)$.
+
+It follows that $D_{d+1}(u,\alpha,\Gamma)$ implies
+$D_d(u,\omega^\alpha,\Gamma)$. Transform the children first. Only a
+cut of maximal rank needs attention. If its two child labels are
+$\beta,\gamma<\alpha$, the reduction just proved uses allowance $4u$
+and height $\omega^\beta\mathbin{\#}\omega^\gamma$.
+Two repetitions suffice since
+\[
+ \omega^\beta\mathbin{\#}\omega^\gamma
+      <\omega^{\max(\beta,\gamma)}3<\omega^\alpha .
+\]
+The middle norm is at most $2u$, since both original children had
+allowance $2u$.
+
+\para{The first reduction.}
+Start with allowance $M=\max(4,a,t)$ at the closed root. Interpret
+free variables by natural numbers. At each node of allowance $u$
+the value of every variable plus $t$ is at most $u$. This condition
+persists under passage to $2u$ or to $2u+i$ for a new variable of
+value $i$. Thus witnesses and induction targets are at most $u$.
+The corresponding ground premises follow by substitution, including
+the step premises for each $i$ less than the induction target.
+
+A finite node of height $l\le u$ gives a tree of rank at most $r-1$,
+allowance $u$ and height $\omega^l$. For the ordinary rules use
+the preceding transformation. At induction with target $x\le u$,
+the base and the $x$ steps can all be given allowance $3u$ and height
+$\omega^{l-1}$. Indeed increasing a height to a strictly larger
+permitted label costs at most one repetition. Compose on successive
+instances by the reduction above. Cuts of lower rank can simply
+be made at the natural sum since both inputs have positive heights.
+The result has allowance $3u(x+1)$ and height $\omega^{l-1}(x+1)$.
+There is room for $u$ repetitions below the prescribed root label
+including the final repetition at that label. The intermediate
+coefficients are at most $x+u\le2u$ and $3(u+1)\le2^u$ for $u\ge4$.
+This proves the claim. Another $r-2$ reductions give rank one and
+height $T_{r-1}(a)$.
+
+\para{Small norms.}
+If $\beta\le\alpha$ and $C(\beta)\le x$, then $\beta$ is reached from
+$\alpha$ by descent with fixed index $x$ (take the predecessor at
+successors). Indeed a limit step produces a term of norm at least
+$x+1$, by the new coefficient or recursively by its exponent.
+It cannot jump over $\beta$. To check this, write the limit as
+$\rho+\omega^\eta$, where $\eta>0$ and all exponents of $\rho$
+are at least $\eta$. Only $\rho<\beta<\rho+\omega^\eta$ needs
+consideration. The exponents in the tail of $\beta$ are below $\eta$
+and have norm at most $x$. If $\eta$ is a limit they are strictly
+below its next approximation, by induction on the height of Cantor
+forms and the norm observation. If $\eta$ is a successor, they are
+at most its predecessor and its coefficient in the tail is at most
+$x$. This proves the one-step statement. Well-foundedness gives the
+claim, and hence $F_\beta(x)\le F_\alpha(x)$.
+
+\para{Solving the last rank.}
+If the end formulas of $D_1(u,\alpha,\Gamma)$ are atoms or single
+existentials over atoms, then there is a true atom in $\Gamma$ or an
+existential witness at most $B(\alpha,u)=F_{\alpha+2}(4u)$.
+Induct on $\alpha$. For a cut on an existential take the larger child
+height $\delta$ and put $f=F_{\delta+2}$. The small-norm calculation
+gives
+\[
+ f^{4u+1}(4u)=F_{\delta+3}(4u)\le B(\alpha,u),
+ \qquad f(v)\ge 2v\quad(v\ge4u).
+\]
+Indeed $\delta+3\le\alpha+2$ and $C(\delta+3)\le2u+3$.
+For either child height $\gamma$, $F_{\gamma+2}(v)\le f(v)$
+at all such inputs. Apply induction to the existential side.
+If it yields a witness $w$ to the cut formula, then
+$w\le f(8u)\le f^2(4u)$. Invert the opposite side at $w$ and
+erase the false atom. Its new allowance is $2u+w$, so the second
+application of induction costs at most
+\[
+                f(4(2u+w))\le f^6(4u)\le B(\alpha,u).
+\]
+The first inequality uses $4(2u+w)\le 8f^2(4u)$.
+For an atomic cut use the child with the false atom erased.
+A repetition or an existential step requires only the one-child
+bound, with the local witness itself at most $u$. A universal step
+cannot be last. This completes the induction.
+
+At the root, $T_{r-1}(a)+2<T_{r-1}(a+1)$ since $r\ge2$,
+and the smaller ordinal has norm at most $M+2$. The small-norm
+argument now gives \eqref{eq:ceiling}. Only a true alternative
+can supply the witness.
+
+\section{Iteration at a limit index}\label{sec:iteration}
+
+The following strengthening uses the same local colourings. It is
+independent of Appendix~\ref{sec:cut}. In this appendix fix
+$n\ge10$, $m\ge n+1$, $r=n-2$ and $H=H_r$. Put
+\[
+ E_0=H,\qquad E_{i+1}(x)=E_i^{x+1}(x),\qquad
+ G=E_1,\qquad U(x)=E_{x+1}(x).
+\]
+In the conventions of Section~\ref{sec:descent} these are
+$G=F_{\omega_r+1}$ and $U=F_{\omega_r+\omega}$.
+
+\begin{theorem}\label{th:limit}
+For $c\ge3$, writing $v=U^{n-5}(G(m))$, one has
+\[
+                       P_c(n,m)> H^2(v).
+\]
+Consequently Corollary~\ref{cor:parameter} and the proof bound
+\eqref{eq:code} hold with this new $v$ in place of $H_r^{r-4}(m)$.
+\end{theorem}
+
+\subsection{Binary colourings on blocks and on their labels}
+
+There is a useful stronger version of Lemma~\ref{lem:glue}. Allow
+any finite number of blocks and prescribe, independently, a binary
+colouring $g$ on the $n$-sets of block labels. There is a three-colouring
+extending all the internal bits and taking the prescribed bit $g$ on
+transversals such that every homogeneous set of size at least $n+1$
+is either in one block or has at most one point per block. In the
+latter case its labels are homogeneous for $g$.
+
+Here is the rule and its verification. Write a list of positive
+multiplicities that is not transversal as $1^\ell,a,T$, where
+$a\ge2$ and $T$ has sum $s$. Call a tail \emph{flat} if all its
+entries are one and \emph{light} if it is flat or consists of ones
+followed by a single three. The empty tail is flat. Write $[P]$
+for the indicator and $b$ for the relevant internal bit.
+The first applicable clause in each row takes precedence.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Case & Colour\\
+\midrule
+$a=2,\ \ell=0$ & $2$ for a light tail, $0$ otherwise\\
+$a=2,\ \ell>0$ & $2$ if $s=0$, $1$ if $s=1$, $0$ if $s=2$ and $T$ is flat,\\
+                & $1+(\ell\bmod 2)$ otherwise\\
+$a\ge3,\ \ell=0$ & $b$ if $s=0$, $2$ if $s=1$, $a\bmod2$ otherwise\\
+$a\ge3,\ \ell>0$ & $0$ if $a=3$ and $s=0$, $1+((\ell+[s=1])\bmod2)$ otherwise\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take a mixed set of $n+1$ points with a repeated label. We use
+$\ell,a,T,s$ for its list \emph{before} deleting a point. These
+four cases show that two deletions give distinct colours.
+\begin{enumerate}
+\item $a=2,\ell=0$. Now $s\ge5$. If the tail is flat, deleting in
+it or in the pair gives $2$ or a bit. Otherwise some deletion makes
+the tail non-light. Indeed one can reduce a triple to a pair, keep
+a pair or an entry at least four while deleting elsewhere, or reduce
+an isolated entry of size at least five. A common colour would be
+zero. Deletion in the initial pair would leave a leading singleton.
+By the table, to have colour zero the old tail must consist of ones
+followed by either a final triple or a pair and two final singletons.
+In the first case delete an earlier singleton in the tail, in the
+second delete from that pair. Both give a light tail and colour $2$.
+
+\item $a=2,\ell>0$. For $s=0$ compare a leading singleton with
+the pair. For $s=1$ or $s=2$ with flat tail, compare a leading
+singleton with a tail point. For a tail consisting of a pair, compare
+the two pairs. The resulting colours are respectively $2$ and a bit,
+$1$ and $2$, $0$ and $1$, or $2$ and $1$. When $s\ge3$ and $\ell>1$,
+deletion in the initial singletons or in the tail gives opposite
+parities, with the possible exception of colour zero in the latter
+case, still distinct. For $\ell=1$ one has $s\ge4$. A tail deletion
+gives $2$, so deletion of the leading singleton would force a light
+tail. Deletion in the first pair then gives a bit or zero.
+
+\item $a\ge3,\ell=0$. For $s=1,2$ compare the repeated block with
+the tail, giving $2$ and a bit in some order. For $s\ge3$ the same
+deletions give opposite parities if $a\ge4$. If $a=3$, one gives
+zero or two, the other one.
+
+\item $a\ge3,\ell>0$. For $s=0$ compare the repeated block and a
+leading singleton. For $a=3$ the colours are $2,0$, for $a=4$ one
+gets zero and a positive colour. Otherwise the parities differ or,
+if $\ell=1$, one gets two and an internal bit. For $s=1,2$ compare
+the repeated block with the tail. The indicator changes. When $a=3$
+and $s=1$ the colours are $1,0$, and when $a=3$ and $s=2$ the first
+colour is either zero or $1+(\ell\bmod2)$, distinct from the second.
+For $s\ge3$ compare the repeated block and a leading singleton.
+The parities differ unless $\ell=1$, when the colours are two and a bit.
+\end{enumerate}
+Every larger mixed set with a repetition contains one of size $n+1$
+by retaining two points from one block and a third from another.
+For a transversal, arbitrary subsets of the labels lift to the
+corresponding subsets of points. This proves the assertion.
+
+\subsection{A weighted problem on the labels}
+
+Use the first two intervals of Section~\ref{sec:growth} followed by
+any number $l\ge0$ of its late intervals. All points in block $i$
+are bounded below by the following weights:
+\[
+         w(0)=0,\qquad w(1)=2m-2,\qquad w(i+2)=2H^i(m).
+\]
+If a binary colouring on the $n$-sets of $[l+2]$ excludes every
+homogeneous $S$ of size at least $m$ with $w(\min S)\le |S|$,
+then
+\begin{equation}\label{eq:weighted}
+                P_3(n,m)>B_n(H^l(m))>H^l(m).
+\end{equation}
+Indeed, a large transversal would project to such an $S$, and the
+internal cases are already excluded. Since $w(i)\ge i$, even failure
+of $\PH(2,m,n,l+2)$ suffices. We exploit the actual weights below.
+
+For nondecreasing weights $w$, a binary colouring of arity $d$ on
+$[a,L)$ will be called \emph{admissible at offset $j$} if it excludes
+homogeneous $S$ with
+\[
+                  |S|\ge d+1,\qquad w(\min S)\le |S|+j .
+\]
+An empty interval is allowed. Two operations build admissible
+colourings by going back from simpler requirements.
+
+\para{Removing a prefix.}
+Let $d\ge3$ and $a<b\le L$. Suppose $b-a=1$, or
+\begin{equation}\label{eq:prefix}
+           b-a+j<w(a),\qquad 2d+j\le w(a).
+\end{equation}
+Start with an admissible colouring of arity $d-1$, offset $j+1$,
+on $[b,L)$. On a $d$-set with no prefix point, use the complement
+of the given bit on the set minus its maximum. With one prefix
+point use the original bit on the tail. With at least two use the
+parity of the number in the prefix.
+
+A homogeneous set of the excluded kind cannot lie in the prefix by
+size. In the tail, deletion of its maximum would violate the given
+property. A mixed set with $d$ tail points would give opposite bits
+on these $d$ points and on the first $d-1$ of them with a prefix
+point. If the prefix is a singleton this already suffices. Otherwise
+\eqref{eq:prefix} forces at least $2d$ points. If fewer than $d$ of
+them are in the tail, compare faces with $d$ and $d-1$ prefix points.
+
+\para{Grouping at the same arity.}
+Suppose $d\ge4$, $w=2f$ with $f$ nondecreasing,
+$f(i)\ge i+3$, $j<f(a)$ and $2d+j\le2f(a)$. Form the groups
+$[p_i,p_{i+1})$, $p_i=f^i(a)$, for $0\le i<L$.
+If an admissible colouring for weights $2f'$ and offset $j+1$ exists
+on $[0,L)$, where
+\[
+                  f'(i)=f^{i+1}(a),
+\]
+then one for $2f$ and offset $j$ exists on $[a,p_L)$. Use the given
+bit on transversals, and on every other face use the parity of the
+number of occupied groups.
+
+An excluded set would have size at least $2d$. It cannot be pure
+since each group has fewer than $2f(p_i)-j$ points. Suppose first
+it meets fewer than $d$ groups. Take a pair $x,z$ in one group and
+$y$ in another. If at least $d$ points lie outside the group of $y$,
+take $d-1$ of them containing $x$ and avoiding $z$, then add $z$ or
+$y$. If fewer do, the group of $y$ itself contains more than $d$
+points and supplies a new pair, with $x$ in the role of $y$.
+The two faces have opposite parities.
+
+Otherwise projection gives a homogeneous set of labels. It loses at
+most one point. If it lost two, take $x,z$ in the same group and
+then a pair $u,v$ in the same group after erasing $z$. Extend
+$\{x,u,v\}$ to $d-1$ points avoiding $z$. Adding $z$ or a point of
+an unrepresented group gives two faces containing $u,v$ whose group
+counts differ by one. The projected set thus has size at least
+$2d-1\ge d+1$. Its first label $i$ has new weight
+$2f'(i)=2f(p_i)$, at most the old minimum weight, so offset $j+1$
+suffices. This proves the claim.
+
+\pagebreak[2]
+\subsection{The cost of iterating the grouping operation}
+
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+Apply the prefix operation to the weights in \eqref{eq:weighted},
+first with cut at $1$, then at $m+4$. For the second cut
+$m+4<2m-2$ and $2(n-1)+1\le 2m-2$. It remains to construct an
+admissible colouring with
+\[
+  a=m+4,\quad d=n-2,\quad j=2,\qquad
+  f(i)=H^{\max(i-2,0)}(m),\qquad w=2f .
+\]
+For an endpoint $L\ge a$ in this problem the lower bound in
+\eqref{eq:weighted} is $f(L)$, since $l=L-2$.
+
+Keep track of a reference function $F$ with $F(i)\ge i$. The scale
+$f$ is nondecreasing, $f(i)\ge i+3$ for all $i$ and, for $y\ge m$,
+\begin{equation}\label{eq:scale}
+ H(y)\le f(y),\qquad 2F(y)+3\le f(2y+3),\qquad
+ H^2(F(y))\le f(2y+5).
+\end{equation}
+These inequalities initially hold with $F=H$. Indeed
+$H^i(m)\ge m+i$, and $H(y)\ge4y$ on the range considered, by descent
+to $F_2$. In particular $H^{y-3}(m)\ge y$ and there are at least
+three further iterations after reaching $y$ in the last bound.
+
+Grouping replaces $f$ by $f'$ as above, the start $a$ by zero, and
+$F$ by $F'(y)=F^{y+1}(y)$. It preserves $f'(0)=f(a)$ and the value
+of the scale at the endpoint, since $f'(L)=f(p_L)$. It preserves
+\eqref{eq:scale} as well. In fact $f'(i)\ge a+3(i+1)$ and
+$f'(y)\ge f(y)$ for $y\ge m$. Starting from $f'(y+2)\ge2y+3$,
+iterate $f'(i+1)=f(f'(i))$ another $y+1$ times. The middle
+inequality at the previous scale gives
+$f'(2y+3)\ge2F^{y+1}(y)+3$. Two more iterations give the last
+inequality by the first one.
+
+Consider a stage starting with reference $H$, $4\le d\le m$,
+$x\ge m$, $j\le x$ and $4x\le f(a)$. Group $x+1$ times. The
+conditions for each grouping hold since the offset increases by
+one and the initial value of the scale is unchanged. The resulting
+scale $g$ on the labels starting at zero satisfies
+\[
+ g(0)=f(a),\qquad g(2x+5)\ge H^2(U(x)),\qquad j'=j+x+1 .
+\]
+To finish here, use a constant colouring of $[0,2x+5)$, since
+$2x+5+j'<2g(0)$. Alternatively, when $d\ge5$, remove this prefix.
+The inequalities just stated and $2d+j'\le2g(0)$ ensure
+\eqref{eq:prefix}. The next stage starts at $2x+5$, with arity
+$d-1$, argument $U(x)$ and offset $j'+1\le U(x)$.
+The new starting value $g(2x+5)$ is at least $4U(x)$. We can
+reset the reference to $H$ since $E_i(y)\ge H(y)$ by induction.
+
+For the first stage use $x=G(m)$, as $f(m+4)=H(G(m))\ge4G(m)$.
+Starting at arity $n-2$ and finishing at four permits $n-5$ stages
+including the final one. Returning through all the groupings and
+prefixes leaves the endpoint value at least $H^2(U^{n-5}(G(m)))$.
+Equation~\eqref{eq:weighted} proves the strict lower bound.
+The proof estimates follow as in Section~\ref{sec:proofs} since
+$v\ge m$ and $H^2(v)<P_c(n,m)$.
+\end{proof}
+
+All iterations in this appendix are defined by finite recursion on
+the functions $E_i$. The Lean declarations
+\texttt{GPalette.Mix.cycles\_iterates}, \texttt{Z\_cycles} and
+\texttt{Z\_cycles\_price} in the same namespace prove the witness,
+normalized proof and uniform cost bounds respectively. The
+translation of ordinary proofs has the scope described in Section~\ref{sec:scope}.
+
+\section*{Acknowledgments}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Alpha}
+FormalizedFormalLogic.
+\emph{AlphaCentauri}, issue 423, Two-colour diagonal Paris--Harrington sentence.
+9 November 2026.
+\url{https://github.com/FormalizedFormalLogic/AlphaCentauri/issues/423}.
+
+\bibitem{AlphaLib}
+FormalizedFormalLogic.
+\emph{AlphaCentauri}, Lean library, revision \texttt{639affd0}.
+Apache License 2.0.
+\url{https://github.com/FormalizedFormalLogic/AlphaCentauri}.
+
+\bibitem{BB}
+A. Beckmann and S. R. Buss.
+\href{https://doi.org/10.1016/j.tcs.2011.05.053}{Corrected upper
+bounds for free-cut elimination}.
+\emph{Theoretical Computer Science} (2011).
+\href{https://mathweb.ucsd.edu/~sbuss/ResearchWeb/freecutelimFix/paper.pdf}{Author version}.
+
+\bibitem{FreundPH}
+A. Freund.
+\href{https://doi.org/10.1016/j.apal.2017.01.004}{Proof lengths for
+instances of the Paris--Harrington principle}.
+\emph{Annals of Pure and Applied Logic} (2017).
+\preprint{1601.08185v2}.
+
+\bibitem{FreundR}
+A. Freund.
+A uniform characterization of $\Sigma_1$-reflection over the fragments
+of Peano arithmetic. \preprint{1512.05122v1} (2015).
+
+\bibitem{HP}
+P. H\'ajek and P. Pudl\'ak.
+\emph{Metamathematics of First-Order Arithmetic}.
+Springer, 1993.
+
+\bibitem{Kaye}
+R. Kaye.
+\emph{Models of Peano Arithmetic}.
+Oxford University Press, 1991.
+
+\bibitem{KS}
+J. Ketonen and R. Solovay.
+\href{https://doi.org/10.2307/2006985}{Rapidly growing Ramsey functions}.
+\emph{Annals of Mathematics} \textbf{113} (1981), 267--314.
+
+\bibitem{LN}
+M. Loebl and J. Ne\v{s}et\v{r}il.
+\href{https://doi.org/10.1090/S0002-9939-1992-1095225-4}{An
+unprovable Ramsey-type theorem}.
+\emph{Proceedings of the American Mathematical Society}
+\textbf{116} (1992), 819--824.
+
+\bibitem{Morris}
+T. Morris and contributors.
+\href{https://github.com/gotrevor/goodstein-independence/tree/8a8d0fa1eaaa1308a1e28700802b799b2bd97e90/GoodsteinPA/PH}{\emph{goodstein-independence}}.
+Lean development, introduced 6 October 2026, revision
+\texttt{8a8d0fa1} of 7 December 2026.
+Files \texttt{Statement} and \texttt{Main}, and \texttt{Colour} and \texttt{Bad}
+in the subdirectory \texttt{LB}.
+
+\bibitem{OP}
+Y. Omata and F. Pelupessy.
+\href{https://doi.org/10.1007/s00153-018-0642-3}{Dickson's lemma
+and weak Ramsey theory}. \preprint{1512.02954}.
+
+\bibitem{PH}
+J. Paris and L. Harrington.
+A mathematical incompleteness in Peano arithmetic.
+In J. Barwise, ed., \emph{Handbook of Mathematical Logic},
+North-Holland, 1977, 1133--1142.
+
+\bibitem{Quinsey}
+J. E. Quinsey.
+\emph{Some problems in logic. Applications of Kripke's notion of fulfilment}.
+D.Phil. thesis, University of Oxford, 1980. \preprint{1904.10540v1}.
+
+\bibitem{ST}
+V. Salo and I. T\"orm\"a.
+\href{https://villesalo.com/article/TPHT.pdf}{The Paris--Harrington
+theorem}. Lecture notes, University of Turku.
+
+\end{thebibliography}
+\end{document}

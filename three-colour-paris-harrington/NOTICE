@@ -1,0 +1,12 @@
+Three colours suffice for long proofs of Paris–Harrington instances
+Copyright 2026 Sameh Mohamed (Ruwad, Paris, France).
+
+Code in code/ and lean/ is licensed under the Apache License 2.0 (LICENSE).
+The paper in paper/ is licensed under CC BY 4.0 (LICENSE-TEXT).
+
+Third-party code:
+lean-arithmetic/ is also licensed under the Apache License 2.0. Parts of it are adapted from
+AlphaCentauri (FormalizedFormalLogic),
+https://github.com/FormalizedFormalLogic/AlphaCentauri, revision 639affd056abde0ec92b786abed50df1fcb1c377,
+Apache License 2.0. The files concerned say so in their header.
+
