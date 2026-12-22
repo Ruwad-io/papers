@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459444](https://doi.org/10.5281/zenodo.25459444).
 
+<!-- figure -->
+![Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.](figure.png)
+
+*53 groups grant every wish (the theorem promises at least 32). Showing group 1; click the figure for the next.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 At a party of 20 people, some pairs are friends, and everyone has at least one friend.
