@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508546](https://doi.org/10.5281/zenodo.25508546).
 
+<!-- figure -->
+![Sketch: six nested closed loops around a central point, attracting loops in gold and repelling loops dashed in vermilion.](figure.png)
+
+*5 loops at chosen positions, gold attracting, dashed vermilion repelling. The paper shows that any choice of up to six small positions is realized in its box, with no other loop anywhere, and that a seventh is impossible. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 A limit cycle is a closed loop that a moving point keeps following, like the steady beat of a heart or
