@@ -11,17 +11,19 @@
 \newcommand{\ee}[1]{10^{#1}}
 \newcommand{\rowid}[1]{\textsf{#1}}
 \allowdisplaybreaks\setlength{\emergencystretch}{1.2em}
-\title[Six limit cycles in a cubic family]{ Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold}
+\title[Six limit cycles and no more]{Six limit cycles and no more in a box of planar cubic vector fields}
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{21 December 2026}
+\date{22 December 2026 (version 3)}
 \begin{document}
 \begin{abstract}
 We give a computer-assisted proof of a sharp upper bound of six limit cycles, counted with multiplicity in the entire real plane, in explicit coefficient boxes around a rational cubic field. A signed return map pairs the two sections of each inner cycle. A positive thirteenth derivative bounds their total multiplicity. Interpolation excludes an additional outer cycle in the saturated case. On a six-parameter slice we prescribe any sufficiently small multiset of up to six positive section coordinates, including collisions, with no further cycles. The unperturbed radial family has a unique fold at a parameter between $1.96443$ and $1.96446$ times $\ee{-19}$. The numerical hypotheses are listed separately from the mathematical arguments that use them.
 \end{abstract}
 \maketitle
-\section{A rational family and three counting problems}
+\section{Introduction: a rational family and three counting problems}
+Counting the limit cycles of a polynomial vector field in the whole plane is the second part of Hilbert's sixteenth problem, and exact counts are rare. We give one for an open set of cubic fields: around an explicit rational field, every field in a box of coefficients has at most six cycles, and six is attained. The three theorems below state the bound, the complete picture for the central field, and the extension to all twenty coefficients.
+
 For $z=x+iy$, define the real vector field $F_\lambda$ by
 \[
  \dot z=(\lambda+i)z+a x^2-2fxy+g y^2+
@@ -272,6 +274,11 @@ and the analogous formula for $d_{xx}$. These steps follow the opposite face sig
  v(b)-v(x)=\int_0^{2\pi}\frac{F_0V}{W_0}\,\dd\theta .
 \]
 Its derivative is evaluated by the radial variational equation under the integral. The identity and its derivative enclose $d$ and $d_x$ by the mean value theorem when the relevant interval divisors exclude zero. The potential is used only for the nominal field.
+
+\section{Conclusion}
+For an explicit open set of planar cubic vector fields, the number of limit cycles in the whole plane is now known exactly as a maximum: six, counted with multiplicity, and every smaller configuration of small cycles is realized (Theorems~\ref{main} and~\ref{frame}). For the central field the count is complete on the whole parameter interval, with a single fold located to five digits (Theorem~\ref{nom}). The proof reduces the plane to one transverse section, pairs the crossings of each inner cycle, and bounds the total multiplicity by the sign of one high derivative.
+
+The result says nothing about cubic fields far from this box, where many more cycles are known to exist, and it is not a bound for the cubic case of Hilbert's sixteenth problem. Its numerical hypotheses rest on one validated integrator that has not been reimplemented independently. The natural next steps are an independent check of the enclosures, larger boxes, and the same scheme around fields with more nests of cycles.
 
 \paragraph{Scope.}
 The small numerical bounds, particularly the nominal fold, require the unrounded interval tests. Agreement with archived reports checks reproduction on the same implementation. No formal verification of the integrator or independent reconstruction of all enclosures is claimed. The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.

@@ -1,25 +1,25 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold"
+title: "Six limit cycles and no more in a box of planar cubic vector fields"
 authors:
   - family-names: Mohamed
     given-names: Sameh
     affiliation: "Ruwad, Paris, France"
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
-doi: "10.5281/zenodo.25520912"
-version: "v2"
+doi: "10.5281/zenodo.25543170"
+version: "v3"
 date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/paper-six-limit-cycles-cubic"
 type: software
 preferred-citation:
   type: article
-  title: "Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold"
+  title: "Six limit cycles and no more in a box of planar cubic vector fields"
   authors:
     - family-names: Mohamed
       given-names: Sameh
       orcid: "https://orcid.org/0009-0005-2774-8718"
   year: 2026
   notes: "arXiv: to be added"
-  doi: "10.5281/zenodo.25520912"
+  doi: "10.5281/zenodo.25543170"
