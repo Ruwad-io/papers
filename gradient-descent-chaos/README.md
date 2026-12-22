@@ -1,8 +1,8 @@
-# A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples
+# Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and a small Lean 4 file. Version 4. arXiv: *to be added*. DOI: [10.5281/zenodo.25541405](https://doi.org/10.5281/zenodo.25541405).
+Paper, computer checks and a small Lean 4 file. Version 5. arXiv: *to be added*. DOI: [10.5281/zenodo.25541735](https://doi.org/10.5281/zenodo.25541735).
 
 <!-- figure -->
 ![A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.](figure.png)
@@ -54,7 +54,7 @@ Full-batch gradient descent on a quadratic-activation network trained on two non
 
 Statements 1, 2 and 4 rest on finite certificates checked by four standalone Rust programs, in exact rational arithmetic or in integer arithmetic with outward rounding. Three elementary steps are also checked in Lean 4. The chaotic sets are null sets when the input dimension is at least three (the rank-one sets: when the network has more than two weights); otherwise this is expected but not proved. No positive Lyapunov exponent is proved for typical orbits, and the set of statement 4 is not shown to attract anything; floating-point experiments, reported as such, suggest chaos for typical starts. The rectangle of statement 4 covers the full range of cosines of statement 2 but only one thirteenth of its range of step sizes.
 
-Versions: tag `v1` contained statement 1 only, under the title *Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes*. Tags `v2` and `v3` (same mathematics, `v3` changes the layout) had statement 4 only for $`|c-1/3|\le10^{-6}`$, with entropy above $`0.0319`$ and without the hyperbolic structure.
+Versions: tag `v1` contained statement 1 only, under the title *Symbolic dynamics visible in the training loss of quadratic regression, over a range of step sizes*. Tags `v2` and `v3` (same mathematics, `v3` changes the layout) had statement 4 only for $`|c-1/3|\le10^{-6}`$, with entropy above $`0.0319`$ and without the hyperbolic structure. Tag `v4` has the present results under the earlier title *A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples*; `v5` changes the title, abstract, introduction and conclusion only.
 
 ## Contents
 
@@ -118,10 +118,10 @@ cd lean && lake exe cache get && lake build && bash check_axioms.sh
 ```bibtex
 @misc{Mohamed2026GradientDescentChaos,
   author = {Sameh Mohamed},
-  title  = {A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples},
+  title  = {Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25541405},
+  doi    = {10.5281/zenodo.25541735},
   url    = {https://github.com/Ruwad-io/paper-gradient-descent-chaos}
 }
 ```
