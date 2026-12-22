@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25458756](https://doi.org/10.5281/zenodo.25458756).
 
+<!-- figure -->
+![Sketch of a spiralling flow with three closed loops drawn in gold around a central point.](figure.png)
+
+*Around a spinning point, paths spiral between three closed loops (gold and vermilion). The paper bounds how many can meet a disc of explicit size. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 A heartbeat, a clock pendulum with a spring, or a radio circuit can settle into a steady
