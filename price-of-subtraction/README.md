@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25506431](https://doi.org/10.5281/zenodo.25506431).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25543329](https://doi.org/10.5281/zenodo.25543329).
 
 <!-- figure -->
 ![A five-by-five table of values, the best assignment marked in gold, one cell in each row and each column.](figure.png)
@@ -96,7 +96,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25506431},
+  doi    = {10.5281/zenodo.25543329},
   url    = {https://github.com/Ruwad-io/paper-price-of-subtraction}
 }
 ```
