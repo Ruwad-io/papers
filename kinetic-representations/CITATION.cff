@@ -1,24 +1,25 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Kinetic realizations of polynomial vector fields on polytopes: a three-level classification, and its cost in degree"
+title: "Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition"
 authors:
   - family-names: Mohamed
     given-names: Sameh
     affiliation: "Ruwad, Paris, France"
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
-doi: "10.5281/zenodo.25446109"
-date-released: "2026-12-20"
+doi: "10.5281/zenodo.25508665"
+version: "v2"
+date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/paper-kinetic-representations"
 type: software
 preferred-citation:
   type: article
-  title: "Kinetic realizations of polynomial vector fields on polytopes: a three-level classification, and its cost in degree"
+  title: "Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition"
   authors:
     - family-names: Mohamed
       given-names: Sameh
       orcid: "https://orcid.org/0009-0005-2774-8718"
   year: 2026
   notes: "arXiv: to be added"
-  doi: "10.5281/zenodo.25446109"
+  doi: "10.5281/zenodo.25508665"

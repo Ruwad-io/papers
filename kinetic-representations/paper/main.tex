@@ -32,9 +32,10 @@
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\rank}{rank}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 
-\title[Kinetic realizations on polytopes]{Kinetic realizations of polynomial vector fields on polytopes:\\ a three-level classification, and its cost in degree}
+\title[Kinetic realizations on polytopes]{Kinetic realizations on polytopes and stoichiometric classes:\\ a three-level classification, its cost in degree,\\ and its recognition}
 
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
@@ -51,11 +52,20 @@ that passes the natural local test on each facet. When can the slack dynamics $\
 three-level answer. Every admissible field has such a realization (i) by catalysed single-species conversions iff $P$ is
 affinely a product of simplices; (ii) without auxiliary species iff the arrangement of facet hyperplanes is simple,
 intersections outside $P$ included; (iii) with auxiliary species iff $P$ is a simple polytope, and then one auxiliary
-species suffices. We also measure the cost: the degree of a realization without auxiliary species is bounded below by the
-inverse distance of a nearby exterior intersection of facet hyperplanes, and above by a sum of such inverse distances. On a
-family of trapezoids it is exactly $N+1$, exponential in the bit size, while one auxiliary species brings it down to $3$.
-As an application, the invariant region of a known trap of the Ercsey-Ravasz--Toroczkai SAT solver is a conversion network
-with $22$ channels on $16$ slacks, and (ii) explains why this certificate is specific to the field.
+species suffices.
+For a stoichiometric compatibility class $\{y\ge0:\Omega y=\omega\}$ of a reaction network, condition (ii) says that no
+elementary (support-minimal) conservation law has total $0$. So on every class with generic totals, every dynamics that
+respects the boundary of the class is a mass-action system on the same species with the same conservation laws, and when
+all elementary laws are sign-definite its molecularity is at most $d+\delta_0$ on every class, where $d$ is the number of
+laws and $\delta_0$ the degree of the boundary certificates.
+We also measure the cost. The degree of a realization without auxiliary species is bounded below by the inverse distance
+of a nearby exterior intersection of facet hyperplanes, and above by a sum of inverse totals of mixed elementary laws. On
+the Michaelis--Menten class with totals $e<s$ the least degree for a simple relaxation of the product is between
+$1+e/(s-e)$ and $\lceil e/(s-e)\rceil+3$, and exactly $1+e/(s-e)$ for integer ratios at least $2$, while one auxiliary species brings it
+down to $3$. Recognizing level (i) is polynomial; recognizing level (ii) is coNP-complete for general
+descriptions by inequalities, and polynomial for a fixed number of conservation laws. As an application, the invariant region of a known trap of the Ercsey-Ravasz--Toroczkai
+SAT solver is a conversion network with $22$ channels on $16$ slacks, and (ii) explains why this certificate is specific to
+the field.
 \end{abstract}
 
 \maketitle
@@ -174,6 +184,38 @@ For $N=2^k$ the data have $O(k)$ bits while the degree is $2^k+1$. The degree
 measures the molecularity of the reactions. An auxiliary species is thus worth an
 exponential amount of molecularity.
 
+\subsection{Stoichiometric classes and recognition}
+The polytopes $g(P)=Y\cap\Rp^m$ are exactly the bounded stoichiometric compatibility classes
+$S_\omega=\{y\ge0:\Omega y=\omega\}$ of reaction networks: take for $\Omega$ a basis of the
+left kernel of $G$ and $\omega=\Omega b$. A conservative kinetic lift is then a network on the
+same species that conserves every law of $\Omega$. \Cref{sec:stoich} translates
+\cref{thm:main}. Call a conservation law \emph{elementary} if its support is minimal, and
+call its constant value on the class its \emph{total}. The facet arrangement is simple if
+and only if no elementary law has total $0$ (\cref{lem:circlaw}). The sufficiency directions
+do not need the facet hypothesis (\cref{lem:suffdesc}). This gives \cref{thm:stoich}:
+\begin{itemize}
+\item for totals outside finitely many hyperplanes, one for each elementary law with
+coefficients of both signs, every admissible dynamics on the class is a mass-action system
+on the same species, with the same conservation laws and no auxiliary species;
+\item if every elementary law is sign-definite, this holds on every class, with molecularity
+at most $\delta_0+d$, independent of the totals;
+\item in general the molecularity is at most $\delta_0$ plus a sum of $d$ terms
+$\lceil B_c\rceil+1$, where $B_c$ is of the order of $1/|\text{total of }c|$.
+\end{itemize}
+For the Michaelis--Menten mechanism with totals $e<s$ the class is the trapezoid of
+\cref{thm:degintro}(c), and the cost of a simple relaxation $\dot P=e-hP$, with
+$h=e/(s-e)$, is between $1+h$ and $\lceil h\rceil+3$ (\cref{prop:mm}). It is unbounded as
+$s\downarrow e$. In the futile cycle the bad totals are $s\in\{e,f,e+f\}$
+(\cref{ex:futile}).
+
+\Cref{sec:recog} asks how hard it is to tell the levels apart. Level (i) is a Gaussian
+elimination. Level (ii) is polynomial for a fixed number of conservation laws, and deciding
+that it fails is NP-complete in general, by a reduction from the singular-minor problem of
+Chistov, Fournier, Gurvits and Koiran (\cref{prop:recog}). For level (iii) we only quote the
+known NP-hardness of degeneracy testing. An exact program in Rust lists the elementary
+laws, their totals, the numbers $B_c$, the vertices and the three levels for a given network
+(\cref{sec:checks}).
+
 Finally, in \cref{sec:trap} we revisit the invariant region used in
 paper~B~\cite{PaperB} to prove that the continuous-time SAT solver of
 Ercsey-Ravasz and Toroczkai can be trapped. Its $8$-dimensional polytope has
@@ -204,6 +246,10 @@ given kind if and only if $P$ lies in the corresponding class. The classes are n
 (\cref{sec:open}).
 \item Which polytopes admit universal \emph{conversion} networks with auxiliary species (\cref{q:convaux}).
 \item With integer stoichiometry: the minimal molecularity and number of reactions of a universal lift.
+\item A general lower bound in terms of the totals of mixed elementary laws: we have one only at
+vertices of the kind of \cref{thm:edge}, and on the Michaelis--Menten class (\cref{q:totals}).
+\item Hardness of recognizing level (ii) for descriptions with one inequality per facet, and of
+level (iii) for such descriptions (\cref{prop:recog}).
 \end{itemize}
 
 \subsection{What is new and what is not}
@@ -236,10 +282,24 @@ sufficient condition stated equation by equation: in $\dot x_i=F_i(x)$, the mono
 degree in $x_i$ have positive coefficients, in the spirit of the absence of negative cross-effects of
 H\'ars and T\'oth~\cite{HarsToth79}; its Proposition~1 lowers the degree of each dependent variable to one on the
 polytope. It does not classify polytopes and gives no degree bounds, so it does not overlap with
-\cref{thm:main} or \cref{thm:degintro}. The determinantal formula for $\chi$ and the expression of
+\cref{thm:main} or \cref{thm:degintro}. A second preprint of the same author~\cite{Ale26b} counts and constructs phase
+portraits of planar three-component mass-action systems, and Plesa, Erban, Gasull and Craciun~\cite{PEGC26} realize ovals of
+algebraic curves as limit cycles of chemical systems. In these works the dynamics is constructed; here it is given, and the
+question is on which polytopes every admissible one is realizable. The determinantal formula for $\chi$ and the expression of
 $K/\chi$ as a weighted least-squares projection are classical in other
 guises~\cite{BTT90,DW17}; what we add is that clearing the denominator preserves
 the kinetic form.
+
+For reaction networks, the realization problem studied by Craciun, Johnston, Szederk\'enyi,
+Tonello, T\'oth and Yu~\cite{CJSTTY20} fixes the differential equation on the whole orthant;
+here only its trace on one compatibility class is fixed, and every conservation law must
+survive. Compilers of polynomial ODEs into networks~\cite{FLBP17,HFS20,CH26} encode signed
+values by pairs of species; \cref{thm:stoich} shows that for dynamics that already respect a
+class with generic totals no such encoding is needed. We did not find in this literature an
+open question that \cref{thm:stoich} answers; we present it as a structural statement. The
+complexity results of \cref{sec:recog} rest on known hardness results for singular minors
+\cite{CFGK03} and for degeneracy in linear programming~\cite{CKM82,Dye83,FLM97}; the
+reduction for level (ii) is ours.
 
 The motivation of the companion notes, namely the length of trajectories in the
 sense of Bournez, Gra\c{c}a and Pouly~\cite{BGP17}, is now largely covered by
@@ -258,7 +318,8 @@ paper bears on the complexity of SAT.
 \subsection{Organisation}
 \Cref{sec:setup} fixes definitions. \Cref{sec:noaux} proves (b),
 \cref{sec:aux} proves (c), \cref{sec:degree} treats degrees,
-\cref{sec:conv} proves (a), \cref{sec:trap} is the application to paper~B, and
+\cref{sec:conv} proves (a), \cref{sec:stoich} reads the results on stoichiometric classes,
+\cref{sec:recog} treats recognition, \cref{sec:trap} is the application to paper~B, and
 \cref{sec:open} lists open questions. Exact and numerical checks of the
 statements on small cases are described in \cref{sec:checks}.
 
@@ -981,6 +1042,284 @@ networks. We do not know which polytopes admit universal conversion networks onc
 auxiliary species are allowed (\cref{q:convaux}).
 \end{remark}
 
+\section{Stoichiometric compatibility classes}\label{sec:stoich}
+
+In this section we read the classification in the language of reaction networks. The
+polytopes of the previous sections are then the stoichiometric compatibility classes,
+and the conditions of \cref{thm:main} become conditions on the conservation laws and on
+their totals.
+
+\subsection{Setting}
+Let $\Omega\in\Q^{d\times m}$ have rank $d$, let $y^0\in\Q^m$ have all entries positive,
+and put $\omega=\Omega y^0$. The set
+\[
+S_\omega=\{y\in\Rp^m:\ \Omega y=\omega\}
+\]
+is the stoichiometric compatibility class of $y^0$ for every network on $m$ species whose
+stoichiometric subspace lies in $\ker\Omega$; such classes are polyhedra (see the survey of
+Feliu and Shiu~\cite{FS25}). We assume that $S_\omega$ is bounded. Its recession cone is
+$\ker\Omega\cap\Rp^m$, so this holds for one $\omega$ if and only if it holds for all; by
+Stiemke's alternative it means that some conservation law has all coefficients positive. Fix a basis of $\ker\Omega$, the columns of
+$G\in\Q^{m\times n}$ with $n=m-d$, and put $b=y^0$ and $g(x)=b+Gx$. Then
+$P=\{x\in\R^n:g(x)\ge0\}$ is a compact polytope of dimension $n$, the point $0$ satisfies
+$g(0)=y^0>0$, and $g(P)=S_\omega$.
+
+Unlike in \cref{sec:setup}, a species need not define a facet of $S_\omega$, and two
+species may define the same facet. For instance, in the Michaelis--Menten class below with
+$s<e$ the enzyme never vanishes. A \emph{dynamics on $S_\omega$} is a polynomial
+field $F$ on $\R^n$; in species coordinates it is the field $GF$ on the affine space
+$\{\Omega y=\omega\}$. It is \emph{admissible} if it passes the local test
+(\cref{def:local}). That definition is stated on the whole hyperplane $\{g_i=0\}$, so it
+makes sense for every species. A \emph{realization without auxiliary species} is a lift in
+the sense of \cref{def:lift} with $k=0$. By \cref{rem:crn}, it is the mass-action system
+of a network on the same $m$ species, whose stoichiometric subspace lies in $\ker\Omega$
+and whose equations coincide with $GF$ on the class. Such a network conserves every law
+$\ell y$ with $\ell\in\operatorname{row}(\Omega)$, on every class and for all rate
+constants.
+
+\begin{lemma}\label{lem:suffdesc}
+The sufficiency parts of \cref{thm:noaux}, of \cref{thm:upper} and of \cref{thm:aux}, and
+\cref{lem:det}, hold for every description $P=\{g\ge0\}$ of a compact polytope of dimension
+$n$ such that some point of $P$ has all $g_i>0$. In \cref{thm:aux}, ``$P$ simple'' is then
+replaced by: at every point of $P$, the rows $G_i$ with $g_i=0$ are linearly independent.
+\end{lemma}
+
+\begin{proof}
+We go through the proofs. The vector $\lambda>0$ with $\lambda G=0$ and $\lambda b=1$ comes from
+Gordan's alternative and compactness only. Step~1 of \cref{thm:noaux} uses circuits and
+$\lambda$. Step~2 and \cref{lem:local} are algebraic. In \cref{thm:upper}, $B_L>0$ when
+$b_L\ne0$ because no $g_i$ vanishes identically on $P$, and the affine Farkas lemma holds for
+any description. The proof of \cref{lem:det}(4) is a statement about the active rows of the
+description. \Cref{thm:aux} uses only \cref{lem:det,lem:Kkin} and $\chi>0$ on $g(P)$.
+\end{proof}
+
+The necessity parts use the relative interiors of facets, and need the hypothesis of
+\cref{sec:setup}: every species defines a facet, and distinct species define distinct
+facets.
+
+\subsection{Elementary conservation laws}
+Call a nonzero $c\in\operatorname{row}(\Omega)$ an \emph{elementary conservation law} if its
+support is minimal for inclusion. Given its support, $c$ is unique up to a scalar factor.
+Write $c=\xi^\top\Omega$. The law takes the constant value
+\[
+\tau_c(\omega)=c\cdot y=\xi\cdot\omega\qquad(y\in S_\omega),
+\]
+its \emph{total}. Call $c$ \emph{sign-definite} if its nonzero entries have one sign, and
+\emph{mixed} otherwise. A sign-definite law has $\tau_c\ne0$, since $y^0>0$.
+
+\begin{lemma}\label{lem:circlaw}
+A set $L\subseteq[m]$ is a circuit of rows of $G$ if and only if $L$ is the support of an
+elementary conservation law $c$, and the relation of the circuit is $\sum_{i\in L}c_iG_i=0$.
+The hyperplanes $\{g_i=0\}$, $i\in L$, have a common point in $\R^n$ if and only if
+$\tau_c(\omega)=0$. Hence the arrangement of the hyperplanes $\{g_i=0\}$ is simple if and
+only if no elementary conservation law has total $0$.
+\end{lemma}
+
+\begin{proof}
+A vector $\mu\in\R^m$ satisfies $\mu^\top G=0$ if and only if
+$\mu\in(\operatorname{im}G)^\perp=(\ker\Omega)^\perp=\operatorname{row}(\Omega)$. So the
+linearly dependent sets of rows of $G$ are the sets that contain the support of a nonzero
+vector of $\operatorname{row}(\Omega)$, and the minimal ones are the supports of elementary
+laws. Let $L$ be a circuit with relation $c$. Then $\operatorname{rank}G_L=|L|-1$, and the
+left kernel of $G_L$ is spanned by $c_L$. The system $G_Lx=-b_L$ is solvable if and only if
+$c_L\cdot b_L=0$, that is, $c\cdot y^0=\tau_c(\omega)=0$. The last sentence is
+\cref{thm:noaux}, which says that the arrangement is simple if and only if no circuit has
+a common zero.
+\end{proof}
+
+\begin{theorem}\label{thm:stoich}
+Let $S_\omega$ be bounded, and let $c$ run over the elementary conservation laws. For a
+law with $\tau_c\ne0$ put
+\[
+B_c(\omega)=\max_{y\in S_\omega}\ \frac{1}{|\tau_c(\omega)|}\sum_{i:\ c_i\tau_c(\omega)<0}|c_i|\,y_i,
+\qquad \beta_c=\lceil B_c\rceil+1,
+\]
+and let $D_\omega$ be the sum of the $d$ largest numbers $\beta_c$.
+\begin{enumerate}
+\item[(a)] If no mixed elementary law has total $0$, every admissible dynamics on $S_\omega$
+whose local test certificates have a kinetic extension of degree $\delta_0$
+(\cref{lem:local}) has a realization without auxiliary species of degree at most
+$\delta_0+D_\omega$.
+\item[(b)] If every elementary law is sign-definite, then $B_c=0$ for all $c$, and (a)
+applies to every class with a positive point, with degree at most $\delta_0+d$, whatever
+the totals.
+\item[(c)] The totals $\omega$ excluded in (a) lie in the union of the hyperplanes
+$\{\omega:\ \xi\cdot\omega=0\}$, one for each mixed elementary law $c=\xi^\top\Omega$. These
+finitely many hyperplanes depend only on $\Omega$.
+\item[(d)] Suppose that every species defines a facet of $S_\omega$ and that distinct species
+define distinct facets. If some elementary law has total $0$, then some admissible dynamics
+on $S_\omega$ has no realization without auxiliary species. If, moreover, some vertex of
+$S_\omega$ has more than $n$ vanishing coordinates, some admissible dynamics has no
+realization with any number of auxiliary species started at positive, locally bounded
+values.
+\item[(e)] If every vertex of $S_\omega$ has exactly $d$ positive coordinates, every admissible
+dynamics has a realization with one auxiliary species (\cref{thm:aux}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By \cref{lem:circlaw}, the arrangement is simple, and \cref{thm:upper} applies through
+\cref{lem:suffdesc}. For the circuit $L=\operatorname{supp}c$ we have
+$c\cdot g(x)=c\cdot y^0+c^\top Gx=\tau_c$, so the identity $\sum_{i\in L}\nu_{L,i}g_i=1$ of
+\eqref{eq:BL} holds with $\nu_L=c_L/\tau_c$. Its negative coefficients are the
+$c_i/\tau_c$ with $c_i\tau_c<0$, so $B_L=B_c$, and $D_P=D_\omega$.
+(b) If $c\ge0$, then $\tau_c>0$ and $\nu_L\ge0$, so $b_L=0$; the case $c\le0$ is the same.
+Then every $\beta_c$ equals $1$, and $D_\omega\le d$.
+(c) is the formula $\tau_c=\xi\cdot\omega$, together with the remark that sign-definite laws
+never have total $0$.
+(d) Under the facet hypothesis we are in the setting of \cref{sec:setup}. The first claim
+is the necessity part of \cref{thm:noaux}, by \cref{lem:circlaw}. For the second, a vertex
+with more than $n$ vanishing coordinates has linearly dependent active rows, so $P$ is not
+simple, and \cref{thm:auxnec} applies.
+(e) At a vertex the active rows have rank $n$. So they are independent at every vertex if
+and only if each vertex has exactly $n$ vanishing coordinates. Every point of $P$ has its
+active set contained in that of a vertex of its smallest face. Apply \cref{lem:suffdesc}.
+\end{proof}
+
+In words: on a class with generic totals, every dynamics that respects the boundary of the
+class, in the sense of the local test, is a mass-action system on the same species with the
+same conservation laws. No encoding of signed quantities by pairs of species~\cite{FLBP17} and
+no extra species are needed. The price is the molecularity, and it is governed by how close
+to zero the totals of the mixed elementary laws are. When all elementary laws are
+sign-definite, for instance for networks whose laws are positive on disjoint sets of species,
+the price is bounded by $\delta_0+d$ on every class.
+
+\subsection{Michaelis--Menten: the cost grows like $e/(s-e)$}
+Take the four species $E,S,C,P$ of the mechanism $E+S\rightleftharpoons C\to E+P$, with the
+laws $E+C=e$ and $S+C+P=s$, where $e,s>0$. The elementary laws are $E+C$ and $S+C+P$, which
+are sign-definite, and $E-S-P$, which is mixed with total $e-s$. By \cref{thm:stoich}, for
+$s\ne e$ every admissible dynamics on the class has a realization on $E,S,C,P$ that conserves
+both laws, without auxiliary species. The class is the trapezoid of \cref{prop:trap}.
+
+\begin{proposition}\label{prop:mm}
+Let $s>e>0$ and $h=e/(s-e)$. On the class $\{E+C=e,\ S+C+P=s\}$ consider the dynamics
+\[
+\dot E=\dot C=0,\qquad \dot P=-\dot S=e-hP .
+\]
+It is admissible. The least degree $D$ of a realization without auxiliary species satisfies
+\[
+1+h\ \le\ D\ \le\ \lceil h\rceil+3,
+\]
+and $D=h+1$ when $h$ is an integer at least $2$. With one auxiliary species started at a
+positive value the least degree is $3$. In particular, $D\to\infty$ as $s\downarrow e$.
+\end{proposition}
+
+\begin{proof}
+Put $x=E/e$, $X=C/e$, $z=P/e$, $w=S/e$ and $\delta=1/h$. The class becomes the trapezoid with
+slacks $x$, $X=1-x$, $z$, $w=\delta+x-z$, and the dynamics becomes $\dot x=0$, $\dot z=1-hz$.
+Rescaling the species by the constant $e$ preserves kinetic form, the stoichiometric subspace
+and the degree. For integer $h=N\ge2$ this is \cref{prop:trap}, items (1), (3) and (4). For
+real $h$ the field passes the local test: the traces are $0$ on $x=0$ and on $X=0$, $1$ on
+$z=0$, and $x/\delta$ on $w=0$. The proof of the lower bound in \cref{prop:trap}(1), that is
+\cref{thm:edge} at the vertex $0$ with $\tau=\delta$ and $\rho=0$, gives $D\ge1+1/\delta$.
+For the upper bound, the kinetic extension with $z$-entry $1-hz$ and $w$-entry $hx-hw$ (equal
+to $-(1-hz)$ on the class) has degree $\delta_0=1$. The three elementary laws have
+$\beta=1,1,\lceil h\rceil+1$, and $d=2$, so \cref{thm:stoich}(a) gives
+$D\le1+(\lceil h\rceil+1)+1$. The degree $3$ with one auxiliary species is
+\cref{prop:trap}(3),(4), whose proofs do not use integrality of $N$.
+\end{proof}
+
+At $s=e$ the mixed law has total $0$, so \cref{thm:stoich}(a) does not apply. The species $E$
+is then not a facet: it vanishes only at the vertex $C=e$, $S=P=0$. Hence (d) does not apply
+either, and we do not know whether that class has universal realizations.
+
+\begin{example}[futile cycle]\label{ex:futile}
+For $E+S_0\rightleftharpoons C_1\to E+S_1$ and $F+S_1\rightleftharpoons C_2\to F+S_0$, with
+laws $E+C_1=e$, $F+C_2=f$ and $S_0+S_1+C_1+C_2=s$, the elementary laws are the three
+sign-definite ones and the mixed laws $E-S_0-S_1-C_2$, $F-S_0-S_1-C_1$ and $E+F-S_0-S_1$,
+with totals $e-s$, $f-s$ and $e+f-s$ (computed exactly by the program of
+\cref{sec:checks}). So for $s\notin\{e,f,e+f\}$ every admissible dynamics has a
+realization on the six species, without auxiliary species. For $(e,f,s)=(1,2,3)$ all six
+species are distinct facets and the vertex $C_1=1$, $C_2=2$ has four vanishing species. By
+\cref{thm:stoich}(d), that class has an admissible dynamics with no realization, even with
+auxiliary species started at positive values. For $(e,f,s)=(1,2,5)$ the bound of
+\cref{thm:stoich}(a) is $\delta_0+7$.
+\end{example}
+
+\section{Recognizing the three levels}\label{sec:recog}
+
+The data are $b\in\Q^m$ and $G\in\Q^{m\times n}$, or equivalently $\Omega$ and $y^0$. The size
+is the bit size of the data.
+
+\begin{proposition}\label{prop:recog}
+\leavevmode
+\begin{enumerate}
+\item Given a facet description, level (i) of \cref{thm:main} is decidable in polynomial
+time: compute one basis $J$ and test \eqref{eq:test}. Whether a description has one
+inequality per facet can be checked by linear programming.
+\item Level (ii), that is, simplicity of the arrangement, is decidable in time polynomial in
+the size times $m^{\min(d-1,\,n+1)}$. Hence it is polynomial when the number $d$ of
+conservation laws, or the dimension $n$, is fixed.
+\item Deciding whether the arrangement $\{g_i=0\}$ of a description with $P$ compact and
+$g(0)>0$ is \emph{not} simple is NP-complete.
+\item Deciding whether a polytope given by inequalities is simple is NP-hard~\cite{CKM82,Dye83},
+even in the strong sense~\cite{FLM97}; we use the statement of~\cite[Lemma~6.1]{BS22}, and
+we have not checked whether the hard instances have one inequality per facet.
+\item For fixed $D$, the existence of a realization without auxiliary species of degree at
+most $D$ is a linear feasibility problem in the vectors $v_\alpha$ of \eqref{eq:rep}, with
+$\binom{m+D}{D}n$ unknowns.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) \Cref{thm:conv}. Redundancy of an inequality, or equality of two facets, is decided by
+maximizing and minimizing $g_i$ over $P$ with the other inequalities.
+(2) By \cref{lem:circlaw} we must list the elementary laws and their totals. An elementary law
+$c$ vanishes on a set $Z$ with $|Z|=d-1$ such that the vectors of $\operatorname{row}(\Omega)$
+vanishing on $Z$ form the line $\R c$: take $Z$ inside the zero set of $c$ with
+$\operatorname{rank}\Omega_Z=d-1$. So it suffices to solve $\binom{m}{d-1}$ linear systems.
+Alternatively, list the circuits of rows of $G$; they have at most $n+1$ elements.
+(3) Membership in NP: a certificate is a set $L$ of at most $n+1$ indices with
+$\operatorname{rank}G_L<|L|$ and $\operatorname{rank}(G_L\,|\,b_L)=\operatorname{rank}G_L$.
+A non-simple arrangement has such a set: a circuit inside a dependent active set. For hardness
+we reduce from the following problem, which is NP-complete~\cite{CFGK03} (we rely on the statement in the abstract and introduction of~\cite{CFGK03}, not on its proof): given an integer
+$N\times M$ matrix, decide whether some $N\times N$ submatrix is singular. Let the columns
+be $w_1,\dots,w_M\in\mathbb Z^N$. If some $w_i$ is zero, or the rank is less than $N$, the
+answer is yes. Otherwise let $H$ bound the entries and put $\sigma=H+2$ and
+$\phi=(1,\sigma,\dots,\sigma^{N-1})$. Then $\phi\cdot w_i\ne0$ for all $i$, by Cauchy's bound
+on the roots of the nonzero polynomial $\sum_jw_{ij}t^{j-1}$. The map
+$w\mapsto(w_1,\dots,w_{N-1},\phi\cdot w)$ is invertible. Let $u_i\in\Q^{n}$, $n=N-1$, be the
+first $n$ coordinates of the image of $w_i$ divided by $\phi\cdot w_i$. Then $N$ of the $w_i$
+are dependent if and only if the corresponding $N$ points $u_i$ are affinely dependent.
+
+Next choose an integer $t$ such that the moment point $p_t=(t,t^2,\dots,t^n)$ lies in no affine
+hull $\operatorname{aff}(u_A)$ of dimension less than $n$, $A\subseteq[M]$. For each such $A$,
+some minor of the matrix of the vectors $u_a-u_{a_0}$ and $p_t-u_{a_0}$ is a nonzero polynomial
+in $t$ of degree at most $n$, since the moment curve lies in no proper affine subspace. After
+clearing denominators its coefficients are integers bounded by a number $\Gamma$ of bit size
+polynomial in the input, by Hadamard's bound. So $t=\Gamma+2$ works for all $A$ at once. Put
+$z=-p_t$ and consider the hyperplanes
+\[
+H_i=\{x\in\R^n:\ (u_i+z)\cdot x=1\},\qquad H'_i=\{x:\ (u_i+z)\cdot x=-R_i\},\qquad R_i=K^i,
+\]
+with $K$ an integer, chosen below, of polynomial bit size. Then $P=\{x:-R_i\le(u_i+z)\cdot x\le1\}$ is
+compact, because the $u_i+z$ span $\R^n$ (the rank is $N$), and $g(0)>0$.
+
+If $N$ of the points $u_i$, $i\in A$, are affinely dependent, then $\operatorname{aff}(u_A+z)$
+has dimension less than $n$ and does not contain $0$. So it lies in an affine hyperplane
+$\{y:h\cdot y=1\}$, and the $N=n+1$ hyperplanes $H_i$, $i\in A$, all pass through the point
+$h$: the arrangement is not simple. Conversely, let a point $x$ lie on hyperplanes with
+dependent normals, and let $L$ be a circuit among them, with relation $\mu$. If $L$ uses only
+hyperplanes $H_i$, then $\sum_{i\in L}\mu_i(u_i+z)=0$; evaluating at $x$ gives
+$\sum_{L}\mu_i=0$, so $\sum_{L}\mu_iu_i=0$. Thus the points $u_L$ are affinely dependent,
+and so is any set of $N$ of the points that contains them; such a set exists because
+$|L|\le n+1=N\le M$. If $L$ uses some $H'_i$, solvability requires
+$\sum_{i\in L_1}\mu_i=\sum_{i\in L_2}\mu_iR_i$, where $L_1,L_2$ are the indices of the $H$- and
+$H'$-hyperplanes. Here $L_2\ne\emptyset$ and $\mu$ can be taken integral with entries bounded
+by $n!\,\Gamma'^n$, where $\Gamma'$ bounds the numerators and denominators. The term of the
+largest index in $L_2$ dominates once $K>2M\,n!\,\Gamma'^n$, so the equation fails. Hence the
+arrangement is not simple if and only if some $N\times N$ submatrix is singular.
+(4) is the cited result; we have not read the original proofs. (5) The conditions of \eqref{eq:rep} are linear equations in the
+coefficients and sign conditions on $G_iv_\alpha$.
+\end{proof}
+
+So level (ii) is hard to recognize in general, but easy for networks with few conservation
+laws, which is the usual situation in applications. The program of \cref{sec:checks}
+implements (2) and also computes $B_c$ and the vertices exactly. The reduction in (3)
+produces descriptions that need not have one inequality per facet. So we have not shown that
+recognizing level (ii) is hard for facet descriptions; by \cref{lem:suffdesc}, it is the
+description-level property that the realizations of \cref{thm:stoich}(a) need.
+
 \section{Application: the trap of paper B}\label{sec:trap}
 
 Paper~B~\cite[Thm.~1.1]{PaperB} proves that for the four clauses of
@@ -1071,6 +1410,14 @@ while that bound is below $3$ and the sum over all circuits gives $27$
 (\cref{sec:checks}): the bound at a single vertex can be far from the truth.
 \end{question}
 
+\begin{question}\label{q:totals}
+Fix $\Omega$ and a mixed elementary law $c$, and let the totals $\omega$ tend to a point of
+$\{\tau_c=0\}$ while the other totals stay away from $0$. Does the least degree of a universal
+realization without auxiliary species tend to infinity, at rate $1/|\tau_c|$? This holds for
+Michaelis--Menten (\cref{prop:mm}). What happens on the degenerate classes in which some species
+is not a facet, such as the Michaelis--Menten class with $s=e$?
+\end{question}
+
 \begin{question}\label{q:convaux}
 Which polytopes admit universal conversion networks with auxiliary species? The
 determinantal lift is not of conversion type.
@@ -1082,7 +1429,7 @@ minimal number of reactions, of a universal lift?
 \end{question}
 
 \section{Verification}\label{sec:checks}
-The directory \texttt{tests/} contains Python scripts, each with its recorded output.
+The directory \texttt{code/tests/} contains Python scripts, each with its recorded output.
 \begin{itemize}
 \item \texttt{test\_hierarchy.py}: exact classification of eight examples, including
 $P_B$, into the three classes of \cref{thm:main}.
@@ -1116,17 +1463,32 @@ polytopes, for two different rules of choice of the circuit.
 looking for a lift of degree $2$ on $T_N$ with one to three auxiliary species
 taking random positive values at grid points (none found), with the controls of
 \cref{prop:trap}(3).
+\item \texttt{code/kinlevel} (Rust, exact rational arithmetic, no solver): for a conservation
+matrix $\Omega$ and a positive state, it lists the elementary conservation laws, their totals,
+the numbers $B_c$ and $\beta_c$, the vertices, which species are facets, the three levels and
+the bound $D_\omega$ of \cref{thm:stoich}. Examples: Michaelis--Menten for
+$s\in\{\tfrac12,1,\tfrac{65}{64},\tfrac98,\tfrac32,2\}$ with $e=1$ (for $s=1+1/N$ it gives
+$B=N$ and $D_P=N+2$, as in \cref{prop:trap}), the futile cycle of \cref{ex:futile} with
+$(e,f,s)=(1,2,5)$ and $(1,2,3)$, and a product of simplices. The binary
+\texttt{reduction\_check} runs the reduction of \cref{prop:recog}(3) on $289$ random integer
+$3\times5$ matrices ($178$ with a singular $3\times3$ minor, $111$ without) and checks that the
+arrangement is non-simple exactly for the former, with and without the parallel hyperplanes
+$H'_i$; there $t$ is the least integer that works rather than the bound of the proof. Output in
+\texttt{code/kinlevel/examples\_output.txt}.
 \end{itemize}
+
 The LP computations are numerical sanity checks; the proofs are the ones in the
 text.
 
 \subsection*{Lean formalization}\label{sec:lean}
+\begin{sloppypar}
 The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
-\url{https://github.com/Ruwad-io/paper-kinetic-representations} (files \texttt{KineticRepresentations/F*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+\url{https://github.com/Ruwad-io/paper-kinetic-representations} (files \texttt{KineticRepresentations/}\allowbreak\texttt{F*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
 axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
 when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
 Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
 The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\end{sloppypar}
 \begin{itemize}
 \item \emph{Checked:} Theorem~\ref{thm:edge}, Corollary~\ref{cor:edgefield}, Theorem~\ref{thm:auxnec}, Lemma~\ref{lem:Kkin}; Theorem~\ref{thm:degintro} (part (a)); Lemma~\ref{lem:det} (parts (2) and (4)); Proposition~\ref{prop:trap} (parts (1), (3), (4); in particular the exact minimal degree $N+1$).
 \item \emph{Partly checked:} Theorem~\ref{thm:noaux}, Theorem~\ref{thm:main} (the necessity directions); Theorem~\ref{thm:aux} (the construction, given $\widetilde W$; not the degree bounds); Lemma~\ref{lem:local} (one direction); Proposition~\ref{prop:trap} (part (2): the splitting identities and the depth bound).
@@ -1142,6 +1504,9 @@ The author used generative AI tools in the preparation of this work, including f
 \bibitem{Ale26} B. V. Alekseev, \emph{On the realization of prescribed phase portraits
 and limit cycles in polynomial kinetic systems with conservation laws}, preprint,
 Zenodo, 12 December 2026, doi:10.5281/zenodo.25136090.
+
+\bibitem{Ale26b} B. V. Alekseev, \emph{Hierarchy of separatrix manifolds in planar systems of chemical kinetics:
+combinatorial estimates and constructive synthesis}, preprint, Zenodo, 12 December 2026, doi:10.5281/zenodo.25134030.
 
 \bibitem{BTT90} A. Ben-Tal and M. Teboulle, \emph{A geometric property of the least
 squares solution of linear equations}, Linear Algebra Appl. 139 (1990), 165--170,
@@ -1198,9 +1563,12 @@ doi:10.4230/LIPIcs.DNA.28.7; arXiv:2206.06594.
 coordinates}, Found. Comput. Math. 20 (2020), 1135--1173,
 doi:10.1007/s10208-019-09441-z; arXiv:1904.02123.
 
-\bibitem{PaperA} S.~Mohamed, \emph{Approximating spanning trees and matchings with tropical circuits}, manuscript, 2026.
+\bibitem{PaperA} S.~Mohamed, \emph{Approximating spanning trees and matchings with tropical circuits}, preprint, Zenodo, 2026, doi:10.5281/zenodo.25446041.
 
-\bibitem{PaperB} S.~Mohamed, \emph{Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai}, manuscript, 2026.
+\bibitem{PaperB} S.~Mohamed, \emph{Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai}, preprint, Zenodo, 2026, doi:10.5281/zenodo.25459494.
+
+\bibitem{PEGC26} T. Plesa, R. Erban, A. Gasull and G. Craciun, \emph{From algebraic curves to chemical limit cycles},
+arXiv:2611.40065 (2026).
 
 \bibitem{WB26} T. Baumbach and M. Winter, \emph{Rational barycentric coordinates and low
 degree adjoints}, arXiv:2611.02110 (2026).
@@ -1208,6 +1576,28 @@ degree adjoints}, arXiv:2611.02110 (2026).
 \bibitem{OAI149} OpenAI, \emph{Uniform permanence in weakly reversible mass-action systems},
 AI-generated manuscript, repository \texttt{github.com/openai/math}, folder \texttt{preprints}, item Uniform-Permanence-in-Weakly-Reversible-Mass-Action-Systems-October-5-2026, 5 October 2026.
 (Abstract read; proof not checked.)
+
+
+\bibitem{BS22} C. Babecki and D. Shiroma, \emph{Eigenpolytope universality and graphical
+designs}, arXiv:2209.06349 (2022).
+
+\bibitem{CKM82} R. Chandrasekaran, S. N. Kabadi and K. G. Murty, \emph{Some NP-complete
+problems in linear programming}, Oper. Res. Lett. 1 (1982), 101--104,
+doi:10.1016/0167-6377(82)90006-2.
+
+\bibitem{CFGK03} A. Chistov, H. Fournier, L. Gurvits and P. Koiran, \emph{Vandermonde
+matrices, NP-completeness, and transversal subspaces}, Found. Comput. Math. 3 (2003),
+421--427, doi:10.1007/s10208-002-0076-4.
+
+\bibitem{Dye83} M. E. Dyer, \emph{The complexity of vertex enumeration methods}, Math. Oper.
+Res. 8 (1983), 381--402, doi:10.1287/moor.8.3.381.
+
+\bibitem{FS25} E. Feliu and A. Shiu, \emph{From chemical reaction networks to algebraic and
+polyhedral geometry -- and back again}, arXiv:2501.06354 (2025).
+
+\bibitem{FLM97} K. Fukuda, T. M. Liebling and F. Margot, \emph{Analysis of backtrack
+algorithms for listing all vertices and all faces of a convex polyhedron}, Comput. Geom. 8
+(1997), 1--12, doi:10.1016/0925-7721(95)00049-6.
 
 \end{thebibliography}
 \end{document}
