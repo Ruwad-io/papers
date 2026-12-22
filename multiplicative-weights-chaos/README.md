@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543812](https://doi.org/10.5281/zenodo.25543812).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25544312](https://doi.org/10.5281/zenodo.25544312).
 
 <!-- figure -->
 ![A square of starting habits split into two coloured regions by one thin rising line.](figure.png)
@@ -68,7 +68,7 @@ Rust command `learning_cover` of the open-source library dynacert (https://githu
   title  = {Chaos on a basin boundary in exponential multiplicative weights},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25543812},
+  doi    = {10.5281/zenodo.25544312},
   url    = {https://github.com/Ruwad-io/paper-multiplicative-weights-chaos}
 }
 ```
