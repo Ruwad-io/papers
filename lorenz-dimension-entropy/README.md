@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25506574](https://doi.org/10.5281/zenodo.25506574).
 
+<!-- figure -->
+![The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.](figure.png)
+
+*The Lorenz system at r = 28, side view (x across, height z up). The path winds around two eyes and switches sides in an order that cannot be predicted. Integrated numerically, for illustration; the proof uses one rigorously checked region of this picture.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 The Lorenz equations, a simple model of convection in the air, are the classic example of chaos: the
