@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25507443](https://doi.org/10.5281/zenodo.25507443).
 
+<!-- figure -->
+![A square of starting habits split into two coloured regions by one thin rising line.](figure.png)
+
+*Each small square is a starting habit: across, how often driver one takes road A; up, the same for driver two. Vermilion starts end with driver one on A; blue starts with driver two on A. They meet along one rising line, where the learning can be chaotic. Computed with the paper’s central game.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Two drivers choose each morning between two roads. Each prefers the road the other does not take.
