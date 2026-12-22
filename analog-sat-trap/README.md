@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459494](https://doi.org/10.5281/zenodo.25459494).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25544735](https://doi.org/10.5281/zenodo.25544735).
 
 <!-- figure -->
 ![Sketch of a flow in a square in which a region of paths spirals into the centre.](figure.png)
@@ -64,7 +64,7 @@ File names cited in the paper are relative to `code/`.
   title  = {Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25459494},
+  doi    = {10.5281/zenodo.25544735},
   url    = {https://github.com/Ruwad-io/paper-analog-sat-trap}
 }
 ```

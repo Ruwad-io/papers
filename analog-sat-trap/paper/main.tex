@@ -41,7 +41,7 @@
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
 
-\date{}
+\date{22 December 2026 (version 3)}
 
 \subjclass[2020]{Primary 34D05; Secondary 37C75, 68W99}
 \keywords{Boolean satisfiability, analog computing, continuous-time dynamical system, invariant region, XORSAT, computer-assisted proof}
@@ -63,6 +63,8 @@ a spectral condition gives return to the centre from an open set. The trap sets 
 \maketitle
 
 \section{Introduction}
+
+The analog SAT solver of Ercsey-Ravasz and Toroczkai is a system of differential equations whose trajectories are meant to lead to a solution of a Boolean formula. It was stated in 2012 that this happens for every satisfiable formula, from almost all initial conditions. Can the solver nevertheless be trapped? Numerical observations of Pershin and Nguyen on parity formulas suggested that it can. We prove it: for explicit satisfiable parity formulas there are open sets of initial data from which the spins tend to $0$ and no solution is ever read. The trap sets that we certify are small, and we do not determine their measure.
 
 \subsection{The solver and a first result}
 Let $F$ be a CNF formula with variables $x_1,\dots,x_N$ and clauses
