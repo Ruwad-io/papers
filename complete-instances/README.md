@@ -4,6 +4,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25458093](https://doi.org/10.5281/zenodo.25458093).
 
+<!-- figure -->
+![The nine points and twelve lines of the smallest affine plane over three elements; four points with no three in a line are marked.](figure.png)
+
+*Nine points, twelve lines (three points each, four directions). One rule sits on every line. In vermilion, four points with no three on a line: a cap set (1 of 54).* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 In the card game SET there are 81 cards, and three cards form a "set" when, for each
