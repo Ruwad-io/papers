@@ -24,7 +24,7 @@
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 21, 2026}
+\date{22 December 2026 (version 3)}
 \keywords{Lorenz system, Hausdorff dimension, topological entropy, special flow, validated integration, real computation}
 \begin{abstract}
 For the classical Lorenz equations we draw two quantitative conclusions from one computer-assisted horseshoe with
@@ -777,6 +777,11 @@ $i$ & $b_i$ & destinations & $i$ & $b_i$ & destinations\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Conclusion}
+One computer-assisted horseshoe of the classical Lorenz flow, with two induced return branches, yields two quantitative facts. A localized subset of the global attractor has positive Hausdorff measure in dimension $2+s$ with $s>10/269$, and this persists under small $C^1$ perturbations of the field. The bi-infinite itineraries of the same horseshoe give a compact invariant set on which the flow has topological entropy greater than $0.57696$ per unit of time. The same flow-clock principle, applied at $r=18$ to a graph of $85$ polynomial tubes, gives entropy greater than $0.296197$.
+
+The bounds are far from sharp, and the dimension bound for the global attractor is weaker than bounds announced in December 2026; its interest is that it is attained on an explicit localized subset and survives perturbation. We do not identify this subset with Tucker's attractor. Better constants need horseshoes with more branches and tighter flight-time enclosures, and no computation here has been formalized in a proof assistant.
 
 \section*{Reproduction and disclosure}
 For $r=28$ the computer-assisted input uses CAPD 6.1.0 \cite{CAPD} and directed interval arithmetic; the verifier,

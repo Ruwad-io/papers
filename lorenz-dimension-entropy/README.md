@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25520939](https://doi.org/10.5281/zenodo.25520939).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543776](https://doi.org/10.5281/zenodo.25543776).
 
 <!-- figure -->
 ![The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.](figure.png)
@@ -78,7 +78,7 @@ sh code/r18-tubes/run.sh
   title  = {Dimension and entropy in flow time for horseshoes of the Lorenz flow},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25520939},
+  doi    = {10.5281/zenodo.25543776},
   url    = {https://github.com/Ruwad-io/paper-lorenz-dimension-entropy}
 }
 ```
