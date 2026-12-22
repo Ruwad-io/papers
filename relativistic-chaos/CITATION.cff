@@ -1,25 +1,25 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole"
+title: "Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole"
 authors:
   - family-names: Mohamed
     given-names: Sameh
     affiliation: "Ruwad, Paris, France"
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
-doi: "10.5281/zenodo.25508676"
-version: "v3"
+doi: "10.5281/zenodo.25543632"
+version: "v4"
 date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/paper-relativistic-chaos"
 type: software
 preferred-citation:
   type: article
-  title: "Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole"
+  title: "Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole"
   authors:
     - family-names: Mohamed
       given-names: Sameh
       orcid: "https://orcid.org/0009-0005-2774-8718"
   year: 2026
   notes: "arXiv: to be added"
-  doi: "10.5281/zenodo.25508676"
+  doi: "10.5281/zenodo.25543632"

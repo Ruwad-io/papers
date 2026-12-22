@@ -1,8 +1,8 @@
-# Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole
+# Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508676](https://doi.org/10.5281/zenodo.25508676).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543632](https://doi.org/10.5281/zenodo.25543632).
 
 <!-- figure -->
 ![Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.](figure.png)
@@ -74,10 +74,10 @@ Expected output: `code/replay-21dec/bornes_bh.txt` (the two loops of lengths 1 a
 ```bibtex
 @misc{Mohamed2026RelativisticChaos,
   author = {Sameh Mohamed},
-  title  = {Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole},
+  title  = {Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25508676},
+  doi    = {10.5281/zenodo.25543632},
   url    = {https://github.com/Ruwad-io/paper-relativistic-chaos}
 }
 ```
