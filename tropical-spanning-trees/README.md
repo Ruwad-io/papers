@@ -4,6 +4,12 @@
 
 Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435817](https://doi.org/10.5281/zenodo.25435817).
 
+<!-- figure -->
+![Star chart of fourteen towns joined by possible roads; the most valuable spanning tree is drawn in gold.](figure.png)
+
+*Fourteen towns, the possible roads and their values. In gold, the most valuable tree: total 79.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Imagine 100 towns and a list of possible roads between them, each with a value. A
