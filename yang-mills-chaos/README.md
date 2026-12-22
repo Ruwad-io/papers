@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508213](https://doi.org/10.5281/zenodo.25508213).
 
+<!-- figure -->
+![A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.](figure.png)
+
+*The valley x²y² seen from above, at one energy: the ball cannot cross the gold walls. It bounces in the centre and dives deep into the four arms, in an order that cannot be predicted. Integrated numerically, for illustration.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Yang–Mills theory describes the forces that hold atomic nuclei together. Its simplest classical
