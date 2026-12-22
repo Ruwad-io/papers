@@ -4,7 +4,7 @@ Three elementary steps of the paper, checked in Lean 4 with Mathlib.
 * `R_gram`, `det_gram`: the Gram map of one gradient step and the determinant identity (3).
 * `cone_decay`: the sequence argument in the proof that an orbit staying near the minimizers
   has geometrically decaying residuals (proof of the theorem on the loss).
-* `count_growth`: the induction behind the entropy bound for the subshift `Y_ℓ`.
+* `count_growth`: the induction behind the entropy bound for the subshift `Y_n`.
 
 Not covered here: the covering relations (checked by the Rust program `checker-shoe`), the
 topological theorem on chains of covering relations, the trapping region, the measure-zero
@@ -132,9 +132,9 @@ theorem cone_decay (μ κ C ε : ℝ) (ρ σ : ℕ → ℝ)
       _ ≤ (κ + 4 * C * ε) * ((κ + 4 * C * ε) ^ n * σ 0) := mul_le_mul_of_nonneg_left ih hq
       _ = (κ + 4 * C * ε) ^ (n + 1) * σ 0 := by ring
 
-/-- Induction behind the entropy bound. Here `a j` counts the words of length `5 j + 1` that
-begin and end with the symbol one, `L = ℓ / 5`, and `Y = X ^ 5`. The hypothesis `hY` is
-`X^{-5} + X^{-ℓ} ≥ 1` multiplied by `Y ^ L`. -/
+/-- Induction behind the entropy bound. Here `a j` counts the words of length `j + 1` of `Y_n`
+that begin and end with the symbol one, `L = n`, and `Y = X ^ 5`. The hypothesis `hY` is
+`X^{-5} + X^{-5n} ≥ 1` multiplied by `Y ^ L`. -/
 theorem count_growth (L : ℕ) (hL : 1 ≤ L) (Y c : ℝ) (hY0 : 0 < Y) (hc : 0 ≤ c) (a : ℕ → ℝ)
     (hY : Y ^ L ≤ Y ^ (L - 1) + 1)
     (hrec : ∀ j, 2 * L ≤ j → a (j - 1) + a (j - L) ≤ a j)

@@ -1,0 +1,17 @@
+damaged file: g-1050356990298-1050572580814-337441667171-338525692720.txt (cone)
+  g-1050356990298-1050572580814-337441667171-338525692720.txt FAILS
+directory damaged-grid: 3871 witnesses, 38099 sets, 41969 covering relations for R^5, each with its cone condition
+every witness passes (E), (C), (R), (D), (G), (X), is for R^5 with n sets, 7 <= n <= 15, and the pairs (0,0), (0,1), ..., (n-2,n-1), (n-1,0), and has X >= 1129602845147 / 2^40 >= exp(0.027), and X >= 1135151482148 / 2^40 >= exp(0.0319) when n <= 12: false
+the parameter boxes lie in the rectangle: true; no two overlap: true; their areas add up to the area of the rectangle: false
+the parameter boxes tile [19/20, 24/25] x [3/10, 37/100]: false
+  loop length 35: 26 witnesses, smallest X = 1150688551798 / 2^40 (about 1.046545141, log X about 0.045494)
+  loop length 40: 438 witnesses, smallest X = 1146372549309 / 2^40 (about 1.042619760, log X about 0.041737)
+  loop length 45: 1016 witnesses, smallest X = 1142832718559 / 2^40 (about 1.039400303, log X about 0.038644)
+  loop length 50: 1411 witnesses, smallest X = 1139867228440 / 2^40 (about 1.036703205, log X about 0.036046)
+  loop length 55: 698 witnesses, smallest X = 1137340210528 / 2^40 (about 1.034404896, log X about 0.033826)
+  loop length 60: 225 witnesses, smallest X = 1135156499101 / 2^40 (about 1.032418822, log X about 0.031904)
+  loop length 65: 12 witnesses, smallest X = 1133247249085 / 2^40 (about 1.030682369, log X about 0.030221)
+  loop length 70: 35 witnesses, smallest X = 1131561301720 / 2^40 (about 1.029149009, log X about 0.028732)
+  loop length 75: 9 witnesses, smallest X = 1130059769654 / 2^40 (about 1.027783373, log X about 0.027404)
+FAIL
+exit code 1
