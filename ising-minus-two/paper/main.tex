@@ -49,7 +49,7 @@
 \email{abonur@ruwad.io}
 
 
-\date{December 20, 2026}
+\date{22 December 2026 (version 3)}
 
 \begin{abstract}
 Let $A$ be the adjacency matrix of a signed graph (entries $0,\pm1$, zero diagonal) and $h$ a rational vector. We study the
@@ -68,6 +68,8 @@ $\lambda^*$ (unless $\mathrm{P}=\mathrm{NP}$).
 \maketitle
 
 \section{Introduction}
+
+Max-Cut is NP-hard in general, but it becomes easy on graphs with enough structure. We ask how its difficulty depends on one spectral parameter, the smallest eigenvalue $\lmin$ of the adjacency matrix. Graphs with $\lmin\ge-2$ are classically understood, and we show that Max-Cut, and more generally the Ising ground state with a field, is polynomial there. We then locate the transition for ordinary graphs: the problem stays polynomial down to about $-2.021$ and is NP-hard beyond about $-2.086$. The interval in between remains open.
 
 For a symmetric integer matrix $A$ with zero diagonal and a vector $h\in\Q^n$ write
 \[
