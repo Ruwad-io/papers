@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25506518](https://doi.org/10.5281/zenodo.25506518).
 
+<!-- figure -->
+![Four nested closed loops in the plane of the two amounts, one for each ratio of speeds, and a path that spirals out onto one of them.](figure.png)
+
+*Amounts of X (across) and Y (up), on log scales. Each closed loop is the rhythm for one ratio λ of the first two speeds: 1.6 (vermilion), 2 (gold), 2.5 (blue), 2.9 (black); the stars are the resting states. As λ grows to 3 the loop shrinks onto its star. The ink path starts next to the resting state at λ = 2 and spirals out onto the gold loop. Integrated numerically, for illustration.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Some chemical mixtures oscillate: the amounts of two substances rise and fall again and again,
