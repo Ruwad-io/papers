@@ -4,6 +4,12 @@
 
 Paper. arXiv: *to be added*. DOI: [10.5281/zenodo.25507065](https://doi.org/10.5281/zenodo.25507065).
 
+<!-- figure -->
+![Sketch: a small disc, its image stretched into a curved ribbon, and the ribbon covered by small gold circles.](figure.png)
+
+*A small ball (top left) and its image after one step of stretching, covered by 82 small gold balls. Stronger stretching needs more balls; the paper gives the best possible rate. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Imagine you watch a drop of ink in a stirred liquid. After one stir, a tiny ball of ink becomes a long
