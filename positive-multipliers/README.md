@@ -4,6 +4,12 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508430](https://doi.org/10.5281/zenodo.25508430).
 
+<!-- figure -->
+![Sketch: a ball seen in perspective, with three separate closed loops inside it.](figure.png)
+
+*Three separate closed loops inside a ball: the places where the polynomial is zero. Near them, proofs by sums of squares need large helpers. Sketch.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 A polynomial that is never negative on a region can often be proved non-negative by writing it,
