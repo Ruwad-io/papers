@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and a small Lean 4 file. Version 2. arXiv: *to be added*. DOI: [10.5281/zenodo.25507619](https://doi.org/10.5281/zenodo.25507619).
+Paper, computer checks and a small Lean 4 file. Version 3. arXiv: *to be added*. DOI: [10.5281/zenodo.25521118](https://doi.org/10.5281/zenodo.25521118).
 
 <!-- figure -->
 ![A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.](figure.png)
@@ -114,8 +114,8 @@ cd lean && lake exe cache get && lake build && bash check_axioms.sh
   author = {Sameh Mohamed},
   title  = {A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples},
   year   = {2026},
-  note   = {Version 2. arXiv: to be added},
-  doi    = {10.5281/zenodo.25507619},
+  note   = {arXiv: to be added},
+  doi    = {10.5281/zenodo.25521118},
   url    = {https://github.com/Ruwad-io/paper-gradient-descent-chaos}
 }
 ```

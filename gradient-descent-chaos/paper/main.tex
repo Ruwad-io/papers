@@ -1,10 +1,10 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=24mm]{geometry}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor}
+\usepackage{lmodern,microtype,booktabs,xcolor}
 \definecolor{ink}{HTML}{153856}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -13,16 +13,17 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\N}{\mathbb N}
 \newcommand{\C}{\mathbb C}
-\setlength{\emergencystretch}{2em}
-\author{Sameh Mohamed\\[2pt]\small Ruwad, Paris, France \quad \texttt{abonur@ruwad.io}}
-\date{\small 22 December 2026 (version 2)}
-\title{\color{ink}\bfseries A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes\\ for gradient descent on two nonorthogonal examples}
+\setlength{\emergencystretch}{5em}
+\title[Gradient descent on two nonorthogonal examples]{A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026 (version 3)}
 \begin{document}
-\maketitle
 \begin{abstract}
 We study full-batch gradient descent on a quadratic-activation network trained on two nonorthogonal examples, a model whose dynamics does not decouple into one-dimensional maps. Five statements are proved. Statements (i), (ii) and (iv) rest on finite certificates checked by standalone programs, in rational arithmetic for (i) and in integer arithmetic with outward rounding for (ii) and (iv). (i) For unit inputs with labels $1$ and $3/2$, every normalized step size $\alpha\in[1,6/5]$ and every cosine $c\in[3/10,37/100]$ between the inputs give a compact invariant set of weights of rank at most one on which gradient descent has topological entropy greater than $0.2509$ per update, and on which the loss record read through the fixed threshold $0.445$, with arbitrary readout errors up to $0.085$, takes exactly the sequences of a subshift of finite type. (ii) For $(\alpha,c)$ in $[22/25,97/100]\times[3/10,37/100]$ or in $[97/100,101/100]\times[3/10,33/100]$, at every width and input dimension, every initialization with $\|Ux_1\|^2\le 23/16$ and $\|Ux_2\|^2\le 21/8$ stays bounded forever: it lies in an explicit forward-invariant region, which also contains all global minimizers and, when $\alpha\ge1$, the chaotic set of (i). (iii) On the same parameter set, the initializations whose trajectory converges form a set of Lebesgue measure zero. Hence, from almost every point of an explicit open set of initial weights, gradient descent neither diverges nor converges. (iv) For every step size $\alpha\in[19/20,24/25]$ and $c$ within $10^{-6}$ of $1/3$, so below the step sizes of (i), and every width at least two, the region of (ii) contains a compact forward-invariant set of weights of rank two on which gradient descent has topological entropy greater than $0.0319$; the certificate is a chain of $699$ witnesses that covers the interval. The set is built on covering relations with one exit direction in the three-dimensional Gram dynamics, along a periodic orbit that is a saddle in floating point, not a repeller. (v) For the parameters of (ii) with $\alpha<1$, the loss tends to zero only from a null set of initializations; this last proof is by hand. For $\alpha\ge1$ the region of (ii) contains the chaotic orbits of (i). All these chaotic sets lie in a proper subspace of weight space, hence are null sets, as soon as the input dimension is at least three (for (i), as soon as the network has more than two weights); in the remaining cases we expect them to be null but do not prove it. We prove no positive Lyapunov exponent for typical orbits. Floating-point experiments, reported as such, suggest one. At $c=1/3$ the step sizes in (ii) cover about half of the range ($0.88$ to $0.97$ out of $0.88$ to $1.04$) where these experiments show a chaotic attractor of rank two. The experiments also show that most of the rectangle in (i) lies in a regime where typical trajectories diverge.
 \end{abstract}
-
+\maketitle
 \section{A question about the observation}
 A chaotic weight trajectory need not leave a chaotic loss record. Squaring, for example, identifies opposite outputs. Large step sizes are now central to the analysis of training: Cohen et al.~\cite{cohen} observed that full-batch gradient descent on neural networks typically operates at the edge of stability, and Kalra, He and Barkeshli~\cite{kalra} describe a period-doubling route to chaos in a minimal model of sharpness dynamics. Hofmann~\cite{hofmann} studies gradient descent on deep linear chains through an explicit cubic map with a period-doubling cascade, and Itin~\cite{itin} studies period-two orbits and chaos for optimizers with momentum. Chen et al.~\cite{chen} describe five phases of the step-size dependence, one of them chaotic, for a cubic map arising in quadratic regression with orthogonal data. They observe similar phases numerically for nonorthogonal data and leave their analysis open. Liang and Mont\'ufar~\cite{liang} prove an entropy lower bound $\log 3$ for the factorization loss $\frac12(u^\top v-y)^2$ (their v3). Kong and Tao~\cite{kongtao} prove Li--Yorke chaos for gradient descent on multiscale objectives in one variable, and Ghosh et al.~\cite{ghosh} analyse the period-two regime of deep linear networks beyond the edge of stability. Gan~\cite{gan} gives a bifurcation framework for the edge of stability in overparameterized networks. Sveleba et al.~\cite{sveleba} construct bifurcation diagrams of adaptive optimizers from weight-update trajectories of a multilayer perceptron on image data. Here the examples interact through a nonzero inner product, and the conclusion holds on a whole rectangle of step sizes and angles. We ask which infinite records can be read from just one scalar, the sum of the two losses. We give a specific language of such records and a certified interval separating its two symbols.
 
@@ -252,7 +253,7 @@ Let $a=2$ if the face $\{z_1=1\}$ goes to $\{y_1>1\}$ and $a=-2$ otherwise. In c
 By \cite[Theorem 1]{cz}, due to \cite{gz}, a closed chain $N_0\Rightarrow N_1\Rightarrow\dots\Rightarrow N_n=N_0$ of covering relations for continuous maps $f_i$ yields a point $x\in N_0$ with $f_i\circ\dots\circ f_1(x)\in N_i$ for all $i$ and $f_n\circ\dots\circ f_1(x)=x$.
 
 \begin{lemma}[Finite calculation on a chain of witnesses]\label{shoelemma}
-The directory \texttt{checker-shoe/witnesses-interval} contains $699$ files. Each file lists a parameter box $[\alpha^-,\alpha^+]\times[c^-,c^+]$, h-sets $N_i$, ordered pairs $(i,j)$ and one index $*$; all numbers are integer multiples of $2^{-40}$. The intervals $[\alpha^-,\alpha^+]$ of the $699$ files cover $[19/20,24/25]$, and every $[c^-,c^+]$ contains $[1/3-10^{-6},1/3+10^{-6}]$. For each file there is $\ell\in\{40,45,50,55,60\}$ such that the following hold for every $(\alpha,c)$ in the box of that file.
+The directory \texttt{checker-shoe/\allowbreak witnesses-interval} contains $699$ files. Each file lists a parameter box $[\alpha^-,\alpha^+]\times[c^-,c^+]$, h-sets $N_i$, ordered pairs $(i,j)$ and one index $*$; all numbers are integer multiples of $2^{-40}$. The intervals $[\alpha^-,\alpha^+]$ of the $699$ files cover $[19/20,24/25]$, and every $[c^-,c^+]$ contains $[1/3-10^{-6},1/3+10^{-6}]$. For each file there is $\ell\in\{40,45,50,55,60\}$ such that the following hold for every $(\alpha,c)$ in the box of that file.
 \begin{enumerate}
 \item[(E)] For every listed pair $(i,j)$, the map $R$ and the sets $N_i$, $N_j$ satisfy the hypotheses of Lemma~\ref{cover}.
 \item[(R)] Every $N_i$ lies in $\{s_1>0,\ s_2>0,\ s_1s_2>b^2,\ s_1\le23/16,\ s_2\le21/8\}$.
