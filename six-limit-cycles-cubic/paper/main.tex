@@ -1,29 +1,26 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,headheight=14pt]{geometry}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
-\usepackage{xcolor,hyperref}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \definecolor{navy}{HTML}{18395B}\definecolor{teal}{HTML}{006660}
-\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Six limit cycles in a box of planar cubic vector fields},pdfauthor={Sameh Mohamed}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}S. Mohamed}\fancyhead[R]{\small\color{navy}Six limit cycles in a cubic family}\fancyfoot[C]{\thepage}
 \newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
 \newcommand{\dd}{\mathrm d}\newcommand{\eps}{\varepsilon}
 \newcommand{\lam}{\lambda}\newcommand{\R}{\mathbb R}
 \newcommand{\ee}[1]{10^{#1}}
-\newcommand{\rowid}[1]{\textsf{\color{teal}#1}}
+\newcommand{\rowid}[1]{\textsf{#1}}
 \allowdisplaybreaks\setlength{\emergencystretch}{1.2em}
+\title[Six limit cycles in a cubic family]{ Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{21 December 2026}
 \begin{document}
-\begin{center}
-{\Large\bfseries\color{navy} Six limit cycles in a box of planar cubic vector fields}\\[5pt]
-{\large A global bound, prescribed multiplicities and a nominal fold}\\[10pt]
-Sameh Mohamed\\[2pt]
-{\small Ruwad, Paris, France \quad$\cdot$\quad \texttt{abonur@ruwad.io}}\\[4pt]
-{\footnotesize\color{teal} Computer-assisted proof \quad$\cdot$\quad 21 December 2026}
-\end{center}
 \begin{abstract}
 We give a computer-assisted proof of a sharp upper bound of six limit cycles, counted with multiplicity in the entire real plane, in explicit coefficient boxes around a rational cubic field. A signed return map pairs the two sections of each inner cycle. A positive thirteenth derivative bounds their total multiplicity. Interpolation excludes an additional outer cycle in the saturated case. On a six-parameter slice we prescribe any sufficiently small multiset of up to six positive section coordinates, including collisions, with no further cycles. The unperturbed radial family has a unique fold at a parameter between $1.96443$ and $1.96446$ times $\ee{-19}$. The numerical hypotheses are listed separately from the mathematical arguments that use them.
 \end{abstract}
-
+\maketitle
 \section{A rational family and three counting problems}
 For $z=x+iy$, define the real vector field $F_\lambda$ by
 \[

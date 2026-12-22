@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508546](https://doi.org/10.5281/zenodo.25508546).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25520912](https://doi.org/10.5281/zenodo.25520912).
 
 <!-- figure -->
 ![Sketch: six nested closed loops around a central point, attracting loops in gold and repelling loops dashed in vermilion.](figure.png)
@@ -68,7 +68,7 @@ are proved on paper.
   title  = {Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25508546},
+  doi    = {10.5281/zenodo.25520912},
   url    = {https://github.com/Ruwad-io/paper-six-limit-cycles-cubic}
 }
 ```
