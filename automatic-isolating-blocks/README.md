@@ -1,8 +1,8 @@
-# Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices
+# Isolating blocks by linear programming, with a periodic orbit of the Lorenz system
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508167](https://doi.org/10.5281/zenodo.25508167).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543496](https://doi.org/10.5281/zenodo.25543496).
 
 <!-- figure -->
 ![Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.](figure.png)
@@ -61,10 +61,10 @@ about 25 minutes each; see `code/tube-review/README.md`.
 ```bibtex
 @misc{Mohamed2026AutomaticIsolatingBlocks,
   author = {Sameh Mohamed},
-  title  = {Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices},
+  title  = {Isolating blocks by linear programming, with a periodic orbit of the Lorenz system},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25508167},
+  doi    = {10.5281/zenodo.25543496},
   url    = {https://github.com/Ruwad-io/paper-automatic-isolating-blocks}
 }
 ```
