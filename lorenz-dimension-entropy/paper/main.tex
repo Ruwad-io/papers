@@ -24,7 +24,7 @@
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{22 December 2026 (version 3)}
+\date{22 December 2026 (version 4)}
 \keywords{Lorenz system, Hausdorff dimension, topological entropy, special flow, validated integration, real computation}
 \begin{abstract}
 For the classical Lorenz equations we draw two quantitative conclusions from one computer-assisted horseshoe with
@@ -40,7 +40,9 @@ A second example, at $r=18$ in the regime of transient chaos, applies the same f
 \end{abstract}
 \maketitle
 
-\section{Global and local statements}
+\section{Introduction: global and local statements}
+
+The Lorenz attractor is the best-known strange attractor, and Tucker proved that it exists at the classical parameter values \cite{T}. Quantitative facts with proof are harder to obtain. How large is the attractor in Hausdorff dimension? How much entropy does the flow produce per unit of time? We give explicit rigorous numbers for both, from a single computer-assisted horseshoe with two return branches. A localized part of the global attractor has positive Hausdorff measure in a dimension greater than $2+10/269$, and the flow has topological entropy greater than $0.57696$ per unit of time on a compact invariant set. The dimension bound persists for nearby vector fields, with or without the Lorenz symmetry. This section states the results. The following sections prove them, and Section~\ref{r18} treats a second example at $r=18$.
 
 Consider the Lorenz equations at the classical parameter values,
 \begin{equation}\label{lor}
@@ -781,7 +783,7 @@ $i$ & $b_i$ & destinations & $i$ & $b_i$ & destinations\\
 \section{Conclusion}
 One computer-assisted horseshoe of the classical Lorenz flow, with two induced return branches, yields two quantitative facts. A localized subset of the global attractor has positive Hausdorff measure in dimension $2+s$ with $s>10/269$, and this persists under small $C^1$ perturbations of the field. The bi-infinite itineraries of the same horseshoe give a compact invariant set on which the flow has topological entropy greater than $0.57696$ per unit of time. The same flow-clock principle, applied at $r=18$ to a graph of $85$ polynomial tubes, gives entropy greater than $0.296197$.
 
-The bounds are far from sharp, and the dimension bound for the global attractor is weaker than bounds announced in December 2026; its interest is that it is attained on an explicit localized subset and survives perturbation. We do not identify this subset with Tucker's attractor. Better constants need horseshoes with more branches and tighter flight-time enclosures, and no computation here has been formalized in a proof assistant.
+The dimension bound for the global attractor is weaker than bounds announced in December 2026; its interest is that it is attained on an explicit localized subset and survives perturbation. We do not identify the intersection in \eqref{main} with Tucker's attractor. No computation here has been formalized in a proof assistant.
 
 \section*{Reproduction and disclosure}
 For $r=28$ the computer-assisted input uses CAPD 6.1.0 \cite{CAPD} and directed interval arithmetic; the verifier,
