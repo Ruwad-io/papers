@@ -23,7 +23,7 @@
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{21 December 2026}
+\date{22 December 2026 (version 3)}
 \begin{document}
 \begin{abstract}
 A known dynamical system is observed through noisy point values of an unknown Lipschitz observable. We ask for a lower bound on its minimum invariant average together with one Lipschitz potential of prescribed slope that proves the bound for every observable compatible with the data. For an arbitrary bounded system and a fixed design, the worst loss is an explicit transport quantity: an optimal transport cost through the measured sites, minus the slope times the jumps of cyclic lists. Under adaptation the loss is pinched between the sampling cost of invariant laws and the full-information cost of the proof. On a cyclic section with an arbitrary compact parameter space and arbitrary transverse dynamics whose only invariant law is the zero state, nonlinear and cross-coupled modes included, we compute the adaptive minimax loss exactly. It is the covering radius, plus twice the noise level, plus a phase penalty, plus an intrinsic transverse penalty $T_G(L)$. This penalty equals the full-information loss of the observable $-\|z\|$ and vanishes exactly beyond the least slope of a Lipschitz Lyapunov function. A nilpotent shear shows that coupling changes this threshold from one to $1+k$, and contracting rotations show that single-point tests can underestimate it. Exact rational replays check the phase, shear and product formulas on finite models.
@@ -198,7 +198,9 @@ The directory \texttt{calculs/rejeu} contains a Rust program in exact rational a
 \end{enumerate}
 An exploratory linear program on grids (\texttt{calculs/shear\_lp.py}, a solver call, not part of any proof) found the same values of $T_G$ for $k=1$.
 
-\section{Scope}
+\section{Conclusion and scope}
+A certified lower bound on an invariant average, obtained from noisy point values of a Lipschitz observable, has a loss that can be computed. For a fixed design it is an explicit transport quantity (Theorem~\ref{record}). On a cyclic section the adaptive minimax loss is known exactly (Theorem~\ref{joint}): the covering radius, plus twice the noise level, plus a phase penalty, plus a transverse penalty that vanishes exactly beyond the least slope of a Lipschitz Lyapunov function. Coupling matters: a nilpotent shear moves this threshold from one to $1+k$, and single-point tests can underestimate it.
+
 Theorem~\ref{record} holds for arbitrary coupling but its supremum over lists is not computed in general. Theorem~\ref{joint} computes it when the parameter is frozen, the phase is a cycle and the transverse factor satisfies \eqref{H}; the transverse factor may be nonlinear, non-normal and infinite-dimensional, but may not depend on $(y,i)$. General maps $G_{y,i}$ without positivity, drifting parameters, observations off the invariant section, random noise and randomized algorithms pose different problems. The covering problem behind $Q_m$ is the subject of the companion paper on uniform local covers~\cite{GR}.
 
 \paragraph{Acknowledgements.}
