@@ -1,0 +1,21 @@
+## 13-box disjointness
+box   0: 1e3 x in [-0.8024, 0.8024], 1e3 P in [-0.4220, 0.4220]
+box   1: 1e3 x in [-2.5356, -0.9308], 1e3 P in [-1.3334, -0.4895]
+box  -1: 1e3 x in [0.9308, 2.5356], 1e3 P in [0.4895, 1.3334]
+box   2: 1e3 x in [-224.7291, -223.0533], 1e3 P in [-113.1399, -112.4513]
+box  -2: 1e3 x in [223.0533, 224.7291], 1e3 P in [112.4513, 113.1399]
+box   3: 1e3 x in [11.2369, 12.8422], 1e3 P in [-6.7529, -5.9100]
+box  -3: 1e3 x in [-12.8422, -11.2369], 1e3 P in [5.9100, 6.7529]
+box   4: 1e3 x in [-2.5356, -0.9308], 1e3 P in [0.4895, 1.3334]
+box  -4: 1e3 x in [0.9308, 2.5356], 1e3 P in [-1.3334, -0.4895]
+box   5: 1e3 x in [-224.7291, -223.0533], 1e3 P in [112.4513, 113.1399]
+box  -5: 1e3 x in [223.0533, 224.7291], 1e3 P in [-113.1399, -112.4513]
+box   6: 1e3 x in [11.6181, 12.4610], 1e3 P in [6.1103, 6.5526]
+box  -6: 1e3 x in [-12.4610, -11.6181], 1e3 P in [-6.5526, -6.1103]
+disjoint: 13 boxes, 78 pairs separated by an axis
+## nine relations and their reflections (4 excursions)
+per_return: rho > r = 874201/500000 ; log rho > 0.558702 (float rho = 1.748402881, log = 0.558702732)
+per_time: s* > 12037/200000 = 0.0601850 (float 0.060185061); crude bound log(r)/max(T_k/n_k) = 0.055769
+## five relations and their reflections (2 excursions)
+per_return: rho > r = 1543689/1000000 ; log rho > 0.434175 (float rho = 1.543689013, log = 0.434175015)
+per_time: s* > 237763/5000000 = 0.0475526 (float 0.047552663); crude bound log(r)/max(T_k/n_k) = 0.043339
