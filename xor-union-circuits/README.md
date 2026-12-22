@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25543600](https://doi.org/10.5281/zenodo.25543600).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25544392](https://doi.org/10.5281/zenodo.25544392).
 
 <!-- figure -->
 ![Eight rooks on a patterned board, one in each row and column.](figure.png)
@@ -86,7 +86,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Exponential lower bounds for circuits of unions and XOR-sums},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25543600},
+  doi    = {10.5281/zenodo.25544392},
   url    = {https://github.com/Ruwad-io/paper-xor-union-circuits}
 }
 ```

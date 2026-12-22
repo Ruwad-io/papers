@@ -84,6 +84,8 @@ is open; we give a reformulation in terms of range avoidance and partial results
 
 \section{Introduction}
 
+Monotone arithmetic circuits cannot compute the permanent in polynomial size: this is the theorem of Jerrum and Snir. We ask what remains of such lower bounds over the group $\F^n$, where every element is its own inverse. Our circuits build sets of binary words from affine subspaces with two operations, union and XOR-sum. The model is strong: it simulates DNNFs with linear overhead and produces every linear code at unit cost. We prove that it still needs $2^{\Omega(n)}$ nodes to produce the $n\times n$ permutation matrices. We also determine the exact size needed for Sidon sets, and we study which extensions of the model keep these bounds and which destroy them.
+
 \subsection{Model}
 Words are elements of $\F^n$, and $A\oplus B=\{a\oplus b: a\in A,\ b\in B\}$ for
 $A,B\subseteq\F^n$.
