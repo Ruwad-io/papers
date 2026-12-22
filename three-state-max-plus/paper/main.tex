@@ -1,0 +1,506 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Zm}{\mathbb Z_{\max}}
+\newcommand{\Pos}{\mathsf{Pos}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}{\kappa}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rhotrop}{\rho_{\mathrm{trop}}}
+\newcommand{\rholow}{\check\rho}
+\DeclareMathOperator{\diag}{diag}
+\title[Three-state max-plus automata]{Positivity of max-plus automata is undecidable with three states}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+We prove that it is undecidable whether a max-plus automaton with three states
+gives a nonnegative value to every nonempty word. The alphabet is fixed, the
+weights lie in $\mathbb Z\cup\{-\infty\}$, and all states are initial and final
+with zero weight. The best previous bound was 553 states, and 554 when all
+states are initial and final, due to Daviaud, Guillon and Merlet, who asked
+what happens between 2 and 552 states. Only one letter depends on the instance,
+and its matrix is a tropical outer product. For our instances the tropical joint
+spectral radius is $-1/(L+1)$, where $L$ is the length of a shortest encoding of
+a halting computation. It follows that its sign is undecidable for finite sets
+of $3\times3$ matrices, and that the shortest word of negative value has no
+computable length bound. The same matrices, read in ordinary arithmetic, show
+that it is undecidable whether the lower spectral radius of a finite set of
+nonnegative dyadic $3\times 3$ matrices is less than one. These three
+theorems are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\Zm=(\Z\cup\{-\infty\},\max,+)$. A max-plus automaton with $d$ states over
+a finite alphabet $\Sigma$ assigns to each letter $\ell$ a matrix
+$M_\ell\in\Zm^{d\times d}$. We write $M_w$ for the tropical product along a word
+$w$, read from left to right, and $m(M)$ for the largest entry of a matrix.
+When all states are initial and final with weight zero, the value of $w$ is
+$m(M_w)$. Let $\Pos(k,d)$ be the following problem. Given such an automaton
+with $d$ states and $k$ letters, decide whether $m(M_w)\ge0$ for every nonempty
+word $w$. It is the comparison of the constant zero, which is computed by
+one state, with an automaton with $d$ states.
+
+Krob~\cite{Krob} proved that comparison and equality of max-plus series are
+undecidable. In these results, and in the later proof through two-counter machines
+of Almagor, Boker and Kupferman~\cite{ABK}, the number of states depends on the instance.
+Daviaud, Guillon and Merlet~\cite{DGM} bounded it. They obtained undecidability
+with 553 states on six letters, and with 554 states on seven letters when all
+states are initial and final. They then asked what happens between 2 and 552 states
+\cite[Section 6]{DGM}.
+
+\begin{theorem}\label{th:main}
+There is a number $k$ for which $\Pos(k,3)$ is not recursively enumerable.
+More precisely, there are $k-1$ fixed matrices in $\Zm^{3\times3}$, a fixed vector
+$\tau\in\Z^3$ and a computable map $h$ from inputs of a universal machine to $\N$ such
+that, if the last matrix is
+\[
+        (M_\#)_{st}=\tau_s-1+h(x)\,(-1,-1,2)_t,
+\]
+the resulting automaton is positive if and only if the machine does not halt on $x$.
+\end{theorem}
+
+This theorem and Theorems~\ref{th:radius} and \ref{th:lower} below are formalized in Lean 4 (Section~\ref{sec:lean}).
+Oka~\cite{Oka} has recently announced a decision procedure for comparison when the automaton
+on the right has at most two states, even with initial and final weights. If that
+preprint is correct, three is the exact threshold for the number of states. Our result
+does not depend on~\cite{Oka}.
+
+The proof gives more. Following \cite{DGM}, let
+\[
+      \rhotrop(\Gamma)=\inf_{\ell\ge1}\ \frac1\ell\,
+             \min\{m(M_1\cdots M_\ell): M_1,\ldots,M_\ell\in\Gamma\}
+\]
+for a finite set $\Gamma$ of matrices.
+
+\begin{theorem}\label{th:radius}
+Add the tropical identity to the matrices of Theorem~\ref{th:main}. For the
+resulting finite set $\Gamma_x\subset\Zm^{3\times3}$ one has
+\[
+     \rhotrop(\Gamma_x)=-\frac1{L_x+1},
+\]
+where $L_x\in\N\cup\{\infty\}$ is the length of a shortest valid word, an explicit encoding of
+a halting computation on $x$. We put $L_x=\infty$ if the machine does not halt on $x$, and $1/\infty=0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:cons}
+The following hold for a fixed number of letters.
+\begin{enumerate}
+\item It is undecidable whether $\rhotrop(\Gamma)\ge0$, and whether $\rhotrop(\Gamma)=0$, for a
+finite set $\Gamma\subset\Zm^{3\times3}$.
+\item $\Pos(k,3)$ is $\Pi^0_1$-complete for the number $k$ of Theorem~\ref{th:main}.
+\item Equivalence of an automaton with four states and an automaton with three states is undecidable,
+with all states initial and final with weight zero.
+\item No computable function of the instance bounds the length of a shortest word of negative value,
+even on the instances of Theorem~\ref{th:main} that have such a word.
+\item There are a finitely generated semigroup $S\subset\Zm^{3\times3}$ of tropical matrices, given once and for all,
+and a vector $\tau'\in\Z^3$, such that
+$\{h\in\N:\ \max_{s,t}\,(h\,(-1,-1,2)_s+M_{st}+\tau'_t)\ge0\text{ for all }M\in S\}$ is not recursively enumerable.
+\item Comparison is undecidable when all finite weights are natural numbers, for an automaton
+with one state on the left and an automaton with three states on the right. For min-plus automata
+with weights in $\N\cup\{+\infty\}$ the same holds with the sides exchanged.
+\end{enumerate}
+\end{corollary}
+
+For matrices of dimension 554, the undecidability of $\rhotrop(\Gamma)\ge0$ is \cite[Theorem 3]{DGM}, with a family of seven matrices. Item (1) lowers the dimension to three.
+The radius is thus hard to compare with zero although it can be computed to any precision.
+Daviaud, Guillon and Merlet~\cite[Theorem 5]{DGM} proved this approximability for all finite families.
+
+Two features of the instances cannot be removed, for any number of states.
+
+\begin{proposition}\label{prop:sharp}
+Fix $d$. The problem $\Pos(k,d)$ is decidable, uniformly in $k$, when all entries are finite.
+It is also decidable, for each finite $W\subset\Zm$, when all entries lie in $W$.
+\end{proposition}
+
+The first part is contained in \cite[Theorem 6]{DGM}. The second is immediate, since there are
+only finitely many sets of matrices with entries in $W$. It gives no algorithm that is uniform in $W$. Unbounded weights and missing transitions
+are therefore both necessary.
+
+Our last result concerns ordinary matrix products. The lower spectral radius of a finite set of real
+matrices is
+$\rholow(\mathcal P)=\inf_{\ell\ge1}\min\|P_1\cdots P_\ell\|^{1/\ell}$. It is less than one if
+and only if some product has spectral radius less than one, that is, if and only if the switched linear system
+$x_{t+1}=P_{\sigma(t)}x_t$ is stabilized by a periodic choice of the matrices.
+
+\begin{theorem}\label{th:lower}
+It is undecidable whether $\rholow(\mathcal P)<1$ for a finite set $\mathcal P$ of nonnegative
+$3\times3$ matrices with dyadic entries, even if the number of matrices is fixed, all matrices but one are fixed, and
+no matrix has a zero row or a zero column. On the instances that we construct,
+$\rholow(\mathcal P_x)=2^{-1/(L_x+1)}$ with $L_x$ as in Theorem~\ref{th:radius}.
+\end{theorem}
+
+The mechanism behind these results is a conservation law. We carry three integer scores whose sum
+is preserved by every letter, except when two of the scores should be equal and are not. In that case the sum
+increases strictly and never comes back. A run without error ends with three zero scores. After any error
+the sum is positive, so some score is at least one. A single extra letter then removes the initial and final weights
+without a new state. Section~\ref{sec:counter} describes the machine, Section~\ref{sec:gadget} the three
+scores, and Section~\ref{sec:reset} the extra letter. Section~\ref{sec:lower} replaces sums of scores by products of masses.
+
+\subsection*{Related work} Undecidability for max-plus series goes back to Krob~\cite{Krob}. The use of two-counter machines, a
+reset letter and the link with the joint spectral radius already appear in \cite{DGM}. What is new here is the
+control of a computation by three coordinates. Tropical images of counter machines
+are also used by Moosbrugger~\cite{Moos}, who proves that positivity is undecidable for a
+single polynomial map (14 December 2026). That paper iterates one map and does not bound the number of states of an automaton.
+The big-$O$ version of comparison is decidable~\cite{BigO}. For real matrices, Tsitsiklis and Blondel~\cite{TB}
+studied the hardness of the lower spectral radius, and Blondel and Tsitsiklis~\cite{BT} the undecidability of
+boundedness for products of nonnegative matrices. A search on 22 December 2026 (arXiv, journals, OpenAlex citations of \cite{DGM},
+Zenodo, GitHub and the general web) found no result for three states, and no earlier version of
+Theorem~\ref{th:lower}. Such a search cannot establish priority.
+
+\section{A machine with one positive integer}\label{sec:counter}
+
+We encode a two-counter machine into a finite graph acting on one integer.
+Fix a deterministic two-counter machine for which the set of inputs $n$ such that the run from the
+counters $(n,0)$ halts is $\Sigma^0_1$-complete. By Minsky~\cite{Minsky} such a machine exists if
+inputs may be recoded by a computable map. We may assume that it empties both counters before it halts.
+
+\begin{definition}
+A \emph{signed graph} consists of a finite set $V$ of vertices, a sign $\epsilon_P\in\{1,-1\}$ for each vertex, and a finite
+set of instructions $i=(P,a,p,b,q,Q)$ with $P,Q\in V$, positive integers $a,b$, and $(\epsilon_P,\epsilon_Q,p,q)$ in Table~\ref{tab:shapes}.
+A configuration is a pair $(P,x)$ with $P\in V$ and $x\ge1$ an integer. The instruction $i$ allows the steps
+\[
+        (P,\,a+pu)\longrightarrow(Q,\,b+qu),\qquad u\in\N .
+\]
+\end{definition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\epsilon_P$&$\epsilon_Q$&$p$&$q$&$B$&$C$\\
+\midrule
+$+$&$+$&1&2&0&2\\
+$+$&$-$&2&3&1&0\\
+$+$&$-$&3&2&0&1\\
+$-$&$+$&1&3&1&2\\
+$-$&$+$&3&1&2&1\\
+\bottomrule
+\end{tabular}
+\caption{The shapes of the instructions. The columns $B,C\in\{0,1,2\}$ are used in Section~\ref{sec:gadget}.}
+\label{tab:shapes}
+\end{table}
+
+\begin{lemma}\label{lem:machine}
+There is a fixed signed graph with vertices $P_*\ne F$ of sign $+$ such that the set of $n$ for which $(F,2)$ is
+reachable from $(P_*,2^n)$ is $\Sigma^0_1$-complete. Moreover every instruction into $F$ has the first shape of
+Table~\ref{tab:shapes}.
+\end{lemma}
+
+\begin{proof}
+Represent the counters $(x_1,x_2)$ by $z=2^{x_1}9^{x_2}$. All control states of the machine become vertices
+of sign $+$. We need the operations $z\mapsto Tz$, the partial operation $z\mapsto z/T$ when $T\mid z$,
+and a test that $T\nmid z$, for $T\in\{2,9\}$. They correspond to an increment, a guarded decrement and a zero test.
+
+For coprime $p,q$, the map $x\mapsto qx/p$ on positive multiples of $p$ is the instruction with $a=p$, $b=q$.
+Using intermediate private vertices, realize the four multiplications by the following factors in this order:
+\[
+  2=(2),\qquad \tfrac12=(\tfrac32,\tfrac13),\qquad 9=(2,\tfrac32,3),\qquad
+  \tfrac19=(\tfrac23,\tfrac13,\tfrac32,\tfrac13).
+\]
+Each list starts and ends at sign $+$, and its factors have the signs given in Table~\ref{tab:shapes}. In the second list all
+intermediate values are integers exactly when $2\mid z$. In the last list, integrality at the first two steps means $9\mid z$, and
+then the values are $2z/3$, $2z/9$, $z/3$, $z/9$. The first and third lists impose no condition.
+
+For the zero test, choose $t\in\{1,\ldots,T-1\}$, compute $(z+t)/T$, multiply by $T$ and subtract $t$.
+Some $t$ succeeds if and only if $T\nmid z$, it is then unique, and $z$ is restored. Incorporate the shift in the first and
+the last factor. The maps $x\mapsto q(x+t)/p$ and $x\mapsto qx/p-t$, restricted to positive integers with a positive integer value, are
+instructions. Take for $a$ the smallest admissible argument and for $b$ its value. Since $p,q$ are coprime, the
+admissible arguments are exactly $a+pu$, with values $b+qu$. A jump without a test is a doubling followed by a halving.
+
+At a halting state $z=1$. Add an instruction $x\mapsto2x$ from it to a new vertex $F$. There is no other instruction into or out of $F$,
+and $(F,2)$ is reached exactly from halting configurations.
+\end{proof}
+
+Fix this graph and put $g=|V|$, $D=2g$. Number the vertices by distinct odd integers $c(P)$ with $0<c(P)<D$ and
+define the code of a configuration by
+\begin{equation}\label{eq:code}
+         \code(P,x)=\epsilon_P Dx+c(P).
+\end{equation}
+Codes are odd. They are injective, since the residue modulo $D$ gives $P$ and then $x$ is determined.
+For an instruction as above,
+\begin{equation}\label{eq:slope}
+ \code(P,a+pu)=\code(P,a)+\epsilon_PDpu,\qquad \code(Q,b+qu)=\code(Q,b)+\epsilon_QDqu .
+\end{equation}
+
+\section{Three scores}\label{sec:gadget}
+
+Index the coordinates by $\{0,1,2\}$. For $c\in\{0,1,2\}$ let $T_c\in\Z^3$ be the vector with entry $2$ at $c$ and $-1$ elsewhere. Put
+$v=(-4,-1,5)$. The following identity explains Table~\ref{tab:shapes}. For each of its rows,
+\begin{equation}\label{eq:v}
+        v=\epsilon_Q\,q\,T_C-\epsilon_P\,p\,T_B .
+\end{equation}
+For instance $2T_2-T_0=(-2,-2,4)-(2,-1,-1)=v$ for the first row, and $-3T_0-2T_1=(-6,3,3)-(-2,4,-2)=v$ for the second.
+The point is that \emph{one} vector serves all shapes.
+
+The \emph{ordinary letters} are a unit letter $U$ and the pairs $(i,A)$, where $i$ is an instruction and $A\in\{0,1,2\}$.
+Their matrices are
+\[
+ (M_U)_{ss}=Dv_s,\qquad (M_U)_{st}=-\infty\ (s\ne t),
+\]
+and, for $i=(P,a,p,b,q,Q)$ with columns $B,C$ of Table~\ref{tab:shapes},
+\[
+ (M_{i,A})_{st}=\begin{cases}
+   \code(Q,b)\,T_C(t)-\code(P,a)\,T_B(t)&\text{if }(s=A\Leftrightarrow t=B),\\
+   -\infty&\text{otherwise.}\end{cases}
+\]
+Thus a row vector $y\in\Z^3$ is transformed as follows. The unit adds $Dv$. The letter $(i,A)$ first replaces $y$ by the vector
+with entry $y_A$ at $B$ and entry $\max_{s\ne A}y_s$ at the two other places. It then adds $\code(Q,b)T_C-\code(P,a)T_B$.
+Write $\sigma(y)=y_0+y_1+y_2$. All vectors $T_c$ and $v$ have $\sigma=0$, so we get the conservation law:
+\begin{equation}\label{eq:mass}
+ \sigma(yM_U)=\sigma(y),\qquad \sigma(yM_{i,A})=\sigma(y)+|y_s-y_{s'}|,\quad \{s,s'\}=\{0,1,2\}\setminus\{A\}.
+\end{equation}
+
+Let $o=(P_*,2^n)$ be the initial configuration and set
+\[
+   \iota=\code(o)\,T_2,\qquad \tau=-\code(F,2)\,T_2,\qquad S(w)=\max_t\,(\iota M_w+\tau)_t
+\]
+for a word $w$ of ordinary letters. The vectors $\iota M_w$ are finite, since every column of every matrix has a finite entry.
+
+\begin{definition}
+A word $w=(i_1,A_1)U^{u_1}\cdots(i_r,A_r)U^{u_r}$ is \emph{valid} if the following hold. The instructions $i_j$ with parameters $u_j$ form a path from $o$ to $(F,2)$.
+One has $A_1=2$, and $A_{j+1}=C_j$ for $1\le j<r$, where $C_j$ is the column $C$ of $i_j$. Let $L_n$ be the length of a shortest valid word, and $L_n=\infty$ if there is none.
+\end{definition}
+
+By Lemma~\ref{lem:machine} the last instruction of a valid word has $C_r=2$. Each path from $o$ to $(F,2)$ gives exactly one valid word. It is nonempty since $P_*\ne F$.
+
+\begin{lemma}\label{lem:tie}
+Let $y=dT_B+eT_C$ with $B\ne C$, $d$ even and $e$ odd. If the two coordinates of $y$ outside $A$ are equal, then $d=0$ and $A=C$.
+\end{lemma}
+\begin{proof}
+The entries at $B$, at $C$ and at the third place are $2d-e$, $2e-d$ and $-d-e$. Their pairwise differences are $3(d-e)$, $3d$ (first and third), and
+$3e$ (second and third). Only $3d$ can vanish, and then the equal coordinates are the two outside $C$.
+\end{proof}
+
+\begin{proposition}\label{prop:score}
+For every word $w$ of ordinary letters, $S(w)=0$ if $w$ is valid and $S(w)\ge1$ otherwise.
+\end{proposition}
+
+\begin{proof}
+Put $y_w=\iota M_w$. By \eqref{eq:mass}, $\sigma(y_w)\ge0$, and $\sigma$ does not decrease when letters are appended.
+We claim that if $\sigma(y_w)=0$ then one of the following holds.
+\begin{enumerate}
+\item[(a)] $w=U^{u}$ and $y_w=-Du\,T_0+(\code(o)+2Du)\,T_2$.
+\item[(b)] $w=w'(i,A)U^{u}$, where $w'$ leads along a path from $o$ to a configuration $\gamma$, and
+\[
+      y_w=\bigl(\code(\gamma)-\code(P,a+pu)\bigr)T_B+\code(Q,b+qu)\,T_C .
+\]
+\end{enumerate}
+For the empty word (a) holds. Appending $U$ preserves the form in both cases, by \eqref{eq:slope} and \eqref{eq:v}. In (a) use the first row of
+Table~\ref{tab:shapes}. Now append $(j,A')$ to $w$ and suppose that the sum remains zero. By \eqref{eq:mass} the two coordinates of $y_w$ outside $A'$ are equal.
+In both (a) and (b) the first coefficient is even and the second odd, since all codes are odd and $D$ is even.
+Lemma~\ref{lem:tie} shows that the first coefficient vanishes and that $A'$ is the index of the second vector. In (a) this gives $u=0$ and $y_w=\code(o)T_{A'}$, so put
+$\gamma'=o$. In (b), injectivity of the code gives $\gamma=(P,a+pu)$. Hence $\gamma'=(Q,b+qu)$ is reached by a path, and $y_w=\code(\gamma')T_{A'}$. In either case the letter
+$(j,A')$ sends $\code(\gamma')T_{A'}$ to $(\code(\gamma')-\code(P',a'))T_{B'}+\code(Q',b')T_{C'}$, where $j=(P',a',p',b',q',Q')$. This is (b) with $u=0$.
+
+The argument also shows that the letters read so far satisfy the conditions on the fields $A$ in the definition of a valid word, except possibly the
+condition on $\gamma=(P,a+pu)$ for the last block.
+
+The vector $y_w+\tau$ has integer entries and sum $\sigma(y_w)\ge0$. Hence $S(w)\ge0$. If $S(w)=0$, all three entries are at most zero with nonnegative sum, so they vanish
+and $y_w=\code(F,2)T_2$. This vector has sum zero and equal coordinates outside $2$. By Lemma~\ref{lem:tie}, applied to (a) or (b), the first coefficient vanishes and the
+second vector is $T_2$. In (a) we would get $\code(o)=\code(F,2)$, impossible as $P_*\ne F$. In (b) the last step is a correct step and leads to
+$(Q,b+qu)=(F,2)$, so $w$ is valid. Conversely, for a valid word the same computation gives $y_w=\code(F,2)T_2$ and $S(w)=0$.
+\end{proof}
+
+\section{Removing initial and final weights}\label{sec:reset}
+
+Add the letter $\#$ with the finite matrix
+\[
+          (M_\#)_{st}=\tau_s+\iota_t-1 .
+\]
+It is the only matrix that depends on $n$. The next lemma concerns closed paths, that is, diagonal entries.
+
+\begin{lemma}\label{lem:closed}
+Let $w$ contain $r\ge1$ letters $\#$, and let $w_1,\ldots,w_r$ be the words of ordinary letters between consecutive resets when $w$ is written on a circle. Then
+\[
+           \max_s (M_w)_{ss}=\sum_{j=1}^r\bigl(S(w_j)-1\bigr).
+\]
+\end{lemma}
+\begin{proof}
+A closed path has the same weight after a rotation of the word, so we may assume $w=\#w_1\#w_2\cdots\#w_r$. The transition on $\#$ is allowed between all pairs of
+states. Its weight is the sum of a final weight for the preceding block, an initial weight for the next block, and $-1$. So a closed path is
+an arbitrary choice of one path in each block, with total weight the sum of the weights with initial and final weights included, minus $r$. Maximize in each block separately.
+\end{proof}
+
+\begin{proposition}\label{prop:all}
+For every nonempty word $w$ over the full alphabet, $m(M_w)\ge-k$, where $k$ is the number of valid blocks in the circular decomposition of $w$. We put $k=0$ if $w$ has no reset.
+If $v$ is a valid word, then $m(M_{(\#v)^j})=C-j$ for all $j\ge1$, with $C$ independent of $j$.
+\end{proposition}
+\begin{proof}
+If $w$ has no reset, start from the zero vector. By \eqref{eq:mass} the final sum of the three scores is at least zero, so $m(M_w)\ge0$. If it has resets, use
+Lemma~\ref{lem:closed} and Proposition~\ref{prop:score}. Invalid blocks contribute at least zero.
+
+For the second statement, $M_{\#v}$ has entries $\tau_s+f_t-1$ with $f=\iota M_v$. Since $\max_t(f_t+\tau_t)=S(v)=0$, the $j$-th power has entries $\tau_s+f_t-j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If no valid word exists, all values are nonnegative by Proposition~\ref{prop:all}. If $v$ is valid, $(\#v)^j$ has a negative value for large $j$. By
+Lemma~\ref{lem:machine}, positivity holds if and only if the machine does not halt. The set of nonhalting inputs is not recursively enumerable.
+The ordinary matrices and $\tau$ do not depend on $n$, and $\iota=\code(P_*,2^n)(-1,-1,2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:radius}]
+The identity letter can be erased from any product without changing it. If $w$ has $k$ valid blocks, then $|w|\ge k(L+1)$, where $L=L_n$, since each block comes with one reset.
+Proposition~\ref{prop:all} gives $m(M_w)/|w|\ge-k/|w|\ge-1/(L+1)$, or $\ge0$ if $L=\infty$. A product consisting of identities has
+value $0$, which settles the case $L=\infty$. If $L<\infty$, take a valid word $v$ of length $L$. The normalized values $(C-j)/(j(L+1))$ of $(\#v)^j$ tend to $-1/(L+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cons}]
+(1) follows from Theorem~\ref{th:radius}. (2) A word of negative value can be found by enumeration, so positivity is $\Pi^0_1$, and the reduction shows hardness.
+(3) Let $\mathcal A$ be a three-state automaton of Theorem~\ref{th:main}, and $\mathcal A'$ its disjoint union with a state that has a loop of weight zero for every letter.
+Then $\mathcal A'$ computes $\max(\mathcal A,0)$, and it is equivalent to $\mathcal A$ if and only if $\mathcal A$ is positive.
+(4) A computable bound would allow us to decide positivity by testing finitely many words.
+(5) Let $S$ be generated by the ordinary matrices and the identity, and take $\tau'=\tau-(1,1,1)$. The condition for $h=\code(P_*,2^n)$ says that $S(w)\ge1$ for all $w$.
+By Proposition~\ref{prop:score} this means that there is no valid word. (6) Add to all finite entries of all matrices a constant $c$
+such that they become nonnegative. The value of $w$ increases by $c|w|$. Positivity becomes comparison with the one-state automaton all of whose letters have weight
+$c$. Similarly, the entries $c'-(M_\ell)_{st}$ are nonnegative for large $c'$. In the min-plus semiring they give $c'|w|-m(M_w)$, which is at most $c'|w|$ for all $w$ if
+and only if positivity holds.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+We give the short argument for finite entries. If all entries of the matrices have absolute value at most $b$, then for every $y\in\Z^d$ and every letter,
+two coordinates of $yM_\ell$ differ by at most $2b$. So the vectors obtained from zero, considered up to adding a constant, form a finite set that
+can be computed. The largest coordinate changes along the edges of this finite graph by integers that can be computed. Positivity means that no path from the zero vector
+has a negative total. This is decided by a shortest path algorithm that detects negative cycles.
+\end{proof}
+
+\begin{remark}
+The initial and final weights play no role in the lower bound. The number of letters in Theorem~\ref{th:main} is a fixed
+number that we have not computed. Reducing the alphabet to two letters by a standard block code needs further states. So
+the case of three states and two letters remains open, as does the equivalence of two automata with three states each.
+\end{remark}
+
+\section{Ordinary products of nonnegative matrices}\label{sec:lower}
+
+We now replace a score $y$ by the mass $16^y$ and maxima by averages. For an ordinary letter $\ell$ let
+\[
+ (K_U)_{st}=\one_{s=t},\qquad (K_{i,A})_{st}=\begin{cases}1&s=A,\ t=B,\\ \tfrac12&s\ne A,\ t\ne B,\\0&\text{otherwise,}\end{cases}
+ \qquad (W_\ell)_{st}=(K_\ell)_{st}\,16^{(M_\ell)_{st}},
+\]
+where a missing transition gives the entry $0$. Put $\alpha_s=16^{\iota_s}$ and $\beta_s=\theta_s16^{\tau_s}$ with $\theta=(\frac12,\frac14,\frac14)$. For a word $w$ of ordinary letters let
+$s(w)=\alpha W_w\beta$, where $\alpha$ is a row and $\beta$ a column.
+
+\begin{proposition}\label{prop:prob}
+One has $s(w)=1$ if $w$ is valid and $s(w)\ge4$ otherwise.
+\end{proposition}
+\begin{proof}
+Let $\pi(y)$ be the product of the three coordinates of a positive row vector. Then $\pi(\alpha)=1$ since $\sigma(\iota)=0$. The unit preserves $\pi$. The letter $(i,A)$ replaces the two coordinates
+$x,x'$ outside $A$ by two copies of $(x+x')/2$ and then multiplies the coordinates by powers of $16$ with product one. Hence it multiplies $\pi$ by
+\begin{equation}\label{eq:am}
+          \frac{(x+x')^2}{4xx'}\ \ge\ \max\Bigl(1,\frac{x}{4x'},\frac{x'}{4x}\Bigr).
+\end{equation}
+Read $w$ as long as $\sigma=0$ in the tropical computation. Up to this point the two averaged coordinates are always equal, so the masses are exactly $16^{y}$, where $y$ is the vector of scores.
+
+Suppose that at some letter the sum of the scores becomes positive. The two scores outside $A$ differ then, and by the proof of Lemma~\ref{lem:tie} their difference is a multiple of $3$. By \eqref{eq:am} the product $\pi$ is
+at least $16^3/4=1024$ after this letter, and it never decreases later. Multiplication by $16^{\tau_s}$ preserves the product. The final masses $\mu_s$ satisfy
+\[
+        s(w)=\sum_s\theta_s\mu_s\ \ge\ \tfrac14\sum_s\mu_s\ \ge\ \tfrac34\,\sqrt[3]{1024}\ >\ 4 .
+\]
+If the sum of the scores remains zero, the final masses are $16^{z_s}$ with $z=y_w+\tau$ and $\max z=S(w)$. For a valid word all three masses are $1$ and $s(w)=1$. For
+another word some $z_s\ge1$, so $s(w)\ge16/4=4$.
+\end{proof}
+
+Let $\mathcal P_n$ consist of the matrices $W_\ell$ of the ordinary letters, the identity $I$ and the matrix $R=\frac12\beta\alpha$, which has rank one and positive entries. All entries are dyadic,
+and only $R$ depends on $n$. Every matrix has a nonzero entry in each row and in each column.
+
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+Write $\rho$ for the spectral radius and $\|\cdot\|$ for the operator norm induced by the maximum norm. Let $P$ be a product of $\ell\ge1$ matrices of $\mathcal P_n$.
+
+Suppose first that $R$ does not occur. Then $P=W_w$ for a word $w$ of ordinary letters, and $\alpha P^j\beta=s(w^j)\ge1$ for all $j\ge1$. Hence $P^j$ does not tend to zero and $\rho(P)\ge1$.
+Suppose now that $R$ occurs $r\ge1$ times, with circular blocks $w_1,\ldots,w_r$. Then $P$ has rank one, and its spectral radius is its trace. Since the trace is invariant under rotation,
+\begin{equation}\label{eq:trace}
+      \rho(P)=\tr P=2^{-r}\prod_{j=1}^rs(w_j)\ \ge\ 2^{-k},
+\end{equation}
+where $k$ is the number of valid blocks. Indeed a valid block contributes $\frac12$ and another block at least $2$. As before $k(L+1)\le\ell$. Hence
+$\|P\|^{1/\ell}\ge\rho(P)^{1/\ell}\ge2^{-1/(L+1)}$, or $\ge1$ if $L=\infty$. In the latter case the identity gives equality.
+If $v$ is a valid word of length $L<\infty$, then $Q=RW_v$ satisfies $\rho(Q)=\frac12$ and $Q^j=2^{1-j}Q$. The normalized norms of the powers of $Q$ tend to $2^{-1/(L+1)}$.
+So $\rholow(\mathcal P_n)<1$ if and only if the machine halts on $n$.
+\end{proof}
+
+\begin{remark}
+When $L=\infty$, the inequality $\|P\|\ge1$ for all products, together with nonnegativity, gives $\|P\one\|_\infty=\|P\|\ge1$ for the column $\one$ of ones. So even the single initial state $\one$
+cannot be driven to zero by any sequence of choices, including choices that depend on the past. When $L<\infty$ a periodic sequence drives every state to zero exponentially.
+Hence it is also undecidable whether a given positive switched system in dimension three can be stabilized from the one state $\one$.
+\end{remark}
+
+\section{Formalization and checks}\label{sec:lean}
+
+The first statement of Theorem~\ref{th:main} is the Lean declaration
+\[\text{\small\texttt{three\_state\_not\_re : $\exists$ k, 0 < k $\land$ $\lnot$ REPred (@TablePositive k)}}\]
+in the namespace \texttt{GMachine.Tropical}.
+Here \texttt{TablePositive} refers to a finite table with $k$ matrices of size $3\times3$, whose entries are absent or integers. It says that every nonempty word has a path of nonnegative weight. The predicate \texttt{REPred} is
+that of Mathlib. The refined statement, with fixed ordinary matrices and a primitive recursive height $h$, is
+\texttt{no\_re\_family}. The development is self-contained above Mathlib. It starts from the universal partial recursive codes of Mathlib and compiles
+them to register programs, two counters, one integer, a signed graph and finally the tables. Table~\ref{tab:lean} lists the correspondence.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Lean file & Status\\
+\midrule
+Lemma~\ref{lem:machine} & \texttt{Machine}, \texttt{Register*}, \texttt{RegTwo}, & Lean\\
+ & \texttt{TwoOne}, \texttt{Graph}, \texttt{TargetGraph} & \\
+Identity \eqref{eq:v}, conservation law \eqref{eq:mass} & \texttt{TropicalGate} & Lean\\
+Proposition~\ref{prop:score}, as an equivalence & \texttt{TropicalBlock} & Lean\\
+Removal of the weights & \texttt{TropicalReset} & Lean\\
+Theorem~\ref{th:main} & \texttt{TropicalCode}, \texttt{TropicalThree} & Lean\\
+Theorem~\ref{th:radius} & \texttt{TropicalRadius} & Lean\\
+Proposition~\ref{prop:prob}, with $2$ in place of $4$ & \texttt{OrdinaryThree} & Lean\\
+Theorem~\ref{th:lower} & \texttt{OrdinaryRadius}, \texttt{OrdinaryThree}, & Lean\\
+ & \texttt{OrdinaryJoint} & \\
+Corollary~\ref{cor:cons}(1), undecidability of $\rhotrop\ge0$ & \texttt{TropicalRadius} & Lean\\
+Rest of Corollary~\ref{cor:cons}, Proposition~\ref{prop:sharp} & --- & paper\\
+\bottomrule
+\end{tabular}
+\caption{What is formalized.}\label{tab:lean}
+\end{table}
+
+Theorem~\ref{th:radius} is the declaration \texttt{radius\_family}. The radius is stated there as a greatest lower bound over all nonempty words, with values computed from paths.
+Theorem~\ref{th:lower} is \texttt{lower\_family} in the namespace \texttt{GMachine.Ordinary}, for real matrices whose entries are shown to be of the form $n/2^k$ with $n,k\in\N$, and for the operator norm of the maximum norm.
+The declaration \texttt{joint\_family} gives both values with the same length $L_x$ on each instance, and shows that no matrix has a zero row or column.
+Both theorems have a version on enumerability, \texttt{radius\_not\_re} and \texttt{lower\_not\_re}, and \texttt{joint\_not\_re} states the two together. The formal proofs of the two lower bounds follow one orbit instead of closed paths and traces. After a word with $k$ completed valid blocks, the orbit of the initial vector
+has lost at most $k$ units, or a factor $2^{-k}$. Taking powers of the word removes the constants.
+
+The files are in the directory \texttt{lean/} of the repository \url{https://github.com/Ruwad-io/paper-three-state-max-plus}.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+The sixteen modules compile with Lean 4.37.0 and Mathlib 4.37.0. The axioms used are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean the weights are removed by a comparison of potentials instead of Lemma~\ref{lem:closed}, and the compilation differs from the proof
+of Lemma~\ref{lem:machine} in minor details, such as a sixth shape that we do not need here. The formal proof does not use the results that we cite.
+
+As an independent test, the short program \texttt{code/check.py} compares the scores with a direct decoding of the words, on random signed graphs. It is written independently
+of the Lean files. On 1,268,076 words, of which 110 are valid, it confirms Proposition~\ref{prop:score}, and on a sample that contains all these valid words it confirms Proposition~\ref{prop:prob} in exact arithmetic.
+It also checks Lemma~\ref{lem:closed}, Proposition~\ref{prop:all} and \eqref{eq:trace} on 11,952 words with resets.
+
+\section*{Acknowledgments}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{ABK} S. Almagor, U. Boker and O. Kupferman, \emph{What's decidable about weighted automata?}, in: ATVA 2011, Springer, 2011, 482--491.
+\bibitem{BT} V. D. Blondel and J. N. Tsitsiklis, \href{https://doi.org/10.1016/S0167-6911(00)00049-9}{\emph{The boundedness of all products of a pair of matrices is undecidable}}, Systems Control Lett. \textbf{41} (2000), 135--140.
+\bibitem{BigO} L. Daviaud, D. Purser and M. Tcheng, \href{https://doi.org/10.46298/lmcs-21(3:3)2025}{\emph{The big-O problem for max-plus automata is decidable (PSPACE-complete)}}, Log. Methods Comput. Sci. \textbf{21} (2025), no.~3. \href{https://arxiv.org/abs/2304.05229}{arXiv:2304.05229}.
+\bibitem{DGM} L. Daviaud, P. Guillon and G. Merlet, \href{https://doi.org/10.4230/LIPIcs.MFCS.2017.19}{\emph{Comparison of max-plus automata and joint spectral radius of tropical matrices}}, in: MFCS 2017, LIPIcs \textbf{83}, 19:1--19:14. Theorem and section numbers refer to \href{https://arxiv.org/abs/1612.02647v2}{arXiv:1612.02647v2}.
+\bibitem{Krob} D. Krob, \emph{The equality problem for rational series with multiplicities in the tropical semiring is undecidable}, in: ICALP 1992, Lecture Notes in Comput. Sci. \textbf{623}, Springer, 1992, 101--112.
+\bibitem{Minsky} M. L. Minsky, \emph{Computation: finite and infinite machines}, Prentice-Hall, 1967.
+\bibitem{Moos} M. Moosbrugger, \emph{Positivity is undecidable for polynomial maps}, preprint, 14 December 2026, \href{https://arxiv.org/abs/2612.22225}{arXiv:2612.22225}.
+\bibitem{Oka} K. Oka, \emph{Two-state max-plus comparison is decidable}, preprint, version 2, 2 September 2026, \href{https://arxiv.org/abs/2609.00678v2}{arXiv:2609.00678v2}.
+\bibitem{TB} J. N. Tsitsiklis and V. D. Blondel, \href{https://doi.org/10.1007/BF01219774}{\emph{The Lyapunov exponent and joint spectral radius of pairs of matrices are hard---when not impossible---to compute and to approximate}}, Math. Control Signals Systems \textbf{10} (1997), 31--40.
+\end{thebibliography}
+\end{document}
