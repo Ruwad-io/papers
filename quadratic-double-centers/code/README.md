@@ -9,3 +9,4 @@ Used in the proof (Proposition 8, Section 7), interval arithmetic with `python-f
 Numerical illustrations, not used in any proof (`numpy`, `scipy`):
 - `prescribed.py`, `coefficients.py`, `random_scan.py` (with `common.py`): the case P=1.
 - `four_cycles.py [eps]`: four limit cycles for P=1.8.
+- `prescription_family.py [P ...]` (also `numba`): the laws of Theorem 21 for P = 0.7, 1, 1.3, 1.7. Output `prescription_family.txt`.

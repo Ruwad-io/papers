@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25534571](https://doi.org/10.5281/zenodo.25534571).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25535875](https://doi.org/10.5281/zenodo.25535875).
 
 <!-- figure -->
 ![Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.](figure.png)
@@ -20,7 +20,7 @@ This paper studies a family of very symmetric quadratic systems in which every p
 is a closed loop. Change the equations a little, in any way: almost all the loops break, and only a few
 remain. The paper finds the largest possible number, counted in the whole plane: three for the first part of the
 family, and four from a precise point on. The count includes loops that grow without limit as the
-change gets smaller. For the most symmetric member, it also says exactly which sizes of loops can be chosen together.
+change gets smaller. It also says exactly when two loops of chosen sizes around one hollow can appear together with a very large loop around the other.
 
 Why it matters: earlier results counted the loops near each hollow or far away separately. Here
 everything is counted at once. The result is local: it concerns small changes of these systems only. One
@@ -28,7 +28,7 @@ inequality in the proof is checked by a computer with guaranteed error bounds.
 
 ## Technical summary
 
-The quadratic fields with two centers that are both reversible and of Lotka–Volterra type form, up to symmetry, a one-parameter family $`X_P`$, $`0<P<2`$. For each of them we determine the largest number of limit cycles that a small quadratic perturbation can have in the whole plane, without restriction on the twelve coefficients and counting multiplicity. It is three for $`P<3/2`$ and four for $`P\ge3/2`$. The count covers at once the cycles near the two centers, the cycles of finite size and the cycles that escape to a hemicycle at infinity. If escaping cycles are excluded, the number is two for $`P\le1`$, three for $`1<P<3/2`$ and four for $`P\ge3/2`$. Hence for $`P\le1`$ a triple always contains an escaping cycle, and a quadruple never does. At the isochronous point $`P=1`$, which is the complex Riccati equation $`\dot z=i(z^2-1)/2`$, we also solve the inverse problem. Two cycles of any sizes bounded away from the equilibrium in one nest and a large cycle in the other can be prescribed if and only if the large one escapes fast enough, with an explicit threshold. The proof uses the asymptotic expansions of Marin and Villadelprat at the hemicycles, a total positivity argument for the two period annuli, and one inequality for an explicit function of two variables, which is verified by interval arithmetic.
+The quadratic fields with two centers that are both reversible and of Lotka–Volterra type form, up to symmetry, a one-parameter family $`X_P`$, $`0<P<2`$. For each of them we determine the largest number of limit cycles that a small quadratic perturbation can have in the whole plane, without restriction on the twelve coefficients and counting multiplicity. It is three for $`P<3/2`$ and four for $`P\ge3/2`$. The count covers at once the cycles near the two centers, the cycles of finite size and the cycles that escape to a hemicycle at infinity. If escaping cycles are excluded, the number is two for $`P\le1`$, three for $`1<P<3/2`$ and four for $`P\ge3/2`$. Hence for $`P\le1`$ a triple always contains an escaping cycle, and a quadruple never does. At the isochronous point $`P=1`$, which is the complex Riccati equation $`\dot z=i(z^2-1)/2`$, we also solve the inverse problem. Two cycles of any sizes bounded away from the equilibrium in one nest and a large cycle in the other can be prescribed if and only if the large one escapes fast enough, with an explicit threshold. We extend this law to every $`P`$ and to all quadratic perturbations: the threshold is then a power law whose exponent changes at $`P=1`$. The proof uses the asymptotic expansions of Marin and Villadelprat at the hemicycles, a total positivity argument for the two period annuli, and one inequality for an explicit function of two variables, which is verified by interval arithmetic.
 
 ## Contents
 
@@ -51,8 +51,9 @@ The inequality of Section 7 is proved with ball arithmetic. Python 3.10 or later
 sh code/run_all.sh    # both certificates, compared with the stored outputs, about 7 minutes on 4 cores
 ```
 
-`code/prescribed.py`, `coefficients.py`, `random_scan.py` and `four_cycles.py` (`numpy`, `scipy`) are the
-non-rigorous illustrations of Section 13. They are not part of any proof.
+`code/prescribed.py`, `coefficients.py`, `random_scan.py`, `four_cycles.py` (`numpy`, `scipy`) and
+`prescription_family.py` (also `numba`) are the
+non-rigorous illustrations of Section 15. They are not part of any proof.
 
 ## Cite
 
@@ -62,7 +63,7 @@ non-rigorous illustrations of Section 13. They are not part of any proof.
   title  = {Limit cycles in the whole plane near a line of quadratic double centers},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25534571},
+  doi    = {10.5281/zenodo.25535875},
   url    = {https://github.com/Ruwad-io/paper-quadratic-double-centers}
 }
 ```

@@ -14,7 +14,7 @@
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{22 December 2026}
+\date{22 December 2026, version 2}
 \begin{document}
 \begin{abstract}
 The quadratic fields with two centers that are both reversible and of Lotka--Volterra type form, up to symmetry, a one-parameter family $X_P$, $0<P<2$.
@@ -22,7 +22,7 @@ For each of them we determine the largest number of limit cycles that a small qu
 coefficients and counting multiplicity. It is three for $P<3/2$ and four for $P\ge3/2$. The count covers at once the cycles near the two centers, the cycles of finite size and the cycles that
 escape to a hemicycle at infinity. If escaping cycles are excluded, the number is two for $P\le1$, three for $1<P<3/2$ and four for $P\ge3/2$. Hence for $P\le1$ a triple always
 contains an escaping cycle, and a quadruple never does. At the isochronous point $P=1$, which is the complex Riccati equation $\dot z=i(z^2-1)/2$, we also solve the inverse problem. Two
-cycles of any sizes bounded away from the equilibrium in one nest and a large cycle in the other can be prescribed if and only if the large one escapes fast enough, with an explicit threshold.
+cycles of any sizes bounded away from the equilibrium in one nest and a large cycle in the other can be prescribed if and only if the large one escapes fast enough, with an explicit threshold. We extend this law to every $P$ and to all quadratic perturbations: the threshold is then a power law whose exponent changes at $P=1$.
 The proof uses the asymptotic expansions of Mar\'in and Villadelprat at the hemicycles, a total positivity argument for the two period annuli, and one inequality for an explicit
 function of two variables, which is verified by interval arithmetic.
 \end{abstract}
@@ -90,7 +90,7 @@ One may prescribe $w$ as any nonzero sequence tending to zero. In every such rea
 \end{equation}
 \end{thm}
 When $p_2\to0$ one has $K\sim p_1p_2\log(1/p_2)$, so three escaping cycles require $q=o(p_1p_2\log(1/p_2))$. When $p_1,p_2$ stay away
-from zero there is no condition beyond $q\to0$.
+from zero there is no condition beyond $q\to0$. In Section~\ref{sec:family} we prove such a law for every $P$ and without the restriction to the slice (Theorems \ref{Xa} and \ref{Xb}).
 
 \subsection*{Relation to earlier work}
 Mar\'in and Villadelprat \cite{MV} prove that for $P\ne1$ exactly three limit cycles can bifurcate simultaneously from the two hemicycles of $X_P$, and at least three for $P=1$. In \cite{exact} they obtain three for $P=1$ too. For
@@ -101,7 +101,7 @@ The threshold $P=\frac32$ is the one predicted by a conjecture of Iliev \cite{Il
 For the upper center of $X_P$ we have $(a_0,b_0)=(-P,P)$, and the line is not met. The symmetry sends the lower center to $(-P,2-P)$, and the line is met exactly at $P=\frac32$. Regions with three cycles in one nest were found earlier by Shafer and Zegeling \cite{SZ}. So the bounds for a single nest in Theorem~\ref{main} confirm the conjecture on the two lines $a_0+b_0=0$ and $a_0+2-b_0=0$ of the rectangle,
 the annulus being counted together with its center and its outer hemicycle.
 
-All these results count the cycles of one annulus or near its boundary, and adding them does not give a sharp bound for the plane. The new points here are the sharp count of all cycles in the plane for every $P$, the distribution of the cycles in the two nests, the role of the escaping cycles, and the law of Theorem~\ref{prescription}.
+All these results count the cycles of one annulus or near its boundary, and adding them does not give a sharp bound for the plane. The new points here are the sharp count of all cycles in the plane for every $P$, the distribution of the cycles in the two nests, the role of the escaping cycles, and the laws of Theorems~\ref{prescription}, \ref{Xa} and \ref{Xb}.
 
 Sharp bounds in the whole plane have recently been announced near quadratic Hamiltonian fields with a center \cite{LuH}. No $X_P$ is affinely equivalent to a
 Hamiltonian field, because its divergence $-2(P+1)x$ is not zero, so the two results do not overlap.
@@ -109,7 +109,7 @@ A uniform bound of three near another quadratic hemicycle, with a description of
 is made in a tube around the hemicycle. For generic centers of codimension four the cyclicity of the period annulus is three \cite{Q4}. In \cite{LuA} the cycles in the whole plane are counted, with total at most four, in an explicit local family where the outer cycles are lost at infinity. We found no earlier bound for the whole plane near a double center.
 
 \subsection*{What is computer assisted}
-Theorems \ref{main} and \ref{bounded} for $P\ne1$ use the inequality $\Delta(x;P)>0$ of Proposition~\ref{PF}. It is proved by interval arithmetic with two short programs, described in Section~\ref{cert}. Everything at $P=1$, including Theorem~\ref{prescription},
+Theorems \ref{main} and \ref{bounded} for $P\ne1$ use the inequality $\Delta(x;P)>0$ of Proposition~\ref{PF}. It is proved by interval arithmetic with two short programs, described in Section~\ref{cert}. In Theorems \ref{Xa} and \ref{Xb} it is only needed to exclude further periodic orbits. Everything at $P=1$, including Theorem~\ref{prescription},
 and all statements on the lower half-plane are proved by hand. We use as external input the expansions, normal form, center conditions and symmetry of \cite{MV}, with the conventions on flat remainders corrected in \cite{corr}.
 
 \subsection*{Idea of the proof}
@@ -688,7 +688,157 @@ where $\mu'$ is the reflected parameter. The right sides have $(a,c)$-derivative
 $(1,0)$: take $v=w=0$, $t>0$ and $u=-tV(p;\mu)>0$, solved in the same way. The lower function $-u+tV(p')$ is negative for small $p'$, and since $u=o(t)$ every lower cycle would be escaping, so there is none. The case $(0,1)$ follows by reflection. $(0,0)$: take $t=v=w=0$ and $u\neq0$; then $F=-4a(b+2)$ has no zero and nothing escapes, in both nests.
 \end{proof}
 
-\section{Numerical illustration}
+\section{Prescribed positions for every $P$}\label{sec:family}
+Theorem~\ref{prescription} concerns $P=1$ and the slice $A=-1$. We remove both restrictions. We use again the notation $Q$, $h_0$, $\gamma$ of Sections 1 to 3, and $L,v,t,z=vw$, $\lambda=-(A+2)/A$, which tends to $Q/P$ at $X_P$. Heights are measured as before: $1/p$ in $y>0$ and $-1/q$ in $y<0$. The orbits of $X_P$ in $y>0$ correspond to $0<p<2$.
+Let $G$ be the first integral of $X_P$ on $x=0$,
+\[
+ G(y)=\tfrac PQ\,y^{-P}(y+h_0)^2,\qquad x_P(p)=\log\frac{G(1/p)}{G(1/2)} ,
+\]
+and let $R_{-1},R_\gamma$ be the functions of Proposition~\ref{moments}, which are strictly increasing on $[0,\infty)$ by Lemma~\ref{fprop}. For $0<p_1\le p_2<2$ put
+\begin{equation}\label{XK}
+ K_P(p_1,p_2)=\frac1{4(1+P)}\,\frac{R_{-1}(x_1)-R_{-1}(x_2)}{R_\gamma(x_1)-R_\gamma(x_2)},\quad x_i=x_P(p_i),\qquad
+ c_P=\frac{(1+P)\,\mathrm B\bigl(\frac1P+\frac12,\frac32\bigr)}{\pi\,h_0^{2/P}},
+\end{equation}
+where the quotient is $R_{-1}'(x_1)/R_\gamma'(x_1)$ if $p_1=p_2$. So $K_P>0$. For $P=1$ one has $R_{-1}=1-\frac{xe^{-x}}{1-e^{-x}}$, $R_1=\frac{e^x-1}2$ and $c_1=1$, and $K_1$ is the function $K$ of Theorem~\ref{prescription}.
+
+\begin{thm}\label{Xa}
+Let $0<P<2$ and $p_0\in(0,2)$. Let $0<p_1\le p_2\le p_0$, $q>0$ and $A$ vary along a sequence with $q\to0$ and $A\to-P$. There are parameters with these values of $A$, tending to those of $X_P$, whose field has for every late index upper cycles at heights
+$1/p_1,1/p_2$ (a double cycle if $p_1=p_2$) and a lower cycle at height $-1/q$, all of finite multiplicity, if and only if
+\begin{equation}\label{Xcond}
+ q^{\lambda}=o\bigl(K_{-A}(p_1,p_2)\bigr).
+\end{equation}
+One may prescribe $w$ as any nonzero sequence tending to zero. In every realization there is no other periodic orbit in the plane for late indices, and
+\begin{equation}\label{Xlaws}
+ A+B\sim-\frac{q^{\lambda}}{c_P\,K_{-A}(p_1,p_2)},\qquad u\sim-\tfrac12(A+B)\,w\,K_{-A}(p_1,p_2).
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{Xb}
+Let $p_1,p_2,q$ be as above, and let all parameters be free. Such a triple can be realized by fields tending to $X_P$ if and only if
+\[
+\begin{aligned}
+ &q=o(p_1p_2) &&\text{if }P>1,\\
+ &q=o\bigl(p_1\,p_2^{\frac P{2-P}-\varepsilon}\bigr)\ \text{ for some sequence }\varepsilon\ge0,\ \varepsilon\to0 &&\text{if }P\le1.
+\end{aligned}
+\]
+\end{thm}
+If $p_2$ stays away from zero, both conditions read $q=o(p_1)$. At $P=1$ and $A=-1$, condition \eqref{Xcond} is that of Theorem~\ref{prescription}, which for $p_2\to0$ reads $q=o(p_1p_2\log(1/p_2))$. Theorem~\ref{Xb} shows that this logarithm is special to the slice: with $A$ free, $q/(p_1p_2)$ may grow faster than any power of $\log(1/p_2)$, but not like a fixed power of $1/p_2$.
+
+Theorem~\ref{Xa} treats two cycles in the nest of $(0,\frac12)$ and one escaping cycle in the other nest. At $P=1$ the symmetry gives the reflected statement. For $P\ne1$ two cycles in the lower nest arise by a different mechanism, already at first order in $w$, and their positions are not treated here. For $P\neq1$ the statement that there is no other periodic orbit relies on Proposition~\ref{PF}, which is computer assisted. The existence, the threshold and the laws do not.
+
+\subsection*{The upper displacement, uniformly in $p$}
+For $0<p\le p_0$ let $D(p;\mu)$ be the difference of the heights at which the forward and the backward orbit of $(0,1/p)$ next meet $x=0$. As $D$ vanishes identically exactly when $u=t=vw=0$, division as in Lemma~\ref{end} gives
+\begin{equation}\label{Xfact}
+ D=U\,(u+tV+zW),\qquad uU=D-D|_{u=0},\quad tUV=D|_{u=0}-D|_{u=t=0},\quad zUW=D|_{u=t=0},
+\end{equation}
+where $A,v,w$ are kept fixed in the restrictions. Put $T=W/V$, $E=p\,\partial_p$, $\theta=\min(\lambda,1)$ and $\omega(p)=\int_0^{\log(1/p)}e^{(1-\lambda)\tau}\dd\tau$.
+
+\begin{lem}\label{Xasym}
+Let $\mu\to X_P$.
+\begin{enumerate}
+\item[(i)] As also $p\to0$, $U$ has a positive limit, and there are positive constants $\kappa,\kappa'$ depending only on $P$ with
+\[
+ \frac V{p^\lambda}\to-\kappa,\quad\frac{EV}{p^{\lambda}}\to-\frac QP\kappa,\qquad\text{and}\qquad
+ \frac{ET}{p^{\theta}}\to\kappa'\ \ (P\ne1),\qquad \frac{ET}{p\,\omega}\to2\ \ (P=1).
+\]
+The derivatives of $V'$, $T'$ and $W'$ in the directions $u,t$ are $O(V')$, $O(T')$ and $O(V')$.
+\item[(ii)] At the field $X_{-A}$, that is for $u=t=v=w=0$, and for $0<p<2$,
+\begin{equation}\label{Xclosed}
+ V=-\frac1{2(1-A)\,S},\quad S=2+\tfrac4{P'Q'}R_{\gamma'}(x),\qquad T=\tfrac1{P'Q'}\bigl(1-R_{-1}(x)\bigr),
+\end{equation}
+with $P'=-A$, $Q'=2-P'$, $\gamma'=1/P'$, $x=x_{P'}(p)$. In particular $V'<0$ and $T'>0$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) For $P=1$ this is Lemma~\ref{end}. There $A$ is not restricted; since $EV\sim-\frac14p^\lambda$, $W\sim-\frac12p^{\lambda+1}\omega$ and $EW\sim-p^{\lambda+1}\omega$, we get $ET=(V\,EW-W\,EV)/V^2\sim2p\omega$. The parameter derivatives at fixed $A$ do not touch the powers of $p$, so they obey the stated bounds.
+Let $P\ne1$. By \cite[Th.~3.5]{MV}, for small $p$, $D=ug_1-tg_2+(t-2w)v\,g_3$ with $g_1=\kappa_1+r_1$, $g_2=p^\lambda(\kappa_2+r_2)$, $g_3=p^{\lambda+\theta}(\kappa_3+r_3)$. Here $\kappa_i>0$ are smooth in $\mu$, and $r_i=O(p^\delta)$ together with the derivatives under $E$ and $\partial_\mu$.
+From \eqref{Xfact}, $zUW=-2vw\,g_3|_{u=t=0}$. The functions $UV$ and $U$ are $-g_2$ and $g_1$, up to terms $O(p^{\lambda+\theta})$ and $O(p^\lambda)$ of the same type, which come from the third term and from the dependence of the $g_i$ on $u$ and $t$. This gives the limits, with $T\sim2(\kappa_3/\kappa_2)p^\theta$, and the bounds.
+
+(ii) At $X_{P'}$ the functions $U$, $UV$, $UW$ are the derivatives of $D$ in $u$, in $t$ and in $vw$. By Proposition~\ref{moments} they are proportional to the coefficients of $a,\alpha,\beta$ in $F_+$, which are $-(1+P')S$, $\frac12$ and $\frac T2$. The signs follow since $R_{-1}'>0$, $R_{\gamma'}'>0$ and $x_{P'}$ is strictly decreasing on $(0,2)$. In particular $U\ne0$ for all $p\in(0,p_0]$ and $\mu$ near $X_P$.
+\end{proof}
+
+For a function $F$ of $p$ let $[F]$ be its divided difference at $p_1,p_2$, or $F'(p_1)$ if $p_1=p_2$. We write $a\asymp b$ if $a/b$ stays between positive constants, and $\omega_+=\max(\omega,0)$.
+
+\begin{lem}\label{Xunif}
+As $\mu\to X_P$, uniformly for $0<p_1\le p_2\le p_0$,
+\begin{equation}\label{Xuz}
+ \frac{V(p_1)V(p_2)[T]}{[V]}\sim-\tfrac12K_{-A}(p_1,p_2),\qquad \frac{[W]}{[V]}=O(1),
+\end{equation}
+and
+\begin{equation}\label{Xsize}
+ K_{-A}(p_1,p_2)\asymp p_1^\lambda p_2^{\theta}\quad(P\ne1),\qquad K_{-A}(p_1,p_2)\asymp p_1^\lambda\,p_2\,\bigl(1+\omega_+(p_2)\bigr)\quad(P=1).
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $V^\circ,T^\circ$ be the functions at $X_{-A}$, with the same $A$ as $\mu$. We claim that $V/V^\circ$, $V'/V^{\circ\prime}$ and $T'/T^{\circ\prime}$ tend to $1$ uniformly on $(0,p_0]$. For $p$ in a compact subset of $(0,p_0]$ this is continuity, because the denominators do not vanish. For $p\to0$ numerator and denominator have the same asymptotics in Lemma \ref{Xasym}, with the same $\lambda$.
+The derivatives have constant sign and divided differences are means of derivatives, so $[V]\sim[V^\circ]$ and $[T]\sim[T^\circ]$. By \eqref{Xclosed}, with $P'=-A$,
+\[
+ \frac{V^\circ(p_1)V^\circ(p_2)[T^\circ]}{[V^\circ]}=\frac{T^\circ(p_2)-T^\circ(p_1)}{2(1+P')\,(S(p_2)-S(p_1))}=-\tfrac12K_{P'}(p_1,p_2).
+\]
+Next, $W'/V'=T+VT'/V'$ is bounded, so $[W]/[V]=O(1)$. For \eqref{Xsize}, $|V|\asymp p^\lambda$ and $|V'|\asymp p^{\lambda-1}$ on $(0,p_0]$, and the mean of $p^{\lambda-1}$ over $[p_1,p_2]$ is $\asymp p_2^{\lambda-1}$ because $\lambda$ stays in a compact subset of $(0,\infty)$. If $P\ne1$, $T'\asymp p^{\theta-1}$ has mean $\asymp p_2^{\theta-1}$.
+If $P=1$, $T'\asymp1+\omega_+$. As $p^{\lambda-1}=1+(1-\lambda)\omega$, we have for $p=p_2e^{-r}$
+\[
+ 0\le\omega(p)-\omega(p_2)=p_2^{\lambda-1}\int_0^re^{(1-\lambda)\tau}\dd\tau\le C\bigl(1+\omega_+(p_2)\bigr)e^{r/2}\,,
+\]
+and the mean of $(p_2/p)^{1/2}$ over $[p_1,p_2]$ is at most $2$. So the mean of $T'$ is $\asymp1+\omega_+(p_2)$.
+\end{proof}
+
+\subsection*{Proof of Theorem \ref{Xa}}
+\emph{The upper pair.} If the two upper cycles are present, with finite multiplicity, then $(u,t,z)\ne0$, and $z\neq0$ since $V$ is strictly monotone. Solving $u+tV+zW=0$ at $p_1,p_2$ (with a double zero if $p_1=p_2$) gives
+\begin{equation}\label{Xelim}
+ t=-z\,\frac{[W]}{[V]},\qquad u=z\,\frac{V(p_1)V(p_2)[T]}{[V]} .
+\end{equation}
+By \eqref{Xuz}, $t=O(z)$ and $u\sim-\frac12zK_{-A}$.
+
+Conversely fix $A$ near $-P$ and small nonzero $v,w$. The right sides of \eqref{Xelim} define a map of $(t,u)$. By Lemma \ref{Xasym}(i), and by smoothness for $p$ bounded below, the derivatives of $V$, $V'$, $T'$ and $W'$ in $(t,u)$ are bounded by constant multiples of $|V|$, $|V'|$, $T'$ and $|V'|$. Taking means, we see that the map and its first derivatives are $O(z)$, uniformly in $p_1,p_2$.
+It is a contraction of a box of size $O(z)$. Its fixed point depends continuously on $v$, and the field has upper cycles exactly at the heights $1/p_1,1/p_2$.
+
+\emph{The lower cycle.} For $P\neq1$, \cite[Cor.~4.2]{MV} writes the lower displacement, up to a nonvanishing factor, as
+\[
+ J=u\hat g_1+(t-2w)\hat g_2-t(A+2-B)\hat g_3,\qquad \hat g_1\to\hat\kappa_1,\quad \hat g_2\sim\hat\kappa_2q^\lambda,\quad \hat g_3=O(q^{\lambda+\theta}),
+\]
+with $\hat\kappa_1,\hat\kappa_2>0$. For $P=1$ the symmetry \eqref{reflect} and Lemma~\ref{end} give the same with $\hat\kappa_2/\hat\kappa_1=\frac14$ and a last term $o(wq^\lambda)$. For an upper pair, $t=O(vw)$, hence
+\begin{equation}\label{XJ}
+ \frac Jw=-\tfrac12\hat\kappa_1\,v\,K_{-A}\,(1+o(1))-2\hat\kappa_2\,q^\lambda\,(1+o(1)).
+\end{equation}
+
+\emph{The constant.} We show $\hat\kappa_1/(4\hat\kappa_2)=c_P$. The ratio $\hat\kappa_2/\hat\kappa_1$ is the limit at $X_P$ of $q^{-\lambda}$ times the quotient of the derivatives of the displacement in $t$ and in $u$. By Proposition~\ref{lowdisp} this quotient is $\frac{\mathcal A}2\big/\frac{(1+P)\mathcal C}{h_0}$, and $\mathcal A\to\frac1P$ as $H\to\infty$. In $\mathcal C$ the leading part comes from $\sigma\to0$. With $\sigma=H^{-1/P}\tau$,
+\[
+ \mathcal C\sim\frac2\pi H^{1/P}\int_1^\infty\tau^{-2-P/2}\sqrt{1-\tau^{-P}}\,\dd\tau=\frac2{\pi P}\,\mathrm B\bigl(\tfrac1P+\tfrac12,\tfrac32\bigr)H^{1/P}.
+\]
+At height $-1/q$ we have $\sigma=\frac1{qh_0}$ and $H\sim\sigma^{Q}$, so $H^{1/P}\sim(qh_0)^{-\lambda}$ with $\lambda=\frac QP$. Since $1+\frac QP=\frac2P$, the claim follows. At $P=1$, $\mathrm B(\frac32,\frac32)=\frac\pi8$ gives $c_1=1$.
+
+\emph{Necessity.} If $J=0$, then \eqref{XJ} gives $v<0$ and $q^\lambda\sim-c_PvK_{-A}$. As $v\to0$, \eqref{Xcond} and \eqref{Xlaws} follow.
+
+\emph{Sufficiency.} Assume \eqref{Xcond} and let $w\to0$ be nonzero. For $v\in[-2q^\lambda/(c_PK_{-A}),-q^\lambda/(2c_PK_{-A})]$, an interval that tends to $0$, take $B=v-A$ and solve the upper pair. By \eqref{XJ}, $J/w$ is $\sim2\hat\kappa_2q^\lambda>0$ at the left end and $\sim-\hat\kappa_2q^\lambda<0$ at the right end. By continuity it vanishes for some $v$ in between.
+
+\emph{No other periodic orbit.} In a realization $z\ne0$, so neither equilibrium is a center, and $u,t=o(w)$. There are at most two cycles in $y>0$, and at most one in $y<0$, by Proposition~\ref{nests}(i),(iii) for $P\neq1$ and by Theorem~\ref{riccati} for $P=1$. \qed
+
+\subsection*{Proof of Theorem \ref{Xb}}
+By Theorem \ref{Xa} the triple is realizable if and only if \eqref{Xcond} holds for some sequence $\lambda\to\lambda_0=\frac QP$, since $A\mapsto\lambda$ is a local diffeomorphism.
+
+\emph{$P>1$.} Then $\lambda_0<1$, $\theta=\lambda$ and $K_{-A}\asymp(p_1p_2)^\lambda$. So \eqref{Xcond} means $q=o(p_1p_2)$, for every choice of $\lambda$.
+
+\emph{$P\le1$, sufficiency.} Let $q=o(p_1p_2^{1/\lambda_0-\varepsilon})$ and choose $\frac1\lambda=\frac1{\lambda_0}-\varepsilon$. Then $(q/p_1)^\lambda=o(p_2)$. If $P<1$ then $\theta=1$, and in all cases $K_{-A}\ge C^{-1}p_1^\lambda p_2$ by \eqref{Xsize}. So \eqref{Xcond} holds.
+
+\emph{$P<1$, necessity.} Condition \eqref{Xcond} reads $q=o(p_1p_2^{1/\lambda})$, and $p_2^{1/\lambda}\le Cp_2^{1/\lambda_0-\varepsilon}$ with $\varepsilon=|\frac1\lambda-\frac1{\lambda_0}|$, as $p_2<2$.
+
+\emph{$P=1$, necessity.} Let $\ell=\max(0,\log(1/p_2))$. Since $1+\omega_+(p_2)\le(1+\ell)e^{|\lambda-1|\ell}$, \eqref{Xcond} gives $q\le \delta\,p_1\,p_2^{1-\varepsilon'}(1+\ell)$ with $\delta\to0$ and $\varepsilon'\to0$, where we used $(1+\ell)^{1/\lambda}\le(1+\ell)e^{|1/\lambda-1|\ell}$.
+Put $\varepsilon''=\max\bigl(0,\frac1\ell\log(\sqrt\delta(1+\ell))\bigr)$, and $\varepsilon''=0$ if $\ell=0$. Then $\sqrt\delta(1+\ell)\le e^{\varepsilon''\ell}$ for late indices, and $\varepsilon''\to0$: along subsequences with $\ell$ bounded it vanishes for late indices, and it is at most $\frac{\log(1+\ell)}\ell$. Hence $q=O\bigl(\sqrt\delta\,p_1p_2^{1-\varepsilon'-\varepsilon''}\bigr)$. \qed
+
+\section{An upper bound for the size of the neighborhood}
+\begin{prop}\label{radius}
+For $P<\frac32$ let $r(P)$ be the supremum of the radii $r$ such that every field at Euclidean distance less than $r$ from $X_P$, in the twelve coefficients, has at most three limit cycles. Then
+\[
+ r(P)\le\tfrac74\bigl(\tfrac32-P\bigr).
+\]
+\end{prop}
+\begin{proof}
+By Theorem~\ref{main} there are fields with four limit cycles arbitrarily close to $X_{3/2}$. The coefficients of $X_{3/2}-X_P$ are $\frac32-P$ times $\frac14,-1,-1,1$, and $\frac1{16}+3=(\frac74)^2$.
+\end{proof}
+No positive lower bound for $r(P)$ is given here. The expansions at the hemicycles are used with remainders whose constants are not explicit, and an explicit radius would first need a quantitative version of them.
+
+\section{Numerical illustration}\label{sec:num}
 This section is not part of any proof. We integrated \eqref{field} with an eighth order Runge--Kutta method in double precision.
 
 \subsection*{The Riccati point} For given $p_1,p_2,v,w$ on the slice we solved the two upper conditions for $(u,t)$ and then searched the lower half-plane for sign changes of the displacement with $3\cdot10^{-4}\le q\le1.9$.
@@ -712,8 +862,28 @@ The relative deviation from $-vK$ decreases with $v$, from $15\%$ at $v=-0.1$ to
 \subsection*{Four cycles} Let $P=1.8$. The proof of the lower bound in Section~\ref{sec:proof} suggests the direction $(u,e_1,w)=\varepsilon\,(0.018849206,-0.757241,3.514482)$ with $A=-1.8$, $B=1.8$. For $\varepsilon=10^{-4}$ and $\varepsilon=10^{-5}$ the displacement of the field changes sign in $y<0$ at the levels $H=0.329$, $1.798$, $3.235$. To the digits shown these are the three zeros of $F_-$.
 In $y>0$ it changes sign at height $9954$. These are four cycles. The size of the last one shows that the bounded cycles of Theorem~\ref{bounded} can be very large.
 
+\subsection*{The laws of Theorem~\ref{Xa}} We integrated the field with a fifth order adaptive Runge--Kutta method, solved the two upper conditions for $(u,t)$ with $w=-v=\epsilon$, and located the lower cycle. The table gives the ratios of the computed values of $u$ and $q^\lambda$ to the right sides of the laws \eqref{Xlaws}. We took $A=-P-\epsilon$, so that all rows have $A\neq-P$.
+\begin{center}
+\begin{tabular}{rrrrccr}
+\toprule
+$P$ & $p_1$ & $p_2$ & $\epsilon$ & $u$ ratio & $q^\lambda$ ratio & $q$ (law)\\
+\midrule
+$0.7$ & $0.5$ & $1.0$ & $0.03$ & $1.033$ & $0.897$ & $1.5\cdot10^{-2}$\\
+$0.7$ & $0.5$ & $1.0$ & $0.003$ & $1.003$ & $0.981$ & $4.8\cdot10^{-3}$\\
+$0.7$ & $0.1$ & $0.3$ & $0.003$ & $1.010$ & $0.994$ & $1.6\cdot10^{-3}$\\
+$1.0$ & $0.5$ & $1.0$ & $0.03$ & $1.027$ & $0.960$ & $2.0\cdot10^{-3}$\\
+$1.0$ & $0.5$ & $1.0$ & $0.003$ & $1.003$ & $0.996$ & $2.5\cdot10^{-4}$\\
+$1.0$ & $0.1$ & $0.3$ & $0.003$ & $1.006$ & $0.999$ & $6.1\cdot10^{-5}$\\
+$1.3$ & $0.5$ & $1.0$ & $0.003$ & $1.002$ & $0.997$ & $1.2\cdot10^{-6}$\\
+$1.3$ & $0.1$ & $0.3$ & $0.003$ & $1.004$ & $0.998$ & $2.2\cdot10^{-7}$\\
+$1.7$ & $0.5$ & $1.0$ & $0.003$ & $1.002$ & $0.996$ & $6.1\cdot10^{-16}$\\
+$1.7$ & $0.1$ & $0.3$ & $0.003$ & $1.003$ & $0.996$ & $8.3\cdot10^{-17}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section*{Scope}
-The neighborhoods are not explicit and depend on $P$. The result is local: it says nothing on the global quadratic problem. It rests on the expansions of \cite{MV}, and for $P\ne1$ on the computation of Section~\ref{cert}. The rate condition of Theorem~\ref{prescription} is proved on the slice $A=-1$ only. Off the slice the exponent $\lambda$ differs from one, powers $p^{\lambda-1}$ need not tend to one, and the condition should change.
+The neighborhoods are not explicit and depend on $P$; Proposition~\ref{radius} only bounds their size from above. The result is local: it says nothing on the global quadratic problem. It rests on the expansions of \cite{MV}, and for $P\ne1$ on the computation of Section~\ref{cert}. For $P\neq1$ the positions of two or three cycles in the lower nest are not prescribed.
 
 \subsection*{Acknowledgements}
 The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
