@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25458756](https://doi.org/10.5281/zenodo.25458756).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25521065](https://doi.org/10.5281/zenodo.25521065).
 
 <!-- figure -->
 ![Sketch of a spiralling flow with three closed loops drawn in gold around a central point.](figure.png)
@@ -77,7 +77,7 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25458756},
+  doi    = {10.5281/zenodo.25521065},
   url    = {https://github.com/Ruwad-io/paper-effective-bautin}
 }
 ```
