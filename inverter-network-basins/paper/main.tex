@@ -1,0 +1,597 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\spr}{spr}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\title[Basins of attraction for lossy inverter networks]{Explicit basins of attraction for lossy networks of grid-forming inverters}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 23, 2026}
+\begin{document}
+\begin{abstract}
+After a fault, does a power grid run by inverters return to a common frequency? We give proofs, with explicit regions, for networks of droop-controlled grid-forming inverters on lossy lines of arbitrary topology. With fixed voltage magnitudes, a synchronous state whose coupling angles are at most $\alpha<\pi/2$ attracts every state whose angle spread, in suitable coordinates, is less than $\pi-2\alpha$. The only other hypothesis can be checked by each inverter alone, and the radius does not depend on the size of the network. The proof is a maximum principle: the deviation from the synchronous solution obeys a cooperative linear system. We extend the result to voltage dynamics, to fault clearing times, and to circular current limiters that act after the fault while bus voltages are free; this last case is reduced to small matrix inequalities. Certificates checked in exact, ball or error-bounded arithmetic cover twenty standard networks with fixed voltages, up to $13\,634$ buses and $4\,092$ inverters, networks of up to $780$ states with voltage dynamics, and $248$ cases of up to $54$ inverters with current limiters and free voltages, where the certified spread goes from $110^\circ$ on small networks down to $10^\circ$ on the largest.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A grid dominated by solar and wind plants is held together by the control laws of its power converters. After a short circuit or the loss of a line one wants to know that the inverters return to a common frequency, and one wants a proof rather than a set of simulations. Two obstacles are well known. Line losses destroy the energy functions on which direct methods rest, and sum-of-squares or interval certificates grow quickly with the dimension.
+
+This paper treats droop control with a power filter, and keeps losses, arbitrary topology and heterogeneous parameters. The main result, Theorem~\ref{thm:basin}, says that under a condition that each inverter can check alone, all states whose angles are not too spread return to synchrony; how much spread is allowed depends on the largest coupling angle, not on the size of the network. The spread of the angles, corrected by the filtered frequencies, plays the role of the missing energy function: it can only decrease.
+
+The rest of the paper brings this principle closer to a real fault.
+\begin{itemize}
+\item Voltage dynamics and weak couplings with bad angles are allowed in Theorem~\ref{thm:volt}, at the price of a global but explicit test.
+\item Theorem~\ref{thm:clear} bounds from below the time available to clear a fault, without a model of the network during the fault.
+\item Current limiters that act after clearing are treated in Theorem~\ref{thm:lim}, with bus voltages held, and in Theorem~\ref{thm:free}, with free voltages. For the latter, Proposition~\ref{prop:sdp} gives a certificate made of matrix inequalities.
+\end{itemize}
+Section~\ref{sec:cert} explains how the hypotheses are checked, Section~\ref{sec:num} applies them to standard test networks, and Section~\ref{sec:concl} says what is proved and what is not.
+
+\subsection*{Related work}
+D\"orfler and Bullo~\cite{DB} treat lossy swing equations by singular perturbation. Their basin holds for small enough inertia, with no explicit threshold, and their coupling condition involves the weakest pair of nodes. Zhu and Zhang~\cite{ZZ1,ZZ2} obtain synchronization for second-order Kuramoto models with frustration on graphs by energy functionals, for small inertia, small frustration and nearly equal frequencies. Delabays and Bullo~\cite{DelB} prove Euclidean semicontraction of first-order Kuramoto--Sakaguchi networks. Peng et al.~\cite{PHRG} treat lossy droop-controlled networks with voltage dynamics and no filter on the active power, by Euclidean semicontraction, with a three-inverter example. Decentralized conditions for lossy converter networks near an operating point are given in~\cite{HD}. Yuan, Watson and Watson~\cite{YWW} measure how model reduction affects sum-of-squares basins of single converters. For lossless networks, energy methods reach large systems~\cite{Chertkov}, include current limits~\cite{ZG} and bound clearing times~\cite{VT}. The repository~\cite{Singh} certifies by interval branch and bound a basin of the lossy 39-bus system reduced to ten machines. Shen~\cite{Shen} computes Lyapunov certificates for lossy networks in which every bus is also tied to a bulk grid, with up to $3\cdot10^4$ buses for first-order chains and up to $10^3$ for second-order chains, and also for networks with current limits. A contraction framework for heterogeneous grid-forming inverters is given in~\cite{HGFM}. Houlberg~\cite{Houlberg}, whose work appeared while this paper was being written, gives sum-of-squares certificates verified in Lean for lossless systems with one or two inverters, including critical clearing times; that work also models current saturation. Lopez~\cite{Lopez} constructs strict Lyapunov functions for lossless inductive networks with current limiting, voltage droop and current loops, with clearing times for up to four converters, and names lossy lines as an open extension. Zhang and Wu~\cite{ZW} estimate stability regions of current-limited inverters by switched energy functions. Alonso~\cite{Alonso} compares certificates from reduced models with electromagnetic simulations and finds that they do not carry over in full; this applies to the reduced model used here as well.
+
+The change of variables ``position plus a multiple of velocity'' is classical for linear second-order consensus, and convergence of cooperative consensus systems is due to Moreau~\cite{Moreau}. We did not find, in a search made on December 23, 2026, the nonlinear basin, its radius, the local condition with feedthrough, or a basin for filtered droop with voltage dynamics on lossy networks.
+
+\section{Model}
+There are $N$ nodes. Node $i$ has an angle $\theta_i\in\R$, a droop slope $m_i>0$ and a set point $P_i^\ast$. The active power leaving node $i$ is
+\begin{equation}\label{eq:power}
+P_i(\theta)=g_i+\sum_{j\ne i}c_{ij}\sin(\theta_i-\theta_j+\varphi_{ij}),\qquad c_{ij}\ge 0 .
+\end{equation}
+If the voltages are $U_i=|U_i|e^{\mathrm i\theta_i}$ and $Y$ is the bus admittance matrix, then $c_{ij}=|U_i||U_j||Y_{ij}|$. The shift $\varphi_{ij}$ vanishes for a purely inductive line, and equals $-\arctan(R/X)$ for a line of impedance $R+\mathrm iX$ with $X>0$. We do not assume $c_{ij}=c_{ji}$ or $\varphi_{ij}=\varphi_{ji}$, so Kron-reduced networks and phase shifters are included. The digraph of the pairs with $c_{ij}>0$ is assumed strongly connected.
+
+The controller measures $P_i$ through a filter with time constant $\tau_i>0$ and feeds a fraction $\beta_i\ge 0$ of the unfiltered power through:
+\begin{equation}\label{eq:model}
+\dot\theta_i=(1-\beta_i)u_i+\beta_i f_i(\theta),\qquad \tau_i\dot u_i=f_i(\theta)-u_i,\qquad f_i(\theta)=m_i\bigl(P_i^\ast-P_i(\theta)\bigr).
+\end{equation}
+Here $u_i$ is the frequency deviation computed from the filtered power. For $\beta_i=0$ this is standard filtered droop, equivalent to a virtual synchronous machine with inertia $\tau_i/m_i$ and damping $1/m_i$. The case $0<\beta_i<1$ is droop with transient feedthrough. For $\beta_i=1$ the variable $u_i$ does not act on $\theta$ and is dropped: this case also describes a load whose power depends on frequency, with $m_i$ the inverse of its sensitivity.
+
+A \emph{synchronous state} is a pair $(\theta^\ast,\Omega)$ with $f_i(\theta^\ast)=\Omega$ for all $i$; then $\theta^\ast+\Omega t$, $u_i=\Omega$ solves \eqref{eq:model}. The angles live in $\R$, not on the circle, and $a_{ij}$ is defined modulo $2\pi$; we take its representative in $(-\pi,\pi]$. We assume $N\ge2$. Put
+\[
+a_{ij}=\theta^\ast_i-\theta^\ast_j+\varphi_{ij},\qquad \alpha=\max_{c_{ij}>0}|a_{ij}|,\qquad d_i=m_i\sum_{j\neq i}c_{ij}.
+\]
+
+\section{The basin}
+For $\beta_i\le 1$ let $\sigma_i=\sqrt{1-\beta_i}$ and $k_i=\sigma_i^2+\sigma_i$. The local condition is
+\begin{equation}\label{eq:C}
+\tau_i d_i\,(1+\sigma_i)^2\le 1\quad\text{whenever }\beta_i<1 .
+\end{equation}
+There is no condition on nodes with $\beta_i\ge1$ ($\sigma_i$ is not used when $\beta_i>1$). For $\beta_i>1$ set $k_i=-\beta_i+\varepsilon_i$ with $\varepsilon_i\in(0,1)$ small enough that $\tau_id_i\,\varepsilon_i(\beta_i-\varepsilon_i)\le 1-\varepsilon_i$. Define
+\begin{equation}\label{eq:coord}
+\psi_i=\theta_i-\theta_i^\ast-\Omega t,\qquad z_i=\psi_i+k_i\tau_i(u_i-\Omega)\quad(\beta_i\ne1),
+\end{equation}
+and let the \emph{spread} $\spr(\theta,u)$ be the maximum minus the minimum of all the numbers $\psi_i$ and $z_i$.
+
+\begin{theorem}\label{thm:basin}
+Assume $\alpha<\pi/2$ and \eqref{eq:C}, and let $r=\pi-2\alpha$. If $\spr(0)<r$, then $\spr(t)$ is nonincreasing, and there is $c\in\R$ such that $\theta(t)-\theta^\ast-\Omega t\to c\,(1,\dots,1)$ and $u_i(t)\to\Omega$, exponentially fast.
+\end{theorem}
+\begin{proof}
+Put $v_i=u_i-\Omega$ and $F_i=f_i(\theta)-\Omega$. Subtracting the synchronous solution,
+\[
+F_i=-\sum_j w_{ij}s_{ij}(\psi_i-\psi_j),\qquad w_{ij}=m_ic_{ij},\qquad
+s_{ij}=\frac{\sin(a_{ij}+\delta)-\sin a_{ij}}{\delta}\Big|_{\delta=\psi_i-\psi_j},
+\]
+with $s_{ij}=\cos a_{ij}$ when $\delta=0$; $s_{ij}$ is continuous in $\delta$ and $s_{ij}\le1$. Since
+\[
+\sin(a+\delta)-\sin a=2\cos(a+\delta/2)\sin(\delta/2),
+\]
+we have $s_{ij}>0$ as soon as $|\delta|<\pi-2|a_{ij}|$: then $|a_{ij}+\delta/2|<\pi/2$ and $|\delta|/2<\pi/2$. In particular all $s_{ij}$ with $c_{ij}>0$ are positive while $\spr<r$.
+
+From \eqref{eq:model}, $\dot\psi_i=(1-\beta_i)v_i+\beta_iF_i$ and $\tau_i\dot v_i=F_i-v_i$. For $\beta_i\neq1$, substitute $v_i=(z_i-\psi_i)/(k_i\tau_i)$:
+\begin{align}
+\dot\psi_i&=\frac{1-\beta_i}{k_i\tau_i}(z_i-\psi_i)+\beta_i\sum_jw_{ij}s_{ij}(\psi_j-\psi_i),\label{eq:psi}\\
+\dot z_i&=\frac{k_i-1+\beta_i}{k_i\tau_i}(\psi_i-z_i)+(\beta_i+k_i)\sum_jw_{ij}s_{ij}(\psi_j-\psi_i).\label{eq:z}
+\end{align}
+This is a linear system $\dot x=A(t)x$ in $x=(\psi,z)$ whose rows sum to zero. We check that its off-diagonal entries are nonnegative while $\spr<r$. The coefficients of $\psi_j$, $j\ne i$, are nonnegative because $\beta_i\ge0$ and $\beta_i+k_i>0$. If $\beta_i<1$ then $k_i>0$ and the coefficient of $z_i$ in \eqref{eq:psi} is positive. The coefficient of $\psi_i$ in \eqref{eq:z} is
+\begin{equation}\label{eq:diag}
+\frac{k_i-1+\beta_i}{k_i\tau_i}-(\beta_i+k_i)\sum_jw_{ij}s_{ij}\ \ge\ \frac{k_i-1+\beta_i}{k_i\tau_i}-(\beta_i+k_i)d_i .
+\end{equation}
+As $k_i-1+\beta_i=\sigma_i$, $k_i=\sigma_i(1+\sigma_i)$ and $\beta_i+k_i=1+\sigma_i$, the right side is nonnegative exactly when \eqref{eq:C} holds. If $\beta_i>1$, then $k_i<0$ and $1-\beta_i<0$, so the coefficient of $z_i$ in \eqref{eq:psi} is positive; and the right side of \eqref{eq:diag} equals $\frac{1-\varepsilon_i}{(\beta_i-\varepsilon_i)\tau_i}-\varepsilon_id_i\ge0$.
+
+Hence, as long as $\spr<r$, the largest coordinate of $x$ is nonincreasing and the smallest is nondecreasing. So $\spr(t)\le\spr(0)<r$ for all $t\geq 0$, by continuity; solutions are global since the right side of \eqref{eq:model} is globally Lipschitz.
+
+For the convergence, $|\psi_i-\psi_j|\le\spr(0)<r$ for all times, so the $s_{ij}$ with $c_{ij}>0$ are bounded below by a positive constant. The matrices $A(t)$ are bounded, and the entries just listed as positive stay above some $\kappa>0$: those from $\psi_j$ to $z_i$ whenever $c_{ij}>0$, those from $z_i$ to $\psi_i$, and, at nodes with $\beta_i=1$, those from $\psi_j$ to $\psi_i$. Because the coupling digraph is strongly connected, so is the digraph of these entries: a coupling from $j$ to $i$ gives the path $\psi_j\to z_i\to\psi_i$. The diagonal entries of $A(t)$ are bounded below. Therefore the transition matrix of $\dot x=A(t)x$ over any unit time interval is row-stochastic with all entries at least some $\mu>0$ independent of the interval. Such a matrix multiplies the spread by at most $1-\mu$. The spread thus tends to zero exponentially; the maximum and the minimum are monotone, so they converge to a common limit $c$. Finally $v_i=(z_i-\psi_i)/(k_i\tau_i)\to0$, and when $\beta_i=1$ one has $F_i\to0$, hence also $u_i\to\Omega$ if this variable is kept.
+\end{proof}
+
+\begin{proposition}[Meaning of the local condition]\label{prop:local}
+Let $\beta_i<1$. The linear system $\dot\psi=(1-\beta_i)v-\beta_id\psi$, $\tau_i\dot v=-d\psi-v$, which describes inverter $i$ connected to a stiff grid with stiffness $d$, has real eigenvalues for every $d\in[0,d_i]$ if and only if \eqref{eq:C} holds.
+\end{proposition}
+\begin{proof}
+The characteristic polynomial is $\tau_i\lambda^2+(1+\beta_i\tau_id)\lambda+d$. With $q=\tau_id$ its discriminant is $\beta_i^2q^2-(4-2\beta_i)q+1$. For $\beta_i>0$ its roots in $q$ are $(1\pm\sigma_i)^2/\beta_i^2$, and the smaller is $(1-\sigma_i)^2/(1-\sigma_i^2)^2=(1+\sigma_i)^{-2}$. For $\beta_i=0$ the only root is $1/4$. The discriminant is nonnegative on $[0,q]$ exactly when $q\le(1+\sigma_i)^{-2}$.
+\end{proof}
+
+So \eqref{eq:C} says that no inverter can oscillate alone. For $\beta_i=0$ it reads $4\tau_id_i\le1$. Raising the feedthrough to $\beta_i=1/2$ relaxes the bound on $\tau_i$ by the factor $4/(1+2^{-1/2})^2\approx1.37$, and for $\beta_i\ge1$ the filter is unrestricted.
+
+\begin{proposition}[Optimality of the radius]\label{prop:sharp}
+Suppose that $\varphi_{ij}=0$ for all pairs, $c_{ij}=c_{ji}$, $\alpha<\pi/2$, and that a line $\{p,q\}$ with $|a_{pq}|=\alpha$ is a bridge of the graph. Then there is a state with spread exactly $r$ that does not converge to the orbit of $\theta^\ast$.
+\end{proposition}
+\begin{proof}
+Exchanging $p$ and $q$ if necessary, $a_{pq}=\alpha$. Add $\pi-2\alpha$ to the angles on the side of $p$, and keep $u_i=\Omega$. Only the angle of the bridge changes, from $\alpha$ to $\pi-\alpha$, and its sine is the same at both ends. The new state is synchronous, and it is not a common rotation of $\theta^\ast$. Its $\psi_i=z_i$ take the two values $0$ and $\pi-2\alpha$.
+\end{proof}
+In a radial lossless network, every line is a bridge, so $r$ cannot be enlarged. This concerns the sublevel sets of the spread; the true basin is usually larger than any of them.
+
+\section{Voltage dynamics and weak couplings}\label{sec:volt}
+In this section $\beta_i=0$ for all $i$, so $k_i=2$, and we write $q_i=1/(2\tau_i)$. The voltage magnitudes now follow a filtered reactive power droop,
+\begin{equation}\label{eq:Q}
+T_i\dot E_i=-(E_i-E_i^\ast)-n_i(Q_i-Q_i^\ast),\qquad T_i>0,\ n_i\ge0,
+\end{equation}
+where $E_i^\ast>0$ is the voltage and $Q_i^\ast$ the reactive power at the synchronous state. Let $W_{ij}=U_i\overline{Y_{ij}U_j}$ at that state, for all $i,j$ including $i=j$. Put $c_{ij}=|W_{ij}|$ for $j\neq i$, with angles $a_{ij}$ as before, $g_i=\Real W_{ii}$, $b_i=\Imag W_{ii}$ and $C_i=\sum_{j\ne i}c_{ij}$. With $E_i=E_i^\ast(1+\varepsilon_i)$ and $\delta_{ij}=\psi_i-\psi_j$,
+\begin{align*}
+P_i&=g_i(1+\varepsilon_i)^2+\sum_{j\ne i}c_{ij}(1+\varepsilon_i)(1+\varepsilon_j)\sin(a_{ij}+\delta_{ij}),\\
+Q_i&=b_i(1+\varepsilon_i)^2-\sum_{j\ne i}c_{ij}(1+\varepsilon_i)(1+\varepsilon_j)\cos(a_{ij}+\delta_{ij}).
+\end{align*}
+Here the synchronous state is one of the full model: $f_i(\theta^\ast)=\Omega$ with the powers computed at the voltages $E^\ast$, and $Q^\ast_i$ is computed there too. Any other pair of set points on the same droop line gives the same equation \eqref{eq:Q}. We no longer assume $|a_{ij}|<\pi/2$; we take $a_{ij}\in(-\pi,\pi]$.
+
+Fix $R>0$, $\rho>0$ and $0<e_1<e_2$, and put $D=(1+e_2)R$, $\epsilon=\rho R$. Assume $D\le\pi$ and $\epsilon<1$. Consider the function
+\begin{multline*}
+\mathcal V=\max\Bigl\{\max z-\min z,\ \frac{\max\psi-\min z}{1+e_1},\ \frac{\max z-\min\psi}{1+e_1},\\
+\frac{\max\psi-\min\psi}{1+e_2},\ \frac{\max_i|\varepsilon_i|}{\rho}\Bigr\}.
+\end{multline*}
+The angles may exceed the range of the $z_i$, but only slightly. This is what turns the maximum principle into a strict contraction. For $x\in[0,\pi]$ and $0<\delta\leq \pi$ let $s(x,\delta)=(\sin(x+\delta)-\sin x)/\delta$ be the mean of the cosine over $[x,x+\delta]$. Call a pair \emph{good} if $c_{ij}>0$ and $2|a_{ij}|+D<\pi$, and define, with $w_{ij}=m_ic_{ij}$,
+\begin{gather*}
+\underline s_{ij}=s(|a_{ij}|,D)\ \text{if good, else }0;\qquad
+\underline n_{ij}=0\ \text{if good, else }\max\bigl(0,-\cos\min(|a_{ij}|+D,\pi)\bigr);\\
+\chi_{ij}\ \ge\ \sup_{0<|\delta|\le D}\frac{|\cos(a_{ij}+\delta)-\cos a_{ij}|}{|\delta|};\qquad \nu_i=n_i/E_i^\ast;\\
+H_i=|P_i^{\circ}+g_i|+\sum_{j\ne i}c_{ij}|\sin a_{ij}|+\epsilon\Bigl(|g_i|+\sum_{j\ne i}c_{ij}|\sin a_{ij}|\Bigr),\qquad P_i^\circ=g_i+\sum_{j\ne i}c_{ij}\sin a_{ij};\\
+\Delta_i=2m_iH_i\rho+2(1+\epsilon)^2(1+e_2)\sum_{j\ne i}w_{ij}\underline n_{ij};\\
+\omega_{ij}=2(1-\epsilon)^2w_{ij}\underline s_{ij}\ (j\ne i),\qquad \omega_{ii}=q_i-2(1+\epsilon)^2\sum_{j\ne i}w_{ij}.
+\end{gather*}
+
+\begin{theorem}\label{thm:volt}
+Suppose that \eqref{eq:v1} and \eqref{eq:v4} hold for all $i$, \eqref{eq:v2} for all $i\ne l$, and \eqref{eq:v3} for all $i,l$, including $i=l$:
+\begin{align}
+&\omega_{ii}\ge0,\label{eq:v1}\\
+&(1+2e_1)\sum_{j=1}^N\min(\omega_{ij},\omega_{lj})>(q_i+q_l)e_1+\Delta_i+\Delta_l,\label{eq:v2}\\
+&q_ie_1>q_l(e_2-e_1)+\Delta_l,\label{eq:v3}\\
+&\rho\bigl(1+\nu_i[b_i(2-\epsilon)-(2+\epsilon)C_i]\bigr)>\nu_i(1+e_2)\sum_{j\ne i}c_{ij}\chi_{ij},\quad b_i\geq0.\label{eq:v4}
+\end{align}
+Then every solution of \eqref{eq:model}, \eqref{eq:Q} with $\mathcal V(0)\le R$ satisfies $\mathcal V(t)\le e^{-\lambda t}\mathcal V(0)$ for some $\lambda>0$, and converges to the synchronous state up to a common rotation.
+\end{theorem}
+The conditions do not involve the voltage time constants $T_i$. The matrix $\omega$ measures how strongly two inverters are attracted by common neighbours; \eqref{eq:v2} compares this attraction with the disturbances $\Delta$ created by voltages and bad pairs.
+\begin{proof}
+All the data above are monotone in $R$: if the inequalities hold for $R$ with $\rho,e_1,e_2$ fixed, they hold for every $R'\in(0,R]$, with $D$ and $\epsilon$ rescaled, and with a margin at least as large. Indeed, when $R$ decreases, good pairs stay good, $\underline s_{ij}$ increases because $s(x,\delta)$ is decreasing in $\delta$ for $x+\delta\le\pi$, $\underline n_{ij}$ and $H_i$ decrease, the bounds $\chi_{ij}$ stay valid, and the left side of \eqref{eq:v4} increases since $b_i\ge0$. Let $t$ be a time with $\mathcal V(t)=R'\in(0,R]$. We show that each of the quotients in the definition of $\mathcal V$ which equals $R'$ has a derivative at most $-\lambda R'$. The upper Dini derivative of a maximum of finitely many smooth functions is at most the largest derivative among the active ones, so this gives the claim as long as the solution exists; $\lambda$ is the smallest of finitely many margins, and depends on the $T_i$. The solution is global, because $\mathcal V\le R$ bounds the $\varepsilon_i$, the $z_i-\psi_i$ and the angle differences. We write $R$ for $R'$, and $Z^+=\max z$, $Z^-=\min z$.
+
+\emph{Decomposition.} Here $|\delta_{ij}|\le D$ and $|\varepsilon_i|\le\epsilon$. Expanding $P_i$,
+\[
+P_i-P_i^\circ=\sum_{j\ne i}c_{ij}(1+\varepsilon_i)(1+\varepsilon_j)s_{ij}\delta_{ij}+h_i,\quad
+h_i=\varepsilon_i(P_i^\circ+g_i)+\sum_{j\neq i} c_{ij}\sin a_{ij}\,\varepsilon_j(1+\varepsilon_i)+g_i\varepsilon_i^2,
+\]
+so $|h_i|\le H_i\rho R$. The number $s_{ij}$ is the mean of $\cos(a_{ij}+y)$ for $y$ between $0$ and $\delta_{ij}$. For a good pair, $s_{ij}\ge s(|a_{ij}|,|\delta_{ij}|)\ge\underline s_{ij}>0$: reversing the sign of $\delta$ against that of $a$ only increases the cosine, because $\cos(x-y)\ge\cos(x+y)$ for $x,y\in[0,\pi]$. For any other pair, $s_{ij}\ge-\underline n_{ij}$. Always $s_{ij}\le1$. Write $s_{ij}=s_{ij}^+-s_{ij}^-$. With $\tilde w_{ij}=2w_{ij}(1+\varepsilon_i)(1+\varepsilon_j)s_{ij}^+$, equations \eqref{eq:psi} and \eqref{eq:z} become
+\begin{equation}\label{eq:pert}
+\dot\psi_i=q_i(z_i-\psi_i),\qquad
+\dot z_i=q_i(\psi_i-z_i)+\sum_{j\ne i}\tilde w_{ij}(\psi_j-\psi_i)+\zeta_i,\qquad|\zeta_i|\le\Delta_iR .
+\end{equation}
+
+\emph{Case $z_i-z_l=R$.} Then $z_i=Z^+$, $z_l=Z^-$, and all $\psi_j$ lie in $[\Psi^-,\Psi^+]$ with $\Psi^+=Z^-+(1+e_1)R=Z^++e_1R$ and $\Psi^-=Z^--e_1R$. Rewriting \eqref{eq:pert},
+\[
+\dot z_i=-\sum_{j\ne i}\tilde w_{ij}(\Psi^+-\psi_j)-\Bigl(q_i-\sum_{j\ne i}\tilde w_{ij}\Bigr)(\Psi^+-\psi_i)+q_ie_1R+\zeta_i .
+\]
+By \eqref{eq:v1} all the coefficients are nonnegative, and they are at least $\omega_{ij}$ and $\omega_{ii}$. The same holds for $\dot z_l$ with $\psi_j-\Psi^-$. For each $j$, $\omega_{ij}(\Psi^+-\psi_j)+\omega_{lj}(\psi_j-\Psi^-)\ge\min(\omega_{ij},\omega_{lj})(1+2e_1)R$. Hence $\dot z_i-\dot z_l<0$ by \eqref{eq:v2}, with a margin proportional to $R$.
+
+\emph{Case $\psi_i-z_l=(1+e_1)R$.} Then $z_l=Z^-$. Since $z_i\le Z^-+R$, $\dot\psi_i\le-q_ie_1R$. Since $\psi_j\ge\psi_i-(1+e_2)R=Z^--(e_2-e_1)R$ for all $j$, and since
+\[\dot z_l=\sum_{j\ne l}\tilde w_{lj}(\psi_j-z_l)+\Bigl(q_l-\sum_{j\ne l}\tilde w_{lj}\Bigr)(\psi_l-z_l)+\zeta_l,\]
+we get $\dot z_l\ge-q_l(e_2-e_1)R-\Delta_lR$. Condition \eqref{eq:v3} concludes. The case $l=i$ is included. The case $z_i-\psi_l=(1+e_1)R$ is symmetric.
+
+\emph{Case $\psi_i-\psi_l=(1+e_2)R$.} From $\psi_i\le Z^-+(1+e_1)R$ we get $z_l\ge\psi_l+(e_2-e_1)R$, and likewise $z_i\le\psi_i-(e_2-e_1)R$. So $\dot\psi_i-\dot\psi_l\le-(q_i+q_l)(e_2-e_1)R$.
+
+\emph{Case $|\varepsilon_i|=\rho R=\epsilon$.} Equation \eqref{eq:Q} reads
+\begin{multline*}
+T_i\dot\varepsilon_i=-\varepsilon_i\Bigl(1+\nu_i\Bigl[b_i(2+\varepsilon_i)-\sum_{j\ne i}c_{ij}(1+\varepsilon_j)\cos(a_{ij}+\delta_{ij})\Bigr]\Bigr)\\
++\nu_i\sum_{j\ne i}c_{ij}\bigl[\varepsilon_j\cos(a_{ij}+\delta_{ij})+\cos(a_{ij}+\delta_{ij})-\cos a_{ij}\bigr].
+\end{multline*}
+Therefore $T_i\frac{d}{dt}|\varepsilon_i|\le-\epsilon\bigl(1+\nu_i[b_i(2-\epsilon)-(1+\epsilon)C_i]\bigr)+\nu_i\bigl(C_i\epsilon+\sum_jc_{ij}\chi_{ij}(1+e_2)R\bigr)$, which is negative by \eqref{eq:v4}.
+
+Finally $\mathcal V\to0$ exponentially, so $z_i-\psi_i$ and $\dot\psi_i$ do too, and the $\psi_i$ converge to a common limit.
+\end{proof}
+
+For the bounds $\chi_{ij}$, let $x=|a|<\pi/2$. The mean sines $A=(\cos x-\cos(x+\delta))/\delta$ and $B=(\cos(x-\delta)-\cos x)/\delta$ satisfy $A-B=2\cos x(1-\cos\delta)/\delta\ge0$ and $A+B=2\sin x\sin\delta/\delta\ge0$, so $|B|\le A$. The derivative of $A$ in $\delta$ is $(\sin(x+\delta)-A)/\delta$. Hence $A$ increases until it meets $\sin(x+\delta)$, which happens past $\pi/2$, where the sine decreases, and $A$ decreases afterwards. So one may take $\chi=A(D)$ whenever $x+D\le\pi/2$ or $\sin(x+D)\ge A(D)$, and $\chi=1$ otherwise.
+
+\section{Clearing times}
+In this section the magnitudes of the internal voltages are fixed.
+
+Before time $0$ the network is in a synchronous state $(\theta^0,\Omega^0)$; we work in its rotating frame and choose set points so that $\Omega^0=0$. On $[0,t_c]$ a fault is present. At $t_c$ it is cleared, possibly by opening a line, and the network obeys \eqref{eq:model} with a synchronous state $(\theta^\ast,\Omega)$. Until Corollary~\ref{cor:lim} included, all nodes satisfy $0\leq \beta_i<1$, and loads are constant impedances eliminated by Kron reduction. During the fault we only assume that the measured power of inverter $i$ stays in a known interval, $P_i^F(t)\in[P_i^-,P_i^+]$. A current limiter gives such an interval whatever its internal logic. We make three assumptions on it: during the fault the droop equations keep running on the measured power; at clearing the internal voltage returns at once to its magnitude; after clearing the limiter does not act. The last one is a real restriction, treated in Corollaries~\ref{cor:lim}, \ref{cor:clearlim} and~\ref{cor:freeclear}. Let $f_i^\pm=m_i(P_i^\ast-P_i^\mp)$ and
+\[
+A_i^\psi=t_c-\sigma_i^2\tau_i(1-e^{-t_c/\tau_i}),\qquad A_i^z=t_c+\sigma_i\tau_i(1-e^{-t_c/\tau_i}).
+\]
+\begin{theorem}\label{thm:clear}
+Let $b_i=\theta_i^0-\theta_i^\ast$ and suppose the post-fault network satisfies the hypotheses of Theorem~\ref{thm:basin} with radius $r$. If
+\begin{equation}\label{eq:clear}
+\max_i\max\bigl(b_i+f_i^+A_i^\psi,\ b_i+f_i^+A_i^z-k_i\tau_i\Omega\bigr)-\min_i\min\bigl(b_i+f_i^-A_i^\psi,\ b_i+f_i^-A_i^z-k_i\tau_i\Omega\bigr)<r,
+\end{equation}
+then the network converges to the post-fault synchronous state.
+\end{theorem}
+\begin{proof}
+Let $h_i(s)=m_i(P_i^\ast-P_i^F(s))\in[f_i^-,f_i^+]$. From $\tau_i\dot u_i=h_i-u_i$, $u_i(0)=0$ and $\dot\theta_i=(1-\beta_i)u_i+\beta_ih_i$,
+\[
+\theta_i(t_c)-\theta_i^0=\int_0^{t_c}\bigl(1-\sigma_i^2e^{-(t_c-s)/\tau_i}\bigr)h_i(s)\,ds,\qquad
+k_i\tau_iu_i(t_c)=\int_0^{t_c}k_ie^{-(t_c-s)/\tau_i}h_i(s)\,ds .
+\]
+As $k_i-\sigma_i^2=\sigma_i$, the sum of the two has kernel $1+\sigma_ie^{-(t_c-s)/\tau_i}$. Both kernels are nonnegative, so the extreme values are reached for constant $h_i=f_i^\pm$, and the integrals of the kernels are $A_i^\psi$ and $A_i^z$. The left side of \eqref{eq:clear} bounds the spread at $t_c$, and Theorem~\ref{thm:basin} applies.
+\end{proof}
+Since the spread is nonincreasing, it also bounds the currents for all later times.
+\begin{corollary}\label{cor:lim}
+In the post-fault network let $Y$ be the reduced admittance matrix, $E_je^{\mathrm i\theta_j}$ the internal voltages, $I_i^\ast$ the current of inverter $i$ at the synchronous state, and $J_i=\sum_{j\neq i}|Y_{ij}|E_j$. Suppose the hypotheses of Theorem~\ref{thm:clear}, with radius $r$, and let $D_c$ be the left side of \eqref{eq:clear}. If $D_c<r$ and
+\begin{equation}\label{eq:lim}
+|I_i^\ast|+2\sin(D_c/2)\,J_i\le I_i^{\max}\qquad\text{for all }i,
+\end{equation}
+then a limiter that acts only above $I_i^{\max}$ never acts after clearing, and the network converges to the post-fault synchronous state.
+\end{corollary}
+\begin{proof}
+Consider the solution of \eqref{eq:model} without limiter after clearing. By Theorem~\ref{thm:basin} its spread is at most $D_c<r\leq\pi$ at all later times, so $|\psi_j-\psi_i|\le D_c$. In the frame of inverter $i$, the current differs from its synchronous value by $\sum_{j\ne i}Y_{ij}E_je^{\mathrm i(\theta_j^\ast-\theta_i^\ast)}(e^{\mathrm i(\psi_j-\psi_i)}-1)$, of modulus at most $2\sin(D_c/2)J_i$. By \eqref{eq:lim} the current never exceeds $I_i^{\max}$, so this solution is also the one with limiters.
+\end{proof}
+
+\subsection*{Limiters that act after clearing}
+The proof of Theorem~\ref{thm:basin} uses the sine only through its secant slopes. This allows other characteristics.
+\begin{theorem}\label{thm:lim}
+In \eqref{eq:model} let $P_i(\theta)=g_i+\sum_{j\ne i}h_{ij}(\theta_i-\theta_j)$ with locally Lipschitz functions $h_{ij}$ of linear growth, identically zero except on the edges of a strongly connected digraph. Let $(\theta^\ast,\Omega)$ be a synchronous state, $\delta_{ij}=\theta_i^\ast-\theta_j^\ast$, and let $c_{ij},r>0$ be such that on every edge
+\begin{equation}\label{eq:sector}
+0<\frac{h_{ij}(\delta_{ij}+y)-h_{ij}(\delta_{ij})}{y}\le c_{ij}\qquad(0<|y|<r),
+\end{equation}
+with a positive lower limit as $y\to0$. If \eqref{eq:C} holds with $d_i=m_i\sum_jc_{ij}$, then the conclusions of Theorem~\ref{thm:basin} hold with this $r$.
+\end{theorem}
+\begin{proof}
+Let $s_{ij}$ be the quotient in \eqref{eq:sector} divided by $c_{ij}$, at $y=\psi_i-\psi_j$. The products $s_{ij}(\psi_i-\psi_j)$ are continuous, $0<s_{ij}\le1$ while $\spr<r$, and $s_{ij}$ is bounded below on $0<|y|\le\spr(0)$. Where $\psi_i=\psi_j$ we may give $s_{ij}$ any value in this range. The coefficients of \eqref{eq:psi}--\eqref{eq:z} are then measurable and bounded along a solution, which is enough for the rest of the proof of Theorem~\ref{thm:basin}.
+\end{proof}
+Consider an inverter with internal voltage $Ee^{\mathrm i\theta}$ behind a reactance $x$, connected to a bus whose voltage magnitude $V$ is fixed. At angle difference $\delta$ its current without limiter is $I(\delta)=\sqrt{E^2+V^2-2EV\cos\delta}/x$. A \emph{circular limiter} multiplies the current by $\min(1,I^{\max}/I(\delta))$, so that the power sent to the bus, which the inverter measures, is
+\[
+h(\delta)=\frac{EV\sin\delta}{x}\,\min\Bigl(1,\frac{I^{\max}}{I(\delta)}\Bigr),
+\]
+where the last factor is $1$ if $I(\delta)\le I^{\max}$. This function is bounded and Lipschitz.
+\begin{proposition}\label{prop:lim}
+Let $|\delta^\ast|<\pi/2$, $I(\delta^\ast)<I^{\max}$, $P=|h(\delta^\ast)|$, $K=I^{\max}EV$, and let $u$ be the smaller root of
+\[
+K^2(1-u^2)=P^2(E^2+V^2-2EVu).
+\]
+Then \eqref{eq:sector} holds for $h$, in both directions of the edge, with $c=EV/x$ and $r=\min(\pi-2|\delta^\ast|,\arccos u-|\delta^\ast|)$.
+\end{proposition}
+\begin{proof}
+By symmetry let $\delta^\ast\ge0$; the reverse direction is the function $-h(-\delta)=h(\delta)$ at $-\delta^\ast$. Let $h_0=EV\sin\delta/x$ and $h_1=K\sin\delta/(xI(\delta))$. On $(0,\pi)$ one has $h=\min(h_0,h_1)$. If $P=0$, then $\delta^\ast=0$, $u=-1$, and $h>0$ on $(0,\pi)$. Let $P>0$. Then $h_0>P$ exactly between $\delta^\ast$ and $\pi-\delta^\ast$. The difference of the two sides of the equation is a concave quadratic in $u$, nonpositive at $\pm1$, and $h_1(\delta)>P$ exactly when $\cos\delta$ lies strictly between its roots. Since $h_1(\delta^\ast)>h_0(\delta^\ast)=P$, this holds on $[\delta^\ast,\arccos u)$. So $h>P$ on $(\delta^\ast,\delta^\ast+r)$. The current increases with $|\delta|$, so on $[0,\delta^\ast)$ the limiter does not act and $h=h_0<P$. On $(-\pi,0)$, $h<0\le P$, and $\delta^\ast-r\ge-\pi$. This gives the lower bound. For the upper bound, $h\le h_0$ on $[0,\pi]$ and $h\ge h_0$ on $[-\pi,0]$, and $h=h_0$ on $[0,\delta^\ast]$. Hence for $y>0$, $h(\delta^\ast+y)-P\le h_0(\delta^\ast+y)-h_0(\delta^\ast)\le cy$, and for $y<0$, $P-h(\delta^\ast+y)\le h_0(\delta^\ast)-h_0(\delta^\ast+y)\le c|y|$. Near $\delta^\ast$, $h=h_0$ has slope $c\cos\delta^\ast>0$.
+\end{proof}
+\begin{corollary}\label{cor:clearlim}
+Consider a network of inverters with $0\le\beta_i<1$, each connected to one bus as above, and of buses joined by lines as in \eqref{eq:power}, which carry loads with $\beta=1$. Suppose that the currents are strictly below the limits at the synchronous states before the fault and after clearing, and that $|a_{ij}|<\pi/2$ on the lines after clearing. Let $r$ be the minimum of $\pi-2|a_{ij}|$ over the lines and of the radii of Proposition~\ref{prop:lim}, for the state after clearing, and assume \eqref{eq:C}. Suppose that $P_i^F(t)\in[P_i^-,P_i^+]$ during the fault, that \eqref{eq:clear} holds with the maximum and minimum taken over the inverters, and that, at clearing, bus voltages return to their magnitudes and the numbers $\psi_i$ of the buses lie between the minimum and the maximum in \eqref{eq:clear}. Then the network with limiters converges to the synchronous state after clearing. If moreover $P_i^-\le P_i^\ast\le P_i^+$ for all $i$ and \eqref{eq:clear} holds for some $t_c$, it holds for all shorter times.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{thm:clear} bounds the inverter coordinates, the assumption bounds the others, and Theorem~\ref{thm:lim} applies. For the last claim, $A_i^\psi$ and $A_i^z$ increase with $t_c$ and $f_i^-\le0\le f_i^+$.
+\end{proof}
+The hypothesis on bus angles is an assumption on the loads, since nothing in the model controls them during the fault. It is consistent with loads that do not depend on frequency: on the box where all bus coordinates lie between the extreme ones of the inverters, the power mismatch at a bus points inwards on each face, so by the Poincar\'e--Miranda theorem the power balance has a solution in the box.
+
+\subsection*{Limiters with free voltages}
+We now drop the assumptions of Corollary~\ref{cor:clearlim} on bus voltages and bus angles. Loads are constant admittances after clearing, and the magnitudes $|E_i|$ of the internal voltages are held. The price is a condition on the powers, which we certify by matrix inequalities at the end of this section. Here $\beta_i=0$, and all buses but the inverter terminals are eliminated, so that the terminal voltages are $V=ZI$, where $I$ is the vector of inverter currents and $Z$ a complex matrix. A circular limiter gives
+\begin{equation}\label{eq:lim2}
+I_i=\Pi_i\Bigl(\frac{E_i-V_i}{\mathrm ix_i}\Bigr),\qquad V=ZI,
+\end{equation}
+where $E_i=|E_i|e^{\mathrm i\theta_i}$ is now the complex internal voltage and $\Pi_i$ the projection of $\mathbb C$ onto the disc $|I_i|\le I_i^{\max}$. The measured power is $P_i=\Real(V_i\overline{I_i})=\Real(E_i\overline{I_i})$, since $\Pi_i$ keeps the phase and the reactance absorbs no active power. Let $X=\operatorname{diag}(x_i)$ and let $\kappa$ be the largest number such that the Hermitian part of $X+Z/\mathrm i$ is at least $\kappa X$.
+\begin{lemma}\label{lem:vi}
+If $\kappa>0$, then \eqref{eq:lim2} has exactly one solution $I(\theta)$. For two vectors $E,E'$ of internal voltages, the solutions satisfy
+\[
+\kappa\sum_kx_k|I_k-I_k'|^2\le\sum_k|E_k-E_k'||I_k-I_k'|,\qquad |I_i-I'_i|\le\frac1{\kappa\sqrt{x_i}}\Bigl(\sum_k\frac{|E_k-E'_k|^2}{x_k}\Bigr)^{1/2}.
+\]
+If only $E_i$ changes, then $|I_i-I_i'|\le|E_i-E_i'|/(\kappa x_i)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal C$ be the product of the discs. By the characterization of projections, \eqref{eq:lim2} holds if and only if $I\in\mathcal C$ and, for each $i$ and each $J_i$ in the disc, $\Real\bigl(\overline{(J_i-I_i)}\,(x_iI_i+(ZI)_i/\mathrm i-E_i/\mathrm i)\bigr)\ge0$. This is a variational inequality on the compact convex set $\mathcal C$ for the affine map $I\mapsto(X+Z/\mathrm i)I-E/\mathrm i$, which is strongly monotone. So it has exactly one solution. Adding the inequality for $E$ tested at $I'$ and the one for $E'$ tested at $I$ gives the first estimate; the two others follow by the Cauchy--Schwarz inequality.
+\end{proof}
+If no element of the network produces reactive power, then $\kappa\ge1$. Line charging breaks this property, and $\kappa$ must be computed. Let $(\theta^\ast,\Omega)$ be a synchronous state at which no limiter acts, $P_i^{\mathrm s}$ its powers, and write $P_i(\psi)$ for the power at the angles $\theta^\ast+\psi$.
+\begin{theorem}\label{thm:free}
+Assume $\kappa>0$ and, for all $i$,
+\begin{equation}\label{eq:own}
+4\tau_im_i|E_i|\Bigl(I_i^{\max}+\frac{|E_i|}{\kappa x_i}\Bigr)<1 .
+\end{equation}
+Let $D>0$ be such that, for all $i$ and all $\psi\neq0$ with $\psi_i=0$,
+\begin{equation}\label{eq:lead}
+P_i(\psi)>P_i^{\mathrm s}\ \text{ if }\psi\in[-D,0]^N,\qquad P_i(\psi)<P_i^{\mathrm s}\ \text{ if }\psi\in[0,D]^N .
+\end{equation}
+Then along every solution of \eqref{eq:model}, \eqref{eq:lim2} with $\spr(0)\le D$ the spread is nonincreasing, and the solution converges to the synchronous state up to a common rotation.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:vi} the powers are Lipschitz and bounded, so solutions are global and unique. They depend only on differences of angles. As in \eqref{eq:psi} and \eqref{eq:z}, with $q_i=1/(2\tau_i)$,
+\[
+\dot\psi_i=q_i(z_i-\psi_i),\qquad \dot z_i=q_i(\psi_i-z_i)+2m_i\bigl(P_i^{\mathrm s}-P_i(\psi)\bigr).
+\]
+Let $M$ be the largest coordinate at a time when the spread is at most $D$. If $\psi_i=M$ then $\dot\psi_i\le0$. If $z_i=M$, replace $\psi_i$ by $M$ in $\psi$. By Lemma~\ref{lem:vi} this changes $P_i$ by at most $|E_i|(I_i^{\max}+|E_i|/(\kappa x_i))(M-\psi_i)$, hence by \eqref{eq:own} it changes $2m_iP_i$ by at most $q_i(M-\psi_i)$, strictly less if $\psi_i<M$. After the change, \eqref{eq:lead} and invariance under rotation give $P_i\ge P_i^{\mathrm s}$. So $\dot z_i\le0$. The smallest coordinate is treated in the same way. These signs hold for every box of width at most $D$ that contains the coordinates. If $\spr(0)<D$, apply them to the boxes obtained by moving both ends outwards at a small speed $\epsilon>0$: at a first exit the coordinate on the boundary would have to move at speed at least $\epsilon$, which is impossible. Let $\epsilon\to0$. The case $\spr(0)=D$ follows by continuity with respect to initial data.
+
+For convergence, consider the $\omega$-limit set in the quotient by rotations, which is compact and invariant. On it the spread is constant, equal to $\varrho$; along a solution in it the largest coordinate is nonincreasing and the smallest nondecreasing, so both are constant. Suppose $\varrho>0$. The estimates above show that a coordinate equal to $M$ has a strictly negative derivative, except in two cases: $\psi_i=z_i=M$, for $\psi_i$; and all $\psi_j=M$, for $z_i$. If all $\psi_j=M$, some $z_l<M$, and $\psi_l<M$ immediately afterwards. So at some time not all $\psi_j$ equal $M$, and by continuity this holds on a short interval. On it every $z_i$ equal to $M$ decreases strictly, and a $z_i$ below $M$ cannot return to $M$, since its derivative there would be negative. So no $z_i$ equals $M$ soon after; then $\psi_i=M$ implies $\dot\psi_i<0$, and in the same way the maximum becomes less than $M$. This is a contradiction. So $\spr\to0$. Since the largest coordinate is nonincreasing and the smallest nondecreasing, all coordinates converge to a common limit, and $u_i\to\Omega$ because $z_i-\psi_i\to0$.
+\end{proof}
+\begin{corollary}\label{cor:freeclear}
+Under the hypotheses of Theorem~\ref{thm:free} for the network after clearing, suppose that \eqref{eq:clear} holds with $D$ in place of $r$ and $P_i^\pm=\pm I_i^{\max}|E_i|$. Then the network converges to the synchronous state after clearing.
+\end{corollary}
+\begin{proof}
+During the fault, whatever the voltages, $|P_i|=|\Real(E_i\overline{I_i})|\le I_i^{\max}|E_i|$. The proof of Theorem~\ref{thm:clear} bounds the spread at clearing.
+\end{proof}
+No assumption remains on bus voltages, on the sign of the fault powers, or on the loads during the fault. What remains is the model: a memoryless circular limiter, internal voltages of constant magnitude, and droop equations which keep running on the measured power during the fault.
+
+\subsection*{A certificate for free voltages}
+Condition~\eqref{eq:lead} concerns the solution of a nonsmooth network equation on a box of dimension $N-1$. We bound it by semidefinite relaxation, with one matrix inequality for each inverter and each sign, and we split the box where the relaxation is too weak.
+
+Let $E_k$ denote the internal voltages at the synchronous state. For $\psi\in\R^N$ put $e_k=e^{\mathrm i\psi_k}$, so that the internal voltages are $E_ke_k$, let $\iota_k=I_k/I_k^{\max}$, and let
+\[
+w_k=\frac{E_ke_k-V_k}{\mathrm ix_kI_k^{\max}},\qquad V=ZI .
+\]
+Then $w$ is a linear function of the vector $y=(1,\iota,e)\in\R^{4N+1}$, and \eqref{eq:lim2} says that $\iota_k$ is the projection of $w_k$ onto the unit disc. Suppose that $\psi_k$ lies in an interval of centre $m_k$ and half-width $h_k<\pi/2$, and that a bound $|w_k|\le1+\rho_k$ is known. If $\rho_k<0$, then $w_k=\iota_k$. If $\rho_k\ge0$, then
+\begin{gather}
+|\iota_k|^2\le1,\qquad \Imag(\overline{\iota_k}w_k)=0,\qquad |e_k|^2=1,\qquad \Real(e^{-\mathrm im_k}e_k)\ge\cos h_k,\label{eq:q1}\\
+\Real\bigl(\overline{(w_k-\iota_k)}(\iota_k-u)\bigr)\ge0\quad(|u|\le1),\qquad \rho_k\Real\bigl(\overline{(w_k-\iota_k)}\iota_k\bigr)\ge|w_k-\iota_k|^2.\label{eq:q2}
+\end{gather}
+Moreover one of the following two cases holds:
+\begin{equation}\label{eq:q3}
+w_k=\iota_k,\qquad\text{or}\qquad |\iota_k|=1,\quad \Real(\overline{\iota_k}w_k)\ge1,\quad |w_k|\le1+\rho_k .
+\end{equation}
+Indeed $w_k-\iota_k=\mu\iota_k$ with $\mu\ge0$, and $\mu=0$ or $|\iota_k|=1$; in the second case $\mu=|w_k-\iota_k|\le\rho_k$. All the relations with $\rho_k\ge0$ are quadratic in $y$, and we write them $y^\top Q_ay\ge0$ or $y^\top Q_ay=0$. The relations $w_k=\iota_k$, and $e_i=1$ below, are linear; we write them $Ry=0$, and mostly use them to eliminate variables.
+\begin{lemma}\label{lem:dual}
+Let $F$ be a symmetric matrix, $t\in\R$, and $\lambda_a$ real numbers, nonnegative for the inequalities, and $V$ a real matrix of the size of $R$, such that $F-t\,\mathbf e_0\mathbf e_0^\top-\sum_a\lambda_aQ_a+R^\top V+V^\top R$ is positive semidefinite, where $\mathbf e_0=(1,0,\dots,0)$. Then $y^\top Fy\ge t$ at every point of the box where the relations used hold.
+\end{lemma}
+\begin{proof}
+Evaluate the quadratic form at $y$; its first coordinate is $1$ and $Ry=0$.
+\end{proof}
+With $F=-|w_k|^2$ the lemma gives $\rho_k$ on the box $[-D,0]^N$, starting from the trivial bound $|w_k|\le(|E_k|+\sum_l|Z_{kl}|I_l^{\max})/(x_kI_k^{\max})$ and iterating: the bounds of one round enter the relations of the next one. By invariance under rotation they hold on every box of width $D$.
+
+For \eqref{eq:lead}, let $Y=(\mathrm iX+Z)^{-1}$, $s_i=\min_{k\ne i}|Y_{ik}E_k|/I_i^{\max}$, and for $0\le t\le D<\pi$ let $\ell(t)=\sin(t-D/2)+\sin(D/2)$. This function increases from $\ell(0)=0$, and $\ell(|\psi_k|)$ is an affine function of $e_k$ when the sign of $\psi_k$ is fixed. For $\varsigma=\pm1$ consider the box $\psi_i=0$, $\varsigma\psi\in[-D,0]^N$, and
+\begin{equation}\label{eq:F}
+F_i^\varsigma(\psi)=\varsigma\,\frac{P_i(\psi)-P_i^{\mathrm s}}{|E_i|I_i^{\max}}-\eta s_i\sum_{k\ne i}\ell(|\psi_k|),\qquad\eta>0 .
+\end{equation}
+As $P_i=\Real(E_i\overline{I_i})$ and $\psi_i=0$, this is an affine function of $y$.
+\begin{proposition}\label{prop:sdp}
+Let $\kappa>0$ and $0<D<\pi$. Let $D_1\in(0,D]$ be such that, at the synchronous state,
+\[ |I_k|+2\sin(D_1/2)\sum_{j\ne k}|Y_{kj}E_j|\le I_k^{\max}\qquad\text{for all }k, \]
+and $|a_{jk}|+D_1/2<\pi/2$ for the coupling angles $a_{jk}$ of the network reduced to the inverters. If, for some $\epsilon<\eta\,\ell(D_1)\min_is_i$, one has $F_i^\varsigma\ge-\epsilon$ on its box for all $i$ and both signs, then \eqref{eq:lead} holds. (Such an $\epsilon$ is nonnegative, since $F_i^\varsigma(0)=0$, so all $s_i$ are positive.)
+\end{proposition}
+\begin{proof}
+Let $\psi\ne0$ be in one of the boxes. If $|\psi_k|>D_1$ for some $k$, then $\varsigma(P_i-P_i^{\mathrm s})/(|E_i|I_i^{\max})\ge\eta s_i\ell(D_1)-\epsilon>0$. Otherwise all differences of angles are at most $D_1$. As in Corollary~\ref{cor:lim}, the currents without limiter do not exceed the limits, so by Lemma~\ref{lem:vi} they are the solution of \eqref{eq:lim2}. Hence $P_i(\psi)-P_i^{\mathrm s}=\sum_kc_{ik}\bigl(\sin(a_{ik}-\psi_k)-\sin a_{ik}\bigr)$ with $c_{ik}=|E_iY_{ik}E_k|$, and each term equals $-2c_{ik}\sin(\psi_k/2)\cos(a_{ik}-\psi_k/2)$. It has the sign of $\varsigma$ if $\psi_k\neq0$, since $s_i>0$ gives $c_{ik}>0$.
+\end{proof}
+The slack $\epsilon$ matters. At $\psi=0$ the two sides of \eqref{eq:lead} are equal, so a computation with rounding cannot prove it there. The proposition only asks for \eqref{eq:F} up to an error, and Theorem~\ref{thm:basin} takes over near the synchronous state.
+
+If Lemma~\ref{lem:dual} does not reach $-\epsilon$, we split: either the interval of one $\psi_k$, or the two cases \eqref{eq:q3} for one $k$. The solution of the dual problem shows where the relaxation is loose. Each relation involves only the coordinates of one inverter and $w_k$. So the matrices $Q_a$ are of low rank, and one interior point step costs $O(N^3)$ operations. In practice few directions need splitting. At $D=60^\circ$ our examples use about $5$ matrix inequalities per inverter and sign for two inverters, and up to $36$ for seven; near clipping the relaxation is loose and the number grows quickly with $D$.
+
+\section{Certificates}\label{sec:cert}
+\subsection*{Angles without trigonometry}
+Let $W_{ij}=U_i\overline{Y_{ij}U_j}$, computed at the synchronous state. Then $\Real W_{ij}=c_{ij}\sin a_{ij}$ and $-\Imag W_{ij}=c_{ij}\cos a_{ij}$. For $T>0$, the bound $|a_{ij}|\le\arctan T$ is therefore equivalent to
+\[
+-\Imag W_{ij}>0\quad\text{and}\quad|\Real W_{ij}|\le T\,(-\Imag W_{ij}).
+\]
+If voltages and admittances are given as rational numbers, this is a test in $\mathbb Q$, and $r=2\arctan(1/T)$ is certified. Condition~\eqref{eq:C} is also rational after squaring when $\sigma_i$ is rational. The total cost is linear in the number of lines.
+
+\subsection*{Existence after a change of network}
+When a line opens, the new synchronous state is only known numerically. Write $D_i=1/m_i$, $E_i(\theta)=P_i^\ast-P_i(\theta)$, and let $(\hat\theta,\hat\Omega)$ be an approximation with residual $\rho_i=E_i(\hat\theta)-D_i\hat\Omega$. Let $\eta=\max_i|\rho_i|/D_i$ and fix a node $o$.
+\begin{lemma}\label{lem:exist}
+Let $\epsilon>0$ be such that $|\hat a_{ij}|+2\epsilon<\pi/2$ whenever $c_{ij}>0$, and let $\Gamma_{ij}=\{c_{ij}\cos y:|y-\hat a_{ij}|\le2\epsilon\}$. Suppose $v\in\R^N$ satisfies $v_o=0$, $v_i>0$ for $i\ne o$, and
+\[
+s_i=\min_{\gamma_{ij}\in\Gamma_{ij}}\sum_{j}\gamma_{ij}(v_i-v_j)>0\qquad(i\neq o),\qquad
+\max_ {i\ne o}\frac{|\rho_i|+D_i\eta}{s_i}\;\max_iv_i\le\epsilon .
+\]
+Then there is a synchronous state with $|\theta_i-\hat\theta_i|\le\epsilon$ for all $i$ and $|\Omega-\hat\Omega|\le\eta$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the box $\theta_o=\hat\theta_o$, $|\theta_i-\hat\theta_i|\le\epsilon$. For $\theta\in B$ the mean value theorem in integral form gives $E(\theta)=E(\hat\theta)-L(\theta)(\theta-\hat\theta)$, where $L(\theta)$ is a Laplacian with weights $\gamma_{ij}(\theta)\in\Gamma_{ij}$, continuous in $\theta$. All its weights with $c_{ij}>0$ are positive, so $\ker L(\theta)$ is spanned by $(1,\dots,1)$ and there is a unique positive left null vector $\pi(\theta)$ with sum $1$. Put $\omega(\theta)=\pi\cdot\rho/\pi\cdot D$; then $|\omega|\le\eta$, and there is a unique $x=x(\theta)$ with $x_o=0$ and $L(\theta)x=\rho-\omega D$. Deleting row and column $o$ leaves a matrix $L_o$ with nonpositive off-diagonal entries and $(L_ov)_i\ge s_i>0$. It is a nonsingular M-matrix, $L_o^{-1}\ge0$, and $|x_i|\le v_i\max_{j\neq o}(|\rho_j|+D_j\eta)/s_j\le\epsilon$. So $\theta\mapsto\hat\theta+x(\theta)$ maps $B$ continuously into itself. At a fixed point $E(\theta)=E(\hat\theta)-\rho+\omega D=(\hat\Omega+\omega)D$, which is the claim.
+\end{proof}
+The vector $v$ comes from one sparse linear solve in floating point; the inequalities are then checked in ball arithmetic.
+
+\section{Numerical certificates}\label{sec:num}
+\subsection*{Setting}
+Networks and operating points come from MATPOWER~\cite{MP}. We solve the power flow, then put at every generator bus a grid-forming inverter: an internal voltage behind a reactance of $0.15$ per unit on its own rating, with $1\,\%$ droop, $\beta=0$, and $\tau=8$ ms, a filter cutoff of about $20$ Hz. Then $4\tau_id_i\approx0.67\,|E_i||V_i|$, which is below $1$ in all cases. The rating is the largest of the maximal power in the file and the apparent power divided by $0.8$. The nominal frequency is $314$ rad/s for all networks, including the 60~Hz ones. Generator buses with neither a rated nor an actual active power, mostly condensers, get no inverter: there are $3$ in RTS-GMLC, $2$ in ACTIVSg2000, $4$ in 2383wp, $14$ to $33$ in the other Polish cases and $22$ in 8387pegase. Some inverters absorb power at the operating point, as the data prescribe. Two network models are used.
+
+\emph{Model S} keeps every bus, with fixed voltage magnitude and a frequency-dependent load ($\beta=1$, with any positive sensitivity). This includes buses with no load at all, for instance $552$ of the $2\,383$ buses of 2383wp and $3\,998$ of those of 13659pegase: there the fixed voltage and the small frequency sensitivity are modelling assumptions. Buses without injection next to a negative reactance, mostly star points of three-winding transformers, are eliminated before the certificate is written (one bus in the 300-bus case, $25$ in 9241pegase and in 13659pegase). \emph{Model K} replaces loads, and generators without inverter, by constant admittances and keeps only the inverters. In both models set points are \emph{defined} as the powers at the given state, so that this state is exactly synchronous; for the published data this moves injections by the power flow residual, below $10^{-8}$ per unit.
+
+\subsection*{Large networks}
+Table~\ref{tab:base} lists the certificates in Model S. The state dimension is the number of buses plus twice the number of inverters. The networks are the transmission networks of the MATPOWER distribution with at least $300$ buses, distribution feeders and the $82\,000$-bus synthetic case excluded, and a selection of smaller ones; the smaller ones left out pass the test as well. The binary data of the file are taken as exact. The judge is a short program in rational arithmetic, using only the Python standard library, and takes at most two seconds per network. It refused all six deliberately corrupted certificates we gave it.
+
+\begin{table}[ht]
+\caption{Exact certificates, Model S. The radius $r$ is in degrees, rounded down.}\label{tab:base}
+\begin{tabular}{lrrrr@{\qquad}lrrrr}
+\toprule
+network&buses&inv.&states&$r$&network&buses&inv.&states&$r$\\
+\midrule
+9&$9$&$3$&$15$&$142.1$&ACTIVSg2000&$2000$&$390$&$2780$&$86.7$ \\
+39&$39$&$10$&$59$&$98.8$&2383wp&$2383$&$323$&$3029$&$96.5$ \\
+57&$57$&$7$&$71$&$85.0$&2736sp&$2736$&$206$&$3148$&$96.1$ \\
+RTS-GMLC&$73$&$30$&$133$&$130.3$&2737sop&$2737$&$185$&$3107$&$97.1$ \\
+89pegase&$89$&$12$&$113$&$108.4$&2746wop&$2746$&$338$&$3422$&$94.5$ \\
+118&$118$&$54$&$226$&$124.2$&2746wp&$2746$&$342$&$3430$&$96.4$ \\
+ACTIVSg200&$200$&$38$&$276$&$154.7$&2869pegase&$2869$&$510$&$3889$&$56.9$ \\
+300&$299$&$69$&$437$&$74.0$&8387pegase&$8387$&$1843$&$12073$&$26.7$ \\
+ACTIVSg500&$500$&$56$&$612$&$152.7$&9241pegase&$9216$&$1445$&$12106$&$41.0$ \\
+1354pegase&$1354$&$260$&$1874$&$69.5$&13659pegase&$13634$&$4092$&$21818$&$41.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fourteen further networks are not certified: the eight French RTE cases, three Polish cases (3012wp, 3120sp, 3375wp), and the synthetic cases with $10\,000$, $25\,000$ and $70\,000$ buses. Each keeps at least one coupling whose angle exceeds $90^\circ$, typically a branch with negative reactance attached to a bus with an injection. The theorem says nothing about them. The $145$-bus case passes the test, but with the useless radius $0.7^\circ$.
+
+The buses without load matter. If all of them are eliminated by Kron reduction, which gives them no voltage support, the radius (in floating point) becomes $115.6^\circ$ for the 39-bus network, $114.9^\circ$ for 118, $75.4^\circ$ for ACTIVSg500 and $43.0^\circ$ for 2736sp. It is unchanged for 1354pegase and 2869pegase. For 2383wp and ACTIVSg2000 the reduction creates a few couplings beyond $90^\circ$, all below $10^{-7}$ per unit, and Theorem~\ref{thm:basin} no longer applies.
+
+\subsection*{Loss of a line}
+For each corridor (all parallel circuits between two buses), we open it, compute the new synchronous state, prove its existence with Lemma~\ref{lem:exist}, and check with ball arithmetic that the state before the trip lies in the new basin. Load sensitivity is $1\,\%$ of the load per $1\,\%$ of frequency, each load being counted for at least $0.01$ per unit. The coefficients $c_{ij}$ and $\varphi_{ij}$ are rounded to binary64 first and then taken as exact. The branch created by the elimination in the 300-bus case is not opened. Corridors whose loss disconnects the network are set apart. Table~\ref{tab:n1} gives the results. ``Not certified'' means that the test failed, not that the network is unstable.
+
+\begin{table}[ht]
+\caption{Single-corridor trips, Model S.}\label{tab:n1}
+\begin{tabular}{lrrrr}
+\toprule
+network&corridors&islanding&tested&certified\\
+\midrule
+39&46&11&35&35 \\
+118&179&9&170&170 \\
+300&407&90&317&312 \\
+ACTIVSg2000&2667&457&2210&2209 \\
+2383wp&2886&650&2236&2236 \\
+2869pegase&3968&885&3083&3078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Short circuits}
+In Model K we take a bolted three-phase fault at each end of each branch, cleared by opening that branch; branches whose loss disconnects the network are left out. We assume that during the fault each inverter delivers between $0$ and $1.2$ per unit of its rating times its internal voltage, which holds for any limiter with a $1.2$ per unit current limit that does not absorb power. Theorem~\ref{thm:clear}, with Lemma~\ref{lem:exist} and ball arithmetic, gives a lower bound $t_{\mathrm{cert}}$ on the critical clearing time. Table~\ref{tab:fault} also gives the smallest critical clearing time found by simulating the model without limiter, up to $4$ s.
+
+\begin{table}[ht]
+\caption{Short circuits cleared by a branch opening, Model K. Times in seconds. No limiter after clearing.}\label{tab:fault}
+\begin{tabular}{lrrrrrr}
+\toprule
+network&inverters&cases&$t_{\mathrm{cert}}\ge0.15$&median $t_{\mathrm{cert}}$&$t_{\mathrm{cert}}=0$&min.\ simulated\\
+\midrule
+IEEE 39&10&70&70&0.269&0&1.07\\
+RTS-GMLC&30&236&206&0.202&4&1.00\\
+IEEE 118&54&354&330&0.201&2&0.82\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For comparison, faults on transmission networks are usually cleared in about a tenth of a second. The certified times are several times below the simulated ones. Part of the gap is the price of not modelling the fault: the bound covers the worst choice of powers in the interval, independently at each inverter.
+
+These times assume that the limiters are inactive after clearing, and this is a strong assumption. In simulations started at the certified time, currents of $2$ to $6$ per unit are typical just after clearing. Corollary~\ref{cor:lim} removes the assumption. Table~\ref{tab:lim} gives the resulting certified times when the same limit $I^{\max}$ holds during and after the fault. They are short, below usual clearing times, because the internal reactance of $0.15$ per unit turns ten degrees into more than one per unit of current. The next paragraph models the limiter instead of excluding it.
+
+\begin{table}[ht]
+\caption{Median certified clearing time in milliseconds when the current limit $I^{\max}$ (per unit) also holds after clearing. In parentheses, number of cases with no positive time.}\label{tab:lim}
+\begin{tabular}{lrrrr}
+\toprule
+network&$1.2$&$1.5$&$2$&$3$\\
+\midrule
+IEEE 39&15 (10)&31 (2)&48 (0)&70 (0)\\
+RTS-GMLC&3 (98)&9 (54)&17 (22)&25 (6)\\
+IEEE 118&5 (66)&11 (26)&15 (16)&23 (4)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Short circuits with limiters acting after clearing}
+In Model S we apply Corollary~\ref{cor:clearlim} with circular limiters at $I^{\max}=1.2$ per unit, during and after the fault. A corridor is opened to clear the fault, and the new synchronous state is certified as for the loss of a line, with the same rounding of the data. The bound does not use the place of the fault, so there is one case per corridor. Table~\ref{tab:limS} gives the result for two intervals of power during the fault. The first, $|P^F_i|\le I^{\max}_iE_i$, is all that the limiter guarantees. The second adds that inverters do not absorb power during the fault; the last claim of Corollary~\ref{cor:clearlim} then does not cover inverters that absorb power before the fault. This is not always true: with bolted faults and no limiter, some inverters of the 118 and 300-bus networks absorb power just after the fault. This remark applies to Table~\ref{tab:fault} too.
+
+With the first interval, nearly all cases are certified for $0.1$ s, except on the 300-bus network. A larger current limit hardly helps, since it widens the interval of fault powers: at $1.5$ per unit the medians go from $0.089$ to $0.169$ s. The difference with Table~\ref{tab:lim} has two causes: the limiter is modelled, and two assumptions are made on the grid. Bus voltages are held at their magnitudes as soon as the fault is cleared, and bus angles then lie within those of the inverters. Inverters that are limiting may not be able to ensure this.
+
+We simulated the 39 and 118-bus networks with limiters, load slopes capped for speed, from random corners of the ball of radius $0.98\,r$. The spread never increased; from $1.6\,r$ it did.
+
+\begin{table}[ht]
+\caption{Short circuits cleared by opening a corridor, Model S, circular limiters at $1.2$ per unit during and after the fault, bus voltages held and bus angles within those of the inverters at clearing. Number of cases certified for $0.15$ s and $0.1$ s, and median certified time in seconds. Uncertified cases count as zero.}\label{tab:limS}
+\begin{tabular}{lr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+&&\multicolumn{3}{c}{$|P^F_i|\le I_i^{\max}E_i$}&\multicolumn{3}{c}{$0\le P^F_i\le I_i^{\max}E_i$}\\
+network&cases&$0.15$ s&$0.1$ s&median&$0.15$ s&$0.1$ s&median\\
+\midrule
+IEEE 39&35&31&35&0.154&35&35&0.268\\
+RTS-GMLC&106&101&106&0.175&106&106&0.338\\
+IEEE 118&170&0&169&0.139&169&170&0.227\\
+300&317&0&275&0.109&290&306&0.178\\
+ACTIVSg2000&2210&0&2206&0.132&2207&2208&0.215\\
+2383wp&2236&0&2233&0.139&2233&2236&0.224\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Limiters with free voltages}
+In Model K we apply Theorem~\ref{thm:free} and Corollary~\ref{cor:freeclear} with circular limiters at $1.2$ per unit during and after the fault. Nothing is assumed on bus voltages, and the fault powers range over $|P_i^F|\le I_i^{\max}|E_i|$. Cases are the clearing of the fault without opening a line, and with the opening of each branch that does not disconnect the network. A program in floating point solves the semidefinite problems and proposes the splits and the multipliers. A separate checker then proves every matrix inequality of Proposition~\ref{prop:sdp}. The matrices are assembled in $80$-bit arithmetic with an entrywise error bound, and positive semidefiniteness is proved by a binary64 Cholesky factorization of a shifted matrix with Rump's a priori bound~\cite{Rump}. We take $\epsilon=2\cdot10^{-9}$. The matrix $Z$, the reactances, the internal voltages at the synchronous state and the limits are taken as exact binary64 numbers, and the set points after clearing are defined as the powers at that state plus $\Omega/m_i$; this moves $m_iP_i^\ast$ by less than $10^{-13}$ rad/s. The clearing times are computed in binary64 with a guard of $10^{-6}$ rad and rounded down to a millisecond.
+
+\begin{table}[ht]
+\caption{Circular limiters at $1.2$ per unit, constant-admittance loads, free voltages. All cases are certified with the stated $D$. The last columns give the number of matrix inequalities per case and the range of certified clearing times in seconds.}\label{tab:free}
+\begin{tabular}{lrrrrr}
+\toprule
+network&inverters&cases&$D$&inequalities&time\\
+\midrule
+4gs&2&5&80&20--26&0.151--0.163\\
+6ww&3&12&110&48--54&0.201--0.211\\
+9&3&7&90&35--50&0.160--0.173\\
+5&4&7&70&198--327&0.103--0.113\\
+14&5&20&60&96--110&0.071--0.101\\
+30&6&39&60&290--416&0.103--0.106\\
+57&7&80&60&354--500&0.072--0.095\\
+RTS 24&10&38&30&293--501&0.024--0.047\\
+39&10&36&45&206--263&0.049--0.073\\
+89pegase&12&1&20&312&0.019\\
+RTS-GMLC&30&1&10&179&0.013\\
+ACTIVSg200&38&1&10&265&0.011\\
+118&54&1&10&371&0.010\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:free} gives the results: no case failed at the stated $D$. In all cases $\kappa\ge1.02$ and the left side of \eqref{eq:own} is at most $0.94$. For two to seven inverters the certified times lie between $0.07$ and $0.21$ s; usual clearing times are about $0.1$ s. For ten inverters or more they are shorter, because we stop at a smaller $D$ to limit the computing time: the 39-bus network without opening a line is also certified with $D=60^\circ$, which gives $0.098$ s, with $2\,708$ inequalities. On the four largest networks we treat one case each, and the times of $10$ to $19$ ms only show that the method applies there. The checker takes a few seconds per case, and half a minute for the largest network. It refused corrupted certificates: a larger $D$, changed data, a negative multiplier, a tightened bound $\rho_k$, a missing part of the box.
+
+The radius cannot be raised at will. For the 118-bus network a search for violations of \eqref{eq:lead} at the operating point found none up to $D=45^\circ$, but at $D=60^\circ$ it finds $24$ of the $108$ inequalities violated, by at most $0.011$ rad/s. The spread is then no longer monotone, and Theorem~\ref{thm:free} cannot give the radius of Corollary~\ref{cor:clearlim}. This does not mean instability: in $90$ simulations of the 39-bus network and $113$ of the 118-bus one, with free voltages, a random corridor opened and extreme fault powers for $0.1$ or $0.2$ s, all solutions returned to the synchronous state.
+
+\subsection*{Voltage dynamics}
+Table~\ref{tab:volt} applies Theorem~\ref{thm:volt} in Model K, with three states per inverter. The candidates $\rho,e_1,e_2$ come from a fixed point iteration in floating point. The Kron reduction and all inequalities are then enclosed in ball arithmetic, the bus admittances, ratings and internal voltages being taken as exact binary64 numbers. The voltage droop $n$ is in per unit of voltage for one per unit of reactive power on the inverter's rating. The certified set contains all states with $\mathcal V\le R$, hence simultaneous angle spreads up to $R$ and voltage deviations up to $\rho R$. There is a trade-off between the two: the largest radii allow only small voltage deviations, and the table also gives a certificate with half the radius and the largest $\rho$ found. Figure~\ref{fig}(a) shows $\mathcal V$ along twelve trajectories started at random corners of the certified set for the 39-bus network.
+
+\begin{table}[ht]
+\caption{Certificates with voltage dynamics, Model K, angle droop $1\,\%$. Each entry is $R$ in degrees and, in parentheses, $\rho R$ in per cent. First line: largest $R$ found. Second line: half that $R$ and largest $\rho$ found. A dash means that none was found.}\label{tab:volt}
+\begin{tabular}{lrrrrrr}
+\toprule
+network&inv.&states&$n=0.1\,\%$&$n=1\,\%$&$n=2\,\%$&$n=5\,\%$\\
+\midrule
+9&3&9&141.7 (0.34)&141.4 (3.4)&141.2 (6.8)&129.3 (14.4)\\
+&&&70.8 (22.2)&70.7 (22.2)&70.6 (22.2)&64.6 (21.9)\\
+39&10&30&96.3 (0.31)&96.0 (3.1)&93.3 (6.1)&55.1 (7.4)\\
+&&&48.1 (7.1)&48.0 (7.1)&46.6 (7.0)&27.5 (5.2)\\
+57&7&21&141.3 (1.3)&124.6 (9.8)&94.8 (13.6)&47.2 (12.0)\\
+&&&70.6 (13.8)&62.3 (13.4)&47.4 (12.1)&23.6 (7.8)\\
+RTS-GMLC&30&90&67.9 (0.41)&10.0 (0.21)&--&--\\
+&&&33.9 (0.64)&5.0 (0.10)&--&--\\
+89pegase&12&36&101.1 (0.95)&98.1 (8.8)&79.5 (13.6)&38.5 (11.4)\\
+&&&50.5 (12.8)&49.0 (12.7)&39.7 (11.5)&19.2 (7.3)\\
+118&54&162&50.4 (0.32)&--&--&--\\
+&&&25.2 (0.20)&--&--&--\\
+ACTIVSg200&38&114&131.4 (1.5)&120.7 (10.7)&85.6 (14.1)&41.1 (11.5)\\
+&&&65.7 (13.9)&60.3 (13.6)&42.8 (11.8)&20.5 (7.2)\\
+ACTIVSg500&56&168&88.7 (0.72)&53.5 (3.2)&30.9 (2.6)&7.8 (0.85)\\
+&&&44.3 (3.1)&26.7 (2.3)&15.4 (1.5)&3.9 (0.44)\\
+1354pegase&260&780&20.2 (0.09)&--&--&--\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The test weakens when two inverters have few common neighbours, because \eqref{eq:v2} measures contraction over one step. This is why the larger meshed networks need a small voltage droop. For the 300-bus network we found no certificate at any of these droops. The network 1354pegase is the only certified one with couplings beyond $90^\circ$; its certificate allows voltage deviations of $0.09\,\%$ only.
+
+\begin{figure}[ht]
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{(a) The function $\mathcal V$ of Theorem~\ref{thm:volt} along twelve trajectories of the IEEE 39 network with ten inverters and $n=1\,\%$. (b) Fraction of the short circuits of Table~\ref{tab:fault} whose certified clearing time is at least the abscissa.}\label{fig}
+\end{figure}
+
+\subsection*{Attempts at refutation}
+We integrated $400$ random networks with $2$ to $8$ nodes, asymmetric lossy couplings, random feedthrough, filters exactly at the bound \eqref{eq:C}, and initial spread $0.999\,r$. The spread never increased beyond $3\cdot10^{-11}$, the integration tolerance, and all runs converged; one of them, with stiffnesses spread over a factor of $400$, needed a ten times longer integration. With filters $1.5$ times slower than the bound, increases up to $0.014$ rad appear, so monotonicity of the spread does fail beyond \eqref{eq:C}. We also integrated Model S, with load slopes capped for speed, for the $39$, $118$ and $300$-bus networks from five random corners of the ball of radius $0.98\,r$, and the model with voltages for the $9$, $39$, $57$ and $200$-bus networks from twelve corners of the certified set, with voltage time constants between $2$ ms and $2$ s. In all runs the certified quantity never increased beyond the integration tolerance.
+
+\section{Conclusion}\label{sec:concl}
+\subsection*{What is proved}
+For inverters with filtered droop, the spread of the corrected angles decreases on an explicit region, whatever the topology, the losses and the number of inverters. This gives basins of attraction on networks of realistic size, right after the loss of a line as well. It also gives certified clearing times. When current limiters act after the fault and bus voltages are free, the same quantity still decreases on a smaller region, which matrix inequalities certify, case by case, for networks of up to $54$ inverters.
+
+\subsection*{What is not proved}
+The model leaves out inner current and voltage loops, line dynamics, phase-locked loops and secondary control. The limiter is circular and memoryless, and the droop equations are assumed to keep running during the fault. Condition~\eqref{eq:C} asks for well-damped inverters: with $5\,\%$ droop and the same reactance it would require $\tau_i\lesssim 2.4$ ms, or feedthrough. Conventional synchronous machines violate it by orders of magnitude, so the theorems do not cover mixed grids. The largest networks are certified with fixed voltage magnitudes and, unless Corollary~\ref{cor:lim}, \ref{cor:clearlim} or~\ref{cor:freeclear} is used, with inverters able to deliver the corresponding currents. Voltage dynamics and current limiters are treated separately, not together. A certified time is a lower bound and can be several times smaller than the true one. The results have not been compared with a detailed electromagnetic simulation or with measurements, and~\cite{Alonso} shows that such a comparison matters.
+
+\subsection*{What comes next}
+In Theorem~\ref{thm:basin} the radius is set by the single worst coupling angle; a bound that averages over neighbours would serve networks with a few long lines. For voltage dynamics on larger networks, a contraction estimate over several steps in \eqref{eq:v2} is the natural way. For limiters with free voltages, two obstacles remain on large networks: the number of splits at large angles, and the spread itself, which stops being monotone near $50^\circ$ on the 118-bus network. A weighted spread is worth trying.
+
+\subsection*{Code}
+Data, proposer and judges are in the \texttt{code/} folder accompanying this paper.
+
+The invariance of the spread in Theorem~\ref{thm:basin}, for $0\le\beta_i\le1$ and a given solution, and the discriminant criterion behind Proposition~\ref{prop:local} are also verified in Lean~4 with Mathlib (folder \texttt{lean/}). The convergence and the other results are not formalized.
+
+\subsection*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{Alonso} I. E. Benitez Alonso, \emph{Beyond reduced-order models: energy-based transient stability assessment of current-limited grid-forming inverters}, Zenodo, November 26, 2026. \href{https://doi.org/10.5281/zenodo.24562737}{doi:10.5281/zenodo.24562737}.
+\bibitem{Chertkov} M. Chertkov, \emph{When gigawatts of computational load disappear: cycle-space certificates for grid synchronization and transient stability}, \href{https://arxiv.org/abs/2609.27989}{arXiv:2609.27989}.
+\bibitem{DelB} R. Delabays and F. Bullo, \emph{Semicontraction and synchronization of Kuramoto--Sakaguchi oscillator networks}, \href{https://arxiv.org/abs/2303.10127}{arXiv:2303.10127}.
+\bibitem{DB} F. D\"orfler and F. Bullo, \emph{Synchronization and transient stability in power networks and non-uniform Kuramoto oscillators}, SIAM J. Control Optim. 50 (2012), 1616--1642. \href{https://arxiv.org/abs/0910.5673}{arXiv:0910.5673}.
+\bibitem{HD} X. He and F. D\"orfler, \emph{Passivity and decentralized stability conditions for grid-forming converters}, IEEE Trans. Power Systems, 2024. \href{https://arxiv.org/abs/2310.09935}{arXiv:2310.09935}.
+\bibitem{HGFM} Q. Tang and L. Peng, \emph{A unified framework for contraction stability analysis of heterogeneous grid-forming inverters}, \href{https://arxiv.org/abs/2606.08434}{arXiv:2606.08434}.
+\bibitem{Houlberg} A. Houlberg, \emph{Exact rational sum-of-squares transient stability certificates for grid-forming inverter power grids verified in Lean 4}, Zenodo, December 23, 2026. \href{https://doi.org/10.5281/zenodo.25555036}{doi:10.5281/zenodo.25555036}.
+\bibitem{Lopez} J. F. Q. Lopez, \emph{Strict coupled angle--voltage--current-loop Lyapunov certificates for grid-forming converter networks under current limiting}, manuscript, code and data, Zenodo, December 16, 2026. \href{https://doi.org/10.5281/zenodo.25269984}{doi:10.5281/zenodo.25269984}.
+\bibitem{Moreau} L. Moreau, \emph{Stability of multiagent systems with time-dependent communication links}, IEEE Trans. Automat. Control 50 (2005), 169--182.
+\bibitem{PHRG} S. Peng, X. He, X. Ru and H. Geng, \emph{Equilibrium-free contraction stability analysis for grid-forming converter-based microgrids}, \href{https://arxiv.org/abs/2605.22171}{arXiv:2605.22171}.
+\bibitem{Rump} S. M. Rump, \emph{Verification of positive definiteness}, BIT Numer. Math. 46 (2006), 433--452.
+\bibitem{Shen} Y. Shen, \emph{Lyapunov certification as max-plus inference: exact decomposition, scalable synthesis, and rigorous region-of-attraction certificates for large nonlinear networks}, Zenodo, November 18, 2026. \href{https://doi.org/10.5281/zenodo.24331675}{doi:10.5281/zenodo.24331675}.
+\bibitem{Singh} \texttt{sehajr-singhs}, \emph{compositional-grid-certs}, software repository, 2026. \url{https://github.com/sehajr-singhs/compositional-grid-certs}.
+\bibitem{VT} T. L. Vu, S. M. Al Araifi, M. S. El Moursi and K. Turitsyn, \emph{Toward simulation-free estimation of critical clearing time}, IEEE Trans. Power Systems 31 (2016), no.~6. \href{https://arxiv.org/abs/1506.07152}{arXiv:1506.07152}.
+\bibitem{YWW} C. Yuan, J. D. Watson and N. R. Watson, \emph{Impact of reduced-order modelling on sum-of-squares region-of-attraction certification for grid-forming and grid-following converters}, \href{https://arxiv.org/abs/2611.13497}{arXiv:2611.13497}.
+\bibitem{ZW} Y. Zhang and Y. Wu, \emph{Quantitative stability region estimation of grid-forming inverters with current limiting via a state-dependent switched energy function}, \href{https://arxiv.org/abs/2611.15466}{arXiv:2611.15466}.
+\bibitem{ZG} W. Zhou and Y. Gu, \emph{An energy-based framework for transient stability of grid-forming converter networks with current limiting}, \href{https://arxiv.org/abs/2609.36978}{arXiv:2609.36978}.
+\bibitem{ZZ1} T. Zhu and X. Zhang, \emph{Exponential synchronization of the Kuramoto model with inertia and frustration under locally coupled network}, \href{https://arxiv.org/abs/2404.18487}{arXiv:2404.18487}.
+\bibitem{ZZ2} T. Zhu and X. Zhang, \emph{On the exponential synchronization for the asymmetric second-order Kuramoto model}, \href{https://arxiv.org/abs/2503.12362}{arXiv:2503.12362}.
+\bibitem{MP} R. D. Zimmerman, C. E. Murillo-S\'anchez and R. J. Thomas, \emph{MATPOWER: steady-state operations, planning, and analysis tools for power systems research and education}, IEEE Trans. Power Systems 26 (2011), 12--19.
+\end{thebibliography}
+\end{document}
