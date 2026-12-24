@@ -1,0 +1,646 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eos}{\$}
+\DeclareMathOperator{\ReLU}{ReLU}
+
+\title[Safety of one softmax layer]{Safety of one softmax attention layer:\\ decidable with one head, undecidable with two}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 24, 2026}
+
+\begin{document}
+\begin{abstract}
+We study transformers with one softmax attention layer, no positional encoding and rational parameters, read at an end marker on texts of unbounded length, and call such a transformer \emph{safe} if its output is positive on every text. With one attention head, safety and the existence of an accepted text are decidable, which answers, for transformers without positional encoding or layer normalization, a question left open by S\"alzer, K\"ocher, Kozachinskiy, Zetzsche and Lin (ICLR 2026). The algorithm is unconditional, using the transcendence of $e$ and an effective Kronecker argument over $\Q(e^{1/\varrho})$, and the problem is NP-complete for scores in unary. With two heads safety is undecidable, by an encoding verified in Lean~4, and with eleven heads acceptance is undecidable; acceptance with two or three heads remains open. A fixed margin restores decidability for every number of heads, and a margin $\varepsilon/N$ does so when $\varepsilon$ exceeds an explicit Lipschitz bound. Smaller margins do not: safety stays undecidable under every margin $\varepsilon/N^{1+\delta}$ with eleven heads, and acceptance with twelve. As an application, we certify a small trained transformer at every text length, also under floating-point rounding, and find its shortest error.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A transformer reads texts of any length, but it is tested on finitely many. Can a property of its output be certified for \emph{all} texts? For several layers of attention the answer is no in general: S\"alzer, K\"ocher, Kozachinskiy, Zetzsche and Lin~\cite{salzer2026} proved that it is undecidable whether a transformer with two softmax layers and no positional encoding accepts some text. In the same paper they show that one layer of averaging hard attention is decidable, since it recognizes exactly the counting properties definable in quantifier-free Presburger arithmetic, and they write that they ``leave open whether SMAT with one attention layer have a decidable emptiness problem'' \cite[Appendix~B]{salzer2026}. Here SMAT stands for transformers with softmax attention and, in their paper, one head per layer.
+
+This paper settles that question for transformers without positional encoding and with rational parameters, and determines the role of the number of heads. Write $o(w)$ for the output of the transformer on a text $w$, read at the end marker. We call the transformer \emph{safe} if $o(w)>0$ for every $w$, and we say that it \emph{accepts} $w$ if $o(w)>0$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+heads (one layer) & is some text accepted? & is every text accepted (safety)?\\
+\midrule
+1 & decidable (Thm.~\ref{thm:A}) & decidable (Thm.~\ref{thm:A})\\
+2 or 3 & open & undecidable (Thm.~\ref{thm:B})\\
+4 to 10 & at least as hard as $\mathrm{HN}_{h-2}$ (Cor.~\ref{cor:gap}) & undecidable (Thm.~\ref{thm:B})\\
+11 or more & undecidable (Thm.~\ref{thm:C}) & undecidable (Thm.~\ref{thm:B})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A transformer with more heads can ignore the extra ones, so each row extends to more heads. For safety the threshold is therefore exactly two heads. All our undecidable instances have outputs within $O(1/N)$ of $0$ on arbitrarily long texts, $N$ being the length plus one. For a fixed margin $\varepsilon$ on the positive side, the promise versions of both questions are decidable for every number of heads, and if $|o|\ge\varepsilon$ on all texts, the sign of $o$ is constant on all long texts (Theorem~\ref{thm:margin}). The safety promise $o\ge\varepsilon$ forces the limit of the output on the simplex of letter frequencies to stay at least $\varepsilon$ everywhere, so it is strong. Margins that shrink with the length partly separate the two regimes (Theorem~\ref{thm:scale}): a margin $\varepsilon/N$ with $\varepsilon$ above an explicit Lipschitz constant $K$ of the transformer keeps both questions decidable, while safety stays undecidable with margin $0.6/N^2$ (eleven heads) and with a margin $\varepsilon/N^\theta$ for fixed computable $\varepsilon,\theta$ (two heads), acceptance with margin $0.6/N^{3/2}$ (eleven heads), and safety with eleven heads and acceptance with twelve heads under every margin $\varepsilon/N^{1+\delta}$, $\delta>0$. With eleven or more heads, among margins of the form $\varepsilon/N^\varpi$, the only open ones for safety are thus the margins $\varepsilon/N$ with $\varepsilon\le K$; with two to ten heads, safety is open from $\varepsilon/N$ with $\varepsilon\le K$ down to $\varepsilon/N^\theta$. The same holds for acceptance with twelve or more heads; with exactly eleven heads, acceptance is also open for margins $\varepsilon/N^\varpi$ with $1<\varpi<3/2$. Whether acceptance is decidable with two or three heads is an open question, which this paper does not settle. Here $\mathrm{HN}_k$ asks whether a Diophantine equation in $k$ unknowns has a solution in $\N$; its decidability is open for $2\le k\le8$. The asymmetry between the two columns comes from strict inequalities: the negation of safety is the existence of a text with $o(w)\le0$, and our proof of Theorem~\ref{thm:B} uses exact ties. Changing the sign of $o$ shows that the existence of a text with $o(w)\ge0$ is also undecidable with two heads.
+
+\begin{theorem}\label{thm:A}
+For one-layer, one-head softmax transformers without positional encoding and with rational parameters, it is decidable whether some text satisfies $o(w)>0$, and likewise for $o(w)\ge0$, $o(w)<0$ and $o(w)\le0$. In particular both safety and the emptiness of the accepted language are decidable. The same holds when the texts are restricted to a given regular or context-free language.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+For one-layer softmax transformers with two heads, without positional encoding and with rational parameters, safety is undecidable. More precisely, there is a fixed such transformer and a letter $c$ such that the set of $x\in\N$ for which every text that contains exactly $x$ letters $c$ is accepted is not recursively enumerable.
+\end{theorem}
+
+\begin{remark}
+In particular no sound and effectively checkable certificate system can prove the safety of every safe instance. The construction relies on exact ties: the output is $0$ on some texts. Its outputs are $0$ or within $O(1/N)$ of $0$ on arbitrarily long texts, so none of its instances satisfies a fixed margin; under such a promise, safety is decidable for every number of heads (Theorem~\ref{thm:margin}). Its safe instances do satisfy a polynomial margin $\varepsilon/N^\theta$, by the transcendence measure of $e$, so safety stays undecidable under that promise (Theorem~\ref{thm:scale}).
+\end{remark}
+
+\begin{theorem}\label{thm:C}
+For one-layer softmax transformers with eleven heads, without positional encoding and with rational parameters, it is undecidable whether some text is accepted.
+\end{theorem}
+
+Theorem~\ref{thm:complexity} gives the complexity of the one-head case: NP-complete when the scores are given in unary, already NP-hard with two letters and equal scores, and in NEXPTIME with scores in binary, where the shortest accepted text can be doubly exponentially long. Membership in NP uses Cijsouw's transcendence measure of $e$, which is polynomial in the degree at all heights. Corollary~\ref{cor:gap} shows that the open middle of the table contains a classical open problem: for four to ten heads, deciding acceptance would decide Diophantine equations in two to eight unknowns.
+
+The proofs rest on one observation. Without positional encoding, the output depends only on the letter counts $n\in\N^\Sigma$ of the text, its Parikh vector~\cite{parikh1966}. A head with rational scores $s_\ell$ returns ratios of linear forms in $n$ whose coefficients are powers of $e^{1/\varrho}$. Since $e$ is transcendental, an equation between such ratios splits into several equations with integer coefficients, one for each power of $e^{1/\varrho}$. With one head, the attention denominators cancel from every comparison, which leaves linear conditions; Section~\ref{sec:A} decides them. With two heads, comparing the two denominators produces \emph{products} of counts, and Section~\ref{sec:B} encodes any system of quadratic equations. The encoding of Section~\ref{sec:B} is checked in Lean~4 against Mathlib~\cite{mathlib2020}, whose proof of the Lindemann--Weierstrass theorem supplies the transcendence of $e$.
+
+\subsection*{A trained example}
+Section~\ref{sec:example} trains a one-head transformer with eight hidden units to decide whether a text contains more letters $a$ than letters $b$. It makes no mistake on any text of length at most 24, its training range, but it errs on a text of 52 letters, and no shorter text fools it. The method of Section~\ref{sec:A} then certifies, for every length, that it answers correctly when $\#b\ge\#a+1$, and when $\#a\ge1.13\,\#b+1$, as long as neutral letters are at most three times as many as the others; it is wrong for some text with $\#a\ge1.07\,\#b+1$. We also show that slightly stronger certificates, for $\#a\ge1.15\,\#b+1$, survive floating-point evaluation in binary32 up to 26\,300 letters and in binary64 up to $10^{13}$ letters, and that the binary32 output drifts by more than one unit on texts of eight million letters.
+
+\subsection*{Plan}
+Section~\ref{sec:model} fixes the model. Section~\ref{sec:A} proves Theorem~\ref{thm:A} and its complexity, and Sections~\ref{sec:B}, \ref{sec:C} and~\ref{sec:gap} prove Theorems~\ref{thm:B} and~\ref{thm:C} and Corollary~\ref{cor:gap}, and Section~\ref{sec:margin} treats margins. Section~\ref{sec:example} certifies the trained transformer, and Section~\ref{sec:checks} describes the formal proof and the computer checks. Section~\ref{sec:conclusion} lists what is proved, what is not, and the open questions.
+
+\subsection*{Related work}
+S\"alzer et al.~\cite{salzer2026} prove the two-layer undecidability through semialgebraic counting properties and Hilbert's tenth problem, with one head per layer; Theorem~\ref{thm:B} shows that two heads in a single layer suffice for safety. Earlier undecidability results for transformer encoders use positional encodings or hard attention~\cite{salzer2025}. Verification of ReLU networks is NP-complete~\cite{katz2017,salzerlange2021}, and robustness of transformers on fixed inputs has been certified by bound propagation~\cite{shi2020,bonaert2021}; these concern inputs of bounded size. The counting logic C-RASP compiles into softmax transformers~\cite{yangchiang2024}, a lower bound on their power; in the exact-arithmetic model used here, one head already defines sets that are not semilinear (Remark~\ref{rem:A}). For the counting language C-RASP, computable length generalization bounds were known with one layer~\cite{chen2025}, and Yang et al.\ show that they do not exist with two~\cite{ybzcl2026}, and for fixed-precision transformers emptiness is EXPSPACE-complete~\cite{bcl2025}; our models have exact arithmetic, and Section~\ref{sec:example} computes the exact length at which a trained model first fails. On the arithmetic side, Section~\ref{sec:A} decides an existential sentence of Presburger arithmetic enriched by multiplication by the transcendental scalars $t^k$; Hieronymi, Nguyen and Pak~\cite{hnp2021} study Presburger arithmetic with multiplication by one algebraic irrational, with tower-type lower bounds for quadratic irrationals and undecidability with four alternating quantifier blocks otherwise, whereas we need only an existential fragment with transcendental scalars. For rational scalars this fragment is integer programming, which is polynomial for a fixed number of letters~\cite{lenstra1983}. Lin and Barcel\'o~\cite{linbarcelo2025} survey logical characterizations of transformers, including the decidability of masked unique hard attention. Clearing the denominator of a single head to obtain a linear or additive problem is known for finite domains~\cite{fengstiller2026,rst2026}; Lemma~\ref{lem:open} and the effective Kronecker step are of a known type (effective forms of Kronecker's theorem are classical~\cite{cassels1957,fukshanskymoshchevitin2018}), and treating $t$ as a parameter in mixed real--integer linear arithmetic is close to Weispfenning's quantifier elimination~\cite{weispfenning1999}. What is new is the application to texts of unbounded length, the witness bound of Proposition~\ref{prop:small}, which does not depend on the number of inequalities, and the complexity bounds it yields through a transcendence measure of $e$. Feng and Stiller~\cite{fengstiller2026} study certification over finite prompt domains: for one fixed-query attention layer with exact rational weighted means, one head is solvable by dynamic programming and two heads make exact certification coNP-complete, with an exponentially small logit margin; two global layers with one head each keep coNP-completeness with an inverse-polynomial margin. Rajaraman, Sundaram and Tesfaye~\cite{rst2026} and Viswanathan et al.~\cite{viswanathan2026} measure how many heads a one-layer model needs to compute Boolean functions, without decidability questions. Agarwal, Faizi, Singh and Thakkar~\cite{agarwal2026} relate transformers to weighted automata in order to test distributions statistically. In a preprint on max-plus automata~\cite{mohamed2026}, we show the opposite phenomenon for models with a state, where the order of the letters matters and three states already make positivity undecidable; the present models have no state, and the limit comes from the number of heads.
+
+Hsu and Xu~\cite{hsuxu2026} also count the heads needed in one layer, for multi-task representations, and van Doornmalen et al.~\cite{vandoornmalen2026} show that checking whether a bit sequence is sorted needs two heads in one layer with an output network. Length-generalizable softmax transformers with chain of thought are Turing-complete over letter-bounded languages, and over all languages with relative positional encodings~\cite{jhzl2025}, and without chain of thought, even with real weights and arbitrary positional encodings, they miss some total computable functions~\cite{pkr2026}; our results concern exact decision problems for a fixed small architecture instead. Lemma~\ref{lem:open} is close to known results on integer points of convex sets with irrational recession cones~\cite{deymoran2013}, and Lemma~\ref{lem:kronecker} is a quantitative form of Kronecker's theorem~\cite{cassels1957}. Our safety, acceptance of every text, is the universality problem of automata theory.
+
+\section{The model}\label{sec:model}
+
+We follow~\cite[Section~2]{salzer2026}, with several heads and without positional encoding. Let $\Sigma$ be a finite alphabet and $\eos\notin\Sigma$ an end marker. A text $w\in\Sigma^*$ is fed as $w\eos$, each symbol through a rational embedding $\iota(\sigma)\in\Q^d$. A softmax head is given by rational matrices $M_Q,M_K,M_V$; reading at $\eos$, it gives to the symbol $\sigma$ the score $s(\sigma)=\langle M_K\iota(\sigma),M_Q\iota(\eos)\rangle\in\Q$ and returns
+\[
+  a(w)=\frac{\sum_{\sigma\in\Sigma}e^{s(\sigma)}n_\sigma M_V\iota(\sigma)+e^{s(\eos)}M_V\iota(\eos)}{\sum_{\sigma\in\Sigma}e^{s(\sigma)}n_\sigma+e^{s(\eos)}},
+\]
+where $n_\sigma$ is the number of occurrences of $\sigma$ in $w$. The output is $o(w)=F(\iota(\eos),a_1(w),\dots,a_h(w))$, where $F$ is a ReLU network with rational weights, so a continuous piecewise affine map with rational coefficients. A rational temperature changes nothing, and neither does a causal mask, since we read at the last position. The usual scaling by $1/\sqrt{d_k}$, however, gives algebraic scores unless $d_k$ is a perfect square, and algebraic scores are not covered. Conversely, every choice of rational scores $s(\sigma)$ and rational values $v(\sigma)\in\Q^k$ is realized: take one-hot embeddings, $M_Q\iota(\eos)$ a unit vector and $M_K$, $M_V$ reading off $s$ and $v$. We therefore describe heads by their scores and values.
+
+\begin{remark}\label{rem:salzer}
+Precisely, we settle the following variant of the question of~\cite{salzer2026}: one layer, one head, no positional encoding, rational weights, no layer normalization, output read at the end marker or, by the case split below, at the last letter. Three conventions of~\cite{salzer2026} deserve a word. Their class SMAT allows positional encodings, but the paragraph where the question is asked concerns transformers without them, and with an arbitrary computable positional encoding the question is trivially undecidable: let the encoding of position $n+1$ record whether a fixed machine halts within $n$ steps. Their text reads the output at position $n$, but their proof of~\cite[Theorem~B.2]{salzer2026} reads it at the end marker; reading the last letter instead, Theorem~\ref{thm:A} still holds by a case split on that letter: for each letter $\sigma$, the query is the embedding of $\sigma$, the constraint $n_\sigma\ge1$ is added, and the denominator is positive since $\sigma$ occurs. The empty text can be excluded by adding the constraint $\sum_\sigma n_\sigma\ge1$.
+\end{remark}
+
+\section{One head: decidability}\label{sec:A}
+
+Fix a one-head transformer. Let $\varrho $ be a common denominator of the scores and $t=e^{1/\varrho}$, so that every weight $e^{s(\sigma)}$ is a power of $t$, possibly with a negative exponent, which we clear by multiplying everything by a power of $t$. The field $\Q(t)$ is isomorphic to the field of rational functions, since $t$ is transcendental: $t^\varrho=e$, and $e$ is transcendental by Hermite's theorem~\cite{hermite1873}.
+
+\subsection{Reduction to open polyhedra}
+The set $\{x:F(\iota(\eos),x)>0\}$ is a finite union of polyhedra defined by finitely many strict or non-strict rational affine inequalities $\langle c,x\rangle+\gamma\bowtie0$. On a text with counts $n$, $a=\sum_\sigma\lambda_\sigma(n)v(\sigma)$ with weights $\lambda_\sigma(n)=t^{k_\sigma}n_\sigma/D(n)$ (the end marker included, with count one), and $D(n)>0$. Multiplying by $D(n)$, each inequality becomes
+\[
+  \sum_\sigma r_\sigma t^{k_\sigma}n_\sigma \bowtie 0,\qquad r_\sigma=\langle c,v(\sigma)\rangle+\gamma\in\Q,
+\]
+which is \emph{linear} in $n$ with coefficients in $\Q(t)$. We split each non-strict inequality into ``$>$ or $=$'' and treat the cases separately. An equation $\sum_\sigma r_\sigma t^{k_\sigma}n_\sigma=0$ holds if and only if $\sum_{k_\sigma=k}r_\sigma n_\sigma=0$ for every exponent $k$, because the powers of $t$ are linearly independent over $\Q$. This is a rational linear system, and its integer solutions are empty or of the form $n^0+B_Hz$ with $z\in\Z^r$, computed by Hermite normal form in polynomial time~\cite{kannanbachem1979}. The constraints $n_\sigma\ge0$ become $n_\sigma>-1$. We are left with finitely many instances of the following problem: decide whether an open polyhedron $\mathcal{P}=\{z\in\R^r:Az>b\}$, with $A$ and $b$ over $\Q(t)$, contains an integer point. For texts restricted to a regular or context-free language, Parikh's theorem gives a semilinear set of counts, effectively, and we substitute a linear parametrization of each of its linear pieces.
+
+\subsection{Integer points in open polyhedra}
+
+\begin{lemma}\label{lem:open}
+Let $\mathcal{P}=\{z\in\R^r:Az>b\}$ be nonempty, $C=\{\vartheta:A\vartheta\ge0\}$ its recession cone, $V$ the smallest subspace of $\R^r$ defined over $\Q$ that contains $C$, and $\pi:\R^r\to\R^r/V$ the quotient map. Then $\pi(\mathcal{P})$ is bounded, and $\mathcal{P}\cap\Z^r\neq\emptyset$ if and only if $\pi(\mathcal{P})\cap\pi(\Z^r)\neq\emptyset$.
+\end{lemma}
+
+\begin{proof}
+The closure of $\mathcal{P}$ is $\mathcal Q_0+C$ with $\mathcal Q_0$ a polytope, and $\pi(C)=0$, so $\pi(\mathcal{P})$ is bounded. One implication is clear. Conversely, let $p\in \mathcal{P}$ and $z\in\Z^r$ with $\pi(p)=\pi(z)$, so that $p-z\in V$. The cone $C$ has nonempty interior in its linear span $L$, and every rational subspace $V'\subsetneq V$ meets $L$ in a proper subspace of $L$, since $L\subseteq V'$ would contradict the minimality of $V$. There are countably many such $V'$, so some $\vartheta\in C$ lies in none of them. No nonzero rational linear form on $V$ vanishes at $\vartheta $, and by Kronecker's theorem in its continuous form the half-line $\{\tau \vartheta :\tau\ge0\}$ is dense modulo the lattice $V\cap\Z^r$ of $V$: the coordinates of $\vartheta$ with respect to a $\Z$-basis of $V\cap\Z^r$ are linearly independent over $\Q$ (see~\cite[Chapter~III]{cassels1957}; Lemma~\ref{lem:kronecker} below gives an explicit $\tau\ge0$). Choose $\varepsilon>0$ with $B(p,\varepsilon)\subseteq \mathcal{P}$. There are $\tau\ge0$, $\lambda\in V\cap\Z^r$ and $u\in V$ with $|u|<\varepsilon$ and $(p-z)+\tau \vartheta +u=\lambda$. Then $z+\lambda=p+u+\tau \vartheta $ is an integer point of $\mathcal{P}+C\subseteq \mathcal{P}$.
+\end{proof}
+
+\subsection{The algorithm}
+All the steps are exact. An element of $\Q(t)$ is a quotient of integer polynomials in $t$; it is zero if and only if its numerator is the zero polynomial, and otherwise interval arithmetic on $t=e^{1/\varrho}$ at increasing precision determines its sign. Linear programming over the ordered field $\Q(t)$ is therefore exact, and its answers on feasibility agree with those over $\R$.
+\begin{enumerate}
+\item Decide whether $\mathcal{P}\neq\emptyset$ by maximizing $\varepsilon$ subject to $Az\ge b+\varepsilon\mathbf 1$, $\varepsilon\le1$.
+\item Compute $V$. If $\vartheta\in C$ has coordinates $\sum_k \vartheta_kt^k$ with $\vartheta_k\in\Q^r$, after reduction to a common denominator, then a rational form vanishes at $\vartheta $ if and only if it vanishes at every $\vartheta_k$. Start from $V=0$. Given $V$, take a basis $\ell_1,\dots,\ell_s$ of the rational forms that vanish on $V$; for each $\ell_i$ and each sign, maximize $\pm\ell_i$ over $C\cap\{\pm\ell_i\le1\}$. If some optimum is positive, add the vectors $\vartheta_k$ of the optimal $\vartheta $ to $V$ and repeat. Each round increases $\dim V$, so there are at most $r$ rounds, and at the end $C\subseteq V$.
+\item Bound $\ell_1,\dots,\ell_s$ on $\mathcal{P}$ by linear programming; this bounds $\pi(\mathcal{P})$ in the coordinates $(\ell_i)$. Enumerate the finitely many integer values of $(\ell_i(z))_i$ in these bounds. For each, solve the rational system $\ell_i(z)=$ value in integers, and decide by linear programming whether the corresponding fibre of $\mathcal{P}$ contains a \emph{real} point. By Lemma~\ref{lem:open}, $\mathcal{P}$ contains an integer point if and only if some fibre does.
+\end{enumerate}
+
+\begin{remark}
+The algorithm is unconditional. It does not use the first-order theory of the real exponential field, whose decidability is known only under Schanuel's conjecture~\cite{macintyre1996}, nor the conjecture itself. Only one transcendental number occurs, $e^{1/\varrho}$, and only through polynomials, so Hermite's theorem settles every zero test.
+\end{remark}
+
+\begin{remark}\label{rem:A}
+(1) The proof for averaging hard attention~\cite{salzer2026} does not carry over: with two letters of scores $0$ and $1$ and values $1$ and $-1$, and the end marker of score $0$ and value $0$, one head defines $\{n_a>e\,n_b\}$, which is not semilinear.
+(2) A certificate of emptiness consists of the case split, a rational subspace $V$, dual multipliers that bound $\pi(\mathcal{P})$, and a Farkas certificate for each fibre; the minimality of $V$ need not be certified. A certificate of non-emptiness is a text.
+(3) The proof uses rational weights. Algebraic weights are not treated. Layer normalization and GELU are not covered.
+\end{remark}
+
+\subsection{Complexity}\label{sec:complexity}
+
+The size of the input is the number of bits of all rational parameters, written in binary. The cost of the algorithm depends on how far the scores spread: write $\varrho $ for a common denominator of the scores and $d=\varrho \,(\max_\sigma s(\sigma)-\min_\sigma s(\sigma))$, where the end marker is included. Then all the weights $e^{s(\sigma)}$, divided by the smallest one, are powers $t^k$ with $0\le k\le d$. We say that the scores are \emph{given in unary} when both $\varrho$ and $d$ are bounded by a polynomial in the input size, for example when the scores lie in a fixed finite set, or when they are written as $k_\sigma/\varrho$ with all $k_\sigma$ and the common denominator $\varrho$ in unary. A small $d$ alone does not suffice: the scores $0$ and $2^{-b}$ give $d=1$ but $\varrho=2^b$.
+
+The upper bounds rest on a lower bound for nonzero values of integer polynomials at $e$. For $m\ge1$ and $B\ge2$ let $\mu(m,B)$ be the largest value of $\log(1/|P(e)|)$ over the nonzero $P\in\Z[x]$ of degree at most $m$ whose coefficients are at most $B$ in absolute value.
+
+\begin{lemma}\label{lem:measure}
+\textup{(1)} For $m\ge15$ and every $B\ge2$, $\mu(m,B)\le 2m\max\bigl(\log B,\;\varsigma(m)e^{\varsigma(m)}\bigr)$ with $\varsigma(m)=m(\log m)^2$; the same bound with $m$ replaced by $15$ holds for $m<15$.
+\textup{(2)} Let $t=e^{1/\varrho}$ and let $p\in\Z[x]$ be nonzero, of degree at most $m$, with coefficients at most $B$ in absolute value. Then
+\[
+  \log\frac1{|p(t)|}\le \mu\bigl(m,((m+1)B)^\varrho \bigr)+(\varrho -1)\Bigl(\log\bigl((m+1)B\bigr)+\frac m\varrho\Bigr).
+\]
+\textup{(3)} There is an effectively computable constant $c_e$, depending only on $e$ (it is $C_4(1)$ of~\cite{cijsouw1974}), such that $\mu(m,B)\le c_e\,m^2(m+\log B)$ for all $m\ge1$ and $B\ge2$.
+\end{lemma}
+
+\begin{proof}
+(1) Ernvall-Hyt\"onen, Matala-aho and Sepp\"al\"a~\cite[Theorem~1.1]{ems2018} prove that for $m\ge15$ and $\log B\ge \varsigma(m)e^{\varsigma(m)}$, every nonzero integer vector $(\lambda_0,\dots,\lambda_m)$ with $\max|\lambda_i|\le B$ satisfies $|\lambda_0+\lambda_1e+\dots+\lambda_me^m|>B^{-\omega}$ with $\omega\le m+m^2\log m/\log\log B$; there $\log\log B\ge \varsigma(m)$, so $\omega\le m+m/\log m\le2m$. For smaller $B$, apply this with $B'=\exp(\varsigma(m)e^{\varsigma(m)})$. A polynomial of degree at most $m<15$ also has degree at most $15$.
+(2) The product $\prod_{\zeta^\varrho =1}p(\zeta x)$ is invariant under $x\mapsto\zeta x$, so it equals $R(x^\varrho)$ with $R\in\Z[x]$ of degree at most $m$, and the sum of the absolute values of its coefficients is at most $((m+1)B)^\varrho $. Its value at $t$ is $R(e)\neq0$, since $e$ is transcendental. Each factor with $\zeta\neq1$ has absolute value at most $(m+1)B\,t^m$. Hence $|p(t)|\ge|R(e)|\,((m+1)Be^{m/\varrho})^{-(\varrho -1)}$.
+(3) This is Cijsouw's theorem~\cite[Theorem~1]{cijsouw1974} for $e^\alpha$ with $\alpha=1$: $\exp(-c\,N^2(N+\log H))$ is a transcendence measure of $e$, that is, a lower bound for $|P(e)|$ for all nonconstant $P\in\Z[x]$ of degree at most $N$ and height at most $H$, with an effectively computable $c$; the theorem is stated without restriction on $N$ and $H$: its proof gives the bound when $S=N+\log H$ exceeds an effective $S_0$, and the pairs $(N,H)$ with $S\le S_0$ are finitely many ($N\le S_0$, $H\le e^{S_0}$), so they are absorbed into the constant. Constant polynomials satisfy $|P(e)|\ge1$.
+\end{proof}
+
+Let $\Phi(m)=\sup_{B\ge2}\mu(m,B)/\log B$. By~(3), $\Phi(m)\le c_e m^2(m/\log2+1)\le3c_em^3$: the transcendence measure of $e$ is polynomial in the degree, uniformly in the height. A pigeonhole count shows that $\Phi(m)$ is at least of order $m$. The constant $c_e$ is effective but not computed in~\cite{cijsouw1974}. Explicit bounds are weaker at small heights: (1) gives $\Phi(m)\le3m_*\varsigma(m_*)e^{\varsigma(m_*)}$ with $m_*=\max(m,15)$, of order $\exp(m\log^2m)$, because the explicit measure of~\cite{ems2018} only applies for very large heights; the completely explicit Proposition~1 of Fischler and Rivoal~\cite{fischlerrivoal2025}, valid for all heights, has with $\alpha=1/\varrho$ a constant factor of order $\exp(-\exp(cm^3))$, with $c$ depending on $\varrho$, while the exponent of $H$ is $m$ plus a term, polynomial in $m$ and $\log\varrho$, divided by $\log\log H$. For $e^{1/n}$ itself, see also~\cite{deefr2023}. The complexity classes below use only~(3); explicit numerical bounds would use~(1).
+
+\begin{lemma}[effective Kronecker]\label{lem:kronecker}
+Let $\theta,a\in\R^s$ and $0<\eta\le1/2$. Let $L=\lceil4s\,\eta^{-s-1}\rceil$, and suppose that $|h\cdot\theta|\ge\delta>0$ for every $h\in\Z^s$ with $0<\|h\|_\infty\le L$. Then for some $\tau\in[0,T]$ with $T=2/(\pi\delta\eta^s)$, every coordinate of $\tau\theta-a$ lies strictly within $\eta$ of an integer.
+\end{lemma}
+
+\begin{proof}
+Let $\psi $ be the $1$-periodic function equal to $\max(0,1-|x|/\eta)/\eta$ on $[-1/2,1/2]$. It is nonnegative, vanishes unless $x$ lies within $\eta$ of an integer, and has Fourier coefficients $\hat \psi (h)=\bigl(\sin(\pi\eta h)/(\pi\eta h)\bigr)^2\in[0,1]$, with $\hat \psi (0)=1$. They are summable, so $\sum_h\hat \psi (h)=\psi (0)=1/\eta$, and $\sum_{|h|>L}\hat \psi (h)\le2/(\pi^2\eta^2L)$. Put $\Psi (x)=\prod_{i=1}^s\psi(x_i)$, with $\hat \Psi (h)=\prod_i\hat \psi (h_i)\ge0$. Then
+\[
+  \frac1T\int_0^T\Psi(\tau\theta-a)\,d\tau=\sum_{h\in\Z^s}\hat \Psi (h)\,e^{-2\pi ih\cdot a}\,\frac1T\int_0^Te^{2\pi i\tau h\cdot\theta}\,d\tau .
+\]
+The term $h=0$ equals $1$. For $h\ne0$ the inner average has absolute value at most $1$, and at most $1/(\pi T|h\cdot\theta|)$. The terms with $0<\|h\|_\infty\le L$ contribute at most $\eta^{-s}/(\pi T\delta)\le1/2$ in absolute value. The terms with $\|h\|_\infty>L$ contribute at most $s\cdot\frac{2}{\pi^2\eta^2L}\cdot\eta^{-(s-1)}\le\frac1{2\pi^2}$. So the average is positive, and $\Psi (\tau\theta-a)>0$ for some $\tau\in[0,T]$.
+\end{proof}
+
+\begin{proposition}[small witnesses]\label{prop:small}
+Let $\mathcal{P}=\{z\in\R^r:Az>b\}$ with $A\in\Z[t]^{k\times r}$ and $b\in\Z[t]^k$, where $t=e^{1/\varrho}$, all entries of degree at most $d$ in $t$ with integer coefficients at most $B\ge2$ in absolute value. Put $\ell_0=\log(r(d+1)B)$ and $\Lambda=\varrho\,\bigl(1+\Phi((r+1)^2(d+1))\bigr)$. If $\mathcal{P}\cap\Z^r\ne\emptyset$, then $\mathcal{P}$ contains an integer point $z$ with
+\[
+  \log(2+\|z\|_\infty)\le C_*\,r^7\,\Lambda^3\,(d+\ell_0),
+\]
+where $C_*=300c_0^2$ and $c_0$ is the absolute constant of (F4) below. The bound does not depend on the number $k$ of inequalities.
+\end{proposition}
+
+We write $\|p\|$ for the largest absolute value of the coefficients of an integer polynomial $p$, and $\|v\|$ for the largest absolute value of the entries of a vector or matrix. Four facts are used.
+
+\begin{enumerate}
+\item[(F1)] If $p\in\Z[x]$ is nonzero, of degree at most $m\le(r+1)^2(d+1)$, with $\|p\|\le H$, then $\log(1/|p(t)|)\le\Lambda\,\bigl(m+\log((m+1)H)\bigr)$, and $|p(t)|\le(m+1)He^m$. The first bound is Lemma~\ref{lem:measure}(2) with $\mu(m,H')\le\Phi(m)\log H'$, since $\Phi$ is nondecreasing; the second holds because $t\le e$.
+\item[(F2)] A $j\times j$ determinant of polynomials of degree at most $m$ and height at most $H$ is a polynomial of degree at most $jm$ and height at most $j!\,((m+1)H)^j$.
+\item[(F3)] Let $Q=\{y:Gy\ge g\}$ be a nonempty polyhedron with data in an ordered field. Every nonempty face of $Q$ contains a point each of whose coordinates is $0$ or a quotient $\Delta'/\Delta$ of two determinants of square submatrices of $(G\;g)$ of the same order, with $\Delta\ne0$: take a minimal face $\{y:G_Iy=g_I\}$ inside the given face, choose a maximal nonsingular square submatrix of $G_I$, set the other coordinates to $0$ and apply Cramer's rule~\cite[Section~8.5]{schrijver1986}. Schrijver states this over $\Q$ or $\R$, but the argument uses only Gaussian elimination and the order, so it holds over the ordered field $\Q(t)$.
+\item[(F4)] There is an absolute constant $c_0\ge1$ such that, for an integer matrix $G$ with $r$ columns and $\|G\|\le H$, the lattice $\{x\in\Z^r:Gx=0\}$ has a basis of vectors $x$ with $\log\|x\|\le c_0r^2\log(rH)$, and if $Gx=g$ has an integer solution, it has one with $\log\|x\|\le c_0r^2\log(rH(1+\|g\|))$. Indeed, deleting rows that depend on the others changes neither the kernel nor the set of solutions of a consistent system, so $G$ may be assumed to have independent rows, at most $r$ of them. Then $Gx=g$ has an integer solution whose entries are bounded by the largest absolute value of a minor of $(G\;g)$~\cite{bfrt1989}, which is at most $r!\,(H(1+\|g\|))^r$. The kernel is spanned by integer vectors of signed maximal minors, with entries at most $r!H^r$, and a lattice containing $s$ linearly independent vectors has a basis whose Euclidean lengths are at most $s$ times the largest of theirs~\cite[Lemma~I.8]{casselsgeom}. Both bounds are even linear in $r$ up to the logarithm; the weaker form above suffices.
+\end{enumerate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+Fix an integer point $z^*\in\mathcal{P}$. All logarithms of sizes below are bounded by expressions of the form $c\,c_0^2\,r^a\Lambda^b(d+\ell_0)$ with an absolute $c$; we use $\Lambda\ge1$, $c_0\ge1$ and $\ell_0\ge\log r+\log((d+1)B)$ freely.
+
+\emph{Step 1: the cone.} Let $C=\{x:Ax\ge0\}$ and let $V$ be the smallest rational subspace containing $C$, of dimension $s$. If $s=0$, skip Step~2, let $E_V$ be the identity matrix and $W$ be empty. Otherwise, for each sign vector $\sigma\in\{\pm1\}^r$ the cone $C\cap\{\sigma_ix_i\ge0\}$ is pointed, and these cones cover $C$; so $C$ is generated by their extreme rays. An extreme ray solves a subsystem of rank $r-1$ of $Ax=0$, $\mathrm{diag}(\sigma)x=0$, and is spanned by the vector of signed maximal minors of that subsystem. By (F2), up to sign it is a vector $g\in\Z[t]^r$ of degree at most $(r-1)d$ and height $B_1\le(r-1)!((d+1)B)^{r-1}$, so $\log B_1\le r\ell_0$. Write $g=\sum_jt^jg_j$ with $g_j\in\Z^r$. A rational linear form vanishes at $g$ if and only if it vanishes at every $g_j$, because the powers of $t$ are linearly independent over $\Q$; hence $V$ is spanned by the vectors $g_j$ of all generators. Choose generators $g^{(1)},\dots,g^{(l)}$, $l\le r$, whose vectors $g^{(i)}_j$ span $V$, and put $\vartheta=\sum_{i=1}^lt^{(i-1)rd}g^{(i)}$. Then $\vartheta\in C$, it has degree at most $r^2d$ and height at most $B_1$, and its coefficient vectors are the $g^{(i)}_j$, which span $V$.
+
+\emph{Step 2: lattice data.} $V$ is the column space of an integer matrix with entries at most $B_1$. By (F4) there are an integer matrix $E_V$ whose rows span the rational forms vanishing on $V$, with $\log\|E_V\|\le c_0r^2\log(rB_1)\le2c_0r^3\ell_0$, and an integer matrix $W$ whose $s$ columns form a basis of $V\cap\Z^r=\{x\in\Z^r:E_Vx=0\}$, with $\log\|W\|\le c_0r^2\log(r\|E_V\|)\le3c_0^2r^5\ell_0$.
+
+\emph{Step 3: the fibre of $z^*$.} Each row of $E_V$ is a linear form vanishing on $C$, hence bounded on the closure $\bar{\mathcal{P}}=\{z:Az\ge b\}$, and its maximum and minimum are attained on faces of $\bar{\mathcal P}$. By (F3) and (F2) they are attained at points whose coordinates are quotients of polynomials of degree at most $rd$ and height $B_2\le r!((d+1)B)^r$, $\log B_2\le2r\ell_0$. By (F1), such a coordinate has logarithm at most $2\Lambda(rd+\log(rd+1)+\log B_2)\le6\Lambda r(d+\ell_0)$. Hence $c^*=E_Vz^*$ satisfies $\log\|c^*\|\le\log r+\log\|E_V\|+6\Lambda r(d+\ell_0)\le9c_0\Lambda r^3(d+\ell_0)$. By (F4) there is an integer $z_0$ with $E_Vz_0=c^*$ and $\log\|z_0\|\le c_0r^2\log\bigl(r\|E_V\|(1+\|c^*\|)\bigr)\le13c_0^2\Lambda r^5(d+\ell_0)$. If $s=0$, then $z_0=z^*$ and we are done. Otherwise $z^*-z_0\in V\cap\Z^r=W\Z^s$, so the open polyhedron
+\[
+  \mathcal P'=\{x\in\R^s:AWx>b-Az_0\}
+\]
+contains an integer point, and every integer point $y$ of $\mathcal P'$ gives the integer point $z_0+Wy$ of $\mathcal{P}$. The data of $\mathcal P'$ have degree at most $d$ and height $B_3\le B(1+r\|W\|+r\|z_0\|)$, so $\log B_3\le17c_0^2\Lambda r^5(d+\ell_0)$.
+
+\emph{Step 4: a ball in the fibre.} Maximize $\varepsilon$ over $\{(x,\varepsilon):AWx-\varepsilon\mathbf1\ge b-Az_0,\ \varepsilon\le1\}$. The optimum $\varepsilon^*$ is positive because $\mathcal P'$ is nonempty and open, and by (F3) it is attained at a point $(\bar x,\varepsilon^*)$ whose coordinates are quotients of determinants of order at most $s+1\le r+1$. These are polynomials of degree at most $(r+1)d$ and height $B_4\le(r+1)!((d+1)B_3)^{r+1}$, with $\log B_4\le2r(\ell_0+\log B_3)\le36c_0^2\Lambda r^6(d+\ell_0)$. By (F1), $\log(1/\varepsilon^*)$ and $\log(1+\|\bar x\|)$ are at most $2\Lambda((r+1)d+\log((r+1)d+1)+\log B_4)\le80c_0^2\Lambda^2r^6(d+\ell_0)$. Let $R_A$ bound the absolute row sums of $AW$ at $t$; then $\log R_A\le\log(s(d+1)rB\|W\|e^d)\le5c_0^2r^5(d+\ell_0)$. Put $\eta=\min(1/2,\varepsilon^*/R_A)$, so $\log(1/\eta)\le85c_0^2\Lambda^2r^6(d+\ell_0)$. Every $x$ with $\|x-\bar x\|_\infty<\eta$ lies in $\mathcal P'$.
+
+\emph{Step 5: the direction in the fibre.} Since $\vartheta\in V$, $\vartheta=W\theta$ for a unique $\theta\in\Q(t)^s$. Let $W_S$ be a nonsingular $s\times s$ submatrix of $W$ and $\tilde\theta=|\det W_S|\,\theta=\pm\mathrm{adj}(W_S)\,\vartheta_S\in\Z[t]^s$. It has degree at most $r^2d$ and $\log\|\tilde\theta\|\le\log(s!\,\|W\|^{s-1}B_1)\le4c_0^2r^6\ell_0$. It lies in the recession cone of $\mathcal P'$, since $AW\tilde\theta=|\det W_S|\,A\vartheta\ge0$. Its coefficient vectors $\tilde\theta_j$ satisfy $W\tilde\theta_j=|\det W_S|\,\vartheta_j$, so they span $\R^s$. Hence, for every nonzero $h\in\Z^s$, $h\cdot\tilde\theta$ is a nonzero integer polynomial, of degree at most $r^2d$ and height at most $s\|h\|_\infty\|\tilde\theta\|$.
+
+\emph{Step 6: Kronecker.} Let $L=\lceil4s\eta^{-s-1}\rceil$, so $\log L\le\log(8r)+(r+1)\log(1/\eta)\le175c_0^2\Lambda^2r^7(d+\ell_0)$. By (F1), $|h\cdot\tilde\theta(t)|\ge\delta$ for $0<\|h\|_\infty\le L$, with
+\[
+  \log(1/\delta)\le\Lambda\bigl(r^2d+\log(r^2d+1)+\log(sL\|\tilde\theta\|)\bigr)\le185c_0^2\Lambda^3r^7(d+\ell_0).
+\]
+Lemma~\ref{lem:kronecker} with $a=-\bar x$ gives $\tau\in[0,T]$, $T=2/(\pi\delta\eta^s)$, and $y\in\Z^s$ with $\|\bar x+\tau\tilde\theta(t)-y\|_\infty<\eta$. Then $y-\tau\tilde\theta(t)\in\mathcal P'$, and $\tau\tilde\theta(t)$ lies in the recession cone, so $y\in\mathcal P'$. Moreover $\log T\le\log(1/\delta)+s\log(1/\eta)\le270c_0^2\Lambda^3r^7(d+\ell_0)$ and $\log\|\tilde\theta(t)\|_\infty\le2r^2d+4c_0^2r^6\ell_0$, so $\log(1+\|y\|_\infty)\le280c_0^2\Lambda^3r^7(d+\ell_0)$.
+
+\emph{Conclusion.} The point $z=z_0+Wy$ is an integer point of $\mathcal{P}$, and
+$\log(2+\|z\|_\infty)\le\log 2+\log(1+\|z_0\|)+\log r+\log(1+\|W\|)+\log(1+\|y\|)\le300c_0^2\,\Lambda^3r^7(d+\ell_0)$. No step used the number $k$ of rows.
+\end{proof}
+
+\begin{theorem}\label{thm:complexity}
+For one-layer, one-head transformers as in Theorem~\ref{thm:A}:
+\begin{enumerate}
+\item Deciding whether some text has $o(w)>0$, or whether some text has $o(w)\le0$, is strongly NP-hard, already when all scores are equal (by exact cover, with a number of letters that grows with the instance). Acceptance is NP-hard already with two letters and all scores equal, the feed-forward network, including its depth, being part of the input.
+\item With scores given in unary, both problems are NP-complete, and safety is coNP-complete. This covers every fixed finite set of scores, over any alphabet.
+\item With scores given in binary, there are transformers with $O(b)$ bits whose shortest accepted text has more than $e^{2^b}$ letters, so that even its letter counts, written in binary, have more than $2^b$ bits. Both problems are in NEXPTIME.
+\end{enumerate}
+\end{theorem}
+
+The two-letter hardness in (1) comes from the feed-forward network, not from attention: with equal scores the head returns $x=n_{\mathtt a}/N$, and the question becomes whether a ReLU network is positive at some rational point of $[0,1)$, a one-dimensional form of the reachability problem for ReLU networks~\cite{salzerlange2021}. The subset-sum reduction, in contrast, uses a network of depth two and many letters. Whether hardness survives with a fixed alphabet and a network of bounded depth is open (Remark~\ref{rem:np}).
+
+The polynomials in (2) hide the constant $c_e$ of Lemma~\ref{lem:measure}(3), which is effective but not explicit; with the explicit bound~(1) instead, the witness bound of Proposition~\ref{prop:small} carries a factor of roughly $e^{480}$ in the exponent already for $r=2$ and $d=1$, since our bound on $\Lambda$ is then about $e^{160}$ and appears cubed. The verifier itself never needs $c_e$: it raises its precision until each sign is determined, and (3) bounds the time this takes.
+
+\begin{proof}
+(1) We reduce from subset sum, which is NP-complete~\cite{karp1972}: given positive integers $a_1,\dots,a_r,b$ in binary, is $\sum_{i\in I}a_i=b$ for some $I$? Take letters $\sigma_i$ and $\bar\sigma_i$ and a uniform head with coordinates $x_0,\dots,x_{r+1}$. Coordinate $0$ has value $a_i$ on $\sigma_i$ and $-b$ on the end marker; coordinate $i$ has value $1$ on $\sigma_i$ and $\bar\sigma_i$ and $-1$ on the end marker; coordinate $r+1$ has value $1$ on the end marker only. The head returns $x_0=(\sum_ia_in_{\sigma_i}-b)/N$, $x_i=(n_{\sigma_i}+n_{\bar\sigma_i}-1)/N$ and $x_{r+1}=1/N$. The output $o=\min_{0\le j\le r}(x_{r+1}-|x_j|)$ is positive if and only if all the numerators vanish, that is, if and only if the counts $n_{\sigma_i}\in\{0,1\}$ give a solution; and $o'=\sum_{j\le r}|x_j|$ is at most $0$ under the same condition. When all scores are equal, $t$ disappears from Section~\ref{sec:A}, every constraint is rational, a strict inequality between integers becomes a non-strict one with right-hand side increased by one, and integer programming is in NP~\cite{papadimitriou1981}. The reduction also gives strong NP-hardness: with values in $\{-1,0,1\}$, the equations $\sum_{S\ni u}n_S=1$ for the elements $u$ of a ground set express exact cover by sets $S$~\cite{karp1972}.
+
+
+For the two-letter hardness, reduce from subset sum with integers $a_1,\dots,a_k,b$. Take the letters $\mathtt a,\mathtt b$, all scores $0$, the value $1$ on $\mathtt a$ and $0$ on $\mathtt b$ and on the end marker, so that the head returns $x=n_{\mathtt a}/N\in[0,1)$; every rational in $[0,1)$ arises. Let $T(y)=2y-4\ReLU(y-\frac12)$, the tent map on $[0,1]$, put $U=T\circ T$, which maps each quarter of $[0,1]$ affinely onto $[0,1]$, and $g_0=x$, $g_i=U(g_{i-1})$. Let $\beta(y)=\ReLU(4y-\frac32)-\ReLU(4y-\frac52)$, which equals $0$ for $y\le\frac38$ and $1$ for $y\ge\frac58$. The network computes
+\[
+  o=\min\Bigl(\min_{1\le i\le k}\bigl(|g_{i-1}-\tfrac12|-\tfrac18\bigr),\ \tfrac12-\Bigl|\sum_{i=1}^ka_i\beta(g_{i-1})-b\Bigr|\Bigr),
+\]
+with weights of polynomial size. Layer $i$ of the network carries only $g_i$, the running sum $\sum_{j\le i}a_j\beta(g_{j-1})$ split into positive and negative parts, and the running minimum of the margins shifted by $1$ so that it stays nonnegative; so the network has constant width, depth $O(k)$ and $O(k)$ units. If $o\ge0$, every $\beta(g_{i-1})$ is a bit $c_i$, and $|\sum a_ic_i-b|\le\frac12$ forces $\sum_ia_ic_i=b$. Conversely, if $\sum_ia_ic_i=b$, the points $x$ with $g_{i-1}$ in the open quarter $(0,\frac14)$ when $c_i=0$ and $(\frac34,1)$ when $c_i=1$ form an open interval of length $4^{-k}$, because $U$ maps each quarter onto $[0,1]$; there $o>0$, and the interval contains a fraction $n_{\mathtt a}/N$ with $N=2\cdot4^k+1$. Hence some text has $o>0$ if and only if some text has $o\ge0$ if and only if the instance is solvable, which gives NP-hardness of acceptance and, with the output $-o$, coNP-hardness of safety.
+
+(2) A certificate consists of the activation pattern of the feed-forward layer, the choice between ``$>$'' and ``$=$'' for each non-strict inequality, and the integer vector $z$ of Proposition~\ref{prop:small}, from which the letter counts are $n=n^0+B_Hz$. The reduction of Section~\ref{sec:A} runs in polynomial time and produces data of degree $d$ and polynomial bit size, so $\Lambda\le\varrho\,(1+3c_e(r+1)^6(d+1)^3)$ is polynomial by Lemma~\ref{lem:measure}(3), and $z$ has polynomially many bits by Proposition~\ref{prop:small}. Checking the certificate means deciding the signs of integer polynomials in $t$ evaluated at $z$: a sign is zero only if the polynomial is zero, and otherwise, by Lemma~\ref{lem:measure}(2) applied with the height $B'\le\|z\|_\infty\cdot2^{\mathrm{poly}}$ of that polynomial, interval arithmetic on $t$ with $\mathrm{poly}\cdot(1+\Phi(d))(1+\log B')$ bits, plus $O(d+\log(dB'))$ guard bits for the evaluation, decides it, and this precision is polynomial. The verifier first tests exactly whether the polynomial is identically zero, that is, whether all its coefficients vanish; if not, it doubles its precision until the interval excludes $0$, so it does not need to know $c_e$. The data $n^0$ and $B_H$ of the Hermite normal form have polynomial bit size, so $B$ and $\ell_0$ stay polynomial. Hardness is~(1), and safety is the complement of the existence of a text with $o(w)\le0$.
+
+(3) Give the letter $a$ the score $0$ and value $1$, and the end marker the score $2^b$ and value $-1$. The head returns $(n_a-e^{2^b})/(n_a+e^{2^b})$, which is positive if and only if $n_a>e^{2^b}$. The upper bound is the argument of~(2), where now $\varrho$ and $d$ are exponential, so that $\Lambda$ is exponential by Lemma~\ref{lem:measure}(3), and the certificate and the precision have exponentially many bits; evaluating polynomials of exponential degree at that precision takes exponential time.
+\end{proof}
+
+\begin{remark}[where the transcendence of $e$ enters]\label{rem:np}
+NP membership in (2) rests on a transcendence measure of $e$ that is polynomial in the degree at \emph{all} heights, which Cijsouw's theorem supplies; the explicit measures of~\cite{ems2018,deefr2023} hold only for heights doubly exponential in the degree, and that of~\cite{fischlerrivoal2025} has a constant doubly exponential in it, so with them alone we would only obtain NEXPTIME. The two-letter hardness in (1) uses a feed-forward network of growing depth; whether the problem remains NP-hard for a fixed alphabet, fixed scores and a network of bounded depth is open.
+\end{remark}
+
+\section{Two heads: safety is undecidable}\label{sec:B}
+
+We encode a system of quadratic equations. Every Diophantine equation over $\N$ is equivalent to such a system, by introducing a new unknown for each product of two unknowns in the evaluation of its monomials; this classical reduction is also used in~\cite{salzer2026}.
+
+\subsection{The construction}
+Fix $\nu\ge1$ and a system of $m$ equations
+\[
+  E_k:\quad\sum_{i,j=0}^{\nu}A_{kij}\,v_iv_j=0,\qquad A_{kij}\in\Z,
+\]
+in unknowns $v_1,\dots,v_\nu\in\N$, with the convention $v_0=1$; constant and linear terms use the index $0$. The alphabet has letters $q_{ij}$ ($0\le i,j\le\nu$), $p_i$, $f_j$ ($0\le i,j\le\nu$) and $g$. The \emph{set} $S_j$ consists of the letters $q_{ij}$ ($0\le i\le\nu$) and $f_j$; the letters $p_i$ and $g$ and the end marker belong to no set. For a text with counts $n$ we write $Q_{ij},P_i,F_j,G$ for the counts of these letters,
+\[
+  W_j=\sum_iQ_{ij}+F_j,\qquad R=\sum_iP_i+G+1,\qquad N=\sum_jW_j+R,
+\]
+so $W_j$ is the number of letters of $S_j$, and $N$ is the length of the text plus one.
+\begin{itemize}
+\item Head~1 is uniform (all scores $0$). Its coordinates are $(Q_{00}-1)/N$, $W_i/N$ for every $i$, and $\sum_{ij}A_{kij}Q_{ij}/N$ for every $k$, with values read off the letters (the end marker has value $-1$ in the first coordinate).
+\item Head~2 gives the score $j+1$ to the letters of $S_j$, and $0$ to the other letters and to the end marker. Its coordinate $i$ has value $1$ on $p_i$ and on the $q_{ij}$, $0\le j\le\nu$, so that
+\[
+  a_{2,i}=\frac{P_i+\sum_je^{j+1}Q_{ij}}{\Delta},\qquad \Delta=R+\sum_je^{j+1}W_j.
+\]
+\end{itemize}
+The output is the sum of absolute values
+\[
+  o=\Bigl|\frac{Q_{00}-1}{N}\Bigr|+\sum_{i=0}^{\nu}\Bigl|\frac{W_i}{N}-a_{2,i}\Bigr|+\sum_{k=1}^m\Bigl|\sum_{i,j}A_{kij}\frac{Q_{ij}}{N}\Bigr|,
+\]
+computed by a ReLU layer through $|x|=\ReLU(x)+\ReLU(-x)$. Thus $o\ge0$ on every text.
+
+\begin{proposition}\label{prop:B}
+Some text has $o=0$ if and only if the system $(E_k)$ has a solution in $\N$. Consequently the transformer with output $o$ is safe if and only if the system has no solution.
+\end{proposition}
+
+\begin{proof}
+\emph{The comparison.} A direct computation gives
+\begin{equation}\label{eq:Y}
+  W_i\Delta-N\Bigl(P_i+\sum_je^{j+1}Q_{ij}\Bigr)=Y_{i}+\sum_{j}e^{j+1}Y_{ij},\qquad
+  Y_i=W_iR-NP_i,\quad Y_{ij}=W_iW_j-NQ_{ij},
+\end{equation}
+with $Y_i,Y_{ij}\in\Z$. Since $e$ is transcendental, $W_i/N=a_{2,i}$ holds if and only if $Y_i=0$ and $Y_{ij}=0$ for all $j$.
+
+\emph{Soundness.} Suppose $o=0$. Then $Q_{00}=1$ and $W_iW_j=NQ_{ij}$ for all $i,j$. Put $T=W_0$. From $(i,j)=(0,0)$ we get $T^2=N$, so $T\ge1$. From $(0,j)$ we get $TW_j=T^2Q_{0j}$, hence $W_j=Tv_j$ with $v_j=Q_{0j}$; note $v_0=Q_{00}=1$. From $(i,j)$ we get $T^2v_iv_j=T^2Q_{ij}$, hence $Q_{ij}=v_iv_j$. The last coordinates then say $\sum_{ij}A_{kij}v_iv_j=0$.
+
+\emph{Completeness.} Let $v$ be a solution, $v_0=1$, $S=\sum_jv_j$ and $T=2S+1$. Take $Q_{ij}=v_iv_j$, $P_i=v_i(S+1)$, $F_j=v_j(S+1)$ and $G=S^2+2S$. Then $W_j=v_jS+v_j(S+1)=Tv_j$, $R=S(S+1)+S^2+2S+1=T(S+1)$ and $N=TS+T(S+1)=T^2$. Hence $Y_{ij}=T^2v_iv_j-T^2v_iv_j=0$ and $Y_i=Tv_i\cdot T(S+1)-T^2v_i(S+1)=0$, $Q_{00}=1$, and the equations hold, so $o=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Hilbert's tenth problem is undecidable over $\N$~\cite{matiyasevich1970}, and so is the solvability of quadratic systems. For the fixed transformer, take a universal Diophantine equation $U(x,z_1,\dots,z_9)=0$, such that the set $\{x:\exists z\in\N^9\ U(x,z)=0\}$ is recursively enumerable and complete~\cite{jones1982}, reduce it to a quadratic system with $v_1=x$, and build the transformer of Proposition~\ref{prop:B}. Let $c$ be the letter $q_{01}$, whose count is $v_1$ in the proof above. The set of $x$ for which every text with exactly $x$ letters $c$ is accepted is the complement of a complete recursively enumerable set, so it is not recursively enumerable. Safety of a given transformer is therefore undecidable: hard-wire $x$ by adding the coordinate $(Q_{01}-x)/N$ to head~1 and its absolute value to the output. It is $\Pi^0_1$-complete, since for each text the sign of $o(w)$ is decidable by the transcendence of $e$, so unsafety is recursively enumerable. The restriction to exactly $x$ letters $c$ is essential: if the condition were ``at least $x$ letters $c$'', the set of unsafe $x$ would be closed downward and hence decidable.
+\end{proof}
+
+Proposition~\ref{prop:B} is formalized in Lean~4 (Section~\ref{sec:checks}): the statement \texttt{always\_safe\_iff} says that the output is positive on every count vector if and only if the system has no solution in $\N$, for every system.
+
+\section{Eleven heads: acceptance is undecidable}\label{sec:C}
+
+To decide whether some text is accepted, the condition $o>0$ is open, so it cannot express an equation directly. We replace each equation by a tight two-sided inequality.
+
+\emph{Linear equations.} With the uniform head, $-1/N<L(n)/N<1/N$ holds if and only if $L(n)=0$, for every integer linear form $L$; the bound $1/N$ is the value of the end marker.
+
+\emph{Products.} Let $S_0,\dots,S_k$ be disjoint sets of letters, and $W_j$ the number of letters of $S_j$. Head $H_j$ gives the score $1$ to $S_j$ and $0$ elsewhere, so its denominator is $\Delta_j=N+(e-1)W_j$. Let $\alpha$ be the number of letters of some fixed set of letters, and choose fresh letters $q\in S_j$ and $p$ in no set, with the linear constraint $\alpha=p+q$. Then
+\[
+  \frac{\alpha}{N}-\frac{p+e\,q}{\Delta_j}=\frac{(e-1)\,Y}{N\Delta_j},\qquad Y=\alpha W_j-qN\in\Z.
+\]
+A tolerance head gives the score $1/4$ to the end marker and $0$ to every letter, so its denominator is $\Delta'=N-1+e^{1/4}$. Reading a letter whose count is constrained to be $1$, it returns $1/\Delta'$, and $1/N-1/\Delta'=(e^{1/4}-1)/(N\Delta')$. We impose
+\[
+  \Bigl|\frac{\alpha}{N}-\frac{p+e\,q}{\Delta_j}\Bigr|<\frac1N-\frac1{\Delta'}.
+\]
+Since $\Delta_j\le eN$ and $\Delta'\ge N$, this gives $|Y|<e(e^{1/4}-1)/(e-1)<0.45$, so $Y=0$; conversely $Y=0$ satisfies it.
+
+We use the gadget in the following form. A \emph{pair on $S_j$} consists of two fresh letters, $p$ in no set and $q\in S_j$; we write $\alpha=p+q$ for the sum of their counts, and we require the inequality above with this $\alpha$. It holds if and only if $\alpha W_j=qN$. The heads used are the uniform head, the tolerance head and $H_0,\dots,H_k$.
+
+\begin{proposition}\label{prop:poly}
+For every $k\ge1$ and every $P\in\Z[z_1,\dots,z_k]$ there is a one-layer transformer with $k+3$ heads, computable from $P$, that accepts some text if and only if $P$ has a zero in $\N^k$.
+\end{proposition}
+
+\begin{proof}
+Write $P=\sum_\mu c_\mu z_{\mu_1}\cdots z_{\mu_{l_\mu}}$ as a sum of monomials, with a constant term $c_0$. The letters and linear constraints are as follows; every constraint is imposed through the uniform head as above.
+\begin{itemize}
+\item \emph{Unit.} A pair $(p_B,q_B)$ on $S_0$ with $q_B=1$ and $p_B+q_B=W_0$.
+\item \emph{Multipliers.} For $j=1,\dots,k$, a pair $(p_{M_j},q_{M_j})$ on $S_j$ with $p_{M_j}+q_{M_j}=W_0$. Write $z_j$ for the count of $q_{M_j}$.
+\item \emph{Chains.} For each monomial $\mu$ and each step $h=1,\dots,l_\mu$, a \emph{lift} pair $(p'_{\mu h},q'_{\mu h})$ on $S_0$ and a \emph{product} pair $(p''_{\mu h},q''_{\mu h})$ on $S_{\mu_h}$, with the constraints $q'_{\mu1}=q_B$, $q'_{\mu h}=q''_{\mu,h-1}$ for $h\ge2$, and $p''_{\mu h}+q''_{\mu h}=p'_{\mu h}+q'_{\mu h}$.
+\item \emph{Fillers.} Letters $f_j\in S_j$ for $0\le j\le k$ and $g$ in no set, without constraints.
+\item \emph{The equation.} $c_0\,q_B+\sum_\mu c_\mu\,q''_{\mu l_\mu}=0$.
+\end{itemize}
+\emph{Soundness.} Suppose $o>0$, so every constraint holds and every pair satisfies $\alpha W_j=qN$. Put $T=W_0\ge q_B=1$. The unit gives $T^2=N$. The multipliers give $TW_j=z_jT^2$, so $W_j=Tz_j$. A lift pair with $q'=m$ gives $\alpha'T=mT^2$, so $\alpha'=mT$. The following product pair on $S_j$ then gives $mT\cdot Tz_j=q''T^2$, so $q''=mz_j$. By induction on $h$, $q''_{\mu h}=z_{\mu_1}\cdots z_{\mu_h}$, and the equation says $P(z)=0$.
+
+\emph{Completeness.} Let $z\in\N^k$ with $P(z)=0$. Let $m_{\mu h}=z_{\mu_1}\cdots z_{\mu_h}$, $m_{\mu0}=1$, let $M=\sum_{\mu,h}m_{\mu,h-1}$, and choose an integer $T\ge 3+k+2M+\sum_jz_j$. Take $q_B=1$, $p_B=T-1$, $q_{M_j}=z_j$, $p_{M_j}=T-z_j$; for the step $h$ of $\mu$, with $m=m_{\mu,h-1}$ and $j=\mu_h$, take $q'=m$, $p'=m(T-1)$, $q''=mz_j$, $p''=m(T-z_j)$. All these counts are nonnegative, since $T\ge z_j$. Choose the fillers so that $W_0=T$, $W_j=Tz_j$ and $N=T^2$: this needs $f_0=T-1-\sum_{\mu,h}m_{\mu,h-1}\ge0$, then $f_j=Tz_j-z_j-z_j\sum_{\mu_h=j}m_{\mu,h-1}\ge z_j(T-1-M)\ge0$, and finally $g\ge0$, since the letters outside the sets other than $g$ number at most $T(1+k+2M)$, and $T^2-1-T(1+\sum_jz_j)-T(1+k+2M)\ge0$ by the choice of $T$. Then every pair satisfies $\alpha W_j=qN$, every linear constraint holds, and $o>0$.
+
+\emph{Output.} The output is the minimum of all the margins, the gadget margins $\frac1N-\frac1{\Delta'}-|\cdot|$ and the linear margins $\frac1N-|L|/N$, computed by a ReLU network since $\min(a,b)=a-\ReLU(a-b)$; the letter $q_B$ of count $1$ is the one read by the tolerance head.
+\end{proof}
+
+\emph{Near misses.} The tolerance head is needed only to force $Y=0$ exactly. A weaker tolerance suffices once the unknowns are capped, because a text on which every gadget integer is small compared with $N$ computes every monomial with a small relative error. Fix $r\ge1$ and add to the data of Proposition~\ref{prop:poly}, for each $j\le k$, a chain for the monomial $z_j^r$, whose successive product counts we write $v_{j,1},\dots,v_{j,r}$, and the linear constraints $v_{j,r}\le W_0$.
+
+\begin{lemma}\label{lem:near}
+Let $P$ have monomials of degree at most $d\ge1$, and let $w$ be a text that satisfies every linear constraint of these data and on which every gadget integer satisfies $|Y|\le\eta N$, with $\eta\le1/72$. Write $T=W_0$. Then $T\ge1$, $T^2\le2N$, and $z_j+1\le3T^{1/r}$ for every $j$. If moreover $6\cdot3^d\eta\,T^{d/r}<1$, every chain computes its monomial exactly, and $P(z)=0$.
+\end{lemma}
+
+\begin{proof}
+$T\ge q_B=1$. The unit gives $T^2=N+Y_0\le(1+\eta)N$, a multiplier $TW_j=z_jN+Y_j$, a lift with $q'=m$ gives $\alpha'T=mN+Y'$, and the following product on $S_j$ gives $\alpha'W_j=q''N+Y''$. Hence, with $a=Y'/N$, $b=Y_j/N$, $c=Y_0/N$ and $y=Y''/N$, all at most $\eta$ in absolute value,
+\[
+  q''=\frac{(m+a)(z_j+b)}{1+c}-y,\qquad |q''-mz_j|\le\frac{\eta(m+z_j+mz_j)+\eta^2}{1-\eta}+\eta\le 3\eta(m+1)(z_j+1).
+\]
+\emph{Size of the unknowns.} Fix $j$ with $z_j\ge1$. By this bound with $m=1$, $v_{j,1}\ge z_j-6\eta(z_j+1)\ge z_j/2$. Inductively, if $v_{j,h-1}\ge1$, then $v_{j,h}\ge v_{j,h-1}z_j-3\eta(v_{j,h-1}+1)(z_j+1)\ge\frac12v_{j,h-1}z_j$, since $3\eta\le1/8$ and $(v+1)(z+1)\le4vz$ for $v,z\ge1$; so $v_{j,h}\ge1$, being a positive integer. Hence $v_{j,r}\ge(z_j/2)^r$, and $v_{j,r}\le T$ gives $z_j+1\le2T^{1/r}+1\le3T^{1/r}$, which also holds if $z_j=0$. Let $Z=\max_jz_j$, so $Z+1\le3T^{1/r}$.
+
+\emph{Exactness.} Along the chain of a monomial of $P$, suppose that $m$ is the exact product of the first $h-1$ factors, so $m\le Z^{h-1}$ and $(m+1)(z_j+1)\le2(Z+1)^h\le2(Z+1)^d$. Then $|q''-mz_j|\le6\eta(Z+1)^d\le6\cdot3^d\eta T^{d/r}<1$. Since $q''$ and $mz_j$ are integers, $q''=mz_j$. By induction, starting from $q'_{\mu1}=q_B=1$, every chain computes its monomial exactly, and the linear equation of Proposition~\ref{prop:poly} says $P(z)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:eleven}
+For every $k\ge1$ and every $P\in\Z[z_1,\dots,z_k]$ there is a one-layer transformer with $k+2$ heads, computable from $P$, that accepts some text if and only if $P$ has a zero in $\N^k$. If $P$ has a zero, some text has $o(w)\ge0.6\,N^{-3/2}$.
+\end{proposition}
+
+\begin{proof}
+Let $d\ge1$ bound the degrees of the monomials of $P$, let $r=2d$ and $T_1=\lceil(12e\cdot3^d)^2\rceil+1$. Take the data of Lemma~\ref{lem:near}, the linear constraint $W_0\ge T_1$, and a fresh letter $u$ in no set with the constraint $u=1$. The heads are the uniform head and $H_0,\dots,H_k$; there is no tolerance head. The uniform head reads $u/N$ and $H_0$ reads $u/\Delta_0$, so the network has access to $\tau=u/N-u/\Delta_0$, which equals $(e-1)T/(N\Delta_0)$ when $u=1$. The output is the minimum of the margins $1/N-|L|/N$ for the linear equations, $1/N-\ReLU(L)/N$ for the linear inequalities $L\le0$, and $\tau-|\alpha/N-(p+eq)/\Delta_j|$ for every pair.
+
+\emph{Soundness.} Suppose $o>0$. Then every linear constraint holds, and for every pair $(e-1)|Y|/(N\Delta_j)<(e-1)T/(N\Delta_0)$, that is $|Y|<T\Delta_j/\Delta_0\le eT$, since $\Delta_j\le eN\le e\Delta_0$. For the unit, $N=T^2-Y_0>T^2-eT\ge T^2/2$, because $T\ge T_1\ge2e$. Hence $|Y|\le\eta N$ with $\eta=2e/T\le2e/T_1\le1/72$, and $6\cdot3^d\eta\,T^{d/r}=12e\cdot3^dT^{-1/2}<1$ because $T\ge T_1$. Lemma~\ref{lem:near} gives $P(z)=0$.
+
+\emph{Completeness.} Let $z$ be a zero of $P$. Add the monomials $z_j^r$ to those of the completeness part of Proposition~\ref{prop:poly}, and choose $T$ there also at least $T_1$ and $\max_jz_j^r$, with $M$ counting the new chains; the slack in the choice of $T$ there leaves room for the letter $u$ when choosing the filler $g$. On the text built there every gadget integer vanishes, every linear constraint holds, $N=T^2$ and $u=1$, so $o=\min(1/N,\tau)=\tau=(e-1)T/(N(N+(e-1)T))\ge(e-1)T/(eN^2)\ge0.6\,N^{-3/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Apply Proposition~\ref{prop:eleven} with $k=9$: nine unknowns suffice for the undecidability of Hilbert's tenth problem over $\N$~\cite{jones1982}.
+\end{proof}
+
+\section{Between two and eleven heads}\label{sec:gap}
+
+The proof of Theorem~\ref{thm:C} uses one head per unknown, and nothing else about the universal equation: Proposition~\ref{prop:eleven} holds for every $k$ and every $P$.
+
+Write $\mathrm{HN}_k$ for the problem of deciding whether a polynomial in $k$ unknowns with integer coefficients has a zero in $\N^k$. It is decidable for $k=1$, and undecidable for $k\ge9$~\cite{jones1982}. For $2\le k\le8$ neither an algorithm nor an undecidability proof is known; see~\cite{gasarch2021} for the status of these cases. For $k=2$ the difficulty is that the finiteness theorems of Siegel (integral points on curves of genus at least $1$) and Faltings (rational points on curves of genus at least $2$) are not effective.
+
+\begin{corollary}\label{cor:gap}
+For $4\le h\le10$, an algorithm deciding whether a one-layer transformer with $h$ heads accepts some text would decide $\mathrm{HN}_{h-2}$, in particular Diophantine equations in two unknowns over $\N$, and over $\Z$ by the four sign cases, which is an open problem.
+\end{corollary}
+
+For two and three heads we have no such reduction, and we do not know the answer. The rest of this section is a heuristic explanation of where our method stops, not a proof of a barrier. A strict inequality between head outputs, after clearing denominators, bounds an integer combination $Y_0+\sum_jt^{k_j}Y_j$ of the counts and their products. When two or more powers of $t$ occur, such a combination can be smaller than any fixed bound without vanishing, by Dirichlet's theorem, so it does not force an equation. Our gadget avoids this by giving each multiplier $W_j$ a head of its own, compared with the uniform head, so that a single integer $Y$ occurs. Comparing two set heads instead produces three integer coefficients, of $1$, $e$ and $e^2$. With our choice of values, the uniform head and the set head $H_0$ give a tolerance of order $T/N^2$, with $T^2\approx N$, which does not force $Y=0$; other values, for instance on the end marker, may give sharper tolerances, so this describes our construction and not a limit of two or three heads; Lemma~\ref{lem:near} shows that this tolerance suffices once the unknowns are capped by $T^{1/(2d)}$. So each of our multipliers costs one head, and the two remaining heads fix the unit. With three heads this leaves one unknown, and $\mathrm{HN}_1$ is decidable.
+
+\begin{remark}[two heads]\label{rem:twoheads}
+With two heads, after multiplication by both denominators, each condition on a piece of the feed-forward network reads $X_i(n)D_2(n)+D_1(n)Z_i(n)>0$, where $D_1,D_2$ are the two attention denominators and $X_i,Z_i$ are linear forms with coefficients in $\Q(t)$; so acceptance asks for integer points in an open set cut out by inhomogeneous quadratic polynomials whose quadratic parts have rank at most four. Two cases separate. If the open set of accepted head outputs meets the image of the closed simplex of letter frequencies under the limit map, in which the end marker has weight $0$, then some text is accepted: take a rational frequency vector in the preimage and a large multiple of it. This case is decidable, since it is a first-order statement over the reals with $t$ as a parameter: Tarski's quantifier elimination, applied with $t$ as a free variable, reduces it to sign conditions on polynomials in $t$, which are computable. Otherwise, for every accepted text, the homogeneous quadratic part of some condition is nonpositive, and at least minus a constant times the length, because the end marker contributes only linear terms; so accepted texts lie close to finitely many quadratic cones with coefficients in $\Q(e^{1/\varrho})$, and the question becomes whether integer points come close to such cones in a prescribed way. This is not only a question of the type of Oppenheim's conjecture on values of irrational quadratic forms: with a head that has only two scores, a band built from the values of the end marker appears to give an absolute tolerance, which forces exact products $\alpha W=qN$, and the question then also involves how well $e^s$ is approximated by rationals, a question about its continued fraction rather than about equidistribution. We do not know how to settle it.
+\end{remark}
+
+\begin{remark}[three heads]
+With three heads our gadgets express $N=T^2$, multiplication by $T$ and multiplication by one unknown $z$, so the constraints they impose become linear with coefficients polynomial in $z$, as in one-parameter Presburger arithmetic~\cite{bgw2017}; but the three-head transformers are not limited to these gadgets. We do not know whether acceptance with three heads is decidable, so this remark is only a heuristic description of what our gadgets express, not a barrier.
+\end{remark}
+
+\section{Fixed and shrinking margins}\label{sec:margin}
+
+The undecidable instances of Theorems~\ref{thm:B} and~\ref{thm:C} come within $O(1/N)$ of $0$ on arbitrarily long texts, and those of Theorem~\ref{thm:B} use exact ties: their outputs equal $0$ on some texts. Asking for a margin removes every threshold. Fix a one-layer softmax transformer with $h$ heads, without positional encoding and with rational parameters. For $\varepsilon>0$ consider the two promise problems
+\begin{itemize}
+\item \emph{safety with margin $\varepsilon$}: distinguish ``$o(w)\ge\varepsilon$ for every text $w$'' from ``$o(w)\le0$ for some text $w$'';
+\item \emph{acceptance with margin $\varepsilon$}: distinguish ``$o(w)\ge\varepsilon$ for some text $w$'' from ``$o(w)\le0$ for every text $w$''.
+\end{itemize}
+An algorithm for a promise problem must answer correctly on the two kinds of instances and may answer anything on the others.
+
+Let $V$ bound the absolute values of all value coordinates, $\varrho_H$ bound $e^{\max s-\min s}$ over the heads, where the end marker is included in the maximum and the minimum, and $L_F$ be a Lipschitz constant of $F$, for the sup norm, jointly in the concatenation of all head outputs; for a ReLU network $x\mapsto A_\ell\ReLU(\cdots\ReLU(A_1x+b_1)\cdots)+b_\ell$ one can take the product of the row-sum norms of $A_1,\dots,A_\ell$. Put
+\[
+  K=2L_FV\varrho_H|\Sigma|,\qquad N_0=\lceil 2K/\varepsilon\rceil+|\Sigma|.
+\]
+
+\begin{lemma}\label{lem:lip}
+Extend $o$ to real count vectors $n\in\R_{\ge0}^\Sigma$ by the same formula, the end marker keeping the count $1$. If $|n|_1\ge N_0$, then $|o(n)-o(\lfloor n\rfloor)|\le\varepsilon/2$, where $\lfloor n\rfloor$ is taken coordinatewise.
+\end{lemma}
+
+\begin{proof}
+For one head, $a(n)=\sum_\sigma w_\sigma n_\sigma v(\sigma)/D(n)$ with $D(n)=\sum_\sigma w_\sigma n_\sigma$, the end marker included, so $\partial a/\partial n_\sigma=w_\sigma(v(\sigma)-a(n))/D(n)$. Since $D(n)\ge w_{\min}(|n|_1+1)$ and $|v(\sigma)-a(n)|_\infty\le2V$, we get $|\partial a/\partial n_\sigma|_\infty\le2V\varrho_H/(|n|_1+1)$. On the segment from $\lfloor n\rfloor$ to $n$ every point has $|\cdot|_1\ge|n|_1-|\Sigma|$, and the segment has $\ell^1$ length less than $|\Sigma|$. Hence each head output moves by at most $2V\varrho_H|\Sigma|/(|n|_1-|\Sigma|+1)\le\varepsilon/(2L_F)$, and $o$ by at most $\varepsilon/2$.
+\end{proof}
+
+\begin{theorem}\label{thm:margin}
+For one-layer softmax transformers without positional encoding and with rational parameters, with any number of heads, and with a rational $\varepsilon>0$ given as part of the input:
+\begin{enumerate}
+\item safety with margin $\varepsilon$ and acceptance with margin $\varepsilon$ are decidable;
+\item if $|o(w)|\ge\varepsilon$ for every text $w$, then $o$ has the same sign on all texts with at least $N_0$ letters, so the accepted language is finite or cofinite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On a given text, the sign of $o(w)$ is computable: the head outputs lie in $\Q(t)^k$, each piece of $F$ is affine with rational coefficients, a zero test in $\Q(t)$ is exact because $t$ is transcendental, and a nonzero element is separated from $0$ by evaluating it with increasing precision.
+
+(1) For safety, first compute the sign of $o$ on every text with fewer than $N_0$ letters, and answer ``unsafe'' if some value is $\le0$. Otherwise decide the sentence
+\[
+  \Xi:\quad\forall n\in\R_{\ge0}^\Sigma\ \bigl(|n|_1\ge N_0\ \Rightarrow\ o(n)>0\bigr),
+\]
+and answer ``safe'' if and only if it holds. $\Xi$ is a first-order sentence over the real field with the single parameter $t$: write each weight as $t^k$ with $k\in\Z$ and multiply by a common power of $t$; the condition $o(n)>0$ is a Boolean combination of sign conditions on affine forms in the head outputs, with auxiliary variables for the ReLU units, defined by $(u\le0\wedge z=0)\vee(u>0\wedge z=u)$ and quantified universally; and multiplying each condition by the product of the attention denominators, which is positive, makes it polynomial in $n$ and $t$. By Tarski's quantifier elimination~\cite{tarski1951}, applied with $t$ as a free variable, $\Xi$ is equivalent to a computable Boolean combination of conditions $p(t)\bowtie0$ with $p\in\Z[x]$, and each of them is decidable as above. If $o\ge\varepsilon$ on every text, then for $|n|_1\ge N_0$ Lemma~\ref{lem:lip} gives $o(n)\ge o(\lfloor n\rfloor)-\varepsilon/2\ge\varepsilon/2>0$, so $\Xi$ holds and the answer is ``safe''. If $o(w)\le0$ for some text, either $w$ is short and the first step finds it, or $\Xi$ fails at the count vector of $w$. For acceptance, answer ``yes'' if some text with fewer than $N_0$ letters has $o>0$; otherwise answer ``yes'' if and only if $\exists n\in\R_{\ge0}^\Sigma\,(|n|_1\ge N_0\wedge o(n)>\varepsilon/2)$, which is decided in the same way. If $o(w)\ge\varepsilon$ for some long $w$, its count vector satisfies the sentence. If $o\le0$ on every text, Lemma~\ref{lem:lip} gives $o(n)\le\varepsilon/2$ for every real $n$ with $|n|_1\ge N_0$, so the sentence fails, and no short text has $o>0$.
+
+(2) The set $R=\{n\in\R_{\ge0}^\Sigma:|n|_1\ge N_0\}$ is convex, since $|n|_1=\sum_\sigma n_\sigma$ is linear on $\R_{\ge0}^\Sigma$, hence connected, and $o$ is continuous on it. By Lemma~\ref{lem:lip} and the hypothesis, $|o(n)|\ge\varepsilon/2$ on $R$. So $o$ has constant sign on $R$, in particular on all texts with at least $N_0$ letters.
+\end{proof}
+
+Under the two-sided promise $|o|\ge\varepsilon$, Tarski's method is not needed: by part~(2), checking the texts with at most $N_0$ letters suffices; the one-sided formulation is what requires the real sentence. The bound $N_0$ is exponential in the input size when the scores are given in unary, since $L_F$ and $V$ have polynomial bit size, and doubly exponential in general, since $\varrho_H$ can be $e^{2^b}$; we do not determine the complexity of the algorithm. The promise is strong: $o\ge\varepsilon$ on all texts forces the limit of $o$ on the simplex of letter frequencies to be at least $\varepsilon$ everywhere. The trained model of Section~\ref{sec:example} does not satisfy it, and none of the instances of Theorems~\ref{thm:B} and~\ref{thm:C}, whose outputs come within $O(1/N)$ of $0$ on arbitrarily long texts, does either. So the margin versions of all entries of the table of the introduction are decidable. The principle that robustness or perturbation restores decidability is classical for hybrid systems and perturbed machines~\cite{franzle1999,asarinbouajjani2001}.
+
+\begin{corollary}\label{cor:ties}
+Safety can be certified for every one-layer transformer, with any number of heads, such that $\inf_wo(w)>0$: there is a recursively enumerable set of safe transformers that contains all of them.
+\end{corollary}
+
+\begin{proof}
+The answer ``safe'' of the procedure of Theorem~\ref{thm:margin}(1) is sound without any promise: if all texts with fewer than $N_0$ letters have $o>0$ and $\Xi$ holds, then every text has $o>0$. Running the procedure with $\varepsilon=1/m$ for $m=1,2,\dots$ in parallel and accepting when one run answers ``safe'' enumerates a set $S$ of safe transformers containing every transformer with $\inf_wo(w)>0$.
+\end{proof}
+
+ Qualitatively, part~(2) and its extension below follow from Hahn's observation that a soft attention transformer is insensitive to a single symbol of a long input~\cite[Lemma~5]{hahn2020}: his argument bounds by $O(1/N)$ the effect of exchanging, and in the same way of appending, a symbol, and under the promise a chain of such steps cannot change the sign. Our contribution here is the explicit bounds $N_0$ and $N_\ell$ and the decidability consequences, including the one-sided problems of part~(1). Layer normalization can amplify the differences of order $1/N$ and escape this, as Chiang and Cholak show for parity~\cite{chiangcholak2022}; it is not part of our model. The promise matters: without it, safety is undecidable from two heads on (Theorem~\ref{thm:B}).
+
+
+
+\subsection*{Margins that shrink with the length}
+A fixed margin is a strong promise, since all our constructions have outputs within $O(1/N)$ of $0$ on arbitrarily long texts. The natural scale-aware promises ask for $o(w)\ge\varepsilon/N^\theta$, where $N$ is the length of $w$ plus one, on all texts (safety) or on some text (acceptance), against the same negative alternatives as before. The constant $K$ of Lemma~\ref{lem:lip} partly separates the two behaviours.
+
+\begin{theorem}\label{thm:scale}
+For one-layer softmax transformers without positional encoding and with rational parameters:
+\begin{enumerate}
+\item With any number of heads, safety and acceptance with margin $\varepsilon/N$ are decidable whenever $\varepsilon>K$.
+\item With $11$ heads, safety with margin $0.6/N^2$ and acceptance with margin $0.6/N^{3/2}$ are undecidable. For $4\le h\le10$ heads, an algorithm for either would decide $\mathrm{HN}_{h-2}$.
+\item With two heads, there are an integer $\theta$ and a real $\varepsilon>0$, both computable, such that safety with margin $\varepsilon/N^\theta$ is undecidable.
+\item For every $\delta>0$ and every $\varepsilon>0$, safety with margin $\varepsilon/N^{1+\delta}$ is undecidable with $11$ heads; for $4\le h\le10$ heads, an algorithm for it would decide $\mathrm{HN}_{h-2}$.
+\item For every $\delta>0$ and every $\varepsilon>0$, acceptance with margin $\varepsilon/N^{1+\delta}$ is undecidable with $12$ heads, and with $11$ heads if $\delta\ge1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By the proof of Lemma~\ref{lem:lip}, $|o(n)-o(\lfloor n\rfloor)|\le K/(|n|_1-|\Sigma|+1)$ for real $n$ with $|n|_1\ge|\Sigma|$. Let $M=\lfloor(K+\varepsilon(|\Sigma|-1))/(\varepsilon-K)\rfloor+|\Sigma|+1$, so that $\varepsilon(m-|\Sigma|+1)>K(m+1)$ for $m\ge M$. For safety, check the texts with fewer than $M$ letters and decide $\forall n\,(|n|_1\ge M\Rightarrow o(n)>0)$ as in Theorem~\ref{thm:margin}: if $o(w)\ge\varepsilon/N(w)$ on every text, then $o(n)\ge\varepsilon/(|n|_1+1)-K/(|n|_1-|\Sigma|+1)>0$ for real $n$ with $|n|_1\ge M$, and an unsafe text is either short or violates the sentence. For acceptance, answer ``yes'' if a text with fewer than $M$ letters has $o>0$, and otherwise decide $\exists n\,(|n|_1\ge M\wedge(|n|_1-|\Sigma|+1)\,o(n)>K)$: a long text $w$ with $o(w)\ge\varepsilon/N(w)$ satisfies it by the choice of $M$, and if $o\le0$ on all texts, then $(|n|_1-|\Sigma|+1)\,o(n)\le K$ for every real $n$ with $|n|_1\ge M$.
+
+(2) For acceptance, this is Proposition~\ref{prop:eleven}. For safety, drop the tolerance head and take as output the sum of the gadget terms $|\alpha/N-(p+eq)/\Delta_j|$ and of the terms $|L|/N$ of all linear constraints, with $k+2$ heads. It vanishes on a text exactly when all constraints hold and all gadget integers $Y$ vanish, so, by the soundness and completeness parts of Proposition~\ref{prop:poly}, some text has output $0$ if and only if $P$ has a zero. Otherwise every text has a nonzero term: either $|L|/N\ge1/N$, or $(e-1)|Y|/(N\Delta_j)\ge(e-1)/(eN^2)>0.6/N^2$, since $Y$ is a nonzero integer and $\Delta_j\le eN$. Jones' nine unknowns~\cite{jones1982} give the undecidability with $11$ heads, and fewer unknowns the reductions from $\mathrm{HN}_{h-2}$.
+
+(3) Take the transformer of Theorem~\ref{thm:B}, with its quadratic system in $\nu$ unknowns, and let $m^*=\max(\nu+1,15)$. If the hard-wired system has no solution, then on every text some term of the output is nonzero. The terms $|Q_{00}-1|/N$, $|\sum A_{kij}Q_{ij}|/N$ and $|Q_{01}-x|/N$ are then at least $1/N$. A term $|W_i/N-a_{2,i}|$ equals $|p(e)|/(N\Delta)$ by~\eqref{eq:Y}, with $p\in\Z[x]$ nonzero of degree at most $\nu+1$ and coefficients at most $N^2$ in absolute value (here $N\ge2$, since $N=1$ makes every $Y$ vanish), and $\Delta\le e^{\nu+1}N$. By Lemma~\ref{lem:measure}(1), $|p(e)|\ge\min\bigl(N^{-4m^*},\exp(-2m^*\varsigma(m^*)e^{\varsigma(m^*)})\bigr)$. Hence every safe instance has $o\ge\varepsilon/N^\theta$ on every text, with $\theta=4m^*+2$ and $\varepsilon=e^{-\nu-1}\exp(-2m^*\varsigma(m^*)e^{\varsigma(m^*)})$, while every unsafe instance has a text with $o=0$.
+(4) Since the promise weakens as $\delta$ grows, and a margin $\varepsilon/N^{1+\delta}$ implies the margin $\varepsilon/N^{1+\delta'}$ for $\delta'>\delta$, we may assume $\delta\le1$ rational. Let $P\in\Z[z_1,\dots,z_k]$ have monomials of degree at most $d\ge1$, let $r=\lceil d/\delta\rceil$ and $\eta_0=1/(24\cdot3^d)$. Build the safety transformer of~(2), with its $k+2$ heads, for the data of Lemma~\ref{lem:near}, each constraint $v_{j,r}\le W_0$ contributing $\ReLU(v_{j,r}-W_0)/N$ to the output. If $P$ has a zero $z$, add the monomials $z_j^r$ to those of the completeness part of Proposition~\ref{prop:poly} and choose $T$ there also at least $\max_jz_j^r$, with $M$ counting the new chains: the text built there has output $0$.
+
+Suppose now that $P$ has no zero in $\N^k$, and let $w$ be a text. Put $\eta=\eta_0N^{-\delta}\le1/72$. If a linear constraint fails, $o(w)\ge1/N$. If a gadget integer has $|Y|>\eta N$, its term is $(e-1)|Y|/(N\Delta_j)>(e-1)\eta/(eN)\ge0.6\,\eta_0N^{-1-\delta}$. We show that one of these cases occurs, so that $o(w)\ge0.6\,\eta_0N^{-1-\delta}$; multiplying the output by $\lambda=\varepsilon'/(0.6\,\eta_0)$, where $\varepsilon'\ge\varepsilon$ is a fixed rational, gives the margin $\varepsilon/N^{1+\delta}$, and the map from $P$ to the transformer is computable.
+
+So assume that all linear constraints hold and all gadget integers satisfy $|Y|\le\eta N$. These are the data of Lemma~\ref{lem:near}, which gives $T^2\le2N$, so $6\cdot3^d\eta\,T^{d/r}\le6\cdot3^d\eta_0N^{-\delta}(2N)^{d/(2r)}\le12\cdot3^d\eta_0N^{-\delta/2}<1$, using $d/(2r)\le\delta/2\le1/2$; so $P(z)=0$, a contradiction.
+
+With $k=9$ this gives $11$ heads, and with $k=h-2$ the reduction from $\mathrm{HN}_{h-2}$.
+(5) For $\delta\ge1/2$ this is (2). As in (4), a larger $\delta$ only enlarges the set of positive instances, so we may assume $\delta<1/2$ rational. Write $1-2\delta=p/q$ with integers $0<p<q$ and $q\ge2d/\delta$, where $d$ bounds the degrees of the monomials of $P$. Take the data of Lemma~\ref{lem:near} with $r=q$ for the $k+1$ unknowns $z_1,\dots,z_k$ and $a=z_{k+1}$, which does not occur in $P$; a chain for $a^p$, with values $v_{a,1},\dots,v_{a,p}$; a letter $u$ in no set with the linear constraints $1\le u\le v_{a,p}$ and $392\,u\le W_0$; and the constraint $W_0\ge T_1$, with $T_1=\lceil(24e\cdot3^d6^p)^{2/(3\delta)}\rceil+1$. There are $k+3$ heads. The output is that of Proposition~\ref{prop:eleven}, with the tolerance $\tau=u/N-u/\Delta_0=(e-1)uT/(N\Delta_0)$.
+
+\emph{Soundness.} Suppose $o>0$. As in Proposition~\ref{prop:eleven}, every pair has $|Y|<euT\le T^2/144$, so $N=T^2-Y_0\ge T^2/2$ and $|Y|\le\eta N$ with $\eta=2eu/T\le1/72$. Lemma~\ref{lem:near} gives $a+1\le3T^{1/q}$. Along the chain of $a^p$, the bound $|q''-ma|\le3\eta(m+1)(a+1)$ gives $v_{a,h}+1\le2(v_{a,h-1}+1)(a+1)$, so $u\le v_{a,p}\le2^{p+1}(a+1)^p\le2\cdot6^pT^{p/q}$, and $\eta\le4e6^pT^{p/q-1}=4e6^pT^{-2\delta}$. Then $6\cdot3^d\eta\,T^{d/q}\le24e\cdot3^d6^pT^{-3\delta/2}<1$, since $d/q\le\delta/2$ and $T\ge T_1$, and Lemma~\ref{lem:near} gives $P(z)=0$.
+
+\emph{Completeness.} Let $z$ be a zero of $P$, and let $A$ be a large integer. Take $a=A$, $u=A^p$, and the text of the completeness part of Proposition~\ref{prop:poly} for the monomials of $P$, $z_j^q$ ($j\le k+1$) and $a^p$, with $T=A^q$; for $A$ large, $T$ satisfies all the lower bounds required there, with room for the $A^p$ letters $u$ when choosing the filler $g$, and $T\ge T_1$, $T\ge\max_jz_j^q$, $392A^p\le A^q$. Every gadget integer vanishes, every linear constraint holds and $N=T^2$, so $o=\tau\ge(e-1)uT/(eN^2)\ge0.6\,A^{p+q}/A^{4q}=0.6\,N^{-1-\delta}$. Multiplying the output by $\lambda=\varepsilon'/0.6$, with a fixed rational $\varepsilon'\ge\varepsilon$, gives the margin $\varepsilon/N^{1+\delta}$; with $k=9$ there are $12$ heads.
+\end{proof}
+
+The constant $K$ is proportional to the output scale, like the margin, so (1) is a statement about the \emph{relative} margin $\varepsilon/K$; rescaling the output multiplies $K$ and all margins by the same factor, so the constants $0.6$ in (2) can be replaced by any positive constant. The proof of (1) also gives decidability under a margin $\varepsilon/N^{\varpi}$ with $\varpi<1$ and any $\varepsilon>0$, since such a margin exceeds $(K+1)/N$ on long texts, the only ones on which (1) uses the promise once $M$ is enlarged accordingly. For safety with eleven or more heads, (1) and (4) therefore leave open only the margins $\varepsilon/N$ with $\varepsilon\le K$; with two to ten heads, the margins from $\varepsilon/N$ with $\varepsilon\le K$ down to $\varepsilon/N^\theta$ remain open. The proof of (4) works because a near miss, a text on which every gadget integer is small compared with $N$, computes every monomial with a small \emph{relative} error, and the constraints $z_j^r\le W_0=T$ cap each unknown by $3T^{1/r}$ and hence the monomials by $3^dT^{d/r}$, so that the absolute error stays below $1$. At $\delta=0$ this cap would have to be a constant, and we see no constraint between counts that imposes one without bounding the solutions; this is a heuristic, not a barrier. At a constant $\eta$, Lemma~\ref{lem:near} only says that a near miss is an integer point at which the products hold up to a constant relative error; rescaled by $T$, such points approximate real solutions, which Tarski's method handles. This suggests that the margins $\varepsilon/N$ are decidable for every $\varepsilon>0$, but we have no proof for general networks. For acceptance, the same mechanism replaces the tolerance head of Proposition~\ref{prop:poly}: a tolerance $uT/N^2$, read from the uniform head and $H_0$, lets every gadget integer be of order $uT$, and the auxiliary unknown $a$ of (5) caps $u$ by about $T^{1-2\delta}$. For acceptance with twelve or more heads, among margins $\varepsilon/N^\varpi$, only the margins $\varepsilon/N$ with $\varepsilon\le K$ remain open; with exactly eleven heads, so do the margins with $1<\varpi<3/2$, for which our construction needs the auxiliary head.
+
+\subsection*{Several layers}
+Under the two-sided promise, part~(2) extends to any number of layers. Consider a softmax transformer with $\ell$ layers, any number of heads per layer, no positional encoding, no causal mask and no layer normalization, with rational parameters. Layer $l$ maps the representations $x_i$ of all positions to $x_i'=G_l(x_i,a_i^{1},\dots,a_i^{h_l})$, where $a_i^j=\sum_{i'}e^{s^j_{ii'}}V_{lj}x_{i'}/\sum_{i'}e^{s^j_{ii'}}$ with $s^j_{ii'}=x_i^\top Q_{lj}^\top K_{lj}x_{i'}$, and $G_l$ is a ReLU network, residual connection included; the output is $o=F(x_\eos)$ after the last layer. By induction on the layers, positions carrying the same letter have the same representation, so every representation is a function $x_\sigma^{(l)}(n)$ of the counts, and the same formulas define it for real $n\in\R^\Sigma_{\ge0}$, the end marker keeping the count $1$.
+
+Let $R_0=\max_\sigma|\iota(\sigma)|_\infty$ and $\gamma_0=0$. For each layer let $\beta_l$ bound $|x^\top Q_{lj}^\top K_{lj}y|/(|x|_\infty|y|_\infty)$, $\eta_l$ the row-sum norms of the $V_{lj}$, $L_l$ a sup-norm Lipschitz constant of $G_l$ and $g_l=|G_l(0)|_\infty$, and put $S_l=\beta_lR_l^2$,
+\[
+  \alpha_l=2e^{2S_l}\eta_lR_l+(\eta_l+8\beta_l\eta_lR_l^2)\,\gamma_l,\qquad R_{l+1}=g_l+L_l\max(1,\eta_l)R_l,\qquad \gamma_{l+1}=L_l\max(\gamma_l,\alpha_l).
+\]
+Let $K_\ell=L_F\gamma_\ell|\Sigma|$ and $N_\ell=\lceil2K_\ell/\varepsilon\rceil+|\Sigma|$.
+
+\begin{lemma}\label{lem:liplayers}
+For real $n,n'$ such that every point $m$ of the segment $[n,n']$ has $|m|_1\ge M$, and for every layer $l$ and every $\sigma\in\Sigma\cup\{\eos\}$, $|x_\sigma^{(l)}(n)|_\infty\le R_l$ and $|x_\sigma^{(l)}(n)-x_\sigma^{(l)}(n')|_\infty\le \gamma_l|n-n'|_1/(M+1)$. Consequently $|o(n)-o(\lfloor n\rfloor)|\le\varepsilon/2$ whenever $|n|_1\ge N_\ell$.
+\end{lemma}
+
+\begin{proof}
+The bounds $R_l$ follow from $|a|_\infty\le\eta_lR_l$. For the differences, fix a head of layer $l$ and a letter $\sigma$, and write $a=A(n,X)$, where $X=(x_\tau)_\tau$ collects the representations of layer $l$ and $A(n,X)=\sum_\tau n_\tau e^{s_{\sigma\tau}}Vx_\tau/\sum_\tau n_\tau e^{s_{\sigma\tau}}$. All scores along the paths below are at most $S_l$ in absolute value, so the denominator is at least $e^{-S_l}(|m|_1+1)$. At fixed $X$, as in Lemma~\ref{lem:lip}, $|\partial A/\partial n_\rho|_\infty\le2e^{2S_l}\eta_lR_l/(|m|_1+1)$. At fixed $n$, moving $X$ along a segment inside the ball of radius $R_l$ changes the value term by at most $\eta_l|\Delta X|_\infty$ and every score by at most $2\beta_lR_l|\Delta X|_\infty$; since the derivative of the normalized weights $p_\tau$ is $p_\tau(\partial s_{\sigma\tau}-\sum_\kappa p_\kappa\partial s_{\sigma\kappa})$, the weights move by at most $4\beta_lR_l|\Delta X|_\infty$ in $\ell^1$ norm, and the output by at most $2\eta_lR_l$ times that. Hence
+\[
+  |A(n,X(n))-A(n',X(n'))|_\infty\le\frac{2e^{2S_l}\eta_lR_l\,|n-n'|_1}{M+1}+(\eta_l+8\beta_l\eta_lR_l^2)\,\frac{\gamma_l|n-n'|_1}{M+1}=\frac{\alpha_l|n-n'|_1}{M+1},
+\]
+and $G_l$ multiplies by at most $L_l$. For the last claim, apply this to the segment from $\lfloor n\rfloor$ to $n$, as in Lemma~\ref{lem:lip}, with $M=|n|_1-|\Sigma|$.
+\end{proof}
+
+\begin{theorem}\label{thm:layers}
+For such transformers with any number of layers and heads, and a rational $\varepsilon>0$ given as part of the input: if $|o(w)|\ge\varepsilon$ for every text $w$, then $o$ has the same sign on all texts with at least $N_\ell$ letters. Under this promise, safety and acceptance are decidable.
+\end{theorem}
+
+\begin{proof}
+The constancy follows from Lemma~\ref{lem:liplayers} as in Theorem~\ref{thm:margin}(2): the region $\{|n|_1\ge N_\ell\}$ is convex and $|o|\ge\varepsilon/2$ on it. For decidability, compute $o(w)$ within $\varepsilon/2$ by interval arithmetic for every text with at most $N_\ell$ letters, which is possible since $o(w)$ is a computable real number; under the promise each approximation has the sign of $o(w)$, and the texts with exactly $N_\ell$ letters give the common sign of all longer texts.
+\end{proof}
+
+Because of the factors $e^{2S_l}$ with $S_l=\beta_lR_l^2$, the bound $N_\ell$ can grow like a tower of exponentials of height about $\ell$. In particular, the softmax case of the two-layer undecidability of S\"alzer et al.~\cite{salzer2026}, whose transformers have no positional encoding, no causal mask and no layer normalization, cannot hold for instances satisfying a given two-sided margin: their instances must have outputs arbitrarily close to $0$, as ours do. The one-sided version of Theorem~\ref{thm:margin}(1) does not extend in this way, since for several layers the real sentence $\Xi$ involves the exponential function, whose first-order theory is decidable only under Schanuel's conjecture~\cite{macintyre1996}.
+
+\section{Certifying a trained transformer}\label{sec:example}
+
+\subsection{The model}
+The alphabet is $\{a,b,c\}$, where $c$ is a neutral letter, plus the end marker. The transformer has width $4$, one head, a residual connection around the attention and a feed-forward layer with $8$ ReLU units, whose output is read without a second residual connection. We trained it on the $2\,924$ count vectors of length $1$ to $24$ to decide whether $\#a>\#b$, and rounded the embeddings and attention weights to multiples of $1/8$ and the other weights to multiples of $1/16$. The scores at the end marker are then the exact rationals $2649/8192$, $1303/4096$, $-6735/8192$ and $-39/256$ for $a$, $b$, $c$ and $\eos$. The rounded model makes no mistake on its training range; all statements below concern this rounded model, not the trained one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure1.pdf}
+\caption{The trained transformer of Section~\ref{sec:example}. (a) Texts with five letters $c$: dark squares mark wrong answers to $\#a>\#b$; they lie on the line $\#a=\#b+1$ from $(24,23)$ on, between the two certified borders, outside which every answer is proved correct at every length. (b) Output on texts with one $a$, no $b$ and $\#c$ letters $c$: it becomes negative, hence wrong, from $\#c=61$ on.}\label{fig:example}
+\end{figure}
+
+\subsection{What fails}
+The answer is wrong on the text with $24$ letters $a$, $23$ letters $b$ and $5$ letters $c$, of length $52$, where the certified output is $-0.0177\ldots$; an exhaustive search shows that no shorter text is misclassified. With one $a$ and no $b$, the model also answers ``no'' from $61$ letters $c$ on (Figure~\ref{fig:example}), and the output tends to $-16.95$. For every count $c\ge61$ this is proved by \texttt{checks.py} in ball arithmetic: each pre-activation is a ratio of two affine functions of $c$, so the ReLU pattern changes at most eight times, and on each of the resulting pieces $o(c)$ times the attention denominator is affine in $c$, so it suffices to check its sign at the ends of the pieces and, on the last, unbounded piece, that its slope is nonpositive.
+
+\subsection{What holds at every length}
+For each of the $2^8$ activation patterns of the hidden units, the output and the pattern are linear in the counts, with coefficients $r_\sigma e^{s(\sigma)}$ as in Section~\ref{sec:A}. A pattern is excluded by nonnegative rational multipliers whose combination has every coefficient negative, checked exactly with outward-rounded bounds on $e^{s(\sigma)}$. This is the Farkas part of the algorithm of Section~\ref{sec:A}, and it suffices here.
+
+\begin{proposition}\label{prop:cert}
+For every text with $\#c\le3(\#a+\#b)$:
+\begin{enumerate}
+\item if $\#b\ge\#a+1$, the transformer answers ``no'';
+\item if $\#a\ge1.13\,\#b+1$, the transformer answers ``yes''.
+\end{enumerate}
+The constant $1.13$ cannot be replaced by $1.07$: the answer is wrong on the text with $215$ letters $a$, $200$ letters $b$ and $570$ letters $c$. Among texts of length at most $160$ with $\#c\le3(\#a+\#b)$, the largest ratio $(\#a-1)/\#b$ with a wrong answer is $16/15\approx1.067$, at $(17,15,93)$.
+\end{proposition}
+
+The certificate consists of $2\times256$ lists of $11$ rational multipliers. An independent checker, written with the standard library of Python only and with its own rational bounds on the exponentials, accepts it, and it also tests both statements, in double precision, on the $635\,725$ count vectors of length at most $160$ that they cover.
+
+\subsection{Rounding errors}
+The statements above concern exact arithmetic. To transfer them to a machine, we first certify a margin, by the same method with the output shifted: $o\ge13905/8192>1.6973$ when $\#a\ge1.15\,\#b+1$, and $o\le-5069/1024<-4.9501$ when $\#b\ge\#a+1$, both under $\#c\le3(\#a+\#b)$. The first margin is optimal up to $10^{-4}$, as the output tends to $1.69742\ldots$ along $\#a=1.15\,\#b$, $\#c=3(\#a+\#b)$.
+
+\begin{proposition}\label{prop:float}
+Assume IEEE arithmetic with unit roundoff $u$, sums of $N$ terms computed with any bracketing (not online or blocked softmax with rescaling, nor reduced-precision kernels), where $N$ is the length of the text plus one (the end marker), and an exponential with relative error at most $2u$; the scores themselves are dyadic here, so they are computed exactly. Then, under $\#c\le3(\#a+\#b)$, the computed answer is ``yes'' when $\#a\ge1.15\,\#b+1$ and ``no'' when $\#b\ge\#a+1$, on every text of length at most $26\,300$ in binary32 and $1.41\times10^{13}$ in binary64 (first case), and $76\,268$ and $4.09\times10^{13}$ (second case).
+\end{proposition}
+
+\begin{proof}
+Write $\gamma_k=ku/(1-ku)$. A sum of $k$ terms, each the product of two exact numbers rounded once, carries an absolute error at most $\gamma_k$ times the sum of the absolute values of the terms, whatever the bracketing~\cite[Chapter~3]{higham2002}. The scores, embeddings and values are dyadic with few bits, so $s(\sigma)-\max s$ and the values $v(\sigma)$ are computed exactly. The maximum score used for the shift is exact, since comparisons are exact. Write $\eta=2u$, and let $N$ be the number of positions. We treat the order that normalizes and then sums; if instead $\sum_j\hat w_jv_{jk}$ is computed first and divided by $\hat D$, the same factors $(1+\varepsilon_j)$, $(1+\theta_j)$, $(1+\theta'_j)$ and $(1+\delta)$ occur, so the same bound holds.
+
+\emph{Attention.} Each weight is $\hat w_j=w_j(1+\varepsilon_j)$ with $|\varepsilon_j|\le\eta$, where $w_j=e^{s_j-\max s}$. The denominator is $\hat D=\sum_j\hat w_j(1+\theta_j)$ with $|\theta_j|\le\gamma_{N}$. The normalized weight is $\hat p_j=(\hat w_j/\hat D)(1+\delta_j)$ with $|\delta_j|\le u$, and coordinate $k$ of the attention output is $\hat a_k=\sum_j\hat p_jv_{jk}(1+\theta'_j)$ with $|\theta'_j|\le\gamma_{N+1}$. Hence $\hat a_k=\sum_jp_j\rho_jv_{jk}$, where $p_j=w_j/\sum_iw_i$ are the exact weights and every $\rho_j$ lies in $[r_{\min},r_{\max}]$, with
+\[
+  r_{\max}=\frac{(1+\eta)(1+u)(1+\gamma_{N+2})}{(1-\eta)(1-\gamma_{N+2})}=\kappa_N,\qquad r_{\min}=\frac{(1-\eta)(1-u)(1-\gamma_{N+2})}{(1+\eta)(1+\gamma_{N+2})}.
+\]
+Let $\Delta=\max(r_{\max}-1,1-r_{\min})$. Since $\sum_jp_j=1$, we get $|\hat a_k-a_k|\le\Delta\sum_jp_j|v_{jk}|\le\Delta V_k$, where $V_k=\max_\sigma|v_k(\sigma)|$.
+
+\emph{Feed-forward part.} The residual sum $h_k=x_{\eos,k}+a_k$ is rounded once, so $|\hat h_k-h_k|\le\Delta V_k+uH_k=:e_k$, where $H_k=|x_{\eos,k}|+(1+\Delta)V_k$ bounds $|h_k|$ and $|\hat h_k|$. A pre-activation $z_i=\sum_kW_{ik}h_k+b_i$ is a sum of five terms, so $|\hat z_i-z_i|\le\sum_k|W_{ik}|e_k+\gamma_5Z_i=:f_i$ with $Z_i=\sum_k|W_{ik}|H_k+|b_i|$. ReLU is $1$-Lipschitz and exact. The output $o=c+\sum_iu_i\ReLU(z_i)$ is a sum of nine terms, so
+\[
+  |\hat o-o|\le E(N):=\sum_i|u_i|f_i+\gamma_9\Bigl(\sum_i|u_i|(Z_i+f_i)+|c|\Bigr).
+\]
+The bound $E(N)$ increases with $N$, and \texttt{floatcert.py} evaluates it in exact rational arithmetic. The stated lengths are the largest $N-1$ for which $E(N)$ is below the certified margin, $13905/8192$ or $5069/1024$. On those texts the computed output therefore has the sign of the exact one, and the certificates fix that sign.
+\end{proof}
+
+
+In binary32 with sequential sums, on texts with $\#a=1.15\,\#b+1$ and $\#c=3(\#a+\#b)$, the output drifts from $1.697$ to $0.617$ at $8.6$ million letters when the letters $c$ come first, and to $2.88$ when they come last. At the five lengths $8\,604$, $86\,004$, $860\,000$, $8\,600\,004$ and $17\,200\,004$, with the letters in the orders $cab$, $abc$, $bac$ and $cba$, we found no sign error, up to $17$ million letters, but the guarantee itself stops at the lengths above. Implementations of $\exp$ with errors of about $2$ units in the last place, common on GPUs, need a larger constant in $\kappa_N$.
+
+\section{Formal proof and computer checks}\label{sec:checks}
+
+\subsection*{Lean}
+The key equivalence of Proposition~\ref{prop:B} is proved in Lean~4.37.0 with Mathlib at commit \texttt{b19a33d}; the build transcript and the axiom report are distributed with the proof, and \texttt{lake build} completes without error and without \texttt{sorry}. The file defines a softmax head directly by its closed form from rational scores and values, as in Section~\ref{sec:model} (general ReLU networks and the realization by matrices $M_Q,M_K,M_V$ are not formalized; the output is the sum of the ReLU forms $\max(x,0)+\max(-x,0)$ of $|x|$), the two-head transformer of Section~\ref{sec:B} for an arbitrary quadratic system, and proves \texttt{exists\_out\_eq\_zero\_iff} and \texttt{always\_safe\_iff}. The transcendence of $e$ comes from Mathlib's \texttt{Complex.transcendental\_e}, a consequence of its proof of the Lindemann--Weierstrass theorem. A second file proves the product gadget of Section~\ref{sec:C}: for $W\le N$, the strict inequality with the tolerance $1/N-1/(N-1+e^{1/4})$ holds if and only if $(p+q)W=qN$ (\texttt{gadget}), and the arithmetic of one step of the chains of Proposition~\ref{prop:poly} (\texttt{chain\_step}). The reduction from Diophantine equations to quadratic systems, the theorem of Matiyasevich, Theorem~\ref{thm:A} and the assembly of Proposition~\ref{prop:poly} are not formalized. The axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Lemma~\ref{lem:near}, Proposition~\ref{prop:eleven} and Theorem~\ref{thm:scale} are not formalized.
+
+\subsection*{Computer checks}
+The algorithm of Section~\ref{sec:A} is implemented in exact arithmetic over $\Q(e^{1/\varrho})$ with sign tests in ball arithmetic. On 240 random systems with two or three letters it never contradicts a bounded exhaustive search, which evaluates signs in floating point with a threshold of $10^{-9}$: every system it declared empty has no solution in the box, and every system it declared nonempty has one, the box being enlarged once, for the solution $(72,7,0)$ (\texttt{far\_witness.py}). A bounded search cannot confirm emptiness. The scripts for Theorems~\ref{thm:B} and~\ref{thm:C} test hand-specialized instances of the constructions, not the general constructions, which are proved in the text and, for Theorem~\ref{thm:B}, in Lean. A two-head encoding of $x^2-2y^2=1$, a variant of Section~\ref{sec:B} with three set scores and fewer letters, returns output $0$ on its solutions up to $(577,408)$, a text of $35$ million letters, and on none of $193\,323$ perturbed texts. The bound of Lemma~\ref{lem:lip} was tested on $40$ random multi-head models at $19\,986$ random real count vectors (\texttt{margin\_check.py}); the observed change never exceeds $4\%$ of the bound; the bound of Lemma~\ref{lem:liplayers}, tested on $30$ random two-layer models, holds with a large slack, as expected from the factor $e^{2S_l}$. The script \texttt{scale\_check.py} checks the constants of Theorem~\ref{thm:scale}(2) and, for $P=z^2-2$, finds $N^2o\ge277$ on $166\,007$ random texts that satisfy every linear constraint of Proposition~\ref{prop:poly}, above the proven bound $0.6$; for $P=z^2-4$ the text of the completeness proof has output $0$ to $60$ digits. The script \texttt{robust\_check.py} builds the transformer of Theorem~\ref{thm:scale}(4) for $P=z^2-2$, $\delta=1/2$ and $r=4$, and searches by hill climbing, from $300$ starts near honest computations with $N\approx T^2$, for texts with small $N^{3/2}o$; the smallest value found is $21$, above the proven bound $0.6\,\eta_0\approx0.0028$. The script \texttt{eleven\_check.py} builds the transformer of Proposition~\ref{prop:eleven} for $k=1$ and $d=2$, so $T_1=86\,187$: for $P=z^2-4$ the completeness text has $N^{3/2}o=(e-1)T/(T+e-1)\approx e-1$, and for $P=z^2-2$ no text with $o>0$ is found by $200$ hill climbs started near honest computations. The tolerance gadget of Section~\ref{sec:C} was checked exhaustively for $N\le24$ ($20\,148$ cases), and a specialized multi-head instance was run. The code, its outputs and the certificates are distributed with the paper; a single script, \texttt{run\_all.sh}, regenerates every output in about forty seconds (Python~3 with \texttt{mpmath} and \texttt{python-flint}~0.9), and \texttt{checks.py} recomputes, at $60$ digits, every number of Section~\ref{sec:example} that no other script prints. The search for the shortest error (length at most $52$) and the claim for $c\ge61$ are redone in ball arithmetic (\texttt{python-flint}, $256$ bits), with every sign certified and the breakpoints of the piecewise-affine argument enclosed in disjoint intervals. The smallest $|o|$ met is $8.9\times10^{-3}$ for lengths at most $52$, and $4.6\times10^{-4}$ in the double-precision test up to length $160$, which is a sanity check only: the claims for every length rest on the certificates. 
+
+\section{Conclusion}\label{sec:conclusion}
+
+\subsection*{Proved}
+For one softmax layer without positional encoding and with rational parameters, safety and acceptance are decidable with one head, without any conjecture. The one-head problems are NP-complete for scores in unary, already NP-hard with two letters, and in NEXPTIME for scores in binary. Safety is undecidable with two heads, and acceptance with eleven; with four to ten heads, acceptance is at least as hard as Diophantine equations in two to eight unknowns. Their instances have outputs within $O(1/N)$ of $0$ on arbitrarily long texts: for a fixed margin $\varepsilon$ on the positive side, the promise versions of both problems are decidable for every number of heads, and if $|o|\ge\varepsilon$ on all texts, the answer is constant on all long texts, for any number of layers, so that under this two-sided promise safety and acceptance are decidable for several layers too. Such a margin is a strong requirement. A margin $\varepsilon/N$ above an explicit Lipschitz bound $K$ still gives decidability, but smaller margins need not: safety stays undecidable with eleven heads under every margin $\varepsilon/N^{1+\delta}$, $\delta>0$, and with two heads under a margin $\varepsilon/N^\theta$, and acceptance with eleven heads under a margin $0.6/N^{3/2}$ and with twelve heads under every margin $\varepsilon/N^{1+\delta}$. With eleven or more heads, among margins of the form $\varepsilon/N^\varpi$, only the margins $\varepsilon/N$ with $\varepsilon\le K$ remain open for safety; with twelve or more heads, the same holds for acceptance, and with eleven heads acceptance is also open for margins $\varepsilon/N^\varpi$ with $1<\varpi<3/2$. The two-head encoding is verified in Lean. A trained transformer that is correct on all its training lengths was shown wrong at length 52, and certified at every length on two regions, with an explicit transfer to floating point.
+
+\subsection*{Not proved}
+With scores in binary, the exact complexity of Theorem~\ref{thm:A} is not determined: we have NEXPTIME and exponentially long certificates, but no hardness beyond NP. Only the Farkas part of the algorithm has run on the trained model. Theorems~\ref{thm:A} and~\ref{thm:C} are not formalized.
+
+\subsection*{Open questions}
+\begin{enumerate}
+\item \emph{Open:} is acceptance decidable for one layer with $2$ or $3$ heads? Remark~\ref{rem:twoheads} and the remark after it describe what our methods give, and no more. For $4$ to $10$ heads, Corollary~\ref{cor:gap} ties the question to Hilbert's tenth problem with few unknowns.
+\item What is the complexity of the one-head problem with scores in binary? Is it NP-hard for a fixed alphabet and a network of bounded depth?
+\item Does Theorem~\ref{thm:A} extend to algebraic weights, to layer normalization, or to several layers with one head each? The last case contains the two-layer construction of~\cite{salzer2026}, so it must fail there in general; with a two-sided margin it holds (Theorem~\ref{thm:layers}). Does the one-sided margin problem stay decidable with several layers without Schanuel's conjecture? Is safety decidable under the promise $N\,o(w)\ge\varepsilon$ when $\varepsilon$ is at most the Lipschitz constant $K$? Same question for acceptance, and, with eleven heads, for margins $\varepsilon/N^\varpi$ with $1<\varpi<3/2$. What happens with layer normalization, which can amplify differences of order $1/N$~\cite{chiangcholak2022}?
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{agarwal2026} S.~Agarwal, A.~A.~Faizi, S.~Singh and A.~Thakkar, \emph{From transformers to weighted automata: towards the verification of large language models}, DATAMOD 2025, \href{https://arxiv.org/abs/2610.04569}{arXiv:2610.04569}.
+\bibitem{asarinbouajjani2001} E.~Asarin and A.~Bouajjani, \emph{Perturbed Turing machines and hybrid systems}, LICS 2001, 269--278.
+\bibitem{bcl2025} P.~Bergstr\"a{\ss}er, R.~Cotterell and A.~W.~Lin, \emph{Transformers are inherently succinct}, \href{https://arxiv.org/abs/2510.19315}{arXiv:2510.19315}, 2025.
+\bibitem{bgw2017} T.~Bogart, J.~Goodrick and K.~Woods, \emph{Parametric Presburger arithmetic: logic, combinatorics, and quasi-polynomial behavior}, Discrete Analysis, 2017, \href{https://arxiv.org/abs/1608.08520}{arXiv:1608.08520}.
+\bibitem{bonaert2021} G.~Bonaert, D.~I.~Dimitrov, M.~Baader and M.~Vechev, \emph{Fast and precise certification of transformers}, PLDI 2021, 466--481.
+\bibitem{bfrt1989} I.~Borosh, M.~Flahive, D.~Rubin and B.~Treybig, \emph{A sharp bound for solutions of linear Diophantine equations}, Proc.\ Amer.\ Math.\ Soc.\ 105 (1989), 844--846.
+\bibitem{cassels1957} J.~W.~S.~Cassels, \emph{An introduction to Diophantine approximation}, Cambridge University Press, 1957.
+\bibitem{casselsgeom} J.~W.~S.~Cassels, \emph{An introduction to the geometry of numbers}, Springer, 1959.
+\bibitem{chen2025} T.~Chen, T.~Ma and Z.~Li, \emph{Non-asymptotic length generalization}, ICML 2025, PMLR 267.
+\bibitem{chiangcholak2022} D.~Chiang and P.~Cholak, \emph{Overcoming a theoretical limitation of self-attention}, ACL 2022, 7654--7664.
+\bibitem{cijsouw1974} P.~L.~Cijsouw, \emph{Transcendence measures of exponentials and logarithms of algebraic numbers}, Compositio Math.\ 28 (1974), 163--178.
+\bibitem{deymoran2013} S.~S.~Dey and D.~A.~Mor\'an~R., \emph{Some properties of convex hulls of integer points contained in general convex sets}, Math.\ Program.\ 141 (2013), 507--526.
+\bibitem{vandoornmalen2026} J.~van Doornmalen, A.~Kozachinskiy, C.~Mathwieser, T.~Steifer, F.~Urrutia, J.~Verschae and P.~A.~Wa{\l}\c{e}ga, \emph{Transformer heads looking for order}, \href{https://arxiv.org/abs/2609.25588}{arXiv:2609.25588}, 2026.
+\bibitem{deefr2023} M.~Dujella, A.-M.~Ernvall-Hyt\"onen, L.~Frey and B.~Roy, \emph{Transcendence measure of $e^{1/n}$}, \href{https://arxiv.org/abs/2303.05542}{arXiv:2303.05542}, 2023.
+\bibitem{ems2018} A.-M.~Ernvall-Hyt\"onen, T.~Matala-aho and L.~Sepp\"al\"a, \emph{On Mahler's transcendence measure for $e$}, Constr.\ Approx.\ (2019), \href{https://doi.org/10.1007/s00365-018-9429-3}{doi:10.1007/s00365-018-9429-3}, \href{https://arxiv.org/abs/1704.01374}{arXiv:1704.01374}.
+\bibitem{fengstiller2026} C.~Feng and B.~Stiller, \emph{Checking leakage witnesses versus certifying bounded non-leakage}, \href{https://arxiv.org/abs/2609.32134}{arXiv:2609.32134}, 2026.
+\bibitem{fischlerrivoal2025} S.~Fischler and T.~Rivoal, \emph{A new transcendence measure for the values of the exponential function at algebraic arguments}, \href{https://arxiv.org/abs/2502.17992}{arXiv:2502.17992}, 2025.
+\bibitem{franzle1999} M.~Fr\"anzle, \emph{Analysis of hybrid systems: an ounce of realism can save an infinity of states}, CSL 1999, LNCS 1683, 126--140.
+\bibitem{fukshanskymoshchevitin2018} L.~Fukshansky and N.~Moshchevitin, \emph{On an effective variation of Kronecker's approximation theorem avoiding algebraic sets}, \href{https://arxiv.org/abs/1801.10179}{arXiv:1801.10179}, 2018.
+\bibitem{gasarch2021} W.~Gasarch, \emph{Hilbert's tenth problem: refinements and variants}, \href{https://arxiv.org/abs/2104.07220}{arXiv:2104.07220}, 2021.
+\bibitem{hahn2020} M.~Hahn, \emph{Theoretical limitations of self-attention in neural sequence models}, Trans.\ Assoc.\ Comput.\ Linguist.\ 8 (2020), 156--171.
+\bibitem{hermite1873} C.~Hermite, \emph{Sur la fonction exponentielle}, C.~R. Acad. Sci. Paris 77 (1873), 18--24, 74--79, 226--233, 285--293.
+\bibitem{hnp2021} P.~Hieronymi, D.~Nguyen and I.~Pak, \emph{Presburger arithmetic with algebraic scalar multiplications}, Log.\ Methods Comput.\ Sci.\ 17(3) (2021).
+\bibitem{higham2002} N.~J.~Higham, \emph{Accuracy and stability of numerical algorithms}, 2nd ed., SIAM, 2002.
+\bibitem{hsuxu2026} D.~Hsu and M.~Xu, \emph{Attention-based representations for multi-task computation}, \href{https://arxiv.org/abs/2608.04243}{arXiv:2608.04243}, 2026.
+\bibitem{jhzl2025} H.~Jiang, M.~Hahn, G.~Zetzsche and A.~W.~Lin, \emph{Softmax transformers are Turing-complete}, \href{https://arxiv.org/abs/2511.20038}{arXiv:2511.20038}, 2025.
+\bibitem{jones1982} J.~P.~Jones, \emph{Universal Diophantine equation}, J.~Symbolic Logic 47 (1982), 549--571.
+\bibitem{kannanbachem1979} R.~Kannan and A.~Bachem, \emph{Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix}, SIAM J. Comput. 8 (1979), 499--507.
+\bibitem{karp1972} R.~M.~Karp, \emph{Reducibility among combinatorial problems}, in: Complexity of Computer Computations, Plenum, 1972, 85--103.
+\bibitem{katz2017} G.~Katz, C.~Barrett, D.~Dill, K.~Julian and M.~Kochenderfer, \emph{Reluplex: an efficient SMT solver for verifying deep neural networks}, CAV 2017, LNCS 10426, 97--117.
+\bibitem{lenstra1983} H.~W.~Lenstra, \emph{Integer programming with a fixed number of variables}, Math.\ Oper.\ Res.\ 8 (1983), 538--548.
+\bibitem{linbarcelo2025} A.~W.~Lin and P.~Barcel\'o, \emph{The role of logic and automata in understanding transformers}, \href{https://arxiv.org/abs/2509.24024}{arXiv:2509.24024}, 2025.
+\bibitem{macintyre1996} A.~Macintyre and A.~J.~Wilkie, \emph{On the decidability of the real exponential field}, in: Kreiseliana, A K Peters, 1996, 441--467.
+\bibitem{mathlib2020} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, 367--381.
+\bibitem{matiyasevich1970} Yu.~V.~Matiyasevich, \emph{Enumerable sets are Diophantine}, Soviet Math.\ Dokl.\ 11 (1970), 354--358.
+\bibitem{mohamed2026} S.~Mohamed, \emph{Positivity of max-plus automata is undecidable with three states}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25545419}{doi:10.5281/zenodo.25545419}.
+\bibitem{papadimitriou1981} C.~H.~Papadimitriou, \emph{On the complexity of integer programming}, J.~ACM 28 (1981), 765--768.
+\bibitem{parikh1966} R.~J.~Parikh, \emph{On context-free languages}, J. ACM 13 (1966), 570--581.
+\bibitem{pkr2026} H.~Pasten, A.~Kozachinskiy and C.~Rojas, \emph{Computable functions not realized by transformers without CoT}, \href{https://arxiv.org/abs/2612.19070}{arXiv:2612.19070}, 2026.
+\bibitem{rst2026} R.~Rajaraman, R.~Sundaram and A.~Tesfaye, \emph{The head complexity of Boolean functions in single-layer attention}, \href{https://arxiv.org/abs/2609.04046}{arXiv:2609.04046}, 2026.
+\bibitem{salzer2025} M.~S\"alzer, E.~Alsmann and M.~Lange, \emph{Transformer encoder satisfiability: complexity and impact on formal reasoning}, ICLR 2025, \href{https://arxiv.org/abs/2405.18548}{arXiv:2405.18548}.
+\bibitem{salzer2026} M.~S\"alzer, C.~K\"ocher, A.~Kozachinskiy, G.~Zetzsche and A.~W.~Lin, \emph{The counting power of transformers}, ICLR 2026, \href{https://arxiv.org/abs/2505.11199}{arXiv:2505.11199}.
+\bibitem{salzerlange2021} M.~S\"alzer and M.~Lange, \emph{Reachability is NP-complete even for the simplest neural networks}, RP 2021, LNCS 13035, 149--164.
+\bibitem{schrijver1986} A.~Schrijver, \emph{Theory of linear and integer programming}, Wiley, 1986.
+\bibitem{shi2020} Z.~Shi, H.~Zhang, K.-W.~Chang, M.~Huang and C.-J.~Hsieh, \emph{Robustness verification for transformers}, ICLR 2020.
+\bibitem{tarski1951} A.~Tarski, \emph{A decision method for elementary algebra and geometry}, 2nd ed., University of California Press, 1951.
+\bibitem{viswanathan2026} K.~Viswanathan, P.~Dimitrov, S.~Rocca and S.~Sirikonda, \emph{Formally verified autoresearch for analyzing the expressivity of multi-head attention}, \href{https://arxiv.org/abs/2610.25341}{arXiv:2610.25341}, 2026.
+\bibitem{weispfenning1999} V.~Weispfenning, \emph{Mixed real-integer linear quantifier elimination}, ISSAC 1999, 129--136.
+\bibitem{yangchiang2024} A.~Yang and D.~Chiang, \emph{Counting like transformers: compiling temporal counting logic into softmax transformers}, COLM 2024, \href{https://arxiv.org/abs/2404.04393}{arXiv:2404.04393}.
+\bibitem{ybzcl2026} A.~Yang, P.~Bergstr\"a{\ss}er, G.~Zetzsche, D.~Chiang and A.~W.~Lin, \emph{Length generalization bounds for transformers}, \href{https://arxiv.org/abs/2603.02238}{arXiv:2603.02238}, 2026.
+\end{thebibliography}
+\end{document}

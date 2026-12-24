@@ -1,0 +1,8 @@
+accept: ratio 1.15, certified margin delta = 1.6974; guarantee in float32 up to 26300 letters, in float64 up to 1.413e+13 letters (N = letters + 1)
+reject: ratio 1.0, certified margin delta = 4.9502; guarantee in float32 up to 76268 letters, in float64 up to 4.095e+13 letters (N = letters + 1)
+float32 runs, a = 1.15 b + 1 and c = 3(a+b); certified exact answer: yes (output > 0)
+  length 8604: exact +1.752; c a b: +1.751; a b c: +1.751; b a c: +1.750; c b a: +1.751
+  length 86004: exact +1.703; c a b: +1.701; a b c: +1.739; b a c: +1.732; c b a: +1.702
+  length 860000: exact +1.697; c a b: +1.687; a b c: +1.862; b a c: +1.988; c b a: +1.655
+  length 8600004: exact +1.697; c a b: +0.617; a b c: +2.879; b a c: +2.741; c b a: +1.106
+  length 17200004: exact +1.697; c a b: +4.218; a b c: +3.448; b a c: +3.138; c b a: +4.162

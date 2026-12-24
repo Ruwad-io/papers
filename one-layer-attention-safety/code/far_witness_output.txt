@@ -1,0 +1,1 @@
+smallest-sum witness (72, 7, 0)

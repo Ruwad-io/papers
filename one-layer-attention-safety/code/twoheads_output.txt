@@ -1,0 +1,7 @@
+x=1 y=0 length 323: output = 0 for c=1: True, c=2: False
+x=3 y=2 length 1763: output = 0 for c=1: True, c=2: False
+x=17 y=12 length 34595: output = 0 for c=1: True, c=2: False
+x=99 y=70 length 1052675: output = 0 for c=1: True, c=2: False
+x=577 y=408 length 35070083: output = 0 for c=1: True, c=2: False
+perturbed texts 193323 with output 0: 0
+admissible totals up to N = 100: 165 not decoding to (x, y, x^2, y^2, xy): 0

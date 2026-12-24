@@ -1,0 +1,4 @@
+trials 19986 largest ratio |o(n)-o(floor n)| / bound: 0.0388
+LEMMA BOUND HOLDS
+two-layer trials 8992 largest ratio / bound: 2.42e-07
+LAYER LEMMA BOUND HOLDS

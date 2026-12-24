@@ -1,0 +1,4 @@
+accept ratio 113/100 certificate valid: True
+reject ratio 1 certificate valid: True
+texts tested up to length 160 : 635725 violations: 0 ; smallest |o| seen: 0.00046 (double precision error is below 1e-12 here)
+largest ratio (#a-1)/#b with an error: (1.0666666666666667, (17, 15, 93), -0.025102217517651626)

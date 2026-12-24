@@ -1,0 +1,4 @@
+P = z^2 - 2, delta = 1/2, r = 4: proven bound N^1.5 o >= 0.00278
+smallest N^1.5 o found by hill climbing over 300 starts: 21.00000
+at {'T': 21, 'z': 1} N = 441
+ROBUST CHECK PASSED

@@ -1,0 +1,21 @@
+OK   scores 2649/8192, 1303/4096, -6735/8192, -39/256
+OK   no error on length <= 51, first errors at length 52
+     smallest |o| over all texts of length <= 52: 0.0089243
+OK   signs of the length search are certain: smallest |o| > 1e-6, far above the 1e-50 error of 60-digit evaluation
+OK   one a and many c: output tends to -16.95 (c = 1e12 gives -16.949...)
+OK   (24,23,5) is misclassified, output -0.0177...
+OK   signs on one a, no b are certain: smallest |o| > 1e-6
+OK   one a, no b: output < 0 for every real c >= 61 (piecewise-affine proof, 4 pieces)
+OK   one a, no b: wrong from c = 61 (checked for c < 400 and c = 1e3..1e6)
+OK   (215,200,570) misclassified, with #a >= 1.07 #b + 1 and #c <= 3(#a+#b)
+OK   (17,15,93) misclassified
+OK   output along #a=1.15#b, #c=3(#a+#b) tends to 1.69742...
+OK   certified margins 13905/8192 > 1.6973 and 5069/1024 < 4.9502
+OK   float guarantees up to 26300 and 76268 letters (binary32), 1.41e13 and 4.09e13 (binary64)
+OK   first margin optimal up to 1e-4
+OK   gadget bound e(e^(1/4)-1)/(e-1) < 0.45
+OK   far witness (72,7,0) of the one-head test
+OK   [arb] no error on length <= 51, errors at length 52, all signs certified
+OK   [arb] one a, no b: correct for c <= 60, wrong for 61 <= c < 400
+OK   [arb] one a, no b: o < 0 for every real c >= 61, certified with interval roots (4 pieces)
+ALL CHECKS PASSED

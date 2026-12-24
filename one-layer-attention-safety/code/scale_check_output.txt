@@ -1,0 +1,6 @@
+(e-1)/e = 0.6321205588285577 > 0.6: True
+min N^2*tolerance margin = 0.24870600354319242 >= 0.2: True
+P=z^2-2: min N^2*o over 20000 near-solution texts = 40.558673791856485 >= 0.6: True
+P=z^2-2: min N^2*o over 166007 texts meeting all linear constraints = 277.16185205265793
+P=z^2-4, completeness text: o = 7.778769097326427e-62
+SCALE CHECKS PASSED
