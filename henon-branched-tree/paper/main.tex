@@ -1,0 +1,779 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\inter}{\operatorname{int}}
+\title[A branched tree model for the classical H\'enon map]{A branched tree model for the classical H\'enon map}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We study one-dimensional models of the H\'enon map at the classical parameters $a=1.4$, $b=0.3$. By work of Crovisier and Pujals, and of Correa and Flores, an ergodic measure whose stable manifolds leave a trapping disc defines a semiconjugacy to a continuous map of a dendrite; for H\'enon maps a positive exponent larger than $\log(4\abs b)$ is sufficient.
+At the classical parameters, for a suitable disc and every ergodic measure of entropy larger than $\frac12\log2$, we prove with computer assistance that the dendrite has a branch point. For the non-periodic ergodic measures of exponent larger than $\log1.2$ that are homoclinically related to the fixed point, the dendrite is always the same, has at least five branch points, and carries a map of entropy larger than $0.4189$. We also prove that no semiconjugacy with connected, non-separating fibres sends the classical map to a unimodal map of entropy larger than $0.4141$.
+We then relate the number of branch points to tangencies between stable and unstable manifolds, and prove that for $b=0.3$ there is a generic homoclinic tangency at some $a_*$ within $10^{-100}$ of $1.4$. With known theorems on homoclinic tangencies, this gives parameters at this distance for which the number of branch points is infinite, and a set of positive measure of parameters for which there is an SRB measure on a strange attractor that the dendrite sees as a periodic orbit. Whether the classical attractor is chaotic remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We consider the real H\'enon maps
+\begin{equation}\label{eq:henon}
+f(x,y)=(1-ax^2+y,\;bx),\qquad a\neq0,\quad 0<\abs b<1 .
+\end{equation}
+At the classical parameters $a=1.4$, $b=0.3$, H\'enon~\cite{Henon} observed a set that looks like a strange attractor. It is not known whether almost every orbit nearby is really chaotic,
+or whether it converges to a periodic orbit of long period. Galias and Tucker~\cite{GT} found parameters extremely close to the classical ones for which there is a sink, and Graham~\cite{Graham} announced that every periodic orbit of period at most $70$ of the classical map is a saddle. One way to approach the question is to reduce the dynamics to dimension one. We ask what the reduced space looks like. Our main result is that at the classical parameters it can be taken to be a tree with branch points, and not an interval, and that at some parameters extremely close to them the number of branch points is infinite.
+
+Crovisier and Pujals~\cite{CP} call a dissipative diffeomorphism of the disc \emph{mildly dissipative}\footnote{The term in \cite{CP} is \emph{strongly dissipative}; \emph{mildly dissipative} is used since \cite{CPT}.} if, for every ergodic measure
+that is not supported on a sink, both branches of the stable manifold of almost every point leave the disc. They prove that such a map is semiconjugate to a continuous map of a real tree, and that
+H\'enon maps with $\abs b<1/4$ satisfy the condition. Boro\'nski and \v Stimac~\cite{BS,BS2} and Correa and Flores~\cite{CF} developed these tree models; in particular, a tree is associated in~\cite{CF} with each aperiodic ergodic measure. Which real H\'enon maps are mildly dissipative is an open question \cite[Question~6]{OP}, and $b=0.3$ is outside the known range.
+
+The construction for one measure only uses the condition for that measure, and the argument of~\cite{CP} gives it as soon as the positive exponent is larger than $\log(4\abs b)$. At the classical parameters this inequality was considered by Silveira~\cite{Silveira}, who reports computations of the exponents of many periodic orbits and relates it to Question~6 of~\cite{OP}. We do not use his results. For an ergodic measure $\mu$ let $\lambda^+(\mu)\ge\lambda^-(\mu)$ be its Lyapunov exponents, and $h_\mu(f)$ its entropy.
+A \emph{trapping disc} is a closed topological disc $D\subset\R^2$ with $f(D)\subset\inter D$. We put $\Lambda_D=\bigcap_{n\ge0}f^n(D)$; it carries all invariant measures of $f|_D$. A \emph{dendrite} is a locally connected continuum without simple closed curves, and a \emph{branch point} of a dendrite $Y$ is a point $b\in Y$ such that $Y\setminus\{b\}$ has at least three components.
+
+The first statement combines the constructions of~\cite{CP} and~\cite{CF} under this weaker hypothesis.
+
+\begin{theorem}\label{th:tree}
+Let $D_0$ be a trapping disc for $f$, and let $\mu$ be an ergodic measure on $\Lambda_{D_0}$, not supported on a periodic orbit, with
+\begin{equation}\label{eq:cond}
+\lambda^+(\mu)>\max\bigl(0,\log(4\abs b)\bigr).
+\end{equation}
+Then there are a trapping disc $D$ with $f(D_0)\subset \inter D\subset D\subset D_0$, a dendrite $X$, a continuous map $g:X\to X$ and a continuous surjection $\pi:D\to X$ such that $\pi\circ f=g\circ\pi$ and:
+\begin{enumerate}
+\item every fibre of $\pi$ is a continuum that does not separate the plane;
+\item for $\mu$-almost every $x$, the fibre of $\pi(x)$ is a compact subset of the stable manifold $W^s(x)$;
+\item $h_\mu(f)\le h_{\mathrm{top}}(g)\le h_{\mathrm{top}}(f|_D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{co:entropy}
+Let $D_0$ be a trapping disc for $f$ with $h_{\mathrm{top}}(f|_{D_0})>\max(0,\log(4\abs b))$. Then $f$ is semiconjugate, on a trapping disc $D\subset D_0$ with $\Lambda_D=\Lambda_{D_0}$, to a continuous map of a dendrite with the same topological entropy.
+\end{corollary}
+
+\begin{corollary}\label{co:classical}
+Let $a=1.4$, $b=0.3$ and let $Q$ be H\'enon's trapping quadrilateral. The conclusion of Corollary~\ref{co:entropy} holds with $D_0=Q$. The entropy of $g$ is at least $0.4646$.
+\end{corollary}
+
+Indeed $\log 1.2=0.1823\ldots$, and $h_{\mathrm{top}}(f|_Q)\ge0.4646$ by Newhouse, Berz, Grote and Makino~\cite{NBGM}. Shmalo~\cite{Shmalo} announced the upper bound $h_{\mathrm{top}}(f|_Q)<0.66$. Smaller bounds were posted in December 2026 on the platform Physics Commons: $0.653941$ in~\cite{PC1}, and $0.468$ in~\cite{PC2}, which was still under review when this paper was written. If the last one is correct, the entropy of $g$ is in $[0.4646,0.468]$. We do not use these bounds.
+
+The next six theorems are the main results of this paper. The first one says that the dendrite can be chosen with a branch point. Such a model is not an interval map, whatever the number of folds.
+
+\begin{theorem}\label{th:branch}
+Let $a=1.4$, $b=0.3$, $D_0=Q$, and let $\mu$ be an ergodic measure on $\Lambda_Q$ with $h_\mu(f)>\frac12\log2$. Then, for a suitable choice of $D$ in Theorem~\ref{th:tree}, arbitrarily close to $Q$, the dendrite $X$ has a branch point that belongs to $\pi(\Lambda_Q)$. In particular neither $X$ nor $\pi(\Lambda_Q)$ is an arc.
+\end{theorem}
+
+This includes every ergodic measure of maximal entropy. The restriction on $D$ is needed in the proof, and it matters in general: Correa and Flores \cite[Example~1]{CF} give two maps, conjugate on their maximal invariant sets, for which one tree is an interval and the other one has a branch point. The branching is not created by the boundary of $Q$, however, because it is also present for discs arbitrarily close to $\Lambda_Q$ (Remark~\ref{re:discs}). For some measures we find more branch points.
+
+\begin{theorem}\label{th:five}
+Let $a=1.4$, $b=0.3$, let $p$ be the fixed point of $f$ in $Q$, and let $\mathcal M_p$ be the set of ergodic measures $\mu$ with \eqref{eq:cond} that are homoclinically related to $p$ and not supported on a periodic orbit. There are trapping discs $D$, arbitrarily close to $Q$, with a dendrite $X$ and a map $g$ such that:
+\begin{enumerate}
+\item $X$ and $g$ are given by Theorem~\ref{th:tree} for a measure in $\mathcal M_p$, and every other $\mu\in\mathcal M_p$ for which $D$ is admissible gives the same $X$ and $g$ (for given $\mu$, almost every disc of the family in Section~\ref{sec:tree} is admissible);
+\item $X$ has at least five branch points, and $\pi(\Lambda_Q)$ has at least four;
+\item $\mathcal M_p$ contains a measure of entropy larger than $0.4189$ supported on a hyperbolic set. So $h_{\mathrm{top}}(g)>0.4189$.
+\end{enumerate}
+\end{theorem}
+
+Here $\pi(\Lambda_Q)=\bigcap_ng^n(X)$ is the part of the dendrite that carries the recurrent dynamics. So these branch points come from the attracting set and not only from the disc. A measure $\mu$ is \emph{homoclinically related} to a saddle $o$ if, for $\mu$-almost every $x$, $W^s(x)$ has a transverse intersection with the unstable manifold of the orbit of $o$, and $W^u(x)$ has one with its stable manifold~\cite{BCS}. The set $\mathcal M_p$ contains all ergodic measures of entropy larger than $\log1.2$ on the homoclinic class of $p$, in particular its measure of maximal entropy (Corollary~\ref{co:hc}).
+
+The next result concerns all semiconjugacies to unimodal maps, not only $\pi$. Let $\lambda_5=1.51287\ldots$ be the largest root of $x^5-2x^3-1$.
+
+\begin{theorem}\label{th:unimodal}
+Let $a=1.4$, $b=0.3$, let $D$ be a trapping disc contained in $Q$, and let $g:I\to I$ be a unimodal map of a compact interval. Suppose that $\varphi:D\to I$ is a continuous surjection with $\varphi\circ f=g\circ\varphi$, whose fibres are connected and do not separate the plane. Then $h_{\mathrm{top}}(g)\le\log\lambda_5<0.4141$.
+\end{theorem}
+
+So a unimodal model of this kind loses entropy. By Theorem~\ref{th:five}, already the homoclinic class of $p$, and the map $g$ given there, have entropy larger than $0.4189>\log\lambda_5=0.4140\ldots$ The reason is that a unimodal map of larger entropy has a cycle of period 5, and the classical H\'enon map has none.
+
+The last main results concern the size of the tree for parameters very close to the classical ones. They are proved in Section~\ref{sec:number}.
+
+\begin{theorem}\label{th:near}
+Let $b=0.3$. There is a parameter $a_*$ with $\abs{a_*-1.4}<10^{-100}$ at which $W^u(p)$ and $W^s(p)$ have a quadratic tangency that unfolds with non-zero speed when $a$ varies. For $f=f_{a_*,0.3}$, a suitable trapping disc $D$ close to $Q$ and every $\mu\in\mathcal M_p$ for which $D$ is admissible, the dendrite $X$ has infinitely many branch points. Here $\mathcal M_p$ is defined as in Theorem~\ref{th:five}, for the map $f_{a_*,0.3}$.
+\end{theorem}
+
+\begin{theorem}\label{th:residual}
+Let $b=0.3$. There is an open set $I\subset\{\abs{a-1.4}<10^{-100}\}$, with $a_*$ in its closure, and a residual subset $\mathcal R$ of $I$ such that for every $a\in\mathcal R$:
+\begin{enumerate}
+\item there are trapping discs $D$ arbitrarily close to $Q$ for which the dendrite defined by the arcs of $W^s(p)\cap D$ has infinitely many branch points;
+\item $f_{a,b}$ has infinitely many sinks in $Q$.
+\end{enumerate}
+\end{theorem}
+The dendrite in (1) is the one of all $\mu\in\mathcal M_p$ for which $D$ is admissible; see Section~\ref{sec:residual}. For given $\mu$ the admissible $t$ also form a residual set, since transversality to each compact piece of the countably many leaves is an open and dense condition. So the discs in (1) can be chosen admissible for any given countable subset of $\mathcal M_p$. Hence a tree with infinitely many branch points is compatible with infinitely many sinks, and gives no information on the existence of a chaotic attractor. We do not know whether $1.4\in\mathcal R$. Galias and Tucker~\cite{GT} proved that a sink of period $115$ exists for a parameter pair within $6.335\cdot10^{-22}$ of $(1.4,0.3)$; their result concerns one sink and an explicit parameter. The proof of Theorem~\ref{th:residual} uses a theorem of Newhouse and of Gonchenko, Shilnikov and Turaev on the density of tangencies. A weaker statement, with at least $N$ branch points for all $a$ close enough to $a_*$, does not need it (Corollary~\ref{co:manybranches}).
+
+A chaotic attractor can also be invisible for the tree. An \emph{SRB measure} is an ergodic measure with compact support and a positive exponent whose conditional measures on unstable manifolds are absolutely continuous. As in~\cite{MV}, a \emph{strange attractor} is a compact invariant set $\Lambda$ that contains a dense orbit with a positive Lyapunov exponent, and whose stable set, the set of points $z$ with $\operatorname{dist}(f^nz,\Lambda)\to0$, has non-empty interior.
+
+\begin{theorem}\label{th:srb}
+Let $b=0.3$. For every $\varepsilon>0$ there is a set $\mathcal E$ of positive Lebesgue measure of parameters $a$ with $\abs{a-a_*}<\varepsilon$, where $a_*$ is the parameter of Theorem~\ref{th:near}, such that for $a\in\mathcal E$ the map $f_{a,b}$ has an SRB measure $\mu$ in $Q$ supported on a strange attractor that does not contain $p$, and whose basin has positive area. In particular there are such parameters within $10^{-100}$ of $1.4$. For the dendrite defined by the arcs of $W^s(p)\cap D$, for suitable trapping discs $D$ arbitrarily close to $Q$, the measure $\pi_*\mu$ is supported on a periodic orbit of $g$.
+\end{theorem}
+The existence of $\mu$ follows from Theorem~\ref{th:near} and from theorems of Mora and Viana~\cite{MV}, Benedicks and Young~\cite{BY} and Benedicks and Viana~\cite{BV}. So close to $1.4$ there are chaotic attractors that the tree sees as a periodic orbit. They come from the renormalization near the tangency: a small component is close to the point of tangency, and its images follow the homoclinic orbit. Mora and Viana wrote that homoclinic bifurcations ``very likely'' occur for the H\'enon family near $a=1.4$, $b=0.3$, and that in a small scale this gives an explanation for the chaotic behaviour detected by H\'enon, while the existence of a global strange attractor remains open~\cite[p.~4]{MV}. Homoclinic tangencies near these parameters were proved later, at a distance of about $0.0076$~\cite{FG1,AM}, and Kiriki, Li and Soma~\cite{KLS} noted that they give small strange attractors by~\cite{MV}. Theorems~\ref{th:near} and~\ref{th:srb} give such tangencies and such attractors for $b=0.3$ and parameters $a$ within $10^{-100}$ of $1.4$. Theorem~\ref{th:srb} says nothing about the parameter $1.4$ itself, nor about an SRB measure on the closure of $W^u(p)$.
+
+\begin{proposition}\label{pr:sink}
+In the situation of Theorem~\ref{th:tree}, let $z\in D$ be a periodic point of $f$ that is a sink, and let $U$ be the connected component containing $z$ of the intersection of $\inter D$ with its basin. Then $\pi(U)$ is a single point, which is periodic under $g$. Hence, if no fibre of $\pi$ over a periodic point of $g$ has interior, then $f$ has no sink in $D$.
+\end{proposition}
+
+A sink is thus invisible in $(X,g)$, and one has to study the fibres to exclude it. Proposition~\ref{pr:srb} gives a similar statement for the SRB measures whose unstable manifolds do not cross $W^s(p)$. Condition~\eqref{eq:cond} does not exclude sinks.
+
+In Section~\ref{sec:number} we show that $X$ has finitely many branch points if the dynamics on $D$ consists of finitely many sinks and one hyperbolic basic set with good transversality properties (Proposition~\ref{pr:finite}), and infinitely many if an unstable manifold touches a stable one without crossing it (Theorem~\ref{th:tangency}). The topological part of the proof of this last theorem is verified with the proof assistant Lean: the hypotheses there are properties of the arcs of $\Gamma$ and of the unstable curve that we prove by hand (Section~\ref{sec:lean}). Corollary~\ref{co:example} gives examples with small $\abs b$, and Theorems~\ref{th:near}, \ref{th:residual} and~\ref{th:srb} concern parameters extremely close to the classical ones.
+
+The paper is organized as follows. Section~\ref{sec:wiman} gives the condition for stable manifolds to leave the disc, and Section~\ref{sec:tree} constructs the tree. Sections~\ref{sec:branch} and~\ref{sec:unimodal} contain the results at the classical parameters, and the number of branch points is studied in Section~\ref{sec:number}. Section~\ref{sec:lean} describes the formal verification, and the last two sections contain a conclusion and questions.
+
+\subsection*{Relation to earlier work}
+Theorem~\ref{th:tree} is mostly a combination of known arguments. The construction of the tree is due to Crovisier and Pujals. So is the estimate of the order of growth by $\log2/\abs{\lambda^-(\mu)}$ in Section~\ref{sec:wiman}, with the use of Wiman's theorem, which they credit to Dujardin and Lyubich~\cite{DL}. The tree of a single measure is in~\cite{CF}, for mildly dissipative maps. The only change is that the hypothesis concerns one measure. We give a complete proof because the published ones assume mild dissipation. For entropies larger than $\log(4\abs b)$, \eqref{eq:cond} follows from Ruelle's inequality.
+
+Theorems~\ref{th:branch}, \ref{th:five}, \ref{th:unimodal}, \ref{th:near}, \ref{th:residual} and~\ref{th:srb} are new to our knowledge. For Theorem~\ref{th:srb} the new part is the distance to the classical parameters and the relation with the tree. The way from a generic tangency to SRB measures is known. Kiriki, Li and Soma~\cite{KLS} already observe that the generic tangencies of Fornaess and Gavosto~\cite{FG1}, at $a_0=1.3924198\ldots$ and $b_0$ near $0.3$, give strange attractors by~\cite{MV} for parameters arbitrarily close to $(a_0,b_0)$, that is, at a distance of about $0.0076$ from the classical ones. Caby~\cite{Caby} recently used it in the same way for the R\"ossler system, within $6\cdot10^{-5}$ of a classical parameter, and it is proved in~\cite{KLS} for $b$ close to $0$ that there are many parameters for which the homoclinic set of $p$ carries no SRB measure and a small attractor carries one.
+
+See also Benedicks and Palmisano~\cite{BP} for coexisting sinks and strange attractors. Barge~\cite{Barge} showed that for some parameters the attracting set of a H\'enon map is not the natural extension of a map of a branched one-manifold. Boro\'nski and \v Stimac proved that for the parameters of Wang--Young type, every tree map whose natural extension is conjugate to the attractor lives on a densely branching tree~\cite{BS}. Compared with Theorem~\ref{th:unimodal}, their statement excludes all trees without dense branching, but it concerns conjugacies with natural extensions, and other parameters. Neither result applies to the classical parameters. At these parameters Silveira~\cite{Silveira3} reports rigorous computations of finite parts of the kneading invariants of Boro\'nski and \v Stimac; trees are not studied there.
+
+\section{Stable manifolds that leave the disc}\label{sec:wiman}
+
+In this section and the next one, $D_0$ and $\mu$ are as in Theorem~\ref{th:tree}. We write $\lambda^\pm=\lambda^\pm(\mu)$. Since $\lambda^++\lambda^-=\log\abs b<0$, condition~\eqref{eq:cond} gives $\lambda^-<0$ and
+\begin{equation}\label{eq:half}
+\abs{\lambda^-}=\lambda^+-\log\abs b>\log 4=2\log2 .
+\end{equation}
+For $\mu$-almost every $x$ the stable manifold $W^s(x)$ is an injectively immersed smooth curve. It is the real part of the complex stable manifold $W^s_\C(x)\subset\C^2$ of $f$, and there is an injective holomorphic parametrization $\phi_x:\C\to W^s_\C(x)$ with $\phi_x(0)=x$, $\abs{\phi_x'(0)}=1$, that maps $\R$ onto $W^s(x)$~\cite{BLS}.
+
+\begin{proposition}\label{pr:unbounded}
+For $\mu$-almost every $x$, both branches of $W^s(x)\setminus\{x\}$ are unbounded.
+\end{proposition}
+
+\begin{proof}
+Let $G^-$ be the Green function of $f^{-1}$ on $\C^2$: it is continuous, plurisubharmonic and non-negative, $G^-\circ f^{-1}=2G^-$, and $G^-$ vanishes exactly on the set $K^-$ of points with bounded backward orbit. Put $u_x=G^-\circ\phi_x$, a subharmonic function on $\C$ with $u_x(0)=0$, and $M_x(r)=\max_{\abs\zeta\le r}u_x$.
+
+\emph{Order of growth.} We have $f^n\circ\phi_x(\zeta)=\phi_{f^nx}(c_n\zeta)$ with $\frac1n\log\abs{c_n}\to\lambda^-$. Hence $u_x(\zeta)=2^nu_{f^nx}(c_n\zeta)$ and
+\[
+M_x(\abs{c_n}^{-1})=2^nM_{f^nx}(1).
+\]
+Choose $R$ such that $\{M_x(1)\le R\}$ has positive measure. For almost every $x$ the times $n_1<n_2<\dots$ at which $f^nx$ is in this set satisfy $n_{j+1}/n_j\to1$. As $M_x$ is monotone, $\limsup_{r\to\infty}\log M_x(r)/\log r\le\log2/\abs{\lambda^-}$, which is less than $\frac12$ by~\eqref{eq:half}.
+
+\emph{$u_x$ is not constant.} Otherwise $u_x\equiv0$ and $W^s_\C(x)\subset K^-$. The forward orbits of points of $W^s_\C(x)$ are bounded too, so $\phi_x$ takes values in the set of points with bounded full orbit, which is compact~\cite{BedS}. By Liouville's theorem $\phi_x$ is constant, a contradiction.
+
+\emph{Conclusion.} By the $\cos\pi\rho$ theorem~\cite[Theorem~6.13]{Hayman}, a non-constant subharmonic function of order less than $\frac12$ tends to $+\infty$ uniformly on a sequence of circles $\abs\zeta=r_k$, $r_k\to\infty$. So $u_x(\pm r_k)\to\infty$. As $G^-$ is bounded on bounded sets, $\phi_x(r_k)$ and $\phi_x(-r_k)$ are unbounded sequences.
+\end{proof}
+
+\section{Construction of the dendrite}\label{sec:tree}
+
+\subsection{Two-sided accumulation}
+Let $(\mathcal B_\ell)$ be an increasing sequence of compact Pesin blocks with $\mu(\bigcup\mathcal B_\ell)=1$. On $\mathcal B_\ell$ the local stable manifolds $W^s_{loc}(y)$ have a uniform size and depend continuously on $y$ in the $C^1$ topology.
+
+\begin{lemma}\label{le:leafnull}
+For $\mu$-almost every $x$, $\mu(W^s(x))=0$.
+\end{lemma}
+\begin{proof}
+Suppose that $\mu(W^s(x))>0$ for a set of points $x$ of positive measure, and take such an $x$ that is also generic. By Poincar\'e recurrence $f^n(W^s(x))$ meets, hence equals, $W^s(x)$ for some $n\ge1$. So all points of $W^s(x)$ have the same forward asymptotic behaviour, and $f^{n}x\in W^s(x)$. Then $d(f^{kn}(x),f^{kn}(f^n x))\to0$, so every limit point of $(f^{kn}x)_k$ is fixed by $f^n$. As the limit points of the orbit of $x$ fill $\supp\mu$, every point of $\supp\mu$ is fixed by $f^n$, and by ergodicity $\mu$ is supported on a periodic orbit, which is excluded.
+\end{proof}
+
+\begin{lemma}\label{le:two}
+There is an invariant set $Y$ of full measure with the following property. Let $x,y\in Y$. There are infinitely many $N\ge0$ such that $f^N(y)$ is in a block $\mathcal B_\ell$ with $\ell$ independent of $N$, and such that on each side of $W^s_{loc}(f^Ny)$ there is a sequence of points $f^{m_j}(x)\in\mathcal B_\ell$, $m_j\ge0$, converging to $f^N(y)$. In particular $W^s_{loc}(f^{m_j}x)\to W^s_{loc}(f^Ny)$ in the $C^1$ topology, from the given side.
+\end{lemma}
+\begin{proof}
+Fix $\ell$ with $\mu(\mathcal B_\ell)>0$. Call $w\in\mathcal B_\ell$ \emph{good} if in every neighbourhood of $w$ both sides of $W^s_{loc}(w)$ contain subsets of $\mathcal B_\ell$ of positive measure. We show that almost every $w\in\mathcal B_\ell$ is good. Take a countable base of small open sets $U$ in which the local stable manifolds of points of $\mathcal B_\ell\cap U$ are disjoint graphs over a common direction that cross $U$. They are ordered by a transversal $T$; let $\nu$ be the projection to $T$ of $\mu|_{\mathcal B_\ell\cap U}$. By Lemma~\ref{le:leafnull}, $\nu$ has no atoms. The points $w\in \mathcal B_\ell\cap U$ for which the lower side has measure $0$ project into $\{t:\nu((-\infty,t))=0\}$, which is a $\nu$-null set because $\nu$ has no atoms. The same holds for the upper side. A point that is not good is in such a set for one of the countably many $U$.
+
+Almost every orbit visits the good points of $\mathcal B_\ell$ infinitely often. Fix a countable base $\mathcal U$ of open sets of the plane. By the ergodic theorem, the forward orbit of almost every $x$ visits $\mathcal B_\ell\cap U'$ for all $U'\in\mathcal U$ with $\mu(\mathcal B_\ell\cap U')>0$. If $w$ is good and $O$ is a neighbourhood of $w$, then each side of $W^s_{loc}(w)$ in $O$ is open and contains such a $U'$. So these orbits visit $\mathcal B_\ell$ on both sides of $W^s_{loc}(w)$ in every neighbourhood of $w$. The set $Y$ of points with these two properties, for the orbit and its translates, has full measure.
+\end{proof}
+
+\subsection{Choice of \texorpdfstring{$x$}{x} and \texorpdfstring{$D$}{D}}
+Fix $x\in Y$ that satisfies Proposition~\ref{pr:unbounded} at all points of its orbit, with $\mu(W^s(f^kx))=0$ for all $k$ and with forward orbit dense in $\supp\mu$. Choose a smooth embedding of $S^1\times[0,1]$ in $D_0\setminus f(D_0)$ whose circles $S^1\times\{t\}$ bound discs $D^{(t)}\supset f(D_0)$. Then $f(D^{(t)})\subset f(D_0)\subset\inter D^{(t)}$ for $0<t<1$. The curves $W^s(f^kx)$, $k\in\Z$, are countably many smooth immersed curves. By Sard's theorem, applied to the coordinate $t$ on each of them, they are all transverse to $\partial D^{(t)}$ for almost every $t$. Fix such a $t$ and put $D=D^{(t)}$. Clearly $\Lambda_D=\Lambda_{D_0}$.
+
+Let $\Gamma$ be the set of connected components of $W^s(f^kx)\cap D$, $k\in\Z$, where components are taken in the topology of the curve. By Proposition~\ref{pr:unbounded} and transversality, every $\gamma\in\Gamma$ is a compact arc with its endpoints in $\partial D$ and all other points in $\inter D$. So $D\setminus\gamma$ has exactly two components, the \emph{sides} of $\gamma$, and their closures are discs. The family $\Gamma$ is countable, and two elements of $\Gamma$ are equal or disjoint.
+
+\begin{lemma}\label{le:gamma}
+\begin{enumerate}
+\item If $\gamma\in\Gamma$ and $\gamma'$ is a component of $f^{-1}(\gamma)\cap D$, then $\gamma'\in\Gamma$.
+\item Every $\gamma\in\Gamma$ is the $C^1$ limit of arcs $\gamma_j\in\Gamma$ contained in a given side of $\gamma$. If $K$ is a compact subset of this side, then $\gamma_j$ separates $\gamma$ from $K$ for all large $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let $\gamma\subset W^s(f^kx)$, and let $\gamma''\supset\gamma'$ be a component of $W^s(f^{k-1}x)\cap D$. Then $f(\gamma'')$ is a connected subset of $W^s(f^kx)\cap f(D)$, and $f(D)\subset D$, so $f(\gamma'')\subset\gamma$ and $\gamma''=\gamma'$.
+
+(2) Let $\gamma\subset W^s(y)$ with $y=f^kx$, and let $\alpha\subset W^s(y)$ be a slightly longer compact arc whose endpoints are outside $D$, with $\alpha\cap D=\gamma$. By Lemma~\ref{le:two} there is $N$ such that $f^N(\alpha)$ is contained in the interior of $W^s_{loc}(f^Ny)$, and this local manifold is the $C^1$ limit, from each side, of manifolds $W^s_{loc}(f^{m_j}x)$. Apply $f^{-N}$. We get arcs $\alpha_j\subset W^s(f^{m_j-N}x)$ that converge to $\alpha$ in the $C^1$ topology, from a given side. They are disjoint from $\alpha$, because the points $f^{m_j}(x)$ are strictly on one side of $W^s_{loc}(f^Ny)$ and local stable manifolds are equal or disjoint. By transversality $\alpha_j\cap D$ is, for large $j$, a single arc $\gamma_j$ close to $\gamma$. The part of $D$ between $\gamma$ and $\gamma_j$ is contained in a neighbourhood of $\gamma$ that shrinks to $\gamma$ when $j\to\infty$. So for large $j$ it does not meet $K$, and $K$ is in the side of $\gamma_j$ that does not contain $\gamma$.
+\end{proof}
+
+\subsection{The quotient}
+For $z,w\in D$ write $z\sim w$ if no $\gamma\in\Gamma$ \emph{separates} $z$ and $w$, that is, has $z$ and $w$ in different sides.
+
+\begin{lemma}\label{le:classes}
+The relation $\sim$ is a closed equivalence relation. Each $\gamma\in\Gamma$ is a class, and each class is a continuum that does not separate the plane.
+\end{lemma}
+\begin{proof}
+We use the following fact. \emph{If $z\notin\gamma\in\Gamma$ and $w\in\gamma$, then some element of $\Gamma$ separates $z$ and $w$.} Indeed, by Lemma~\ref{le:gamma}(2), $\gamma$ is the limit of arcs $\gamma_j\in\Gamma$ in the side of $\gamma$ that contains $z$, and for large $j$ the arc $\gamma_j$ separates $z$ from $\gamma$.
+
+Suppose $z\sim w\sim v$ and that $\gamma$ separates $z$ and $v$. Then $w\in\gamma$, since otherwise $\gamma$ would separate $w$ from $z$ or from $v$. By the fact, $z\not\sim w$, a contradiction. So $\sim$ is transitive. It is closed because separation by a given $\gamma$ is an open condition. Points of the same $\gamma$ are equivalent, because elements of $\Gamma$ are disjoint or equal, and by the fact the class of these points is $\gamma$.
+
+Let $z$ be a point that is on no element of $\Gamma$. For $\gamma\in\Gamma$ let $E_\gamma$ be the closed side of $\gamma$ that contains $z$. By the fact, the class of $z$ is $\bigcap_{\gamma\in\Gamma}E_\gamma$. Every finite intersection of sets $E_\gamma$ is a closed disc, because it is the closure of a component of the complement in $D$ of finitely many disjoint arcs of $\Gamma$. So the class is a decreasing intersection of closed discs, hence a continuum with connected complement.
+\end{proof}
+
+Let $X=D/\!\sim$ and let $\pi:D\to X$ be the projection. As $\sim$ is closed, $X$ is a compact metrizable space. It is connected and locally connected, as a continuous image of $D$. If $\pi(z)\ne\pi(w)$, some $\gamma$ separates $z$ and $w$. The two sides of $\gamma$ are open and saturated, so the point $\pi(\gamma)$ separates $\pi(z)$ and $\pi(w)$ in $X$. A continuum in which any two points are separated by a third one is a dendrite \cite[Chapter~10]{Nadler}. This proves that $X$ is a dendrite and gives (1) in Theorem~\ref{th:tree}.
+
+\begin{lemma}\label{le:g}
+If $z\sim w$ then $f(z)\sim f(w)$. Hence $\pi\circ f=g\circ\pi$ for a continuous map $g:X\to X$.
+\end{lemma}
+\begin{proof}
+Let $C$ be the class of $z$ and $w$, and suppose that $\gamma\in\Gamma$ separates $f(z)$ and $f(w)$. The set $f(C)\subset D$ is connected, so it meets $\gamma$. Hence $C$ meets a component $\gamma'$ of $f^{-1}(\gamma)\cap D$. By Lemma~\ref{le:gamma}(1), $\gamma'\in\Gamma$, so $C=\gamma'$ and $f(C)\subset\gamma$. This contradicts $f(z)\notin\gamma$. Continuity of $g$ follows from the quotient topology.
+\end{proof}
+
+The following lemma produces branch points from triples of arcs of $\Gamma$. We say that $\gamma\in\Gamma$ separates two subsets of $D$ if they are contained in different sides of $\gamma$.
+
+\begin{lemma}\label{le:triple}
+\begin{enumerate}
+\item Let $\gamma_1,\gamma_2,\gamma_3\in\Gamma$ be different, and suppose that none of them separates the other two. Then there is a branch point $b$ of $X$ such that $\pi(\gamma_1),\pi(\gamma_2),\pi(\gamma_3)$ are in three different components of $X\setminus\{b\}$.
+\item Let $b'$ be a branch point given by (1) for another triple $\gamma_1',\gamma_2',\gamma_3'$. If some $\delta\in\Gamma$ separates $\gamma_1\cup\gamma_2\cup\gamma_3$ from $\gamma_1'\cup\gamma_2'\cup\gamma_3'$, then $b\ne b'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+An element of $\Gamma$ is contained in a given side of $\gamma\in\Gamma$ or disjoint from it. Call a side $O$ of an element of $\Gamma$ \emph{small} if it contains at most one of the $\gamma_i$. Of the two sides of $\gamma\in\Gamma$, at least one is small. Let $C\subset D$ be the set of points that are in no small side.
+
+(1) Two sides of elements of $\Gamma$ are nested, or disjoint, or they cover $D$. Two small sides $O,O'$ do not cover $D$: otherwise each $\gamma_i$ would be contained in $O$ or in $O'$, and one of them would contain two of the $\gamma_i$. So two small sides are nested or disjoint. Suppose that finitely many small sides cover $D$. The maximal ones among them are open, disjoint and cover the connected set $D$, so one of them is $D$, which is impossible. By compactness the small sides do not cover $D$, that is, $C\neq\varnothing$.
+
+The set $C$ is one class of $\sim$. Indeed, if $\gamma$ separates $z$ and $w$, then $z$ or $w$ is in a small side, so two points of $C$ are equivalent; and sides are saturated by Lemma~\ref{le:classes}, so $C$ is saturated. Put $b=\pi(C)$.
+
+By hypothesis $\gamma_2$ and $\gamma_3$ are in the same side of $\gamma_1$. By Lemma~\ref{le:gamma}(2) there is an arc $\gamma\in\Gamma$ in this side, close to $\gamma_1$, that separates $\gamma_1$ from $\gamma_2\cup\gamma_3$. So $\gamma_1$ is contained in a small side. The same is true for $\gamma_2$ and $\gamma_3$. Let $W_i$ be the union of the small sides that contain $\gamma_i$. It is open and saturated, it contains $\gamma_i$, and it is disjoint from $C$ and from $\gamma_j$ for $j\ne i$. A small side that meets $W_i$ is contained in $W_i$, because small sides are nested or disjoint. So $(D\setminus C)\setminus W_i$ is a union of small sides, hence open. Therefore $\pi(W_i)$ is open and closed in $X\setminus\{b\}$, it contains $\pi(\gamma_i)$ and not $\pi(\gamma_j)$ for $j\neq i$. This proves (1).
+
+(2) Let $C'$ be the class of $b'$, let $O$ be the side of $\delta$ that contains the $\gamma_i$, and $O'$ the other side. Then $O'$ is small for the first triple and $O$ is small for the second one, so $C\cap O'=\varnothing$ and $C'\cap O=\varnothing$. If $C=C'$, then $C\subset\delta$, so $C=\delta$, because $\delta$ is a class. Then the connected set $O$ is contained in $D\setminus C$ and contains the three arcs $\gamma_i$. This contradicts (1).
+\end{proof}
+
+\begin{remark}\label{re:discs}
+(1) For given $\mu$ and $D$ the dendrite does not depend on $x$. Let $x$ and $x'$ be two admissible points, both with stable manifolds transverse to $\partial D$, and $\Gamma$, $\Gamma'$ their families of arcs. By Lemma~\ref{le:two} and the proof of Lemma~\ref{le:gamma}(2), every arc of one family is the $C^1$ limit, from both sides, of arcs of the other. So two points separated by an arc of $\Gamma$ are separated by an arc of $\Gamma'$, and conversely. This is property P4 in~\cite{CF}.
+
+(2) The dendrites of $D$ and of the trapping disc $f^n(D)$, $n\ge1$, are homeomorphic, by a map that conjugates the induced dynamics. Indeed $f^n$ sends the components of $W^s(f^kx)\cap D$ onto the components of $W^s(f^{k+n}x)\cap f^n(D)$. The discs $f^n(D)$ decrease to $\Lambda_D$.
+\end{remark}
+
+\subsection{Fibres of typical points and entropy}
+\begin{proof}[End of the proof of Theorem~\ref{th:tree}]
+Let $y\in Y$ satisfy Proposition~\ref{pr:unbounded} and $y\notin\bigcup_kW^s(f^kx)$. This holds for almost every $y$. Choose a compact arc $\alpha\subset W^s(y)$ that contains $y$ and has its endpoints outside $D$, in the two branches. As in the proof of Lemma~\ref{le:gamma}, there are arcs $\alpha_j^\pm\subset W^s(f^{k_j^\pm}x)$ that converge to $\alpha$ from its two sides. Let $S_j$ be the thin closed strip between $\alpha_j^-$ and $\alpha_j^+$, closed by two short segments near the endpoints of $\alpha$. For large $j$ these segments are outside $D$, and $S_j$ is contained in any given neighbourhood of $\alpha$. Let $C$ be the class of $y$. If $C\not\subset\alpha$, then for large $j$ the connected set $C$ contains the point $y$ of $\inter S_j$ and a point outside $S_j$, so it meets $\partial S_j\cap D\subset\alpha_j^-\cup\alpha_j^+$. A point of $\alpha_j^\pm\cap D$ is on an element of $\Gamma$, which is then equal to $C$. This gives $y\in W^s(f^kx)$ for some $k$, a contradiction. So $C\subset\alpha$, which is (2).
+
+A compact subset of $W^s(y)$ has iterates whose diameters tend to $0$, so $f$ has zero topological entropy on $C$, in the sense of Bowen. By the inequality of Ledrappier and Walters~\cite{LW},
+\[
+h_\mu(f)\le h_{\pi_*\mu}(g)+\int_Xh_{\mathrm{top}}(f,\pi^{-1}(t))\,d\pi_*\mu(t)=h_{\pi_*\mu}(g)\le h_{\mathrm{top}}(g).
+\]
+The inequality $h_{\mathrm{top}}(g)\le h_{\mathrm{top}}(f|_D)$ holds because $g$ is a factor of $f|_D$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:entropy}]
+As $f$ is $C^\infty$, it has an ergodic measure of maximal entropy $\mu$ on $\Lambda_{D_0}$~\cite{Newhouse}. Its entropy is positive, so $\mu$ is not supported on a periodic orbit. By Ruelle's inequality $\lambda^+(\mu)\ge h_\mu(f)>\max(0,\log(4\abs b))$. Theorem~\ref{th:tree} gives $h_{\mathrm{top}}(g)=h_{\mathrm{top}}(f|_D)$, and $h_{\mathrm{top}}(f|_D)=h_{\mathrm{top}}(f|_{D_0})$ because $\Lambda_D=\Lambda_{D_0}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:sink}]
+A point of $W^s(f^kx)$ has the same limit set as the orbit of $x$, which is $\supp\mu$ and is not the orbit of $z$. So the basin of $z$ is disjoint from every element of $\Gamma$. The connected set $U$ is then in one side of each $\gamma\in\Gamma$, and $\pi(U)$ is a point $t$. If $m$ is the period of $z$, then $g^m(t)=\pi(f^m(z))=\pi(z)=t$. As $U$ is open and contained in $\pi^{-1}(t)$, the last statement follows.
+\end{proof}
+
+\section{A branch point at the classical parameters}\label{sec:branch}
+
+From now on $a=1.4$ and $b=0.3$. The quadrilateral $Q$ has vertices $(-1.33,0.42)$, $(1.32,0.133)$, $(1.245,-0.14)$, $(-1.06,-0.5)$. It is convex, and $f(Q)\subset\inter Q$ \cite{Henon}. We choose the circles in Section~\ref{sec:tree} so that the disc $D$ is convex and as close to $Q$ as we want. All numerical statements in this section hold with a margin that allows this, and are checked by the accompanying programs with outward error bounds.
+
+\subsection{An explicit piece of a stable manifold}
+Let $p=(x_p,bx_p)$, $x_p=0.6313\ldots$, be the fixed point of $f$ in $Q$.
+
+\begin{lemma}\label{le:S}
+There is a continuous increasing function $S:[-0.4,0.43]\to(0.17,0.75)$ such that the graph $V=\{x=S(y)\}$ is contained in $W^s(p)$ and
+\begin{equation}\label{eq:S}
+1-aS(y)^2+y=S(bS(y)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First let $y\in[0,0.33]$. We look for sequences $(x_n)_{n\ge0}$ in $[0.3,0.86]$ with $x_{n}=T_n(x):=\bigl((1+bx_{n-1}-x_{n+1})/a\bigr)^{1/2}$ and $bx_{-1}:=y$, that is, for forward orbits of $f$ starting on the line of height $y$. As $1.4\cdot0.3^2<1-0.86$ and $1.4\cdot0.86^2>1.33-0.3$, the map $T$ sends the convex compact set $[0.3,0.86]^{\mathbb N}$ to itself, so it has a fixed point. Iterating the bounds (program \texttt{stable\_arc.py}), every such sequence is in $[0.50,0.72]$. There the difference $\delta$ of two solutions satisfies $\abs{\delta_n}\le(b\abs{\delta_{n-1}}+\abs{\delta_{n+1}})/(2.8\cdot0.50)$, and $2.8\cdot 0.50=1.4>1.3$.
+
+This gives uniqueness for given $y$, hence continuity in $y$. For two solutions with different $y$, comparison with the sequence $0.3^n$ gives $\abs{\delta_n}\le C\,0.3^n$. Indeed, take $C\ge0.3\abs{\delta_{-1}}$ and $e_n=\max(0,\abs{\delta_n}-C\,0.3^n)$. This sequence is bounded and $e_{-1}=0$. As $\frac{0.3}{0.3}+0.3<1.4$, we have $e_n\le(b\,e_{n-1}+e_{n+1})/1.4$, so $\sup e_n\le\frac{1.3}{1.4}\sup e_n$ and $e_n=0$. Taking for one solution the constant sequence $x_p$, we see that the orbits converge to $p$.
+
+Let $S(y)=x_0$. Then \eqref{eq:S} is the relation for $n=0$. Now let $y<y'$, with solutions $(x_n)$ and $(x_n')$, and put $\Delta_n=x_n'-x_n$ for $n\ge0$ and $\Delta_{-1}=(y'-y)/b>0$. Then $\Delta_{n+1}=b\Delta_{n-1}-c_n\Delta_n$ with $c_n=a(x_n+x_n')\ge1.4$. If $\Delta_0\le0$, then $\Delta_1>0$, and by induction the signs of $\Delta_1,\Delta_2,\dots$ alternate and $\abs{\Delta_{n+1}}\ge c_n\abs{\Delta_n}$. This is impossible for bounded sequences, so $\Delta_0>0$ and $S$ is increasing.
+
+For $y\in[-0.4,0.43]$ the function $s\mapsto as^2+S(bs)$ is increasing on $[0,1.1]$, its value at $0$ is $S(0)\le((1-0.50)/1.4)^{1/2}<0.598<1+y$ and its value at $1.1$ is larger than $1+y$. So \eqref{eq:S} has a unique solution $S(y)$, it increases with $y$, and the point $(S(y),y)$ is mapped by $f$ to the part of $V$ already constructed. 
+
+The bounds on $S$ are obtained by iterating \eqref{eq:S} on a grid of intervals, starting from $0.1\le S\le1.05$. This start is justified as follows. By \eqref{eq:S}, $S^2\le1.43/1.4$. For $y\in[0,0.03]$ the number $bS(y)$ is in $[0.15,0.22]$, where $S\ge((1.15-0.72)/1.4)^{1/2}>0.55$, so $S(y)\le((1.03-0.55)/1.4)^{1/2}<0.5856$. If $S(y)<0.1$ for some $y\geq -0.4$, then $bS(y)<0.03$ and \eqref{eq:S} gives $S(y)^2\ge(0.6-0.5856)/1.4\ge0.01$, a contradiction.
+\end{proof}
+
+Put $P(x)=ax^2-1+S(bx)$ for $\abs x\le1.33$. By \eqref{eq:S} and the monotonicity of $S$, for $\abs{x}\le1.33$ and $\abs y\le 0.43$,
+\begin{equation}\label{eq:side}
+f(x,y)\text{ is to the right of }V\iff y>P(x),\qquad f(x,y)\in V\iff y=P(x),
+\end{equation}
+and to the left of $V$ if and only if $y<P(x)$. For $x>0$, a point $(x,y)$ is on the right of $V$ if and only if $y<P(x)$. The curve $\{y=P(x)\}$ is contained in $W^s(p)$. We have $P<-0.4$ on $[-0.3,0]$, and $P$ is increasing on $[0,1.33]$. By \eqref{eq:S} and since $S\ge0.17$ is increasing, $S$ has Lipschitz constant at most $1/(2a\cdot0.17)<2.11$, so $P$ is decreasing on $[-1.33,-0.3]$, at a rate at least $0.84-0.3\cdot2.11>0.2$. On $[0.28,1.33]$ it increases at a rate at least $2.8\cdot0.28>0.7$. Let
+\begin{gather*}
+B=\{(x,y)\in D:y>P(x)\},\\
+A=\{(x,y)\in D: x<0,\ y<P(x)\},\qquad C=\{(x,y)\in D:x>0,\ y<P(x)\}.
+\end{gather*}
+See Figure~\ref{fig}. By \eqref{eq:side}, for $z\in D$,
+\begin{equation}\label{eq:trans}
+f(z)\in C\iff z\in B .
+\end{equation}
+
+\begin{lemma}\label{le:connected}
+The sets $A$, $C$, $\overline B\cup A$ and $\overline B\cup C$ are connected, where closures are taken in $D$.
+\end{lemma}
+\begin{proof}
+From a point of $A$ one can move horizontally to the left inside $A$, up to $\partial D$, because $P$ is decreasing for $x<-0.3$ and the lower edge of $Q$ is above $-0.4$ for $x\ge-0.3$. The part of $\partial D$ reached in this way is an arc near the left edge of $Q$, where $P>0.8$. So $A$ is connected.
+
+From a point of $C$ one can move horizontally to the right inside $C$, up to $\partial D$, because $P$ is increasing for $x>0$. We show that the points of $\partial D$ with $x>0$ and $y<P(x)$ form an arc. On the right edge of $Q$ all points are of this kind, since $P(1.24)>0.43$. The upper edge is decreasing and $P$ is increasing, so on it these points are those to the right of one point. The lower edge has slope less than $0.16$. For $0\le x\le0.28$ it is above the graph of $P$, since there $P(x)\le P(0.2)<-0.36$ for $x\le0.2$ and $P(x)\le P(0.28)<-0.305$ for $x\geq0.2$, while the edge is above $-0.335$ and $-0.304$ respectively. For $x\ge0.28$ the function $P$ grows faster than the edge. So on the lower edge these points are also those to the right of one point. Hence $C$ is connected.
+
+From a point of $B$ one can move up inside $B$ to the upper part of $\partial D$. The upper edge of $Q$ has slope between $-0.11$ and $0$, while $P$ decreases at a rate larger than $0.2$ for $x<-0.3$ and $P$ increases for $x>0$, so the points of the upper edge that are above the graph of $P$ form an arc. Hence $B$ is connected. Finally $\overline B$ meets the closures of $A$ and $C$ along the graph of $P$, which consists of points of $\overline A$ or $\overline C$.
+\end{proof}
+
+\subsection{Orbits that alternate}
+\begin{lemma}\label{le:alt}
+Let $E\subset\Lambda_Q$ be the set of points whose full orbit is alternately in $\overline B$ and in $\overline C$. Then $h_{\mathrm{top}}(f|_E)\le\frac12\log2$.
+\end{lemma}
+\begin{proof}
+Let $E_C$ be the set of points $z$ with $f^{2k}(z)\in\overline C$ and $f^{2k+1}(z)\in\overline B$ for all $k\in\Z$. It is compact, $f^2(E_C)=E_C$, and $E=E_C\cup f(E_C)$. (It can be smaller than $E\cap\overline C$, because $\overline B\cap\overline C$ contains $V\cap D$.) Points $(x,y)$ of $f(E_C)$ have $\abs x<0.9$, since $S<0.75$ and $P(-0.9)>0.43$. So points of $E_C$ have $y\ge-0.27$ and $x\ge S(-0.27)>0.28$. These bounds are the input of the program \texttt{alternating.py}. It shows that every point of $f(E_C)$ has $\abs x>0.14$. So the sign of $x$ at the odd times defines a continuous map $\sigma:E_C\to\{+,-\}^\Z$, equivariant for $f^2$ and the shift. We claim that $\sigma$ is injective, which gives $h_{\mathrm{top}}(f^2|_{E_C})\le\log2$ and the lemma.
+
+Let $(x_n)$, $(x_n')$ be the first coordinates of two orbits with the same signs, and $\delta_n=\abs{x_n-x'_n}$. From $x_{n+1}=1-ax_n^2+bx_{n-1}$ and since $x_n,x_n'$ have the same sign,
+\begin{equation}\label{eq:delta}
+2a\min(\abs{x_n},\abs{x'_n})\,\delta_n\le\delta_{n+1}+b\,\delta_{n-1}.
+\end{equation}
+For each word of 7 consecutive signs the program encloses the corresponding coordinates by interval constraint propagation, and finds positive weights $v_n$, depending only on the word around time $n$, bounded and bounded away from $0$, such that $(v_{n+1}+bv_{n-1})/(2a\min\abs{x_n})\le0.91\,v_n$ for all admissible words. With \eqref{eq:delta}, $\sup_n\delta_n/v_n\le0.91\sup_n\delta_n/v_n$. The supremum is finite, so $\delta_n=0$ for all $n$.
+\end{proof}
+
+\begin{lemma}\label{le:A}
+No point of $\Lambda_Q$ has its full orbit in $\overline A$.
+\end{lemma}
+\begin{proof}
+Let $(x_n)$ be the first coordinates of such an orbit. Points of $\overline A$ have $x<-0.3$. So $1-ax_n^2+bx_{n-1}<-0.3$ with $bx_{n-1}\ge-0.4$, which gives $x_n^2>0.9/1.4$ and $x_n<-0.8$. By \eqref{eq:delta}, the differences of two such orbits satisfy $2.24\,\delta_n\le\delta_{n+1}+0.3\,\delta_{n-1}$, so they vanish. Hence the orbit is the fixed point $q=(-1.1313\ldots,-0.3394\ldots)$, which is not in $Q$: at the height of $q$ the left edge of $Q$ has $x=-1.107\ldots$
+\end{proof}
+
+\begin{proposition}\label{pr:charge}
+Let $\mu$ be an ergodic measure on $\Lambda_Q$ with $h_\mu(f)>\frac12\log2$. Let $K=\{z\in B: f^2(z)\in A\}$. Then $\mu(A)$, $\mu(C)$ and $\mu(K)$ are positive.
+\end{proposition}
+\begin{proof}
+The curve $\{y=P(x)\}$ is contained in $W^s(p)$ and has measure $0$. By \eqref{eq:trans}, $\mu(C)=\mu(B)$. If this is $0$, almost every orbit is in $A$, which contradicts Lemma~\ref{le:A}. So $\mu(B)=\mu(C)>0$. By \eqref{eq:trans} points of $B$ go to $C$, and no point of $C$ goes to $C$. If the set $C_1=\{w\in C:f(w)\in A\}$ has measure $0$, then almost every orbit that visits $C$ alternates between $C$ and $B$ from then on. By ergodicity almost every full orbit does, $\mu(E)=1$, and Lemma~\ref{le:alt} gives $h_\mu(f)\le\frac12\log2$, a contradiction. So $\mu(C_1)>0$, hence $\mu(A)>0$. By \eqref{eq:trans}, $K=f^{-1}(C_1)\cap D$ and $\mu(K)=\mu(C_1)>0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\textwidth]{fig1.pdf}
+\caption{Left: the quadrilateral $Q$, the attractor, the two arcs of $W^s(p)$ in the graph of $P$ (thick), the regions $A$, $B$, $C$, and the region $K$ (grey). Right: the three points of $X$ given by the proof of Theorem~\ref{th:branch}; none separates the other two. The figure is an illustration and is not used in the proofs.}\label{fig}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:branch}]
+Since $h_\mu(f)>\frac12\log2>\log1.2$, Theorem~\ref{th:tree} applies. The set $\supp\mu$ meets the open sets $A$, $C$ and $K$, and the forward orbit of $x$ is dense in $\supp\mu$. So there are arcs $\gamma_1,\gamma_2,\gamma_3\in\Gamma$ that contain points of the forward orbit of $x$ in $A$, $C$ and $K$ respectively. These points are in $\Lambda_Q$. The leaves of $\Gamma$ are different from $W^s(p)$, since $\supp\mu$ is not a point. Hence no element of $\Gamma$ meets $W^s(p)$. The boundaries in $D$ of $A$, $C$ and $K$ are contained in $W^s(p)$, because $f$ and $f^2$ map them into the graph of $P$ or into $V$. Therefore $\gamma_1\subset A$, $\gamma_2\subset C$ and $\gamma_3\subset K\subset B$.
+
+By Lemma~\ref{le:connected}, $\overline B\cup C$ is connected. It contains $\gamma_2$ and $\gamma_3$ and is disjoint from $A\supset\gamma_1$, so $\gamma_1$ does not separate $\gamma_2$ and $\gamma_3$. In the same way $\gamma_2$ does not separate $\gamma_1$ and $\gamma_3$.
+
+Consider the segment $J=\{y=-0.25,\ -0.49\le x\le0.36\}$. It is contained in $D$, its left endpoint is in $A$ and its right endpoint in $C$, because $S(-0.25)<0.346$ and the other solution of $P(x)=-0.25$ is larger than $-0.481$. For $z\in J$ the first coordinate $X$ of $f(z)$ satisfies $0.41<X\le0.75$, and the second one is at least $-0.15$. So the first coordinate of $f^2(z)$ is at least $1-1.4\cdot0.75^2-0.15>0$ and $f^2(z)\notin A$. Thus $J\cap K=\varnothing$. The set $A\cup J\cup C$ is connected, contains $\gamma_1$ and $\gamma_2$, and is disjoint from $K\supset\gamma_3$. So $\gamma_3$ does not separate $\gamma_1$ and $\gamma_2$.
+
+The points $\pi(\gamma_1)$, $\pi(\gamma_2)$, $\pi(\gamma_3)$ of $X$ are different, and by the above none of them separates the other two in $X$. By Lemma~\ref{le:triple}(1) there is a branch point $t$ of $X$ such that the three points are in different components of $X\setminus\{t\}$. The set $\pi(\Lambda_Q)$ is a continuum that contains the three points, so it contains $t$, and $t$ is also a branch point of $\pi(\Lambda_Q)$.
+\end{proof}
+
+\subsection{Five branch points}\label{sec:five}
+Let $o\in\Lambda_D$ be a saddle periodic point. We shall use the following condition on $o$, $D$ and $\mu$.
+\begin{itemize}
+\item[(H)] The component $\gamma_o$ of $W^s(o)\cap D$ that contains $o$ is a compact arc with its endpoints in $\partial D$ and its other points in $\inter D$, and it is the $C^1$ limit of arcs of $\Gamma$ from each side.
+\end{itemize}
+If $\gamma_o$ is transverse to $\partial D$, then by the inclination lemma (H) holds if $\supp\mu$ is a hyperbolic set that contains $o$ and has points accumulating at $o$ from both sides of $W^s_{loc}(o)$.
+
+\begin{lemma}\label{le:muE}
+At the classical parameters, the set $E$ of Lemma~\ref{le:alt} is a transitive hyperbolic set, $f^2|_{E_C}$ is conjugate to the full shift on two symbols, and $E$ carries an ergodic measure $\mu_E$ with $\supp\mu_E=E$ and entropy $\frac12\log2$. For a suitable $D$ close to $Q$, condition {\rm(H)} holds for $\mu_E$ and $o=p$.
+\end{lemma}
+
+The horseshoe in this lemma is not new. Silveira~\cite{Silveira2} announced, with a computer-assisted proof by covering relations and cone conditions, a uniformly hyperbolic set on which $f^2$ is conjugate to the full shift on two symbols. It is probably the same set, up to one iterate of $f$, but we did not check this. We give a proof because we need the position of the set with respect to $V$ and $p$, and condition (H). These points are not in~\cite{Silveira2}.
+
+\begin{proof}
+Let $V'$ be the left arc of the graph of $P$ in $D$, and $H=\{w\in\overline C:f(w)\in\overline B\}$. This is the part of $\overline C$ between $V$ and the curve $R_1=\{w\in \overline C:f(w)\in V'\}$.
+
+We claim that for every path $c$ in $H$ from $V$ to $R_1$, the path $f^2(c)$ contains two paths in $H$ from $V$ to $R_1$, one coming from the points of $f(c)$ with $x>0$ and the other from the points of $f(c)$ with $x<0$. Indeed $f(c)$ is a path in $\overline B$ from $V$ to $V'$, so it contains a point $f(w)=(0,y)$ with $w=(x_w,y_w)\in H$ and $y=bx_w$. As $y_w>-0.3$ on $\overline C$ and $ax_w^2=1+y_w$, we have $x_w>0.70$ and $y>0.21$. Then $f(0,y)=(1+y,0)$, and the first coordinate of $f(1+y,0)$ is less than $1-1.4\cdot1.21^2<-1.04$. This point is to the left of $V'$, because $V'$ is contained in $\{x>-0.9\}$. So $f^2(c)\subset\overline C$ starts on $V$, goes to the right of $R_1$, and returns to $V$, which proves the claim.
+
+By the same estimate $f(1.21,0)$ is to the left of $V'$, so the segment $\{y=0\}\cap Q$ contains a path in $H$ from $V$ to $R_1$. By induction every finite word of signs is realized by a forward orbit, and by compactness every bi-infinite word is realized by an orbit in $E$. With the injectivity proved in Lemma~\ref{le:alt}, $\sigma:E_C\to\{+,-\}^{\Z}$ is a homeomorphism. Let $\nu$ be the measure on $E_C$ that corresponds to the $(\frac12,\frac12)$ Bernoulli measure, and $\mu_E=\frac12(\nu+f_*\nu)$. The point $p$ corresponds to the constant word $+$.
+
+\emph{Hyperbolicity.} A bounded orbit of tangent vectors over an orbit in $E$ has first components $\xi_n$ with $\xi_{n+1}=-2ax_n\xi_n+b\xi_{n-1}$. So \eqref{eq:delta} holds for $\delta_n=\abs{\xi_n}$, with $\min(\abs{x_n},\abs{x_n'})$ replaced by $\abs{x_n}$. The weights in the proof of Lemma~\ref{le:alt} give $\xi_n=0$ for all $n$. A compact transitive invariant set of a diffeomorphism without non-zero bounded tangent orbits is hyperbolic, by results of Sacker and Sell~\cite{SS} and of Churchill, Franke and Selgrade~\cite{CFS}. The splitting has one stable and one unstable direction, since $p\in E$ is a saddle.
+
+\emph{Condition {\rm(H)}.} The curve $V$ is transverse to the upper and lower edges of $Q$, since its slope is larger than $1/2.11>0.16$. So for $D$ close to $Q$ the set $V\cap D$ is a compact arc transverse to $\partial D$. The points $z_k\in E_C$ whose word is $+$ at all times except at time $k$ tend to $p$ when $k\to+\infty$. They are not on $V$, since the word of a point of $V$ has only signs $+$ at non-negative times. As they are in $\overline C$, they are to the right of $V$. The points $f(z_k)\in\overline B$ also tend to $p$, and they are to the left of $V$. Now (H) follows from the continuity of the stable manifolds of $E$ on compact pieces and from the density of the orbit of $x$ in $E$.
+\end{proof}
+
+\begin{proposition}\label{pr:class}
+Let $f$ be a map~\eqref{eq:henon}, $D_0$ a trapping disc, $o\in\Lambda_{D_0}$ a saddle periodic point, and $\mu$ an ergodic measure as in Theorem~\ref{th:tree} that is homoclinically related to $o$. Let $D=D^{(t)}$ be as in Section~\ref{sec:tree}, and also transverse to the stable manifold $W^s(O)$ of the orbit $O$ of $o$; this holds for almost every $t$. Then $z\not\sim w$ if and only if a component of $W^s(O)\cap D$ that is a compact arc separates $z$ and $w$ in $D$. So $X$ and $g$ are the same for all these measures $\mu$ with admissible $D$.
+\end{proposition}
+\begin{proof}
+We use the inclination lemma of Buzzi, Crovisier and Sarig~\cite[Section~2]{BCS}: there is an invariant set $Y^0$ of full measure such that, for every $y\in Y^0$, every compact arc $\alpha\subset W^s(y)$ and every arc $\Delta$ that has a transverse intersection with $W^u(y)$, there are arcs $\Delta_k\subset\Delta$ and times $n_k\to\infty$ such that $f^{-n_k}(\Delta_k)\to\alpha$ in the $C^1$ topology. By Remark~\ref{re:discs}(1) we may choose $x$ in $Y^0$ and such that the two transverse intersections with the manifolds of $O$ exist for all points of its orbit.
+
+Let $\gamma\in\Gamma$ separate $z$ and $w$, with $\gamma\subset W^s(y)$, $y=f^kx$, and let $\alpha\supset\gamma$ be as in the proof of Lemma~\ref{le:gamma}(2). Let $\Delta$ be a small arc of $W^s(O)$ through a transverse intersection point with $W^u(y)$. The lemma gives arcs $f^{-n_k}(\Delta_k)\to\alpha$, and they are contained in $W^s(O)$ because this set is invariant. As $\alpha$ is transverse to $\partial D$, we get components of $W^s(O)\cap D$ close to $\gamma$. They are compact arcs that separate $z$ and $w$.
+
+Conversely, let a compact arc $\kappa$ of $W^s(o')\cap D$, $o'\in O$, separate $z$ and $w$, and let $\alpha\supset\kappa$ be a slightly longer arc in $W^s(o')$ with endpoints outside $D$. By assumption $W^s(x)$ has a transverse intersection with $W^u(o'')$ for some $o''\in O$. Let $j\to\infty$ in the class modulo the period of $O$ for which $f^{-j}(o'')=o'$. By the usual inclination lemma for the saddle $o'$, $\alpha$ is the $C^1$ limit of arcs of the curves $W^s(f^{-j}x)$. As above, some element of $\Gamma$ separates $z$ and $w$.
+\end{proof}
+
+\begin{lemma}\label{le:big}
+At the classical parameters there is a transitive hyperbolic set $E'\subset\Lambda_Q$ that contains $p$ and has entropy larger than $0.4189$. It carries an ergodic measure of maximal entropy, and this measure is in $\mathcal M_p$.
+\end{lemma}
+\begin{proof}
+The first coordinates of an orbit of $f$ satisfy $x_{n+1}=1-ax_n^2+bx_{n-1}$. For a sequence of signs $s\in\{+,-\}^\Z$ the orbits with $x_n\neq0$ of sign $s_n$ are the fixed points of
+\[
+T(x)_n=s_n\bigl((1+bx_{n-1}-x_{n+1})/a\bigr)^{1/2}.
+\]
+The program \texttt{big\_horseshoe.py} finds a set $\mathcal W$ of $90559$ words of length $25$ ($6$ past signs, the present sign and $18$ future signs), closed intervals $I_w\not\ni0$ and numbers $v_w\geq1$, $w\in\mathcal W$. Let $\Sigma$ be the subshift of finite type of the sequences $s$ whose words $w_n=s_{n-6}\dots s_{n+18}$ are all in $\mathcal W$. The program checks with outward rounding that, for all $s\in\Sigma$:
+\begin{enumerate}
+\item[(a)] if $x_{n\pm1}\in I_{w_{n\pm1}}$, then $1+bx_{n-1}-x_{n+1}>0$ and $T(x)_n\in I_{w_n}$;
+\item[(b)] $v_{w_{n+1}}+b\,v_{w_{n-1}}\le0.998\cdot2a\,v_{w_n}\min\{\abs t:t\in I_{w_n}\}$;
+\item[(c)] if $x_{n-1}\in I_{w_{n-1}}$ and $x_n\in I_{w_n}$, then $(x_n,bx_{n-1})\in\inter Q$.
+\end{enumerate}
+It also checks that $\Sigma$ is irreducible and contains the constant sequence $+$, and that the spectral radius of its transition matrix is larger than $e^{0.4189}$, by the Collatz--Wielandt inequality.
+
+By (a), $T$ is a continuous map of the compact convex set $\prod_nI_{w_n}\subset\R^\Z$ to itself, so it has a fixed point by the Schauder--Tychonoff theorem. By \eqref{eq:delta} and (b), it is unique, as in the proof of Lemma~\ref{le:alt}. By (c) the corresponding orbit is in $Q$, hence in $\Lambda_Q$. Let $E'$ be the set of the points $(x_0,bx_{-1})$ obtained in this way. By uniqueness and compactness, the map $\Sigma\to E'$ is a homeomorphism that conjugates the shift to $f$. The constant sequence $+$ gives $p$. The set $E'$ is hyperbolic by (b) and the argument in the proof of Lemma~\ref{le:muE}.
+
+The measure of maximal entropy of $\Sigma$ is ergodic and has full support. Its image satisfies \eqref{eq:cond} by Ruelle's inequality, since $0.4189>\log1.2$. Almost every orbit of it passes arbitrarily close to $p$ in $E'$, where the local stable and unstable manifolds of $E'$ intersect transversally. So it is homoclinically related to $p$.
+\end{proof}
+
+\begin{corollary}\label{co:hc}
+Let $HC(p)$ be the homoclinic class of $p$ at the classical parameters. All ergodic measures on $HC(p)$ of entropy larger than $\log1.2$ are in $\mathcal M_p$. For the dendrite of Theorem~\ref{th:five}, $h_{\mathrm{top}}(g)\ge h_{\mathrm{top}}(f|_{HC(p)})>0.4189$.
+\end{corollary}
+\begin{proof}
+The map $f|_D$ extends to a diffeomorphism of the sphere, with the same homoclinic class of $p$, because $W^u(p)\subset\Lambda_Q$. By~\cite[Theorem~2]{BCS}, every ergodic measure of positive entropy on $HC(p)$ is homoclinically related to $p$, and there is a measure of maximal entropy on $HC(p)$. Condition \eqref{eq:cond} follows from Ruelle's inequality. As $E'$ is a transitive hyperbolic set with a dense set of points homoclinic to $p$, it is contained in $HC(p)$. Now use Theorem~\ref{th:tree}(3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:five}]
+Part (3) is Lemma~\ref{le:big} with Theorem~\ref{th:tree}(3), and part (1) is Proposition~\ref{pr:class}. The set of parameters $t$ of Section~\ref{sec:tree} that are not admissible for a given measure has measure $0$. So we can choose $D$ admissible at the same time for $\mu_E$, for the measure of Lemma~\ref{le:big} and for the measure of maximal entropy of $HC(p)$ used in Corollary~\ref{co:hc}. We prove (2).
+The measure $\mu_E$ is homoclinically related to $p$, because $E$ is a transitive hyperbolic set that contains $p$: almost every orbit in $E$ passes arbitrarily close to $p$, where the local stable and unstable manifolds intersect transversally. So $\mu_E\in\mathcal M_p$, and by (1) it is enough to consider $\mu_E$.
+
+Choose $D$ close to $Q$ such that (H) holds for $p$ and $W^s(p)$ is transverse to $\partial D$. For $i\ge0$, $f^{-i}(V)\cap D$ is a finite union of disjoint arcs with endpoints in $\partial D$: it is a compact one-dimensional submanifold of $D$ with boundary in $\partial D$, and it contains no closed curve because $W^s(p)$ is an injectively immersed line. By (H) and transversality, each of these arcs is the $C^1$ limit of arcs of $\Gamma$ from each side. So the argument of Lemma~\ref{le:classes} shows that each of them is a fibre of $\pi$.
+
+Let $n=7$, and let $R$ be a component of the complement in $D$ of the arcs $f^{-i}(V)\cap D$, $0\le i\le n$. By \eqref{eq:side} the common boundaries of $A$, $B$, $C$ are in $f^{-1}(V)$, so all points of $R$ have the same itinerary of length $n$ in the regions $A,B,C$. If $D\setminus R$ has at least three components, then $R$ has at least three boundary arcs $\kappa_1,\kappa_2,\kappa_3$, and none of them separates the other two. Hence $X$ has a branch point $b_R$ that lies, for each $i$, in the component of $X\setminus\{\pi(\kappa_i)\}$ that contains $\pi(R)$. If $R\ne R'$ are two such regions, one of the arcs $\kappa$ separates $R$ from $R'$. It can be taken in the boundary of $R$, and then $\pi(\kappa)$ separates $b_R$ from $b_{R'}$, or $b_{R'}=\pi(\kappa)$. The second case is impossible, because $D\setminus\kappa$ has two components, so $\pi(\kappa)$ is not a branch point. So $b_R\neq b_{R'}$.
+
+Suppose moreover that three components of $D\setminus R$ contain points $q_1,q_2,q_3$ of $\Lambda_Q$ that are on none of the arcs $f^{-i}(V)$, $0\le i\le n$. Choose for $\kappa_i$ the boundary arc of $R$ that separates $q_i$ from $R$. Then the points $\pi(q_i)$ are in different components of $X\setminus\{b_R\}$. As in the proof of Theorem~\ref{th:branch}, the continuum $\pi(\Lambda_Q)$ contains $b_R$, and $b_R$ is one of its branch points.
+
+The program \texttt{branch\_points.py} finds five such regions. It covers $Q$ by $2500\times1250$ rectangles and encloses the first seven points of the orbit of each rectangle, with outward rounding. It then finds, for five different itineraries, a connected union $Y$ of rectangles with this itinerary such that at least three components of $Q\setminus Y$ contain rectangles with other itineraries. The region $R\supset Y$ then has the required property, also for $D$ close enough to $Q$. The itineraries are
+\[
+AAABCBC,\quad ABCBCBC,\quad BCBCAAB,\quad BCBCBCA,\quad CBCAABC .
+\]
+The program \texttt{periodic.py} certifies more than 1000 periodic points of $f$ in $Q$, with exact rational arithmetic and an error of at most $10^{-9}$ for each. They belong to $\Lambda_Q$. For the last four itineraries, three components of $Q\setminus Y$ contain rectangles with another itinerary and with one of these periodic points in their interior. So four of the points $b_R$ are branch points of $\pi(\Lambda_Q)$.
+\end{proof}
+
+\begin{remark}
+For the itinerary $AAABCBC$ our periodic points lie in fewer than three of the components. We do not know whether this branch point is in $\pi(\Lambda_Q)$. The program finds the same numbers, five and four, for itineraries of length $8$ and $9$ on a grid of $5000\times2500$ rectangles. These are lower bounds.
+\end{remark}
+
+\begin{remark}
+Better rigorous lower bounds are known for the entropy of the whole map $f|_Q$: $0.4300$ by Galias~\cite{Galias2}, $0.4320$ by Day, Frongillo and Trevi\~no~\cite{DFT}, and $0.4646$ by Newhouse, Berz, Grote and Makino~\cite{NBGM}. Galias and Zgliczy\'nski~\cite{GZ} proved the bound $0.3381$ and the existence of infinitely many homoclinic and heteroclinic orbits. What Lemma~\ref{le:big} adds is that the entropy is carried by one uniformly hyperbolic set that contains $p$, hence by the homoclinic class of $p$. According to~\cite{AR} the bound $0.4646$ is obtained from transverse homoclinic points of $p$. If so, it holds for $HC(p)$ and for the map $g$ of Theorem~\ref{th:five}. We do not use this. The constant $0.4189$ is not optimal for our method.
+\end{remark}
+
+\section{No unimodal model}\label{sec:unimodal}
+
+\begin{lemma}\label{le:noper}
+At $a=7/5$, $b=3/10$, the map $f$ has no cycle of period $3$ or $5$ in $\R^2$.
+\end{lemma}
+\begin{proof}
+For $n=3$ and $n=5$ we eliminate $y$ from $f^{(n+1)/2}(x,y)=f^{-(n-1)/2}(x,y)$, whose solutions are the fixed points of $f^n$. The resultant is a polynomial $R_n\in\mathbb Q[x]$ of degree $2^n$. Exact factorization gives $R_n=R_1H_n$ up to a constant, where $R_1=1-0.7x-1.4x^2$ vanishes at the two fixed points of $f$, and $H_n$ is irreducible over $\mathbb Q$. Sturm's theorem shows that $R_n$ has exactly two real roots, so $H_n$ has none. If $(x,y)\in\R^2$ is a point of a cycle of period $n$, then $R_n(x)=0$, so $x$ is the abscissa of a fixed point. This holds for all points of the cycle, and since $y$ is $b$ times the abscissa of the preceding point, all points of the cycle are among the four points $(x,bx')$ with $x,x'$ roots of $R_1$. If $x_0,x_1,x_2$ are consecutive abscissae then $x_2=1-ax_1^2+bx_0=x_1+b(x_0-x_1)$, since $1-ax_1^2=(1-b)x_1$. As $x_2$ is also a root of $R_1$ and $0<b<1$, this forces $x_0=x_1=x_2$, and the point is fixed.
+\end{proof}
+
+This is consistent with the work of Galias~\cite{Galias}, who proved the existence of cycles of all periods except 3 and 5 for the classical map.
+
+\begin{proof}[Proof of Theorem~\ref{th:unimodal}]
+Suppose $h_{\mathrm{top}}(g)=\log s$ with $s>\lambda_5$. By Milnor and Thurston~\cite{MT}, $g$ is semiconjugate, by a monotone map $\psi$, to the tent map of slope $s$. This tent map has a cycle of period 5, since $s>\lambda_5$~\cite{BGMY}. If $t$ is a point of it, $\psi^{-1}(t)$ is a compact interval mapped into itself by $g^5$, so it contains a fixed point $t'$ of $g^5$, and the $g$-period of $t'$ is 5.
+
+Let $F=\varphi^{-1}(t')$. Then $f^5(F)\subset F$. The set $F_\infty=\bigcap_{k\ge0}f^{5k}(F)$ is a continuum with $f^5(F_\infty)=F_\infty$. It does not separate the plane, because it is a decreasing intersection of continua with connected complements. The map $f^5$ is a homeomorphism of the plane that reverses orientation. By Bell's theorem~\cite{Bell}, which extends the Cartwright--Littlewood theorem to all homeomorphisms of the plane, $f^5$ has a fixed point $z\in F_\infty$. The period of $z$ under $f$ divides $5$. It is not 1, because $\varphi(z)=t'$ is not fixed by $g$. So $f$ has a real cycle of period 5, which contradicts Lemma~\ref{le:noper}.
+\end{proof}
+
+\begin{remark}
+The same argument, applied to $\pi$, shows that the map $g$ of Corollary~\ref{co:classical} has no periodic point of period 3 or 5. More generally, every period of $g$ is a period of $f|_Q$.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{th:unimodal} applies to all the maps $x\mapsto1-c\abs x^d$, $c>0$, $d\ge1$, on an invariant interval. None of them, for any exponent $d$, is a model with the right entropy for the classical H\'enon map.
+\end{remark}
+
+\section{The number of branch points}\label{sec:number}
+
+We return to a general map $f$ and to $D$, $\mu$, $x$, $\Gamma$, $\pi:D\to X$ as in Section~\ref{sec:tree}. The number of branch points depends on how stable and unstable curves meet.
+
+\begin{proposition}\label{pr:finite}
+Suppose that the chain recurrent set of $f|_D$ consists of finitely many sinks and of a hyperbolic basic set $\Lambda'=\supp\mu$, and that every component of $W^s(\Lambda')\cap D$ is a compact arc transverse to $\partial D$. Then $X$ has finitely many branch points.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be the complement in $D$ of the basins of the sinks. It is compact and equal to $W^s(\Lambda')\cap D$. In this proof components of $L$ are connected components of this closed set. We first show that $L$ is a lamination near each component $\ell$ of $L$. Let $U$ be a small neighbourhood of $\Lambda'$. Points of $L$ close to $\ell$ enter $U$ after a fixed time $N$, and stay in $U$ forever if they are close enough to $\ell$ and $N$ is large. Otherwise a limit of the first exit points would be a point $w\in L\setminus U$ whose backward orbit stays in $\overline U$. It would be asymptotic to $\Lambda'$ in both time directions, hence chain recurrent, which is excluded. So near $\ell$ the set $L$ is contained in the image under $f^{-N}$ of the local stable lamination of $\Lambda'$, and by transversality the components of $L$ close to $\ell$ are arcs parallel to $\ell$.
+
+Hence each $\ell$ has a closed strip $B_\ell\supset\ell$ whose two sides are components of $L$, in which all components of $L$ are parallel, and which contains a neighbourhood of $\ell$ in $L$; if $L$ does not accumulate on $\ell$ from one side, we take $\ell$ as the corresponding side of $B_\ell$. Finitely many strips cover $L$. Their sides are finitely many disjoint arcs, which cut $D$ into finitely many regions. A region that is not in a strip is disjoint from $L$, hence from $\Gamma$, and its closure is contained in one fibre. Call it a free region.
+
+The arcs of $\Gamma$ are dense in $L$, since the orbit of $x$ is dense in $\Lambda'$. Let $C$ be a fibre that contains no free region. In a strip, $C$ is an arc, or the part between two parallel arcs. A region that is contained in a strip lies between two parallel arcs, so it has at most two boundary arcs. As $C$ meets only such regions and their boundary arcs, $C$ is an arc or a strip between two parallel arcs, $D\setminus C$ has at most two components, and $\pi(C)$ is not a branch point. Different branch points thus have fibres that contain different free regions, and there are finitely many of these.
+\end{proof}
+
+Condition (H) was defined in Section~\ref{sec:five}.
+
+\begin{theorem}\label{th:tangency}
+Let $o\in\Lambda_D$ be a saddle periodic point that satisfies {\rm(H)}. Let $\gamma_0$ be an arc of a stable manifold with the properties required of $\gamma_o$ in {\rm(H)}. Suppose that $W^u(o)$ touches $\gamma_0$ at a point $\tau\in\inter D$, $\tau\neq o$, without crossing it: the two curves are tangent at $\tau$, and near $\tau$ the curve $W^u(o)\setminus\{\tau\}$ is strictly on one side of $\gamma_0$. Then $X$ has infinitely many branch points.
+\end{theorem}
+
+A quadratic homoclinic or heteroclinic tangency satisfies the condition on $\tau$.
+
+\begin{proof}
+Let $F=f^{2m}$, where $m$ is the period of $o$. Then $F$ preserves each branch of $W^u(o)$. The discs $F^n(D)$ decrease to $\Lambda_D$, which has area $0$ because $\abs b<1$. As in Lemma~\ref{le:gamma}(1), the components of $F^{-n}(\gamma)\cap D$ belong to $\Gamma$ for $\gamma\in\Gamma$ and $n\ge0$.
+
+Take a box $N\subset\inter D$ around $\tau$ with $C^1$ coordinates $(s,t)\in[-r,r]\times[-q,q]$ such that $\tau=(0,0)$, $\gamma_0\cap N=\{t=0\}$, and the piece $\ell$ of $W^u(o)$ through $\tau$ is the graph of a continuous function $\psi:[-r,r]\to[0,q]$ with $\psi(0)=0$ and $\psi(s)>0$ for $s\ne0$. We take $N$ so small that $o\notin\ell$. As $\ell$ is a compact piece of $W^u(o)$, the sets $F^{-n}(\ell)$ converge to $o$, and for large $n$ they are disjoint from $\gamma_o$, because $W^u_{loc}(o)$ meets $\gamma_o$ only at $o$ near $o$. For every $\varepsilon>0$ there are arcs $\gamma^+,\gamma^-\in\Gamma$ that meet $N$ exactly in the graphs of continuous functions $h^+$ and $h^-$ with $0<h^+<\varepsilon$ and $-\varepsilon<h^-<0$.
+
+\emph{Step 1: an arc that leaves $F^n(D)$.} Fix $\gamma^+$ with $h^+<\min(\psi(-r),\psi(r))$ on $[-r,r]$. Since $h^+(0)>\psi(0)$, there are a largest $s^-<0$ and a smallest $s^+>0$ with $\psi=h^+$. So $\psi<h^+$ on $(s^-,s^+)$. Let $a^\pm$ be the points of $N$ over $s^\pm$, $\lambda$ the piece of $\ell$ and $J$ the piece of $\gamma^+$ between $a^-$ and $a^+$. We claim that \emph{for all large $n$ the arc $J$ is not contained in $F^n(D)$.}
+
+Consider in $N$ the open set $\Delta=\{s^-<s<s^+,\ \psi(s)<t<h^+(s)\}$ and the compact set $\overline\Delta=\{s^-\le s\le s^+,\ \psi(s)\le t\le h^+(s)\}$. Then $\overline\Delta\setminus\Delta=\lambda\cup J$. For large $n$ we have $F^{-n}(\lambda)\subset D$. Suppose that also $F^{-n}(J)\subset D$. We show that $F^{-n}(\Delta)\subset D$. The set $\R^2\setminus D$ is connected and unbounded. It does not meet $F^{-n}(\lambda\cup J)$, so it is contained in the union of the disjoint open sets $F^{-n}(\Delta)$ and $\R^2\setminus F^{-n}(\overline\Delta)$. It is not contained in the first one, which is bounded, so it is contained in the second one. This means that $F^{-n}(\Delta)\subset D$, that is, $\Delta\subset F^n(D)$. If this happened for infinitely many $n$, then $\Delta$ would be contained in $\bigcap_nF^n(D)=\Lambda_D$, because the sets $F^n(D)$ decrease. This is impossible, since $\Delta$ is open and not empty and $\Lambda_D$ has area $0$. This proves the claim.
+
+\emph{Step 2: three arcs near $o$.} Let $W$ be a neighbourhood of $o$. Fix $n$ so large that $J\not\subset F^n(D)$ and that $F^{-n}(\ell)$ is contained in $W\cap\inter D$ and disjoint from $\gamma_o$. Then choose $\gamma^-$ with $h^-$ so close to $0$ that the vertical segment $v$ from $(0,h^-(0))$ to $\tau$ also satisfies $F^{-n}(v)\subset W\cap\inter D$ and $F^{-n}(v)\cap\gamma_o=\varnothing$.
+
+Let $L$ and $R$ be the components of $F^{-n}(\gamma^+)\cap D$ that contain $F^{-n}(a^-)$ and $F^{-n}(a^+)$, and let $T$ be the component of $F^{-n}(\gamma^-)\cap D$ that contains $F^{-n}(0,h^-(0))$. They belong to $\Gamma$. The set $F^n(L)$ is a connected subset of the arc $\gamma^+$, and it is contained in $F^n(D)$. If $L=R$, it contains $a^-$ and $a^+$, hence also the piece $J$ of $\gamma^+$ between them, against the choice of $n$. So $L\neq R$, and $T$ is disjoint from $L\cup R$ because $\gamma^+\cap\gamma^-=\varnothing$.
+
+None of $L,R,T$ separates the other two in $D$. Indeed $F^{-n}(\lambda)$ is a connected subset of $D$ that meets $L$ and $R$, and it is disjoint from $T$ because $\psi\geq0>h^-$. Let $\lambda^+$ be the part of $\lambda$ over $[0,s^+]$. The connected set $F^{-n}(v\cup\lambda^+)\subset D$ meets $T$ and $R$. The set $v\cup\lambda^+$ meets $\gamma^+$ only at $a^+$, and $F^{-n}(a^+)\notin L$, so $F^{-n}(v\cup\lambda^+)$ is disjoint from $L$. The third case is symmetric. By Lemma~\ref{le:triple}(1) the triple $L,R,T$ defines a branch point.
+
+\emph{Step 3: infinitely many branch points.} In the situation of Step~2 the set $K=L\cup R\cup T\cup F^{-n}(\lambda\cup v)$ is compact and connected. Each of $L,R,T$ is a component of the intersection of $D$ with a stable manifold and contains a point outside $\gamma_o$, so it is disjoint from $\gamma_o$. Thus $K$ is contained in one side of $\gamma_o$. By (H) there is $\delta\in\Gamma$ in this side, close to $\gamma_o$, that separates $\gamma_o$ from $K$. Let $U_\delta$ be the side of $\delta$ that contains $\gamma_o$. It is a neighbourhood of $o$ in $D$.
+
+Suppose that we have found finitely many triples in this way, with arcs $\delta_1,\dots,\delta_k$. Apply Step~2 with $W\cap D\subset U_{\delta_1}\cap\dots\cap U_{\delta_k}$. The three arcs of the new triple have points in $W$. An element of $\Gamma$ that meets $U_{\delta_i}$ is contained in it, so $\delta_i$ separates the new triple from the triple number $i$. By Lemma~\ref{le:triple}(2) the new branch point is different from the previous ones. So $X$ has infinitely many branch points.
+\end{proof}
+
+Once the properties of the arcs of $\Gamma$ in Section~\ref{sec:tree} are known, the three steps use neither the Jordan curve theorem nor the structure theory of dendrites. We verified these steps, and the parts of Lemma~\ref{le:triple} that they need, with the proof assistant Lean; see Section~\ref{sec:lean}.
+
+Barge's argument in~\cite{Barge} also starts from homoclinic tangencies. The hypotheses of Theorem~\ref{th:tangency} are satisfied for parameters with small $\abs b$.
+
+\begin{corollary}\label{co:example}
+There are $b_0\in(0,1/4)$, a continuous function $\alpha:(-b_0,b_0)\to\R$ with $\alpha(0)=a_0=1.8929\ldots$, and for $0<\abs b<b_0$ a trapping disc $D$ and an ergodic measure $\mu$ of $f_{\alpha(b),b}$ with positive entropy, for which the dendrite $X$ has infinitely many branch points.
+\end{corollary}
+
+\begin{proof}
+Let $q_a(x)=1-ax^2$ and let $p(a)>0$ be its positive fixed point. The number $a_0$ is the root in $(1.5,2)$ of $q_a^3(0)=-p(a)$; there $q_{a_0}^4(0)=p(a_0)$ and $\frac{d}{da}\bigl(q_a^3(0)+p(a)\bigr)=-4.26\ldots\neq0$.
+
+\emph{Measure.} For $a=a_0$ we have $p=0.509\ldots$ and the backward orbit
+\[
+p\leftarrow-p\leftarrow0.893\ldots\leftarrow0.237\ldots\leftarrow0.634\ldots\leftarrow\cdots,
+\]
+continued by the inverse branch $x\mapsto((1-x)/a)^{1/2}$, tends to $p$ and does not contain $0$. So $p$ has a homoclinic orbit along which $q_a$ has non-zero derivative. For $\abs b$ small and $a$ close to $a_0$ it gives a transverse homoclinic orbit of the saddle $p_{a,b}$ of $f_{a,b}$ close to $(p,bp)$. By the Smale--Birkhoff theorem, $p_{a,b}$ belongs to a transitive locally maximal hyperbolic set without isolated points and with positive entropy. Let $\mu$ be its measure of maximal entropy. Since $\abs b<1/4$, \eqref{eq:cond} holds.
+
+\emph{Disc.} Let $1<r<1.03$. The outer fixed point of $q_{a_0}$ is $-1.037\ldots$, so $q_{a_0}([-r,r])\subset(-r,r)$. For $\abs b$ small and $a$ close to $a_0$, a disc $D_0$ close to $[-r,r]\times[-2\abs b,2\abs b]$ is trapping. Let $D$ be a disc close to $D_0$ given by Section~\ref{sec:tree}, chosen such that $W^s(p_{a,b})$ is also transverse to $\partial D$. The component $\gamma$ of $W^s(p_{a,b})\cap D$ that contains $p_{a,b}$ is a nearly vertical arc that crosses $D_0$. The unstable eigenvalue of $p_{a,b}$ is close to $-2a_0p<0$, so points of the hyperbolic set accumulate at $p_{a,b}$ from both sides of $\gamma$, and (H) holds. The same is true for the components of $f^{-i}(\gamma)\cap D$, by transversality.
+
+\emph{Tangency.} Fix a compact arc of $W^u(p_{a,b})$ that is, for $b=0$, a parametrization of a neighbourhood of $0$; it exists because $0$ has a backward orbit under $q_{a}$ that tends to $p$ without passing through $0$. Let $s\mapsto c(s;a,b)$ be the image of this arc under $f_{a,b}^3$. Its first coordinate is $C^2$ close to $q_a^3(s)$. Let $\{x=\varsigma(y;a,b)\}$ be the component of $f^{-1}(\gamma)\cap D_0$ near $x=-p$. Here $\varsigma(0;a,0)=-p(a)$. The second coordinate of $c$ is $O(b)$ in the $C^2$ topology, so $\varsigma$ composed with it is $C^2$ close to the constant $-p(a)$. Let $\Phi(s;a,b)$ be the first coordinate of $c$ minus the value of $\varsigma$ at its second coordinate. It is $C^2$, with $\Phi(s;a,0)=q_a^3(s)+p(a)$. At $(0;a_0,0)$ we have $\Phi=\Phi_s=0$, $\Phi_{ss}\ne0$ and $\Phi_a\neq0$. By the implicit function theorem there are continuous functions $s(b)$ and $\alpha(b)$, with $s(0)=0$ and $\alpha(0)=a_0$, such that $\Phi=\Phi_s=0$ at $(s(b);\alpha(b),b)$. There $W^u(p_{a,b})$ has a quadratic tangency with a component of $f^{-1}(\gamma)\cap D$, so it touches it without crossing. Theorem~\ref{th:tangency} applies.
+\end{proof}
+
+The parameter $a_0$ is a Misiurewicz parameter of the quadratic family. Near such parameters, with $\abs b$ small, there are parameters of Wang--Young type, for which Boro\'nski and \v{S}timac~\cite{BS} already have tree models with dense branching. What is new here is the mechanism: a single tangency gives infinitely many branch points of $X$, and no condition on the attractor is needed.
+
+\begin{proof}[Proof of Theorem~\ref{th:near}]
+Lemmas~\ref{le:S}, \ref{le:alt} and~\ref{le:muE} hold for $b=0.3$ and all $a$ with $\abs{a-1.4}\le10^{-9}$: the programs \texttt{stable\_arc.py} and \texttt{alternating.py} treat all these parameters at once, and the other estimates have larger margins. So $V$, $p$ and $\mu_E$ are defined for these $a$, with (H) for $o=p$. The curve $V$ depends continuously on $a$.
+
+\emph{The unstable manifold.} Let $\lambda<-1.9$ be the unstable eigenvalue of $p$ and $\lambda'\in(0,0.16)$ the stable one. The vectors $(1,b/\lambda)$ and $(1,b/\lambda')$ are eigenvectors. There is a parametrization $\mathcal P$ of $W^u(p)$ with $f(\mathcal P(t))=\mathcal P(\lambda t)$ and
+\begin{equation}\label{eq:param}
+\mathcal P(t)=p+t\,(1,b/\lambda)+r(t),\qquad \abs{r(t)}\le t^2\ \text{ for }\abs t\le10^{-3}.
+\end{equation}
+Indeed $r$ satisfies $r(\lambda t)=Df(p)r(t)-a\,(t+r_1(t))^2(1,0)$. In the eigenvector coordinates $(r_u,r_s)$ the vector $(1,0)$ has coordinates of absolute values less than $0.93$ and $0.08$. On the set of functions with $\abs{r_u}\le0.8\,t^2$ and $\abs{r_s}\le0.04\,t^2$ the equation defines a contraction, because $(1.93\cdot0.8+0.93\cdot1.41)/1.92^2<0.8$ and $(0.16\cdot0.04+0.08\cdot1.41)/1.92^2<0.04$. As $\abs{b/\lambda}<0.16$ and $\abs{b/\lambda'}<2$, this gives \eqref{eq:param} for each coordinate. These inequalities also hold for complex $t$ with $\abs t\le10^{-3}$ and for complex $a$ with $\abs{a-1.4}\le10^{-9}$, and the contraction is uniform. So $\mathcal P$ is holomorphic in $(t,a)$, and \eqref{eq:param} holds in this complex domain.
+
+\emph{The computation.} The program \texttt{tangency.py} contains numbers $a_c$, $T$, $w$, $\eta$ given with sufficiently many digits, with $\abs{a_c-1.4}+\eta<10^{-100}$. Let
+\[
+c_a(u)=f^{1231}\bigl(\mathcal P((T+wu)10^{-200})\bigr),\qquad -1\le u\le1 .
+\]
+This is an arc of $W^u(p)\subset\Lambda_Q$. With ball arithmetic of $650$ digits, Taylor models of degree $8$ and \eqref{eq:param}, the program proves:
+\begin{enumerate}
+\item[(i)] for $a=a_c-\eta$ the whole arc $c_a$ is to the right of $V$;
+\item[(ii)] for $a=a_c+\eta$ the point $c_a(0)$ is to the left of $V$;
+\item[(iii)] for all $a\in[a_c-\eta,a_c+\eta]$ the endpoints $c_a(\pm1)$ are to the right of $V$.
+\end{enumerate}
+
+\emph{Conclusion.} Let $a_*$ be the supremum of the $a\in[a_c-\eta,a_c+\eta]$ such that $c_{a'}$ is to the right of $V$ for all $a'\in[a_c-\eta,a]$. By continuity and (i)--(iii), for $a=a_*$ the arc $c_a$ is contained in the closed right side of $V$, meets $V$, and its endpoints are not on $V$. Both curves are real analytic. The set of accumulation points of $\{u:c_a(u)\in V\}$ is closed, and it is open by analyticity. If it were not empty, it would be $[-1,1]$, which contradicts (iii). So there are finitely many contact points. Let $\tau$ be one of them. Near $\tau$ the curve $W^u(p)\setminus\{\tau\}$ is strictly to the right of $V$, and the two curves are tangent at $\tau$. Moreover $\tau\ne p$, because $\mathcal P$ is injective and $\mathcal P(0)=p$, and $\tau\in\Lambda_Q\subset\inter D$. Theorem~\ref{th:tangency} with $o=p$ and $\gamma_0=V\cap D$ shows that $X$ has infinitely many branch points for $\mu_E$. By Proposition~\ref{pr:class} the same holds for all $\mu\in\mathcal M_p$ for which $D$ is admissible.
+
+\emph{The tangency is generic.} Let $G(u,a)=x-S_a(y)$, where $(x,y)=c_a(u)$. The function $S$ is real analytic in $(y,a)$, because $V$ is an arc of $W^s(p)$. From \eqref{eq:S} we get
+\[
+S'(y)=\frac1{2aS(y)+bS'(bS(y))},\qquad 0<S'\le\tfrac1{1.4}\ \text{ on }[0,0.33],
+\]
+because $S\geq0.5$ there. Differentiating again in $y$, and once in $a$, we get in the same way $\abs{S''}\le1.1$ and $\abs{\partial_aS}\le1.3$ on $[0,0.33]$. At points $y$ with $S(y)\in[0.42,0.47]$ the number $bS(y)$ is in $[0.12,0.15]$, and the same formulas give $S'(y)\in[0.65,0.77]$, $\abs{S''(y)}\le1.4$ and $\abs{\partial_aS(y)}\le1.3$. The program computes Taylor models of $c_a(u)$ in the two variables $(u,(a-a_c)/\eta)$ on the complex bidisc of radius $2$. Cauchy's inequalities then bound the derivatives of the remainder on the real square $[-1,1]^2$. It shows that $S(y)\in[0.42,0.47]$ at all points of the square where $G$ can vanish, and that at these points
+\begin{enumerate}
+\item[(iv)] $\partial_u^2G=\partial_u^2x-S'\partial_u^2y-S''(\partial_uy)^2>0$ and $\partial_aG<0$.
+\end{enumerate}
+
+So the tangency at $a_*$ is quadratic and unfolds with non-zero speed.
+\end{proof}
+
+Generic homoclinic tangencies of $p$ have been proved before at larger distances from the classical parameters. For $b=0.3$, Arai and Mischaikow~\cite{AM} found one with $1.392419807915\le a\le 1.392419807931$. Coomes, Ko\c cak and Palmer~\cite{CKP} gave a computable criterion and applied it to the H\'enon map. For $b$ near $-0.3$ see also Wilczak and Zgliczy\'nski~\cite{WZ}. Fornaess and Gavosto~\cite{FG1,FG2} introduced a complex analytic method for this problem. The number $10^{-100}$ has no special role, but we do not have a proof that such parameters accumulate at $1.4$.
+
+\subsection{A residual set of parameters}\label{sec:residual}
+We first define the dendrite directly with $W^s(p)$. Let $b=0.3$ and $\abs{a-1.4}\le10^{-9}$. We take $D_0$ close to $Q$ and the discs $D^{(t)}$, $0<t<1$, of Section~\ref{sec:tree} in an annulus close to $\partial Q$ that does not meet $f_a(D_0)$ for all these $a$. Suppose that $D=D^{(t)}$ is transverse to $W^s(p)$, and let $\Gamma_p$ be the set of components of $W^s(p)\cap D$. If $\kappa$ is such a component and $z\in\kappa$, then $f^i(z)\in V$ for large $i$, and the connected set $f^i(\kappa)\subset W^s(p)\cap D$ is contained in the component $V\cap D$. So $\kappa$ is a compact arc with endpoints in $\partial D$. By Lemma~\ref{le:muE} the leaves of $W^s(E)$ accumulate at $V$ from both sides, and $W^s(p)$ is dense in $W^s(E)$. Hence $V\cap D$, and by transversality every element of $\Gamma_p$, is the $C^1$ limit of elements of $\Gamma_p$ from each side. The proofs of Lemmas~\ref{le:gamma}(1), \ref{le:classes}, \ref{le:g} and~\ref{le:triple} use only these properties. They give a dendrite $X_{a,t}$ and an induced map. By Proposition~\ref{pr:class} they are the dendrite and the map of every $\mu\in\mathcal M_p$ for which $D$ is admissible.
+
+Let $O_0$ be the set of $a$ with $\abs{a-1.4}<10^{-9}$. For $N\ge2$ let $\mathcal G_N$ be the set of $(a,t)\in O_0\times(0,1)$ with the following property. \emph{There are $N$ triples of arcs and, for each pair of triples, one more arc, such that:
+\begin{enumerate}
+\item[(a)] all of them are components of $W^s(p)\cap D^{(t)}$, compact arcs transverse to $\partial D^{(t)}$ with interior in $\inter D^{(t)}$;
+\item[(b)] the arcs of each triple are disjoint, and none separates the other two;
+\item[(c)] the arc given for a pair of triples is disjoint from these six arcs and separates the first triple from the second.
+\end{enumerate}}
+The set $\mathcal G_N$ is open, because finitely many compact transverse arcs persist, with their relative positions, when $(a,t)$ changes a little.
+
+\begin{lemma}\label{le:GN}
+\begin{enumerate}
+\item If $(a,t)\in\mathcal G_N$ and $D^{(t)}$ is transverse to $W^s(p)$, then $X_{a,t}$ has at least $N$ branch points.
+\item If $W^u(p)$ and $W^s(p)$ have a quadratic tangency for the parameter $a\in O_0$, then $(a,t)\in\mathcal G_N$ for all $N$ and almost every $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The elements of $\Gamma_p$ in (b) are three points of $X_{a,t}$, and none separates the other two. So each triple defines a branch point of $X_{a,t}$ by Lemma~\ref{le:triple}(1), and by (c) and Lemma~\ref{le:triple}(2) these branch points are different.
+
+(2) For almost every $t$, $D^{(t)}$ is transverse to $W^s(p)$ and admissible for $\mu_E$. Condition {\rm(H)} holds for $o=p$, and the component of $W^s(p)\cap D^{(t)}$ through the point $\tau$ of tangency is the $C^1$ limit of arcs of $\Gamma$ from each side, as we see by applying $f^{-i}$ to $V$. Also $\tau\ne p$ and $\tau\in\Lambda_{D^{(t)}}$. By Theorem~\ref{th:tangency} the dendrite has infinitely many branch points. Its proof gives, for every $N$, $N$ triples $(L,R,T)$ of disjoint arcs of $\Gamma$, none of which separates the other two, and arcs $\delta\in\Gamma$ that separate these triples from each other. By the proof of Proposition~\ref{pr:class}, each of these arcs is a $C^1$ limit of elements of $\Gamma_p$. So we can replace them by elements of $\Gamma_p$.
+\end{proof}
+
+This already gives a statement for all parameters near $a_*$, which uses no result on the unfolding of tangencies.
+
+\begin{corollary}\label{co:manybranches}
+Let $b=0.3$. For every $N$ there is $\varepsilon_N>0$ such that for $\abs{a-a_*}<\varepsilon_N$ there are trapping discs $D$ close to $Q$ for which the dendrite defined by the arcs of $W^s(p)\cap D$ has at least $N$ branch points.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{th:near} and Lemma~\ref{le:GN}(2) there is $t$ with $(a_*,t)\in\mathcal G_N$. As $\mathcal G_N$ is open, it contains $(a,t')$ for $a$ close to $a_*$ and $t'$ close to $t$. For almost every such $t'$ the disc $D^{(t')}$ is transverse to $W^s(p)$, and Lemma~\ref{le:GN}(1) applies.
+\end{proof}
+
+To obtain infinitely many branch points for many parameters, we use that tangencies of the \emph{same} point $p$ are dense in intervals of parameters. This is a known theorem, due to Newhouse~\cite{NewhouseWild} for surfaces and to Gonchenko, Shilnikov and Turaev in all dimensions; see also Robinson~\cite{Robinson}, Palis and Takens~\cite[Chapter~6]{PT}, Romero~\cite{Romero}, and Kiriki, Li and Soma~\cite{KLS} for the H\'enon family with $b$ close to $0$.
+
+\begin{theorem}[{Theorem on Newhouse intervals, \cite[p.~930]{GST}}]\label{th:GST}
+Let $(\varphi_\varepsilon)$ be a one-parameter family of $C^r$ diffeomorphisms of a surface, $r\ge2$, such that $\varphi_0$ has a simple homoclinic tangency to a saddle periodic orbit $O$ whose multipliers $\lambda,\sigma$ satisfy $\abs{\lambda\sigma}<1$, and suppose that the family is transverse to the hypersurface of diffeomorphisms with a tangency close to this one. Then every neighbourhood of $\varepsilon=0$ contains intervals in which the values of $\varepsilon$ are dense for which the continuation of $O$ has a simple homoclinic tangency, and for these tangencies the family is again transverse to the corresponding hypersurface.
+\end{theorem}
+For a saddle fixed point of a surface diffeomorphism, with real multipliers $\lambda$ and $\sigma$, $\abs\lambda<1<\abs\sigma$ and $\abs{\lambda\sigma}<1$, a homoclinic tangency is \emph{simple} if it is quadratic; the other conditions in~\cite{GST} concern multipliers that do not exist in dimension two. The family is transverse to the hypersurface if the tangency unfolds with non-zero speed.
+
+\begin{proposition}\label{pr:dense}
+Let $b=0.3$. There are open intervals $I_j$ that converge to $a_*$, and dense subsets $J_j\subset I_j$, such that for $a\in J_j$ the manifolds $W^u(p)$ and $W^s(p)$ have a quadratic tangency that unfolds with non-zero speed.
+\end{proposition}
+\begin{proof}
+The family $a\mapsto f_{a,b}$ is analytic, the multipliers of $p$ are real, and the absolute value of their product is $0.3$. By Theorem~\ref{th:near} the tangency at $a_*$ is quadratic and unfolds with non-zero speed. So Theorem~\ref{th:GST} applies at $a_*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:residual}]
+Let $I$ be the union of the intervals $I_j$ of Proposition~\ref{pr:dense} with $I_j\subset\{\abs{a-1.4}<10^{-100}\}$.
+
+\emph{Sinks.} Let $\mathcal S_N$ be the set of $a\in I$ for which $f_{a,b}$ has at least $N$ hyperbolic sinks in $Q$. It is open. It is dense by induction on $N$: near a parameter of $\mathcal S_{N-1}$ there is one with a quadratic tangency of $p$ that unfolds with non-zero speed. We apply the renormalization at this tangency: for large $n$, in suitable coordinates that depend on $a$, and with a rescaled parameter $\bar a$, a return map $f_{a,b}^{n+n_0}$ near the tangency is close to $(\bar x,\bar y)\mapsto(0,\bar a-\bar y^2)$ in the $C^1$ topology on compact sets \cite[Lemma~1]{GST}; see also \cite[Theorem~1.4]{Berger} and \cite[Section~3.4]{PT}, for positive multipliers without resonances. For $\bar a=0$ this map has the attracting fixed point $(0,0)$. So, for large $n$, there is a parameter arbitrarily close with a new sink and with the $N-1$ previous sinks. When $n\to\infty$ the new sink has a point that converges to the point of tangency. This point is not periodic, so the minimal period of the new sink tends to infinity, and for large $n$ the new sink is different from the previous ones. It has a point in $\inter Q$, and $f(Q)\subset Q$, so its orbit is in $Q$. Hence $\bigcap_N\mathcal S_N$ is residual, which gives (2).
+
+\emph{Branch points.} Let $\mathcal W$ be the set of $(a,t)\in I\times(0,1)$ such that $W^s(p)$ is transverse to $\partial D^{(t)}$. It is a countable intersection of open sets, one for each $i\ge0$, given by the transversality of the compact pieces $f_a^{-i}(V)$ to $\partial D^{(t)}$. By Sard's theorem $\mathcal W$ contains almost every $t$ for every $a$, so these open sets are dense.
+
+The sets $\mathcal G_N\cap(I\times(0,1))$ are open, and by Proposition~\ref{pr:dense} and Lemma~\ref{le:GN}(2) they are dense. If $(a,t)\in\mathcal W\cap\bigcap_N\mathcal G_N$, then $X_{a,t}$ has infinitely many branch points by Lemma~\ref{le:GN}(1). The set $\mathcal W\cap\bigcap_N\mathcal G_N$ is residual in $I\times(0,1)$. By the Kuratowski--Ulam theorem there is a residual set of $a\in I$ for which $(a,t)$ is in it for a residual set of $t$. The discs $D^{(t)}$ are as close to $Q$ as we want. We repeat this for a sequence of annuli that converge to $\partial Q$ and take the intersection of the countably many residual sets of $a$. This proves (1).
+\end{proof}
+
+\begin{remark}\label{re:classicalbranches}
+We do not know whether $X$ has infinitely many branch points at the classical parameters, for instance for measures of maximal entropy. The explicit horseshoe $E$ does not make the question easier: by Theorem~\ref{th:five} the dendrite of $\mu_E$ is the one of all measures in $\mathcal M_p$, that is, of all non-periodic ergodic measures with $\lambda^+>\log1.2$ that are homoclinically related to $p$. By Proposition~\ref{pr:finite}, a proof would show that the classical map does not have the simple hyperbolic structure described there, which is not known. Theorems~\ref{th:near} and~\ref{th:residual} do not answer the question. A residual set need not contain a given parameter, and we do not know whether $1.4$ is in the closure of the intervals $I_j$ given by all tangencies near it. A proof at $a=1.4$ that uses only finitely many strict inequalities would give infinitely many branch points for all $a$ in a neighbourhood of $1.4$. By Proposition~\ref{pr:finite} it would exclude there all parameters with the simple hyperbolic structure. This would require a persistence mechanism on an interval that contains $1.4$, which we do not have. Kan, Ko\c cak and Yorke~\cite{KKY} gave numerical evidence that, for $b=0.3$, homoclinic tangencies are dense in three intervals that cover $93\%$ of $1.27\le a\le1.42$.
+\end{remark}
+
+\subsection{SRB measures}\label{sec:srb}
+In this subsection $f$ is a H\'enon map with $0<\abs b<1$, $D$ is a trapping disc, and $p\in D$ is a saddle fixed point such that every component of $W^s(p)\cap D$ is a compact arc transverse to $\partial D$ and is the $C^1$ limit, from each side, of other components. By Section~\ref{sec:residual} this holds for $b=0.3$ and $\abs{a-1.4}\le10^{-9}$ if $D=D^{(t)}$ is transverse to $W^s(p)$. Let $\Gamma_p$ be the set of these components, and let $\pi:D\to X$ and $g$ be defined by $\Gamma_p$. Proposition~\ref{pr:sink} holds for them with the same proof, because the basin of a sink is disjoint from $W^s(p)$.
+
+We say that a curve in $D$ \emph{crosses} $W^s(p)$ if some $\gamma\in\Gamma_p$ separates two of its points.
+
+\begin{proposition}\label{pr:srb}
+Let $\mu$ be an SRB measure of $f$ with $\supp\mu\subset D$. Then one of the following holds.
+\begin{enumerate}
+\item For $\mu$-almost every $x$ the curve $W^u(x)$ crosses $W^s(p)$, and $\pi_*\mu$ has no atom.
+\item For $\mu$-almost every $x$ the curve $W^u(x)$ is disjoint from $W^s(p)$. There is a periodic orbit of $g$ whose fibres have positive area and full $\mu$-measure.
+\end{enumerate}
+If $p\notin\supp\mu$, then {\rm(2)} holds.
+\end{proposition}
+\begin{proof}
+Let $x$ be a $\mu$-typical point. The points of $W^u(x)$ are backward asymptotic to $x$, whose orbit is in the compact set $\supp\mu\subset\Lambda_D\subset\inter D$, so they are in $f^n(D)$ for all $n$, and $W^u(x)\subset\Lambda_D$. As $\mu\ne\delta_p$, we have $x\notin W^s(p)$. The densities of the conditional measures of an SRB measure are positive~\cite{LY} (the result applies because $f$ coincides near $D$ with a diffeomorphism of the sphere), so for almost every $x$, almost every point of $W^u(x)$ for the length is typical. In particular $W^u(x)\subset\supp\mu$.
+
+\emph{Step 1.} Suppose that $\pi_*\mu$ has an atom. It is invariant and ergodic for $g$, so it is supported on a periodic orbit of $g$, and the finitely many fibres over this orbit have full measure. These fibres are closed and disjoint. For almost every $x$, almost every point of $W^u(x)$ is in one of them, so $W^u(x)$ is contained in their union, and in only one of them because it is connected. Hence $W^u(x)$ does not cross $W^s(p)$.
+
+\emph{Step 2.} Let $N$ be the set of typical points $x$ for which $W^u(x)$ does not cross $W^s(p)$. Suppose that $\mu(N)>0$ ($N$ is measurable, since $\Gamma_p$ is countable and since $W^u(x)$ is the increasing union of the curves $f^n(W^u_{loc}(f^{-n}x))$, which depend continuously on $x$ on Pesin blocks, and since separation by a given $\gamma$ is an open condition). Let $x\in N$. We claim that $W^u(x)$ is disjoint from $W^s(p)$. Otherwise it meets some $\gamma\in\Gamma_p$ at a point $y$. As $x\notin\gamma$, some element of $\Gamma_p$ in the side of $\gamma$ that contains $x$ separates $x$ from $\gamma$, hence from $y$, a contradiction. So $W^u(x)$ is contained in one fibre $C$ which is not an element of $\Gamma_p$.
+
+The sum of the exponents of $\mu$ is $\log\abs b<0$, so $\mu$ is hyperbolic. By Pesin theory, for almost every $x\in N$ there is a set $A\subset W^u(x)$ of positive length whose points have local stable manifolds of uniform size in $D$. If the local stable manifold of $y\in A$ met $W^s(p)$, then $y$ would be in $W^s(p)$, against the claim. So it is contained in one fibre, which is $C$. By the absolute continuity of the stable foliation the union of these manifolds has positive area. Hence $C$ has positive area. At most countably many fibres have positive area. They cover $N$ up to a null set, so one of them has positive $\mu$-measure, and $\pi_*\mu$ has an atom. By Step~1 it is supported on a periodic orbit of $g$, and $\mu(N)=1$. The fibres over this orbit have equal positive $\mu$-measure, so each of them contains typical points and has positive area. This is (2).
+
+If $\mu(N)=0$, then almost every $W^u(x)$ crosses $W^s(p)$, and by Step~1 there is no atom. This is (1). In that case $W^u(x)\subset\supp\mu$ meets $W^s(p)$, and $\supp\mu$ is closed and invariant, so $p\in\supp\mu$. This gives the last assertion.
+\end{proof}
+
+If no fibre over a periodic point of $g$ has positive area, then there is no sink in $D$, and every SRB measure in $D$ satisfies (1). We do not know whether this holds at the classical parameters, nor whether an SRB measure exists there.
+
+\begin{proof}[Proof of Theorem~\ref{th:srb}]
+We use two results in the form given by Caby~\cite[Theorems~3.1 and~3.3]{Caby}. The first one is due to Mora and Viana~\cite[Theorems~A, B and~2.1]{MV}, the second one to Benedicks and Young~\cite{BY} and Benedicks and Viana~\cite{BV}. Let $(\varphi_a)$ be a smooth family of surface diffeomorphisms such that at $a=a_*$ a fixed saddle has a homoclinic tangency, with the following properties: the saddle is dissipative; its multipliers satisfy $0<\lambda<1<\sigma$; there is no relation $\lambda^\ell\sigma^m=1$ with $\ell,m\ge1$ and $\ell+m\le138$ (in~\cite[Section~2]{MV} the hypothesis is the existence of linearizing coordinates of class $C^r$ that depend on the parameter, for a fixed large $r$, and by~\cite[p.~65, Remark~1]{MV} every $r>40\log250=220.8\ldots$ is sufficient; the smaller bound $138$ is taken from~\cite{Caby}, where it is attributed to Hiraide's account of~\cite{MV}); the tangency is quadratic and unfolds with non-zero speed.
+
+Then for every $\varepsilon>0$ and every neighbourhood $U$ of a point $\tau$ of tangency there is a set $\mathcal E\subset(a_*-\varepsilon,a_*+\varepsilon)$ of positive measure such that for $a\in\mathcal E$ some iterate of $\varphi_a$ has a strange attractor $\Lambda\subset U$. Indeed the attractor is in the domain of a renormalized map $\varphi_a^{n+N}$, and these domains shrink to a point of the orbit of $\tau$ when $n\to\infty$~\cite[pp.~5--6]{MV}; a fixed iterate of $\varphi_a$ moves this point to $\tau$, and we replace $\Lambda$ by its image under this iterate. There is an SRB measure $\nu$ of this iterate with $\supp\nu\subset\Lambda$, and the basin of $\nu$ has positive area. Wang and Young~\cite[Theorem~9 and Appendix~A.2]{WY} state the existence of $\nu$ and the property of its basin for the same homoclinic bifurcations, as a consequence of their general results, for multipliers that satisfy the hypotheses of the linearization theorem of Sternberg. For linearizing coordinates of a given finite class of differentiability, these are finitely many conditions of non-resonance.
+
+We take $\varphi_a=f_{a,b}^2$ with $b=0.3$. It is analytic in $a$, and $\det D\varphi_a=0.09$. For $\abs{a-1.4}\le10^{-100}$ the multipliers of $f_{a,b}$ at $p$ are $-1.92373\ldots$ and $0.15594\ldots$, so those of $\varphi_a$ satisfy $0<\lambda<1<\sigma$. The program \texttt{resonance.py} shows in ball arithmetic that
+\[
+\frac{\log(1/\lambda)}{\log\sigma}=2.8401755753\ldots
+\]
+is different from all fractions $m/\ell$ with $\ell+m\le10^6$, so there is no relation as above. The same computation excludes the resonances that matter for linearizing coordinates of class $C^{69}$, the class obtained in~\cite[Theorem~3.1]{Caby}, and of class $C^{221}$, which is sufficient by the explicit bound in~\cite[p.~65]{MV}: by the rule given in~\cite[Theorem~3.1]{Caby}, it is enough for this to exclude $\ell+m\le441$; the estimates in~\cite[Appendix~A.2]{WY} use $C^3$ norms.
+
+The tangency at $a_*$ is quadratic and unfolds with non-zero speed by Theorem~\ref{th:near}. Barrientos and Rojas~\cite[footnote~2]{BR} report that the proof in~\cite{MV} needs a bound on the distortion of the determinant of the family. Such bounds are part of~\cite[Theorem~2.1(b)]{MV}. They hold here: in the linearizing coordinates the determinant of the renormalized map $\varphi_a^{n+N}$ is $0.09^n$ times the determinant of $\varphi_a^N$, which is smooth and does not vanish near the tangency; see also~\cite[Remark~3.2]{Caby}.
+
+The point $\tau$ is in $\Lambda_Q\subset\inter Q$ and $\tau\ne p$. We take $\overline U\subset\inter Q\setminus\{p\}$ and $\varepsilon$ small, so that $f=f_{a,b}$ still has the properties of Section~\ref{sec:residual} and $p=p_a\notin\overline U$. Let $\varphi_a^r$ be the iterate given by the theorem, $\Lambda'=\bigcup_{0\le i<2r}f^i(\Lambda)$ and $\mu=\frac1{2r}\sum_{0\le i<2r}f^i_*\nu$. The set $\Lambda'$ is compact and invariant under $f$, it contains a dense $f$-orbit with a positive exponent, and its stable set contains the one of $\Lambda$. So it is a strange attractor of $f$. The measure $\mu$ is invariant under $f$. It is ergodic, because an $f$-invariant set has $\nu$-measure $0$ or $1$, and all the $f^i_*\nu$ give it the same measure. Its conditional measures on unstable manifolds are absolutely continuous, because $f$ is a diffeomorphism. Its basin contains the basin of $\nu$: if the averages of $\varphi_a^r$ along the orbit of $z$ converge to $\nu$, those of $f$ converge to $\mu$. So it has positive area. As $\Lambda'$ is invariant and contained in $Q$, it is contained in $\Lambda_Q$, hence in every disc $D$ of Section~\ref{sec:residual}.
+
+If $p$ were in $f^i(\Lambda)$, then $p=f^{-i}(p)$ would be in $\Lambda\subset U$, a contradiction. So $p\notin\supp\mu$, and Proposition~\ref{pr:srb} gives the assertion on $\pi_*\mu$.
+\end{proof}
+
+\section{Formal verification of Theorem~\ref{th:tangency}}\label{sec:lean}
+The directory \texttt{lean/} contains a proof, in Lean~4 with the library Mathlib (version 4.37.0 of both), that the facts (a)--(d) below imply the conclusion of Theorem~\ref{th:tangency}: the set of points $b\in X$ such that $X\setminus\{b\}$ has at least three components is infinite. The final statement is \texttt{TangencyData.infinite\_branchPoints}. It has no unproved step, and it depends only on the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+The formal theorem starts from a list of hypotheses, the fields of the structures \texttt{SepFamily} and \texttt{TangencyData}. They are the following facts, which we use in the proof above.
+\begin{enumerate}
+\item[(a)] $F$ is a homeomorphism of the plane, $D$ is compact and connected, $\R^2\setminus D$ is connected and is not contained in a compact set, $F(D)\subset D$, and $\bigcap_nF^n(D)$ has empty interior.
+\item[(b)] The elements of $\Gamma$ are closed, connected and pairwise disjoint. Each of them has two sides, which are open and connected and remain connected when the arc is added. If a compact set $K$ is contained in a side of $\gamma\in\Gamma$, some $\gamma'\in\Gamma$ separates $\gamma$ from $K$. Components of $F^{-1}(\gamma)\cap D$ are in $\Gamma$.
+\item[(c)] The set $\gamma_o$ is closed and contains $o$, and $o\in\inter D$. Every element of $\Gamma$ is equal to $\gamma_o$ or disjoint from it. Every compact connected subset of $D\setminus\gamma_o$ is separated from $\gamma_o$ by an element of $\Gamma$.
+\item[(d)] There are a chart near $\tau$, a function $\psi$ and arcs $\gamma^\pm$ as at the beginning of the proof; the sets $F^{-n}(\ell)$ converge to $o$ and are disjoint from $\gamma_o$ for large $n$.
+\end{enumerate}
+Here (a) holds because $D$ is a closed disc and $\abs{\det Df}=\abs b<1$. The facts in (b) are proved in Section~\ref{sec:tree}, (c) follows from (H), and (d) from the hypotheses on $\gamma_0$ and $\tau$ and from the contraction of $W^u(o)$ under $F^{-1}$. In the formal statement the plane is replaced by an arbitrary Hausdorff space, and stable and unstable manifolds do not appear. The construction of the stable and unstable manifolds, the deduction of (a)--(d) from the hypotheses of Theorem~\ref{th:tangency}, the other results of the paper, the computations and the theorems that we cite are not formalized. We did not construct in Lean an example that satisfies (a)--(d). The maps of Corollary~\ref{co:example} are examples, by the proof given there, so these hypotheses are not contradictory. The quotient $X$ is constructed in Lean from (b). We also prove there that $\sim$ is a closed equivalence relation, that each $\gamma\in\Gamma$ is a class, and Lemma~\ref{le:triple}. The other statements of Lemma~\ref{le:classes}, and the fact that $X$ is a dendrite, are not formalized and are not needed for the formal theorem.
+
+\section{Conclusion}
+At the classical parameters, the tree model of the H\'enon map is not an interval map. For suitable discs it has a branch point for every ergodic measure of entropy larger than $\frac12\log2$, and at least five of them for the measures related to the fixed point $p$. The number of branch points is related to tangencies, and it is infinite for some parameters within $10^{-100}$ of $1.4$.
+
+Three things are not proved here. We do not know whether the classical attractor is chaotic, since the tree does not see the sinks. We do not know whether the tree has infinitely many branch points for $a=1.4$ exactly. Our results on branching depend on the choice of the disc. The proofs at the classical parameters and Theorem~\ref{th:near} use a computer, and only the topological part of Theorem~\ref{th:tangency} is formally verified.
+
+A natural next step is to study the fibres of $\pi$ over the periodic points of $g$, because a sink can only be hidden there (Proposition~\ref{pr:sink}).
+
+\section{Questions}
+\begin{enumerate}
+\item Is the set of branch points of $X$ infinite at the classical parameters, for measures of maximal entropy? Is it dense, as for the parameters in~\cite{BS}? Does $X$ have a branch point for every trapping disc contained in $Q$?
+\item Can a fibre of $\pi$ over a periodic point have interior at the classical parameters? By Proposition~\ref{pr:sink} a negative answer would exclude sinks in $Q$. If the result announced in~\cite{Graham} is correct, a sink has period larger than $70$.
+\item Does \eqref{eq:cond} hold for every ergodic measure at the classical parameters that is not supported on a sink? The proof of Proposition~\ref{pr:unbounded} is also valid for a measure supported on a saddle cycle, so this would imply mild dissipation there, and would answer a case of \cite[Question~6]{OP}. Silveira~\cite{Silveira} announced \eqref{eq:cond} for all ergodic measures of entropy at least $0.0165$. We could not confirm the proof for entropies below $\log1.2$; above this value the inequality follows from Ruelle's inequality.
+\item Can Theorem~\ref{th:unimodal} be extended to interval maps with several folds?
+\end{enumerate}
+
+\section*{Code}
+The directory \texttt{code/} contains \texttt{no\_period\_3\_5.py} (Lemma~\ref{le:noper}, exact arithmetic with SymPy), \texttt{stable\_arc.py} (bounds for $S$ and $P$), \texttt{alternating.py} (Lemma~\ref{le:alt}), \texttt{trap.py} ($f(Q)\subset\inter Q$, exact), \texttt{periodic.py} and \texttt{branch\_points.py} (Theorem~\ref{th:five}), \texttt{big\_horseshoe.py} (Lemma~\ref{le:big}), \texttt{tangency.py} (Theorem~\ref{th:near}), \texttt{resonance.py} (Theorem~\ref{th:srb}) and \texttt{figure.py}. The programs \texttt{stable\_arc.py}, \texttt{alternating.py}, \texttt{branch\_points.py} and \texttt{big\_horseshoe.py} use double precision numbers, and each operation is rounded outwards. The program \texttt{periodic.py} uses exact rational arithmetic for its proofs, and \texttt{tangency.py} and \texttt{resonance.py} use the ball arithmetic of python-flint. The programs \texttt{periodic.py}, \texttt{branch\_points.py} and \texttt{big\_horseshoe.py} need NumPy, and the last two also need SciPy. Each program runs in less than a minute. The Lean files are described in Section~\ref{sec:lean}.
+
+\section*{Acknowledgments}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{AR} M. Anikushin and A. Romanov, \emph{Robust upper estimates for topological entropy via nonlinear constrained optimization over adapted metrics}, preprint, 2025, \href{https://arxiv.org/abs/2503.11150}{arXiv:2503.11150}.
+\bibitem{AM} Z. Arai and K. Mischaikow, \emph{Rigorous computations of homoclinic tangencies}, SIAM J. Appl. Dyn. Syst. \textbf{5} (2006), 280--292.
+\bibitem{Barge} M. Barge, \emph{Homoclinic intersections and indecomposability}, Proc. Amer. Math. Soc. \textbf{101} (1987), 541--544.
+\bibitem{BLS} E. Bedford, M. Lyubich and J. Smillie, \emph{Polynomial diffeomorphisms of $\mathbf C^2$. IV: The measure of maximal entropy and laminar currents}, Invent. Math. \textbf{112} (1993), 77--125.
+\bibitem{BedS} E. Bedford and J. Smillie, \emph{Polynomial diffeomorphisms of $\mathbf C^2$: currents, equilibrium measure and hyperbolicity}, Invent. Math. \textbf{103} (1991), 69--99.
+\bibitem{Bell} H. Bell, \emph{A fixed point theorem for plane homeomorphisms}, Fund. Math. \textbf{100} (1978), 119--128.
+\bibitem{BP} M. Benedicks and L. Palmisano, \emph{Coexistence phenomena in the H\'enon family}, Bull. Braz. Math. Soc. (N.S.) (2023), \href{https://doi.org/10.1007/s00574-023-00345-9}{doi:10.1007/s00574-023-00345-9}, \href{https://arxiv.org/abs/1811.00517}{arXiv:1811.00517}.
+\bibitem{BV} M. Benedicks and M. Viana, \emph{Solution of the basin problem for H\'enon-like attractors}, Invent. Math. \textbf{143} (2001), 375--434.
+\bibitem{BY} M. Benedicks and L.-S. Young, \emph{Sinai--Bowen--Ruelle measures for certain H\'enon maps}, Invent. Math. \textbf{112} (1993), 541--576.
+\bibitem{Berger} P. Berger, \emph{Normal forms and Misiurewicz renormalization for dissipative surface diffeomorphisms}, preprint (2014), \href{https://arxiv.org/abs/1404.2235}{arXiv:1404.2235}.
+\bibitem{BGMY} L. Block, J. Guckenheimer, M. Misiurewicz and L.-S. Young, \emph{Periodic points and topological entropy of one-dimensional maps}, in: Global Theory of Dynamical Systems, Lecture Notes in Math. 819, Springer, 1980, 18--34.
+\bibitem{BS} J. Boro\'nski and S. \v Stimac, \emph{Densely branching trees as models for H\'enon-like and Lozi-like attractors}, Adv. Math. \textbf{429} (2023), Paper No. 109191, 27 pp., \href{https://arxiv.org/abs/2104.14780}{arXiv:2104.14780}.
+\bibitem{BS2} J. Boro\'nski and S. \v Stimac, \emph{The pruning front conjecture, folding patterns and classification of H\'enon maps in the presence of strange attractors}, preprint, 2023, revised 2024, \href{https://arxiv.org/abs/2302.12568}{arXiv:2302.12568}.
+\bibitem{BR} P. G. Barrientos and J. D. Rojas, \emph{Typical coexistence of infinitely many strange attractors}, preprint (2021), \href{https://arxiv.org/abs/2102.08316}{arXiv:2102.08316}.
+\bibitem{BCS} J. Buzzi, S. Crovisier and O. Sarig, \emph{Measures of maximal entropy for surface diffeomorphisms}, Ann. of Math. \textbf{195} (2022), 421--508.
+\bibitem{CFS} R. C. Churchill, J. Franke and J. Selgrade, \emph{A geometric criterion for hyperbolicity of flows}, Proc. Amer. Math. Soc. \textbf{62} (1977), 137--143.
+\bibitem{Caby} T. Caby, \emph{Existence of SRB measures for some R\"ossler systems}, preprint (2026), \href{https://arxiv.org/abs/2611.23279}{arXiv:2611.23279}.
+\bibitem{CKP} B. Coomes, H. Ko\c cak and K. J. Palmer, \emph{A computable criterion for the existence of homoclinic tangencies}, J. Dynam. Differential Equations (2026), \href{https://doi.org/10.1007/s10884-026-10533-y}{doi:10.1007/s10884-026-10533-y}.
+\bibitem{CF} J. Correa and E. Flores, \emph{On the tree models of mildly dissipative maps}, preprint, 2022, revised 2024, \href{https://arxiv.org/abs/2207.00127}{arXiv:2207.00127}.
+\bibitem{CP} S. Crovisier and E. Pujals, \emph{Strongly dissipative surface diffeomorphisms}, Comment. Math. Helv. \textbf{93} (2018), 377--400.
+\bibitem{CPT} S. Crovisier, E. Pujals and C. Tresser, \emph{Mildly dissipative diffeomorphisms of the disk with zero entropy}, Acta Math. \textbf{232} (2024), 221--323, \href{https://arxiv.org/abs/2005.14278}{arXiv:2005.14278}.
+\bibitem{DFT} S. Day, R. Frongillo and R. Trevi\~no, \emph{Algorithms for rigorous entropy bounds and symbolic dynamics}, SIAM J. Appl. Dyn. Syst. \textbf{7} (2008), 1477--1506.
+\bibitem{DL} R. Dujardin and M. Lyubich, \emph{Stability and bifurcations for dissipative polynomial automorphisms of $\mathbf C^2$}, Invent. Math. \textbf{200} (2015), 439--511, \href{https://arxiv.org/abs/1305.2898}{arXiv:1305.2898}.
+\bibitem{FG1} J. E. Fornaess and E. A. Gavosto, \emph{Existence of generic homoclinic tangencies for H\'enon mappings}, J. Geom. Anal. \textbf{2} (1992), 429--444.
+\bibitem{FG2} J. E. Fornaess and E. A. Gavosto, \emph{Tangencies for real and complex H\'enon maps: an analytic method}, Experiment. Math. \textbf{8} (1999), 253--260.
+\bibitem{Galias} Z. Galias, \emph{Rigorous numerical studies of the existence of periodic orbits for the H\'enon map}, J. UCS \textbf{4} (1998), 114--124.
+\bibitem{Galias2} Z. Galias, \emph{Obtaining rigorous bounds for topological entropy for discrete time dynamical systems}, in: Proc. Int. Symposium on Nonlinear Theory and its Applications (NOLTA'02), Xi'an, 2002, 619--622.
+\bibitem{GT} Z. Galias and W. Tucker, \emph{Is the H\'enon attractor chaotic?}, Chaos \textbf{25} (2015), 033102.
+\bibitem{GZ} Z. Galias and P. Zgliczy\'nski, \emph{Abundance of homoclinic and heteroclinic orbits and rigorous bounds for the topological entropy for the H\'enon map}, Nonlinearity \textbf{14} (2001), 909--932.
+\bibitem{Graham} P. Graham, \emph{Every periodic orbit of period at most $70$ for the classical H\'enon map is a saddle}, preprint, Zenodo, version 3, 15 December 2026, \url{https://zenodo.org/records/25262751}.
+\bibitem{Hayman} W. K. Hayman, \emph{Subharmonic functions}, Vol. 2, London Math. Soc. Monographs 20, Academic Press, 1989.
+\bibitem{Henon} M. H\'enon, \emph{A two-dimensional mapping with a strange attractor}, Comm. Math. Phys. \textbf{50} (1976), 69--77.
+\bibitem{GST} S. V. Gonchenko, L. P. Shilnikov and D. V. Turaev, \emph{On dynamical properties of multidimensional diffeomorphisms from Newhouse regions: I}, Nonlinearity \textbf{21} (2008), 923--972.
+\bibitem{KKY} I. Kan, H. Ko\c cak and J. A. Yorke, \emph{Persistent homoclinic tangencies in the H\'enon family}, Phys. D \textbf{83} (1995), 313--325.
+\bibitem{KLS} S. Kiriki, M.-C. Li and T. Soma, \emph{Coexistence of invariant sets with and without SRB measures in H\'enon family}, Nonlinearity \textbf{23} (2010), 2253--2269, \href{https://arxiv.org/abs/1007.1500}{arXiv:1007.1500}.
+\bibitem{LW} F. Ledrappier and P. Walters, \emph{A relativised variational principle for continuous transformations}, J. London Math. Soc. \textbf{16} (1977), 568--576.
+\bibitem{LY} F. Ledrappier and L.-S. Young, \emph{The metric entropy of diffeomorphisms. I. Characterization of measures satisfying Pesin's entropy formula}, Ann. of Math. (2) \textbf{122} (1985), 509--539.
+\bibitem{MT} J. Milnor and W. Thurston, \emph{On iterated maps of the interval}, in: Dynamical Systems, Lecture Notes in Math. 1342, Springer, 1988, 465--563.
+\bibitem{MV} L. Mora and M. Viana, \emph{Abundance of strange attractors}, Acta Math. \textbf{171} (1993), 1--71.
+\bibitem{Nadler} S. B. Nadler, \emph{Continuum Theory. An Introduction}, Marcel Dekker, 1992.
+\bibitem{Newhouse} S. Newhouse, \emph{Continuity properties of entropy}, Ann. of Math. \textbf{129} (1989), 215--235.
+\bibitem{NewhouseWild} S. Newhouse, \emph{The abundance of wild hyperbolic sets and nonsmooth stable sets for diffeomorphisms}, Publ. Math. IH\'ES \textbf{50} (1979), 101--151.
+\bibitem{NBGM} S. Newhouse, M. Berz, J. Grote and K. Makino, \emph{On the estimation of topological entropy on surfaces}, in: Geometric and Probabilistic Structures in Dynamics, Contemp. Math. 469, Amer. Math. Soc., 2008, 243--270.
+\bibitem{OP} J. X\'enelkis de H\'enon (collective name), \emph{H\'enon maps: a list of open problems}, Arnold Math. J. \textbf{10} (2024), 585--620, \href{https://arxiv.org/abs/2312.03907}{arXiv:2312.03907}.
+\bibitem{PT} J. Palis and F. Takens, \emph{Hyperbolicity and sensitive chaotic dynamics at homoclinic bifurcations}, Cambridge Univ. Press, 1993.
+\bibitem{PC1} \emph{A strict entropy upper bound of $0.653941$ for the classical H\'enon trapping set}, Physics Commons, problem PC-90592, submission 5087, 22 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5087}.
+\bibitem{PC2} \emph{$h_{\mathrm{top}}\le117/250=0.468$ for the classical H\'enon map}, Physics Commons, problem PC-90592, submission 5952, 23 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5952}.
+\bibitem{Robinson} C. Robinson, \emph{Bifurcation to infinitely many sinks}, Comm. Math. Phys. \textbf{90} (1983), 433--459.
+\bibitem{Romero} N. Romero, \emph{Persistence of homoclinic tangencies in higher dimensions}, Ergodic Theory Dynam. Systems \textbf{15} (1995), 735--757.
+\bibitem{SS} R. J. Sacker and G. R. Sell, \emph{Existence of dichotomies and invariant splittings for linear differential systems. I}, J. Differential Equations \textbf{15} (1974), 429--458.
+\bibitem{Shmalo} Y. Shmalo, \emph{A rigorous upper bound for the topological entropy of the H\'enon attractor}, preprint, Zenodo, 13 December 2026, \url{https://zenodo.org/records/25157681}.
+\bibitem{Silveira} G. de Azevedo Silveira, \emph{Computational evidence for mild dissipation of the H\'enon map at $(1.4,0.3)$}, preprint, Zenodo, 1 March 2026, \url{https://zenodo.org/records/18824095}.
+\bibitem{Silveira2} G. de Azevedo Silveira, \emph{A complete horseshoe for the second iterate of the H\'enon map: full shift, uniform hyperbolicity, and optimality}, preprint, Zenodo, 1 March 2026, \url{https://zenodo.org/records/18824073}.
+\bibitem{Silveira3} G. de Azevedo Silveira, \emph{Rigorous computation of Boro\'nski--\v Stimac kneading invariants and $N$-gram admissibility for the H\'enon map}, preprint, Zenodo, 1 March 2026, \url{https://zenodo.org/records/18823996}.
+\bibitem{WY} Q. Wang and L.-S. Young, \emph{Analysis of a class of strange attractors}, preprint (1999), \href{https://arxiv.org/abs/math/9909012}{arXiv:math/9909012}.
+\bibitem{WZ} D. Wilczak and P. Zgliczy\'nski, \emph{Computer assisted proof of the existence of homoclinic tangency for the H\'enon map and for the forced damped pendulum}, SIAM J. Appl. Dyn. Syst. \textbf{8} (2009), 1632--1663, \href{https://arxiv.org/abs/0905.3924}{arXiv:0905.3924}.
+\end{thebibliography}
+\end{document}
