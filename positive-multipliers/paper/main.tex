@@ -1,0 +1,264 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.075in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Span}{span}
+\numberwithin{equation}{section}
+\begin{document}
+\title[Positive multipliers at smooth zeros]{Positive multipliers for sums of squares\\ at smooth nonisolated zeros}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026 (version 3)}
+\keywords{quadratic module, Morse--Bott zeros, ordinary ideal square,
+sum of squares, positive multiplier, degree lower bound}
+\begin{abstract}
+Let a compact smooth real zero set be fixed in a basic closed set with archimedean quadratic module. For polynomials with positive transverse Hessian and zero differential there, we characterize the strictly positive multipliers that work simultaneously for the entire contact class. They are the strictly positive elements of the annihilator of the quotient of the first-jet ideal by the ordinary ideal square, provided that all defining inequalities are strict at contact. We give a direct positive matrix construction allowing redundant generators. In a fixed three-dimensional ball we exhibit rational polynomials whose least multiplier degrees are exactly $2k$ for every $k\ge1$. The real zeros always consist of three disjoint smooth closed curves cut out transversely by two global equations. A second example with six round spheres has minimum degree four.
+\end{abstract}
+\maketitle
+
+\section{Introduction: the choice of a multiplier}
+
+A polynomial that is strictly positive on a compact basic closed set belongs to the quadratic module of the set when this module is archimedean: this is Putinar's theorem. When the polynomial has zeros, membership can fail, and one first multiplies it by a strictly positive polynomial $t$, the \emph{multiplier}. We study zeros that form a smooth compact manifold, not necessarily finite, where the polynomial vanishes with its differential and has positive transverse Hessian. Which multipliers work? And which single multiplier works for all such polynomials at once? Theorem~\ref{th:main} answers both questions by ideal quotients. Section~\ref{sec:proof} proves it. Section~\ref{sec:degrees} shows that the least degree of a multiplier takes every positive even value, already in a fixed ball of $\R^3$, and the last section gives a quartic example.
+
+Fix $R=\R[x_1,\ldots,x_n]$ and polynomials $g_0=1,g_1,\ldots,g_s$. Write
+\[
+ S=\{x:g_i(x)\ge0\ (1\le i\le s)\},\qquad
+ M=\sum_{i=0}^s g_i\sum R^2.
+\]
+Assume the quadratic module $M$ is archimedean, so $N-\|x\|^2\in M$ for some $N$ and $S$ is compact. Fix a nonempty smooth embedded submanifold $Z\subset S$ without boundary, of positive codimension. Let $\FF$ consist of all $f\in R$ with
+\[
+ f|_Z=0,\quad df|_Z=0,\quad f>0\ \text{on } S\setminus Z,\quad
+ d^2f_z(v,v)>0\quad(z\in Z,\ v\notin T_z Z).
+\]
+Here $df|_Z=0$ requires the entire differential to vanish. Assume $\FF\ne\varnothing$. Then $Z$ is compact and its full vanishing ideal $J=I(Z)$ has no other zeros on $S$. Define
+\begin{equation}\label{eq:ideals}
+ D=\{a\in J:\ \partial_i a\in J\text{ for all }i\},\qquad
+ C=(J^2:D)=\{t\in R:tD\subset J^2\}.
+\end{equation}
+The ideal $D$ contains the ordinary square $J^2$. The quotient $D/J^2$ records precisely what is missed by testing values and first derivatives on the real locus. Its annihilator in $R$ is $C$. Define also $M_Z=\sum_{i=0}^s g_i\sum J^2_{\rm sq}$, where $\sum J^2_{\rm sq}$ denotes finite sums of squares of elements of $J$.
+
+\begin{theorem}\label{th:main}
+For every polynomial $t$ strictly positive on $S$,
+\begin{align}
+  tf\in M_Z&\iff t\in(J^2:f) \qquad(f\in\FF),\label{eq:one}\\
+  tf\in M_Z\text{ for all } f\in\FF&\iff t\in C.\label{eq:all}
+\end{align}
+Such common multipliers exist. For any generators $b_i$ of $C$, one may take $\sum_i b_i^2$. If every $g_i$ is strictly positive on $Z$, both equivalences hold with $M$ in place of $M_Z$.
+\end{theorem}
+
+A fixed multiplier is useful when the coefficients of $f$ are decision variables. At any fixed degree bound, imposing $tf\in M_Z$ by Gram matrices is a semidefinite feasibility problem when $f$ depends affinely on the variables. Choosing $t$ in advance preserves this linear dependence. Section~\ref{sec:degrees} gives exact minimal degrees even when the ordinary square fails at nonreal points.
+
+\subsection*{Background}
+Burgdorf, Scheiderer and Schweighofer \cite[Theorem~7.11 and Remark~7.12]{BSS} prove membership in $M$ under transverse Hessian assumptions when the reduced Zariski closure is a local complete intersection and the real contact points are nonsingular. Their proof already isolates the step $f\in J^2$. Here we retain that step as an explicit test. We give an elementary correction of a symmetric matrix presentation and treat common multipliers via \eqref{eq:all}. Defects between ordinary and symbolic powers have an extensive algebraic theory, see for instance \cite{defect}. Our examples compute the ideals directly.
+
+Reznick \cite{Reznick} studies the absence of uniform denominators for families of nonnegative forms. Blekherman, Smith and Velasco \cite{BSV} establish sharp degree bounds for sums-of-squares multipliers on projective curves, and Blekherman, Sinn, Smith and Velasco \cite{BSSV} give degree bounds for such multipliers on real algebraic surfaces, including ternary forms. Our degree problem concerns arbitrary multipliers strictly positive on a fixed real ball, with the product required to lie in the ball module. The curves in the first example form the \emph{zero set} of the polynomial in an ambient three-variable problem. The degrees of the input polynomials grow with $k$.
+
+Several recent preprints concern the degree of certificates without multiplier. Optimal bounds are given in terms of the relaxation order by Blomenhofer et al.\ \cite{BGH} and in terms of the positivity margin by Zhao and Gan \cite{ZG}. Huang \cite{Huang} bounds the exact relaxation order under optimality conditions that force the minimizers to be finitely many. Baldi and Ko\v{c}vara \cite{BK} study numerically families whose degree of finite convergence is unbounded, and relate this to the degeneration of the boundary Hessian conditions. Here the zeros are not isolated and the transverse Hessian stays positive. In the examples below $f\notin J^2$, so no certificate without multiplier exists in any degree, and the quantity we compute is the degree of the multiplier.
+
+\section{An ordinary square and a positive matrix}\label{sec:proof}
+
+Let $h=(h_1,\ldots,h_m)^T$ be any generating column for $J$ and $\rho=h^Th$. Choose generators $s_\ell$ of the module of relations $s^Th=0$.
+
+\begin{lemma}\label{lem:local}
+At each $z\in Z$ of local codimension $c$,
+\[
+ \operatorname{rank}Dh(z)=c,\qquad
+ \Span\{s_\ell(z)\}=(\im Dh(z))^\perp,\qquad
+ D R_{\mathfrak m_z}=J^2 R_{\mathfrak m_z},
+\]
+where $\mathfrak m_z$ is the maximal ideal at $z$.
+\end{lemma}
+\begin{proof}
+Fix $f_*\in\FF$. Differentiation of its zero gradient along $Z$ shows that its Hessian kills $T_zZ$. Its kernel is precisely that space by transverse positivity. Every first partial of $f_*$ lies in $J$, so their differentials at $z$ are combinations of the $dh_i(z)$. These forms therefore span the conormal space, proving the rank claim.
+
+Renumber so that $h_1,\ldots,h_c$ have independent differentials at $z$. Complete them to local analytic coordinates $(u,v)$ by linear functions centered at $z$. Locally $Z$ is open in $\{u=0\}$ since both are embedded manifolds of equal dimension. A function vanishing on $Z$ has Taylor series in $(u_1,\ldots,u_c)$, and if its differential vanishes as well the series belongs to $(u_1,\ldots,u_c)^2$. Returning to the original coordinates and truncating the coefficient series gives membership in the respective polynomial ideals modulo every power of $\mathfrak m_z$. In the local ring modulo the respective ideal, Krull's intersection theorem \cite{Krull} removes these powers. Hence $J$ is locally generated by the first $c$ entries and $D$ is locally contained in $J^2$. The reverse containment is automatic.
+
+For each $j>c$, express $h_j$ in those local generators and clear denominators nonzero at $z$. This gives a relation with nonzero $j$th entry at $z$ and all other entries past $c$ zero. The evaluations of all relations therefore span at least $m-c$ dimensions. Differentiating $s^Th=0$ gives the opposite inclusion, and the chosen module generators suffice by evaluation.
+\end{proof}
+
+\begin{proposition}\label{pr:matrix}
+For $f\in\FF$, the following are equivalent.
+\begin{enumerate}
+\item $f\in J^2$.
+\item $f=h^TAh$ with a symmetric polynomial matrix $A$ positive definite throughout $S$.
+\item $f\in M_Z$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $f=h^TA_0h$ with $A_0$ symmetric by the first condition. At $z\in Z$,
+\[
+ d^2 f_z(v,v)=2(Dh(z)v)^TA_0(z)Dh(z)v .
+\]
+Thus $A_0$ is positive on the nonzero vectors in $\im Dh(z)$. Define
+\[
+ L=\rho I-hh^T+\sum_\ell s_\ell s_\ell^T .
+\]
+Then $L\succeq0$ and $Lh=0$. Off $Z$ in $S$ the kernel is the line spanned by $h$, where $A_0$ is positive since $f>0$. On $Z$ its kernel is $\im Dh(z)$ by Lemma~\ref{lem:local}. On the compact subset of $S\times\mathbb S^{m-1}$ where $v^TA_0(x)v\le0$, the function $v^TL(x)v$ is strictly positive. A sufficiently large constant $q\ge0$ gives $A=A_0+qL\succ0$ throughout $S$ and preserves $h^TAh$.
+
+For completeness we reduce the matrix step to the scalar Putinar theorem \cite[Corollary~15]{KS}. Choose $\delta>0$ with $A-\delta I\succ0$ on $S$. Approximate its continuous symmetric square root uniformly there by a polynomial matrix $B$. Taking a sufficiently close approximation gives $T=A-B^TB$ with $|T_{ij}|<\tau$ for $i\ne j$ and $T_{ii}>(m-1)\tau$, where $\tau=\delta/(2m)$. Now
+\begin{align*}
+ h^TTh={}&\sum_i(T_{ii}-(m-1)\tau)h_i^2\\
+ &+\sum_{i<j}\left[\frac{\tau+T_{ij}}2(h_i+h_j)^2+
+                   \frac{\tau-T_{ij}}2(h_i-h_j)^2\right].
+\end{align*}
+All coefficients are strictly positive on $S$ and thus belong to $M$. Adding $\|Bh\|^2$ gives membership in $M_Z$. The third condition implies the first directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Since $tf\in\FF$ whenever $f\in\FF$ and $t>0$ on $S$, the proposition gives \eqref{eq:one} and sufficiency in \eqref{eq:all}. To see necessity for the whole class, fix $a\in D$. In each local coordinate system of Lemma~\ref{lem:local}, $|a|\le C_z|u|^2$ and $f_*\ge c_z|u|^2$ on a sufficiently small neighborhood, for some $c_z>0$. These inequalities follow by Taylor expansion in $u$ with continuous second derivatives and the positive transverse Hessian of $f_*$. Compactness and positivity off $Z$ give $|a|\le C f_*$ on $S$. By the same local estimates, or compactness of the normal unit bundle, $f_*+\eps a\in\FF$ for all sufficiently small $|\eps|$. If $t$ works for every member, subtract the two products in $J^2$ for $\eps=0$ and a small nonzero $\eps$. This gives $ta\in J^2$.
+
+Since $J\subset C$, the generators of $C$ have no common zero on $S\setminus Z$. At $z\in Z$, use Lemma~\ref{lem:local} on finitely many generators of $D$. A product of their local denominators is nonzero at $z$ and belongs to $C$. Thus $\sum_i b_i^2>0$ on $S$ and belongs to $C$. Finally if every $g_i>0$ at contact, any representation of $tf$ in $M$ forces each squared polynomial to vanish on $Z$. This proves the last assertion.
+\end{proof}
+
+\begin{remark}[Effectivity with a supplied ideal]
+Given generators of $J$, membership of $a=\sum u_i h_i$ in $D$ requires $\sum_i u_i\partial_jh_i=0\bmod J$ for each $j$. These are polynomial module relations. With real algebraic input, standard elimination and ideal quotients compute $C$ and $(J^2:f)$. In each total degree, membership in either ideal is a linear constraint on coefficients by normal forms. Strict positivity on $S$ is a first-order condition over the reals. Quantifier elimination and the proven existence of a common multiplier thus give a terminating least-degree test for \eqref{eq:one} or \eqref{eq:all} under the stated promises. This supplies neither an efficient discovery procedure for an unknown contact locus nor a uniform truncation order for the sums of squares.
+\end{remark}
+
+
+\section{Every positive even minimum in three variables}\label{sec:degrees}
+
+Let $S=\{x^2+y^2+z^2\le16\}$ and take the module generated by $16-x^2-y^2-z^2$. Fix $k\ge1$ integral, $a=17/10$, $b=9/10$, and put
+\[
+ u=x^2+y^2+z^{2k}-1,\qquad
+ v=(x-a)^2+(y-b)^2+z^{2k}-1,\qquad
+ w=(x-a)^2+(y+b)^2+z^{2k}-1.
+\]
+Let $r_1=uv$, $r_2=uw$, $r_3=vw$, $\rho=\sum_i r_i^2$ and $f_k=\rho+uvw/10$.
+
+\begin{theorem}\label{th:degrees}
+The globally nonnegative polynomial $f_k$ has degree $8k$. Its real zero set consists of three disjoint smooth closed curves in the interior of $S$. It has positive transverse Hessian there. Two polynomial equations with independent differentials cut out exactly these real curves. Nevertheless
+\[
+ \min\{\deg t:t>0\ \text{on } S,\ tf_k\in M\}=2k .
+\]
+This is also the least degree of a strictly positive multiplier working simultaneously for the class $\FF$ of these curves. The minimizing multiplier makes $tf_k$ a global sum of squares.
+\end{theorem}
+
+\begin{proof}
+The polynomial
+\[
+ s=2u+v+w=4(x-a/2)^2+4y^2+4z^{2k}+51/100
+\]
+is strictly positive. Direct expansion gives
+\begin{align}
+ sf_k={}&(s-3/20)(r_1^2+r_2^2)+(s-1/10)r_3^2 \notag\\
+ &+\tfrac1{10}(r_1+r_2)^2+\tfrac1{20}(r_1+r_3)^2+
+         \tfrac1{20}(r_2+r_3)^2.\label{eq:identity}
+\end{align}
+In particular $f_k\ge(1-15/51)\rho$ everywhere. The diagonal coefficients in \eqref{eq:identity} are sums of squares and the real zeros are precisely the pairwise intersections of $u=0$, $v=0$, $w=0$. Since $s>0$ these intersections are disjoint. The coefficient of $z^{8k}$ is three.
+
+For any pair, subtracting its two equations gives a vertical plane bisecting the corresponding planar centers. Their distance $d$ is $\sqrt{37/10}$ or $9/5$, hence $0<d<2$. In the plane the remaining equation is
+\[
+ Y^2+z^{2k}=1-d^2/4
+\]
+in a centered horizontal coordinate $Y$. This is a smooth closed curve with nonvanishing gradient, also at $z=0$, and the two original gradients are independent. On each surface the horizontal norm is less than three and $|z|\le1$, so all curves lie inside $S$. At $u=v=0$, the quadratic term of $\rho$ is $w^2((du)^2+(dv)^2)$, positive transversely. The lower bound for $f_k$ gives the Hessian assertion there and likewise on the two other curves.
+
+Two equations for the real locus are $u(v-w)=0$ and $v(u+w)=0$. If neither $u$ nor $v$ vanishes, these imply $v=w=-u$, contradicting $s>0$. If one vanishes the other equations give a second vanishing factor. At $u=v=0$ their differentials are $-w\,du,w\,dv$, at $u=w=0$ they are $v\,du,v(du+dw)$, and at $v=w=0$ they are $u(dv-dw),u\,dv$. Hence both equations together have rank two everywhere on this locus.
+
+For the degree lower bound let $x_0=37/34$ and $q=x_0^2-1>0$. The three complex surfaces meet at all $2k$ distinct points
+\[
+ (x_0,0,\zeta),\qquad \zeta^{2k}=-q .
+\]
+Here $dv-du$ and $dw-du$ span the horizontal cotangent plane and $\partial_z u=2k\zeta^{2k-1}\ne0$. Thus $u,v,w$ are local complex coordinates at each point. Every polynomial vanishing on a real pair curve vanishes on the whole complex pair curve. Indeed, divide in $Y$ by its monic quadratic equation in the bisecting plane. The remainder is linear in $Y$ and vanishes at the two distinct real values for an interval of $z$, so both coefficients vanish identically. Consequently every element of $J$ vanishes on all three local coordinate axes and has order at least two at each of these complex points. Every element of $J^2$ has order at least four, whereas $f_k$ has initial term $uvw/10$ of order three.
+
+If $tf_k\in M$, strictness of the ball constraint on the curves forces $tf_k\in J^2$. Thus $t(x_0,0,z)$ vanishes at all $2k$ roots. A polynomial of degree less than $2k$ satisfying this vanishes identically on the line, contradicting $t(x_0,0,0)>0$. The multiplier $s$ attains the bound.
+
+For the common multiplier assertion, $R$ is free over $\R[u,v,w]$ with basis $1,z,\ldots,z^{2k-1}$. Indeed, differences with $u$ recover $x,y$ affinely and the remaining equation is monic in $z$ of degree $2k$. Hence intersections and colons by base polynomials can be computed coefficientwise in this basis. The plane division above gives the pair ideals. Vanishing of the first jet on each pair curve is membership in the square of its pair ideal, since differentiating $A u+Bv$ there forces $A=B=0$ on the curve by transversality. Thus
+\[
+ J=(uv,uw,vw),\qquad D=J^2+(uvw),\qquad C=(u,v,w).
+\]
+For the middle identity, a monomial in the intersection of the three pair squares has the sum of any two exponents at least two. Either one exponent vanishes and the others are at least two, or all are positive. The colon follows by monomial division. As $s\in C$, Theorem~\ref{th:main} completes the proof.
+\end{proof}
+
+The lower bound uses strict positivity at one real point away from the contact set. The obstruction is invisible in the smooth real equations cutting out the curves. Those two equations cannot generate $J$. Otherwise writing $f_k$ as their linear combination and differentiating along the zero set would force the two coefficients to vanish on the curves and would imply $f_k\in J^2$.
+
+\section{A quartic minimum with round contact components}
+
+The next example preserves quadratic defining surfaces. Write $X=(x_1,x_2,x_3)$, $R_0=|X|^2+z^2$, $a=7/10$ and $\delta=3a^2-1=47/100$. Take the four centers $c_i=a(\pm1,\pm1,\pm1)$ for which the signs have positive product. Put
+\[
+ u_i=|X-c_i|^2+z^2-1,\qquad P=\prod_i u_i,\qquad
+ r_i=\prod_{j\ne i}u_j,\qquad \rho=\sum_i r_i^2,\qquad f=\rho+P/10.
+\]
+Now take $S=\{R_0\le9\}$ and the module of its defining inequality.
+
+\begin{proposition}
+The zeros of $f$ are six disjoint round two-spheres with positive transverse Hessian. The least degree of a multiplier strictly positive on $S$ with $tf\in M$ is four. The same degree suffices for the whole contact class.
+\end{proposition}
+\begin{proof}
+Each pair of centers has squared distance $8a^2<4$, and each triple has squared circumradius $8a^2/3>1$. Thus the pair intersections of the unit spheres are transverse, nonempty, disjoint and strictly inside the ball. By symmetry of the centers,
+\begin{align*}
+ s=\sum_{i<j}u_i u_j
+   &=6(R_0+\delta)^2-8a^2|X|^2\\
+   &=6R_0^2+(12\delta-8a^2)|X|^2+12\delta z^2+6\delta^2.
+\end{align*}
+All coefficients in the last expression are positive and $6\delta^2>1$. Since $sP=\sum_{i<j}r_i r_j$,
+\[
+ sf=(s-3/20)\rho+\tfrac1{20}\sum_{i<j}(r_i+r_j)^2.
+\]
+This gives a sum of squares and $f\ge(17/20)\rho$. On each intersection the two products omitting one of the vanishing factors have independent differentials. Hence the transverse Hessian is positive.
+
+In the bisecting hyperplane divide by the monic equation in one sphere coordinate as before. Two distinct roots over an open set give the pair ideal $(u_i,u_j)$. The three differences $u_i-u_4$, $i<4$, recover $X$ by linear inversion, leaving a monic equation in $z^2$. Thus the ambient ring is free over the polynomial ring in the four $u_i$ with basis $1,z$. Again the first-jet condition on each sphere corresponds to its pair ideal squared. Reading monomials as in the preceding proof gives
+\[
+ J=(r_1,\ldots,r_4),\qquad D=J^2+(P),\qquad
+ C=(J^2:P)=(u_i u_j:i<j).
+\]
+For the colon, divide each $r_i r_j$ by its monomial greatest common divisor with $P$. Distinct indices give all complementary pairs and equal indices give redundant triples. In particular $s\in C$.
+
+If $tf\in M$ then $tf\in J^2$ and $t\in C$. Thus $t$ vanishes on all complex triple intersections. Suppose $\deg t\le3$ and average it under permutations of $X$, changes of two signs in $X$ and reflection in $z$. This preserves strict positivity on $S$ and membership in $C$. The invariant monomials and permutation symmetry force the average to have the form
+\[
+ A+B|X|^2+C_0 z^2+D_0x_1x_2x_3 .
+\]
+On the triple omitting $(a,a,a)$ substitute $X=(w,w,w)$ and $z^2=-3w^2-2aw-\delta$. This substitution is valid for every complex $w$. The coefficients in descending degree give $D_0=0$, $B=C_0$, $C_0=0$, $A=0$, contradicting positivity.
+\end{proof}
+
+\section{Conclusion}
+For a fixed compact smooth zero set, the strictly positive multipliers that work for the whole contact class are now characterized: they are the strictly positive elements of the annihilator of the quotient of the first-jet ideal by the ordinary ideal square, provided that all defining inequalities are strict at contact. The proof is a direct positive matrix construction that allows redundant generators. The degree of such a multiplier cannot be bounded in advance: in a fixed three-dimensional ball, explicit rational polynomials have least multiplier degree exactly $2k$ for every $k\ge1$.
+
+The characterization concerns multipliers that serve the entire contact class at once, for smooth zero sets, positive transverse Hessian and inequalities that are strict at contact. Singular zero sets, degenerate transverse Hessians and constraints that are active at the zeros are not covered and are the natural next cases.
+
+\subsection*{Acknowledgement}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{BK} L. Baldi and M. Ko\v{c}vara,
+\emph{Conjectures in real algebra and polynomial optimization through high precision semidefinite programming},
+\href{https://arxiv.org/abs/2612.07255}{arXiv:2612.07255}.
+\bibitem{BGH} A. T. Blomenhofer, S. Gribling, D. Henrion, M. Korda, P. Kumar, V. Magron, L. Slot, L. F. Vargas and J. Vera,
+\emph{Optimal degree bounds for sum-of-squares representations},
+\href{https://arxiv.org/abs/2610.24638}{arXiv:2610.24638}.
+\bibitem{BSSV} G. Blekherman, R. Sinn, G. G. Smith and M. Velasco,
+\emph{Nonnegativity certificates on real algebraic surfaces},
+\href{https://arxiv.org/abs/2409.08834}{arXiv:2409.08834}.
+\bibitem{BSV} G. Blekherman, G. G. Smith and M. Velasco,
+\emph{Sharp degree bounds for sum-of-squares certificates on projective curves},
+\href{https://arxiv.org/abs/1605.08330}{arXiv:1605.08330}.
+\bibitem{BSS} S. Burgdorf, C. Scheiderer and M. Schweighofer,
+\emph{Pure states, nonnegative polynomials and sums of squares},
+\href{https://arxiv.org/abs/0905.4161}{arXiv:0905.4161}.
+\bibitem{defect} F. Galetto, A. V. Geramita, Y.-S. Shin and A. Van Tuyl,
+\emph{The symbolic defect of an ideal},
+\href{https://arxiv.org/abs/1610.00176}{arXiv:1610.00176}.
+\bibitem{Huang} L. Huang, \emph{Quantitative bounds on the exact relaxation order of the sum-of-squares hierarchy},
+\href{https://arxiv.org/abs/2612.20930}{arXiv:2612.20930}.
+\bibitem{KS} I. Klep and M. Schweighofer, \emph{Pure states, positive matrix polynomials and sums of hermitian squares},
+\href{https://arxiv.org/abs/0907.2260}{arXiv:0907.2260}.
+\bibitem{Reznick} B. Reznick, \emph{On the absence of uniform denominators in Hilbert's 17th problem},
+\href{https://arxiv.org/abs/math/0306163}{arXiv:math/0306163}.
+\bibitem{Krull} The Stacks Project Authors, \emph{Krull's intersection theorem},
+\href{https://stacks.math.columbia.edu/tag/00IP}{Lemma 10.51.4, Tag 00IP}.
+\bibitem{ZG} Y. Zhao and T. Gan, \emph{Sharp degree bounds for Putinar certificates in terms of the positivity margin via analytic sums of squares},
+\href{https://arxiv.org/abs/2610.26976}{arXiv:2610.26976}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,33 @@
+{
+  "vars": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "target": "(a*b+a*c+a*d+b*c+b*d+c*d)*((b*c*d)^2+(a*c*d)^2+(a*b*d)^2+(a*b*c)^2+a*b*c*d/10)",
+  "generators": [
+    "(b*c*d)^2",
+    "(a*c*d)^2",
+    "(a*b*d)^2",
+    "(a*b*c)^2",
+    "(b*c*d+a*c*d)^2",
+    "(b*c*d+a*b*d)^2",
+    "(b*c*d+a*b*c)^2",
+    "(a*c*d+a*b*d)^2",
+    "(a*c*d+a*b*c)^2",
+    "(a*b*d+a*b*c)^2"
+  ],
+  "cofactors": [
+    "a*b+a*c+a*d+b*c+b*d+c*d-3/20",
+    "a*b+a*c+a*d+b*c+b*d+c*d-3/20",
+    "a*b+a*c+a*d+b*c+b*d+c*d-3/20",
+    "a*b+a*c+a*d+b*c+b*d+c*d-3/20",
+    "1/20",
+    "1/20",
+    "1/20",
+    "1/20",
+    "1/20",
+    "1/20"
+  ]
+}
