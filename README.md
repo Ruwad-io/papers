@@ -1,71 +1,98 @@
 # Papers
 
-Research papers by **Sameh Mohamed** (Ruwad, Paris, France). One folder per paper, with the text and, where the paper has them, the programs, the data and the Lean 4 proofs. Introductions for a general reader are on [ruwad.io/research](https://ruwad.io/research/).
+Research papers by Sameh Mohamed (Ruwad, Paris, France) in mathematics, theoretical computer science and mathematical physics, with their sources, programs, data and Lean 4 proofs.
 
-Each DOI below always leads to the latest version of the paper on Zenodo.
+The collection holds 33 papers. 18 of them come with statements checked in Lean and 29 with programs that can be run again. They are preprints and have not been peer reviewed. The README of each paper says what is proved, what is checked by computer and what is checked in Lean.
 
-## Limits of computation
+## Navigating the collection
 
-| Paper | DOI |
-|---|---|
-| [Exponential lower bounds for circuits of unions and XOR-sums](xor-union-circuits/) | [10.5281/zenodo.25446062](https://doi.org/10.5281/zenodo.25446062) |
-| [Monotone real circuits for unique 3-SAT: bounds in the number of variables](monotone-real-sat/) | [10.5281/zenodo.25446129](https://doi.org/10.5281/zenodo.25446129) |
-| [Positivity of max-plus automata is undecidable with three states](three-state-max-plus/) | [10.5281/zenodo.25535620](https://doi.org/10.5281/zenodo.25535620) |
-| [Safety of one softmax attention layer: decidable with one head, undecidable with two](one-layer-attention-safety/) | [10.5281/zenodo.25586195](https://doi.org/10.5281/zenodo.25586195) |
-| [Spanning trees are exponentially hard for tropical circuits with scalar gates](tropical-spanning-trees/) | [10.5281/zenodo.25435816](https://doi.org/10.5281/zenodo.25435816) |
-| [The price of subtraction for the assignment problem](price-of-subtraction/) | [10.5281/zenodo.25506430](https://doi.org/10.5281/zenodo.25506430) |
-| [Thresholds for approximating spanning trees and matchings with tropical circuits](tropical-approximation/) | [10.5281/zenodo.25446040](https://doi.org/10.5281/zenodo.25446040) |
-| [Tropical circuits for matroids: branch-width decides, but the exponent is quadratic](matroids-branch-width/) | [10.5281/zenodo.25435978](https://doi.org/10.5281/zenodo.25435978) |
+- The [table below](#papers-by-subject) leads to each PDF, its folder and its DOI.
+- [CONTENTS.md](CONTENTS.md) describes the result of each paper in a few lines.
+- [ruwad.io/research](https://ruwad.io/research/) introduces the papers to a general reader, with a figure for each.
+- [dynacert](https://github.com/Ruwad-io/dynacert) is the Rust library behind several of the computer-assisted proofs.
 
-## Logic puzzles
+Each paper has its own folder, which stands alone:
 
-| Paper | DOI |
-|---|---|
-| [How many auxiliary variables does a 3-CNF need to express a long disjunction?](or-in-3cnf/) | [10.5281/zenodo.25435858](https://doi.org/10.5281/zenodo.25435858) |
-| [Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai](analog-sat-trap/) | [10.5281/zenodo.25458765](https://doi.org/10.5281/zenodo.25458765) |
-| [Satisfiability on the lines of F_p^k is governed by the cap-set exponent](complete-instances/) | [10.5281/zenodo.25458092](https://doi.org/10.5281/zenodo.25458092) |
+```
+<paper>/
+  README.md      summary in plain words, technical summary, how to run the checks
+  CITATION.cff   citation
+  paper/         main.pdf and its LaTeX source
+  code/          programs and certificates cited in the paper
+  lean/          Lean 4 project, with its own toolchain and build instructions
+```
 
-## Networks and magnets
+## Papers by subject
 
-| Paper | DOI |
-|---|---|
-| [Explicit basins of attraction for lossy networks of grid-forming inverters](inverter-network-basins/) | [10.5281/zenodo.25577968](https://doi.org/10.5281/zenodo.25577968) |
-| [Max-Cut and Ising ground states near smallest eigenvalue -2: polynomial up to 2.021, NP-hard beyond 2.086](ising-minus-two/) | [10.5281/zenodo.25435833](https://doi.org/10.5281/zenodo.25435833) |
-| [Vertex sets with prescribed induced-degree parities: the optimal lower bound 2^(n/2)](parity-sets/) | [10.5281/zenodo.25435430](https://doi.org/10.5281/zenodo.25435430) |
 
-## Chemistry and oscillations
+### Limits of computation
 
-| Paper | DOI |
-|---|---|
-| [An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci](effective-bautin/) | [10.5281/zenodo.25458755](https://doi.org/10.5281/zenodo.25458755) |
-| [Global classification of limit cycles in planar three-reaction quadratic mass-action systems](three-reaction-cycles/) | [10.5281/zenodo.25506517](https://doi.org/10.5281/zenodo.25506517) |
-| [Isolating blocks by linear programming, with a periodic orbit of the Lorenz system](automatic-isolating-blocks/) | [10.5281/zenodo.25458171](https://doi.org/10.5281/zenodo.25458171) |
-| [Limit cycles in the whole plane near a line of quadratic double centers](quadratic-double-centers/) | [10.5281/zenodo.25534570](https://doi.org/10.5281/zenodo.25534570) |
-| [Six limit cycles and no more in a box of planar cubic vector fields](six-limit-cycles-cubic/) | [10.5281/zenodo.25508545](https://doi.org/10.5281/zenodo.25508545) |
-| [When is a vector field on a polytope a mass-action system? A three-level classification](kinetic-representations/) | [10.5281/zenodo.25446108](https://doi.org/10.5281/zenodo.25446108) |
+| Paper | Folder | DOI |
+|---|---|---|
+| [Exponential lower bounds for circuits of unions and XOR-sums](xor-union-circuits/paper/main.pdf) | [`xor-union-circuits`](xor-union-circuits/)<br>[text](xor-union-circuits/paper/) · [code](xor-union-circuits/code/) · [Lean](xor-union-circuits/lean/) | [10.5281/zenodo.25446062](https://doi.org/10.5281/zenodo.25446062) |
+| [Monotone real circuits for unique 3-SAT: bounds in the number of variables](monotone-real-sat/paper/main.pdf) | [`monotone-real-sat`](monotone-real-sat/)<br>[text](monotone-real-sat/paper/) · [code](monotone-real-sat/code/) · [Lean](monotone-real-sat/lean/) | [10.5281/zenodo.25446129](https://doi.org/10.5281/zenodo.25446129) |
+| [Positivity of max-plus automata is undecidable with three states](three-state-max-plus/paper/main.pdf) | [`three-state-max-plus`](three-state-max-plus/)<br>[text](three-state-max-plus/paper/) · [code](three-state-max-plus/code/) · [Lean](three-state-max-plus/lean/) | [10.5281/zenodo.25535620](https://doi.org/10.5281/zenodo.25535620) |
+| [Safety of one softmax attention layer: decidable with one head, undecidable with two](one-layer-attention-safety/paper/main.pdf) | [`one-layer-attention-safety`](one-layer-attention-safety/)<br>[text](one-layer-attention-safety/paper/) · [code](one-layer-attention-safety/code/) · [Lean](one-layer-attention-safety/lean/) | [10.5281/zenodo.25586195](https://doi.org/10.5281/zenodo.25586195) |
+| [Spanning trees are exponentially hard for tropical circuits with scalar gates](tropical-spanning-trees/paper/main.pdf) | [`tropical-spanning-trees`](tropical-spanning-trees/)<br>[text](tropical-spanning-trees/paper/) · [Lean](tropical-spanning-trees/lean/) | [10.5281/zenodo.25435816](https://doi.org/10.5281/zenodo.25435816) |
+| [The price of subtraction for the assignment problem](price-of-subtraction/paper/main.pdf) | [`price-of-subtraction`](price-of-subtraction/)<br>[text](price-of-subtraction/paper/) · [code](price-of-subtraction/code/) · [Lean](price-of-subtraction/lean/) | [10.5281/zenodo.25506430](https://doi.org/10.5281/zenodo.25506430) |
+| [Thresholds for approximating spanning trees and matchings with tropical circuits](tropical-approximation/paper/main.pdf) | [`tropical-approximation`](tropical-approximation/)<br>[text](tropical-approximation/paper/) · [code](tropical-approximation/code/) · [Lean](tropical-approximation/lean/) | [10.5281/zenodo.25446040](https://doi.org/10.5281/zenodo.25446040) |
+| [Tropical circuits for matroids: branch-width decides, but the exponent is quadratic](matroids-branch-width/paper/main.pdf) | [`matroids-branch-width`](matroids-branch-width/)<br>[text](matroids-branch-width/paper/) · [Lean](matroids-branch-width/lean/) | [10.5281/zenodo.25435978](https://doi.org/10.5281/zenodo.25435978) |
 
-## Chaos, proved by computer
+### Logic puzzles
 
-| Paper | DOI |
-|---|---|
-| [A branched tree model for the classical Hénon map](henon-branched-tree/) | [10.5281/zenodo.25602505](https://doi.org/10.5281/zenodo.25602505) |
-| [A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics](yang-mills-chaos/) | [10.5281/zenodo.25508212](https://doi.org/10.5281/zenodo.25508212) |
-| [A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map](sextupole-beam-losses/) | [10.5281/zenodo.25627474](https://doi.org/10.5281/zenodo.25627474) |
-| [Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole](relativistic-chaos/) | [10.5281/zenodo.25458201](https://doi.org/10.5281/zenodo.25458201) |
-| [Chaos on a basin boundary in exponential multiplicative weights](multiplicative-weights-chaos/) | [10.5281/zenodo.25507442](https://doi.org/10.5281/zenodo.25507442) |
-| [Dimension and entropy in flow time for horseshoes of the Lorenz flow](lorenz-dimension-entropy/) | [10.5281/zenodo.25506573](https://doi.org/10.5281/zenodo.25506573) |
-| [Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs](gradient-descent-chaos/) | [10.5281/zenodo.25507618](https://doi.org/10.5281/zenodo.25507618) |
-| [Two players need not take turns: certified cycles of learning in games](learning-cycles/) | [10.5281/zenodo.25458189](https://doi.org/10.5281/zenodo.25458189) |
+| Paper | Folder | DOI |
+|---|---|---|
+| [How many auxiliary variables does a 3-CNF need to express a long disjunction?](or-in-3cnf/paper/main.pdf) | [`or-in-3cnf`](or-in-3cnf/)<br>[text](or-in-3cnf/paper/) · [code](or-in-3cnf/code/) · [Lean](or-in-3cnf/lean/) | [10.5281/zenodo.25435858](https://doi.org/10.5281/zenodo.25435858) |
+| [Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai](analog-sat-trap/paper/main.pdf) | [`analog-sat-trap`](analog-sat-trap/)<br>[text](analog-sat-trap/paper/) · [code](analog-sat-trap/code/) | [10.5281/zenodo.25458765](https://doi.org/10.5281/zenodo.25458765) |
+| [Satisfiability on the lines of F_p^k is governed by the cap-set exponent](complete-instances/paper/main.pdf) | [`complete-instances`](complete-instances/)<br>[text](complete-instances/paper/) · [code](complete-instances/code/) · [Lean](complete-instances/lean/) | [10.5281/zenodo.25458092](https://doi.org/10.5281/zenodo.25458092) |
 
-## Averages and certificates
+### Networks and magnets
 
-| Paper | DOI |
-|---|---|
-| [Certified bounds on invariant averages from noisy samples: an exact minimax law](invariant-averages-minimax/) | [10.5281/zenodo.25507133](https://doi.org/10.5281/zenodo.25507133) |
-| [Positive multipliers for sums of squares at smooth nonisolated zeros](positive-multipliers/) | [10.5281/zenodo.25508429](https://doi.org/10.5281/zenodo.25508429) |
-| [Rational periodic sums on products of quadratic repellers](rational-periodic-sums/) | [10.5281/zenodo.25507169](https://doi.org/10.5281/zenodo.25507169) |
-| [The optimal exponent of uniform local covers and finite certificates for time averages](local-covers-time-averages/) | [10.5281/zenodo.25507064](https://doi.org/10.5281/zenodo.25507064) |
-| [Three colours suffice for long proofs of Paris–Harrington instances](three-colour-paris-harrington/) | [10.5281/zenodo.25545501](https://doi.org/10.5281/zenodo.25545501) |
+| Paper | Folder | DOI |
+|---|---|---|
+| [Explicit basins of attraction for lossy networks of grid-forming inverters](inverter-network-basins/paper/main.pdf) | [`inverter-network-basins`](inverter-network-basins/)<br>[text](inverter-network-basins/paper/) · [code](inverter-network-basins/code/) · [Lean](inverter-network-basins/lean/) | [10.5281/zenodo.25577968](https://doi.org/10.5281/zenodo.25577968) |
+| [Max-Cut and Ising ground states near smallest eigenvalue -2: polynomial up to 2.021, NP-hard beyond 2.086](ising-minus-two/paper/main.pdf) | [`ising-minus-two`](ising-minus-two/)<br>[text](ising-minus-two/paper/) · [code](ising-minus-two/code/) · [Lean](ising-minus-two/lean/) | [10.5281/zenodo.25435833](https://doi.org/10.5281/zenodo.25435833) |
+| [Vertex sets with prescribed induced-degree parities: the optimal lower bound 2^(n/2)](parity-sets/paper/main.pdf) | [`parity-sets`](parity-sets/)<br>[text](parity-sets/paper/) · [code](parity-sets/code/) · [Lean](parity-sets/lean/) | [10.5281/zenodo.25435430](https://doi.org/10.5281/zenodo.25435430) |
+
+### Chemistry and oscillations
+
+| Paper | Folder | DOI |
+|---|---|---|
+| [An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci](effective-bautin/paper/main.pdf) | [`effective-bautin`](effective-bautin/)<br>[text](effective-bautin/paper/) · [code](effective-bautin/code/) · [Lean](effective-bautin/lean/) | [10.5281/zenodo.25458755](https://doi.org/10.5281/zenodo.25458755) |
+| [Global classification of limit cycles in planar three-reaction quadratic mass-action systems](three-reaction-cycles/paper/main.pdf) | [`three-reaction-cycles`](three-reaction-cycles/)<br>[text](three-reaction-cycles/paper/) · [code](three-reaction-cycles/code/) | [10.5281/zenodo.25506517](https://doi.org/10.5281/zenodo.25506517) |
+| [Isolating blocks by linear programming, with a periodic orbit of the Lorenz system](automatic-isolating-blocks/paper/main.pdf) | [`automatic-isolating-blocks`](automatic-isolating-blocks/)<br>[text](automatic-isolating-blocks/paper/) · [code](automatic-isolating-blocks/code/) | [10.5281/zenodo.25458171](https://doi.org/10.5281/zenodo.25458171) |
+| [Limit cycles in the whole plane near a line of quadratic double centers](quadratic-double-centers/paper/main.pdf) | [`quadratic-double-centers`](quadratic-double-centers/)<br>[text](quadratic-double-centers/paper/) · [code](quadratic-double-centers/code/) | [10.5281/zenodo.25534570](https://doi.org/10.5281/zenodo.25534570) |
+| [Six limit cycles and no more in a box of planar cubic vector fields](six-limit-cycles-cubic/paper/main.pdf) | [`six-limit-cycles-cubic`](six-limit-cycles-cubic/)<br>[text](six-limit-cycles-cubic/paper/) · [code](six-limit-cycles-cubic/code/) | [10.5281/zenodo.25508545](https://doi.org/10.5281/zenodo.25508545) |
+| [When is a vector field on a polytope a mass-action system? A three-level classification](kinetic-representations/paper/main.pdf) | [`kinetic-representations`](kinetic-representations/)<br>[text](kinetic-representations/paper/) · [code](kinetic-representations/code/) · [Lean](kinetic-representations/lean/) | [10.5281/zenodo.25446108](https://doi.org/10.5281/zenodo.25446108) |
+
+### Chaos, proved by computer
+
+| Paper | Folder | DOI |
+|---|---|---|
+| [A branched tree model for the classical Hénon map](henon-branched-tree/paper/main.pdf) | [`henon-branched-tree`](henon-branched-tree/)<br>[text](henon-branched-tree/paper/) · [code](henon-branched-tree/code/) · [Lean](henon-branched-tree/lean/) | [10.5281/zenodo.25602505](https://doi.org/10.5281/zenodo.25602505) |
+| [A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics](yang-mills-chaos/paper/main.pdf) | [`yang-mills-chaos`](yang-mills-chaos/)<br>[text](yang-mills-chaos/paper/) · [code](yang-mills-chaos/code/) | [10.5281/zenodo.25508212](https://doi.org/10.5281/zenodo.25508212) |
+| [A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map](sextupole-beam-losses/paper/main.pdf) | [`sextupole-beam-losses`](sextupole-beam-losses/)<br>[text](sextupole-beam-losses/paper/) · [code](sextupole-beam-losses/code/) · [data](sextupole-beam-losses/data/) | [10.5281/zenodo.25627474](https://doi.org/10.5281/zenodo.25627474) |
+| [Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole](relativistic-chaos/paper/main.pdf) | [`relativistic-chaos`](relativistic-chaos/)<br>[text](relativistic-chaos/paper/) · [code](relativistic-chaos/code/) | [10.5281/zenodo.25458201](https://doi.org/10.5281/zenodo.25458201) |
+| [Chaos on a basin boundary in exponential multiplicative weights](multiplicative-weights-chaos/paper/main.pdf) | [`multiplicative-weights-chaos`](multiplicative-weights-chaos/)<br>[text](multiplicative-weights-chaos/paper/) · [code](multiplicative-weights-chaos/code/) | [10.5281/zenodo.25507442](https://doi.org/10.5281/zenodo.25507442) |
+| [Dimension and entropy in flow time for horseshoes of the Lorenz flow](lorenz-dimension-entropy/paper/main.pdf) | [`lorenz-dimension-entropy`](lorenz-dimension-entropy/)<br>[text](lorenz-dimension-entropy/paper/) · [code](lorenz-dimension-entropy/code/) | [10.5281/zenodo.25506573](https://doi.org/10.5281/zenodo.25506573) |
+| [Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs](gradient-descent-chaos/paper/main.pdf) | [`gradient-descent-chaos`](gradient-descent-chaos/)<br>[text](gradient-descent-chaos/paper/) · [code](gradient-descent-chaos/code/) · [Lean](gradient-descent-chaos/lean/) | [10.5281/zenodo.25507618](https://doi.org/10.5281/zenodo.25507618) |
+| [Two players need not take turns: certified cycles of learning in games](learning-cycles/paper/main.pdf) | [`learning-cycles`](learning-cycles/)<br>[text](learning-cycles/paper/) · [code](learning-cycles/code/) | [10.5281/zenodo.25458189](https://doi.org/10.5281/zenodo.25458189) |
+
+### Averages and certificates
+
+| Paper | Folder | DOI |
+|---|---|---|
+| [Certified bounds on invariant averages from noisy samples: an exact minimax law](invariant-averages-minimax/paper/main.pdf) | [`invariant-averages-minimax`](invariant-averages-minimax/)<br>[text](invariant-averages-minimax/paper/) · [code](invariant-averages-minimax/code/) | [10.5281/zenodo.25507133](https://doi.org/10.5281/zenodo.25507133) |
+| [Positive multipliers for sums of squares at smooth nonisolated zeros](positive-multipliers/paper/main.pdf) | [`positive-multipliers`](positive-multipliers/)<br>[text](positive-multipliers/paper/) · [code](positive-multipliers/code/) | [10.5281/zenodo.25508429](https://doi.org/10.5281/zenodo.25508429) |
+| [Rational periodic sums on products of quadratic repellers](rational-periodic-sums/paper/main.pdf) | [`rational-periodic-sums`](rational-periodic-sums/)<br>[text](rational-periodic-sums/paper/) | [10.5281/zenodo.25507169](https://doi.org/10.5281/zenodo.25507169) |
+| [The optimal exponent of uniform local covers and finite certificates for time averages](local-covers-time-averages/paper/main.pdf) | [`local-covers-time-averages`](local-covers-time-averages/)<br>[text](local-covers-time-averages/paper/) | [10.5281/zenodo.25507064](https://doi.org/10.5281/zenodo.25507064) |
+| [Three colours suffice for long proofs of Paris–Harrington instances](three-colour-paris-harrington/paper/main.pdf) | [`three-colour-paris-harrington`](three-colour-paris-harrington/)<br>[text](three-colour-paris-harrington/paper/) · [code](three-colour-paris-harrington/code/) · [Lean](three-colour-paris-harrington/lean/) | [10.5281/zenodo.25545501](https://doi.org/10.5281/zenodo.25545501) |
+
+## Versions and citations
+
+Each DOI above always leads to the latest version of the paper. Published versions stay on Zenodo and are never replaced: a correction is a new version. In this repository, each published version has a tag made of the folder name and the version, such as `parity-sets-v3`.
+
+To cite a paper, use the BibTeX block in its README or its `CITATION.cff`.
 
 ## Get one paper only
 
@@ -74,8 +101,6 @@ git clone --filter=blob:none --sparse https://github.com/Ruwad-io/papers
 cd papers && git sparse-checkout set parity-sets
 ```
 
-Every published version has a tag, for example `parity-sets-v3`. The commands in the README of a paper start from its folder.
-
 ## Licence
 
-Code and Lean files: Apache License 2.0 (`LICENSE`). Text and figures of the papers: CC BY 4.0 (`LICENSE-TEXT`).
+Code and Lean files: Apache License 2.0 ([LICENSE](LICENSE)). Text and figures of the papers: CC BY 4.0 ([LICENSE-TEXT](LICENSE-TEXT)).
