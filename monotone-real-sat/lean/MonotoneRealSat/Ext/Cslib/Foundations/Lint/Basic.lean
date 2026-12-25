@@ -1,0 +1,40 @@
+-- Ported from leanprover/cslib, file `Cslib/Foundations/Lint/Basic.lean`, commit `8279282593a9c0903f6632ff173309b06808747f`.
+-- License: Apache License 2.0 (see MonotoneRealSat/Ext/LICENSE-cslib-Apache-2.0.txt). Modifications for Lean 4.37.0 /
+-- Mathlib v4.37.0: import paths `Cslib.`/`CslibFrontier.` -> `MonotoneRealSat.Ext.Cslib.`/`MonotoneRealSat.Ext.CslibFrontier.`;
+-- any other change is marked `-- PORT:`. Declarations unchanged.
+/-
+Copyright (c) 2025 Chris Henson. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chris Henson
+-/
+
+module
+
+public import Batteries.Linter.Basic
+public import Lean.Message
+
+namespace Cslib.Lint
+
+open Lean Meta Std Batteries.Linter
+
+-- TODO: adapt `topNamespace` to the module system
+
+/-- A linter for checking that new declarations fall under some preexisting namespace. -/
+public meta def topNamespace : Batteries.Linter where
+  noErrorsFound := "No declarations are outside a namespace."
+  errorsFound := "TOP LEVEL DECLARATIONS:"
+  test declName := do
+    if ← isAutoDecl declName then return none
+    let env ← getEnv
+    if ← isImplicitReducible declName then return none
+    let nss := env.getNamespaces
+    let top := nss.fold (init := (∅ : NameSet)) fun tot n =>
+      match n.components with
+      | r::_::_ => tot.insert r
+      | _ => tot
+    if top.contains declName.components[0]! then
+      return none
+    else
+      return m!"is not namespaced."
+
+end Cslib.Lint

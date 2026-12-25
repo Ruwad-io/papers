@@ -1,0 +1,4 @@
+closure procedure: 220 random circuits, all checks passed
+thresholds checked: empty-certificate case 1186, density case 1317 (of which kappa_emp>1: 922)
+secondary insertions performed in total: 37414
+[test_closure_general] OK, 11.0 s
