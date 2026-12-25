@@ -54,7 +54,7 @@ cd paper && latexmk -pdf main.tex
 Section 9 of the paper prints every control, and each example can be checked by hand with polynomial
 multiplication and differentiation over the rationals. The four JSON files in `code/` store the same witnesses
 for an optional replay with the exact judge `dynacert-shooting` of the open-source library dynacert
-(https://github.com/Ruwad-io/dynacert, tag `v0.1.0`, commit `628139b`). The script needs a POSIX shell and `jq`.
+(https://github.com/Ruwad-io/dynacert, tag `v0.1.0`, commit `4e24aa0`). The script needs a POSIX shell and `jq`.
 
 ```bash
 git clone --branch v0.1.0 https://github.com/Ruwad-io/dynacert.git

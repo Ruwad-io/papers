@@ -63,7 +63,7 @@ cd code/r28-entropy && cargo run --release --locked > /tmp/out.txt && diff expec
 ```
 
 **r = 18 (Section 6).** The tube checks use the open-source library dynacert
-(https://github.com/Ruwad-io/dynacert, commit `59c6add`); `code/r18-tubes/tubes.json.gz` is the graph of 85 tubes.
+(https://github.com/Ruwad-io/dynacert, commit `3a028c6`); `code/r18-tubes/tubes.json.gz` is the graph of 85 tubes.
 The integer pressure test can also be redone by hand from Table 2 of the paper.
 
 ```bash

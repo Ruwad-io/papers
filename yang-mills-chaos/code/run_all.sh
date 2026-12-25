@@ -1,5 +1,5 @@
 #!/bin/bash
-# Needs dynacert-call (open-source dynacert, commit a3e33dd or tag v0.1.0) on PATH, cargo and jq. See README.md.
+# Needs dynacert-call (open-source dynacert, commit 37947cc or tag v0.1.0) on PATH, cargo and jq. See README.md.
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=$(mktemp -d)

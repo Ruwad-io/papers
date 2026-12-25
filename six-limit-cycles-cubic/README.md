@@ -48,10 +48,10 @@ cd paper && latexmk -pdf main.tex
 
 Section 7 of the paper lists every numerical obligation. `code/cases.txt` gives, for each, the command, the
 input and the archived report; `code/inputs-results.sha256` fixes all of them. The commands are those of the
-open-source library dynacert (https://github.com/Ruwad-io/dynacert), commit `59c6add`.
+open-source library dynacert (https://github.com/Ruwad-io/dynacert), commit `3a028c6`.
 
 ```bash
-git clone https://github.com/Ruwad-io/dynacert.git && (cd dynacert && git checkout 59c6add && cargo build --locked --release -p dynacert --bin dynacert-call)
+git clone https://github.com/Ruwad-io/dynacert.git && (cd dynacert && git checkout 3a028c6 && cargo build --locked --release -p dynacert --bin dynacert-call)
 export PATH="$PWD/dynacert/target/release:$PATH"
 sh code/run_all.sh
 ```

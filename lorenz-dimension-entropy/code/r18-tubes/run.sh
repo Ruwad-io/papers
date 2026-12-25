@@ -1,5 +1,5 @@
 #!/bin/sh
-# Section 6 (r = 18): tube graph checks (dynacert, commit 59c6add) and the integer pressure test.
+# Section 6 (r = 18): tube graph checks (dynacert, commit 3a028c6) and the integer pressure test.
 set -eu
 cd "$(dirname "$0")"
 cargo build --release --bins

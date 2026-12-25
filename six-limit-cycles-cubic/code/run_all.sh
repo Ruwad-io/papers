@@ -1,5 +1,5 @@
 #!/bin/sh
-# Replays the 39 archived computer checks of Section 7 with dynacert-call (open-source dynacert, commit 59c6add).
+# Replays the 39 archived computer checks of Section 7 with dynacert-call (open-source dynacert, commit 3a028c6).
 # Needs dynacert-call on PATH and jq. Reports are compared byte for byte, except the timing field of separatrix_loop.
 set -eu
 cd "$(dirname "$0")"

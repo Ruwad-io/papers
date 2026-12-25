@@ -49,11 +49,11 @@ cd paper && latexmk -pdf main.tex
 
 Two independent programs certify the nine covering relations.
 
-**dynacert** (open-source, https://github.com/Ruwad-io/dynacert, commit `a3e33dd`), plus the exact bound and
+**dynacert** (open-source, https://github.com/Ruwad-io/dynacert, commit `37947cc`), plus the exact bound and
 electric-field checks (Rust):
 
 ```bash
-git clone https://github.com/Ruwad-io/dynacert.git && (cd dynacert && git checkout a3e33dd && cargo build --locked --release -p dynacert --bin dynacert-call)
+git clone https://github.com/Ruwad-io/dynacert.git && (cd dynacert && git checkout 37947cc && cargo build --locked --release -p dynacert --bin dynacert-call)
 export PATH="$PWD/dynacert/target/release:$PATH"
 bash code/run_all.sh
 ```
