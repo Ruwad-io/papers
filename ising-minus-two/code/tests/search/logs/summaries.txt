@@ -1,0 +1,5 @@
+# rigid gadgets examined: 211217 best: (2.095122014322413, 'I?`acXuew', (0, 3, 4))
+# rigid gadgets examined: 270274 best: None
+# rigid gadgets examined: 158671 best: (2.0942719905605793, 'ICQSjRh]W', (5, 6, 7))
+# signed rigid gadgets: 5308 best: None
+# signed rigid gadgets: 55682 best: (2.0941628380702855, 'GCQfv[', (1, -1, 1, -1, 1, -1, 1, -1), (1, 4, 5))

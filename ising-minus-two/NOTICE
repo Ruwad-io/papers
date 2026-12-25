@@ -1,0 +1,6 @@
+Max-Cut and Ising ground states near smallest eigenvalue -2: polynomial up to 2.021, NP-hard beyond 2.086
+Copyright 2026 Sameh Mohamed (Ruwad, Paris, France).
+
+Code in code/ and lean/ is licensed under the Apache License 2.0 (LICENSE).
+The paper in paper/ is licensed under CC BY 4.0 (LICENSE-TEXT).
+

@@ -1,0 +1,5 @@
+1. folding one pendant vertex, weights in {+-1} and {+-1,+-2}, fields zero/integer/rational: 600 instances: PASS
+2. full reduction to the 2-core + brute force on its components = brute force on the whole graph: 495 instances, 2313 vertices folded in total: PASS
+3. k* <= k on 400 random graphs (k* < k on 175 of them); histogram (k,k*): [((0, 0), 202), ((1, 0), 149), ((1, 1), 20), ((2, 0), 8), ((2, 1), 17), ((2, 2), 3), ((3, 2), 1)]: PASS
+4. each folded field depends on each original field with coefficient -1, 0 or +1 (perturbation test): PASS
+ALL PASS

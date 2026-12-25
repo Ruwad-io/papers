@@ -1,0 +1,23 @@
+(a) E10=T(1,2,6): n = 10  lmin (float) = -2.0065936183
+    inertia of A+tI: t=2.0065935 -> (1, 0)  t=2.0065937 -> (0, 0)
+    exact bracket -2.0065937 < lmin(E10) < -2.0065935 : PASS
+    T(1,2,5)+2I is PSD with a one-dimensional kernel (affine E8): PASS
+(b) n=3: 12 signed matrices (vertex 0 switched nonnegative): none with lmin < -2
+(b) n=4: 216 signed matrices, 43 with lmin<-2, largest such lmin = -2.170086487
+     witness upper triangle: [1, 1, 1, 0, -1, 0]
+     no value in (lmin(E10), -2): PASS
+(b) n=5: 11664 signed matrices, 6575 with lmin<-2, largest such lmin = -2.135779205
+     witness upper triangle: [0, 0, 1, 1, -1, 0, 0, -1, -1, 0]
+     no value in (lmin(E10), -2): PASS
+(b) n=6: 1889568 signed matrices, 1620554 with lmin<-2, largest such lmin = -2.074313293
+     witness upper triangle: [0, 0, 0, 0, 1, 0, 0, 0, -1, 1, 0, 0, 0, -1, -1]
+     no value in (lmin(E10), -2): PASS
+    time 6.4s
+(c) random + local search, 223882 evaluations on 7..10 vertices: closest lmin below -2 found = -2.006593618; values strictly inside (lmin(E10), -2): 0  (10.5s)
+    (heuristic only: this does not determine tau0)
+(d) five-clique gadget: rigid = True  T_B = 2.0982327
+    lmin(B_l), l=1,2,4,...,64: -2.0000000 -2.0572592 -2.0889362 -2.0975547 -2.0982282 -2.0982327 -2.0982327
+    decreasing, > -T_B, converging to -T_B: PASS
+    random connected signed gadgets on 4..6 vertices: 7785 rigid, min T_B = 2.0997375; 291 with A+2I-D_P PSD (all must be non-rigid)
+    for every rigid one: -T_B < lmin(B_40) <= lmin(B_8), lmin(B_40) < -2, and T_B >= 2.0065936: PASS
+ALL PASS
