@@ -1,0 +1,10 @@
+[package]
+name = "lorenz18-tubes"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+dynacert = { git = "https://github.com/Ruwad-io/dynacert", rev = "59c6add61a2931dfa03cfbf19d42c4830bc71a06" }
+rug = "1.30"
+serde_json = "1"
