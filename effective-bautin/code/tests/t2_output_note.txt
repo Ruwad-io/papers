@@ -1,0 +1,24 @@
+preset note
+  e1: lead=0.16977 body=1.470e-03 tail=2.400e-22 total=0.17124
+  e2: lead=0.25382 body=2.332e-03 tail=4.350e-16 total=0.25615
+  e3: lead=0.34587 body=4.035e-03 tail=1.200e-12 total=0.34990
+  eta = 0.0619844
+  e0 = 0.618428
+  delta = 0.450948
+  p = 0.120178
+  kappa = 0.000628807
+  Fq = 0.849781
+  c_a2b = 3.22987e-05
+  c_c = 1.54612e-10
+  c_lam = 8.21926e-18
+  delta1 = 0.132098
+  tau1 = 0.138469
+  h1_c = 0.151437
+  delta2 = 0.281646
+  tau2 = 0.0201053
+  h2_A2 = 0.648914
+  h2_A3 = 0.76204
+  h2_lam = 0.0203584
+  ok = True
+RESULT OK
+notebook constants 1/28000, 1/(6e9), 1e-17 certified

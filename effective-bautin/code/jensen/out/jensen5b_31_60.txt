@@ -1,0 +1,30 @@
+R = 1/31, s0 = 1/60, N = 30, k = 8, G = 512
+   ok   4 sqrt2 + (2+sqrt2)/3 <= 6.8 (with sqrt2 <= 1.4143)
+   ok   sigma >= sqrt10 + sqrt2/2
+   ok   Phi >= sqrt5 + 1 + sqrt2/2
+   ok   rhat: R mhat(rhat) < rhat
+   ok   majorant at rhat exists
+   ok   majorant at r2 exists
+   ok   j t^j decreasing beyond 20N
+   ok   y_a exists
+   ok   y_b exists
+   ok   lambda_c <= lambda_b <= Phi s0
+   ok   lambda majorant at rhat
+   ok   rhat(1.02R) fixed point
+   ok   lambda majorant at rho_a (analyticity)
+   ok   rho_a * sup||rho_lambda|| * PHI < 1
+   ok   localization pass 1
+   ok   U nonzero on |r| <= y0
+   ok   m nonzero on |r| <= y0
+  L    = 0.0272286 (+/- 8.0e-50)
+  y0   = 0.0238285 (+/- 0.0e+00)
+  q    = 0.814529 (+/- 5.7e-48)
+  e0   = 24538.4 (+/- 3.2e-42)
+  e1   = 592.858 (+/- 5.6e-43)
+  e2   = 2.02496e+06 (+/- 2.0e-39)
+  e3   = 6.73046e+07 (+/- 6.5e-38)
+  rho0 = 7/400, Kmax = 3.70537e+21, t = 0.820336
+  zeros of D~ in |s|<=q : n <= 250.776001
+  check n < 2(M+1) in ball arithmetic: True
+  RESULT: total multiplicity of limit cycles meeting |z| <= 1/60 is <= 125
+ALL CHECKS PASSED

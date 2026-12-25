@@ -1,0 +1,18 @@
+R = 1/33, s0 = 1/57, N = 30, k = 8, G = 512
+   CHECK FAILED: localization pass 1
+   ok   4 sqrt2 + (2+sqrt2)/3 <= 6.8 (with sqrt2 <= 1.4143)
+   ok   sigma >= sqrt10 + sqrt2/2
+   ok   Phi >= sqrt5 + 1 + sqrt2/2
+   ok   rhat: R mhat(rhat) < rhat
+   ok   majorant at rhat exists
+   ok   majorant at r2 exists
+   ok   j t^j decreasing beyond 20N
+   ok   y_a exists
+   ok   y_b exists
+   ok   lambda_c <= lambda_b <= Phi s0
+   ok   lambda majorant at rhat
+   ok   rhat(1.02R) fixed point
+   ok   lambda majorant at rho_a (analyticity)
+   ok   rho_a * sup||rho_lambda|| * PHI < 1
+   FAIL localization pass 1
+SOME CHECK FAILED

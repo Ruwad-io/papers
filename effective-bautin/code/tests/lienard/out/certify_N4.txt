@@ -1,0 +1,12 @@
+N=4 G=24 G0=13  R_0=11/1000  radii R_i=['11/1000', '759/80000', '7974999999/1000000000000', '6462499999/1000000000000', '99/20000']
+rho=1/210 (=0.0047619)  delta=rho/(1-rho)=1/209 (=0.00478469)
+exact coefficients from /root/claude-science-work/user-b98d692c/.cache/k2tests/lienard/out/true_13_13.pkl (all monomials of grade <= 13)
+check: no monomial of d without odd coefficient (ideal (a_1,a_3,...)) up to grade 13: OK
+exact part (698 monomials) of E_j: ['2.7106e-09', '1.9962e-09', '5.2893e-13', '7.8589e-17', '1.1290e-20']
+majorant part (13<grade<=24): ['1.6574e-15', '6.7717e-15', '3.3070e-16', '6.4690e-18', '6.0215e-20']
+tail: T=6.364; majorant solution at scaled point <= 0.220727; tail <= 2.116e-21
+lower bounds L_j <= |phi_j(a_1)|: ['3.079504', '2.238962', '1.806914', '1.529522', '1.330196']
+eta_j >= sup |psi_j/phi_j - 1| on D(R_0): ['1.6724e-05', '6.6986e-04', '1.8187e-03', '2.8538e-03', '2.3472e-02']
+chain eta^(i)_i / kappa^(i)_i (must be < 1): ['1.6724e-05', '2.7456e-03', '2.5128e-02', '1.2975e-01', '8.7174e-01'] OK
+confinement: rho*e^V <= 0.00491328 < R_N = 0.00495: True
+RESULT: CERTIFIED rho_4 = 1/210 (exact rational arithmetic)

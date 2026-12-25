@@ -1,0 +1,18 @@
+R = 2/25  Rp = 23/250  m = 20  s0 = 1/40  sigma = 4651/1000  Phi = 4
+Y*(2/25) = 539/500 certified; k*pi = [0.096865 +/- 4.50e-7]
+Y*(23/250) = 111/100 certified; k*pi = [0.12998 +/- 3.63e-6]
+A_lambda = 109/100  certified; y = A_l Rp = 2507/25000  y*sqrt(Phi) = 0.20056
+localisation: y1 = 51/2000  y0 <= [0.025201647065802868199918042431180935474230475377807786457389 +/- 3.34e-61]  p = (y0/R)^2 <= [0.099237971067076611914646458109230095578857519687106031783950 +/- 4.70e-61]
+  region 1  e_1 <= 0.046044   (W-part 0.04514, sum 9.085e-04, remainder 5.490e-15)
+  region 1  e_2 <= 0.096138   (W-part 0.06920, sum 2.694e-02, remainder 8.578e-13)
+  region 1  e_3 <= 0.125414   (W-part 0.09767, sum 2.774e-02, remainder 2.681e-10)
+  region 1: e0 <= 0.5519, eta <= 0.0890, e* <= 0.09614, delta_3 <= 0.32824, kappa <= 4.45e-04
+  region 1: F = [0.234487 +/- 3.77e-7]  < 1 : True
+  region 2  e_1 <= 0.046146   (W-part 0.04514, sum 1.010e-03, remainder 3.505e-15)
+  region 2  e_2 <= 0.096336   (W-part 0.06920, sum 2.714e-02, remainder 5.477e-13)
+  region 2  e_3 <= 0.107690   (W-part 0.09767, sum 1.002e-02, remainder 6.332e-07)
+  region 2  e_4 <= 0.159601   (W-part 0.13091, sum 2.869e-02, remainder 4.011e-08)
+  region 2  e_5 <= 0.175094   (W-part 0.16930, sum 1.320e-03, remainder 4.471e-03)
+  region 2: e0 <= 0.5500, eta <= 0.0876, e* <= 0.15960, delta_5 <= 0.60494, kappa <= 3.76e-06
+  region 2: F = [0.687614 +/- 4.99e-7]  < 1 : True
+ALL INEQUALITIES CERTIFIED

@@ -1,0 +1,6 @@
+N=3  rho_N=0.00740741  target amplitudes ['0.0018519', '0.0041667', '0.0064815']
+   F coefficients: {1: '-1.36781e-15', 2: '0.5', 3: '6.80266e-10', 5: '-5.49501e-5', 7: '1.0', 8: '-0.5'}
+   sign changes of d on (0, rho_N] (24 points): 3 in [('0.0015432', '0.0018519'), ('0.0040123', '0.004321'), ('0.0061728', '0.0064815')]
+   zeros of d (limit cycles crossing the positive x-axis): ['0.001851851395', '0.004166659145', '0.006481449414']
+   cross-check at r0=0.0040123: polar -2.85617296582e-18  cartesian -2.85617296582e-18  rel.diff 0.0
+   result: 3 small limit cycles in D(rho_3) = Theorem A bound N = 3: attained

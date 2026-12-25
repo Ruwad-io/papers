@@ -1,0 +1,6 @@
+N=4  rho_N=0.00285714  target amplitudes ['0.00071429', '0.0013095', '0.0019048', '0.0025']
+   F coefficients: {1: '9.76479e-24', 2: '0.5', 3: '-3.87827e-17', 5: '3.58549e-11', 7: '-1.08929e-5', 9: '1.0', 10: '-0.5'}
+   sign changes of d on (0, rho_N] (24 points): 4 in [('0.00059524', '0.00071429'), ('0.0011905', '0.0013095'), ('0.0017857', '0.0019048'), ('0.002381', '0.0025')]
+   zeros of d (limit cycles crossing the positive x-axis): ['0.0007142853695', '0.001309529292', '0.001904761091', '0.002499998099']
+   cross-check at r0=0.0015476: polar -1.45845021415e-26  cartesian -1.45845021415e-26  rel.diff 0.0
+   result: 4 small limit cycles in D(rho_4) = Theorem A bound N = 4: attained

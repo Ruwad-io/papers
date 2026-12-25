@@ -1,0 +1,879 @@
+% Section "Foci with homogeneous cubic nonlinearities".
+% To be \input in main.tex. Uses only the packages and environments of main.tex.
+% New bibliography entries: sections/cubic.bib.tex.
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\fv}{\mathsf{v}}      % cubic focal values
+\providecommand{\gG}{\mathsf{G}}      % cubic generators
+\providecommand{\dT}{\mathsf{T}}      % cubic division operators
+\providecommand{\rP}{\mathcal{P}}     % polynomial of the roots
+\providecommand{\cQk}{\varsigma}      % growth factor of the division by the quadric
+
+\section{Foci with homogeneous cubic nonlinearities}\label{sec:cubic}
+
+The method of \cref{sec:ideal,sec:lyap,sec:disp,sec:est,sec:div} applies to the family
+\begin{equation}\label{cub:eq:field}
+ \dot z=(\lambda+i)z+Az^3+Bz^2\bar z+Cz\bar z^2+D\bar z^3,\qquad \lambda\in\R,\ A,B,C,D\in\C ,
+\end{equation}
+of foci with homogeneous cubic nonlinearities. This section gives the statement and the complete
+proof. The scripts are in the directory \texttt{tests/cubic/} (\cref{cub:sec:computer}).
+
+\subsection*{Conventions of this section}
+All notation introduced below is local to this section and replaces the notation of the
+quadratic case. In particular $A,B,C,D$ are the four complex coefficients of
+\eqref{cub:eq:field}, and we write
+\[
+ A=a_1+ia_2,\qquad B=b_1+ib_2,\qquad C=c_1+ic_2,\qquad D=d_1+id_2 .
+\]
+The letters $a$, $c$, $\alpha=\alpha_1+i\alpha_2$ and $\gamma=\gamma_1+i\gamma_2$ denote the
+coordinates of \cref{cub:sec:regions}. The radii $R,R'$, the truncation order $m$, the constants
+$\sigma,\Phi,L,s_0,y_0,y_1,p$, the functions $P,S,u,h,D_\lambda,W_k$ and the Lyapunov polynomials
+$H_{2k}$ are redefined here. The cubic focal values are written $\fv_k$, the generators
+$\gG_i$, and the division operators $\dT_i$, so that they cannot be confused with
+$v_n,g_i,T_i$ of \cref{sec:ideal,sec:lyap}. Objects of the quadratic case are referred to
+only by the number of the statement in which they occur.
+
+\subsection{Statement}
+
+\begin{theorem}\label{thm:cubic}
+Consider \eqref{cub:eq:field} with $\max(\abs A,\abs B,\abs C,\abs D)\le1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The limit cycles meeting the closed disc $\abs z\le 1/40$ have total multiplicity at most
+five.
+\item If moreover $\abs A\le\abs C$, the limit cycles meeting $\abs z\le1/40$ have total
+multiplicity at most three.
+\end{enumerate}
+There is no hypothesis on the distance to the centre set.
+\end{theorem}
+
+\begin{corollary}[Invariant form]\label{cub:cor:invariant}
+For any field \eqref{cub:eq:field} with $K=\max(\abs A,\abs B,\abs C,\abs D)>0$, the limit cycles
+meeting $\abs z\le 1/(40\sqrt K)$ have total multiplicity at most five, and at most three if
+$\abs A\le\abs C$.
+\end{corollary}
+
+\begin{proof}
+The homothety $w=\sqrt K\,z$ divides $A,B,C,D$ by $K$ and multiplies the radii of the discs
+centred at $0$ by $\sqrt K$. The condition $\abs A\le\abs C$ is preserved.
+\end{proof}
+
+\begin{remark}[Status and sharpness]\label{cub:rem:status}
+\textup{(a)} The numerical inequalities of this section are certified in interval
+arithmetic and exact rational arithmetic (\cref{cub:sec:computer}).
+
+\textup{(b)} We do not prove that the numbers five and three are attained. According to the
+literature that we could read (\cref{cub:rem:lit}), the cyclicity of the origin in the family
+\eqref{cub:eq:field} is five. By \cref{cub:cor:five}, five small cycles can only occur with
+$\gG_5\ne0$ and $\lambda$ extremely small. The point $A=1$, $B=0$, $C=\frac13$, $D=\frac23$
+is a centre of type \textup{(X)} of \cref{cub:lem:centres} and satisfies the hypothesis of
+\cref{thm:cubic}, so it is a natural place to look for five small cycles. A numerical example, found during the review of
+this section with a 40-digit Taylor integrator (\texttt{tests/cubic/cub\_cycles.py}; an
+illustration, not a proof): for $A=1$,
+$C=\frac13-1.42483\cdot10^{-8}-2.40632\cdot10^{-12}i$,
+$B=-2.85555\cdot10^{-16}-5.37635\cdot10^{-5}i$, $D=\frac12+i\sqrt{17/180}$ and
+$\lambda=1.127709\cdot10^{-20}$, the displacement vanishes at
+$\tau=0.012,\,0.03,\,0.05,\,0.07,\,0.09$, so five cycles cross the positive real axis at
+$r\le0.024<\frac1{40}$, and it has no other sign change for $r\le0.092$. We have not examined whether three is optimal when
+$\abs A\le\abs C$.
+\end{remark}
+
+\subsection{Polar form, symmetry and focal values}\label{cub:sec:focal}
+
+A rotation $z\mapsto e^{i\varphi}z$ acts on the coefficients by
+\begin{equation}\label{cub:eq:rot}
+ (A,B,C,D)\longmapsto(Ae^{-2i\varphi},\,B,\,Ce^{2i\varphi},\,De^{4i\varphi}),
+\end{equation}
+and a homothety $z\mapsto tz$ divides them by $t^2$. The field \eqref{cub:eq:field} is invariant
+under $z\mapsto-z$. In polar form $z=ue^{i\theta}$ it reads
+\begin{equation}\label{cub:eq:polar}
+ \frac{du}{d\theta}=\frac{u(\lambda+P(\theta)u^2)}{1+S(\theta)u^2},\qquad
+ P+iS=Ae^{2i\theta}+B+Ce^{-2i\theta}+De^{-4i\theta},
+\end{equation}
+because $\dot u=u(\lambda+Pu^2)$ and $\dot\theta=1+Su^2$. The equation is $\pi$-periodic in
+$\theta$ and odd in $u$.
+
+Put $w=\bar z$ and treat $z,w$ as independent variables. At $\lambda=0$ the field is $J+Q$ with
+$J=i(z\partial_z-w\partial_w)$ and
+\[
+ Q=(Az^3+Bz^2w+Czw^2+Dw^3)\partial_z+(\bar Aw^3+\bar Bzw^2+\bar Cz^2w+\bar Dz^3)\partial_w .
+\]
+As in \cref{sec:lyap}, define homogeneous polynomials $H_{2k}$ of degree $2k$ in $(z,w)$ by
+$H_2=zw$ and, for $k\ge1$,
+\[
+ JH_{2k+2}=-QH_{2k}+[QH_{2k}]_{\rm diag},\qquad[H_{2k+2}]_{\rm diag}=0 ,
+\]
+and let $\fv_k$ be the coefficient of $(zw)^{k+1}$ in $QH_{2k}$. For $H=H_2+\dots+H_{2m}$,
+\begin{equation}\label{cub:eq:lie}
+ (J+Q)H=\sum_{k=1}^{m-1}\fv_k\,(zw)^{k+1}+QH_{2m}.
+\end{equation}
+This is \eqref{eq:lie} with steps of two in the degree, since $Q$ is cubic.
+
+\begin{lemma}\label{cub:lem:focal}
+Each $\fv_k$ is a real polynomial in the real and imaginary parts of $A,B,C,D$, homogeneous of
+degree $k$, invariant under \eqref{cub:eq:rot}, and it vanishes at every parameter for which
+\eqref{cub:eq:field} with $\lambda=0$ has a centre at $0$. Every monomial
+$A^{j_1}\bar A^{j_1'}C^{j_2}\bar C^{j_2'}D^{j_3}\bar D^{j_3'}B^{j_4}\bar B^{j_4'}$ of $\fv_k$ has
+$j_1+j_1'+j_2+j_2'$ even. Moreover
+\[
+ \fv_1=2\Re B,\qquad \fv_2=-2\Im(AC),\qquad
+ \fv_3\equiv-\tfrac14\Re\bigl(D(3A+\bar C)(A-3\bar C)\bigr)\pmod{(\fv_1,\fv_2)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Reality, homogeneity and invariance follow from the uniqueness of the recursion, as in
+\cref{lem:vn}. The vanishing at centres is the Lyapunov argument of \cref{lem:vn}: if
+$\fv_1=\dots=\fv_{k-1}=0\ne\fv_k$, then $H_2+\dots+H_{2k+2}$ has a derivative of strict sign near
+$0$. Invariance of a monomial under \eqref{cub:eq:rot} means
+$-2(j_1-j_1')+2(j_2-j_2')+4(j_3-j_3')=0$, so $(j_1-j_1')-(j_2-j_2')$ is even, and so is
+$j_1+j_1'+j_2+j_2'$. The three formulas are exact computations (\texttt{focal.py}; the formula for
+$\fv_3$ is equivalent, in the frame where $C$ is real, to the first lines of the output of
+\texttt{region1.py}).
+\end{proof}
+
+\begin{lemma}[Three families of centres]\label{cub:lem:centres}
+Let $\lambda=0$. The origin is a centre of \eqref{cub:eq:field} in each of the following cases.
+\begin{enumerate}[leftmargin=*]
+\item[\textup{(R)}] Reversible: $\Re B=0$ and, after a rotation, $A$ and $C$ are real and $D$
+is purely imaginary.
+\item[\textup{(H)}] Hamiltonian: $\Re B=0$ and $3A+\bar C=0$.
+\item[\textup{(X)}] Darboux: $B=0$, $A=3\bar C$ and $\abs D=2\abs C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(R) If $A,C\in\R$ and $B,D\in i\R$, a direct substitution shows that $\zeta=i\bar z$ satisfies
+$\dot\zeta=-(i\zeta+A\zeta^3+B\zeta^2\bar\zeta+C\zeta\bar\zeta^2+D\bar\zeta^3)$. The field is
+reversible with respect to the reflection $z\mapsto i\bar z$, whose axis passes through the
+origin, and the linear part is a rotation. Hence the origin is a centre.
+
+(H) The divergence of \eqref{cub:eq:field} at $\lambda=0$ is
+$(3A+\bar C)z^2+2(B+\bar B)z\bar z+(3\bar A+C)\bar z^2$. It vanishes identically exactly when
+$\Re B=0$ and $3A+\bar C=0$. The field is then Hamiltonian with a non-degenerate minimum of the
+Hamiltonian at $0$.
+
+(X) If $C=0$ the field is linear. Otherwise a rotation and a homothety give $C=1$, $A=3$,
+$\abs D=2$. Then the real quartic
+\[
+ f=1-2iz^2+2iw^2-2d_2zw+6z^2w^2-2Dzw^3-2\bar Dz^3w+\tfrac14D^2w^4+\tfrac14\bar D^2z^4
+ \qquad(w=\bar z)
+\]
+satisfies $(J+Q)f=4(z^2+w^2)f$, and the divergence of $J+Q$ is $10(z^2+w^2)$. Both identities are
+checked by \texttt{darboux\_check.py} (the first one modulo $d_1^2+d_2^2-4$). Since $f(0)=1$, the
+function $f^{-5/2}$ is real analytic and positive near $0$, and $f^{-5/2}(J+Q)$ is
+divergence free. Its linear part is the rotation $J$. So it is Hamiltonian with a non-degenerate
+extremum at $0$, and the origin is a centre.
+\end{proof}
+
+The proof of \cref{thm:cubic} uses only \cref{cub:lem:centres}, that is, the fact that these
+three families consist of centres. It does not use the converse (\cref{cub:rem:converse}).
+
+\subsection{Two regions and the division operators}\label{cub:sec:regions}
+
+Assume $\max(\abs A,\abs B,\abs C,\abs D)\le1$. We use one of two frames.
+
+\emph{Region I} ($\abs A\le\abs C$). After a rotation, $C=c\in[0,1]$. Write $A=c\alpha$ with
+$\abs\alpha\le1$ (if $c=0$ then $A=0$ and we take $\alpha=0$). The coordinates are
+$x=(\alpha_1,\alpha_2,b_1,b_2,c,d_1,d_2)\in[-1,1]^7$.
+
+\emph{Region II} ($\abs C\le\abs A$). After a rotation, $A=a\in[0,1]$. Write $C=a\gamma$ with
+$\abs\gamma\le1$. The coordinates are $x=(a,\gamma_1,\gamma_2,b_1,b_2,d_1,d_2)\in[-1,1]^7$.
+
+The two regions cover all parameters. In the coordinates of region I the families (H) and (X)
+read $\alpha=-\frac13$ and $\alpha=3$, so (X) does not meet the box. In the coordinates of
+region II they read $\gamma=-3$ and $\gamma=\frac13$, so (H) does not meet the box. This is the
+reason for the splitting: in each region one of the two components enters only through a factor
+that is bounded away from zero on the box.
+
+\emph{Norms.} For a real polynomial $p$ in the seven coordinates, $\nrm p$ is the sum of the
+moduli of its coefficients in the monomial basis, all weights being $1$. The same definition is
+used for power series in $\alpha_1$ with polynomial coefficients in the other variables. This
+norm is submultiplicative and $\abs{p(x)}\le\nrm p$ on the box. We write $\cA$ for the algebra of
+such series of finite norm. For a power series $f=\sum_jf_jr^j$ with coefficients in $\cA$ we put
+$\nrm f_\rho=\sum_j\nrm{f_j}\rho^j$, as in \cref{sec:ideal}.
+
+The generators are, in region I,
+\begin{equation}\label{cub:eq:genI}
+ \gG_1=b_1,\qquad\gG_2=c^2\alpha_2,\qquad\gG_3=\tfrac13c^2d_1(3\alpha_1+1)(\alpha_1-3),
+\end{equation}
+and in region II,
+\begin{equation}\label{cub:eq:genII}
+\begin{gathered}
+ \gG_1=b_1,\qquad\gG_2=a^2\gamma_2,\qquad\gG_3=a^2d_1(3+\gamma_1)(1-3\gamma_1),\\
+ \gG_4=a^2b_2d_1\gamma_1(3+\gamma_1),\qquad
+ \gG_5=a^2d_1\gamma_1(3+\gamma_1)(4a^2\gamma_1^2-d_1^2-d_2^2).
+\end{gathered}
+\end{equation}
+In both regions we also put $\gG_0=\lambda$.
+
+\begin{proposition}[Region I]\label{cub:prop:regI}
+Let $p\in\R[\alpha_1,\alpha_2,b_1,b_2,c,d_1,d_2]$. Assume that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $p$ vanishes at every real point with $b_1=\alpha_2=d_1=0$ and at every real point with
+$b_1=\alpha_2=0$, $\alpha_1=-\frac13$;
+\item $c^2$ divides $p|_{b_1=0}$.
+\end{enumerate}
+Then $p=\gG_1\dT_1(p)+\gG_2\dT_2(p)+\gG_3\dT_3(p)$ with
+\[
+ \dT_1(p)=\frac{p-p|_{b_1=0}}{b_1},\qquad
+ \dT_2(p)=\frac{\tilde p-q}{\alpha_2},\qquad
+ \dT_3(p)=\frac{3U}{\alpha_1-3},
+\]
+where $\tilde p=p|_{b_1=0}/c^2$, $q=\tilde p|_{\alpha_2=0}$ and $q=d_1(3\alpha_1+1)U$. All
+divisions are exact in the polynomial ring, except the last one: $\dT_3(p)$ is a power series in
+$\alpha_1$ that belongs to $\cA$. Moreover
+\begin{equation}\label{cub:eq:TnormsI}
+ \nrm{\dT_1(p)}\le\nrm p,\qquad\nrm{\dT_2(p)}\le\nrm p,\qquad\nrm{\dT_3(p)}\le\tfrac34\nrm p .
+\end{equation}
+The points in \textup{(i)} are centres of types \textup{(R)} and \textup{(H)}.
+\end{proposition}
+
+\begin{proof}
+The first two divisions are exact for any polynomial. The polynomial
+$q\in\R[\alpha_1,b_2,c,d_1,d_2]$ satisfies $c^2q=p|_{b_1=\alpha_2=0}$. Hence $q|_{d_1=0}$, a
+polynomial in $(\alpha_1,b_2,c,d_2)$, vanishes on the open set $c\neq0$ of $\R^4$. A real
+polynomial that vanishes on a non-empty open set is zero, so $d_1\mid q$. In the same way
+$q|_{\alpha_1=-1/3}$ vanishes for $c\ne0$, so $(3\alpha_1+1)\mid q$. The two factors are coprime,
+hence $q=d_1(3\alpha_1+1)U$ with $U$ a polynomial. Then
+$p=b_1\dT_1+c^2(\alpha_2\dT_2+q)$ and $c^2q=\gG_3\cdot3U/(\alpha_1-3)$.
+
+Norms. $\dT_1$ and $\dT_2$ are monomial divisions applied to parts of $p$. Next
+$\nrm q=\nrm{(3\alpha_1+1)U}\ge3\nrm{\alpha_1U}-\nrm U=2\nrm U$, and
+$3/(\alpha_1-3)=-\sum_{j\ge0}(\alpha_1/3)^j$ has norm $\frac32$. Hence
+$\nrm{\dT_3}\le\frac32\cdot\frac12\nrm q\le\frac34\nrm p$.
+
+Last statement: with $C=c$ real and $A=c\alpha$, the conditions $b_1=\alpha_2=d_1=0$ give
+(R), and $b_1=\alpha_2=0$, $\alpha_1=-\frac13$ give (H).
+\end{proof}
+
+For region II we need a division by the quadric of (X).
+
+\begin{lemma}\label{cub:lem:quadric}
+Let $W\in\R[a,d_1,d_2]$ have degree at most $k$ in $d_1$, and assume that $d_1W$ vanishes at
+every real point of the cone $d_1^2+d_2^2=\frac49a^2$. Then
+$W=(\frac49a^2-d_1^2-d_2^2)Y$ with $Y\in\R[a,d_1,d_2]$ and
+\[
+ \nrm Y\le\cQk_k\nrm W,\qquad \cQk_k:=\tfrac94\bigl(\tfrac{13}9\bigr)^{k/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $E=\frac49a^2-d_2^2$, so $\nrm E=\frac{13}9$, and divide $F=d_1W$ by the polynomial
+$d_1^2-E$, which is monic in $d_1$: $F=(d_1^2-E)Y_1+r_1d_1+r_0$ with $r_0,r_1\in\R[a,d_2]$. At a
+real point $(a,d_2)$ with $E>0$ the two points $d_1=\pm\sqrt E$ lie on the cone, so
+$\pm r_1\sqrt E+r_0=0$ and $r_0=r_1=0$ there. The set $E>0$ is open and non-empty, hence
+$r_0=r_1=0$ identically. Setting $d_1=0$ in $d_1W=(d_1^2-E)Y_1$ gives $Y_1|_{d_1=0}=0$, so
+$Y_1=d_1Y_2$ and $W=(d_1^2-E)Y_2$. Take $Y=-Y_2$. For the norm, the quotient of $d_1^j$ by
+$d_1^2-E$ is $\sum_{0\le i<\lfloor j/2\rfloor}E^id_1^{j-2-2i}$, of norm at most
+$\sum_{i<\lfloor j/2\rfloor}(\frac{13}9)^i\le\frac94(\frac{13}9)^{j/2}$, and the quotient is
+linear in the dividend.
+\end{proof}
+
+\begin{proposition}[Region II]\label{cub:prop:regII}
+Let $p\in\R[a,\gamma_1,\gamma_2,b_1,b_2,d_1,d_2]$. Assume that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $p$ vanishes at every real point with $b_1=\gamma_2=d_1=0$, at every real point with
+$b_1=\gamma_2=0$, $\gamma_1=-3$, and at every real point with $b_1=b_2=\gamma_2=0$,
+$\gamma_1=\frac13$, $d_1^2+d_2^2=\frac49a^2$;
+\item $a^2$ divides $p|_{b_1=0}$.
+\end{enumerate}
+Then $p=\sum_{i=1}^5\gG_i\dT_i(p)$, where the polynomials $\dT_i(p)$ are defined as follows.
+Put $\dT_1(p)=(p-p|_{b_1=0})/b_1$, $\tilde p=p|_{b_1=0}/a^2$, $q=\tilde p|_{\gamma_2=0}$,
+$\dT_2(p)=(\tilde p-q)/\gamma_2$. Then
+\[
+ q=d_1(3+\gamma_1)U,\qquad U=U_0+(\gamma_1-\tfrac13)U',\quad U_0=U|_{\gamma_1=1/3},\qquad
+ U_0=b_2V+W,\quad W=U_0|_{b_2=0},
+\]
+and $W=(\frac49a^2-d_1^2-d_2^2)Y$, all divisions being exact, and
+\[
+ \dT_3(p)=-\tfrac13U'+b_2V+\bigl[\tfrac49a^2(1+3\gamma_1+9\gamma_1^2)-d_1^2-d_2^2\bigr]Y,\qquad
+ \dT_4(p)=3V,\qquad\dT_5(p)=3Y .
+\]
+If $p$ is homogeneous of degree $k$ in $(a,b_1,b_2,d_1,d_2)$, then
+\begin{equation}\label{cub:eq:TnormsII}
+\begin{gathered}
+ \nrm{\dT_1(p)}\le\nrm p,\qquad\nrm{\dT_2(p)}\le\nrm p,\qquad
+ \nrm{\dT_3(p)}\le\bigl(\tfrac14+\tfrac{35}9\cQk_k\bigr)\nrm p,\\
+ \nrm{\dT_4(p)}\le\tfrac32\nrm p,\qquad\nrm{\dT_5(p)}\le\tfrac32\cQk_k\nrm p .
+\end{gathered}
+\end{equation}
+The points in \textup{(i)} are centres of types \textup{(R)}, \textup{(H)} and \textup{(X)}.
+\end{proposition}
+
+\begin{proof}
+As in \cref{cub:prop:regI}, $a^2q=p|_{b_1=\gamma_2=0}$, and $q|_{d_1=0}$ and
+$q|_{\gamma_1=-3}$ vanish on the open set $a\ne0$, so $q=d_1(3+\gamma_1)U$. The divided
+difference $U'$ and the splitting $U_0=b_2V+W$ exist for any polynomial. At
+$\gamma_1=\frac13$, $b_2=0$ we get $q=\frac{10}3d_1W(a,d_1,d_2)$, which vanishes on the real
+cone $d_1^2+d_2^2=\frac49a^2$ where $a\neq0$, hence on the whole cone, since the only other real
+point is the origin, where $d_1=0$. \Cref{cub:lem:quadric} gives $Y$.
+
+Identity. After division by $a^2d_1(3+\gamma_1)$ we have to check
+$U=(1-3\gamma_1)\dT_3+b_2\gamma_1\dT_4+\gamma_1(4a^2\gamma_1^2-d_1^2-d_2^2)\dT_5$. The terms in
+$U'$ give $(\gamma_1-\frac13)U'$. The terms in $V$ give $b_2V(1-3\gamma_1+3\gamma_1)=b_2V$. The
+terms in $Y$ give
+$\bigl[\frac49a^2(1-27\gamma_1^3)-(1-3\gamma_1)(d_1^2+d_2^2)+12a^2\gamma_1^3-3\gamma_1(d_1^2+d_2^2)\bigr]Y
+=(\frac49a^2-d_1^2-d_2^2)Y=W$.
+
+Norms. As before $\nrm U\le\frac12\nrm q\le\frac12\nrm p$, because
+$\nrm{(3+\gamma_1)U}\ge2\nrm U$. The substitution $\gamma_1=\frac13$ does not increase the norm,
+so $\nrm{b_2V}+\nrm W=\nrm{U_0}\le\frac12\nrm p$. The divided difference of $\gamma_1^j$ between
+$\gamma_1$ and $\frac13$ is $\sum_{i<j}\gamma_1^i3^{-(j-1-i)}$, of norm at most $\frac32$, so
+$\nrm{U'}\le\frac34\nrm p$. The polynomial $W$ has degree at most $k$ in $d_1$, so
+$\nrm Y\le\cQk_k\nrm W$. The bracket in $\dT_3$ has norm $\frac49\cdot13+2=\frac{70}9$, and
+$\frac{70}9\cQk_k\ge1$. Hence
+$\nrm{\dT_3}\le\frac14\nrm p+\frac{70}9\cQk_k(\nrm{b_2V}+\nrm W)\le(\frac14+\frac{35}9\cQk_k)\nrm p$,
+$\nrm{\dT_4}\le3\cdot\frac12\nrm p$ and $\nrm{\dT_5}\le3\cQk_k\cdot\frac12\nrm p$.
+
+Last statement: with $A=a$ real and $C=a\gamma$, the three sets are (R), (H) and (X).
+\end{proof}
+
+\begin{lemma}[Exact values]\label{cub:lem:exact}
+For $1\le k\le20$, the focal value $\fv_k$, written in the coordinates of region I or II,
+satisfies the hypotheses of \cref{cub:prop:regI}, resp.\ \cref{cub:prop:regII}. Moreover
+$\dT_i(\fv_k)=0$ for $k<i$, and $t_i:=\dT_i(\fv_i)$ is the constant
+\[
+ (t_1,t_2,t_3)=(2,-2,-\tfrac34)\ \text{in region I},\qquad
+ (t_1,\dots,t_5)=(2,-2,-\tfrac14,-1,-\tfrac13)\ \text{in region II}.
+\]
+\end{lemma}
+
+\begin{proof}
+Hypothesis (i) holds by \cref{cub:lem:focal} and the last statements of the two propositions.
+For (ii), by \cref{cub:lem:focal} every monomial of $\fv_k$ has even degree in $c$ (resp.\ $a$),
+and the part of degree $0$ vanishes when $b_1=0$, because $A=C=0$, $\Re B=0$ is a centre of type
+(R) (rotate until $D$ is imaginary). The scripts \texttt{region1.py} and \texttt{region2.py}
+compute $\fv_1,\dots,\fv_{20}$ exactly, perform each division with an assertion that it is exact,
+check the identity $\fv_k=\sum_i\gG_i\dT_i(\fv_k)$, and write the exact norms
+$\nrm{\dT_i(\fv_k)}$ (files \texttt{region1\_norms\_K20.json}, \texttt{region2\_norms\_K20.json}).
+The values $t_i$ and the vanishing for $k<i$ are read on their output; \texttt{cert.py}
+asserts again the vanishing for $k<i$ and the norms $\nrm{\dT_i(\fv_i)}=\abs{t_i}$.
+\end{proof}
+
+\begin{remark}[The ideal in the frame $C$ real]\label{cub:rem:ideal}
+The following facts are not used in the proof. In the frame where $C=c_1$ is real, the script
+\texttt{ideal\_check.py} computes the reduced Gröbner basis (graded reverse lexicographic order)
+of $(\fv_1,\dots,\fv_5)$ in $\mathbb Q[a_1,a_2,b_1,b_2,c_1,d_1,d_2]$:
+\begin{gather*}
+ b_1,\quad a_2c_1,\quad a_1^2d_1-2a_1a_2d_2-\tfrac83a_1c_1d_1-a_2^2d_1-c_1^2d_1,\\
+ \tfrac13b_2c_1d_1(3a_1+c_1),\quad\tfrac1{12}c_1d_1(3a_1+c_1)(4c_1^2-d_1^2-d_2^2).
+\end{gather*}
+It checks that $\fv_6,\dots,\fv_{12}$ belong to this ideal, and that the ideal equals the
+intersection of
+$(b_1,c_1,a_1^2d_1-2a_1a_2d_2-a_2^2d_1)$, $(b_1,a_2,d_1)$, $(b_1,a_2,3a_1+c_1)$ and
+$(b_1,b_2,a_2,a_1-3c_1,d_1^2+d_2^2-4c_1^2)$. These four ideals are prime (the first cubic is
+linear in $(d_1,d_2)$ with coprime coefficients, and the quadric is irreducible), so
+$(\fv_1,\dots,\fv_5)$ is radical in this frame. The last three ideals are (R), (H), (X). The first
+one is $C=0$, $\Re(A^2D)=0$. It consists of reversible centres and appears separately only because
+the frame is not determined when $C=0$.
+\end{remark}
+
+\begin{remark}[Literature]\label{cub:rem:lit}
+The family \eqref{cub:eq:field} is classical. We have read only three sources. Romanovski's
+slides~\cite{RomSlides} call it the system with homogeneous cubic nonlinearities and attribute
+the centre conditions to Malkin. They state that the centre variety has three components
+(Hamiltonian, Darboux integrable, reversible), that the Bautin ideal is generated by the first
+five focus quantities and is radical, and that the cyclicity is four, or five when the linear
+part is also perturbed. They refer to~\cite{JLR}. Lloyd and Pearson~\cite{LP} study a different
+cubic system and confirm that five limit cycles can bifurcate from a fine focus in cubic
+families. The paper~\cite{CubArx} states that the cyclicity is five for a linear part plus
+homogeneous cubic terms, with a reference to~\cite{Bautin} and~\cite{ZolCubic}. These statements
+agree with our computations: (X) is the Darboux component, and \cref{cub:rem:ideal} agrees with
+the description of the ideal. We have not consulted the original papers of Malkin and
+Sibirskii, nor~\cite{JLR,ZolCubic}, so the historical attribution is second hand. See these
+references for the classical results. The explicit radius of \cref{thm:cubic} and the
+splitting into two regions are, to our knowledge, not in these sources.
+\end{remark}
+
+\subsection{The displacement function on a half-turn}\label{cub:sec:disp}
+
+From now on the field is written in the frame of region I or of region II, and all series have
+coefficients in $\cA$. Constants:
+\[
+ R=\tfrac2{25},\quad R'=\tfrac{23}{250},\quad m=20,\quad s_0=\tfrac1{40},\quad
+ \sigma=\tfrac{4651}{1000},\quad\Phi=4,\quad L=\Phi s_0^2=\tfrac1{400},\quad y_1=\tfrac{51}{2000}.
+\]
+
+\begin{lemma}[$P$ and $S$]\label{cub:lem:PS}
+For every $\theta$, $\nrm{P(\theta)},\nrm{S(\theta)}\le1+\sqrt5+\sqrt2<\sigma$ in both regions.
+For parameters with $\max(\abs A,\abs B,\abs C,\abs D)\le1$,
+$\abs P,\abs S\le\abs A+\abs B+\abs C+\abs D\le\Phi$.
+\end{lemma}
+
+\begin{proof}
+In region I,
+$P=c(1+\alpha_1)\cos2\theta-c\alpha_2\sin2\theta+b_1+d_1\cos4\theta+d_2\sin4\theta$ has norm
+$2\abs{\cos2\theta}+\abs{\sin2\theta}+1+\abs{\cos4\theta}+\abs{\sin4\theta}\le\sqrt5+1+\sqrt2$.
+The computation is the same for $S$ and in region II. This replaces \cref{lem:PS}.
+\end{proof}
+
+Let $u(\theta)=u(\theta;r)$ be the solution of \eqref{cub:eq:polar} with $u(0)=r$, for
+$\theta\in[-\frac\pi2,\frac\pi2]$, and put $x_\pm=u(\pm\frac\pi2)$. With $H=H_2+\dots+H_{2m}$,
+define
+\begin{equation}\label{cub:eq:D}
+ D_\lambda(r)=\frac{h(x_+)-h(x_-)}{\pi r^2},\qquad h(x)=H(ix,-ix)=x^2+\sum_{j=2}^{m}h_{2j}x^{2j}.
+\end{equation}
+Since $H$ is even, $h(x)$ is the value of $H$ at both points $\pm ix$. Compared with
+\cref{sec:disp}, the two full turns $[-\pi,\pi]$ are replaced by the two quarter-turns
+$[-\frac\pi2,\frac\pi2]$, which together form one half-turn, and the symmetry $z\mapsto-z$
+replaces the return to the same point. Since \eqref{cub:eq:polar} is odd in $u$, $x_\pm$ are odd
+in $r$ and $D_\lambda$ is even in $r$. We write
+\[
+ D(\tau):=D_\lambda(R\sqrt\tau),
+\]
+a power series in $\tau=r^2/R^2$. For an even series $f$ in $r$, $\nrm f_R$ is the norm of radius
+one in $\tau$, written $\nrm f_1$ below.
+
+\begin{lemma}[Symmetry of small periodic orbits]\label{cub:lem:sym}
+Let $\Gamma$ be a periodic orbit of \eqref{cub:eq:field}, for any complex $A,B,C,D$, contained
+in a punctured disc $0<\abs z<\rho$ on which $\dot\theta>0$. Then $\Gamma$ is the graph
+$u=u_\Gamma(\theta)$ of a positive function with $u_\Gamma(\theta+\pi)=u_\Gamma(\theta)$. In
+particular $\Gamma=-\Gamma$ and $\Gamma$ surrounds $0$.
+\end{lemma}
+
+\begin{proof}
+Along $\Gamma$ the angle increases strictly, and $\Gamma$ is a simple closed curve, so it winds
+once around $0$ and is the graph of a $2\pi$-periodic positive function $u_\Gamma$. By the
+symmetry of the field, $-\Gamma$ is a periodic orbit, the graph of $u_\Gamma(\theta+\pi)$. If
+$\Gamma\neq-\Gamma$ the two orbits are disjoint, so $u_\Gamma(\theta+\pi)-u_\Gamma(\theta)$ has a
+constant non-zero sign. This is impossible, because this function changes sign under
+$\theta\mapsto\theta+\pi$.
+\end{proof}
+
+\begin{lemma}[Localisation]\label{cub:lem:loc}
+Assume $\max(\abs A,\abs B,\abs C,\abs D)\le1$ and let $\Gamma$ be a periodic orbit meeting
+$\abs z\le s_0$. Then $\abs\lambda\le L$, $\Gamma$ surrounds $0$, $\Gamma=-\Gamma$, and $\Gamma$
+lies in the disc $\abs z\le y_0$, where
+\[
+ y_0:=s_0\exp\bigl(\tfrac\pi2\omega_1\bigr)\le0.02521,\qquad
+ \omega_1:=\frac{L+\Phi y_1^2}{1-\Phi y_1^2}.
+\]
+Consequently $\Gamma$ meets the positive real axis at exactly one point $r$, and
+$\tau=(r/R)^2\le p:=(y_0/R)^2\le0.0993$.
+\end{lemma}
+
+\begin{proof}
+At a point of $\Gamma$ of minimal modulus $\rho_0\le s_0$ we have $\dot u=0$, that is
+$\lambda=-P\rho_0^2$, so $\abs\lambda\le\Phi s_0^2=L$. Let $\theta_0$ be the angle of this point
+and follow \eqref{cub:eq:polar} for $\theta\in[\theta_0-\pi,\theta_0+\pi]$. As long as
+$u\le y_1$ we have $\Phi u^2<1$ and $\abs{d\log u/d\theta}\le\omega_1$. Since
+$s_0\exp(\pi\omega_1)\le y_1$ (certified in \texttt{cert.py}), a continuity argument shows that
+the solution exists on the whole interval and satisfies
+$u(\theta)\le s_0\exp(\omega_1\abs{\theta-\theta_0})\le y_1$. Its two endpoints lie on $\Gamma$
+and on the ray of angle $\theta_0+\pi$, in the segment $0<\abs z<\Phi^{-1/2}$, which is
+transversal to the flow because $\dot\theta=1+Su^2>0$ there. A periodic orbit meets a
+transversal segment in at most one point (see~\cite[Prop.~2.2]{Luk}), as in the proof of
+\cref{lem:loc}. So the two endpoints coincide, and $\Gamma$ is the image of the solution, inside
+$0<\abs z\le y_1$. By \cref{cub:lem:sym}, $u_\Gamma$ is $\pi$-periodic. Every angle is then at
+distance at most $\frac\pi2$ from $\theta_0$ modulo $\pi$, which gives
+$u_\Gamma\le s_0\exp(\frac\pi2\omega_1)=y_0$. The numerical bounds on $y_0$ and $p$ are in
+\texttt{cert\_output.txt}.
+\end{proof}
+
+\begin{lemma}[Zeros of $D$]\label{cub:lem:zeros}
+Let $\max(\abs A,\abs B,\abs C,\abs D)\le1$ and $\abs\lambda\le L$, and let $0<r<R'$. By
+\cref{cub:lem:lambda} below, $u(\theta;r)$ is defined on $[-\frac\pi2,\frac\pi2]$, with
+$0<u<y:=\frac{2507}{25000}$, $\Phi y^2<1$, and $h'(x)>0$ for $0<x\le y$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $D_\lambda(r)=0$ if and only if $x_+=x_-$. In that case the orbit through $r$ is periodic.
+\item If $\Gamma$ is a periodic orbit meeting $\abs z\le s_0$ and $r$ is its point on the
+positive real axis, then $D_\lambda(r)=0$, and the order of this zero, in $r$ or equivalently in
+$\tau$, equals the multiplicity of $\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $h$ is strictly increasing on $(0,y]$. If $x_+=x_-$, the orbit passes through $-ix_-$ and
+then through $ix_+=-(-ix_-)$. By the symmetry $z\mapsto-z$ its continuation from $ix_+$ is the
+opposite of the arc already described, so it returns to $-ix_-$ and is closed.
+
+(b) By \cref{cub:lem:loc}, $r\le y_0<R'$ and $u(\theta;r)=u_\Gamma(\theta)$ is $\pi$-periodic, so
+$x_+=x_-$. For the multiplicity, let $g$ be the half-return map from the ray of angle
+$-\frac\pi2$ to the ray of angle $\frac\pi2$, in the radial coordinate. It is analytic and
+increasing near $x^*:=x_-(r)$, and $g(x_-)=x_+$. By the $\pi$-periodicity of
+\eqref{cub:eq:polar}, the first return map on the ray of angle $-\frac\pi2$ is $g\circ g$. Write
+$g(x)=x+\beta(x-x^*)^j+\dots$ with $\beta\neq0$. If $j\ge2$ then
+$g\circ g(x)=x+2\beta(x-x^*)^j+\dots$. If $j=1$ then $(g\circ g)'(x^*)=(1+\beta)^2\ne1$, because
+$1+\beta>0$ and $\beta\ne0$. So $g\circ g-\mathrm{id}$ and $g-\mathrm{id}$ vanish to the same
+order at $x^*$. Finally
+$\pi r^2D_\lambda(r)=(g(x_-)-x_-)\int_0^1h'\bigl(x_-+t(g(x_-)-x_-)\bigr)dt$, where the integral
+is positive and $r\mapsto x_-(r)$ is an analytic diffeomorphism. Hence the order of the zero of
+$D_\lambda$ at $r$ equals the multiplicity of $\Gamma$, read on the ray of angle $-\frac\pi2$.
+Since $r>0$, the orders in $r$ and in $\tau$ agree.
+\end{proof}
+
+At $\lambda=0$, integrating $dH/d\theta=(J+Q)H/(1+Su^2)$ along the orbit from $-\frac\pi2$ to
+$\frac\pi2$ and using \eqref{cub:eq:lie} with $zw=u^2$ gives the analogue of \eqref{eq:D0}:
+\begin{equation}\label{cub:eq:D0}
+ D_0(r)=\sum_{k=1}^{m-1}\fv_k\,r^{2k}\,W_k(r)+\mathcal R_m(r),\qquad
+ W_k=\Bigl\langle\frac{(u/r)^{2k+2}}{1+Su^2}\Bigr\rangle,\qquad
+ \mathcal R_m=\Bigl\langle\frac{QH_{2m}(ue^{i\theta},ue^{-i\theta})}{r^2(1+Su^2)}\Bigr\rangle,
+\end{equation}
+where now $\avg f=\frac1\pi\int_{-\pi/2}^{\pi/2}f\,d\theta$. We write
+$\mathcal R_m=\sum_{k\ge m}\varrho_kr^{2k}$. The series starts at $k=m$ because
+$QH_{2m}(ue^{i\theta},ue^{-i\theta})=O(u^{2m+2})$.
+
+The next lemma replaces \cref{lem:remI}. Its second part has no analogue in the quadratic case.
+It is the hypothesis (ii) of the division propositions.
+
+\begin{lemma}[Coefficients of $D_0$]\label{cub:lem:csq}
+Let $\lambda=0$. The coefficient of $r^{2k}$ in $D_0$, and the coefficient $\varrho_k$ of
+$\mathcal R_m$, are polynomials in the coordinates of the region, homogeneous of degree $k$ in
+$(a_1,a_2,b_1,b_2,c_1,c_2,d_1,d_2)$. Hence they are homogeneous of degree $k$ in
+$(a,b_1,b_2,d_1,d_2)$ in region II. They satisfy the hypotheses \textup{(i)} and \textup{(ii)}
+of \cref{cub:prop:regI} in region I, and of \cref{cub:prop:regII} in region II.
+\end{lemma}
+
+\begin{proof}
+\emph{Polynomiality and homogeneity.} The Picard iteration for \eqref{cub:eq:polar} shows that
+the coefficients of $u/r$, hence of $x_\pm$, $D_0$, $W_k$ and $\mathcal R_m$, are polynomials in
+the coordinates. Under $z\mapsto tz$ the coefficients $A,B,C,D$ are divided by $t^2$, the
+polynomial $H_{2j}$ is homogeneous of degree $j-1$ in the coefficients, so $h$ is multiplied by
+$t^2$ and $D_0$ is unchanged when $r$ becomes $tr$. This gives the degree $k$.
+
+\emph{Hypothesis (i).} For real values of the coordinates such that the field is a centre, all
+orbits near $0$ are periodic, and by \cref{cub:lem:sym} they are symmetric, so $x_+=x_-$ and
+$D_0\equiv0$. So every coefficient of $D_0$ vanishes on the real centres, and so does every
+coefficient of $\fv_kr^{2k}W_k$ (\cref{cub:lem:focal}). By \eqref{cub:eq:D0} the same holds for
+$\varrho_k$. \Cref{cub:lem:centres} and the last statements of
+\cref{cub:prop:regI,cub:prop:regII} give (i).
+
+\emph{Hypothesis (ii).} We treat region I. Region II is identical with $a$ in place of $c$. Fix
+real values of $\alpha_1,\alpha_2,b_2,d_1,d_2$, put $b_1=0$, and let $c$ vary in $\R$. For an
+angle $\vartheta$ let $\Pi^\vartheta_c(x)$ be the half-return map from the ray of angle
+$\vartheta$ to the ray of angle $\vartheta+\pi$, and let $\Psi_c(x)$ be the transport from the
+ray of angle $0$ to the ray of angle $\frac\pi2$, both in the radial coordinate. These maps are
+analytic in $(x,c)$ near $x=0$, and $\Psi_c(x)=x+O(x^3)$. We use three facts.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\Pi^{\pi/2}_c\circ\Psi_c=\Psi_c\circ\Pi^0_c$ and $\Pi^{-\pi/2}_c=\Pi^{\pi/2}_c$, because
+\eqref{cub:eq:polar} is $\pi$-periodic in $\theta$.
+\item $\Pi^{\pi/2}_{c}=\Pi^{0}_{-c}$. Indeed, by \eqref{cub:eq:rot} the quarter-turn $z\mapsto iz$
+maps the field with coefficients $(A,B,C,D)$ to the field with coefficients $(-A,B,-C,D)$. In the
+coordinates of region I this changes $c$ into $-c$ and fixes $\alpha$, $B$ and $D$. It maps the
+ray of angle $0$ to the ray of angle $\frac\pi2$.
+\item $\Pi^\vartheta_0=\mathrm{id}$ for all $\vartheta$. Indeed, for $c=0$ and $b_1=0$ we have
+$A=C=0$ and $\Re B=0$, a centre of type (R), and its small periodic orbits are symmetric by
+\cref{cub:lem:sym}.
+\end{enumerate}
+Write $\Pi^0_c(x)=x+cM(x)+O(c^2)$, with $M$ analytic near $0$. By (2),
+$\Pi^{\pi/2}_c(x)=x-cM(x)+O(c^2)$. Inserting both expansions in (1) and comparing the terms of
+order one in $c$ gives
+\[
+ -M(\Psi_0(x))=\Psi_0'(x)\,M(x).
+\]
+If $M\not\equiv0$, write $M(x)=\mu x^j+\dots$ with $\mu\ne0$. Since $\Psi_0(x)=x+O(x^3)$, the
+left side is $-\mu x^j+\dots$ and the right side is $\mu x^j+\dots$, a contradiction. Hence
+$M\equiv0$, and by (1) and (2) every $\Pi^{\pm\pi/2}_c$ is $\mathrm{id}+O(c^2)$. Now
+$x_+=\Pi^{-\pi/2}_c(x_-)$, so $\Delta:=x_+-x_-$ and its derivative in $c$ vanish at $c=0$, for
+all small $r$. Each coefficient of $\Delta$ in $r$, restricted to $b_1=0$, is therefore a
+polynomial divisible by $c^2$. Finally $D_0=\Delta\cdot\Xi$ with
+$\Xi=(h(x_+)-h(x_-))/(\pi r^2(x_+-x_-))$, and $r\,\Xi$ is a power series in $r$ with polynomial
+coefficients, because $(x_+^j-x_-^j)/(x_+-x_-)$ is a polynomial in $x_\pm$. So $c^2$ divides
+the coefficients of $D_0|_{b_1=0}$. It also divides those of $\fv_k|_{b_1=0}\,r^{2k}W_k$
+(proof of \cref{cub:lem:exact}, valid for every $k$), hence those of $\varrho_k|_{b_1=0}$.
+\end{proof}
+
+\begin{remark}\label{cub:rem:csq}
+The scripts confirm hypothesis (ii) only in two ways: exactly for $\fv_1,\dots,\fv_{20}$
+(assertions in \texttt{region1.py}, \texttt{region2.py}), and numerically for $D_0$ at one
+parameter value (\texttt{num\_check.py}: the ratio of $D_0$ at $c=0.01$ and $c=0.005$ is
+$4.0002$). For the coefficients $\varrho_k$ of the remainder, hypothesis (ii) rests on the proof
+above.
+\end{remark}
+
+\subsection{Analytic estimates}\label{cub:sec:est}
+
+The estimates of \cref{sec:est} are transposed as follows. The interval of integration is
+$[-\frac\pi2,\frac\pi2]$ instead of $[-\pi,\pi]$. The nonlinearity of \eqref{cub:eq:polar} is
+$Pu^3/(1+Su^2)$ instead of $Pu^2/(1+Su)$, so that $\sigma\rho$ becomes $\sigma\rho^2$ and the
+natural variable is $\tau=r^2/R^2$. We give each statement with its proof, since the constants
+change. In the bounds $\pi$ is an interval of the arithmetic of \texttt{cert.py}. It is not
+replaced by $\frac{22}7$.
+
+\begin{lemma}[A priori bounds]\label{cub:lem:apriori}
+Let $\lambda=0$, $\rho\in\{R,R'\}$, and let $Y^*_\rho$ satisfy
+$(1-k_\rho\pi)^{-1/2}\le Y^*_\rho$ with $k_\rho=\sigma\rho^2/(1-\sigma\rho^2(Y^*_\rho)^2)$. One
+can take $Y^*_R=\frac{539}{500}$ and $Y^*_{R'}=\frac{111}{100}$. Then for
+$\abs\theta\le\frac\pi2$,
+\[
+ \nrm{u/r-1}_\rho\le X(\theta):=(1-2k_\rho\abs\theta)^{-1/2}-1,\qquad\nrm{u/r}_\rho\le Y^*_\rho .
+\]
+\end{lemma}
+
+\begin{proof}
+As in \cref{lem:apriori}(a), consider the Picard iterates $u_0=r$,
+$u_{j+1}=r+\int_0^\theta Pu_j^3/(1+Su_j^2)$. The coefficient of $r^i$ is stationary from $j=i$ on.
+If $\nrm{u_j/r-1}\le X$, then $1+X\le Y^*_\rho$ and
+$\nrm{Pu_j^3/(r(1+Su_j^2))}\le\sigma\rho^2(1+X)^3/(1-\sigma\rho^2(Y^*_\rho)^2)=k_\rho(1+X)^3$.
+Since $X'=k_\rho(1+X)^3$ for $\theta>0$, we get $\nrm{u_{j+1}/r-1}\le X$. Pass to the limit.
+\end{proof}
+
+\begin{lemma}[Averaged weights]\label{cub:lem:W}
+Let $\lambda=0$, $\rho=R$, $j=2k+2$, $Y=\sigma R^2(1+X)^2$ and $\rho_1(\theta)=r^2\int_0^\theta P$.
+Then
+\[
+ \avg{\rho_1}=r^2\Bigl(\frac{c_2-a_2}2+\frac{d_2}4\Bigr),\qquad \avg S=b_2,\qquad
+ \nrm{W_k}_1\le K_k:=\frac{\avg{(1+X)^{2k+2}}}{1-\sigma R^2(Y^*_R)^2},
+\]
+and
+\[
+ \bigl\|W_k-1-j\avg{\rho_1}+\avg S\,r^2\bigr\|_1\le\varepsilon_j:=\Bigl\langle
+ \frac{(1+X)^j}{1-Y}-1-jX-Y+j\sigma R^2\!\int_0^{\abs\theta}\!\Bigl(\frac{(1+X)^3}{1-Y}-1\Bigr)
+ +\sigma R^2\bigl((1+X)^2-1\bigr)\Bigr\rangle .
+\]
+In both regions the first-order term has norm
+$\nrm{j\avg{\rho_1}-\avg S\,r^2}_1\le(\frac34j+1)R^2$.
+\end{lemma}
+
+\begin{proof}
+The averages of $e^{\pm2i\theta}$ and $e^{\pm4i\theta}$ over an interval of length $\pi$ vanish,
+which gives $\avg S=b_2$. Integrating $P=\Re(Ae^{2i\theta}+B+Ce^{-2i\theta}+De^{-4i\theta})$ from
+$0$ to $\theta$ and averaging over the symmetric interval gives
+$\avg{\rho_1}/r^2=\Re(\frac{iA}2-\frac{iC}2-\frac{iD}4)$. In region I, $a_2=c\alpha_2$ and
+$c_2=0$. In region II, $a_2=0$ and $c_2=a\gamma_2$. In both cases the norm of
+$\avg{\rho_1}/r^2$ is $\frac12+\frac14$, and $\nrm{b_2}=1$.
+
+Put $x=u/r-1$ and $y=Su^2$. Then
+\[
+\frac{(1+x)^j}{1+y}-1-j\rho_1+Sr^2=\Bigl[\frac{(1+x)^j}{1+y}-1-jx+y\Bigr]+j(x-\rho_1)
+ -Sr^2\bigl((1+x)^2-1\bigr).
+\]
+The bracket is bounded by the same expression in $X,Y$ with $1-Y$ in the denominator, as in
+\cref{lem:W}. Next $x-\rho_1=\int_0^\theta r^2P\bigl((1+x)^3/(1+y)-1\bigr)$, and the last term
+has norm at most $\sigma R^2((1+X)^2-1)$. Compared with \cref{lem:W}, the exponent $2$ in the
+inner integral becomes $3$ and the term $\sigma RX$ becomes $\sigma R^2((1+X)^2-1)$.
+\end{proof}
+
+The integrands defining $\varepsilon_j$ and $K_k$ are increasing functions of $\abs\theta$,
+because they are power series in $X$ with non-negative coefficients. \texttt{cert.py} bounds
+them by right-endpoint Riemann sums with $300$ steps on $[0,\frac\pi2]$, the inner integral
+included.
+
+\begin{lemma}[The $\lambda$-direction]\label{cub:lem:lambda}
+Let $A_\lambda=\frac{109}{100}$ and $y=A_\lambda R'=\frac{2507}{25000}$, so that
+$1+\frac\pi2A_\lambda(L+\sigma y^2)/(1-\sigma y^2)\le A_\lambda$ and $\Phi y^2<1$. For real
+$\lambda$ with $\abs\lambda\le L$, the solution $u(\theta;r)$ is defined for $\abs r\le R'$,
+$\abs\theta\le\frac\pi2$, with $\abs{u/r-1}\le A_\lambda-1$, and
+\[
+ \nrm{D_\lambda-D_0-2\lambda}_{R'}\le e_0\cdot2\abs\lambda,\qquad
+ e_0=A_\lambda V(1+\eta)-1,
+\]
+where
+\[
+ V=\frac{A_\lambda}{(1-\sigma y^2)(1-\frac{\pi}{4}\chi)},\qquad
+ \chi=\frac{L+3\sigma y^2+L\sigma y^2+\sigma^2y^4}{(1-\sigma y^2)^2},\qquad
+ \eta=\sum_{j=2}^{m}j\,M_{2j}\,y^{2j-2},
+\]
+and $M_{2j}$ is the sum of the norms of the coefficients of $H_{2j}$. Moreover $\eta<1$, so
+$\abs{h'(x)/(2x)-1}\le\eta<1$ for $0<\abs x\le y$. Numerically $e_0\le0.552$ and $\eta\le0.09$ in
+both regions.
+\end{lemma}
+
+\begin{proof}
+This is \cref{lem:apriori}(b) and \cref{lem:lambda} with the following changes. We treat
+$\lambda$ as an additional variable of weight $L$: series in $(r,\lambda)$ with coefficients
+$f_{ij}\in\cA$ have the norm $\sum\nrm{f_{ij}}\rho^iL^j$. The Picard iterates
+$u_{j+1}=r+\int_0^\theta u_j(\lambda+Pu_j^2)/(1+Su_j^2)$ converge coefficientwise, because each
+step determines the terms of one more total degree in $(r,\lambda)$. If $\nrm{u_j/r}_{R'}\le
+A_\lambda$ then $\nrm{u_{j+1}/r-1}_{R'}\le\frac\pi2A_\lambda(L+\sigma y^2)/(1-\sigma y^2)\le
+A_\lambda-1$. So the limit satisfies the same bounds, converges for $\abs r\le R'$,
+$\abs\lambda\le L$ and parameters in the box, and is the solution.
+
+The formal derivative $\varpi=\partial_\lambda u$ solves
+$\varpi'=u/(1+Su^2)+\partial_uf\cdot\varpi$, $\varpi(0)=0$, with
+\[
+ \partial_uf=\frac{\lambda+3Pu^2-\lambda Su^2+PSu^4}{(1+Su^2)^2},\qquad\nrm{\partial_uf}\le\chi .
+\]
+Let $\mathsf q=\sup_{0<\abs\theta\le\pi/2}\nrm{\varpi/(r\theta)}$. Then
+$\mathsf q\le A_\lambda/(1-\sigma y^2)+\chi\abs\theta^{-1}\int_0^{\abs\theta}t\,\mathsf q\,dt\le
+A_\lambda/(1-\sigma y^2)+\frac\pi4\chi\mathsf q$, hence $\mathsf q\le V$ (the bound is first
+proved for the iterates of this linear equation). Subtracting $1$ from the source term gives
+$\nrm{\varpi/(r\theta)-1}\le V-1$. Since $h(x)=x^2+\sum_{j\ge2}h_{2j}x^{2j}$ with
+$\nrm{h_{2j}}\le M_{2j}$, the distance of $h'(x)/(2x)$ to $1$ is at most $\eta$. Now
+$\partial_\lambda D_\lambda=\Pi(\frac\pi2)+\Pi(-\frac\pi2)$ with
+$\Pi(\theta)=\frac{h'(u)}{2u}\cdot\frac ur\cdot\frac{\varpi}{r\theta}$, a product of three
+factors of the form $1+{}$(a term of norm at most $\eta$, $A_\lambda-1$, $V-1$). Hence
+$\nrm{\partial_\lambda D_\lambda-2}\le2e_0$. Write
+$\partial_\lambda D_\lambda-2=\sum_jF_j\lambda^j$. Then
+$D_\lambda-D_0-2\lambda=\sum_jF_j\lambda^{j+1}/(j+1)$, and for a real $\lambda$ with
+$\abs\lambda\le L$ its norm is at most $\abs\lambda\sum_j\nrm{F_j}L^j\le2e_0\abs\lambda$.
+
+The sums $M_{2j}$, $2\le j\le m$, are computed exactly by \texttt{hnorms.py} (files
+\texttt{hnorms\_reg1.json}, \texttt{hnorms\_reg2.json}), and the inequalities are certified in
+\texttt{cert.py}.
+\end{proof}
+
+\begin{proposition}[Domination by the generators]\label{cub:prop:E}
+Let the parameters lie in region I ($n=3$) or in region II ($n=5$), with $\abs\lambda\le L$.
+Then
+\[
+ D(\tau)=\sum_{i=0}^{n}l_i\tau^i+E(\tau),\qquad l_0=2\lambda,\quad l_i=t_i\,\gG_i\,R^{2i}\
+ (1\le i\le n),\qquad\nrm E_1\le\sum_{i=0}^ne_iA_i,\quad A_i=\abs{l_i},
+\]
+where $t_i$ are the constants of \cref{cub:lem:exact} and
+\begin{align*}
+ &\text{region I:}&& e_0\le0.552,\quad e_1\le0.0461,\quad e_2\le0.0962,\quad e_3\le0.1255;\\
+ &\text{region II:}&& e_0\le0.552,\quad e_1\le0.0462,\quad e_2\le0.0964,\quad e_3\le0.1077,\quad
+ e_4\le0.1597,\quad e_5\le0.1751 .
+\end{align*}
+Moreover $D$ is analytic in $\abs\tau<(R'/R)^2$, and $D(0)=\frac2\pi\sinh(\pi\lambda)$.
+\end{proposition}
+
+\begin{proof}
+Split $D_\lambda=2\lambda+(D_\lambda-D_0-2\lambda)+D_0$ and use \cref{cub:lem:lambda} for the
+middle term. In \eqref{cub:eq:D0} write $\fv_k=\sum_i\gG_i\dT_i(\fv_k)$
+(\cref{cub:lem:exact}; only $k\le m-1=19$ occurs) and
+$\varrho_k=\sum_i\gG_i\dT_i(\varrho_k)$ (\cref{cub:lem:csq} and
+\cref{cub:prop:regI,cub:prop:regII}). Since $\dT_i(\fv_k)=0$ for $k<i$, the part of $D_0$
+attached to $\gG_i$ is $l_i\tau^i$ plus an error of norm at most $A_ie_i$, where, for
+$1\le i\le n$,
+\[
+ e_i=\bigl(\tfrac34(2i+2)+1\bigr)R^2+\varepsilon_{2i+2}
+ +\frac1{\abs{t_i}}\sum_{k=i+1}^{m-1}\nrm{\dT_i(\fv_k)}R^{2(k-i)}K_k
+ +\frac{Q_*}{\abs{t_i}R^{2i}}\sum_{k\ge m}c_i(k)\Bigl(\frac R{R'}\Bigr)^{2k}.
+\]
+The first two terms bound $\nrm{W_i-1}_1$ (\cref{cub:lem:W}). In the third, $\nrm{\dT_i(\fv_k)}$
+is the exact norm of \cref{cub:lem:exact}. In the last term, $c_i(k)$ are the factors of
+\eqref{cub:eq:TnormsI}, resp.\ \eqref{cub:eq:TnormsII} for degree $k$, and
+\[
+ Q_*=\frac{M^Q_{2m}(R')^{2m}(Y^*_{R'})^{2m+2}}{1-\sigma R'^2(Y^*_{R'})^2}\ \ge\nrm{\mathcal R_m}_{R'}
+\]
+by \cref{cub:lem:apriori}, where $M^Q_{2m}$ is the sum of the norms of all coefficients of
+$QH_{2m}$, computed exactly by \texttt{hnorms.py} ($M^Q_{40}\le1.54\cdot10^{25}$ in region I and
+$\le9.78\cdot10^{24}$ in region II). Indeed $\nrm{\varrho_k}R'^{2k}\le Q_*$ for each $k$, so
+$\nrm{\varrho_k}R^{2k}\le Q_*(R/R')^{2k}$. In region II the factors $c_3(k)$ and $c_5(k)$ grow like
+$(\frac{13}9)^{k/2}$, and the series converges because
+$(R/R')^2\sqrt{13/9}=\frac{400}{529}\sqrt{13/9}<1$. \texttt{cert.py} sums the terms $m\le k<400$
+and bounds the tail by a geometric series. All values are in \texttt{cert\_output.txt}.
+Analyticity follows from \cref{cub:lem:lambda}. Finally, as $r\to0$ we have
+$x_\pm\sim re^{\pm\lambda\pi/2}$ and $h(x)\sim x^2$, which gives $D(0)$.
+\end{proof}
+
+\begin{remark}[Converse of \cref{cub:lem:centres}]\label{cub:rem:converse}
+\Cref{cub:prop:E} gives back the classical centre conditions for \eqref{cub:eq:field}: the origin
+is a centre if and only if $\lambda=0$ and the parameters are of type \textup{(R)},
+\textup{(H)} or \textup{(X)}. Indeed, by homothety we may assume
+$\max(\abs A,\abs B,\abs C,\abs D)\le1$. At a centre, $\lambda=0$ (otherwise the origin is a hyperbolic focus) and $D\equiv0$ by
+\cref{cub:lem:sym}, so $\sum_{i\ge1}A_i\le\nrm E_1\le\max_{i\ge1}e_i\sum_{i\ge1}A_i$ with
+$\max_{i\ge1}e_i<1$. Hence all $\gG_i$ vanish, and the common zeros of \eqref{cub:eq:genI},
+resp.\ \eqref{cub:eq:genII}, in the box are the points of the three types. We do not use this
+remark.
+\end{remark}
+
+\subsection{Division by the roots and proof of the theorem}\label{cub:sec:div}
+
+Since $D$ is a series in $\tau$, each cycle gives one positive root, and the pairs
+$(\alpha,\beta)$ of \cref{sec:div} are replaced by single roots. Let $0<\tau_k\le p$,
+$1\le k\le n$, and put
+\[
+ \rP_n(\tau)=\prod_{k=1}^n(\tau-\tau_k),\qquad\delta_n=(1+p)^n-1 .
+\]
+Then $\nrm{\rP_n-\tau^n}_1\le\delta_n$ and $\abs{\rP_n(0)}\le p^n$. For a series $F$ in $\tau$
+let $F_\lo$ and $F_\hi$ be its parts of degree $<n$ and $\ge n$.
+
+\begin{proposition}\label{cub:prop:division}
+Let $D$ be as in \cref{cub:prop:E}, not identically zero, and suppose $D=\rP_nG$. Put
+$e_*=\max(e_1,\dots,e_{n-1})$, $\kappa=(e_0-e_*)_+p^n$ and $V=G-l_n$. If $e_*\le1$ and
+$\delta_n+\kappa<1$, then $A_n>0$ and
+\[
+ \nrm V_1\le\mathsf FA_n,\qquad\mathsf F=\frac{e_*\delta_n+e_n+\kappa}{1-\delta_n-\kappa}.
+\]
+If $\mathsf F<1$, then $G$ has no zero in $\abs\tau\le1$ and $A_0\le(1+\mathsf F)p^nA_n$. The
+certified values are
+\begin{align*}
+ &\text{region I, }n=3:&&\delta_3\le0.3283,\quad\kappa\le4.5\cdot10^{-4},\quad\mathsf F\le0.2345;\\
+ &\text{region II, }n=5:&&\delta_5\le0.6050,\quad\kappa\le3.8\cdot10^{-6},\quad\mathsf F\le0.6877 .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The proof is that of \cref{lem:pairs,prop:division}, with $\tau$ in place of $s$, the degree $n$
+in place of $6$, and $n$ single roots in place of three pairs. $G$ is analytic on
+$\abs\tau<(R'/R)^2$, so $\nrm G_1<\infty$. Let $T=(\rP_n-\tau^n)G$. First,
+$A_0=2\abs\lambda\le\abs{D(0)}=\abs{\rP_n(0)G(0)}\le p^n\nrm G_1$, because
+$\abs{\sinh(\pi\lambda)}\ge\pi\abs\lambda$. Comparing degrees in $D=\tau^nG+T$,
+$\sum_{i<n}A_i\le\nrm{T_\lo}+\nrm{E_\lo}$ and $\tau^nV=E_\hi-T_\hi$. From \cref{cub:prop:E},
+\[
+ \nrm{E_\hi}\le e_0A_0+e_*\sum_{1\le i<n}A_i+e_nA_n-\nrm{E_\lo}
+ \le(e_0-e_*)_+A_0+e_*\nrm{T_\lo}+e_nA_n,
+\]
+using $e_*\le1$. Since $(\rP_n-\tau^n)l_n$ has degree $<n$,
+$\nrm{T_\hi}+e_*\nrm{T_\lo}\le\nrm{(\rP_n-\tau^n)V}+e_*\delta_nA_n\le\delta_n\nrm V+e_*\delta_nA_n$.
+With $\nrm G\le A_n+\nrm V$ this gives
+$\nrm V\le\delta_n\nrm V+e_*\delta_nA_n+e_nA_n+\kappa(A_n+\nrm V)$, that is
+$\nrm V\le\mathsf FA_n$. If $A_n=0$ then $G=0$ and $D\equiv0$. So $A_n>0$, and
+$\abs{G(\tau)}\ge A_n-\nrm V>0$ on $\abs\tau\le1$ when $\mathsf F<1$. The values are certified by
+\texttt{cert.py}, which takes for $e_*$ an upper bound of $\max(e_1,\dots,e_{n-1})$ and
+evaluates $\mathsf F$ in interval arithmetic.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cubic}]
+After a rotation the parameters are in region I if $\abs A\le\abs C$, and in region II
+otherwise. Let $n=3$, resp.\ $n=5$. Assume that the limit cycles meeting $\abs z\le s_0$ have
+total multiplicity at least $n+1$. By \cref{cub:lem:loc}, $\abs\lambda\le L$, and each such
+cycle meets the positive real axis at one point $r\le y_0<R$. By \cref{cub:lem:zeros}(b) it gives
+a zero $\tau=(r/R)^2\in(0,p]$ of $D$, of order equal to its multiplicity. Distinct cycles give
+distinct zeros. If $D\equiv0$, then $x_+=x_-$ for all $0<r<R'$ and all these orbits are periodic
+by \cref{cub:lem:zeros}(a), so no periodic orbit meeting $\abs z\le s_0$ is isolated. Hence
+$D\not\equiv0$. Choose $n$ units of multiplicity and form $\rP_n$. Then $D=\rP_nG$, and $G$
+has no zero in $\abs\tau\le1$ by \cref{cub:prop:division}. One more unit of multiplicity would be
+a zero of $G$ in $(0,p]$. This contradiction proves (2) when $\abs A\le\abs C$, and the bound
+five otherwise. Since $3\le5$, (1) holds in all cases.
+\end{proof}
+
+\begin{corollary}[Parameters with five cycles]\label{cub:cor:five}
+Let $\max(\abs A,\abs B,\abs C,\abs D)\le1$ and suppose that the limit cycles meeting
+$\abs z\le\frac1{40}$ have total multiplicity five. Then $\abs C<\abs A$, and in the coordinates
+of region II,
+\[
+ \gG_5\neq0\qquad\text{and}\qquad
+ \abs\lambda\le\tfrac16(1+\mathsf F)\,p^5R^{10}\abs{\gG_5}\le3\cdot10^{-17}\abs{\gG_5} .
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:cubic}(2), $\abs C<\abs A$. \Cref{cub:prop:division} with $n=5$ gives $A_5>0$ and
+$2\abs\lambda=A_0\le(1+\mathsf F)p^5A_5$ with $A_5=\frac13\abs{\gG_5}R^{10}$. Numerically the
+constant is at most $2.91\cdot10^{-17}$.
+\end{proof}
+
+\subsection{Computer verification for this section}\label{cub:sec:computer}
+
+The scripts are in \texttt{tests/cubic/} and are run by \texttt{run\_all.sh} (about six
+minutes). They use \texttt{python-flint} (exact rational polynomials and \texttt{arb} interval
+arithmetic), \texttt{sympy} and \texttt{mpmath}.
+\begin{itemize}[leftmargin=*]
+\item \texttt{focal.py}, \texttt{alg.py}: the exact recursion of \cref{cub:sec:focal}, in the
+general coordinates and in the coordinates of the two regions.
+\item \texttt{darboux\_check.py}: the invariant quartic and the divergence in
+\cref{cub:lem:centres}(X).
+\item \texttt{region1.py}, \texttt{region2.py}: the exact divisions of
+\cref{cub:prop:regI,cub:prop:regII} for $\fv_1,\dots,\fv_{20}$, with assertions, and the exact
+norms (\cref{cub:lem:exact}). The certificate uses $k\le19$.
+\item \texttt{hnorms.py}: the exact sums $M_{2j}$ and $M^Q_{2j}$ of the norms of the
+coefficients of $H_{2j}$ and $QH_{2j}$, in both regions.
+\item \texttt{cert.py}: every numerical inequality of
+\cref{cub:lem:loc,cub:lem:apriori,cub:lem:W,cub:lem:lambda,cub:prop:E,cub:prop:division}, in
+\texttt{arb} interval arithmetic with exact rational inputs. Each inequality is an assertion on
+intervals. The output \texttt{cert\_output.txt} ends with the line
+\texttt{ALL INEQUALITIES CERTIFIED}.
+\item \texttt{ideal\_check.py}: the Gröbner basis and the decomposition of
+\cref{cub:rem:ideal}. Not used in the proof.
+\item \texttt{num\_check.py} (floating point with 40 digits, not part of the proof): it compares
+$D_0$ with $\sum\fv_kr^{2k}$ at one parameter value, checks the scaling in $c^2$
+(\cref{cub:rem:csq}), and checks $D(0)=\frac2\pi\sinh(\pi\lambda)$.
+\item \texttt{majorant.py}: a vector majorant in the style of \cref{lem:Hmaj}, for comparison
+only. The certificate uses the exact norms of \texttt{hnorms.py} instead.
+\end{itemize}
+The hand-written arguments that carry the proof, and that a referee should read first, are
+\cref{cub:lem:csq} (the factor $c^2$, resp.\ $a^2$, for the remainder), the divisibility
+arguments in \cref{cub:prop:regI,cub:lem:quadric,cub:prop:regII}, and the transposition of the
+estimates in \cref{cub:lem:apriori,cub:lem:W,cub:lem:lambda}.
+
+\begin{remark}[Where the radius is lost]\label{cub:rem:radius}
+A floating-point exploration (not part of the proof) suggests that with these norms the method
+stops near $1/40$ or $1/41$. The norm with all weights equal to $1$ in the real coordinates is
+crude, and the division by the quadric in region II costs the geometric factor $\cQk_k$, which
+is absorbed only because $(R/R')^2<(9/13)^{1/2}$. Working with the complex coordinates
+$\alpha,\gamma,B,D$ would give $\sigma=4$ and smaller norms of the $\fv_k$. We have not carried
+this out.
+\end{remark}

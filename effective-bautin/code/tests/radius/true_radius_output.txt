@@ -1,0 +1,10 @@
+smallest estimated radii of convergence of rho(+-pi; r):
+  1/  5.71   params a,b,c,d,e = [-2.   1.  -1.  -0.5 -0.5]
+  1/  5.71   params a,b,c,d,e = [-2.   1.   1.  -0.5  0.5]
+  1/  5.71   params a,b,c,d,e = [ 2.  -1.  -1.   0.5 -0.5]
+  1/  5.71   params a,b,c,d,e = [ 2.  -1.   1.   0.5  0.5]
+  1/  5.62   params a,b,c,d,e = [-2.   1.  -1.  -0.5  0.5]
+  1/  5.62   params a,b,c,d,e = [-2.   1.   1.  -0.5 -0.5]
+  1/  5.62   params a,b,c,d,e = [ 2.  -1.  -1.   0.5  0.5]
+  1/  5.62   params a,b,c,d,e = [ 2.  -1.   1.   0.5 -0.5]
+median 1/2.51, max 1/0.50, n = 332
