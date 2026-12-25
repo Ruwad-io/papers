@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25602506](https://doi.org/10.5281/zenodo.25602506).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25602505](https://doi.org/10.5281/zenodo.25602505).
 
 Preprint, not peer reviewed.
 
@@ -70,8 +70,8 @@ These facts are proved by hand in the paper. The other results are not formalize
   title  = {A branched tree model for the classical Hénon map},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25602506},
-  url    = {https://github.com/Ruwad-io/paper-henon-branched-tree}
+  doi    = {10.5281/zenodo.25602505},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/henon-branched-tree}
 }
 ```
 

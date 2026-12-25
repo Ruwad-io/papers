@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25544940](https://doi.org/10.5281/zenodo.25544940).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435833](https://doi.org/10.5281/zenodo.25435833).
 
 <!-- figure -->
 ![Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.](figure.png)
@@ -77,8 +77,8 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Max-Cut and Ising ground states near smallest eigenvalue -2: polynomial up to 2.021, NP-hard beyond 2.086},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25544940},
-  url    = {https://github.com/Ruwad-io/paper-ising-minus-two}
+  doi    = {10.5281/zenodo.25435833},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/ising-minus-two}
 }
 ```
 

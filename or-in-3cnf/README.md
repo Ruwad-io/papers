@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459499](https://doi.org/10.5281/zenodo.25459499).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435858](https://doi.org/10.5281/zenodo.25435858).
 
 <!-- figure -->
 ![One hundred detectors on a ring; fifteen helper switches inside, each detector tied to a pair of helpers.](figure.png)
@@ -85,8 +85,8 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {How many auxiliary variables does a 3-CNF need to express a long disjunction?},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25459499},
-  url    = {https://github.com/Ruwad-io/paper-or-in-3cnf}
+  doi    = {10.5281/zenodo.25435858},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/or-in-3cnf}
 }
 ```
 

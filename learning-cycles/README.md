@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25459454](https://doi.org/10.5281/zenodo.25459454).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25458189](https://doi.org/10.5281/zenodo.25458189).
 
 <!-- figure -->
 ![A three-by-three board of move pairs; a seven-step loop joins seven squares, with two consecutive steps by the same player drawn in gold.](figure.png)
@@ -60,8 +60,8 @@ File names cited in the paper are relative to `code/`.
   title  = {Two players need not take turns: certified cycles of learning in games},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25459454},
-  url    = {https://github.com/Ruwad-io/paper-learning-cycles}
+  doi    = {10.5281/zenodo.25458189},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/learning-cycles}
 }
 ```
 

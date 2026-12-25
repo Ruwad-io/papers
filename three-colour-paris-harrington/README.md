@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25545502](https://doi.org/10.5281/zenodo.25545502).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25545501](https://doi.org/10.5281/zenodo.25545501).
 
 <!-- figure -->
 ![Twelve numbered stars on a circle, with a line in one of three colours between every two. Thick lines of a single colour join a few stars.](figure.png)
@@ -93,8 +93,8 @@ The main statement is `GPalette.genuine_price` in `ArithmeticProofs/Sentence.lea
   title  = {Three colours suffice for long proofs of Paris–Harrington instances},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25545502},
-  url    = {https://github.com/Ruwad-io/paper-three-colour-paris-harrington}
+  doi    = {10.5281/zenodo.25545501},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/three-colour-paris-harrington}
 }
 ```
 

@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25586196](https://doi.org/10.5281/zenodo.25586196).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25586195](https://doi.org/10.5281/zenodo.25586195).
 
 <!-- figure -->
 ![A square grid. Across, the number of letters a; up, the number of letters b. Two pale regions, proved correct, are separated by a thin band around the diagonal with red squares. A star marks the first red square.](figure.png)
@@ -70,8 +70,8 @@ The Lean proof covers the two-head encoding (Theorem 1.2) and the product gadget
   title  = {Safety of one softmax attention layer: decidable with one head, undecidable with two},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25586196},
-  url    = {https://github.com/Ruwad-io/paper-one-layer-attention-safety}
+  doi    = {10.5281/zenodo.25586195},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/one-layer-attention-safety}
 }
 ```
 

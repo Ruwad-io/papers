@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper. arXiv: *to be added*. DOI: [10.5281/zenodo.25544184](https://doi.org/10.5281/zenodo.25544184).
+Paper. arXiv: *to be added*. DOI: [10.5281/zenodo.25507169](https://doi.org/10.5281/zenodo.25507169).
 
 <!-- figure -->
 ![The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.](figure.png)
@@ -52,8 +52,8 @@ cd paper && latexmk -pdf main.tex
   title  = {Rational periodic sums on products of quadratic repellers},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25544184},
-  url    = {https://github.com/Ruwad-io/paper-rational-periodic-sums}
+  doi    = {10.5281/zenodo.25507169},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/rational-periodic-sums}
 }
 ```
 

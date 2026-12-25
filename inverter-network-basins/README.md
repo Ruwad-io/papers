@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25577969](https://doi.org/10.5281/zenodo.25577969).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25577968](https://doi.org/10.5281/zenodo.25577968).
 
 <!-- figure -->
 ![A network of 39 dots and ten stars, each with a needle. Pale needles point in many directions, dark needles all point up. Below, a curve falls from 96 degrees to almost zero.](figure.png)
@@ -76,8 +76,8 @@ No `sorry` and no `axiom`. `lean/ETAT.md` lists the statements of the paper chec
   title  = {Explicit basins of attraction for lossy networks of grid-forming inverters},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25577969},
-  url    = {https://github.com/Ruwad-io/paper-inverter-network-basins}
+  doi    = {10.5281/zenodo.25577968},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/inverter-network-basins}
 }
 ```
 

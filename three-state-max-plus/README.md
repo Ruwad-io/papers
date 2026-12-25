@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25545419](https://doi.org/10.5281/zenodo.25545419).
+Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25535620](https://doi.org/10.5281/zenodo.25535620).
 
 <!-- figure -->
 ![Three rows of circles, one row per state, with the best scores written inside. A thick line follows the best run from left to right and ends at a star with the final score, minus one.](figure.png)
@@ -79,8 +79,8 @@ No `sorry` and no `axiom`. `lean/ETAT.md` lists the statements of the paper chec
   title  = {Positivity of max-plus automata is undecidable with three states},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25545419},
-  url    = {https://github.com/Ruwad-io/paper-three-state-max-plus}
+  doi    = {10.5281/zenodo.25535620},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/three-state-max-plus}
 }
 ```
 

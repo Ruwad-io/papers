@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and a small Lean 4 file. Version 5. arXiv: *to be added*. DOI: [10.5281/zenodo.25541735](https://doi.org/10.5281/zenodo.25541735).
+Paper, computer checks and a small Lean 4 file. Version 5. arXiv: *to be added*. DOI: [10.5281/zenodo.25507618](https://doi.org/10.5281/zenodo.25507618).
 
 <!-- figure -->
 ![A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.](figure.png)
@@ -121,8 +121,8 @@ cd lean && lake exe cache get && lake build && bash check_axioms.sh
   title  = {Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25541735},
-  url    = {https://github.com/Ruwad-io/paper-gradient-descent-chaos}
+  doi    = {10.5281/zenodo.25507618},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/gradient-descent-chaos}
 }
 ```
 

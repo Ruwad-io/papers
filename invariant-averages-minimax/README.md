@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25544240](https://doi.org/10.5281/zenodo.25544240).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25507133](https://doi.org/10.5281/zenodo.25507133).
 
 <!-- figure -->
 ![Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.](figure.png)
@@ -66,8 +66,8 @@ of any proof; its output is `code/calculs/shear_lp_sortie.txt`.
   title  = {Certified bounds on invariant averages from noisy samples: an exact minimax law},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25544240},
-  url    = {https://github.com/Ruwad-io/paper-invariant-averages-minimax}
+  doi    = {10.5281/zenodo.25507133},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/invariant-averages-minimax}
 }
 ```
 

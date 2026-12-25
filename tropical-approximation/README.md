@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25585696](https://doi.org/10.5281/zenodo.25585696).
+Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25446040](https://doi.org/10.5281/zenodo.25446040).
 
 <!-- figure -->
 ![Eight towns on a circle; a wide gold tree is the best network, a thin coloured tree is the quick one, which is at least half as good.](figure.png)
@@ -89,8 +89,8 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Thresholds for approximating spanning trees and matchings with tropical circuits},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25585696},
-  url    = {https://github.com/Ruwad-io/paper-tropical-approximation}
+  doi    = {10.5281/zenodo.25446040},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/tropical-approximation}
 }
 ```
 

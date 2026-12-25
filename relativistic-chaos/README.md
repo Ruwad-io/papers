@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543632](https://doi.org/10.5281/zenodo.25543632).
+Paper, computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25458201](https://doi.org/10.5281/zenodo.25458201).
 
 <!-- figure -->
 ![Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.](figure.png)
@@ -77,8 +77,8 @@ Expected output: `code/replay-21dec/bornes_bh.txt` (the two loops of lengths 1 a
   title  = {Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25543632},
-  url    = {https://github.com/Ruwad-io/paper-relativistic-chaos}
+  doi    = {10.5281/zenodo.25458201},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/relativistic-chaos}
 }
 ```
 

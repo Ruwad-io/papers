@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper. arXiv: *to be added*. DOI: [10.5281/zenodo.25507065](https://doi.org/10.5281/zenodo.25507065).
+Paper. arXiv: *to be added*. DOI: [10.5281/zenodo.25507064](https://doi.org/10.5281/zenodo.25507064).
 
 <!-- figure -->
 ![Sketch: a small disc, its image stretched into a curved ribbon, and the ribbon covered by small gold circles.](figure.png)
@@ -51,8 +51,8 @@ cd paper && latexmk -pdf main.tex
   title  = {The optimal exponent of uniform local covers and finite certificates for time averages},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25507065},
-  url    = {https://github.com/Ruwad-io/paper-local-covers-time-averages}
+  doi    = {10.5281/zenodo.25507064},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/local-covers-time-averages}
 }
 ```
 

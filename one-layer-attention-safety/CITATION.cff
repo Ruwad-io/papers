@@ -7,10 +7,10 @@ authors:
     affiliation: "Ruwad, Paris, France"
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
-doi: "10.5281/zenodo.25586196"
+doi: "10.5281/zenodo.25586195"
 date-released: "2026-12-24"
 license: Apache-2.0
-repository-code: "https://github.com/Ruwad-io/paper-one-layer-attention-safety"
+repository-code: "https://github.com/Ruwad-io/papers/tree/main/one-layer-attention-safety"
 type: software
 preferred-citation:
   type: article
@@ -21,4 +21,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0005-2774-8718"
   year: 2026
   notes: "arXiv: to be added"
-  doi: "10.5281/zenodo.25586196"
+  doi: "10.5281/zenodo.25586195"

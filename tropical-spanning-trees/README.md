@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435817](https://doi.org/10.5281/zenodo.25435817).
+Paper and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25435816](https://doi.org/10.5281/zenodo.25435816).
 
 <!-- figure -->
 ![Star chart of fourteen towns joined by possible roads; the most valuable spanning tree is drawn in gold.](figure.png)
@@ -69,8 +69,8 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Spanning trees are exponentially hard for tropical circuits with scalar gates},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25435817},
-  url    = {https://github.com/Ruwad-io/paper-tropical-spanning-trees}
+  doi    = {10.5281/zenodo.25435816},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/tropical-spanning-trees}
 }
 ```
 

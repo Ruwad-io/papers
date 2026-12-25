@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25545037](https://doi.org/10.5281/zenodo.25545037).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25458092](https://doi.org/10.5281/zenodo.25458092).
 
 <!-- figure -->
 ![The nine points and twelve lines of the smallest affine plane over three elements; four points with no three in a line are marked.](figure.png)
@@ -79,8 +79,8 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
   title  = {Satisfiability on the lines of F_p^k is governed by the cap-set exponent},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25545037},
-  url    = {https://github.com/Ruwad-io/paper-complete-instances}
+  doi    = {10.5281/zenodo.25458092},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/complete-instances}
 }
 ```
 

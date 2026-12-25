@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25544226](https://doi.org/10.5281/zenodo.25544226).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25508429](https://doi.org/10.5281/zenodo.25508429).
 
 <!-- figure -->
 ![Sketch: a ball seen in perspective, with three separate closed loops inside it.](figure.png)
@@ -69,8 +69,8 @@ sh code/run_all.sh
   title  = {Positive multipliers for sums of squares at smooth nonisolated zeros},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25544226},
-  url    = {https://github.com/Ruwad-io/paper-positive-multipliers}
+  doi    = {10.5281/zenodo.25508429},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/positive-multipliers}
 }
 ```
 

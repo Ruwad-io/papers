@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25627475](https://doi.org/10.5281/zenodo.25627475).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25627474](https://doi.org/10.5281/zenodo.25627474).
 
 Preprint, not peer reviewed.
 
@@ -62,8 +62,8 @@ The order of the parallel sums changes `cor.txt` by about 1e-30 from one run to 
   title  = {A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25627475},
-  url    = {https://github.com/Ruwad-io/paper-sextupole-beam-losses}
+  doi    = {10.5281/zenodo.25627474},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/sextupole-beam-losses}
 }
 ```
 

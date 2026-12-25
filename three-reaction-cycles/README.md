@@ -2,7 +2,7 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25543933](https://doi.org/10.5281/zenodo.25543933).
+Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25506517](https://doi.org/10.5281/zenodo.25506517).
 
 <!-- figure -->
 ![Four nested closed loops in the plane of the two amounts, one for each ratio of speeds, and a path that spirals out onto one of them.](figure.png)
@@ -74,8 +74,8 @@ Expected output: `lower-fine below cycles=0`, `upper-fine above cycles=1`, `equa
   title  = {Global classification of limit cycles in planar three-reaction quadratic mass-action systems},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25543933},
-  url    = {https://github.com/Ruwad-io/paper-three-reaction-cycles}
+  doi    = {10.5281/zenodo.25506517},
+  url    = {https://github.com/Ruwad-io/papers/tree/main/three-reaction-cycles}
 }
 ```
 
