@@ -1,0 +1,4 @@
+(a) no conservative kinetic lift of degree <= 6 (LP infeasible)
+(b) kinetic, globally conservative, exact on compatible data: symbolic identities hold
+(b) numerical: max |y(t) - g(x(t))| on [0,2] = 2.37e-10; min y = 0.026
+(b) degrees: slack equations 7, auxiliary equation 11

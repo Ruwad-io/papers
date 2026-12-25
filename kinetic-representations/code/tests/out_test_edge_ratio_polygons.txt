@@ -1,0 +1,7 @@
+bound   1.500   LP minimal degree 4
+bound   2.000   LP minimal degree 3
+bound   2.000   LP minimal degree 3
+bound   5.000   LP minimal degree 5
+bound   5.000   LP minimal degree 5
+bound   7.500   LP minimal degree 8
+6 vertex/edge cases: lower bound never violated

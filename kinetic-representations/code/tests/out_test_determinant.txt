@@ -1,0 +1,11 @@
+m=3, n=1, trial 0: chi, K, adjugate, projection identities verified
+m=3, n=1, trial 1: chi, K, adjugate, projection identities verified
+m=4, n=2, trial 0: chi, K, adjugate, projection identities verified
+m=4, n=2, trial 1: chi, K, adjugate, projection identities verified
+m=5, n=2, trial 0: chi, K, adjugate, projection identities verified
+m=5, n=2, trial 1: chi, K, adjugate, projection identities verified
+m=5, n=3, trial 0: chi, K, adjugate, projection identities verified
+m=5, n=3, trial 1: chi, K, adjugate, projection identities verified
+m=6, n=3, trial 0: chi, K, adjugate, projection identities verified
+m=6, n=3, trial 1: chi, K, adjugate, projection identities verified
+determinantal identities passed

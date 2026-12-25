@@ -1,0 +1,9 @@
+triangle                                 simplex product=True  arrangement simple=True  polytope simple=True  bad circuit=None
+square                                   simplex product=True  arrangement simple=True  polytope simple=True  bad circuit=None
+prism Delta2 x Delta1                    simplex product=True  arrangement simple=True  polytope simple=True  bad circuit=None
+trapezoid N=4                            simplex product=False arrangement simple=True  polytope simple=True  bad circuit=None
+pentagon                                 simplex product=False arrangement simple=True  polytope simple=True  bad circuit=None
+truncated pyramid                        simplex product=False arrangement simple=False polytope simple=True  bad circuit=(0, 1, 2, 3)
+square pyramid                           simplex product=False arrangement simple=False polytope simple=False bad circuit=(0, 1, 2, 3)
+trap polytope of B (8-dim, 16 facets)    simplex product=False arrangement simple=False polytope simple=True  bad circuit=(8, 9, 10, 11)
+hierarchy examples passed

@@ -1,0 +1,6 @@
+name: Michaelis-Menten E+S <-> C -> E+P, E_tot=1, S_tot=1
+species: E S C P
+W:
+1 0 1 0
+0 1 1 1
+y0: 3/4 3/8 1/4 3/8

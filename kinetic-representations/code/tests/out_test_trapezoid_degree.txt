@@ -1,0 +1,8 @@
+N=1: min degree for (0,1-Nz) = 3 (theory N+1=2); edge field = 3 (lower bound 1+N=2)
+N=2: min degree for (0,1-Nz) = 3 (theory N+1=3); edge field = 3 (lower bound 1+N=3)
+N=3: min degree for (0,1-Nz) = 4 (theory N+1=4); edge field = 4 (lower bound 1+N=4)
+N=4: min degree for (0,1-Nz) = 5 (theory N+1=5); edge field = 5 (lower bound 1+N=5)
+N=5: min degree for (0,1-Nz) = 6 (theory N+1=6); edge field = 6 (lower bound 1+N=6)
+N=6: min degree for (0,1-Nz) = 7 (theory N+1=7); edge field = 7 (lower bound 1+N=7)
+N=7: min degree for (0,1-Nz) = 8 (theory N+1=8); edge field = 8 (lower bound 1+N=8)
+trapezoid degree checks passed
