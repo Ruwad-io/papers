@@ -1,0 +1,137 @@
+\section{Nonalgebraicity of the critical trajectory}\label{algcurve}
+Let $a,b>0$ in Case 9 and $\mu=\mg<\md$. Write $z=1-\alpha$. Then $C<a<z$, since $a\ge z$ gives a cycle and $a\le C$ forces an ordinary crossing above $\alpha$, impossible by the connection proof.
+
+\begin{lemma}[A necessary mean value]\label{mean}
+Set $u=LV$, $p=\alpha L/(s+z)$, $U=Lp$, $H=a^2-Cz$ and define $M$ by
+$M(1)=1$, $M'/M=\mu B/(suU)$. Then
+\begin{equation}\label{average}
+ \frac{H}{\alpha(z-a)^2}
+ =\frac{\int_0^\infty (s/(s+z))^2 M(s)\,\dd s/s^2}
+        {\int_0^\infty M(s)\,\dd s/s^2}\ \in(0,1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtract the equation for $U$ from \eqref{u}, using \eqref{trial}, to get
+\[
+ [M(u-U)]'=\frac{M}{s^2}
+ \left[\alpha(z-a)^2\left(\frac{s}{s+z}\right)^2-H\right].
+\]
+At zero $u\to\mu$ and $U$ has a positive limit, so $M=O(e^{-c/s})$ for some $c>0$. At infinity $sM'/M\to-C/\alpha<-1$, so $M=o(1/s)$ and $M(u-U)\to0$. Integrating proves the formula and both strict inequalities.
+\end{proof}
+In particular the test $H=0$ in Theorem~\ref{endpoints}(iii) places a simple-root rate strictly below the threshold.
+
+\begin{theorem}\label{nonorbit}
+No nonzero polynomial in $(s,Y)$ vanishes along the simple-root critical trajectory $Y=h-LV$.
+\end{theorem}
+\begin{proof}
+Suppose an irreducible complex polynomial $P$ vanishes there. For the polynomial field $X$ of \eqref{norm}, $P$ divides $XP$, since coprime plane curves have only finitely many common points. Thus $XP=KP$ for an affine cofactor $K$. Write $N=\deg_Y P\ge1$.
+
+\paragraph{Branches at zero and infinity.}
+All branches satisfy the differential equation by divisibility. They admit convergent fractional-power expansions. Indeed away from zeros of the leading coefficient and discriminant there are $N$ local analytic branches. Around an isolated exceptional point a finite permutation exchanges them. On the cover of order the cycle length of a given branch, it is single-valued with at most polynomial growth by the elementary polynomial root bound. The isolated singularity on that cover is at most a pole. The argument includes infinity by inversion.
+
+At a finite $s\ne0$ a pole of $Y$ is impossible since $\dd Y/\dd s$ stays bounded for large $Y$. At zero use
+\begin{equation}\label{sing}
+ s^2u_s=\ell s^2-\mu s-a^2+\mu(1-s)(s+a)^2/u.
+\end{equation}
+A leading fractional power with $u\to0$ is impossible, a bounded $u$ must tend to $\mu$, and an unbounded one must satisfy $u\sim a^2/s$. There is only one branch tending to $\mu$. For two such branches the logarithmic derivative of their difference would be $-\mu B/(su_1u_2)$, with a double pole, impossible for a nonzero fractional-power series. This branch is the connection. On the other branches $Y$ is bounded, since $su\to a^2$ and $Y_s=O(1+|Y|)$ along a ray.
+
+In the monic product of the factors $Y-Y_i(s)$ the coefficients have at most a simple pole at zero and the coefficient of $Y^{N-1}$ has exactly one. There are no other finite poles. Primitivity of the coefficients of $P$ thus lets us normalize the leading coefficient in $Y$ to $s$.
+
+At infinity \eqref{sing} forces $u\sim cs$ with $c=\alpha$ or $C$. An exponent above one would give an unbounded derivative with bounded right side after division by $s^2$. An exponent below one would give an unbounded term $-\mu s/u$ and derivative tending to zero. There is only one $\alpha$ branch. Indeed, subtracting \eqref{u} for two such branches and dividing the difference by $L$ yields
+\[
+ s(\log(v_1-v_2))'\longrightarrow C/\alpha-1>0,
+\]
+incompatible with a fractional-power difference tending to zero. Let $j_0=N-1$ be the number of $C$ branches.
+
+\paragraph{Cofactor at the connection.}
+The leading homogeneous part of $P$ is
+$s[Y-(1-\alpha)s][Y-(1-C)s]^{j_0}$.
+Applying the homogeneous quadratic part of the field gives
+$K=-Y+(1+C+j_0\alpha)s+K_0$.
+On an invariant graph $Y=y(s)$ with $P=0$, differentiating $XP=KP$ with respect to $Y$ and using $P_s=-y'P_Y$ gives
+\begin{equation}\label{cofactor}
+ \dot s\,\frac{\dd}{\dd s}\log P_Y(s,y(s))=K+\mu(1+bs)-s y'(s).
+\end{equation}
+Near zero on the connection $P_Y\sim c s^{1-j_0}$, $c\ne0$, $\dot s\sim\mu s$ and $y=a^2/s+2a-\mu+o(1)$. Differentiating the fractional-power series and comparing constants gives $K_0=2a-(1+j_0)\mu$.
+
+\paragraph{The two finite singularities.}
+At $(1,h(1))$ the trace is $\alpha-H$ and the determinant is $\mu(1+a)^2$. This is a focus since $0<H<\alpha(z-a)^2<\alpha$ and $\alpha^2<4\mu(1+a)^2$. The cofactor here is real and equals
+\[
+ K_1=j_0\alpha(1-C)-H .
+\]
+It must equal zero or the trace. To see this, choose a nonreal eigenvalue $\xi$. Its direction is a graph since $X_{1,Y}=-1$ there. A formal invariant graph tangent to it is obtained from $X_2-y'X_1=0$ order by order. At degree $k\ge2$ the divisor is $\bar\xi-k\xi\ne0$. If $P$ restricted to the graph has finite order $l$, then $K_1=l\xi$, hence zero by reality. Otherwise the restriction of $P_Y$ is a nonzero series because the resultant of $P,P_Y$ in $Y$ is nonzero. For its order $k$, \eqref{cofactor} gives $K_1=k\xi+\bar\xi$, hence $k=1$. No convergence of the formal graph is required.
+
+Since $0<H<\alpha(1-C)$ by Lemma~\ref{mean} and $a>C$, only $K_1=\alpha-H$ is possible. Thus $j_0(1-C)=1$ and $j_0\ge2$. At $(-a,0)$ the eigenvalues are zero and $\theta=\mu(ab-1)$, and
+\[
+ K_-=a(1-C)-\mu-j_0\alpha(a+C),\qquad
+ K_--\theta=\alpha[a-j_0(a+C)]<0.
+\]
+If $\theta=0$ the linear part is nilpotent, so on the first nonzero homogeneous term of $P$ its induced derivation can only have eigenvalue zero, contradicting $K_-<0$. Otherwise the formal invariant graph tangent to the horizontal axis exists by the same recurrence with divisor $\theta$. On it $\dot s$ has order at least two in $s+a$. If $P$ does not vanish identically on the graph, $K_-=0$. If it does, \eqref{cofactor} gives $K_-=\theta$, already excluded. Therefore
+\[
+ \alpha=\frac{a}{j_0[C+j_0(a+C)]},\qquad 0<\alpha/C<1/j_0
+\]
+since $j_0 C=j_0-1\ge1$.
+
+\paragraph{Contradiction at infinity.}
+For two $C$ branches the logarithmic derivative calculation now gives leading exponent $\alpha/C-1$ for $v_1-v_2$. This exponent occurs in at least one of the two expansions. Its reduced denominator is at most $j_0$ since monodromy preserves the $C$ branches. No such rational lies strictly between $-1$ and $-1+1/j_0$.
+\end{proof}
+
+\section{The threshold as a function of shape}\label{obstruction}
+
+\begin{theorem}\label{nongraph}
+On $\Omega=\{(a,b):0<a<1,\ b>0,\ \mg(a,b)<\md(b)\}$ the function $\mg$ is real analytic. No nonzero real polynomial in $(a,b,\mg)$ vanishes on a nonempty open subset of this domain.
+\end{theorem}
+
+\begin{proof}
+The domain is open by persistence and path connected by Theorem~\ref{plateau}. Indeed, from two points increase $a$ at fixed $b$ to a common value sufficiently close to one. The intervening segment at constant $a$ lies in $\Omega$ since $\mh<\md$ uniformly for $b$ in the resulting compact interval.
+
+\paragraph{Matching the two ends.}
+Compare at $s=1$ the left solution with $u\to\mu$ and the right solution with $v\to\alpha$. At the left set $t=1/s$, $y=u-\mu$. At the right set $t=\log s$, $y=v-\alpha$. By \eqref{sing} and \eqref{v}, respectively, each problem becomes
+\[
+ y_t=c y+N(t,y),\quad y(\infty)=0,\qquad
+ c=a^2/\mu\ \text{on the left},\quad c=(C-\alpha)/\alpha\ \text{on the right}.
+\]
+In a small complex neighborhood of the parameters $\Re c$ is bounded below by a positive constant, $N$ is holomorphic for small $y$, and $N(t,0),N_y(t,0)$ tend uniformly to zero. On a small closed ball in the supremum norm of continuous functions vanishing at infinity on $[T,\infty)$, the map
+\[
+ y\longmapsto -\int_t^\infty e^{-c(\tau-t)}N(\tau,y(\tau))\,\dd\tau
+\]
+is a contraction into that ball for $T$ large. This follows by making the uniform bound on $|N_y|$ smaller than half the lower bound on $\Re c$ and then taking $|N(t,0)|$ sufficiently small. Uniform iteration gives a holomorphic limit in the parameters, with parameter derivatives tending to zero as well by Cauchy's estimates on a smaller neighborhood. Every solution tending to zero satisfies the integral equation on a tail. Local Picard iteration continues the analytic dependence along the compact segments to $s=1$ where $u>0$.
+
+For $w=u/\mu$, the left value at one has nonpositive $\mu$ derivative by Section~\ref{gain} and passage to the limit. On the right $\partial_\mu(w/s)$ tends to $\partial_\mu(1/C)>0$. Along the connection $h_s+B/(sw)>0$ for $s\ge1$, since a meeting with $w_0$ forces a turn. Thus the linear equation for $\partial_\mu w$ has strictly negative forcing $-(h_s+B/(sw))/\mu^2$. Integration backwards from large $s$ preserves strict positivity. The matching difference has nonzero derivative. The implicit function theorem and Theorem~\ref{cert} give analyticity.
+
+For $3/4<a<4/5$, $0<b<2$, we are in $\Omega$ since $1-r<2/3$ at the double root. At $b=0$ the exact connection is $\mu=a(1-a)$, $C=a$, $\alpha=1-a$, $v\equiv1-a$. The matching and transversality arguments apply there too, since the comparison of $w$ still holds for $b=0$. Hence the threshold extends locally analytically to $b=0$ on this interval.
+
+\paragraph{A limiting integral.}
+Let $b\downarrow0$ with $a$ fixed in the stated interval. The matched solutions converge on interior compact sets. The contraction at zero bounds $u$ uniformly and gives $M\le K_0\exp(-c/s)$ with common positive constants. For $s\ge1$, $M\le1$. Dominated convergence therefore applies to \eqref{average}. At the limit $M=s^{-t}\exp(t-t/s)$ with $t=a/(1-a)$. Substituting $y=t/s$ and $T=t+1=1/(1-a)$ gives the limiting ratio
+\[
+ F_0(T)=\frac{1}{\Gamma(T)}
+ \int_0^\infty y^{T-1}e^{-y}\left(\frac{T}{T+y}\right)^2\,\dd y .
+\]
+This is real analytic for $T>0$ by local holomorphic domination. Write $J(T)$ for the same mean with exponent one. Integrating the derivative of $y^T e^{-y}/(T+y)$ and using the elementary Laplace integral for $1/(T+y)$ gives
+\[
+ F_0=T+(1-2T)J,\qquad
+ J=T\int_0^\infty e^{-Tu}(1+u)^{-T}\dd u
+   =T^T\int_0^\infty e^{-x}(T+x)^{-T}\dd x .
+\]
+The last integral is $1+O(T)$ at $0^+$. Indeed, after subtracting $e^{-x}$ from the integrand and dividing by $T$, the absolute value for $0<T<1/2$ is bounded by a constant times $e^{-x}(1+|\log x|)(1+x^{-1/2}+x)$. Hence
+\[
+ F_0(T)=1+T\log T+O(T).
+\]
+A polynomial relation on any interval would extend to all $T>0$. Expand the polynomial in $T,F_0-1$ and divide by $T^m$ for the least total degree $m$. The homogeneous terms of that degree give a nonzero polynomial evaluated at $\log T+O(1)$ while all other terms tend to zero. This is impossible.
+
+If $\mg$ satisfied a polynomial relation on an open subset, the identity would extend throughout $\Omega$. The quotient on the left of \eqref{average} would then be algebraic over $\R(a,b)$ since $\alpha,C$ solve $Q=0$. In a polynomial relation for that quotient remove all common powers of $b$ before setting $b=0$. The limit would give a nontrivial relation for $F_0(1/(1-a))$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Uniform polynomial tests]\label{boolean}
+Even on integer networks, no fixed finite Boolean combination of polynomial sign tests in the reaction data and rates can recognize equality to the lower threshold for all real rates. Nor can such a formula separate rates strictly below and strictly above it for all rational inputs, even with no requirement at equality. These statements also hold for first-order formulas over real closed fields.
+\end{corollary}
+\begin{proof}
+Use the preceding rectangle restricted by $ab>1$. Every rational shape there is realized with $c=n=-1$ and
+\[
+ A=m=N,\quad d=N(1+1/b),\quad j=N(1-1/(ab)),\quad
+ \kappa_1=\kappa_3=1,\quad \kappa_2=\mu Nb
+\]
+for every sufficiently divisible positive integer $N$. After substitution clear positive denominators. For large $N$ each polynomial has the sign of its first nonzero coefficient in descending powers of $N$, or zero if all vanish. These rules yield a finite formula in $a,b,\mu$ correct on the promised inputs because it agrees with the original on an unbounded integer progression.
+
+For real-rate equality the graph over rational shapes is in the boundary of the resulting set by varying $\mu$. For rational comparison every graph point is on the boundary by density of rational data on both sides and continuity. In either case closedness puts the entire graph over this open region in the boundary. That boundary is contained in the zero set of the product of the nonzero test polynomials, contradicting Theorem~\ref{nongraph}. Quantifier elimination gives the final assertion.
+\end{proof}
