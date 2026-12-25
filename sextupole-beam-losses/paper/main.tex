@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map},pdfauthor={Sameh Mohamed}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\partial}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ee}[1]{\cdot10^{#1}}
+\title[A sextupole provably increases beam losses]{A sextupole provably increases noise-driven beam losses in a four-dimensional H\'enon map}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{25 December 2026}
+\begin{document}
+\begin{abstract}
+Particles stored in a circular accelerator are slowly pushed towards the collimators by noise, and the nonlinear magnets change the rate at which they are lost. We study this effect in a standard model: the four-dimensional symplectic H\'enon map, which describes a ring with one sextupole magnet, with Gaussian noise added at every turn. We give computer-assisted proofs of bounds on the probability that a particle is lost during hundreds of millions of turns, the number of turns made in several hours in the Large Hadron Collider. Our main result compares the map with the same map without the sextupole. For one choice of parameters, with a horizontal collimator, the sextupole increases the loss probability by at least $31\%$ after $3.4\cdot10^8$ turns and by at least $26\%$ after $4\cdot10^8$ turns. For a second choice of parameters we prove upper bounds on the losses, down to $1.3\cdot10^{-10}$. The proof combines polynomials that are almost invariant under the map, with an error close to $10^{-16}$ per turn, with approximate solutions of a diffusion equation whose errors are all bounded. The model is much simpler than a real accelerator, and the bounds do not apply to a real machine.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A proton beam circulates for hours in a storage ring, and each particle makes hundreds of millions of turns. The magnets that keep the beam focused also contain nonlinear fields. In addition, many small random effects act on the particles: noise in the power supplies, scattering on the residual gas, vibrations. A particle that drifts too far from the axis hits a collimator and is lost. \emph{Does a nonlinear magnet increase the losses caused by noise, and can this be proved for a realistic number of turns?}
+
+The question matters because losses limit the intensity and the lifetime of the beam, and because they are difficult to compute. When losses are rare, a direct simulation needs a very large number of particles, each followed for more than $10^8$ turns. In practice one uses a diffusion equation for the actions of the particle, with coefficients that are computed or fitted \cite{BST,Turchetti,BGM}. This reduction is physically convincing, but it comes without a bound on its error. Rigorous bounds exist for maps without noise \cite{BH,HB}, where the question is how long an orbit stays in a given region.
+
+We consider the simplest model with two transverse directions: a linear ring with one sextupole magnet, and Gaussian noise at every turn. In a precise case we prove that the answer is yes: \emph{after $3.4\ee8$ turns the sextupole increases the loss probability by at least $31\%$} (Theorem~\ref{th:sextupole}). The proof is computer-assisted: programs verify a finite number of inequalities, with bounds on the rounding errors.
+
+Section~\ref{sec:results} defines the model and states the results. Section~\ref{sec:invariants} describes the two polynomials that replace the actions, and the estimate for one turn on which everything depends. Section~\ref{sec:upper} proves the bounds of Theorems~\ref{th:upper} and~\ref{th:enclosure}, and Section~\ref{sec:sextupole} proves Theorem~\ref{th:sextupole}. Section~\ref{sec:computer} explains what the computer verifies and how it was checked. Section~\ref{sec:conclusion} says what is proved and what is not.
+
+\subsection*{Relation to earlier work}
+The idea of the proof is not new. Berz and Hoffst\"atter \cite{BH,HB} used polynomials that are almost invariant, obtained from normal forms, and interval arithmetic to prove that orbits of accelerator maps survive for a given number of turns; one of their examples is a two-dimensional H\'enon map, for more than $1.9\ee8$ turns. Warnock and Ruth \cite{WR,WR2} obtained long-term bounds with two transverse directions, partly based on sampling. Dumas, Ellison and Vogt \cite{DEV} proved averaging theorems for maps. None of these works contains noise.
+
+With noise, the diffusion of the actions has been studied by Karney, Rechester and White for the standard map \cite{KRW}, and for accelerator models by Bazzani, Siboni and Turchetti \cite{BST}, by Bazzani, Giovannozzi, Rambaldi and Turchetti \cite{BGRT} and by Mais and Zorzano \cite{MZ}. Turchetti \cite{Turchetti} used normal forms of the H\'enon maps in dimensions two and four and wrote the Fokker--Planck equation for the actions, with an absorbing boundary in the case of dimension two. This is the closest predecessor of our method. The averaging of Hamiltonian systems with small noise is classical \cite{FW}. Diffusion models have been fitted to losses observed in the LHC \cite{BMGM,BGM,Montanari}. Raju et al.\ \cite{Raju} computed escape rates of the noisy map by perturbation theory. In all these works the comparison with the map is made by simulation or experiment, and the error is not bounded.
+
+In control theory, functions that are almost supermartingales are used to bound the probability that a noisy system becomes unsafe. They are called stochastic barrier certificates \cite{PJP}. Steinhardt and Tedrake \cite{ST} obtained in this way upper bounds for the probability of leaving a region in a finite time, for up to $3.6\ee5$ steps. Recent work also contains bounds in the other direction \cite{Xue,AGR}. Our inequalities are of the same nature. The differences are the accuracy, which is enough to compare two maps, and the times above $10^8$ steps. Both rely on the almost invariant polynomials.
+
+Computer-assisted proofs for noisy dynamical systems concern, for example, Lyapunov exponents \cite{BE}, stationary densities, also for the H\'enon map with uniform noise \cite{PBN}, and diffusion coefficients \cite{LNG}. They concern other quantities, noise of moderate size and lower dimensions. We found no proved bound on a loss probability for a noisy accelerator map, and no proof that a nonlinear magnet increases it. Our search covered arXiv, Zenodo, GitHub and the web until 25 December 2026, and it cannot be exhaustive. We know \cite{BST,PJP,Xue,AGR,BE} only through their abstracts. We could not obtain the text of \cite{BMGM}, or that of the thesis of Hoffst\"atter~\cite{Hthesis}, whose results on survival times seem to be contained in \cite{BH,HB}.
+
+\section{Model and results}\label{sec:results}
+
+\subsection{The map}
+Let $z=(x,p,y,q)\in\R^4$, where $x$ and $y$ are the horizontal and vertical positions and $p$, $q$ the corresponding momenta. One turn is the map
+\begin{equation}\label{eq:map}
+F(z)=\bigl(R_{\nu_x}(x,\;p+x^2-y^2),\;R_{\nu_y}(y,\;q-2xy)\bigr),
+\end{equation}
+where $R_\nu(u,v)=(u\cos2\pi\nu+v\sin2\pi\nu,\;v\cos2\pi\nu-u\sin2\pi\nu)$. The quadratic terms describe the kick of a thin sextupole, and the rotations describe the rest of the ring. This is the usual four-dimensional H\'enon map of accelerator physics. It is symplectic. The unit of length is fixed by the strength of the sextupole. We add noise at every turn:
+\begin{equation}\label{eq:noise}
+z_{j+1}=F(z_j)+\sigma\xi_j,\qquad z_0=0,
+\end{equation}
+where the $\xi_j$ are independent standard Gaussian vectors in $\R^4$. The particle is lost at the first turn at which it is outside a given region, called the collimator.
+
+\subsection{Effect of the sextupole}
+The main result uses the tunes $\nu_x=0.31$ and $\nu_y=0.32$. These are the fractional parts of the nominal tunes of the LHC in collision \cite{Kostoglou}. The collimator is horizontal: a particle is lost when $\abs x>a$. We take $a=0.045$. In a simulation without noise, over $2000$ directions and $10^4$ turns, the stable region extends to a distance of about $0.144$ from the origin, so the collimator is at about $31\%$ of this distance.
+
+\begin{theorem}[computer-assisted]\label{th:sextupole}
+Let $\nu_x=0.31$, $\nu_y=0.32$, $a=0.045$ and $\sigma=5\ee{-7}$. Let $P(n)$ be the probability that $\abs{x_j}>a$ for some $j\le n$, and let $P_0(n)$ be the same probability for the map without the sextupole, that is, without the quadratic terms in~\eqref{eq:map}. Then
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $P(n)$, with sextupole & $P_0(n)$, without & $P(n)/P_0(n)$\\
+\midrule
+$3\ee8$ & $\ge3.39\ee{-6}$ & $\le2.70\ee{-6}$ & $\ge1.25$\\
+$3.4\ee8$ & $\ge1.73\ee{-5}$ & $\le1.32\ee{-5}$ & $\ge1.31$\\
+$4\ee8$ & $\ge9.90\ee{-5}$ & $\le7.84\ee{-5}$ & $\ge1.26$\\
+$5\ee8$ & $\ge6.41\ee{-4}$ & $\le5.91\ee{-4}$ & $\ge1.08$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+At $11\,245$ turns per second, $4\ee8$ turns take about ten hours in the LHC. The method does not conclude at $2.6\ee8$ and at $6\ee8$ turns. The lower bounds on $P(n)$ also hold for the round collimator $x^2+y^2>a^2$, because $\abs x>a$ implies $x^2+y^2>a^2$. The comparison, however, is proved only for the horizontal collimator.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{Left: the curve on which the almost invariant polynomial $I_1$ takes the value $0.962\,a^2$, in the plane $y=q=0$ (solid), and the circle $x^2+p^2=0.962\,a^2$, which is the corresponding curve without the sextupole (dashed). The deformed curve passes the collimator $x=-a$; the inset enlarges this place. Middle: bounds of Theorem~\ref{th:sextupole} (triangles) and simulation at the same values of $\sigma^2n$, with a larger noise (solid line with the sextupole, dashed line without, bands of one standard error; see Section~\ref{sec:checks}). Right: ratio of the two loss probabilities. The triangles are the proved lower bounds, the line is the simulation.}
+\label{fig:one}
+\end{figure}
+
+\begin{remark}[why the losses increase]\label{re:why}
+Figure~\ref{fig:one} (left) gives a simple explanation. Without noise and without the sextupole, the point $(x,p)$ moves on a circle. The circle must have the radius $a$ to touch the collimator. The sextupole deforms the circles into slightly triangular curves, and a curve with the smaller action $0.962\,a^2$ already reaches $x=-a$. The noise makes the action diffuse in almost the same way for the two maps, but the particle has a shorter way to go. For rare losses this has a visible effect: the loss probability behaves roughly like $e^{-I/(2\sigma^2n)}$ with $I$ the action to be reached, and $e^{0.038\,a^2/(2\sigma^2n)}\approx1.6$ for $n=3.4\ee8$. The simulation gives a ratio of about $1.5$. This argument is not a proof, and the next sections turn it into one.
+\end{remark}
+
+\subsection{Upper bounds for a round collimator}
+The second set of results uses $\nu_x=0.28$ and $\nu_y=0.31$, the fractional parts of the nominal tunes of the LHC at injection \cite{Kostoglou}, and the round collimator $x^2+y^2>a^2$ with $a=0.09$. In the same kind of simulation the stable region extends to a distance of about $0.29$, so the collimator is again at about $31\%$ of this distance.
+
+\begin{theorem}[computer-assisted]\label{th:upper}
+Let $\nu_x=0.28$, $\nu_y=0.31$ and $a=0.09$. The probability that $x_j^2+y_j^2>a^2$ for some $j\le n$ is at most
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\sigma$ & $n=10^8$ & $n=4\ee8$ & $n=10^9$\\
+\midrule
+$1\ee{-6}$ & $1.3\ee{-10}$ & $0.50\%$ & $22.5\%$\\
+$1.5\ee{-6}$ & $2.4\ee{-5}$ & $15.9\%$ & $74.7\%$\\
+$2\ee{-6}$ & $0.86\%$ & $51.6\%$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+These numbers are bounds on the probability of leaving a set $K$, defined in Section~\ref{sec:upper}, that is contained in the region allowed by the collimator. For this last probability there are also lower bounds.
+
+\begin{theorem}[computer-assisted]\label{th:enclosure}
+In the situation of Theorem~\ref{th:upper}, the probability that $z_j\notin K$ for some $j\le n$ is in the interval
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\sigma$ & $n$ & proved & diffusion model (not proved)\\
+\midrule
+$1\ee{-6}$ & $10^9$ & $[9.7\%,\,22.5\%]$ & $17.9\%$\\
+$1.5\ee{-6}$ & $4\ee8$ & $[7.4\%,\,15.9\%]$ & $13.0\%$\\
+$1.5\ee{-6}$ & $10^9$ & $[64.8\%,\,74.7\%]$ & $71.7\%$\\
+$2\ee{-6}$ & $4\ee8$ & $[41.4\%,\,51.6\%]$ & $48.6\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+A particle that leaves $K$ is not lost immediately, so Theorem~\ref{th:enclosure} does not give a lower bound on the losses. Such a bound needs the additional argument of Section~\ref{sec:contact}, which we could carry out only in the situation of Theorem~\ref{th:sextupole}.
+
+\section{Almost invariant polynomials and one turn}\label{sec:invariants}
+
+\subsection{The polynomials}
+Put $\zeta_1=x-ip$ and $\zeta_2=y-iq$. Without the sextupole, $\abs{\zeta_1}^2$ and $\abs{\zeta_2}^2$ are invariant; they are twice the usual actions. For the nonlinear map we use two real polynomials
+\[
+I_1=\abs{\zeta_1}^2+\cdots,\qquad I_2=\abs{\zeta_2}^2+\cdots,
+\]
+where the dots contain terms of degree $3$ to $N$. The coefficients are chosen by solving $I_k\circ F=I_k$ degree by degree, as in the classical theory of normal forms. The terms of degree larger than $N$ remain, and also the exactly resonant terms: for $\nu_x=0.28$, $\nu_y=0.31$ we have $8\nu_x-4\nu_y=1$, a resonance of order $12$. After this the coefficients are fixed decimal numbers, and what follows does not depend on how they were found.
+
+The error of invariance is bounded on a ball $B_R=\{\abs z\le R\}$. The composition $I_k\circ F$ is a polynomial of degree $2N$, and all its coefficients are computed. On $B_R$ a monomial with $s$ factors $\zeta_1,\bar\zeta_1$ and $t$ factors $\zeta_2,\bar\zeta_2$ is at most
+\begin{equation}\label{eq:weight}
+R^{s+t}\Bigl(\frac s{s+t}\Bigr)^{s/2}\Bigl(\frac t{s+t}\Bigr)^{t/2}
+\end{equation}
+in absolute value. The sum of the absolute values of the coefficients of $I_k\circ F-I_k$ with these weights is a number $\delta_k$ such that $\abs{I_k\circ F-I_k}\le\delta_k$ on $B_R$.
+
+\subsection{Averaged diffusion and correctors}
+The noise changes $I_1$ and $I_2$. In one turn, the mean change and the covariance depend on the position $z$ through $\frac12\Delta I_i$ and $\nabla I_i\cdot\nabla I_j$, and not only through $I=(I_1,I_2)$. We replace them by averages along the orbit. There are polynomials $\bar a_{ij}$, $\bar b_i$ in two variables, and polynomials $A_{ij}$, $B_i$ on $\R^4$, such that with
+\[
+g_{ij}=\tfrac12\bigl(\nabla I_i\cdot\nabla I_j-\bar a_{ij}(I)\bigr),\qquad
+g_i=\tfrac12\bigl(\Delta I_i-\bar b_i(I)\bigr)
+\]
+the \emph{correctors} $A_{ij}$, $B_i$ satisfy
+\begin{equation}\label{eq:corr}
+A_{ij}\circ F-A_{ij}+g_{ij}=r_{ij},\qquad B_i\circ F-B_i+g_i=r_i
+\end{equation}
+with small residuals $r_{ij}$, $r_i$ on $B_R$. The leading terms are $\bar a_{11}=4I_1+\cdots$, $\bar a_{22}=4I_2+\cdots$, $\bar b_i=4+\cdots$, while $\bar a_{12}$ begins with quadratic terms. Put $\alpha_{ij}=A_{ij}-g_{ij}$ and $\beta_i=B_i-g_i$. For a function $f$ of two variables we define
+\begin{equation}\label{eq:L}
+Lf=\tfrac12\Bigl(\sum_{i,j}\bar a_{ij}\,\dd_{ij}f+\sum_i\bar b_i\,\dd_if\Bigr),\qquad
+\chi_f=\sum_{i,j}\dd_{ij}f(I)\,\alpha_{ij}+\sum_i\dd_if(I)\,\beta_i .
+\end{equation}
+
+\begin{proposition}[computer-assisted]\label{pr:data}
+There are polynomials as above with the following properties.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & $\nu=(0.28,0.31)$ & $\nu=(0.31,0.32)$\\
+\midrule
+degree $N$ of $I_1,I_2$ & $30$ & $44$\\
+radius $R$ & $0.0928$ & $0.0669$\\
+$\delta_1$ & $6.8\ee{-14}$ & $1.46\ee{-16}$\\
+$\delta_2$ & $6.9\ee{-14}$ & $1.26\ee{-16}$\\
+$\abs{r_{ij}}$ on $B_R$ & $\le1.4\ee{-8}$ & $\le2.2\ee{-8}$\\
+$\abs{r_i}$ on $B_R$ & $\le6.8\ee{-7}$ & $\le1.8\ee{-5}$\\
+$I_1$ on $B_R$ & $\ge-2.3\ee{-5}$ & $\ge-1.7\ee{-5}$\\
+$I_2$ on $B_R$ & $\ge0$ & $\ge0$\\
+$I_1+I_2$ on $\abs z=R$ & $\ge0.00768$ & $\ge0.0037637$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover $z\cdot\nabla(I_1+I_2)>0$ on $B_R\setminus\{0\}$. At the points of $B_R$ where $I_2$ is small, the bound of $I_1$ is better: for $\nu=(0.28,0.31)$ and $I_2\le0.0015$ we have $I_1\ge-1.3\ee{-6}$, and for $\nu=(0.31,0.32)$ and $I_2\le0.0018$ we have $I_1\ge-6.8\ee{-6}$.
+\end{proposition}
+
+The lower bounds of $I_1+I_2$ on the sphere, and the bound of $I_1$, are obtained on a grid, with a bound of the second derivatives between the nodes. For $I_1$ we use that it is strongly convex in $\zeta_1$: for each $\zeta_2$ of the grid and any $\zeta_1$, the minimum over $\zeta_1$ is at least $I_1-\abs{\nabla_{\zeta_1}I_1}^2/(2m)$, where $m$ is the convexity constant.
+
+\subsection{The estimate for one turn}
+For a function $\phi$ let $\norm{D^k\phi}$ be the supremum of the norm of its $k$-th derivative, as a multilinear form, on the relevant part of $B_R$. In the same way $\norm{\dd_{ij}f}$ and $\norm{r_{ij}}$ are suprema of absolute values, and $\norm\alpha=\sum_{i,j}\norm{\alpha_{ij}}$, $\norm\beta=\sum_i\norm{\beta_i}$. We write $\abs\delta=\delta_1+\delta_2$.
+
+\begin{lemma}\label{le:turn}
+Let $f$ be a polynomial in two variables and $W=f(I)+\sigma^2\chi_f$. Let $z\in B_R$ be such that the segment from $I(z)$ to $I(F(z))$ and all points $F(z)+\sigma\xi$ with $\abs\xi\le12$ are in the domain where the bounds are taken. Then
+\[
+\E\bigl[W(F(z)+\sigma\xi)\,;\,\abs\xi\le12\bigr]=f(I(F(z)))+\sigma^2(Lf)(I(F(z)))+\sigma^2\chi_f(z)+\varepsilon,
+\]
+where $\abs\varepsilon$ is at most the sum of
+\begin{enumerate}
+\item $\sigma^2\bigl(\sum_{i,j}\norm{\dd_{ij}f}\,\norm{r_{ij}}+\sum_i\norm{\dd_if}\,\norm{r_i}\bigr)$, from the residuals of the correctors;
+\item $\sigma^4\norm{D^4(f\circ I)}+2\sigma^4\norm{D^2\chi_f}$, from the Taylor expansion;
+\item $\sigma^2\abs\delta\bigl(\norm{D^3f}\norm\alpha+\norm{D^2f}\norm\beta\bigr)$, because the derivatives of $f$ are taken at $I(F(z))$ and not at $I(z)$;
+\item a term smaller than $10^{-26}$ times norms of $f$ and of its first four derivatives, from the condition $\abs\xi\le12$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $w=F(z)$. The law of $\xi$ restricted to $\abs\xi\le12$ is symmetric, so odd moments vanish. The Taylor formula at $w$, with $\E\abs\xi^4=24$ and $\E\abs\xi^2=4$, gives
+\[
+\E f(I(w+\sigma\xi))=f(I(w))+\tfrac{\sigma^2}2\Delta(f\circ I)(w)+\varepsilon',\qquad
+\sigma^2\E\chi_f(w+\sigma\xi)=\sigma^2\chi_f(w)+\varepsilon'',
+\]
+with $\abs{\varepsilon'}\le\sigma^4\norm{D^4(f\circ I)}$ and $\abs{\varepsilon''}\le2\sigma^4\norm{D^2\chi_f}$, up to the term (4). By the definition of $g_{ij}$ and $g_i$,
+\[
+\tfrac12\Delta(f\circ I)(w)=(Lf)(I(w))+\sum_{i,j}\dd_{ij}f(I(w))\,g_{ij}(w)+\sum_i\dd_if(I(w))\,g_i(w).
+\]
+Now $g_{ij}(w)+\alpha_{ij}(w)=A_{ij}(F(z))=\alpha_{ij}(z)+r_{ij}(z)$ by~\eqref{eq:corr}, and the same holds for $g_i+\beta_i$. The sum of the terms with $g$ and $\alpha$, $\beta$ is therefore $\chi_f(z)$, with the derivatives of $f$ taken at $I(w)$, plus the residuals. Since $\abs{I_k(w)-I_k(z)}\le\delta_k$, replacing $I(w)$ by $I(z)$ costs the term~(3).
+\end{proof}
+
+If $f$ satisfies $Lf=\lambda f$ up to a small residual, then $W$ is multiplied by $e^{\lambda\sigma^2}$ on average at each turn, up to a small error. The function $W$ then controls the probability that the orbit leaves a set. In dimension four $\PP(\abs\xi>12)=73\,e^{-72}<4\ee{-30}$. We add $n$ times this number to all bounds and suppose from now on that $\abs{\xi_j}\le12$ for all $j$.
+
+\section{Upper bounds: proof of Theorems~\ref{th:upper} and~\ref{th:enclosure}}\label{sec:upper}
+
+Here $\nu=(0.28,0.31)$, $a=0.09$ and $R=0.0928$. Let $G=I_1+I_2$, $c=0.00763$ and
+\[
+K=\{z\in B_R:\ G(z)<c\}.
+\]
+By Proposition~\ref{pr:data}, $G$ increases along the rays from the origin, so $K$ is star-shaped, and $G>c$ on the sphere $\abs z=R$. The programs also prove $G\ge0.0076323>c$ at all points of $B_R$ with $x^2+y^2=a^2$. Hence $K$ is contained in $\{x^2+y^2<a^2\}$. A jump of length at most $12\sigma$ from $F(K)$ stays in $\{G\le c(1+d)\}$ with $d$ of order $10^{-3}$. We call $c\le G\le c(1+d)$ the \emph{layer}. The pair $(I_1,I_2)$ stays in a triangle that is slightly larger than $\{I_1,I_2\ge0,\ I_1+I_2\le c\}$.
+
+\subsection{Drift}
+For a given $f$ the errors $\delta_k$ contribute through $f(I(F(z)))$. Suppose that $\dd_1f,\dd_2f\ge0$ and that, up to a residual that is bounded,
+\begin{equation}\label{eq:Lplus}
+L_+f:=Lf+\sigma^{-2}(\delta_1\dd_1f+\delta_2\dd_2f)=-\mu f .
+\end{equation}
+Then
+\[
+f(I(F(z)))\le f(I(z))+\sum_k\delta_k\,\dd_kf(I(F(z)))+\tfrac12\abs\delta^2\norm{D^2f},
+\]
+and the sum over $k$ is exactly compensated by the drift that is added to $L$. Only the second-order term remains. For lower bounds we use $L_-$, with the opposite sign. With Lemma~\ref{le:turn} this gives
+\begin{equation}\label{eq:super}
+\E\,W(F(z)+\sigma\xi)\le e^{-\mu\sigma^2}W(z)+e,
+\end{equation}
+where $e$ is explicit; it contains the errors of the lemma, the residual of~\eqref{eq:Lplus} and terms of order $\mu^2\sigma^4$.
+
+The large derivatives of $f$ near the origin are multiplied by powers of $\nabla I_i$, which vanish there. We use $\abs{\nabla I_1}+\abs{\nabla I_2}\le\kappa\abs z$ and $\abs z^2\le G/0.63$ to take this into account.
+
+\subsection{Rare losses}
+For $n=10^8$ we use one positive function $f$, increasing in $I_1$ and $I_2$, with $-\mu>0$ and $f=1$ on $I_1+I_2=c$. All errors are bounded \emph{relative to $f$}: polynomials are written in the Bernstein basis of the triangle, and the coefficients are compared one by one with those of $f$, which are positive. This gives $\E W(z_{j+1})\le(e^{-\mu\sigma^2}+e_{\mathrm{rel}})W(z_j)$ as long as $z_j\in K$. When the orbit leaves $K$ it is in the layer, where $W\ge m$ for an explicit $m$ close to $1$. The optional stopping theorem gives
+\begin{equation}\label{eq:chernoff}
+\PP(\text{exit from }K\text{ within }n\text{ turns})\le\frac{W(0)}m\bigl(e^{-\mu\sigma^2}+e_{\mathrm{rel}}\bigr)^n+4n\ee{-30}.
+\end{equation}
+This is a Chernoff bound. The errors multiply the result and are not added to it, so very small probabilities can be bounded. The three values of the first column of Theorem~\ref{th:upper} are obtained in this way.
+
+\subsection{Frequent losses and lower bounds}\label{sec:lp}
+In the other cases we use combinations of at most $34$ functions,
+\[
+W_j(z)=\sum_kb_k\,e^{-\mu_k\sigma^2j}\bigl(f_k(I)+\sigma^2\chi_{f_k}\bigr)(z),
+\]
+where $j$ is the number of remaining turns and $f_k=1$ on $I_1+I_2=c$. The numbers $b_k$ are proposed by a linear program; any choice is permitted.
+
+\emph{Upper bound.} Suppose that $W_0\ge0$ on $K$ and that $W_j\ge1$ on the layer for $0\le j\le n$. If~\eqref{eq:super} were exact, the process $W_{n-j}(z_j)$, stopped at the exit from $K$, would be a supermartingale. Its final value is at least the indicator function of the exit, so $W_n(0)$ would be an upper bound on the probability. \emph{Lower bound.} In the same way, with $L_-$, the conditions $W_0\le0$ on $K$ and $W_j\le1$ on the layer give a lower bound.
+
+The conditions hold only approximately. We measure by how much they fail, in ball arithmetic, and add the failure to the result: at time $0$; on the layer; and where $W_j$ is not increasing in $I_1$ or $I_2$, which is needed for the drift argument. The conditions on the layer are tested at about $170$ values of $j$. Between two of them, the error of linear interpolation in time is at most $\frac18(\Delta\tau)^2$ times the second derivative, for which the explicit form of $W_j$ gives a bound. The errors $e$ are summed over the $n$ turns. This proves the last two columns of Theorem~\ref{th:upper} and Theorem~\ref{th:enclosure}. \qed
+
+\section{Effect of the sextupole: proof of Theorem~\ref{th:sextupole}}\label{sec:sextupole}
+
+Now $\nu=(0.31,0.32)$, $a=0.045$, $\sigma=5\ee{-7}$ and $R=0.0669$. We need an upper bound on $P_0$ and a lower bound on $P$. The lower bound has two steps. The orbit first reaches a set where $I_1$ is close to $0.962\,a^2$. From there it reaches the collimator in at most $250$ turns, with a probability of at least $0.998$.
+
+\subsection{Without the sextupole}
+The map is a rotation in each plane. In coordinates that rotate with the map, $z_j$ is a Gaussian random walk, since the law of $\xi_j$ is invariant under rotations. If $\abs{x_j}>a$, the component of the walk in the horizontal plane is outside the disc of radius $a$. This walk is a planar Brownian motion observed at integer times. Hence $P_0(n)$ is at most the probability that the Brownian motion leaves the disc before the time $\sigma^2n$, that is,
+\begin{equation}\label{eq:disc}
+P_0(n)\le1-2\sum_{k\ge1}\frac{e^{-j_k^2\sigma^2n/(2a^2)}}{j_kJ_1(j_k)},
+\end{equation}
+where $0<j_1<j_2<\cdots$ are the zeros of the Bessel function $J_0$. The series is evaluated in ball arithmetic. This gives the third column of the table in Theorem~\ref{th:sextupole}.
+
+\subsection{From the level \texorpdfstring{$c_1$}{c1} to the collimator}\label{sec:contact}
+Let $c_1=0.962\,a^2$ and $Y=0.885\,a^2$.
+
+\begin{lemma}[contact, computer-assisted]\label{le:contact}
+Let $z\in B_R$ with $c_1\le I_1(z)\le1.002\,c_1$ and $I_2(z)\le1.002\,Y$. Then the noisy orbit~\eqref{eq:noise} starting at $z$ satisfies $\abs{x_k}>a$ for some $k\le250$ with probability at least $0.998$.
+\end{lemma}
+\begin{proof}
+The set of these points $z$ is covered by cubes. Let $z^*$ be the centre of a cube with half-side $h$ and $z^*_k$ its orbit without noise. Let $J_k$ be the differential of $F^k$ at $z^*$, and let $u_k$ be the difference between the noisy orbit of a point of the cube and $z^*_k$. The quadratic part $Q$ of $F$ satisfies $\abs{Q(u)}\le\abs u^2$, so
+\[
+u_k=J_k(u_0+M_k)+\rho_k,\qquad M_k=\sigma\sum_{j<k}J_{j+1}^{-1}\xi_j,\qquad
+\abs{\rho_k}\le N_k\sum_{j<k}N_{j+1}\abs{u_j}^2,
+\]
+where $N_j\ge\norm{J_j}=\norm{J_j^{-1}}$, the last equality because $F$ is symplectic.
+
+Put $V_k=\sum_{1\le j\le k}N_j^2$. The process $M_k$ is a Gaussian martingale in $\R^4$, and its covariance matrix is at most $\sigma^2V_k$. Doob's inequality for $e^{s\abs{M_k}^2}$, with the best $s$, gives
+\[
+\PP\Bigl(\sup_{j\le k}\abs{M_j}>110\,\sigma\Bigr)\le\Bigl(\frac v4\Bigr)^2e^{2-v/2},\qquad v=\frac{110^2}{V_k}.
+\]
+For each cube the program looks for a turn $k\le250$ such that $\abs{x^*_k}-a$ is larger than the sum of three terms: the effect of $u_0$; the bound of $\abs{\rho_k}$ when $\abs{M_j}\le110\,\sigma$ for $j\le k$; and $3.2$ standard deviations of the component of $J_kM_k$ along $x$. If such a turn exists, the point is lost with a probability of at least $1-p$, where
+\[
+p\le\PP(\mathcal N>3.2)+\Bigl(\frac v4\Bigr)^2e^{2-v/2}\le1.04\ee{-3}
+\]
+and $\mathcal N$ is a standard Gaussian variable. In all cubes $V_k\le437.3$. If there is no such turn, the cube is divided into $16$ cubes. The symmetry $(y,q)\mapsto(-y,-q)$ halves the work. The program examined about $4.1\ee8$ cubes and found a suitable turn for every cube that it did not divide or discard. Discarded cubes contain no point of the set, or only points with $\abs x>a$.
+\end{proof}
+
+This program uses double precision, and its rounding errors are bounded by hand. It refuses a cube if a coordinate of the orbit is larger than $0.1$ or if $N_k>2$, so we may use these bounds.
+\begin{itemize}
+\item The computed orbit satisfies $z^*_{k+1}=F(z^*_k)$ up to $6\ee{-16}$. These errors are added to the noise $M_k$, where they contribute at most $250\cdot2\cdot6\ee{-16}=3\ee{-13}$. A margin of $10^{-12}$ is added to $\abs{M_k}$ and one of $10^{-9}$ to the final test on $x_k$.
+\item The error in $J_k$ is at most $7\ee{-12}$. The norm is computed as $N=\bigl(\frac12(S+\sqrt{S^2-4})\bigr)^{1/2}$ with $S=\norm{J_k}^2_{\mathrm F}-2$. This formula is ill-conditioned near $S=2$: an error $\eta$ on $S$ changes $N$ by about $\sqrt\eta/2\le4\ee{-6}$. The computed $N$ is multiplied by $1+10^{-5}$.
+\item The values of $I_1$ and $I_2$ have rounding errors below $10^{-14}$, and a margin of $10^{-11}$ is used.
+\end{itemize}
+
+\subsection{Reaching the level \texorpdfstring{$c_1$}{c1}}\label{sec:exit}
+Let $K=\{z\in B_R: I_1(z)<c_1,\ I_2(z)<Y\}$. This set is \emph{not} contained in $\{\abs x\le a\}$. We follow the orbit as if there were no collimator, and count a loss if $\abs{x_j}>a$ for some $j\le n$; this is the event in Theorem~\ref{th:sextupole}.
+
+The orbit cannot leave the ball $B_R$ directly from $K$. On $\abs z=R$ we have $I_1+I_2\ge0.0037637$, while $I_1+I_2\le0.0037423$ on $K$ and after a jump from $K$. For $z\in K$ consider the path $t\mapsto F(tz)$, $0\le t\le1$. It starts at $0$. Since $I_1+I_2$ increases along rays, its value on the path is at most $I_1(z)+I_2(z)+\abs\delta$, so the path cannot cross the sphere. The same argument applies to the segment from $F(z)$ to $F(z)+\sigma\xi$, $\abs\xi\le12$. By~\eqref{eq:grad} below, after this jump $I_1\le1.0005\,c_1$ and $I_2\le1.0005\,Y$, so Lemma~\ref{le:contact} applies when the orbit leaves $K$ through $I_1$.
+
+Let $X_n$ be the event that the orbit leaves $K$ within $n$ turns with $I_1\ge c_1$ and $I_2<Y$ at the exit. By Lemma~\ref{le:contact} and the strong Markov property,
+\begin{equation}\label{eq:two}
+P(n)\ge0.998\,\PP(X_{n-250}).
+\end{equation}
+
+\subsection{A discrete inverse Laplace transform}
+We use the reduced variables $x=I_1/c_1$, $y=I_2/c_1$ and the reduced time $\tau=\sigma^2j/c_1$, where $j$ is the number of remaining turns. (In this subsection and the next, $x$ and $y$ are not positions.) For the main part of $L$, the equation $c_1Lf=\lambda f$, $f(1)=1$, has the solution $I_0(\sqrt{2\lambda x})/I_0(\sqrt{2\lambda})$, where $I_0$ is the modified Bessel function. For the full operator we compute polynomials
+\[
+f_k(x,y)=\sum_{l}y^l\phi_{k,l}(x),\qquad c_1Lf_k=\lambda_kf_k+\text{residual},\qquad f_k(1,y)=1,
+\]
+for $35$ values $\lambda_k$. The first, $\lambda_0$, is real. Then the imaginary parts increase up to about $2\ee4$, the real parts are at most $\lambda_0$, and the last values lean to the left, as in the usual contours for the inversion of the Laplace transform. Let
+\begin{equation}\label{eq:W}
+W_\tau=\re\sum_kb_k\,e^{\lambda_k\tau}\bigl(f_k+\sigma^2\chi_{f_k}\bigr).
+\end{equation}
+If $W_0\le0$ on $K$, $W_\tau\le1$ at the exit through $I_1$, and $W_\tau\le0$ at the exit through $I_2$, the martingale argument of Section~\ref{sec:lp} gives $\PP(X_n)\ge W_{\sigma^2n/c_1}(0)$, up to errors. As before, a linear program proposes the $b_k$, and the failures of the conditions are bounded.
+
+\subsection{Errors}\label{sec:errors}
+The probability to be bounded is about $10^{-5}$, and errors that are simply added over $4\ee8$ turns would be too large. By Proposition~\ref{pr:data}, $I_1\ge-6.8\ee{-6}$ where $I_2\le0.0018$, so $x$ is in an interval slightly larger than $[0,1]$ on the enlarged set $K$. Let $H(x)$ be the polynomial obtained by truncating the series of $I_0(\sqrt{2\lambda_0x})/I_0(\sqrt{2\lambda_0})$. All errors are bounded relative to $H(x)e^{\lambda_0\tau}$, by comparing Bernstein coefficients in $x$, those of $H$ being positive. This is efficient because $H(x)e^{\lambda_0\tau}$ is itself almost a supermartingale. More precisely, $f_0\ge(1-\theta)H$ with $\theta\le0.01$, and Lemma~\ref{le:turn} for $f_0$ gives, at every time before the exit and at the exit,
+\begin{equation}\label{eq:MH}
+\E\bigl[H(x)\,e^{\lambda_0\tau}\bigr]\le M_H:=\frac{f_0(0,0)}{1-\theta}\bigl(e^{\lambda_0\sigma^2/c_1}+e_0\bigr)^n,
+\end{equation}
+where $e_0$ is the relative error for one turn. The number $M_H$ is between $6$ and $9$ times the value $W_\tau(0)$ that we use. An error for one turn bounded by $\epsilon He^{\lambda_0\tau}$ therefore costs at most $\epsilon M_H$.
+
+\emph{Local factor.} In Lemma~\ref{le:turn} the derivatives are taken at points between $F(z)$ and $F(z)+\sigma\xi$, or on the segment from $I(z)$ to $I(F(z))$, while the error is compared with $H$ at the point $z$. Between these points $\log H(x)$ changes by at most a number $\ell$, which follows from a bound of $H'/H$ and from~\eqref{eq:grad}. All errors for one turn are multiplied by $e^\ell$. The same factor is used in Section~\ref{sec:upper} for the function $f$ of~\eqref{eq:chernoff}.
+
+\emph{Gradients.} On the slightly enlarged set $K$ we have
+\begin{equation}\label{eq:grad}
+\abs{\nabla I_1}^2\le7(I_1+10^{-4}),\qquad\abs{\nabla I_2}^2\le8(I_2+10^{-4}).
+\end{equation}
+This is proved by a subdivision into cubes. These inequalities are used everywhere in this section: for the size of a jump, for the terms of order $\sigma^4$ in Lemma~\ref{le:turn}, for the correctors and for the exit through $I_2$.
+
+\emph{The combination.} The coefficients $b_k$ oscillate, and there are strong cancellations in~\eqref{eq:W}. The errors that come from $\delta_1$, $\delta_2$, from the residuals $r_{ij}$, $r_i$ and from the terms of order $\sigma^4$ in Lemma~\ref{le:turn} are linear in $f$. We therefore bound them for the function $W_\tau$ itself, and not for each $f_k$ separately. The derivatives of $e^{-\lambda_0\tau}W_\tau$ are bounded at $301$ times $\tau_i$. Between two times, the error of linear interpolation is at most
+\[
+\frac{(\tau_{i+1}-\tau_i)^2}8\sum_k\abs{b_k}\,\abs{\lambda_k-\lambda_0}^2\,e^{\re(\lambda_k-\lambda_0)\tau_i}\,\sup\frac{\abs{D^mf_k}}H .
+\]
+The residuals of the equations for $f_k$ and the terms of second order are bounded for each $k$. The conditions on $W_\tau$ at the exit through $I_1$ are tested at $3001$ times, again with a bound of the interpolation error.
+
+\emph{Exit through $I_2$.} Here $W_\tau$ may be positive. We have $\abs{W_\tau}\le C\,He^{\lambda_0\tau}$ with an explicit $C$, and we bound the expectation of $He^{\lambda_0\tau}$ on this event by the same method, with the function $f_0(x,y)B(y)$, where $B$ is increasing and $B(Y/c_1)=1$. 
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$n$ & $3\ee8$ & $3.4\ee8$ & $4\ee8$ & $5\ee8$\\
+\midrule
+value $W_\tau(0)$ & $3.92\ee{-6}$ & $1.88\ee{-5}$ & $1.05\ee{-4}$ & $7.18\ee{-4}$\\
+errors of all turns & $12\%$ & $5.6\%$ & $2.0\%$ & $1.0\%$\\
+exit through $I_2$ & $0.9\%$ & $1.7\%$ & $3.0\%$ & $9.2\%$\\
+condition at the exit through $I_1$ & $0.5\%$ & $0.3\%$ & $0.2\%$ & $0.3\%$\\
+Lemma~\ref{le:contact} & $0.2\%$ & $0.2\%$ & $0.2\%$ & $0.2\%$\\
+\midrule
+proved lower bound on $P(n)$ & $3.39\ee{-6}$ & $1.73\ee{-5}$ & $9.90\ee{-5}$ & $6.41\ee{-4}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Contributions to the lower bound on $P(n)$, relative to $W_\tau(0)$. The remaining terms are below $0.03\%$.}
+\label{ta:budget}
+\end{table}
+
+Table~\ref{ta:budget} gives the values. With~\eqref{eq:two} they prove the second column of the table in Theorem~\ref{th:sextupole}. The last column is the quotient, computed before rounding and then rounded down. \qed
+
+\begin{remark}
+For $n=4\ee8$, the probability that a planar Brownian motion leaves the disc of squared radius $c_1$ is $1.15\ee{-4}$. It would give a ratio of about $1.47$. The difference from the proved ratio comes from the values proposed by the linear program and from the errors in Table~\ref{ta:budget}. For $2.6\ee8$ turns the errors of all turns are too large, and for $6\ee8$ turns the exit through $I_2$ is too frequent.
+\end{remark}
+
+\section{Computer verification}\label{sec:computer}
+
+\subsection{What is computed}
+The programs are in C++ and Python, and use the library FLINT/Arb \cite{Arb} for ball arithmetic. The coefficients of the polynomials are read as exact decimal numbers. Three kinds of arithmetic are used.
+\begin{itemize}
+\item The compositions $I_k\circ F$ and the residuals in~\eqref{eq:corr} are computed in quadruple precision. The rounding error of these sums is bounded a priori by $10^{-24}$, and this number is added to the results.
+\item Lemma~\ref{le:contact}, the bounds of the gradients and the minima on grids are computed in double precision with fixed margins. The margins for the grids are $10^{-15}$, while the smallest difference that is needed is $2\ee{-6}$.
+\item Everything else, that is, all functions $f_k$, the conditions on $W$, the errors and the final values, is computed in ball arithmetic.
+\end{itemize}
+The programs refuse to conclude if a value is not finite, if a packet of cubes is missing or if the data come from different polynomials. The proofs take about $40$ minutes on four processor cores.
+
+\subsection{Separate checks}\label{sec:checks}
+The following checks are not used in the proof. They were written separately and share little code with the main programs.
+\begin{itemize}
+\item \emph{Invariance.} For $\nu=(0.31,0.32)$ the $2.8$ million coefficients of $I_k\circ F$ were compared with a direct evaluation of $I_k(F(z))$ with $240$ bits, at random complex points. The difference is at most $10^{-37}$. The sums $\delta_1$, $\delta_2$, computed again, agree with all digits used. For $\nu=(0.28,0.31)$ the direct evaluation at random points stays below the proved bounds.
+\item \emph{One turn.} The expectation in Lemma~\ref{le:turn} was computed with a quadrature formula with $81$ nodes. For fixed $f_k$ the difference from the predicted value decreases like $\sigma^4$. For the combination $W_\tau$ at the true noise $\sigma=5\ee{-7}$, it is at most $2\ee{-4}$ times the proved bound, at $8$ points and $7$ times.
+\item \emph{Sensitivity.} A relative change of $10^{-9}$ in one coefficient of $I_2\circ F$ or of $10^{-4}$ in the $\lambda_k$ is detected by these checks. With $c_1=0.960\,a^2$ instead of $0.962\,a^2$, the program for Lemma~\ref{le:contact} finds cubes for which it cannot conclude.
+\item \emph{Simulation.} We simulated $6\ee6$ particles, with the same noise for the two maps, for $\sigma=4.5\ee{-5}$ and up to $6\ee4$ turns. The noise is $90$ times larger than in Theorem~\ref{th:sextupole}. It is not Gaussian: each component of $\xi_j$ is $0$ or $\pm\sqrt3$ with probabilities $\frac23$, $\frac16$, $\frac16$, which gives the Gaussian moments up to order $5$ and a faster program. The comparison is made at equal values of $\sigma^2n$. Figure~\ref{fig:one} shows the results. The proved bounds are on the correct side, and the simulated ratio is about $1.5$. This is a test of plausibility and not a test of the theorem at its own parameters.
+\end{itemize}
+
+\subsection{Code}
+The repository \url{https://github.com/Ruwad-io/paper-sextupole-beam-losses} contains the programs, the coefficients and the outputs. The script \texttt{code/run\_all.sh} runs everything from the beginning. In the following list each program is given with its use.
+\begin{itemize}
+\item \texttt{make\_invariants}, \texttt{make\_functions}: propose the polynomials (no proof needed).
+\item \texttt{verify\_invariants}, \texttt{lower\_bound}: Proposition~\ref{pr:data} and the geometry of $K$.
+\item \texttt{theorem1\_rare}, \texttt{theorem2}: Theorems~\ref{th:upper} and~\ref{th:enclosure}.
+\item \texttt{contact}: Lemma~\ref{le:contact}. \texttt{gradient\_bound}: gradient bounds of Section~\ref{sec:errors}.
+\item \texttt{theorem3}: Sections~\ref{sec:exit} to~\ref{sec:errors} and the final values of Theorem~\ref{th:sextupole}.
+\item \texttt{check\_*}, \texttt{simulate}: separate checks and simulation.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conclusion}
+
+\emph{What is proved.} For the H\'enon map in dimension four with Gaussian noise, loss probabilities over $10^8$ to $10^9$ turns can be bounded rigorously. In one case the bounds are precise enough to prove that a sextupole increases the losses, by at least $31\%$ after $3.4\ee8$ turns. The proof follows the physical picture: slow diffusion of two almost conserved quantities, and a deformation of the invariant curves that brings the particle to the collimator earlier.
+
+\emph{What is not proved.} The proved factor $1.31$ is smaller than the simulated factor of about $1.5$. The comparison is proved for one set of tunes, one noise level, a horizontal collimator and losses between $3\ee{-6}$ and $6\ee{-4}$. For more frequent losses the ratio approaches $1$, and the method no longer separates the two maps. For the injection tunes and the round collimator we have no lower bound on the losses.
+
+\emph{Limits of the model.} There is one sextupole, the noise is white and has the same size in the four directions, and there is no longitudinal motion and no interaction between the beams. Only the tunes and the number of turns are those of the LHC. The results say nothing quantitative about a real machine.
+
+\emph{What could come next.} The collimators considered here are well inside the stable region. Halfway to its edge, our tests give errors of invariance of about $10^{-7}$ per turn, and the present method would be limited to much shorter times. Near the edge the resonances have to be included explicitly. Another question is whether a statement such as Theorem~\ref{th:sextupole} can be proved for an interval of tunes and noise levels, and not only for one set of values. It would also be useful to treat a more realistic lattice with several magnets, since the method only needs a polynomial map.
+
+\subsection*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{AGR} A. Abate, M. Giacobbe and D. Roy, \emph{Quantitative supermartingale certificates}, arXiv:2504.05065 (2025).
+\bibitem{BGRT} A. Bazzani, M. Giovannozzi, S. Rambaldi and G. Turchetti, \emph{Diffusion phenomena in simple Hamiltonian systems}, Proc.\ Particle Accelerator Conference (PAC 1993), 273.
+\bibitem{BGM} A. Bazzani, M. Giovannozzi and E. H. Maclean, \emph{Analysis of the non-linear beam dynamics at top energy for the CERN Large Hadron Collider by means of a diffusion model}, Eur.\ Phys.\ J. Plus \textbf{135} (2020), 77. arXiv:1907.10913.
+\bibitem{BMGM} A. Bazzani, O. Mazzarisi, M. Giovannozzi and E. H. Maclean, \emph{Diffusion in stochastically perturbed Hamiltonian systems with applications to the recent LHC dynamic aperture experiments}, in: Nonlinear Dynamics and Collective Effects in Particle Beam Physics, World Scientific, 2019, 70--85.
+\bibitem{BST} A. Bazzani, S. Siboni and G. Turchetti, \emph{Diffusion in Hamiltonian systems with a small stochastic perturbation}, Physica D \textbf{76} (1994), 8--21.
+\bibitem{BH} M. Berz and G. H. Hoffst\"atter, \emph{Exact bounds on the long term stability of weakly nonlinear systems applied to the design of large storage rings}, Interval Computations \textbf{2} (1994), 68--89.
+\bibitem{BE} M. Breden and M. Engel, \emph{Computer-assisted proof of shear-induced chaos in stochastically perturbed Hopf systems}, Ann.\ Appl.\ Probab.\ \textbf{33} (2023), 1052--1094. arXiv:2101.01491.
+\bibitem{DEV} H. S. Dumas, J. A. Ellison and M. Vogt, \emph{First-order averaging principles for maps with applications to accelerator beam dynamics}, arXiv:physics/0311058.
+\bibitem{FW} M. I. Freidlin and A. D. Wentzell, \emph{Random perturbations of dynamical systems}, 3rd ed., Springer, 2012.
+\bibitem{Hthesis} G. H. Hoffst\"atter, \emph{Rigorous bounds on survival times in circular accelerators and efficient computation of fringe-field transfer maps}, PhD thesis, Michigan State University, 1994.
+\bibitem{HB} G. H. Hoffst\"atter and M. Berz, \emph{Rigorous lower bounds on the survival time in particle accelerators}, Particle Accelerators \textbf{54} (1996), 193--202.
+\bibitem{Arb} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ \textbf{66} (2017), 1281--1292.
+\bibitem{KRW} C. F. F. Karney, A. B. Rechester and R. B. White, \emph{Effect of noise on the standard mapping}, Physica D \textbf{4} (1982), 425--438. arXiv:nlin/0501021.
+\bibitem{Kostoglou} S. Kostoglou, G. Arduini, L. Intelisano, Y. Papaphilippou and G. Sterbini, \emph{Origin of the 50 Hz harmonics in the transverse beam spectrum of the Large Hadron Collider}, Phys.\ Rev.\ Accel.\ Beams \textbf{24} (2021), 034001. arXiv:2003.00140.
+\bibitem{LNG} J. L\'irio, I. Nisoli and S. Galatolo, \emph{High-accuracy certified computation of diffusion coefficients for deterministic and random dynamical systems}, arXiv:2612.09220 (2026).
+\bibitem{MZ} H. Mais and M. P. Zorzano, \emph{Stochastic dynamics and Fokker--Planck equation in accelerator physics}, arXiv:physics/9901010.
+\bibitem{PBN} M. J. Pacifico, R. Bioni Liberalquino and I. Nisoli, \emph{Stationary densities of random maps with additive BV noise: existence, regularity and certified Ulam approximation}, arXiv:2612.06793 (2026).
+\bibitem{Montanari} C. E. Montanari, R. B. Appleby, A. Bazzani, M. Giovannozzi, P. Hermes, A. Poyet, S. Redaelli and G. Sterbini, \emph{Measurement of the nonlinear diffusion of the proton beam halo at the CERN LHC}, arXiv:2410.10708 (2024).
+\bibitem{PJP} S. Prajna, A. Jadbabaie and G. J. Pappas, \emph{A framework for worst-case and stochastic safety verification using barrier certificates}, IEEE Trans.\ Automat.\ Control \textbf{52} (2007), no.~8, 1415--1428.
+\bibitem{Raju} A. Raju, S. Choudhury, D. L. Rubin, A. Wilkinson and J. P. Sethna, \emph{Finding stability domains and escape rates in kicked Hamiltonians}, arXiv:1707.09336 (2017).
+\bibitem{ST} J. Steinhardt and R. Tedrake, \emph{Finite-time regional verification of stochastic nonlinear systems}, Robotics: Science and Systems VII (2011).
+\bibitem{Turchetti} G. Turchetti, \emph{Geometry of orbits and action diffusion from normal forms in nonlinear beam dynamics}, Particle Accelerators \textbf{54} (1996), 167--181.
+\bibitem{WR} R. L. Warnock and R. D. Ruth, \emph{Bounds on nonlinear motion for a finite time}, SLAC-PUB-5020 (1989).
+\bibitem{WR2} R. L. Warnock and R. D. Ruth, \emph{Long-term bounds on nonlinear Hamiltonian motion}, Physica D \textbf{56} (1992), 188--215.
+\bibitem{Xue} B. Xue, L. Ong, D. Wagner and P. Wang, \emph{Refined barrier conditions for finite-time safety and reach-avoid guarantees in stochastic systems}, arXiv:2509.18518 (2025).
+\end{thebibliography}
+\end{document}

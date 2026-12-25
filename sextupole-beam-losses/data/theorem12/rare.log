@@ -1,0 +1,6 @@
+sigma=1e-6 c=0.00763
+  n=1e+08  LOSS <= 1.243e-10   [z=43.0, cumulated relative error 1.659, 40s]
+sigma=1.5e-6 c=0.00763
+  n=1e+08  LOSS <= 2.364e-05   [z=28.0, cumulated relative error 0.249, 39s]
+sigma=2e-6 c=0.00763
+  n=1e+08  LOSS <= 8.500e-03   [z=17.0, cumulated relative error 0.014, 38s]

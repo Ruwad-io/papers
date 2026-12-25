@@ -1,0 +1,3 @@
+max |I1oF-I1|, |I2oF-I2|, residuals A11 A12 A22 B1 B2: ['4.72e-14', '2.66e-14', '5.28e-11', '3.84e-11', '8.04e-11', '1.05e-8', '1.45e-8']
+sigma 1e-3 gap per turn 4.328e-9  s2*mu = 0.00041
+sigma 1e-4 gap per turn 2.492e-13  s2*mu = 4.1e-6

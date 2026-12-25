@@ -1,0 +1,15 @@
+   n=4e+08 loss <= 0.004928  [value 0.003861 cumulated 6.4e-04 corr 1.7e-06 t=0 4.2e-04 edge 1.2e-04, 17 functions] 69s
+   n=1e+09 loss <= 0.224942  [value 0.211268 cumulated 8.7e-03 corr 3.1e-05 t=0 4.8e-03 edge 4.5e-04, 22 functions] 106s
+   n=4e+08 loss >= 0.000000  [value 0.000000 cumulated 0.0e+00 corr 0.0e+00 t=0 0.0e+00 edge 0.0e+00, 0 functions] 140s
+   n=1e+09 loss >= 0.097020  [value 0.122747 cumulated 1.2e-02 corr 3.2e-05 t=0 1.4e-02 edge 3.1e-03, 21 functions] 180s
+sigma=1e-6 n=4e+08  exit from K in [0.00000 ; 0.00493]
+sigma=1e-6 n=1e+09  exit from K in [0.09702 ; 0.22494]
+   n=4e+08 loss <= 0.158965  [value 0.150638 cumulated 5.6e-03 corr 7.3e-05 t=0 2.6e-03 edge 4.5e-04, 22 functions] 64s
+   n=1e+09 loss <= 0.746476  [value 0.736755 cumulated 5.7e-03 corr 4.0e-05 t=0 3.6e-03 edge 5.6e-04, 23 functions] 96s
+   n=4e+08 loss >= 0.074537  [value 0.089424 cumulated 8.2e-03 corr 8.7e-05 t=0 6.3e-03 edge 4.7e-03, 21 functions] 163s
+   n=1e+09 loss >= 0.648864  [value 0.682436 cumulated 1.6e-02 corr 1.2e-04 t=0 1.6e-02 edge 2.5e-03, 20 functions] 203s
+sigma=1.5e-6 n=4e+08  exit from K in [0.07454 ; 0.15897]
+sigma=1.5e-6 n=1e+09  exit from K in [0.64886 ; 0.74648]
+   n=4e+08 loss <= 0.515795  [value 0.507812 cumulated 5.1e-03 corr 1.0e-04 t=0 2.5e-03 edge 5.3e-04, 23 functions] 82s
+   n=4e+08 loss >= 0.414347  [value 0.441998 cumulated 1.5e-02 corr 2.5e-04 t=0 1.1e-02 edge 3.3e-03, 20 functions] 152s
+sigma=2e-6 n=4e+08  exit from K in [0.41435 ; 0.51580]

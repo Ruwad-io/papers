@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map"
+authors:
+  - family-names: Mohamed
+    given-names: Sameh
+    affiliation: "Ruwad, Paris, France"
+    email: abonur@ruwad.io
+    orcid: "https://orcid.org/0009-0005-2774-8718"
+doi: "10.5281/zenodo.25627475"
+date-released: "2026-12-25"
+license: Apache-2.0
+repository-code: "https://github.com/Ruwad-io/paper-sextupole-beam-losses"
+type: software
+preferred-citation:
+  type: article
+  title: "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map"
+  authors:
+    - family-names: Mohamed
+      given-names: Sameh
+      orcid: "https://orcid.org/0009-0005-2774-8718"
+  year: 2026
+  notes: "arXiv: to be added"
+  doi: "10.5281/zenodo.25627475"

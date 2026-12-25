@@ -1,0 +1,7 @@
+sigma^2 n=4.860e-05 a^2/(2 sigma^2 n)=20.83  sextupole 0.000e+00 +- 0.0e+00  linear 0.000e+00 +- 0.0e+00  ratio -nan
+sigma^2 n=6.075e-05 a^2/(2 sigma^2 n)=16.67  sextupole 0.000e+00 +- 0.0e+00  linear 0.000e+00 +- 0.0e+00  ratio -nan
+sigma^2 n=7.290e-05 a^2/(2 sigma^2 n)=13.89  sextupole 2.833e-06 +- 6.9e-07  linear 1.167e-06 +- 4.4e-07  ratio 2.429
+sigma^2 n=8.505e-05 a^2/(2 sigma^2 n)=11.90  sextupole 2.067e-05 +- 1.9e-06  linear 1.300e-05 +- 1.5e-06  ratio 1.590
+sigma^2 n=9.720e-05 a^2/(2 sigma^2 n)=10.42  sextupole 8.567e-05 +- 3.8e-06  linear 5.550e-05 +- 3.0e-06  ratio 1.544
+sigma^2 n=1.094e-04 a^2/(2 sigma^2 n)=9.26  sextupole 2.703e-04 +- 6.7e-06  linear 1.757e-04 +- 5.4e-06  ratio 1.539
+sigma^2 n=1.215e-04 a^2/(2 sigma^2 n)=8.33  sextupole 6.622e-04 +- 1.1e-05  linear 4.495e-04 +- 8.7e-06  ratio 1.473
