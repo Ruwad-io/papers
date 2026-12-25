@@ -1,0 +1,46 @@
+{
+ "A0": {
+  "points_hors_encadrement_orig": 144,
+  "boites_fautives_orig": 16,
+  "ecart_max_orig": 8.954710107288633e-13,
+  "points_hors_encadrement_hull": 0,
+  "ecart_max_hull": 0.0,
+  "largeur_max_rem_orig": 7.544031784001428e-13,
+  "largeur_max_rem_hull": 5.328961750216008e-12,
+  "npoints": 144,
+  "nboites": 16
+ },
+ "N0": {
+  "points_hors_encadrement_orig": 0,
+  "boites_fautives_orig": 0,
+  "ecart_max_orig": 0.0,
+  "points_hors_encadrement_hull": 0,
+  "ecart_max_hull": 0.0,
+  "largeur_max_rem_orig": 2.2140541544590777e-14,
+  "largeur_max_rem_hull": 2.7619280087431982e-14,
+  "npoints": 144,
+  "nboites": 16
+ },
+ "A5": {
+  "points_hors_encadrement_orig": 0,
+  "boites_fautives_orig": 0,
+  "ecart_max_orig": 0.0,
+  "points_hors_encadrement_hull": 0,
+  "ecart_max_hull": 0.0,
+  "largeur_max_rem_orig": 1.3256025278796105e-13,
+  "largeur_max_rem_hull": 2.278508347952624e-13,
+  "npoints": 144,
+  "nboites": 16
+ },
+ "A3": {
+  "points_hors_encadrement_orig": 0,
+  "boites_fautives_orig": 0,
+  "ecart_max_orig": 0.0,
+  "points_hors_encadrement_hull": 0,
+  "ecart_max_hull": 0.0,
+  "largeur_max_rem_orig": 1.9200428411414454e-13,
+  "largeur_max_rem_hull": 3.410876500220539e-13,
+  "npoints": 144,
+  "nboites": 16
+ }
+}

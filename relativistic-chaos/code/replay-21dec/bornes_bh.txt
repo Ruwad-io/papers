@@ -1,0 +1,2 @@
+per_return: rho > r = 1213149/1000000 ; log rho > 0.193219 (float rho = 1.213149723, log = 0.193220054)
+per_time: s* > 9661/50000 = 0.1932200 (float 0.193220054); crude bound log(r)/max(T_k/n_k) = 0.193219

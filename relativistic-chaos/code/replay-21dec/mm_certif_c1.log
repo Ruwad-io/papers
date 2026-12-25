@@ -1,0 +1,7 @@
+N0N0: P^2 OK {-1.0: 1, 1.0: -1} boîtes=12 (2.0 s)
+N0N1: P^2 OK {-1.0: 1, 1.0: -1} boîtes=12 (1.1 s)
+N1M: P^12 OK {-1.0: -1, 1.0: 1} boîtes=1375 (138.5 s)
+MN2: P^12 OK {-1.0: 1, 1.0: -1} boîtes=12 (4.9 s)
+N2N0: P^2 OK {-1.0: 1, 1.0: -1} boîtes=12 (1.7 s)
+h-ensembles deux à deux disjoints (exact) : True
+CHAINE PROUVEE

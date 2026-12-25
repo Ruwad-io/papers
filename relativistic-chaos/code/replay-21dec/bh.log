@@ -1,0 +1,12 @@
+N0 => N0 : OK  boîtes=24  Vmax=8.878e-09  marge_V=1.112e-08  écart_X_min=7.518526324114479e-07  (12.7 s)
+N0 => A0 : OK  boîtes=24  Vmax=8.878e-09  marge_V=1.112e-08  écart_X_min=2.523111039729721e-07  (11.6 s)
+A0 => A1 : OK  boîtes=93  Vmax=1.199e-08  marge_V=8.006e-09  écart_X_min=4.745147566195252e-06  (67.0 s)
+A1 => A2 : OK  boîtes=54  Vmax=1.455e-08  marge_V=5.450e-09  écart_X_min=4.741464912073695e-06  (59.7 s)
+A2 => A3 : OK  boîtes=36  Vmax=1.814e-08  marge_V=1.859e-09  écart_X_min=3.855428190112107e-06  (31.8 s)
+A3 => A4 : OK  boîtes=24  Vmax=1.384e-08  marge_V=6.163e-09  écart_X_min=9.53746040066861e-07  (14.1 s)
+A4 => A5 : OK  boîtes=36  Vmax=1.935e-08  marge_V=6.480e-10  écart_X_min=4.400525068765524e-06  (34.0 s)
+A5 => A6 : OK  boîtes=54  Vmax=1.361e-08  marge_V=6.387e-09  écart_X_min=4.742314814054459e-06  (54.7 s)
+A6 => A7 : OK  boîtes=57  Vmax=1.661e-08  marge_V=3.392e-09  écart_X_min=4.745967069058063e-06  (44.6 s)
+A7 => N0 : OK  boîtes=54  Vmax=1.808e-08  marge_V=1.917e-09  écart_X_min=4.8260577768605105e-06  (42.4 s)
+N0 et A0 disjoints : True
+VERDICT : toutes les relations sont vérifiées
