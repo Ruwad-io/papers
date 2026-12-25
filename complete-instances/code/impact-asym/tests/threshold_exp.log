@@ -1,0 +1,9 @@
+p=2 k=7 n=127 alpha=3.6: SAT frac lines 1.00 vs 3-CNF 1.00; median conflicts 59.5 vs 46.0; max 747 vs 681
+p=2 k=7 n=127 alpha=3.9: SAT frac lines 1.00 vs 3-CNF 1.00; median conflicts 240.0 vs 165.5; max 1991 vs 1503
+p=2 k=7 n=127 alpha=4.1: SAT frac lines 0.90 vs 3-CNF 0.77; median conflicts 692.0 vs 975.0; max 5947 vs 3548
+p=2 k=7 n=127 alpha=4.27: SAT frac lines 0.58 vs 3-CNF 0.50; median conflicts 2459.5 vs 1174.0; max 6368 vs 3831
+p=2 k=7 n=127 alpha=4.4: SAT frac lines 0.40 vs 3-CNF 0.30; median conflicts 2794.5 vs 1330.5; max 5172 vs 3121
+p=2 k=7 n=127 alpha=4.6: SAT frac lines 0.08 vs 3-CNF 0.10; median conflicts 2203.0 vs 1145.5; max 3579 vs 2351
+p=2 k=7 n=127 alpha=5.0: SAT frac lines 0.00 vs 3-CNF 0.00; median conflicts 1590.5 vs 749.0; max 2756 vs 1409
+p=3 k=5 n=243 alpha=3.6: SAT frac lines 1.00 vs 3-CNF 1.00; median conflicts 367.0 vs 322.0; max 2912 vs 3987
+p=3 k=5 n=243 alpha=3.9: SAT frac lines 1.00 vs 3-CNF 1.00; median conflicts 3481.0 vs 2682.0; max 33763 vs 45240

@@ -1,0 +1,29 @@
+m   Gamma_m      sigma=log_m Gamma_m   prime power?
+2   1.889882   0.918296
+3   2.755105   0.922487
+4   3.610719   0.926143
+5   4.461578   0.929208
+7   6.156205   0.933990
+8   7.001555   0.935892
+9   7.846121   0.937555
+11  9.533685   0.940338
+13  11.219908   0.942588
+16  13.747762   0.945281
+25  21.326408   0.950626
+27  23.010051   0.951483
+49  41.526036   0.957475
+125 105.478450   0.964831
+b = log2 3 - 2/3 = 0.9182958340544894
+Z_9^k  vs (Z_3^2)^k, same N=9^k: exponent log_9 Gamma_9 = 0.9375551491585947  ; cap-set exponent sigma_3 in [log_3 2.2202= 0.7260043330512603 , log_3 Gamma_3 = 0.9224868722085783 ]
+Z_4^k exponent log_4 Gamma_4 = 0.9261429970376192  vs F_2^{2k}: b = 0.9182958340544894
+Z_4: |2G^k| = 2^k = N^{1/2} <= N^{sigma}, sigma = 0.9261429970376192
+log_35(Gamma_5 Gamma_7) = 0.9318252107390983  sigma_7 = 0.9339899352138334  (strong CL for Z_35 would need sigma >= sigma_7)
+log_10(Gamma_2 Gamma_5) = 0.9259230581236245  sigma_5 = 0.9292079247333743
+slice-rank upper bounds for Z_10 capacity: 2*Gamma_5 = 8.923155531405154  5*Gamma_2 = 9.449407874211547  needed < 10^sigma_5 = 8.49587129747876
+v=3: log_v(v-1) = 0.6309
+v=7: log_v(v-1) = 0.9208
+v=9: log_v(v-1) = 0.9464
+v=13: log_v(v-1) = 0.9688
+v=15: log_v(v-1) = 0.9745
+Fano Moore powers: cap of size 4 in Fano => Theta_M(Fano) >= 4, exponent >= log_7 4 = 0.7124143742160444
+trivial STS (v=3): AG(n,3), exponent = cap-set exponent, >= log_3 2 = 0.6309297535714574

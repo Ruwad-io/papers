@@ -1,0 +1,4 @@
+p=3 k=2 N=9: 40 instances (40 sat, 0 unsat): doubling verdict = brute force, stop L < 2max(1,c(T))+1  OK
+p=2 k=4 N=15: 40 instances (40 sat, 0 unsat): doubling verdict = brute force, stop L < 2max(1,c(T))+1  OK
+p=2 k=4 N=15: 3 unsatisfiable instances (gadget with one clause made all-positive): doubling says UNSAT, stop L < 2max(1,c(T))+1  OK
+ALL WITNESS CHECKS PASSED

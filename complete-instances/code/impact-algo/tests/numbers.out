@@ -1,0 +1,12 @@
+s_p = {2: 0.9183, 3: 0.92249, 5: 0.92921, 7: 0.93399}
+p=2 k=4: points 15, lines 35, formula 35 OK
+p=2 k=5: points 31, lines 155, formula 155 OK
+p=3 k=2: points 9, lines 12, formula 12 OK
+p=3 k=3: points 27, lines 117, formula 117 OK
+p=5 k=2: points 25, lines 92, formula 92 OK
+p=7 k=2: points 49, lines 376, formula 376 OK
+p=5: c=4, C_p = p^(c+2) = 15625
+p=7: c=3, C_p = p^(c+2) = 16807
+p=11: c=3, C_p = p^(c+2) = 161051
+p=2: witness length J*log2(N+1) < N first for k = 1565 (log2 scale)
+(constants set to 1) N^b/(log N)^(1/6) < N loglogN/sqrt(logN) from k = 5; ratio of exponents ~ N^(1-b) = 2^(0.0817 k)

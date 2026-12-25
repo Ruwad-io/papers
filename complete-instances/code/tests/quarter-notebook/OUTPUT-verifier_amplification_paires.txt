@@ -1,0 +1,9 @@
+Huit masques, 524 288 mots du premier côté, facteurs exacts
+7 sources, copies et classes, 136 mots sources
+Vérification complète 8191 bits, 11180715 clauses
+N 1048576 sources 7 arrondi 7 excès entier 3970
+N 1048576 sources 5 arrondi 5 excès entier 3970
+N 4194304 sources 0 arrondi 0 excès entier sans objet
+N 262144 d 16 classes 3968 log2 Z 67466.68734981248 quart 65536
+171 contrôles des tailles et inégalités en entiers
+exit 0

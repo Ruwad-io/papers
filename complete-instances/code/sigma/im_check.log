@@ -1,0 +1,12 @@
+max cap found in AG(2,3): size 4
+   no cap of size 5 in AG(2,3) (SAT: UNSAT)
+max cap found in AG(3,3): size 9
+   no cap of size 10 in AG(3,3) (SAT: UNSAT)
+max cap found in AG(4,3): size 20
+cap x line: cap of size 2 in AG(1,3) -> verified induced matching of size 2 in AG(2,3)
+cap x line: cap of size 4 in AG(2,3) -> verified induced matching of size 4 in AG(3,3)
+cap x line: cap of size 9 in AG(3,3) -> verified induced matching of size 9 in AG(4,3)
+cap x line: cap of size 20 in AG(4,3) -> verified induced matching of size 20 in AG(5,3)
+20-cap of AG(4,3): distribution {secant-degree: number of outside points} = {3: 60, 10: 1}
+   outside points on exactly one secant: 0
+   points on 10 secants (anchor): [(2, 0, 0, 0)]

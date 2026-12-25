@@ -1,0 +1,14 @@
+ratio J/sqrt(nP m) as a function of r = nP/m (nP = 1e30 fixed):
+  r=1e+01: J/sqrt(nP m) = 3.795  (h=1, h/sqrt(r)=0.316)
+  r=1e+02: J/sqrt(nP m) = 7.719  (h=2, h/sqrt(r)=0.200)
+  r=1e+03: J/sqrt(nP m) = 9.004  (h=12, h/sqrt(r)=0.379)
+  r=1e+04: J/sqrt(nP m) = 10.247  (h=31, h/sqrt(r)=0.310)
+  r=1e+06: J/sqrt(nP m) = 11.797  (h=358, h/sqrt(r)=0.358)
+  r=1e+08: J/sqrt(nP m) = 12.048  (h=2869, h/sqrt(r)=0.287)
+crossovers of Theorem B with m_p(k) replaced by its proven upper bound
+ (p=2: Kleinberg 6 C(k,floor(k/3)); p odd: 3 theta_p^k):
+  p=2: J+3 < |P| (trivial width) from k = (47, 0.9995705906103338)
+  p=3: J+3 < |P| (trivial width) from k = (54, 0.9852265463342753)
+  p=5: J+3 < |P| (trivial width) from k = (40, 0.9950843209559742)
+  p=7: J+3 < |P| (trivial width) from k = (36, 0.9792544980355125)
+  p=2: J < (n-1)/2 (baseline tree) from k = (83, 0.48727038303099385)

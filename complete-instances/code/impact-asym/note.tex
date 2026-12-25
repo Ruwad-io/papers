@@ -1,0 +1,265 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{citedthm}[lemma]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\crefname{citedthm}{Theorem}{Theorems}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\pb}[1]{\textup{\textsc{#1}}}
+\newcommand{\LS}{\pb{Line-3-Sat}}
+\newcommand{\UP}{\operatorname{UP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tc}{\operatorname{tc}}
+
+\begin{document}
+
+\title[Non-asymptotic bounds for line satisfiability]{Note to paper D: non-asymptotic width and degree bounds for satisfiability on the lines of $\F_p^k$}
+\author{Sameh Mohamed}
+
+\begin{abstract}
+The upper bounds of \cite{D} on the resolution width and polynomial-calculus degree of unsatisfiable instances of $\LS_p$ (one signed $3$-clause on every line of $\F_p^k$, $N=p^k$) are $N^{\sigma_p+o(1)}$, but they beat the trivial bound $N$ only for $k\ge1397$ ($p=2$).  We give bounds that are explicit for every $k$.  (1) A random-deletion counting lemma: if every point of $S$ lies on at most $D$ lines of $S$, then $S$ contains at most $3.34\,D^{3/2}m_p(k)$ lines, where $m_p(k)$ is the exact largest induced matching; no random subspaces are used.  (2) A search strategy without degree classes gives width at most $10.4\sqrt{N\,m_p(k)}+4$ for every $k$; this is sublinear with exponent $(1+\sigma_p)/2$ and beats the trivial bound from $k=47$ ($p=2$), $54$ ($p=3$), $40$ ($p=5$), $36$ ($p=7$), using only proven upper bounds on $m_p(k)$.  (3) Constant-fraction bounds that are already non-trivial at sizes that can be written down: for $p=3$ the width is at most $0.33N$ at $k=12$ ($N=531441$) and $0.25N$ at $k=14$, via a Meshulam-type density increment for sets in which every point lies on few lines; for $p=2$ it is at most $0.145\,n$ at $k=20$ and at most $\frac{3-2\sqrt2}{2}n+O(n^{2/3})$ for all $k$, via a Fourier hyperplane argument, against the baseline $n/2$.  We also show why the exponent $\sigma_p$ itself cannot be seen at accessible sizes: $N^{1-\sigma_p}\le3.1$ for $N\le10^6$; the threshold $1397$ is caused by the factor $\tau^3\ln N$ of the phase analysis, not by its constants (removing all numerical constants leaves $k\ge1142$); and the embedding of \cite{D} cannot host any unsatisfiable formula below $k=10$ ($p=2$) or $k=13$ ($p=3$).  Numerical experiments with a CDCL solver are reported separately and labelled as such.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and results}\label{sec:setting}
+
+We use the notation of \cite{D}.  For a prime $p$ and $k\ge1$, $P=P_{p,k}$ is $\F_p^k$ ($p$ odd) or $\F_2^k\setminus\{0\}$ ($p=2$), $n_P=|P|$, $N=p^k$; a \emph{line} is a set of three distinct points with sum $0$; $\cL=\cL_{p,k}$; two points lie on at most one line.  For $S\subseteq P$, $\cL(S)$ is the set of lines contained in $S$ and $d_S(x)$ the number of lines of $\cL(S)$ through $x\in S$.  An induced matching of $\cL$ is a family of pairwise disjoint lines such that no other line of $\cL$ is contained in their union; $m_p(k)$ is the largest size of one.  An instance $\Phi$ of $\LS_p$ has one $3$-clause $C_\ell$ on the variables $v_x$, $x\in\ell$, for each $\ell\in\cL$.
+
+Partial assignments $\rho$, free sets $S(\rho)$, residual clauses, unit propagation $\UP$ and the facts
+\begin{itemize}
+\item[(F1)] the residual clauses of width $3$ are exactly the $C_\ell$ with $\ell\in\cL(S(\rho))$;
+\item[(F2)] distinct residual clauses of width $2$ lie on distinct pairs of points, and the lines of $\cL(S)$ through a point are pairwise disjoint outside it,
+\end{itemize}
+are as in \cite[Section~6.1]{D}.  A \emph{search tree} for $\Phi$ is a rooted tree satisfying conditions (1)--(3) of \cite[Lemma~6.4]{D}: nodes carry partial assignments, the root carries $\emptyset$; with $\rho'_v=\UP(\rho_v)$, a leaf has $\rho'_v=\bot$ or an unsatisfiable residual formula with clauses of width at most $2$; a node with one child $u$ has $\rho_u=\rho'_v$; a node with two children has children $\rho'_v[\lambda\mapsto1]$ and $\rho'_v[\lambda\mapsto0]$ for a literal $\lambda$ on a variable free under $\rho'_v$, the latter child being \emph{costly}.  Its \emph{cost} is the largest number of costly nodes on a root-to-leaf path.
+
+\begin{citedthm}[{\cite[Lemmas 6.4, 6.5]{D}}]\label{thm:W}
+If an unsatisfiable CNF $F$ with clauses of width at most $3$ has a search tree of cost $J$, then $w(F)\le J+3$ and $\deg_\K(F)\le J+4$ for every field $\K$.
+\end{citedthm}
+
+All our upper bounds are bounds on the cost of explicit search trees, valid for every $k$; by \Cref{thm:W} they bound width and degree.  ($w(F)\le n_P$ holds for every CNF on $n_P$ variables, and a search tree that branches on each variable once has cost at most $n_P$; this is the \emph{trivial bound}.  For $p=2$ the \emph{baseline} of \cite[Proposition~1.5]{D} branches on the $(n_P-1)/2$ points of a hyperplane and has cost $(n_P-1)/2$.)  For $D\ge1$ let
+\[ \beta(D)=\max_{0<q\le1}\Bigl(q-\tfrac32(D-1)q^2-(D-1)^3q^3\Bigr),\qquad \kappa=\sup_{D\ge1}\frac1{\beta(D)D^{3/2}} . \]
+So $\beta(1)=1$, $\beta(2)=0.14105\ldots$, and $\beta(D)D^{3/2}\to\frac{2}{3\sqrt3}$.
+
+\begin{theorem}[Deletion counting lemma]\label{thm:del}
+Let $S\subseteq P_{p,k}$ and $D\ge1$ with $d_S(x)\le D$ for all $x\in S$.  Then $|\cL(S)|\le m_p(k)/\beta(D)\le\kappa\,D^{3/2}m_p(k)$, and $\kappa<3.34$.
+\end{theorem}
+
+\begin{theorem}[A log-free bound]\label{thm:B}
+For every prime $p$, every $k\ge1$ and every integer $h\ge1$, every unsatisfiable instance of $\LS_p$ on $P_{p,k}$ has a search tree of cost at most
+\[ J_B(h)=1+\Bigl\lfloor\frac{n_P}{h+1}\Bigr\rfloor+\sum_{D\ge1}\frac{\min\bigl(B(D),\,2(2h-1)n_P\bigr)}{D(D+1)},\qquad B(D)=\min\Bigl(\frac{m_p(k)}{\beta(D)},\ \frac{n_PD}{3}\Bigr). \]
+Consequently its cost is at most $1+4\sqrt{2\kappa}\sqrt{n_P\,m_p(k)}<1+10.34\sqrt{n_P\,m_p(k)}$, and
+\[ w(\Phi)\le10.34\sqrt{n_P\,m_p(k)}+4,\qquad \deg_\K(\Phi)\le10.34\sqrt{n_P\,m_p(k)}+5. \]
+\end{theorem}
+
+Since $m_p(k)\le p^{\sigma_pk}$ \cite[Theorem~1(a)]{D}, the bound is $O(N^{(1+\sigma_p)/2})$ for every $p$, with no logarithmic factor and an explicit constant, and it is expressed through the exact value $m_p(k)$.  For $p=3$, $m_3(k)\le r_3(k)/2$ \cite[Lemma~4.2(iii)]{D} gives $w(\Phi)\le7.31\sqrt{3^k\,r_3(k)}+4$, a non-asymptotic link between width and cap sizes; in the other direction there are instances with $w\ge D_\K(\lfloor m_3(k-7)/3\rfloor)-1$, where $D_\K(M)=\Theta(M)$ is the largest degree of an unsatisfiable $3$-CNF with $M$ clauses \cite[Proposition~5.7, Lemma~5.8]{D}.
+
+\begin{corollary}[Thresholds]\label{cor:thr}
+With $m_p(k)$ replaced by its proven upper bounds ($6\binom{k}{\lfloor k/3\rfloor}$ for $p=2$ by Kleinberg's theorem \cite[Theorem~4.1]{D}; $3\theta_p^k$ for odd $p$ \cite[Remark~1.7]{D}), the bound $J_B(h)+3$ on the width is smaller than $n_P$ for $k\ge47$ $(p=2)$, $k\ge54$ $(p=3)$, $k\ge40$ $(p=5)$, $k\ge36$ $(p=7)$, and $J_B(h)$ is smaller than the baseline $(n_P-1)/2$ for $k\ge83$ $(p=2)$.  The corresponding thresholds of \cite[Corollary~1.3]{D} are $1397$, $938$, $712$, $639$.
+\end{corollary}
+
+\begin{theorem}[Constant-fraction bounds]\label{thm:C}
+Let $p$ be a prime, $k\ge1$, and $h\ge1$, $D\ge2$ integers.  Every unsatisfiable instance of $\LS_p$ on $P_{p,k}$ has a search tree of cost at most
+\[ J_C=1+\Bigl\lfloor\frac{n_P}{h+1}\Bigr\rfloor+\Bigl\lfloor\frac{(2h-1)n_P}{\lceil D/2\rceil}\Bigr\rfloor+E, \]
+where $E$ may be taken to be
+\begin{enumerate}
+\item[(i)] (every $p$) $\lfloor(N+3)/2\rfloor+D-1$;
+\item[(ii)] ($p=2$, $V=2^k>2D-2$) $\Bigl\lfloor\frac{3-2\sqrt2}{2}V+\frac{2(D-1)V}{V-2D+2}\Bigr\rfloor$;
+\item[(iii)] ($p=3$) $\hat s_k(D-1)$, the number defined by the recursion of \Cref{lem:E3}.
+\end{enumerate}
+\end{theorem}
+
+Optimising $h$ and $D$ (script \texttt{tests/bounds.py}) gives \Cref{tab:C}.  For $p=2$ and the explicit choice $D=\lceil V^{2/3}\rceil$, $h=\lceil\sqrt D/2\rceil$ one gets, for every $k\ge6$,
+\[ J_C\le\frac{3-2\sqrt2}{2}\,2^k+8\cdot2^{2k/3}: \]
+indeed $n_P/(h+1)<2V/\sqrt D$, $(2h-1)n_P/\lceil D/2\rceil\le2V/\sqrt D+2V/D$ and $2(D-1)V/(V-2D+2)\le2V^{2/3}/(1-2V^{-1/3})$, which gives the constant $6.01$ for $k>300$, and the cases $6\le k\le300$ were evaluated exactly (\texttt{tests/p2\_explicit.log}; the largest ratio is $8.0$).  For $p=2$ the bound (ii) is below the baseline from $k=12$ on and tends to $\frac{3-2\sqrt2}2n_P=0.0858\,n_P$; for $p=3$ the bound (iii) is non-trivial from $k=6$ and below $N/2$ from $k=10$; for $p\ge5$, (i) gives about $N/2+O(N^{2/3})$ (e.g.\ $0.52N$ at $p=5$, $k=10$), slightly better than the cost $(1-\frac{2}{p})N$ ($p=5,7$) of branching on the complement of a line-free slab.
+
+\begin{table}[ht]
+\caption{Upper bounds on the cost $J$ (width $\le J+3$) from \Cref{thm:C}, as fractions of $n_P$, for the optimal $h,D$.  Exact integer evaluation; logs \texttt{tests/p2\_fourier\_bound.log}, \texttt{tests/p3\_bound.log}.}\label{tab:C}
+\small
+\begin{tabular}{l|cccccccc}
+$p=2$, $k$ & 11 & 12 & 14 & 16 & 18 & 20 & 24 & 30\\\hline
+$J/n_P$ (ii) & 0.531 & 0.446 & 0.317 & 0.233 & 0.179 & 0.145 & 0.109 & 0.092\\
+baseline & 0.5 & 0.5 & 0.5 & 0.5 & 0.5 & 0.5 & 0.5 & 0.5\\[4pt]
+$p=3$, $k$ & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 14\\\hline
+$J/N$ (iii) & 0.936 & 0.778 & 0.642 & 0.536 & 0.449 & 0.380 & 0.324 & 0.244
+\end{tabular}
+\end{table}
+
+\Cref{sec:obs} explains why the exponent $\sigma_p$ itself cannot be made visible at sizes $N\le10^6$ by any argument of this kind, and \Cref{sec:small} contains a width-transfer lemma for the embedding of \cite{D} and the small cases.
+
+\section{The deletion counting lemma}\label{sec:del}
+
+\begin{lemma}\label{lem:del}
+Let $(P,\cL)$ be a set with a family of $3$-subsets, any two of which share at most one point, and let $\nu$ be the largest size of an induced matching of $\cL$.  If $S\subseteq P$ and $d_S(x)\le D$ for all $x\in S$, then $|\cL(S)|\le\nu/\beta(D)$.
+\end{lemma}
+\begin{proof}
+Let $E=|\cL(S)|$, $\delta=D-1$ and $0<q\le1$.  Choose a random subfamily $X\subseteq\cL(S)$, each line independently with probability $q$.  Call \emph{bad}
+\begin{itemize}
+\item[(a)] a pair of distinct intersecting lines of $X$;
+\item[(b)] a quadruple $(\ell',\ell_1,\ell_2,\ell_3)$ with $\ell'\in\cL(S)$, $\ell'=\{u_1,u_2,u_3\}$ (points in a fixed order), $\ell_i\in X\setminus\{\ell'\}$ and $u_i\in\ell_i$.
+\end{itemize}
+In (b) the lines $\ell_1,\ell_2,\ell_3$ are distinct: if $\ell_1=\ell_2$ it contains $u_1,u_2$ and equals $\ell'$.  Two lines share at most one point, so the number of intersecting pairs in $\cL(S)$ is $\sum_x\binom{d_S(x)}2\le\frac\delta2\sum_xd_S(x)=\frac32\delta E$, and the number of quadruples as in (b) with $\ell_i\in\cL(S)\setminus\{\ell'\}$ is at most $E\delta^3$.  Delete from $X$ one line of each bad pair and the line $\ell_1$ of each bad quadruple; call the result $X'$.  Then
+\[ \mathbb E|X'|\ \ge\ qE-\tfrac32\delta Eq^2-\delta^3Eq^3 . \]
+$X'$ is an induced matching: its lines are pairwise disjoint by (a); and if a line $\ell'\in\cL$ not in $X'$ were contained in $\bigcup X'$, then $\ell'\in\cL(S)$, each of its points would lie on a line of $X'$ different from $\ell'$ (a line of $X'$ meeting $\ell'$ in two points equals $\ell'$), and these three lines of $X'\subseteq X$ would form a bad quadruple none of whose lines $\ell_1$ was deleted.  Hence $\nu\ge\mathbb E|X'|\ge E\,(q-\frac32\delta q^2-\delta^3q^3)$ for every $q\in(0,1]$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:del}]
+Apply \Cref{lem:del} to $(P_{p,k},\cL_{p,k})$, where $\nu=m_p(k)$.  For the constant: $\beta(1)=1$; for $2\le D\le100$ the inequality $\beta(D)\ge1/(3.34D^{3/2})$ was checked in exact rational arithmetic with an explicit rational $q$ for each $D$ (\texttt{tests/kappa.py}; the largest value of $1/(\beta(D)D^{3/2})$ is $3.3323$, at $D=7$).  For $D\ge101$ take $q=\delta^{-3/2}/\sqrt3$, $\delta=D-1\ge100$: then $q-\frac32\delta q^2-\delta^3q^3=\frac{\delta^{-3/2}}{\sqrt3}\bigl(\frac23-\frac{\sqrt3}{2}\delta^{-1/2}\bigr)\ge\frac{0.5801}{\sqrt3}\delta^{-3/2}$, so $1/(\beta(D)D^{3/2})\le\sqrt3/0.5801<2.99$.
+\end{proof}
+
+\begin{remark}
+\Cref{thm:del} has exponent $\frac32$ on $D$ where \cite[Lemma~6.1]{D} has $2-\sigma_p<\frac32$, and $m_p(k)$ where \cite[Lemma~6.1]{D} has $N^{\sigma_p}\ge m_p(k)$.  The exponent $\frac32$ is exactly what the cost $E/\sqrt{\Pi}$ of a phase of \cite[Lemma~6.2]{D} requires when the three degrees are equal.  For unbalanced types it is not enough: the deletion argument only gives $T\lesssim m_p(k)\max(\Delta_3,\sqrt{\Delta_1\Delta_2\Delta_3})$ for lines of a type, because lines sharing a point of high degree must be thinned out; this is why \Cref{thm:B} does not reach the exponent $\sigma_p$.
+\end{remark}
+
+\section{The log-free strategy}\label{sec:B}
+
+\noindent\textbf{Strategy $G_h$.}  The tree is built top-down.  At a node $v$ with label $\rho_v$ let $\rho'_v=\UP(\rho_v)$.  If $\rho'_v=\bot$, or if $\cL(S(\rho'_v))=\emptyset$, $v$ is a leaf.  Otherwise $S=S(\rho'_v)$ and $\lambda$ is chosen by the first applicable rule:
+\begin{itemize}
+\item[(b)] if a literal $\mu$ occurs in at least $h$ residual clauses of width $2$ under $\rho'_v$: $\lambda=\mu$;
+\item[(c)] otherwise let $x_v\in S$ maximise $d_S$, put $d_v=d_S(x_v)\ge1$, and let $\lambda$ be a literal on $x_v$ occurring in at least $d_v/2$ of the clauses $C_\ell$, $\ell\in\cL(S)$, $x_v\in\ell$.
+\end{itemize}
+The children are $\rho'_v[\lambda\mapsto1]$ and $\rho'_v[\lambda\mapsto0]$ (costly).  At a leaf with $\cL(S)=\emptyset$ the residual formula has clauses of width at most $2$ by (F1), and it is unsatisfiable because $\Phi$ is.  So this is a search tree.
+
+\begin{proof}[Proof of \Cref{thm:B}]
+Fix a root-to-leaf path $\pi$.  Along $\pi$ the labels increase, so free sets shrink, $d_S(x)$ can only decrease, and the maximal degree $\max_xd_S(x)$ is non-increasing.
+
+\emph{Rule (b).}  If $v\in\pi$ uses rule (b) with $\mu$ in the residual clauses $(\mu\vee\nu_1),\dots,(\mu\vee\nu_r)$, $r\ge h$, the points of the $\nu_i$ are distinct by (F2), and in the costly child $u$ either $\UP$ returns $\bot$ (then $u$ is the last node of $\pi$) or at least $h+1$ free points are assigned.  So $\pi$ contains at most $\lfloor n_P/(h+1)\rfloor+1$ costly children of rule-(b) nodes.
+
+\emph{Marks.}  If $v\in\pi$ uses rule (c) and its costly child $u$ is on $\pi$, the clauses $C_\ell$ with $\ell\in\cL(S(\rho'_v))$, $x_v\in\ell$, $\lambda\in C_\ell$, become under $\rho_u$ residual clauses of width $2$ on the pairs $\ell\setminus\{x_v\}$, which are pairwise disjoint by (F2); we call them the \emph{marks} of $v$; there are at least $\lceil d_v/2\rceil$.  A mark is \emph{alive} under a label if both its points are free; an alive mark is a residual clause of width $2$ (only an assignment of one of its points can satisfy it).  Consider the labels of $\pi$ in order, $\rho'_{v_0}\subseteq\rho_{v_1}\subseteq\rho'_{v_1}\subseteq\dots$.  We claim that under every label every point lies in at most $2h-1$ alive marks.  Alive marks only disappear when labels grow, and new marks appear only at $\rho_u$ for a costly child $u$ of a rule-(c) node $v$; at $\rho'_v$ rule (b) is not applicable, so each of the two literals on a point occurs in at most $h-1$ residual clauses of width $2$, the point lies in at most $2h-2$ alive marks, and the marks of $v$ add at most one more.  Now charge every mark created on $\pi$ to the first of its two points that is assigned on $\pi$ (to either point if none is).  A point $y$ is charged only with marks alive under the last label of $\pi$ under which $y$ is free, so with at most $2h-1$ marks.  Hence at most $(2h-1)n_P$ marks are created on $\pi$, and if $V_c$ is the set of rule-(c) nodes of $\pi$ whose costly child is on $\pi$,
+\begin{equation}\label{eq:marks}
+\sum_{v\in V_c}d_v\le2\sum_{v\in V_c}\lceil d_v/2\rceil\le2(2h-1)n_P .
+\end{equation}
+
+\emph{Line removal.}  Let $D\ge1$ and let $w$ be the first rule-(c) node of $\pi$ with $d_w\le D$.  All points of $S(\rho'_w)$ have degree at most $d_w\le D$, so $|\cL(S(\rho'_w))|\le B(D)$ by \Cref{thm:del} and by $3|\cL(S)|=\sum_xd_S(x)\le n_PD$.  Every rule-(c) node $v$ of $\pi$ with $d_v\le D$ is $w$ or comes after $w$, and both of its children assign $x_v$, which removes the $d_v$ lines of $\cL(S)$ through $x_v$; lines never come back.  Hence $\sum_{v:\,d_v\le D}d_v\le B(D)$, where the sum is over all rule-(c) nodes of $\pi$ with $d_v\le D$.
+
+\emph{Summation.}  Let $F(D)=\sum_{v\in V_c,\,d_v\le D}d_v$.  Then $F(D)\le\min(B(D),2(2h-1)n_P)$, and, writing $1=d_v\sum_{D\ge d_v}\frac1{D(D+1)}$,
+\[ |V_c|=\sum_{D\ge1}\frac{F(D)}{D(D+1)}\le\sum_{D\ge1}\frac{\min(B(D),2(2h-1)n_P)}{D(D+1)} . \]
+Adding the rule-(b) count gives $J_B(h)$.
+
+\emph{Closed form.}  Put $m=m_p(k)$, $M=(2h-1)n_P$.  By \Cref{thm:del}, $B(D)\le\kappa mD^{3/2}$ for all $D\ge1$.  For every integer $D_0\ge1$,
+\[ \sum_{D\ge1}\frac{\min(\kappa mD^{3/2},2M)}{D(D+1)}\le\kappa m\sum_{D\le D_0}D^{-1/2}+\frac{2M}{D_0+1}\le\kappa m(2\sqrt{D_0}-1)+\frac{2M}{D_0+1}. \]
+Let $x=(2M/(\kappa m))^{2/3}$ and $D_0=\lceil x\rceil$; since $M\ge n_P\ge m$ and $\kappa<3.34$, $x\ge0.71>\frac9{16}$, so $2\sqrt{D_0}-1\le2\sqrt{x+1}-1\le2\sqrt x$ because $\sqrt{x+1}-\sqrt x\le\frac12$ for $x\ge\frac9{16}$, and $2M/(D_0+1)<2M/x=\kappa m\sqrt x$.  So the sum is at most $3\kappa m\sqrt x=3\kappa^{2/3}m^{2/3}(2M)^{1/3}\le3\kappa^{2/3}m^{2/3}(4hn_P)^{1/3}$, and
+\[ J_B(h)\le1+\frac{n_P}{h+1}+3\kappa^{2/3}(4h)^{1/3}m^{2/3}n_P^{1/3}. \]
+Let $h^*=\sqrt{n_P/(2\kappa m)}$.  If $h^*\ge1$, take $h=\lfloor h^*\rfloor$: then $n_P/(h+1)\le n_P/h^*=\sqrt{2\kappa}\sqrt{n_Pm}$ and $3\kappa^{2/3}(4h)^{1/3}m^{2/3}n_P^{1/3}\le3\kappa^{2/3}(4h^*)^{1/3}m^{2/3}n_P^{1/3}=3\sqrt{2\kappa}\sqrt{n_Pm}$, so the cost is at most $1+4\sqrt{2\kappa}\sqrt{n_Pm}$.  If $h^*<1$, then $n_P<2\kappa m$, so $4\sqrt{2\kappa}\sqrt{n_Pm}>4n_P$, which exceeds the cost of any tree in which each branching assigns a new variable (at most $n_P$ branchings per path).  Finally $4\sqrt{2\cdot3.34}<10.34$, and \Cref{thm:W} gives the bounds on $w$ and $\deg_\K$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:thr}]
+Exact evaluation of $J_B(h)$, minimised over a geometric grid of integers $h$, with $m_p(k)$ replaced by the stated upper bounds (larger $m$ only increases $J_B$); for $D>2000$ the sum is bounded blockwise by $\sum_{D\le D'<2D}\frac{B(D')}{D'(D'+1)}\le B(2D)(\frac1D-\frac1{2D})$, using that $B$ is non-decreasing.  Script \texttt{tests/thmB\_table.py}, log \texttt{tests/thmB\_table.log}.  The thresholds of \cite{D} are those of the referee's report on the merged paper (file \texttt{referee-merge/w5\_width\_triviality.log}).
+\end{proof}
+
+\begin{remark}\label{rem:ratio}
+As a function of $r=n_P/m_p(k)$, the optimised $J_B/\sqrt{n_Pm_p(k)}$ is $3.8$ at $r=10$, $9.0$ at $r=10^3$, $11.8$ at $r=10^6$ (\texttt{tests/thmB\_table.log}); the asymptotic value of the analysis is $4\sqrt{2\cdot2.598}=9.1$ up to the blockwise estimate.  The bound becomes non-trivial as soon as $m_p(k)<n_P/107$; with the true (unknown) values of $m_p(k)$ this may happen much earlier than with the proven upper bounds used in \Cref{cor:thr}.
+\end{remark}
+
+\section{Two regimes: constant-fraction bounds}\label{sec:C}
+
+\noindent\textbf{Strategy $H_{h,D}$.}  A node $v$ (with $\rho'_v=\UP(\rho_v)\ne\bot$ and $\cL(S(\rho'_v))\ne\emptyset$, otherwise a leaf as before) is in the \emph{high regime} if $\max_xd_{S(\rho'_v)}(x)\ge D$; then it branches by rules (b), (c) of $G_h$.  Otherwise it is in the \emph{endgame}.  Since the maximal degree is non-increasing along paths, the endgame nodes form subtrees; at the root $v_0$ of such a subtree we fix a set $T\subseteq S_0:=S(\rho'_{v_0})$ meeting every line of $\cL(S_0)$, and every endgame node below $v_0$ branches on a free point of $T$ (either polarity).  When all points of $T$ are assigned, $\cL(S)\subseteq\cL(S_0)$ is empty, and the node is a leaf.
+
+\begin{lemma}\label{lem:high}
+On every path, the number of costly children of high-regime nodes is at most $1+\lfloor n_P/(h+1)\rfloor+\lfloor(2h-1)n_P/\lceil D/2\rceil\rfloor$, and the number of costly endgame nodes is at most $|T|$.
+\end{lemma}
+\begin{proof}
+The rule-(b) count and the bound $(2h-1)n_P$ on the number of marks are proved as in \Cref{thm:B} (the argument only concerns the high-regime nodes, where rule (b) is tested before every mark is created).  Each rule-(c) node of the high regime has $d_v\ge D$ and creates at least $\lceil D/2\rceil$ marks.  In the endgame each branching assigns a point of $T$.
+\end{proof}
+
+Thus \Cref{thm:C} follows from \Cref{lem:high} and the following bounds on $|T|$ for a set $S_0$ all of whose points have degree at most $D-1$.
+
+\begin{lemma}[Endgame, every $p$]\label{lem:E0}
+If $d_S(x)\le D-1$ for all $x\in S$, then $|S|\le2^{k-1}+D-1$ for $p=2$, $|S|\le(N+1)/2+D-1$ for $p=3$, and $|S|\le(N+3)/2+D-1$ for $p\ge5$.  Taking $T=S_0$ gives (i) of \Cref{thm:C}.
+\end{lemma}
+\begin{proof}
+Let $x\in S$.  For $p=2$ the pairs $\{y,x+y\}$, $y\notin\{0,x\}$, partition $P\setminus\{x\}$ into $2^{k-1}-1$ pairs, each giving a line through $x$; at least $(|S|-1)-(2^{k-1}-1)$ of them lie in $S$.  For $p=3$ the pairs $\{x+u,x-u\}$, $u\ne0$, partition $\F_3^k\setminus\{x\}$ into $(N-1)/2$ pairs, and $\{x,x+u,x-u\}$ is a line.  For $p\ge5$ and $x\ne0$, $y\mapsto-x-y$ is an involution of $\F_p^k\setminus\{x,-2x,-x/2\}$ without fixed points whose orbits $\{y,-x-y\}$ give lines through $x$; there are $(N-3)/2$ of them ($(N-1)/2$ if $x=0$).  In each case $d_S(x)\ge|S|-c$ with $c=2^{k-1}$, $(N+1)/2$, $(N+3)/2$ respectively.
+\end{proof}
+
+\begin{lemma}[Endgame, $p=2$]\label{lem:E2}
+Let $V=2^k>2(D-1)$, $S\subseteq\F_2^k\setminus\{0\}$ with $d_S(x)\le D-1$ for all $x\in S$.  There is a linear hyperplane $H$ with
+\[ |S\cap H|\le\frac{3-2\sqrt2}{2}V+\frac{2(D-1)V}{V-2D+2}, \]
+and $T=S\cap H$ meets every line of $\cL(S)$.  This gives (ii) of \Cref{thm:C}.
+\end{lemma}
+\begin{proof}
+$S\setminus H$ contains no line, since $x,y\notin H$ implies $x+y\in H$.  Let $s=|S|\ge1$, $E=|\cL(S)|$, $f=1_S$ and $\hat f(r)=\sum_{x\in S}(-1)^{r\cdot x}$.  As $0\notin S$, every solution of $x+y+z=0$ in $S^3$ has distinct entries, so
+\[ 6E\,V=\sum_r\hat f(r)^3=s^3+\sum_{r\ne0}\hat f(r)^3\ \ge\ s^3+\mu\sum_{r\ne0}\hat f(r)^2=s^3+\mu(Vs-s^2), \]
+where $\mu=\min_{r\ne0}\hat f(r)$ and we used Parseval.  By \Cref{lem:E0}, $s\le V/2+D-1<V$, so $\mu\le(6EV-s^3)/(s(V-s))$.  For the hyperplane $H_r=\{x:r\cdot x=0\}$ we have $|S\cap H_r|=(s+\hat f(r))/2$, and $6E\le2s(D-1)$; hence
+\[ \min_{r\ne0}|S\cap H_r|\le\frac12\Bigl(s+\frac{2(D-1)V-s^2}{V-s}\Bigr)=\frac{s(V-2s)}{2(V-s)}+\frac{(D-1)V}{V-s}. \]
+With $y=1-s/V\in(0,1]$, $\frac{s(V-2s)}{V-s}=V\bigl(3-2y-\frac1y\bigr)\le(3-2\sqrt2)V$ by $2y+\frac1y\ge2\sqrt2$; and $V-s\ge V/2-D+1>0$.
+\end{proof}
+
+For $p=3$ we use a density increment in the manner of Meshulam, for sets in which every point lies on few lines.  For $0\le c$ and $0\le s\le3c$ let
+\[ \Gamma(s,c)=\begin{cases}s&s\le c,\\ \sqrt{3c^2-3cs+s^2}&c\le s\le2c,\\ 3c-s&2c\le s\le3c.\end{cases} \]
+
+\begin{lemma}[Endgame, $p=3$]\label{lem:E3}
+For $\delta\ge0$ define $\hat s_0(\delta)=1$ and, for $d\ge1$, $\hat s_d(\delta)$ as the largest integer $s$ with $0\le s\le\min(3^d,3\hat s_{d-1}(\delta))$ and
+\[ \frac{s^2}{3^d}\le\Gamma\bigl(s,\hat s_{d-1}(\delta)\bigr)\Bigl(1-\frac s{3^d}\Bigr)+2\delta+1 . \]
+If $A$ is an affine subspace of $\F_3^k$ of dimension $d$ and $S\subseteq A$ is such that every point of $S$ lies on at most $\delta$ lines of $\cL(S)$, then $|S|\le\hat s_d(\delta)$.  With $T=S_0$ this gives (iii) of \Cref{thm:C}.
+\end{lemma}
+\begin{proof}
+Induction on $d$; $d=0$ is clear.  Translation by a fixed vector and linear isomorphisms preserve lines in characteristic $3$ (as $(x-a)+(y-a)+(z-a)=x+y+z$), so we may assume $A=\F_3^d$; put $N_d=3^d$, $s=|S|>0$, $E=|\cL(S)|$, $\omega=e^{2\pi i/3}$, $\hat f(r)=\sum_{x\in S}\omega^{r\cdot x}$.  A solution of $x+y+z=0$ in $S^3$ with two equal entries has all three equal ($z=-2x=x$), so the number of solutions is $s+6E$, and
+\[ s+6E=\frac1{N_d}\sum_r\hat f(r)^3\ \ge\ \frac1{N_d}\Bigl(s^3-g\sum_{r\ne0}|\hat f(r)|^2\Bigr)=\frac{s^3-g(N_ds-s^2)}{N_d}, \]
+taking real parts, with $g=\max_{r\ne0}|\hat f(r)|$.  As $6E=2\sum_xd_S(x)\le2\delta s$, dividing by $s$ gives $s^2/N_d\le g(1-s/N_d)+2\delta+1$.  For $r\ne0$ the three sets $A_i=\{x:r\cdot x=i\}$ are affine subspaces of dimension $d-1$, every point of $S\cap A_i$ lies on at most $\delta$ lines of $\cL(S\cap A_i)\subseteq\cL(S)$, so $a_i:=|S\cap A_i|\le c:=\hat s_{d-1}(\delta)$ by induction, $\sum_ia_i=s\le3c$, and $\hat f(r)=a_0+a_1\omega+a_2\omega^2$.  Now $|a_0+a_1\omega+a_2\omega^2|^2=\frac12\sum_{i<j}(a_i-a_j)^2$ is a convex function of $(a_0,a_1,a_2)$, so its maximum over the polytope $\{0\le a_i\le c,\ \sum a_i=s\}$ is attained at a vertex, i.e.\ (up to order) at $(s,0,0)$, $(c,s-c,0)$ or $(c,c,s-2c)$ according to the range of $s$; the values are $\Gamma(s,c)^2$.  So $g\le\Gamma(s,c)$, $s$ satisfies the defining inequality and $s\le\min(N_d,3c)$, whence $s\le\hat s_d(\delta)$.
+\end{proof}
+
+\begin{remark}
+With $\delta=0$ (caps) the recursion started from the known values $r_3(6)=112$ returns $292$ and $773$ for $d=7,8$, close to the known upper bounds $291$ and $771$; it is Meshulam's argument.  The values of \Cref{tab:C} use $\delta=D-1\ge1$ and the recursion from $\hat s_0=1$ only, so they rely on no computed cap numbers.  We have not analysed the asymptotics of the recursion for $\delta\ge1$ (for $\delta=0$ it is Meshulam's $O(3^d/d)$); numerically $\hat s_k(D-1)/N$ decreases slowly with $k$ for the optimal $D$ (\Cref{tab:C}).
+\end{remark}
+
+\section{Why the exponent cannot be seen at accessible sizes}\label{sec:obs}
+
+The following facts are elementary computations (\texttt{tests/obstruction.py}, log \texttt{tests/obstruction.log}).
+
+\begin{enumerate}
+\item \emph{The gap is a small constant.}  For $N\le10^6$ the factor $N^{1-\sigma_p}$ separating $N^{\sigma_p}$ from the trivial $N$ is at most $3.09$ ($p=2$), $2.92$ ($p=3$, with $\sigma_3\le\log_3\theta_3$), $2.66$ ($p=5$), $2.49$ ($p=7$); at $N=10^{12}$ it is at most $9.6$.  Hence at these sizes \emph{every} statement about the exponent $\sigma_p$ is a statement about constant factors at most $3$, and an upper bound $C\,N^{\sigma_p}$ is non-trivial at $N=10^6$ only if $C<3.1$.  The statements of \Cref{thm:C} are of this kind: they are the right form of a non-asymptotic result, and they cannot show the exponent.
+\item \emph{What causes $k\ge1397$.}  The per-path bound of \cite{D} is $J=5708\,C\tau^3N^{\sigma_p}\ln N$ with $\tau=\binom{\lfloor\log_2N\rfloor+2}3$ and $C=3(750p)^{(2-\sigma_p)/3}$ ($41.9$ for $p=2$).  With $C=1$ the condition $J+3<n_P$ needs $k\ge1321$, and with all numerical constants removed ($\tau^3N^{\sigma}\ln N<N$) it still needs $k\ge1142$ ($p=2$), $767$ ($p=3$), $583$ ($p=5$), $524$ ($p=7$).  So the threshold is caused by the polylogarithmic factor $\tau^3\ln N\approx(\log_2N)^{10}/50$ of the degree classes, types and phases, not by the constants of the counting lemma.  \Cref{thm:B} avoids classes, types and phases altogether; this is what moves the threshold from $1397$ to $47$, at the price of the exponent $(1+\sigma_p)/2$ instead of $\sigma_p$.
+\item \emph{Upper bounds on $m_p(k)$ are weak at moderate $k$.}  At $k=20$ the best proven bound is $m_2(20)\le6\binom{20}{6}=232560=0.22\,n_P$; so a bound of the form $J\le c\,m_2(k)$, even with $c$ a constant, is below the baseline at $k=20$ only if $c<2.25$.  For $p=3$ the situation is better ($m_3(12)\le r_3(12)/2\le21284=0.04N$ by the recursion of \Cref{lem:E3} with $\delta=0$, started from the known values $r_3(d)$, $d\le6$), but no available analysis has a constant below $25$ in front of $m_3$.
+\item \emph{The hard instances do not exist at accessible sizes.}  An unsatisfiable strict $3$-CNF has at least $8$ clauses, and the embedding of \cite[Section~5]{D} lists every clause three times, so it needs $M_p(k-\delta_p)\ge24$, with $\delta_2=6$, $\delta_3=7$.  For $p=2$, $\tc_2(d)\le6\binom d{\lfloor d/3\rfloor}<24$ for $d\le3$, so $k\ge10$ ($n_P\ge1023$) is necessary, and the explicit diagonal family needs $k=16$ ($7\cdot10^8$ lines).  For $p=3$, $m_3(d)\le r_3(d)/2\le22$ for $d\le5$, so $k\ge13$ ($N\ge1.6\cdot10^6$, $4\cdot10^{11}$ lines) is necessary.  Even there the embedded formula has at most $8$ clauses.  So the lower bounds of \cite[Theorem~1(d), Corollary~1.3(ii)]{D} are void at every size where an instance can be written down; at accessible sizes the worst case is not known.
+\end{enumerate}
+
+\section{Lower bounds and exact values at small size}\label{sec:small}
+
+\begin{lemma}[Width transfer]\label{lem:wt}
+Let $\Phi$ be obtained from a list $\psi$ of clauses by the construction of \cite[Proposition~5.4]{D} ($p=2$) or \cite[Proposition~5.6]{D} ($p$ odd), with $\psi$ unsatisfiable.  Then $w(\psi)\le\max(3,w(\Phi))$.
+\end{lemma}
+\begin{proof}
+Let $\eta$ be the substitution of \cite[Proposition~5.7]{D}: a non-signal variable is set to $0$, a signal variable is replaced by the variable of $\psi$ it carries.  For a clause $C$ write $\eta(C)\equiv1$ if $\eta$ makes a literal of $C$ true or produces a complementary pair, and otherwise let $\eta(C)$ be the clause of $\psi$-literals obtained (literals made false are deleted); $|\eta(C)|\le|C|$.  The axioms of $\Phi$ of types (E2), (E3), (E5) contain a negative literal on a non-signal, and those of type (E4) become $\neg y\vee y\vee\dots$, so they satisfy $\eta(C)\equiv1$; those of type (E1) become clauses of $\psi$.  We show by induction along a resolution refutation of $\Phi$ of width $w$ that for each of its clauses $C$, either $\eta(C)\equiv1$ or some subclause of $\eta(C)$ has a resolution derivation from $\psi$ of width at most $\max(3,w)$.  Let $C=A\vee B$ be the resolvent of $A\vee x$ and $B\vee\neg x$.  If $\eta(A)\equiv1$ or $\eta(B)\equiv1$ then $\eta(C)\equiv1$.  Otherwise, if $\eta(x)=0$, $\eta(A\vee x)=\eta(A)\subseteq\eta(C)$ and the claim for $A\vee x$ gives it for $C$ (it is not $\equiv1$).  If $\eta(x)=y$, the claim gives derived subclauses $C_1\subseteq\eta(A)\vee y$ and $C_2\subseteq\eta(B)\vee\neg y$; if $y\notin C_1$ or $\neg y\notin C_2$ we are done, and otherwise the resolvent of $C_1,C_2$ on $y$ is a subclause of $\eta(A)\vee\eta(B)=\eta(C)$, of width at most $|C|\le w$, unless it is tautological, in which case $\eta(C)\equiv1$.  For the empty clause $\eta(\emptyset)=\emptyset$ is not $\equiv1$, so $\emptyset$ is derived from $\psi$.
+\end{proof}
+
+\begin{remark}[Monotonicity in $k$]\label{rem:mono}
+Let $W_p(k)$ be the largest width of an unsatisfiable instance on $P_{p,k}$.  Then $W_p(k+1)\ge W_p(k)$, and likewise for $\deg_\K$.  Indeed, put an unsatisfiable instance $\Phi_k$ on the points of $U=P_{p,k}\times\{0\}$ and the all-negative clause on every other line.  A line not contained in $U$ has at most one point in $U$ (two points of $U$ determine the third), so the restriction $\rho$ setting all points outside $U$ to $0$ satisfies every added clause, and the restricted formula is $\Phi_k$; restrictions do not increase width or degree.  So every value found at size $k$ is a lower bound at all larger sizes.
+\end{remark}
+
+So $w(\Phi)\ge w(\psi)$ whenever $w(\psi)\ge4$, which would give explicit lower bounds at size $k$ from formulas $\psi$ with at most $\lfloor M_p(k-\delta_p)/3\rfloor$ clauses and known width; by \Cref{sec:obs}(4) this is empty for $k\le9$ ($p=2$) and $k\le12$ ($p=3$).
+
+\emph{Exact values (computation, not a theorem about all instances).}  With the width-bounded saturation program of the referee of \cite{D} (\texttt{tests/widthsat.c}, unchanged) we computed exact widths: two random unsatisfiable signings of $\F_3^3$ and one of $\F_5^2$ have $w=4$ (\texttt{tests/exact\_width\_random.log}); the merge referee found $w=4$ for six unsatisfiable instances on each of $\F_2^4$ and $\F_3^3$, and no unsatisfiable instance on $\F_3^2$ at all.  Random signings of $\F_2^4$ were all satisfiable (5000 trials).  The instances found by hill climbing to be hardest for CDCL (\Cref{sec:exp}) also have $w=4$: on $\F_5^2$, $\F_3^3$, and two on $\mathrm{PG}(4,2)$ ($31$ variables; \texttt{tests/width\_hard\_*.log}).  By \Cref{rem:mono}, $W_2(k)\ge4$ for $k\ge4$ and $W_3(k)\ge4$ for $k\ge3$.  We did not find instances of width $\ge5$ at these sizes, and we have no explicit family whose width provably grows at small $k$.
+
+\section{Numerical experiments}\label{sec:exp}
+
+\emph{This section reports measurements, not theorems.}  Solver: Glucose~4 through PySAT, $120$\,s limit.  Families: (a) uniformly random signs on all lines; (b) planted satisfiable instances (each clause uniform among the $7$ sign patterns satisfied by a hidden assignment); (c) random $3$-CNF with the same numbers of variables and clauses.  Sizes $p=2$, $k=4,\dots,12$; $p=3$, $k=2,\dots,7$.  Results are in \texttt{tests/cdcl\_results.jsonl} and summarised in \texttt{RESULT.md}.  In short: random line instances are satisfiable at $k=4$ ($p=2$) and $k=2$ ($p=3$), unsatisfiable from $k=6$ ($p=2$) and $k=4$ ($p=3$) on, and are refuted with about $40$--$60$ conflicts and learned clauses of width at most $8$, independently of $n_P$ up to $n_P=4095$ (fitted exponent of the median number of conflicts in $n_P$: $-0.001$ for $p=2$, $+0.012$ for $p=3$); random $3$-CNF of the same size needs about $20$ conflicts; planted instances are solved in about $30$ conflicts.  Hill climbing over sign patterns ($30000$ evaluations; objective: conflicts of Glucose~4 plus MiniSat~2.2 on unsatisfiable instances; \texttt{tests/hard\_search.py}) finds instances needing only $127$--$213$ conflicts for $n_P\le127$.  For comparison of thresholds we also ran random \emph{sub-families} of lines with random signs (a linear $3$-CNF, not an instance of $\LS_p$) against random $3$-CNF at the same density $\alpha=m/n$ ($p=2$, $k=7$, $60$ samples per point; partial run, \texttt{tests/threshold\_exp.log}): the satisfiability thresholds are close ($0.58$ vs $0.50$ satisfiable at $\alpha=4.27$, $0.08$ vs $0.10$ at $\alpha=4.6$), and near the threshold the line families need about twice as many conflicts.  These data are consistent with any exponent: at these sizes the worst case is not reached by random or locally optimised instances, and the instances of \cite{D} that carry the exponent $\sigma_p$ do not exist (\Cref{sec:obs}(4)).  The family is therefore not, at accessible sizes, a benchmark whose hardness exponent is $\sigma_p$.
+
+\section{What a specialist should check first}
+\begin{enumerate}
+\item The charging argument for marks in the proof of \Cref{thm:B} (adapted from \cite[Lemma~6.2]{D}, but without classes: rule (b) counts all residual clauses of width $2$, and marks are counted against all $n_P$ points), and the line-removal inequality, which uses that the maximal degree is non-increasing along a path.
+\item The induced-ness argument in \Cref{lem:del} (a line covered by $X'$ must meet three distinct lines of $X'$).
+\item \Cref{lem:E3}: the count $s+6E$ of solutions (degenerate solutions are diagonal in characteristic $3$) and the vertex maximisation defining $\Gamma$.
+\item The numerical evaluation (\texttt{tests/bounds.py}): exact integers for \Cref{thm:C}; for \Cref{cor:thr} a blockwise upper estimate for $D>2000$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{D} S.~Mohamed, \emph{Satisfiability on the lines of $\F_p^k$: tri-coloured sum-free and cap-set exponents, and nearly complete instances}, manuscript (paper D, \texttt{main.tex}); lemma and section numbers refer to its compiled version.
+\end{thebibliography}
+
+\end{document}

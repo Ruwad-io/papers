@@ -1,0 +1,10 @@
+max_{D<=1e5} 1/(beta(D) D^1.5) = 3.33226 at D = 7
+D=101 analytic 1/(beta D^1.5) <= 2.9417
+D=1000 analytic 1/(beta D^1.5) <= 2.7054
+D=10000 analytic 1/(beta D^1.5) <= 2.6319
+D=1000000 analytic 1/(beta D^1.5) <= 2.6015
+D=1000000000 analytic 1/(beta D^1.5) <= 2.5982
+uniform tail bound for D>=101: 1/[(2/3 - 0.866/sqrt(100))/sqrt3] = 2.9860
+so kappa <= max(3.3323, 2.99) ; 4 sqrt(2 kappa) = 10.326
+exact check: beta(D) >= 1/(3.34 D^1.5) for 2<=D<=100 (rational witnesses q): True
+D=1: beta=1 >= 1/3.34 trivially; D>100: analytic bound 2.99 (above).

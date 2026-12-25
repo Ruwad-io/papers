@@ -1,0 +1,9 @@
+p=2 k=4 points=15 lines=35
+summary p=2 k=4: unsat fraction 0/5000; widths []
+p=3 k=3 points=27 lines=117
+  unsat instance #1 (after 1 signings): w(F) = 4  [clauses kept 179470, 139.2s]
+  unsat instance #2 (after 4 signings): w(F) = 4  [clauses kept 175554, 155.7s]
+p=5 k=2 points=25 lines=92
+  unsat instance #1 (after 160 signings): w(F) = 4  [clauses kept 137878, 154.2s]
+
+[exited with code 124]

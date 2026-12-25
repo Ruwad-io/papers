@@ -1,0 +1,302 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{thmx}{Theorem}
+\renewcommand{\thethmx}{\Alph{thmx}}
+\setcounter{thmx}{4}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{fact}[lemma]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\crefname{thmx}{Theorem}{Theorems}
+\crefname{fact}{Fact}{Facts}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\pb}[1]{\textup{\textsc{#1}}}
+\newcommand{\LS}{\pb{Line-3-Sat}}
+\newcommand{\UP}{\operatorname{UP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\WETH}{\textup{WETH}}
+\newcommand{\CWETH}{\textup{CWETH}}
+
+\begin{document}
+
+\title[Line satisfiability and general algorithms]{Addendum 3: satisfiability on the lines of $\F_p^k$ and general algorithms --- the hypothesis after ETH, short witnesses, counting, and further algorithm classes}
+
+\author{Sameh Mohamed}
+
+\begin{abstract}
+For $3$-\pb{Sat} with one clause on every line of $\F_p^k$ ($\LS_p$, $N=p^k$ variables) the papers \cite{M,A2} show time $2^{N^{\sigma_p+o(1)}}$, optimality of the exponent $\sigma_p$ under a weak exponential-time hypothesis, and optimality without hypothesis for resolution, polynomial calculus, Sherali--Adams and sum-of-squares.  Here we address what these results say about \emph{general} algorithms now that ETH is claimed to be refuted.  (1) The hypothesis used in \cite{M} is equivalent to Weak ETH, equivalently to the Satisfiability Hypothesis of Stearns and Hunt \cite{MIT}, which the claimed refutations do not touch.  (2) $\LS_p$ has polynomial-time verifiable witnesses of $N^{\sigma_p+o(1)}$ bits (the positions of the costly branchings of the algorithms of \cite{M,A2}); hence its power index $e_p$ satisfies $\sigma_p\gamma_M\le e_p\le\sigma_p\gamma_{\mathrm C}$, where $\gamma_M$ and $\gamma_{\mathrm C}$ are the power indices of $3$-\pb{Sat} (in the number of clauses) and of \pb{Circuit-Sat} (in the number of inputs).  So the hardness of $\LS_p$ is implied by Weak ETH and implies the circuit version of Weak ETH; under Weak ETH the witness length $N^{\sigma_p\pm o(1)}$ is optimal.  (3) Counting is different: for $p\ne3$, $\#2$-\pb{Sat} on $n$ variables embeds into $\#\LS_p$ on $N=O_p(n)$ points, so under Weak ETH no algorithm counts the models of $\LS_p$ in time $2^{N^{1-\eps}}$, and, unconditionally, there are satisfiable instances whose smallest DNNF has size $2^{\Omega(N)}$.  Both announced subexponential $3$-\pb{Sat} algorithms are counting algorithms: on $\LS_p$ they run in time $2^{N^{1-o(1)}}$, which under Weak ETH is optimal for counting and cannot be lowered to the decision exponent $\sigma_p$ by any counting method.  (4) Unconditionally, Gr\"obner-basis algorithms need degree $N^{\sigma_p-o(1)}$ and time $2^{N^{\sigma_p-o(1)}}$ (and these are attained), cutting planes needs length $2^{N^{\gamma_{\mathrm{CP}}\sigma_p-o(1)}}$ with $\gamma_{\mathrm{CP}}>0$ the exponent of the best cutting-planes lower bounds for $3$-CNFs, and depth-$d$ Frege needs size $\exp(N^{\sigma_p/(2d+c_0)-o(1)})$.
+\end{abstract}
+
+\maketitle
+
+\section*{Conventions}
+We use the notation of \cite{M} (the merged paper) and of \cite{A2} (its second addendum).  $p$ is a prime, $P_{p,k}=\F_p^k$ for odd $p$ and $\F_2^k\setminus\{0\}$ for $p=2$, $N=p^k$, a line is a set of three distinct points with sum $0$, and an instance of $\LS_p$ has one $3$-clause on every line.  $\sigma_p$ is the induced-matching exponent of \cite[Theorem~1(a)]{M}: the tri-coloured sum-free exponent for $p\ne3$ and the cap-set exponent for $p=3$; $\frac12\le\sigma_p<1$ for $p\ne 3$ and $\log_3 2.218<\sigma_3\le0.9225$.  $M_p(d)$ is as in \cite[Section~4]{M}, $c=c(p)$ is the smallest integer with $p^c\ge243$ for odd $p$, and $\delta_p$ is as in \cite[Proposition~5.7]{M}.  The \emph{size} of a CNF is its number of variables plus its number of clauses; $\#F$ is the number of models of $F$ over its variable set.  For a problem $\Pi$ with a size parameter $t$, the \emph{power index} of $\Pi$ is $\inf\{\gamma\ge0:\Pi$ is decidable in time $2^{O(t^\gamma)}\}$ \cite{MIT}.  Statements quoted from other papers are labelled ``Fact''; we did not re-derive them.
+
+\section{The hypothesis after the refutation of ETH}\label{sec:hyp}
+
+\subsection{Hypotheses}
+\begin{itemize}
+\item \emph{Weak ETH} (\WETH): for no $\eps>0$ is $3$-\pb{Sat} on $n$ variables decidable in time $O(2^{n^{1-\eps}})$.
+\item \emph{Satisfiability Hypothesis} (SH), Stearns--Hunt, in the form of \cite{MIT}: for no $\eps>0$ is CNF-\pb{Sat} decidable in time $O(2^{L^{1-\eps}})$ on CNFs of length $L$ (variables, clauses and literals counted).
+\item Hypothesis (H) of \cite{M}: for no $\eps>0$ is $3$-\pb{Sat} decidable in time $O(2^{s^{1-\eps}})$ on formulas of size $s$.
+\item \emph{Weak \#ETH}, \emph{\#SH}: the same with ``counts the models of'' in place of ``decides''.  \emph{Randomized} versions: bounded-error randomized algorithms.
+\item \emph{Circuit Weak ETH} (\CWETH): for no $\eps>0$ and no constant $a$ is \pb{Circuit-Sat} decidable in time $2^{O(n^{1-\eps})}s^{a}$ on circuits with $n$ inputs and $s$ gates (fan-in two, over $\wedge,\vee,\neg$).
+\end{itemize}
+Let $\gamma_M$ be the power index of $3$-\pb{Sat} with respect to the number $M$ of clauses, and $\gamma_{\mathrm C}=\inf\{\gamma:$ \pb{Circuit-Sat} is decidable in time $2^{O(n^\gamma)}s^{O(1)}\}$.  Then $\gamma_M\le\gamma_{\mathrm C}\le1$: after deleting the variables that occur in no clause, a $3$-CNF with $M$ clauses is a circuit with at most $3M$ inputs and $O(M)$ gates.
+
+\begin{fact}[{\cite{MIT}}]\label{fact:mit}
+SH, \WETH, Weak $k$-ETH for every fixed $k\ge3$, \#SH and Weak \#ETH are equivalent, and so are their randomized versions.  Under these hypotheses, for no $\eps>0$ can the models of $2$-CNFs of size $s$ be counted in time $O(2^{s^{1-\eps}})$.  The proof of $\WETH\Rightarrow$SH uses the linear Tseitin transformation and the sparsification lemma with the sub-constant parameter $n^{-\delta}$.
+\end{fact}
+
+\emph{Status} (not used in any proof).  The announced algorithms \cite{OpenAIETH,AnthropicETH} count the models of $k$-CNFs in time $2^{O_k(n/(\log n)^{\Omega(1)})}$; if correct, they refute ETH and \#ETH, hence every hypothesis implying ETH: SETH, Gap-ETH, and NSETH (since $k$-\pb{Taut} would then be in deterministic time $2^{\delta n}$ for every fixed $k$ and $\delta>0$).  They do not refute \WETH{} (their running times are $2^{n^{1-o(1)}}$), and they say nothing about \pb{Circuit-Sat}, so \CWETH{} is untouched; \cite{MIT} also lists the CNF-\pb{Sat} hypothesis with unbounded clause width as open, and \cite{KPSXZ} works out which parameterized lower bounds survive.  Among these, \WETH{} is the weakest hypothesis on $3$-\pb{Sat} that the results of \cite{M} can use (\Cref{lem:H}), and it is the one proposed in \cite{MIT} as the replacement of ETH.
+
+\begin{lemma}\label{lem:H}
+\textup{(H)} $\iff$ \WETH{} $\iff$ SH $\iff$ $\gamma_M=1$.
+\end{lemma}
+\begin{proof}
+(H)$\Rightarrow$\WETH: a formula on $n$ variables has size $s\ge n$, so an $O(2^{n^{1-\eps}})$ algorithm is an $O(2^{s^{1-\eps}})$ algorithm.  SH$\Rightarrow$(H): if (H) fails, $3$-\pb{Sat} is decidable in time $O(2^{s^{1-\eps}})$; the Tseitin transformation (replace $(l_1\vee\dots\vee l_r)$, $r\ge4$, by $(l_1\vee l_2\vee y_1)$, $(\neg y_{i}\vee l_{i+2}\vee y_{i+1})$ for $1\le i\le r-4$, $(\neg y_{r-3}\vee l_{r-1}\vee l_r)$ with fresh $y$'s) maps a CNF of length $L$ in linear time to an equisatisfiable $3$-CNF of size at most $3L$, so CNF-\pb{Sat} is decidable in time $O(2^{(3L)^{1-\eps}})$ and SH fails.  \WETH$\Rightarrow$SH is \Cref{fact:mit}.  Finally, $s\ge M$ gives (H)$\Rightarrow\gamma_M=1$; conversely, if (H) fails, delete the variables occurring in no clause, so that $s\le4M$, and $3$-\pb{Sat} is decidable in time $2^{O(M^{1-\eps})}$, i.e.\ $\gamma_M\le1-\eps$.
+\end{proof}
+
+\begin{corollary}[The conditional results of {\cite{M}}, restated]\label{cor:restate}
+Assume \WETH{} (equivalently SH).  Then:
+\begin{enumerate}
+\item[(a)] for every prime $p$ and $\eps>0$, $\LS_p$ is not decidable in time $2^{O(N^{\sigma_p-\eps})}$;
+\item[(b)] if $\LS_3$ is decidable in time $2^{O(N^{\gamma})}$, then $r_3(d)\le3^{\gamma d}$ for all $d$;
+\item[(c)] the statements of \cite[Corollary~3.5(ii)]{M} and \cite[Proposition~3.6]{M} that are conditional on \textup{(H)} hold;
+\item[(d)] under the randomized \WETH, (a) holds for bounded-error randomized algorithms.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a)--(c) are \cite[Corollaries~1.2, 1.4]{M} and the cited statements, with (H) replaced by \WETH{} through \Cref{lem:H}.  (d): the reduction of \cite[Theorem~1(c)]{M} is deterministic, so a randomized $2^{O(N^{\sigma_p-\eps})}$ algorithm gives a randomized $2^{O(M^{1-\eps/2})}$ algorithm for $3$-\pb{Sat} with $M$ clauses, hence by the Tseitin transformation a randomized $2^{O(L^{1-\eps/2})}$ algorithm for CNF-\pb{Sat}, refuting randomized SH, which is equivalent to randomized \WETH{} (\Cref{fact:mit}).
+\end{proof}
+
+\section{Short witnesses and the sandwich}\label{sec:witness}
+
+\subsection{Search procedures}
+Let $\Phi$ be a $3$-CNF on at most $N$ variables.  A \emph{deterministic UP-search} $B$ assigns to every finite word $\omega\in\{\mathrm o,\mathrm c\}^*$ a partial assignment $\rho_\omega$ or the label ``absent'', as follows: $\rho_{\emptyset}=\emptyset$; if $\rho_\omega$ is defined, let $\rho'_\omega=\UP(\rho_\omega)$; if $\rho'_\omega=\bot$, or if no residual clause of width $3$ remains under $\rho'_\omega$, then $\omega$ is a \emph{leaf} (\emph{closed} in the first case, \emph{open} in the second) and its extensions are absent; otherwise $B$ computes a literal $\lambda_\omega$ on a variable free under $\rho'_\omega$, and $\rho_{\omega\mathrm o}=\rho'_\omega\cup\{\lambda_\omega=1\}$ (the \emph{ordinary} child), $\rho_{\omega\mathrm c}=\rho'_\omega\cup\{\lambda_\omega=0\}$ (the \emph{costly} child).  We require that $\lambda_\omega$ be computable from $\Phi$ and $\omega$ in time polynomial in $N$ (the literal may depend on the whole word, not only on $\rho_\omega$).  The defined words form a binary tree $\cT_B(\Phi)$ of depth at most $N$ (every branching assigns a new variable); $c(\cT)$ is the largest number of letters $\mathrm c$ in a leaf.  At an open leaf the residual formula $\Phi|_{\rho'_\omega}$ is a $2$-CNF without unit clauses.
+
+\begin{fact}[{\cite[Section~6]{M}, \cite[Theorem~D]{A2}}]\label{fact:J}
+Algorithm~T of \cite{M}, with its non-branching calls contracted and ties broken lexicographically, is a deterministic UP-search with $c(\cT)\le J_p(k):=5708\,C\,\tau^3N^{\sigma_p}\ln N$ for \emph{every} instance of $\LS_p$ on $P_{p,k}$, where $C<82.2\sqrt p$ and $\tau=\binom{\lfloor\log_2N\rfloor+2}3$; so $J_p(k)\log_2(N+1)=O(\sqrt p\,N^{\sigma_p}\log^{11}N)$.  For $k\ge k_0(p)$, Algorithm~2 of \cite{M} with the parameters of \cite[Section~3]{A2} has $c(\cT)\le K(p)N^{s_p}k^{-1/6}$, $s_p=\sigma_p$ for $p\ne3$.
+\end{fact}
+\noindent(The analysis of \cite[Section~6.6]{M} concerns an arbitrary root-leaf path of the full tree, in which both children of every branching are present, and uses no property of the instance other than the counting hypothesis (CL), which holds unconditionally; the parameters of Algorithm~T do not involve $\sigma_p$.  Each node is computed in time polynomial in $N$ by replaying the word from the root.)
+
+\begin{lemma}[Walks]\label{lem:walk}
+Let $B$ be a deterministic UP-search and $\Phi$ a $3$-CNF.  For a finite set $w\subseteq\{1,\dots,N\}$ let the \emph{walk} of $w$ start at the root and, at its $j$-th branching, take the costly child if $j\in w$ and the ordinary child otherwise, until it reaches a leaf.  Say $\mathrm{Sat}(w)$ if every element of $w$ is at most the number of branchings of the walk and the walk ends at an open leaf whose residual $2$-CNF is satisfiable; for $L\ge1$ and $|w|=L$ say $\mathrm{Long}_L(w)$ if the walk performs at least $\max w$ branchings.
+\begin{enumerate}
+\item[(i)] $\Phi$ is satisfiable if and only if $\mathrm{Sat}(w)$ for some $w$ with $|w|\le c(\cT_B(\Phi))$.
+\item[(ii)] $\mathrm{Long}_L(w)$ holds for some $w$ if and only if $c(\cT_B(\Phi))\ge L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) If $\mathrm{Sat}(w)$, the walk ends at an open leaf $\omega$; a model $y$ of the residual $2$-CNF together with $\rho'_\omega$ satisfies $\Phi$: a clause not satisfied by $\rho'_\omega$ has a residual clause of width $\le2$, which is a clause of the residual $2$-CNF (width $0$ and $1$ do not occur after unit propagation).  Conversely let $x$ be a model.  Unit propagation preserves the models extending the current assignment, so starting at the root and choosing at each branching the child consistent with $x$ we stay consistent with $x$ and reach a leaf $\omega$ consistent with $x$; it is not closed, and $x$ satisfies its residual $2$-CNF.  Let $w$ be the set of indices of the costly steps of this path; then the walk of $w$ is this path, $|w|\le c(\cT)$ and $\mathrm{Sat}(w)$.
+(ii) The walks of sets $w$ of size $L$ satisfying $\mathrm{Long}_L$ are exactly the prefixes, ending with a costly step, of root-leaf paths with at least $L$ costly steps.
+\end{proof}
+
+\begin{thmx}[Short witnesses]\label{thm:E}
+Let $p$ be a prime.  There are an absolute constant $a_0$ and an algorithm which, given an instance $\Phi$ of $\LS_p$ on $P_{p,k}$, decides it in time $N^{O(1)}$ plus at most $2\lceil\log_2(2J_p(k)+2)\rceil+2$ calls to a \pb{Circuit-Sat} procedure on circuits with at most $(2J_p(k)+2)\lceil\log_2(N+1)\rceil=N^{\sigma_p+o(1)}$ inputs and at most $N^{a_0}$ gates, the circuits being computed in time $N^{O(1)}$.  In particular:
+\begin{enumerate}
+\item[(a)] $\LS_p$ has witnesses of $J_p(k)\lceil\log_2(N+1)\rceil=N^{\sigma_p+o(1)}$ bits verifiable in time $N^{O(1)}$;
+\item[(b)] if \pb{Circuit-Sat} is decidable in time $2^{O(n^\gamma)}s^{O(1)}$, then $\LS_p$ is decidable in time $2^{O_p(N^{\gamma\sigma_p}\log^{11\gamma}N)}$.
+\end{enumerate}
+\end{thmx}
+\begin{proof}
+Use Algorithm~T as $B$ (\Cref{fact:J}).  Encode $w$ with $|w|\le L$ by $L$ numbers in $\{0,\dots,N\}$ ($0$ = unused), i.e.\ by $L\lceil\log_2(N+1)\rceil$ bits.  The walk of $w$ visits at most $N+8\tau\ln N+1$ nodes of Algorithm~T, each computed in time $N^{O(1)}$, and at its end a $2$-CNF is decided in polynomial time; so $\mathrm{Sat}$ and $\mathrm{Long}_{L}$ are computed by deterministic algorithms running in time $N^{O(1)}$ on inputs of the given length, and the standard simulation of a time-$t$ Turing machine by circuits of size $O(t^2)$ gives circuits $C^{\mathrm{sat}}_L$, $C^{\mathrm{long}}_{L+1}$ of size $N^{a_0}$, computable in time $N^{O(1)}$.  The algorithm: for $L=1,2,4,\dots$: if $C^{\mathrm{sat}}_L$ is satisfiable, answer \emph{yes}; else, if $C^{\mathrm{long}}_{L+1}$ is unsatisfiable, answer \emph{no}; else double $L$.  A \emph{yes} is correct by \Cref{lem:walk}(i).  If the answer is \emph{no} at $L$, then $c(\cT)\le L$ by \Cref{lem:walk}(ii), so by (i) no $w$ with $|w|\le L$ would be needed to witness satisfiability: $\Phi$ is unsatisfiable.  The loop stops at the latest at the first power of two $L\ge\max(1,c(\cT))$, so $L\le2J_p(k)+1$ and there are at most $\lceil\log_2(2J_p(k)+2)\rceil+1$ rounds.  (a) is \Cref{lem:walk}(i); (b) follows with $J_p(k)\log(N+1)=O(\sqrt pN^{\sigma_p}\log^{11}N)$.
+\end{proof}
+
+The algorithm does not need to know $\sigma_p$, which matters for $p=3$.  With Algorithm~2 in place of Algorithm~T, the witness length becomes $O_p(N^{s_p}k^{5/6})$ for $k\ge k_0(p)$.  Like the running times of \cite{M}, the witness length is an asymptotic statement: for $p=2$ the bound $J_2(k)\log_2(N+1)$ is smaller than the trivial witness length $N$ (a satisfying assignment) only for $k\ge1565$ (\texttt{tests/numbers.py}).
+
+\begin{thmx}[The sandwich]\label{thm:F}
+Let $e_p$ be the power index of $\LS_p$ with respect to $N$.  Then
+\[ \sigma_p\,\gamma_M\ \le\ e_p\ \le\ \sigma_p\,\gamma_{\mathrm C},\qquad \gamma_M\le\gamma_{\mathrm C}\le1. \]
+Consequently:
+\begin{enumerate}
+\item[(a)] if $\LS_p$ is decidable in time $2^{O(N^{\sigma_p-\eps})}$ for some $\eps>0$, then \WETH{} fails; if \CWETH{} fails, then $\LS_p$ is decidable in time $2^{O(N^{\sigma_p-\eps})}$ for some $\eps>0$.  So ``$\LS_p$ has no $2^{O(N^{\sigma_p-\eps})}$ algorithm'' lies between \WETH{} and \CWETH;
+\item[(b)] under \WETH, $e_p=\sigma_p$, and no polynomial-time verifier for $\LS_p$ uses witnesses of $O(N^{\sigma_p-\eps})$ bits: the witness length $N^{\sigma_p\pm o(1)}$ of \Cref{thm:E}(a) is optimal;
+\item[(c)] \emph{(unconditional)} if $\LS_3$ is decidable in time $2^{O(N^\gamma)}$ and $\gamma_M>0$, then $r_3(d)\le3^{\gamma d/\gamma_M}$ for all $d$.
+\end{enumerate}
+\end{thmx}
+\begin{proof}
+Upper bound: \Cref{thm:E}(b) with $\gamma\downarrow\gamma_{\mathrm C}$.  Lower bound: let $\LS_p$ be decidable in time $2^{O(N^\gamma)}$ and let $\frac12\le\gamma'<\sigma_p$.  The proof of \cite[Theorem~1(c)]{M}, run with $\gamma'$ in place of $\sigma_p-\eps/2$, maps a $3$-CNF with $M_0$ clauses in polynomial time to an equisatisfiable instance with $N=O(M_0^{1/\gamma'})$; so $3$-\pb{Sat} is decidable in time $2^{O(M_0^{\gamma/\gamma'})}$, $\gamma_M\le\gamma/\gamma'$, and letting $\gamma'\to\sigma_p$ and $\gamma\downarrow e_p$ gives $\sigma_p\gamma_M\le e_p$.  (a) If $e_p<\sigma_p$ then $\gamma_M<1$, and \WETH{} fails by \Cref{lem:H}; if \CWETH{} fails then $\gamma_{\mathrm C}<1$ and $e_p<\sigma_p$.  (b) \WETH{} gives $\gamma_M=1$, hence $e_p\ge\sigma_p$, and $e_p\le\sigma_p$ by \cite[Theorem~2]{M}.  A verifier with $O(N^{\sigma_p-\eps})$-bit witnesses and polynomial running time gives, by exhaustive search over witnesses, time $2^{O(N^{\sigma_p-\eps})}$.  (c) $\sigma_3\gamma_M\le e_3\le\gamma$, and $r_3(d)\le3^{\sigma_3d}$ for all $d$ by Fekete's lemma \cite[Proposition~4.4]{M}.
+\end{proof}
+
+\begin{remark}[On an equivalence]\label{rem:equiv}
+\Cref{thm:F} is not the equivalence ``$\LS_p$ has $2^{N^{\sigma_p-\eps}}$ algorithms iff \WETH{} fails'' asked for.  Each direction that is missing amounts to a known open problem.  The implication ``\WETH{} fails $\Rightarrow$ $e_p<\sigma_p$'' would follow from a reduction, in time $2^{N^{\sigma_p-\delta}}$, of $\LS_p$ to $3$-\pb{Sat} with $N^{\sigma_p+o(1)}$ clauses (or variables, by \Cref{fact:mit}): a compression of the witness of \Cref{thm:E} from a circuit to a $3$-CNF without the $N^{O(1)}$ auxiliary variables of the Tseitin encoding.  Conversely, ``$e_p<\sigma_p\Rightarrow$\CWETH{} fails'' would need \pb{Circuit-Sat} with $n$ inputs to reduce to $\LS_p$ with $N=n^{1/\sigma_p+o(1)}$, and since $\LS_p$ is a $3$-CNF on $N$ variables, this would compress every polynomial-size circuit into a $3$-CNF on $n^{1/\sigma_p+o(1)}\le n^{2+o(1)}$ variables, i.e.\ it would show $\gamma_{\mathrm C}\le2\gamma_n$ for the power index $\gamma_n$ of $3$-\pb{Sat} in the number of variables.  Under \WETH{} the gap disappears ($\gamma_M=\gamma_{\mathrm C}=1$).  In proof complexity the corresponding equivalence is exact and unconditional \cite[Theorem~C]{A2}.  By Williams' theorem \cite{Williams}, an algorithm deciding, for every fixed $k$, \pb{Circuit-Sat} with $n$ inputs and $n^k$ gates in time $2^n/n^{\omega(1)}$ would imply $\mathrm{NEXP}\not\subseteq\mathrm P/\mathrm{poly}$; so the route of \Cref{thm:E} to faster algorithms for $\LS_p$ passes through improvements of \pb{Circuit-Sat} that would have consequences for circuit lower bounds.
+\end{remark}
+
+\section{Counting: exponent $1$ for $p\ne3$}\label{sec:count}
+
+\begin{lemma}[Normal form of $2$-CNFs]\label{lem:2cnf}
+There is a polynomial-time algorithm which, given a CNF $F$ with clauses of width at most $2$ on $n$ variables, either reports $\#F=0$ or outputs a \emph{simple} $2$-CNF $\psi$ (every clause has two literals on distinct variables, and two clauses are never on the same pair of variables) on $n'\le n$ variables and an integer $f\ge0$ with $\#F=2^f\#\psi$.
+\end{lemma}
+\begin{proof}
+Delete tautological and repeated clauses.  Repeat the following steps; each either stops or decreases the number of variables of the formula.  (1) If the empty clause occurs, report $0$.  (2) If a unit clause $(l)$ occurs, substitute $l=1$; models are preserved bijectively.  (3) If two clauses are on the same pair $\{x,y\}$: if they differ in exactly one literal, say $(l\vee y)$, $(l\vee\neg y)$, they imply the unit $(l)$, which we add (the formula is unchanged); if they differ in both literals, they are $(l\vee m)$ and $(\neg l\vee\neg m)$ for literals $l,m$ on $x,y$, which say $m=\neg l$, and we substitute $m:=\neg l$, eliminating $y$; models correspond bijectively.  (4) A variable that has disappeared from all clauses without being assigned or substituted contributes a factor $2$; count these in $f$.  When none of (1)--(3) applies the formula is simple.  Since (2), (3) eliminate a variable or add a unit that (2) then eliminates, there are at most $n$ rounds of polynomial cost.
+\end{proof}
+
+\subsection{The frame}
+\begin{lemma}[Frame]\label{lem:frame}
+Let $p$ be a prime, and put $q=2^4$, $k=e+4$ if $p=2$ and $q=p^c$, $k=e+c$ if $p$ is odd.  Write the points of $P_{p,k}$ as $(u,w)$, $u\in\F_p^e$, $w\in\F_p^{k-e}$.  Let $X\subseteq\F_p^e\setminus\{0\}$ be a set such that
+\begin{itemize}
+\item[(X1)] $X$ contains no line of $\F_p^e$ (for $p=2$: no $x,y,x+y$; for $p=3$: $X$ is a cap), and
+\item[(X2)] if $p\ge5$, there are no $x,y\in X$ with $y=-2x$.
+\end{itemize}
+Let $\Sigma=\{(x,0):x\in X\}$ (the \emph{signals}).  For every simple $2$-CNF $\psi$ whose variables are signals there is an instance $\Phi_\psi$ of $\LS_p$ on $P_{p,k}$, computable in time $N^{O(1)}$, such that the models of $\Phi_\psi$ are exactly the assignments that vanish on all non-signals and whose restriction to $\Sigma$ satisfies $\psi$.  In particular $\#\Phi_\psi=2^{|X|-n}\#\psi$, where $n$ is the number of variables of $\psi$, and conditioning $\Phi_\psi$ on the value $0$ of every non-signal gives $\psi$ (as a function on $\Sigma$).
+\end{lemma}
+\begin{proof}
+Let $W=\{(0,w)\}\cap P_{p,k}$ and, for $u\ne0$, $D_u=\{(u,w)\}$; each $D_u$ contains at most one signal.  $\Phi_\psi$ has the clauses (E2) and (E3) of \cite[Section~5.2]{M} ($p=2$) or \cite[Section~5.3]{M} ($p$ odd), built with the signal set $\Sigma$ (the non-signals of $D_u$ are listed and joined by circles of implications through $W$; for odd $p$ the cosets $D_u,D_{-u}$ are treated together), and in addition:
+\begin{itemize}
+\item[(P)] for distinct $s=(x,0)$, $s'=(x',0)$ in $\Sigma$ let $z=-s-s'$.  If $\psi$ has a clause $(l\vee l')$ on $\{s,s'\}$, put $(l\vee l'\vee v_z)$ on the line $\ell_{s,s'}=\{s,s',z\}$;
+\item[(E5)] on every other line, the clause with three negative literals.
+\end{itemize}
+\emph{$\ell_{s,s'}$ is a line with exactly two signals.}  $z=(-(x+x'),0)$.  For $p=2$, $z=x+x'\notin\{x,x'\}$ (as points); for $p=3$, $z=s$ would mean $x'=-2x=x$; for $p\ge5$, $z=s$ means $x'=-2x$, excluded by (X2); symmetrically $z\ne s'$.  If $z$ were a signal, $\{x,x',-(x+x')\}$ would be a line in $X$, excluded by (X1).  (For odd $p$, $z$ may be the point $0\in W$.)
+\emph{The clauses are on distinct lines.}  Lines of (E2) lie in $W$, which contains no signal; lines of (E3) have exactly one point in $W$ and two non-signals outside $W$ \cite[proofs of Propositions~5.4, 5.6]{M}; so neither contains a signal, while every line of (P) contains two.  A line of (P) determines its pair of signals.  The verification that (E2), (E3) use distinct lines is the one of \cite{M}, which does not depend on $\Sigma$ beyond $0\notin\Sigma$ and $|D_u\cap\Sigma|\le1$.
+\emph{Forcing.}  The paragraph ``Forcing'' of the proofs of \cite[Propositions~5.4, 5.6]{M} uses only the clauses (E2), (E3) and shows that every model vanishes on all non-signals: by the gadget (\cite[Lemma~5.1]{M} for $p=2$, \cite[Lemma~5.2]{M} for odd $p$) $W$ is $0$, then the clauses of (E3) are implications along circles through all non-signals of $D_u$ (of $D_u\cup D_{-u}$ for odd $p$), and the extra clause of (E3) excludes the value $1$.
+\emph{Models.}  Let $v$ vanish on the non-signals.  Every clause of (E2) has a negative literal \cite[Lemmas~5.1, 5.2]{M} on a point of $W$; every clause of (E3) has a negative literal on a non-signal; every line of (E5) contains a non-signal, because a line with three signals would be a line in $X$.  So these clauses hold, and a clause $(l\vee l'\vee v_z)$ of (P) holds if and only if $(l\vee l')$ does.  Together with forcing, the models are as stated.
+\end{proof}
+
+The sets $X$ we use: for $p=2$, $X=\{x\in\F_2^e:x_1=1\}$ ($x+y$ has first coordinate $0$), $|X|=2^{e-1}$; for $p\ge5$, $X=\{x\in\F_p^e:x_1=1\}$ (three points of $X$ sum to a vector with first coordinate $3\ne0$, and $-2x$ has first coordinate $-2\ne1$), $|X|=p^{e-1}$; for $p=3$, a cap not containing $0$.
+
+\begin{thmx}[Counting]\label{thm:G}
+\begin{enumerate}
+\item[(a)] Let $p\ne3$.  There is a polynomial-time algorithm which maps a $2$-CNF $F$ on $n\ge1$ variables to an instance $\Phi$ of $\LS_p$ on $P_{p,k}$ with $N<C_pn$, $C_2=64$, $C_p=p^{c+2}$ for $p\ge5$, and an integer $g$ with $\#F=2^{g}\#\Phi$ (or reports $\#F=0$).
+\item[(b)] Let $p=3$ and $\eps>0$.  There is a polynomial-time algorithm doing the same with $N=O_\eps(n^{1/(\sigma_3-\eps)})$.
+\item[(c)] Assume \WETH{} (equivalently \#SH).  For $p\ne3$ and every $\eps>0$, the models of instances of $\LS_p$ cannot be counted in time $2^{O(N^{1-\eps})}$; for $p=3$, not in time $2^{O(N^{\sigma_3-\eps})}$.  The same holds for randomized algorithms under randomized \WETH.
+\item[(d)] \emph{(Unconditional.)}  For $p\ne3$ there is $\beta_p>0$ such that for all large $k$ some satisfiable instance of $\LS_p$ on $P_{p,k}$ has no DNNF of size less than $2^{\beta_pN}$; for $p=3$ and $\eps>0$, none of size less than $2^{N^{\sigma_3-\eps}}$, for large $k$.  The same bounds hold for d-DNNF, decision-DNNF, FBDD, OBDD and SDD, and for the running time of every exhaustive DPLL model counter whose trace is a decision-DNNF (with component decomposition and caching, \cite{HD}).
+\end{enumerate}
+By contrast, satisfiability of $\LS_p$ is decidable in time $2^{N^{\sigma_p+o(1)}}$ and $\sigma_p<1$ for $p\ne3$.
+\end{thmx}
+\begin{proof}
+(a) Apply \Cref{lem:2cnf}: $\#F=2^f\#\psi$ with $\psi$ simple on $n'\le n$ variables.  For $p=2$ let $e\ge1$ be minimal with $2^{e-1}\ge\max(n',1)$, for $p\ge5$ minimal with $p^{e-1}\ge\max(n',1)$, take $X$ as above, identify the variables of $\psi$ with distinct points of $\Sigma$, and let $\Phi=\Phi_\psi$ (\Cref{lem:frame}).  Then $\#F=2^{f-|X|+n'}\#\Phi$.  For $p=2$, $2^{e-1}<2n$ and $N=2^{e+4}-1<32\cdot2^{e-1}<64n$; for $p\ge5$, $p^{e-1}<pn$ and $N=p^{e+c}<p^{c+2}n$.
+(b) Let $\gamma=\sigma_3-\eps/2$.  By \cite[Proposition~4.4]{M}, $\sigma_3=\sup_d\frac1d\log_3r_3(d)$, so there are $d_0$ and a cap $Q_0\subseteq\F_3^{d_0}$ with $|Q_0|\ge3^{\gamma d_0}$ and $|Q_0|\ge2$, found by exhaustive search in time depending only on $\eps$.  Products of caps are caps, so $Q_0^t\setminus\{0\}$ is a cap in $\F_3^{d_0t}\setminus\{0\}$ of size at least $|Q_0|^t-1$.  Choose $t$ minimal with $|Q_0|^t-1\ge n'$, $e=d_0t$, and proceed as in (a): $3^e\le|Q_0|^{t/\gamma}\le(|Q_0|(n'+1))^{1/\gamma}$, so $N=3^{e+c}=O_\eps(n^{1/\gamma})$, and $1/\gamma\le1/(\sigma_3-\eps)$.
+(c) By \Cref{fact:mit}, under \WETH{} the models of $2$-CNFs of size $s$ cannot be counted in time $O(2^{s^{1-\eps}})$.  A $2$-CNF of size $s$ has at most $s$ variables; by (a) a counting algorithm for $\LS_p$ in time $2^{O(N^{1-\eps})}$ would count its models in time $s^{O(1)}+2^{O(s^{1-\eps})}$.  For $p=3$ use (b) with $\eps/2$: a $2^{O(N^{\sigma_3-\eps})}$ counter gives time $2^{O(s^{(\sigma_3-\eps)/(\sigma_3-\eps/2)})}$, and the exponent is less than $1$.  The randomized statement is the same argument with the randomized part of \Cref{fact:mit}.
+(d) \emph{Fact} \cite[Corollary~8.5]{ACMS}: for monotone CNFs of bounded arity and degree the smallest DNNF has size $2^{\Omega(\mathrm{tw})}$, $\mathrm{tw}$ the treewidth of the primal graph.  Let $(G_n)$ be graphs of maximum degree $3$ on $n$ vertices with treewidth at least $\beta n$ (e.g.\ cubic expanders, with one isolated vertex added when $n$ is odd; expanders of bounded degree have linear treewidth \cite{GM}), and $\psi_n=\bigwedge_{uv\in E(G_n)}(x_u\vee x_v)$: monotone, arity $2$, degree $3$, primal graph $G_n$, so its smallest DNNF has size $2^{\Omega(n)}$.  For $p\ne3$ and large $k$ take $e=k-4$ ($p=2$) or $e=k-c$ (odd $p$), $X$ as above and $n=|X|$, which is $N/32$ or so for $p=2$ and $N/p^{c+1}$ for $p\ge5$; $\Phi_{\psi_n}$ is satisfiable (all signals $1$).  Conditioning a DNNF on a literal (replacing the literal by $1$ and its negation by $0$) gives a DNNF of the conditioned function of no larger size \cite{Darwiche}; by \Cref{lem:frame}, conditioning $\Phi_{\psi_n}$ on all non-signals being $0$ gives $\psi_n$.  Hence every DNNF of $\Phi_{\psi_n}$ has size $2^{\Omega(n)}=2^{\Omega(N)}$.  For $p=3$ use the caps of (b) with $n=|X|$.  The classes listed are subclasses of DNNF, and the trace of an exhaustive DPLL counter with caching and components is a decision-DNNF of size at most its running time \cite{HD}.
+\end{proof}
+
+\begin{remark}\label{rem:count3}
+For $p=3$ the counting exponent lies in $[\sigma_3,1]$; the frame cannot do better, since a set $X$ of free points carrying a $2$-CNF must be a cap.  The instances of \Cref{thm:G}(d) are easy to decide; the point is that compiling or counting them is not.  The lower bound $2^{N^{\sigma_p-o(1)}}$ on DNNF size also holds for satisfiable instances of the embedding of \cite[Section~5]{M}, by conditioning the non-signals to $0$ and forgetting all but one signal carrying each variable (DNNFs support forgetting without size increase \cite{Darwiche}); \Cref{thm:G}(d) is stronger for $p\ne3$.
+\end{remark}
+
+\section{Further algorithm classes, unconditionally}\label{sec:classes}
+
+Throughout, $\psi$ is an unsatisfiable list of strict clauses with (H1), (H2) of \cite[Section~5.2]{M} and $\Phi$ its embedding, and $\sigma$ is the substitution of \cite[Section~2.2]{A2}: $v_x\mapsto y$ if $x$ is a signal carrying $y$, $v_x\mapsto0$ for non-signals.  As recalled in \cite{A2}, $\sigma$ maps clauses of type (E1) to clauses of $\psi$, clauses of types (E2), (E3), (E5) to clauses containing the constant $1$ (a negative literal on a non-signal), and clauses of type (E4) to tautologies $\neg y\vee y$.  The strictification of \cite[Section~5.4]{M} is undone by the substitution sending the fresh variables to $0$, which has the same three properties.
+
+\subsection{Cutting planes}
+A cutting-planes (CP) refutation is a sequence of integer linear inequalities $\sum_ia_ix_i\ge b$, each an axiom ($x\ge0$, $-x\ge-1$, or the inequality $\sum_{x\in C^+}x+\sum_{x\in C^-}(1-x)\ge1$ of a clause $C$), a positive integer combination of two earlier lines, or obtained by \emph{division}: from $\sum a_ix_i\ge b$ with $c\mid a_i$ for all $i$, infer $\sum(a_i/c)x_i\ge\lceil b/c\rceil$; it ends with $0\ge1$.  Its length is the number of lines.  Semantic CP allows any inference of a line from at most two lines that is sound on $\{0,1\}$-assignments.
+
+\begin{lemma}[CP is closed under the embedding substitution]\label{lem:cp}
+If $\Phi$ has a CP refutation of length $S$, then $\psi$ has one of length at most $5S+1$, with coefficients larger by at most the factor $N$.  The same holds for semantic CP, with length at most $2S$.
+\end{lemma}
+\begin{proof}
+Apply $\sigma$ to every line, merging the coefficients of variables with the same image and moving constants to the right-hand side.  Call a line \emph{trivial} if all its coefficients are $0$ and its right-hand side is $\le0$.  We build a CP derivation from $\psi$ containing, for every non-trivial image $\sigma(\ell)$ of a line $\ell$, a line with the same coefficients and a right-hand side at least that of $\sigma(\ell)$.  Axioms: $x\ge0$, $-x\ge-1$ go to axioms or trivial lines; a clause axiom of type (E1) goes to a clause axiom of $\psi$; the other clause axioms $\sum_{x\in C^+}x-\sum_{x\in C^-}x\ge1-|C^-|$ go to lines $\sum_ya_yy\ge b$ in which $a_y$ is the number of positive minus the number of negative literals of $C$ on signals carrying $y$, and $b=1-|C^-|\le-\nu$, where $\nu$ is the number of negative literals of $C$ on signals, because $C$ has a negative literal on a non-signal.  The sum of $a_y$ copies of $y\ge0$ for $a_y>0$ and of $|a_y|$ copies of $-y\ge-1$ for $a_y<0$ is $\sum_ya_yy\ge-\sum_{a_y<0}|a_y|\ge-\nu\ge b$; it uses at most three Boolean axioms and at most five lines, and if all $a_y=0$ the image is trivial.  An addition with a trivial premise is replaced by the other premise (a weaker right-hand side is allowed); a positive multiple of a trivial line is trivial; otherwise additions and multiples commute with $\sigma$.  Division: if $c$ divides all $a_x$, it divides the merged coefficients, and dividing the stored line (right-hand side $b'\ge b$) gives right-hand side $\lceil b'/c\rceil\ge\lceil b/c\rceil$; the division of a trivial line is trivial.  The last line $0\ge1$ is non-trivial, so we obtain $0\ge b'$ with $b'\ge1$, and dividing by $b'$ gives $0\ge1$.  Each line of the refutation of $\Phi$ gives at most five lines, and one division is added at the end.  For semantic CP, the image of a sound inference is sound, because every assignment of the variables of $\psi$ is the image under $\sigma$ of an assignment of those of $\Phi$; trivial premises are dropped, and the images of the axioms of types (E2)--(E5) are valid inequalities, each inferred soundly from one Boolean axiom.
+\end{proof}
+
+\begin{thmx}[Cutting planes]\label{thm:H}
+Let $\gamma_{\mathrm{CP}}$ be the supremum of the $\gamma\ge0$ for which there are unsatisfiable $3$-CNFs with $M$ clauses, for infinitely many $M$, without CP refutations of length less than $2^{M^\gamma}$.
+\begin{enumerate}
+\item[(a)] For every $\eps>0$ and infinitely many $k$ there is an unsatisfiable instance of $\LS_p$ on $P_{p,k}$ without CP refutations of length less than $2^{N^{\gamma_{\mathrm{CP}}\sigma_p-\eps}}$; if the hard $3$-CNFs exist for all large $M$, this holds for all large $k$.
+\item[(b)] Every unsatisfiable instance has a CP refutation of length $2^{N^{\sigma_p+o(1)}}$.
+\item[(c)] $\gamma_{\mathrm{CP}}>0$ (Fact below).  So the CP-length exponent of $\LS_p$ lies in $[\gamma_{\mathrm{CP}}\sigma_p,\sigma_p]$, and equals $\sigma_p$ as soon as some family of $3$-CNFs with $M$ clauses requires CP length $2^{M^{1-o(1)}}$.
+\end{enumerate}
+\end{thmx}
+\begin{proof}
+(a) Let $\psi_0$ be hard with $M_0$ clauses and $\gamma<\gamma_{\mathrm{CP}}$; strictify and list three times ($M\le12M_0$ clauses), and embed into $P_{p,k}$ with $k$ minimal such that $M_p(k-\delta_p)\ge M$; then $N=M^{1/\sigma_p+o(1)}$ \cite[Proposition~4.4]{M}.  By \Cref{lem:cp} (applied to the embedding and to the strictification) any refutation of $\Phi$ has length at least $(2^{M_0^\gamma}-1)/36-1=2^{N^{\gamma\sigma_p-o(1)}}$.  (b) CP simulates resolution with a constant factor in length \cite{CCT}; use \cite[Theorem~C(ii)]{A2}.
+\end{proof}
+
+\begin{fact}[Pudl\'ak \cite{Pudlak}]\label{fact:pud}
+For the clique--colouring formulas $\mathrm{Clique}_{n,m}(p,q)\wedge\mathrm{Colour}_{n,m-1}(p,r)$, with $m=n^{\Theta(1)}$ suitably chosen, every CP refutation has length $2^{n^{\Omega(1)}}$.  The proof is by monotone interpolation and applies to any CNF $A(p,q,q')\wedge B(p,r,r')$ in which the variables $p$ occur only positively in $A$ and only negatively in $B$, the satisfiability of $A(p,\cdot)$ meaning that $p$ contains an $m$-clique and that of $B(p,\cdot)$ that $p$ is $(m-1)$-colourable.
+\end{fact}
+Splitting the wide clauses $\bigvee_iq_{ui}$ and $\bigvee_lr_{il}$ by fresh variables private to $A$, resp.\ $B$, gives a $3$-CNF with $n^{O(1)}$ clauses of this form, so $\gamma_{\mathrm{CP}}>0$.  With the bound $2^{\Omega((n/\log n)^{1/3})}$ for $m\approx n^{2/3}$ usually quoted from \cite{Pudlak}, and the $O(m^2n^2)$ clauses of this encoding, $\gamma_{\mathrm{CP}}\ge\frac1{10}$; we did not check this constant against \cite{Pudlak}.  Lower bounds $2^{\Omega(n)}$ are known for random CNFs of width $\Theta(\log n)$ with $n^{1+\Theta(1)}$ clauses \cite{Sokolov}; for random $3$-CNFs (which would give $\gamma_{\mathrm{CP}}=1$) the question is open.
+
+\subsection{Bounded-depth Frege}
+\begin{thmx}[Bounded-depth Frege]\label{thm:I}
+There is an absolute constant $c_0$ such that for every fixed $d\ge1$, $\eps>0$ and all large $k$ there is an unsatisfiable instance of $\LS_p$ on $P_{p,k}$ all of whose depth-$d$ Frege refutations have size at least $\exp\bigl(N^{\sigma_p/(2d+c_0)-\eps}\bigr)$.  Resolution, hence depth-$d$ Frege, refutes every unsatisfiable instance in size $2^{N^{\sigma_p+o(1)}}$.
+\end{thmx}
+\begin{proof}
+\emph{Fact} (H\aa stad--Risse \cite[Theorem~4.1]{HR}): for $d=O(\log n/\log\log n)$, every depth-$d$ Frege refutation of the Tseitin formula $T_n$ of the $n\times n$ torus ($n$ odd, all charges $1$; per vertex $8$ clauses of width $4$) has size $\exp(\Omega(n^{1/d}/\log^4n))$.  Let $T'_n$ be the $3$-CNF obtained by introducing for every vertex $v$ with edges $e_1,\dots,e_4$ a variable $y_v$ and the $3$-XOR constraints $y_v\oplus e_1\oplus e_2=0$, $y_v\oplus e_3\oplus e_4=1$ ($8$ clauses of width $3$); it has $8n^2$ clauses.  Substituting for $y_v$ a formula of constant depth for $e_1\oplus e_2$ maps a depth-$d'$ refutation of $T'_n$ to a sequence of formulas of depth at most $d'+c_1$ in which the images of the axioms of $T'_n$ are tautologies of constant size or constant-size consequences of the clauses of $T_n$ at $v$, each derivable in constant size and depth; so $T_n$ has a refutation of depth $d'+c_1$ and size linear in that of $T'_n$.  Likewise, substituting variables of $\psi$, or a fixed constant-size contradiction $F_0$ such as $\neg(y_0\vee\neg y_0)$, for the variables of $\Phi$ maps a depth-$d$ refutation of $\Phi$ to one of $\psi$ of depth at most $d+c_2$ and linear size, the images of the axioms of types (E2)--(E5) being constant-size tautologies (\cite{A2}, Section~2.2, for the three cases).  Take $\psi$ the triple listing of $T'_n$ (its clauses are already strict) with $n$ the largest odd integer with $24n^2\le M_p(k-\delta_p)$, so $n=N^{\sigma_p/2-o(1)}$, and $c_0=2(c_1+c_2)$.  Then a depth-$d$ refutation of $\Phi$ of size $S$ gives one of $T_n$ of depth $d+c_1+c_2$ and size $O(S)$, so $S\ge\exp(n^{1/(d+c_0/2)-o(1)})=\exp(N^{\sigma_p/(2d+c_0)-o(1)})$.  The upper bound is \cite[Theorem~C(ii)]{A2}.
+\end{proof}
+
+\subsection{Gr\"obner-basis algorithms}
+Call a computation over a field $\K$ \emph{Gr\"obner-type} if it maintains a list of polynomials, starting with the generators $P_C$ ($C$ a clause of $\Phi$) and $x^2-x$, and appends polynomials $\sum_ic_im_ig_{j_i}$ with $c_i\in\K$, monomials $m_i$ and earlier members $g_{j_i}$; it certifies unsatisfiability when it appends $1$.  Its \emph{cost} is the total length of everything written, the products $m_ig_{j_i}$ included, a monomial of degree $t$ counting $t+1$; its \emph{degree} is the largest degree of a polynomial written, products included.  So the degree is at most the cost.  Buchberger's algorithm with any monomial order (S-polynomials and reductions), F4, F5 and the Macaulay-matrix (XL) methods are Gr\"obner-type.
+
+\begin{thmx}[Gr\"obner bases]\label{thm:J}
+For every field $\K$, $\eps>0$ and large $k$ there is an unsatisfiable instance $\Phi$ of $\LS_p$ on $P_{p,k}$ for which every Gr\"obner-type computation certifying unsatisfiability has degree at least $N^{\sigma_p-\eps}$ and cost at least $2^{N^{\sigma_p-\eps}}$.  Conversely, for every unsatisfiable instance the degree-$D$ linear-algebra algorithm of Clegg, Edmonds and Impagliazzo \cite{CEI} with $D=J_p(k)+4$ certifies unsatisfiability in time $N^{O(D)}=2^{N^{\sigma_p+o(1)}}$.
+\end{thmx}
+\begin{proof}
+A Gr\"obner-type computation of degree $D$ and cost $T$ is a polynomial-calculus derivation in the sense of \cite[Section~5.5]{M}: $m_ig$ is obtained from $g$ by $\deg m_i\le D$ multiplications by variables, each line having $|g|$ monomials, and the sum by at most $T$ linear combinations of lines with at most $T$ monomials, all of degree at most $D$; so it gives a PC refutation of degree $D$ and size at most $DT+T^2\le2T^2$.  PC refutations of size $S$ (with the encoding $P_C$) give PCR refutations of size $S+O(|\Phi|)$: in PCR, $P_C$ is derived from the monomial of $C$ and the axioms $x+\bar x-1$ with $O(1)$ monomials.  By \cite[Theorem~C(iii),(iv)]{A2} (the same instances serve for both bounds) there is $\Phi$ with $\deg_\K(\Phi)\ge N^{\sigma_p-\eps/2}$ and $S_{\mathrm{PCR},\K}(\Phi)\ge2^{N^{\sigma_p-\eps/2}}$, so $D\ge N^{\sigma_p-\eps}$ and $2T^2\ge2^{N^{\sigma_p-\eps/2}}-O(N^2)$, whence $T\ge2^{N^{\sigma_p-\eps}}$ for large $k$.  The upper bound: by \cite[Theorem~C(i)]{A2} every unsatisfiable instance has a PC refutation of degree $J_p(k)+4$, and \cite{CEI} finds a refutation of degree $D$ when one exists in time $N^{O(D)}$.
+\end{proof}
+
+\subsection{What we could not cover}\label{sec:notcovered}
+\emph{OBDD-based proof systems.}  The embedding substitution identifies several variables of $\Phi$ with one variable of $\psi$; an OBDD in which several variables are replaced by the same variable is not an OBDD, so the transfer argument fails.  Restrictions are OBDD-safe, and restricting the non-signals to $0$ leaves the ``split'' formula of $\psi$ (clauses on distinct copies, joined by circles of implications); lower bounds for OBDD$(\wedge,$weakening$)$ refutations of such split formulas are what is missing.  For satisfiable instances OBDD-based compilation is covered by \Cref{thm:G}(d).
+\emph{Local search, message passing, low-degree polynomials.}  These are average-case notions; there is no worst-case statement to transfer.  A natural route is the ensemble $\Phi(\psi)$ for random $\psi$ with a fixed variable-incidence structure: then the clause signs of $\Phi(\psi)$ are an affine function of those of $\psi$ (only (E1) depends on the signs; (E4) depends on the incidence structure), and the values on the signals are a linear read-out, so degree is preserved in both directions.  The known low-degree and overlap-gap results for random $k$-\pb{Sat} resample whole clauses, including their variables; a version with a fixed incidence structure is what this route needs, and we did not attempt it.  Under \WETH{} all algorithms are covered by \Cref{cor:restate}.
+\emph{The exponent of CP and of bounded-depth Frege.}  \Cref{thm:H,thm:I} lose the factors $\gamma_{\mathrm{CP}}$ and $1/(2d+c_0)$ because the best known lower bounds for $3$-CNFs with $M$ clauses in these systems are $2^{M^{\gamma}}$ with $\gamma<1$.  Any improvement for $3$-CNFs transfers verbatim.
+
+\section{The announced subexponential algorithms}\label{sec:new}
+\emph{What they are} (from \cite{OpenAIETH,AnthropicETH,DiasLima,KPSXZ}; not verified by us).  Both are deterministic \emph{model counters} for $k$-CNFs.  The manuscript \cite{AnthropicETH} sparsifies (count-preserving) to $m=O(n)$ clauses, writes the count as a contraction of a network of clause functions and equality tests along shared variables, divides along cuts, and lowers the number of crossing bits with an algebraic rewriting of crossing equality tests; its bound is $2^{O(\min\{k^2n\log\log n/\sqrt{\log n},\,km/\sqrt{\log m}\})}$.  \cite{OpenAIETH} claims $(n+m)^{O_k(1)}2^{O_k(n\log\log n/\sqrt{\log n})}$ (the Lean statement has $(\log\log n)^2$), by interpolation and tensor contraction \cite{DiasLima}.  Neither is a branching algorithm, and neither is known to correspond to a proof system.
+
+\begin{proposition}\label{prop:new}
+\begin{enumerate}
+\item[(a)] On $\LS_p$ (with $n=N$ variables and $m=|\cL_{p,k}|=N^2/6-O(N)$ clauses) the announced bounds are $2^{O(N\log\log N/\sqrt{\log N})}$, and the clause-based bounds are worse than $2^N$.  Algorithm~T and Algorithm~2 decide $\LS_p$ in time $2^{O(\sqrt pN^{\sigma_p}\log^{11}N)}$ and $2^{O_p(N^{s_p}/(\log N)^{1/6})}$; the ratio of the exponents tends to infinity like $N^{1-\sigma_p}$ up to logarithmic factors.  (All constants are astronomically large on both sides \cite[Remark~1.6]{M}, \cite{DiasLima}.)
+\item[(b)] \emph{Counting barrier.}  Under \WETH, for $p\ne3$, no algorithm counts the models of $\LS_p$ in time $2^{O(N^{1-\eps})}$ (\Cref{thm:G}(c)); the announced counters, which run in time $2^{N^{1-o(1)}}$ on $\LS_p$, are therefore optimal \emph{as counters} up to $N^{o(1)}$ in the exponent, and no counting method can reach the decision exponent $\sigma_p<1$.  Unconditionally, compilation-based counters (decision-DNNF traces, OBDD/SDD/d-DNNF compilers) need $2^{\Omega(N)}$ on satisfiable instances (\Cref{thm:G}(d)).
+\item[(c)] \emph{Decision.}  Under \WETH, no algorithm whatsoever, in particular no combination of these techniques with search, decides $\LS_p$ in time $2^{O(N^{\sigma_p-\eps})}$ (\Cref{cor:restate}).  \WETH{} says nothing about savings of $N^{o(1)}$ in the exponent, and the reduction of \cite{M} does not transport the $\sqrt{\log n}$-type savings of the new algorithms to $\LS_p$, or conversely, because it loses the factor $p^{o(k)}$ between $M_p(k)$ and $p^{\sigma_pk}$.  By \Cref{thm:E}, savings for \pb{Circuit-Sat} with $n$ inputs of the form $2^{n/f(n)}$ would give savings $f(N^{\sigma_p+o(1)})/\log^{O(1)}N$ in the exponent for $\LS_p$; but such savings for general circuits would, by \cite{Williams}, imply $\mathrm{NEXP}\not\subseteq\mathrm P/\mathrm{poly}$, and the announced algorithms are for $k$-CNFs only.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Substitution; $|\cL_{p,k}|$ is $N(N-1)/6$ for $p=2$ ($N=2^k-1$ points) and $N(N-1)/6$ for $p=3$, and $N^2/6-O(N)$ for $p\ge5$ (\cite[Section~1.1]{M}).  (b), (c) are the cited results.
+\end{proof}
+
+\begin{remark}[Lower-order terms, $p=2$]\label{rem:lower}
+Suppose tri-coloured sum-free families in $\F_2^d$ of size $2^{bd-h(d)}$, $h$ non-decreasing with $h(d+1)-h(d)\le1$, can be computed in time $2^{O(d)}$.  Then the embedding of \cite[Section~5.2]{M} maps a $3$-CNF with $M$ clauses to $\LS_2$ with $N^b\le 2^{8}M\,2^{h(d)}$, $d\approx\log_2N$, and an algorithm for $\LS_2$ in time $2^{N^b/f(N)}$ gives one for $3$-\pb{Sat} in time $2^{O(M2^{h(\log N)}/f(N))}$.  Kleinberg's bound \cite{Kleinberg} has $h(d)=O(\sqrt d)$ (we do not know whether his families are computable in time $2^{O(d)}$).  So only savings $f(N)\ge2^{C\sqrt{\log N}}$ for $\LS_2$ would say something about $3$-\pb{Sat}, and they would then give $3$-\pb{Sat} algorithms with savings far beyond the announced $\sqrt{\log M}$.  Not used elsewhere.
+\end{remark}
+
+\section{Summary}
+\begin{center}\footnotesize
+\begin{tabular}{p{4.6cm}p{3.6cm}p{5.2cm}}
+class of algorithms & exponent of $\log(\text{cost})$ in $N$ & status \\\hline
+all algorithms, decision & $=\sigma_p$ & under \WETH{} (= SH); in $[\sigma_p\gamma_M,\sigma_p\gamma_{\mathrm C}]$ unconditionally\\
+poly-time verifiers: witness length & $=\sigma_p$ & upper bound unconditional, lower under \WETH\\
+all algorithms, counting, $p\ne3$ & $=1$ & under \WETH\\
+DNNF and subclasses; model counters with decision-DNNF traces & $=1$ ($p\ne3$), $\ge\sigma_3$ ($p=3$) & unconditional (satisfiable instances)\\
+resolution, PC, SA, SOS, DPLL/CDCL & $=\sigma_p$ & unconditional \cite{A2} (SA/SOS: Schoenebeck quoted)\\
+Gr\"obner-type (degree and cost) & $=\sigma_p$ & unconditional\\
+cutting planes & in $[\gamma_{\mathrm{CP}}\sigma_p,\sigma_p]$, $\gamma_{\mathrm{CP}}>0$ & unconditional (Pudl\'ak quoted)\\
+depth-$d$ Frege & in $[\sigma_p/(2d+c_0),\sigma_p]$ & unconditional (H\aa stad--Risse quoted)\\
+OBDD proof systems, local search, low degree & --- & not covered (\Cref{sec:notcovered})
+\end{tabular}
+\end{center}
+
+\section*{Computer checks}
+\texttt{tests/test\_frame.py} checks \Cref{lem:frame} with an independent DPLL model counter for $p=2$ ($N=127$, with the gadget of \cite[Table~1]{M}), $p=3$ ($N=243$), $p=5$ ($N=125$), $p=7$ ($N=343$), for odd $p$ with $W$ forced by unit clauses instead of the gadget of \cite[Lemma~5.2]{M} (too large for the counter).  \texttt{tests/test\_witness.py} checks the algorithm of \Cref{thm:E} (with a simple deterministic UP-search and exhaustive search over walks in place of a \pb{Circuit-Sat} procedure) against exhaustive search for $p=3$, $k=2$ and $p=2$, $k=4$.  \texttt{tests/test\_cp.py} checks the commutation of division with the merging substitution (\Cref{lem:cp}) on random examples, and \texttt{tests/numbers.py} the numerical statements.  Outputs are saved next to the scripts.  None of them is part of a proof.
+
+\begin{thebibliography}{99}\sloppy
+\bibitem{ACMS} A.~Amarilli, F.~Capelli, M.~Monet and P.~Senellart, Connecting knowledge compilation classes and width parameters, \emph{Theory Comput. Syst.} \textbf{64} (2020), 861--914.  arXiv:1811.02944 (Corollary~8.5).
+\bibitem{AnthropicETH} Anthropic, A $2^{o(n)}$ time algorithm for 3-SAT, manuscript (Claude), October 2026, \url{https://hexagonmath.org/pdf/2610.00577v1}.
+\bibitem{CEI} M.~Clegg, J.~Edmonds and R.~Impagliazzo, Using the Groebner basis algorithm to find proofs of unsatisfiability, \emph{STOC} 1996, 174--183.
+\bibitem{Darwiche} A.~Darwiche, Decomposable negation normal form, \emph{J. ACM} \textbf{48} (2001), 608--647.
+\bibitem{CCT} W.~Cook, C.~R.~Coullard and Gy.~Tur\'an, On the complexity of cutting-plane proofs, \emph{Discrete Appl. Math.} \textbf{18} (1987), 25--38.
+\bibitem{DiasLima} F.~Dias and Y.~Lima, Limits and constants of OpenAI's claimed ETH refutation, arXiv:2611.00517, 2026.
+\bibitem{GM} M.~Grohe and D.~Marx, On tree width, bramble size, and expansion, \emph{J. Combin. Theory Ser. B} \textbf{99} (2009), 218--228.
+\bibitem{HR} J.~H\aa stad and K.~Risse, On bounded depth proofs for Tseitin formulas on the grid; revisited, arXiv:2209.05839v3 (FOCS 2022).
+\bibitem{HD} J.~Huang and A.~Darwiche, The language of search, \emph{J. Artificial Intelligence Res.} \textbf{29} (2007), 191--219.
+\bibitem{Kleinberg} R.~Kleinberg, A nearly tight upper bound on tri-colored sum-free sets in characteristic 2, arXiv:1605.08416.
+\bibitem{KPSXZ} M.~Kundu, F.~Panolan, S.~Saurabh, J.~Xue and M.~Zehavi, After ETH: foundations of subexponential parameterized algorithms, arXiv:2612.03668, 2026.
+\bibitem{A2} S.~Mohamed, Addendum 2: the proof complexity of satisfiability on the lines of $\F_p^k$ (folder \texttt{push2/addendum2.tex}).
+\bibitem{M} S.~Mohamed, Satisfiability on the lines of $\F_p^k$: tri-coloured sum-free and cap-set exponents, and nearly complete instances (\texttt{main.tex}).
+\bibitem{MIT} MIT Hardness Group (J.~Brunner, E.~D.~Demaine, F.~Frei, T.~Gomez, M.~Hecher, J.~Li, J.~Lynch), ETH is dead, long live SH, arXiv:2611.02650v2, 2026.
+\bibitem{OpenAIETH} OpenAI, The Exponential Time Hypothesis is false, manuscript, 25 October 2026, with a Lean formalisation.
+\bibitem{Pudlak} P.~Pudl\'ak, Lower bounds for resolution and cutting plane proofs and monotone computations, \emph{J. Symbolic Logic} \textbf{62} (1997), 981--998.
+\bibitem{Sokolov} D.~Sokolov, Random $(\log n)$-CNF are hard for cutting planes (again), ECCC TR23-086 (STOC 2024).
+\bibitem{Williams} R.~Williams, Improving exhaustive search implies superpolynomial lower bounds, \emph{SIAM J. Comput.} \textbf{42} (2013), 1218--1244.
+\end{thebibliography}
+\end{document}
