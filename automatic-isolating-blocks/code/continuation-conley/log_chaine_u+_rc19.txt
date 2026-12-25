@@ -1,0 +1,6 @@
+(I)(O) en Bernstein tensoriel : 1980000 lignes
+it 1: lignes actives 60000, delta 0.4123, min sur toutes les lignes 0.3762, violées 1441
+it 2: lignes actives 61441, delta 0.4039, min sur toutes les lignes 0.3870, violées 379
+it 3: lignes actives 61820, delta 0.4038, min sur toutes les lignes 0.3979, violées 50
+it 4: lignes actives 61870, delta 0.4038, min sur toutes les lignes 0.4038, violées 0
+{"statut": 0, "delta_actif": 0.4037915249561064, "delta_vrai": 0.40379152495410153, "face": "u+", "degre": 4, "rc": 19.0, "h": 0.5, "NS": 5, "iterations": 4, "t": 450.3, "deplacement_max_tranche": 1.1419618489289896}

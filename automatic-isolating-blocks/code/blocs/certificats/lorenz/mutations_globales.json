@@ -1,0 +1,20 @@
+{
+ "signe_inverse": {
+  "ok": false,
+  "marge_L": -7.5316004001733114,
+  "marge_signe_interieur": -0.8446624357272983,
+  "marge_signe_exterieur": -0.21243173735034812
+ },
+ "un_coefficient_deplace_de_0.5": {
+  "ok": false,
+  "marge_L": -0.6407080668926249,
+  "marge_signe_interieur": -0.2682082488375607,
+  "marge_signe_exterieur": 0.07050307124970388
+ },
+ "r_28_dans_le_verificateur": {
+  "ok": false,
+  "marge_L": -254.13236829096334,
+  "marge_signe_interieur": 0.04999999993803636,
+  "marge_signe_exterieur": 0.04999999994863452
+ }
+}

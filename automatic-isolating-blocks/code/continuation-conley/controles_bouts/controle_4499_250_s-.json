@@ -1,0 +1,18 @@
+{
+ "r": "4499/250",
+ "tache": "s-",
+ "resultat": {
+  "face": "s-",
+  "degre": 3,
+  "tetraedres_zone": 6000,
+  "coefficients_L": 210000,
+  "marge_L": 1.8444187604398323,
+  "tetraedres_interieurs": 9000,
+  "marge_signe_interieur": 0.049999999942438034,
+  "triangles_exterieurs": 1000,
+  "marge_signe_exterieur": 0.05000000001158194,
+  "ok": true,
+  "t_L": 64.2,
+  "t": 89.0
+ }
+}

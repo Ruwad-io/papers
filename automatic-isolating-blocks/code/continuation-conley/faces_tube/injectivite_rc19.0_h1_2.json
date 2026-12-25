@@ -1,0 +1,21 @@
+{
+ "rc": 19.0,
+ "h": "1/2",
+ "paires_testees": 5469752,
+ "separees_sans_sommet_commun": 5060678,
+ "par_sommets_communs": {
+  "1": 277099,
+  "2": 40920,
+  "3": 5000
+ },
+ "par_normale_mobile": {
+  "0": 574,
+  "1": 13901,
+  "2": 48580,
+  "3": 23000
+ },
+ "echecs": 0,
+ "echecs_exemples": [],
+ "echecs_types": [],
+ "t": 111.3
+}

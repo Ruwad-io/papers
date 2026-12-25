@@ -1,0 +1,19 @@
+{
+ "s": "1/1",
+ "r": "37/2",
+ "tache": "lio:s-",
+ "resultat": {
+  "face": "s-",
+  "degre": 3,
+  "tetraedres_zone": 6000,
+  "coefficients_L": 210000,
+  "marge_L": 1.9474805918694287,
+  "tetraedres_interieurs": 9000,
+  "marge_signe_interieur": 0.049999978279649984,
+  "triangles_exterieurs": 1000,
+  "marge_signe_exterieur": 0.04999998744660934,
+  "ok": true,
+  "t_L": 37.4,
+  "t": 53.1
+ }
+}

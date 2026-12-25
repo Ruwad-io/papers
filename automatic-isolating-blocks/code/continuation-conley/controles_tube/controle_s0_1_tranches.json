@@ -1,0 +1,34 @@
+{
+ "s": "0/1",
+ "r": "18/1",
+ "tache": "tranches",
+ "resultat": {
+  "tranches": {
+   "0": {
+    "coplanaire": true,
+    "T_min_normalise": 48.55809034705908,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "34": {
+    "coplanaire": true,
+    "T_min_normalise": 63.94007927138287,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "67": {
+    "coplanaire": true,
+    "T_min_normalise": 105.38675809398235,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   }
+  },
+  "ok": true
+ }
+}

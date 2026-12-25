@@ -1,0 +1,1 @@
+{"signes": [-1], "degeneres": 0, "ok": true, "tache": "orient", "rc": 19.0, "h": "1/2", "t": 1.9}

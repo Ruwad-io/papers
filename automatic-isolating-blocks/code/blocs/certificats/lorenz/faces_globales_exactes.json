@@ -1,0 +1,916 @@
+{
+ "variable": "y = (x - centre)/echelle",
+ "centre": [
+  6,
+  7,
+  16
+ ],
+ "echelle": 8,
+ "denominateur": "2^34",
+ "faces": {
+  "u+": {
+   "degre": 4,
+   "epsilon": 1,
+   "monomes": [
+    {
+     "exposants": [
+      0,
+      0,
+      0
+     ],
+     "numerateur": -858993459200
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      1
+     ],
+     "numerateur": -516396217896
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      2
+     ],
+     "numerateur": 179474462256
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      3
+     ],
+     "numerateur": 119546220802
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      4
+     ],
+     "numerateur": 50977417767
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      0
+     ],
+     "numerateur": -479221757893
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      1
+     ],
+     "numerateur": -702443743200
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      2
+     ],
+     "numerateur": 74153072175
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      3
+     ],
+     "numerateur": 85501087796
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      0
+     ],
+     "numerateur": 596152451345
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      1
+     ],
+     "numerateur": 308213923746
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      2
+     ],
+     "numerateur": 191913884630
+    },
+    {
+     "exposants": [
+      0,
+      3,
+      0
+     ],
+     "numerateur": 426532823216
+    },
+    {
+     "exposants": [
+      0,
+      3,
+      1
+     ],
+     "numerateur": 232253905894
+    },
+    {
+     "exposants": [
+      0,
+      4,
+      0
+     ],
+     "numerateur": 93668767780
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      0
+     ],
+     "numerateur": 858993459200
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      1
+     ],
+     "numerateur": 858993459200
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      2
+     ],
+     "numerateur": 14714233588
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      3
+     ],
+     "numerateur": -59792257557
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      0
+     ],
+     "numerateur": 858993459200
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      1
+     ],
+     "numerateur": 470108043590
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      2
+     ],
+     "numerateur": -260310954666
+    },
+    {
+     "exposants": [
+      1,
+      2,
+      0
+     ],
+     "numerateur": -858993459200
+    },
+    {
+     "exposants": [
+      1,
+      2,
+      1
+     ],
+     "numerateur": -688817866774
+    },
+    {
+     "exposants": [
+      1,
+      3,
+      0
+     ],
+     "numerateur": -457915117200
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      0
+     ],
+     "numerateur": -100576437249
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      1
+     ],
+     "numerateur": -99414216415
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      2
+     ],
+     "numerateur": 80492421171
+    },
+    {
+     "exposants": [
+      2,
+      1,
+      0
+     ],
+     "numerateur": 96842622374
+    },
+    {
+     "exposants": [
+      2,
+      1,
+      1
+     ],
+     "numerateur": 858993459200
+    },
+    {
+     "exposants": [
+      2,
+      2,
+      0
+     ],
+     "numerateur": 698712560563
+    },
+    {
+     "exposants": [
+      3,
+      0,
+      0
+     ],
+     "numerateur": -365807472765
+    },
+    {
+     "exposants": [
+      3,
+      0,
+      1
+     ],
+     "numerateur": -745354401487
+    },
+    {
+     "exposants": [
+      3,
+      1,
+      0
+     ],
+     "numerateur": -844834298485
+    },
+    {
+     "exposants": [
+      4,
+      0,
+      0
+     ],
+     "numerateur": 443440669092
+    }
+   ]
+  },
+  "u-": {
+   "degre": 4,
+   "epsilon": 1,
+   "monomes": [
+    {
+     "exposants": [
+      0,
+      0,
+      0
+     ],
+     "numerateur": 858993459200
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      1
+     ],
+     "numerateur": 524784291801
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      2
+     ],
+     "numerateur": -245792519468
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      3
+     ],
+     "numerateur": -185607232870
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      4
+     ],
+     "numerateur": -85037811331
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      0
+     ],
+     "numerateur": 454308715401
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      1
+     ],
+     "numerateur": 487672977615
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      2
+     ],
+     "numerateur": -155298449568
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      3
+     ],
+     "numerateur": -57847863822
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      0
+     ],
+     "numerateur": -858993459200
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      1
+     ],
+     "numerateur": -349549196133
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      2
+     ],
+     "numerateur": -140776543352
+    },
+    {
+     "exposants": [
+      0,
+      3,
+      0
+     ],
+     "numerateur": -515434804674
+    },
+    {
+     "exposants": [
+      0,
+      3,
+      1
+     ],
+     "numerateur": -167595316622
+    },
+    {
+     "exposants": [
+      0,
+      4,
+      0
+     ],
+     "numerateur": -108352921583
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      0
+     ],
+     "numerateur": -858993459200
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      1
+     ],
+     "numerateur": -636002782836
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      2
+     ],
+     "numerateur": 23053740480
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      3
+     ],
+     "numerateur": 80253999493
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      0
+     ],
+     "numerateur": -359566806184
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      1
+     ],
+     "numerateur": -858993459200
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      2
+     ],
+     "numerateur": -26827577523
+    },
+    {
+     "exposants": [
+      1,
+      2,
+      0
+     ],
+     "numerateur": 858993459200
+    },
+    {
+     "exposants": [
+      1,
+      2,
+      1
+     ],
+     "numerateur": 229915301111
+    },
+    {
+     "exposants": [
+      1,
+      3,
+      0
+     ],
+     "numerateur": 411117061507
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      0
+     ],
+     "numerateur": -86844853921
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      1
+     ],
+     "numerateur": 735728135928
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      2
+     ],
+     "numerateur": -60886871456
+    },
+    {
+     "exposants": [
+      2,
+      1,
+      0
+     ],
+     "numerateur": 729654789860
+    },
+    {
+     "exposants": [
+      2,
+      1,
+      1
+     ],
+     "numerateur": -52852380366
+    },
+    {
+     "exposants": [
+      2,
+      2,
+      0
+     ],
+     "numerateur": -333938072054
+    },
+    {
+     "exposants": [
+      3,
+      0,
+      0
+     ],
+     "numerateur": -425240735301
+    },
+    {
+     "exposants": [
+      3,
+      0,
+      1
+     ],
+     "numerateur": 832114448882
+    },
+    {
+     "exposants": [
+      3,
+      1,
+      0
+     ],
+     "numerateur": 509115216698
+    },
+    {
+     "exposants": [
+      4,
+      0,
+      0
+     ],
+     "numerateur": -858993459200
+    }
+   ]
+  },
+  "s+": {
+   "degre": 3,
+   "epsilon": -1,
+   "monomes": [
+    {
+     "exposants": [
+      0,
+      0,
+      0
+     ],
+     "numerateur": 23671890011
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      1
+     ],
+     "numerateur": 212281977217
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      2
+     ],
+     "numerateur": 184707006310
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      3
+     ],
+     "numerateur": 48212064735
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      0
+     ],
+     "numerateur": 357098012299
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      1
+     ],
+     "numerateur": 311837853248
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      2
+     ],
+     "numerateur": 49412284778
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      0
+     ],
+     "numerateur": 228118370215
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      1
+     ],
+     "numerateur": 55740334804
+    },
+    {
+     "exposants": [
+      0,
+      3,
+      0
+     ],
+     "numerateur": 56062345904
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      0
+     ],
+     "numerateur": -582335772200
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      1
+     ],
+     "numerateur": -564382784600
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      2
+     ],
+     "numerateur": -50456424875
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      0
+     ],
+     "numerateur": -858993459200
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      1
+     ],
+     "numerateur": 80896753068
+    },
+    {
+     "exposants": [
+      1,
+      2,
+      0
+     ],
+     "numerateur": -142279841776
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      0
+     ],
+     "numerateur": 700756452477
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      1
+     ],
+     "numerateur": -409832115478
+    },
+    {
+     "exposants": [
+      2,
+      1,
+      0
+     ],
+     "numerateur": -151376414492
+    },
+    {
+     "exposants": [
+      3,
+      0,
+      0
+     ],
+     "numerateur": 426910995611
+    }
+   ]
+  },
+  "s-": {
+   "degre": 3,
+   "epsilon": -1,
+   "monomes": [
+    {
+     "exposants": [
+      0,
+      0,
+      0
+     ],
+     "numerateur": -34184363206
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      1
+     ],
+     "numerateur": -180454129342
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      2
+     ],
+     "numerateur": -115007014587
+    },
+    {
+     "exposants": [
+      0,
+      0,
+      3
+     ],
+     "numerateur": -24667854993
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      0
+     ],
+     "numerateur": -280944423737
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      1
+     ],
+     "numerateur": -66334590574
+    },
+    {
+     "exposants": [
+      0,
+      1,
+      2
+     ],
+     "numerateur": 6934748444
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      0
+     ],
+     "numerateur": 52784043274
+    },
+    {
+     "exposants": [
+      0,
+      2,
+      1
+     ],
+     "numerateur": -3465473607
+    },
+    {
+     "exposants": [
+      0,
+      3,
+      0
+     ],
+     "numerateur": 20394616245
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      0
+     ],
+     "numerateur": 447418436926
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      1
+     ],
+     "numerateur": 100790492490
+    },
+    {
+     "exposants": [
+      1,
+      0,
+      2
+     ],
+     "numerateur": -31250149668
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      0
+     ],
+     "numerateur": -140149254738
+    },
+    {
+     "exposants": [
+      1,
+      1,
+      1
+     ],
+     "numerateur": -91675471063
+    },
+    {
+     "exposants": [
+      1,
+      2,
+      0
+     ],
+     "numerateur": -94458871815
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      0
+     ],
+     "numerateur": 179899776838
+    },
+    {
+     "exposants": [
+      2,
+      0,
+      1
+     ],
+     "numerateur": 230031290324
+    },
+    {
+     "exposants": [
+      2,
+      1,
+      0
+     ],
+     "numerateur": 175434277208
+    },
+    {
+     "exposants": [
+      3,
+      0,
+      0
+     ],
+     "numerateur": -133560466261
+    }
+   ]
+  }
+ }
+}

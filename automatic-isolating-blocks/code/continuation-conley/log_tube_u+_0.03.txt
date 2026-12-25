@@ -1,0 +1,1 @@
+it 1: lignes actives 60000, delta 0.4087, min sur toutes les lignes 0.3848, violées 1886

@@ -1,0 +1,2 @@
+(I)(O) en Bernstein tensoriel : 950000 lignes
+{"statut": 2, "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)", "face": "s+", "degre": 3, "rc": 17.0, "h": 0.5, "NS": 5, "iterations": 1, "t": 16.4, "deplacement_max_tranche": 63.67483169330832}

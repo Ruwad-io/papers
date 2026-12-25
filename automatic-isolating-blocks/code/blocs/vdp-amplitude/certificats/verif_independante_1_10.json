@@ -1,0 +1,1012 @@
+{
+ "n_intervalles": 100,
+ "tout_valide": true,
+ "pire_Xmax": "4638243747506025/2251799813685248",
+ "pire_Xmax_float": 2.059794000921944,
+ "couverture": [
+  "1",
+  "10"
+ ],
+ "details": [
+  {
+   "mu": [
+    "1",
+    "21/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9267481646420549/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "21/20",
+    "11/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37094374027522965/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "11/10",
+    "23/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "23/20",
+    "6/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "6/5",
+    "5/4"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "5/4",
+    "13/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "13/10",
+    "27/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "27/20",
+    "7/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "7/5",
+    "29/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "29/20",
+    "3/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36792485815457911/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "3/2",
+    "31/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36805672569086223/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "31/20",
+    "8/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36818746430427555/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "8/5",
+    "33/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36831697250563905/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "33/20",
+    "17/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9211114083732849/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "17/10",
+    "7/4"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36857007720935183/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "7/4",
+    "9/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36005432059393/17592186044416",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "9/5",
+    "37/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36881886867628253/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "37/20",
+    "19/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9223490439030603/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "19/10",
+    "39/20"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9226488112457425/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "39/20",
+    "2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36917613917792921/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "2",
+    "21/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "21/10",
+    "11/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "11/5",
+    "23/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "23/10",
+    "12/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "12/5",
+    "5/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "5/2",
+    "13/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "13/5",
+    "27/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "27/10",
+    "14/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "14/5",
+    "29/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "29/10",
+    "3"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "3",
+    "31/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "31/10",
+    "16/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "36998267267403585/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "16/5",
+    "33/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9249869381268373/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "33/10",
+    "17/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37001153518120759/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "17/5",
+    "7/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37002354676777565/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "7/2",
+    "18/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37003830533067325/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "18/5",
+    "37/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "18502504573896635/9007199254740992",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "37/10",
+    "19/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "289111876928571/140737488355328",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "19/5",
+    "39/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37007480874631339/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "39/10",
+    "4"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9252299282172133/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "4",
+    "41/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37010938017497691/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "41/10",
+    "21/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37013623063417277/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "21/5",
+    "43/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37016499100218935/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "43/10",
+    "22/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37020243721014541/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "22/5",
+    "9/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37024667973073137/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "9/2",
+    "23/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4628771879387975/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "23/5",
+    "47/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "18517714381657235/9007199254740992",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "47/10",
+    "24/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "18521090305964925/9007199254740992",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "24/5",
+    "49/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "18524512249665905/9007199254740992",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "49/10",
+    "5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9264069631773799/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "5",
+    "51/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "9265947108037295/4503599627370496",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "51/10",
+    "26/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "18536253768369657/9007199254740992",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "26/5",
+    "53/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "18540773179947141/9007199254740992",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "53/10",
+    "27/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37091950539377175/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "27/5",
+    "11/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "37102568260802205/18014398509481984",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "11/2",
+    "28/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "28/5",
+    "57/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "57/10",
+    "29/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "29/5",
+    "59/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "59/10",
+    "6"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "6",
+    "61/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "61/10",
+    "31/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "31/5",
+    "63/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "63/10",
+    "32/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "32/5",
+    "13/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "13/2",
+    "33/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "33/5",
+    "67/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "67/10",
+    "34/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "34/5",
+    "69/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "69/10",
+    "7"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "7",
+    "71/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "71/10",
+    "36/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "36/5",
+    "73/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "73/10",
+    "37/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "37/5",
+    "15/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "15/2",
+    "38/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "38/5",
+    "77/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "77/10",
+    "39/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "39/5",
+    "79/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "79/10",
+    "8"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "8",
+    "81/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "81/10",
+    "41/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "41/5",
+    "83/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "83/10",
+    "42/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "42/5",
+    "17/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "17/2",
+    "43/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "43/5",
+    "87/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "87/10",
+    "44/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "44/5",
+    "89/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "89/10",
+    "9"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "9",
+    "91/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "91/10",
+    "46/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "46/5",
+    "93/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "93/10",
+    "47/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "47/5",
+    "19/2"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "4638243747506025/2251799813685248",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "19/2",
+    "48/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "48/5",
+    "97/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "97/10",
+    "49/5"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "49/5",
+    "99/10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "1159560936861483/562949953421312",
+   "Xmax_egal_annonce": true
+  },
+  {
+   "mu": [
+    "99/10",
+    "10"
+   ],
+   "etoile": true,
+   "aretes_en_echec": 0,
+   "Xmax": "2319121873663681/1125899906842624",
+   "Xmax_egal_annonce": true
+  }
+ ]
+}

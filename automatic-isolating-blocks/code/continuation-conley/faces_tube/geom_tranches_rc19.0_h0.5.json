@@ -1,0 +1,36 @@
+{
+ "tranches": {
+  "0": {
+   "signe": 1,
+   "coplanaire": true,
+   "T_min_normalise": 45.483224437095124,
+   "T_positif": true,
+   "tests_cotes": 1200,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "34": {
+   "signe": 1,
+   "coplanaire": true,
+   "T_min_normalise": 67.83585263144937,
+   "T_positif": true,
+   "tests_cotes": 1200,
+   "cotes_ok": true,
+   "ok": true
+  },
+  "67": {
+   "signe": 1,
+   "coplanaire": true,
+   "T_min_normalise": 98.36293194054451,
+   "T_positif": true,
+   "tests_cotes": 1200,
+   "cotes_ok": true,
+   "ok": true
+  }
+ },
+ "ok": true,
+ "tache": "tranches",
+ "rc": 19.0,
+ "h": "1/2",
+ "t": 0.2
+}

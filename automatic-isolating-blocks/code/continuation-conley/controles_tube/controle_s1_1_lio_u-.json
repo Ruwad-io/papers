@@ -1,0 +1,19 @@
+{
+ "s": "1/1",
+ "r": "37/2",
+ "tache": "lio:u-",
+ "resultat": {
+  "face": "u-",
+  "degre": 4,
+  "tetraedres_zone": 6000,
+  "coefficients_L": 336000,
+  "marge_L": 0.3238325424685557,
+  "tetraedres_interieurs": 9000,
+  "marge_signe_interieur": 0.13687518980729343,
+  "triangles_exterieurs": 1000,
+  "marge_signe_exterieur": 0.3748411853675177,
+  "ok": true,
+  "t_L": 112.7,
+  "t": 159.5
+ }
+}

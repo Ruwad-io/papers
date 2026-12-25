@@ -1,0 +1,1 @@
+{"tranches": 100, "tetraedres": 15000, "det_positifs": 10000, "det_negatifs": 5000, "det_nuls": 0, "S_min": 40.758717589348336, "S_non_positifs": 0, "T_min": 20.46199797490235, "T_non_positifs": 0, "signes_par_type": [[5000, 0], [0, 5000], [5000, 0]], "orientation_ok": true, "ok": true}

@@ -1,0 +1,7 @@
+{
+ "tetraedres": 15000,
+ "jacobien_positif": 15000,
+ "jacobien_negatif": 0,
+ "degeneres": 0,
+ "ok": true
+}

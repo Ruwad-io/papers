@@ -1,0 +1,8 @@
+{"face": "u+", "degre": 4, "mode": "fixe", "r1": 17.9, "r2": 18.1, "inconnues": 35, "lignes": 1002000, "statut": 0, "delta": -0.47113931734116765, "t": 96.7}
+{"face": "u+", "degre": 4, "mode": "fixe", "r1": 17.5, "r2": 18.5, "inconnues": 35, "lignes": 1002000, "statut": 0, "delta": -2.623349826788274, "t": 97.7}
+{"face": "u+", "degre": 4, "mode": "fixe", "r1": 17.99, "r2": 18.01, "inconnues": 35, "lignes": 1002000, "statut": 0, "delta": 0.11758756482067524, "t": 147.5}
+{"face": "u+", "degre": 4, "mode": "fixe", "r1": 17.97, "r2": 18.03, "inconnues": 35, "lignes": 1002000, "statut": 0, "delta": -0.19497320386542652, "t": 160.3}
+{"face": "u+", "degre": 4, "mode": "mobile", "r1": 17.97, "r2": 18.03, "inconnues": 70, "lignes": 1668000, "statut": 0, "delta": 0.31018393859541254, "t": 238.2}
+{"face": "u-", "degre": 4, "mode": "mobile", "r1": 17.97, "r2": 18.03, "inconnues": 70, "lignes": 1668000, "statut": 0, "delta": 0.336446529884298, "t": 285.0}
+{"face": "u+", "degre": 4, "mode": "mobile", "r1": 17.94, "r2": 18.06, "inconnues": 70, "lignes": 1668000, "statut": 0, "delta": -0.2906009201424739, "t": 465.5}
+{"face": "u+", "degre": 4, "mode": "mobile", "r1": 17.9, "r2": 18.1, "inconnues": 70, "lignes": 1668000, "statut": 0, "delta": -0.45902411949275457, "t": 484.7}

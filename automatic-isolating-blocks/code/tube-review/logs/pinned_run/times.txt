@@ -1,0 +1,27 @@
+inj rc=18.0 exit=0 sec=167
+orient rc=18.0 exit=0 sec=6
+theta rc=18.0 exit=0 sec=20
+tranches rc=18.0 exit=0 sec=12
+geomface_u+ rc=18.0 exit=0 sec=157
+geomface_u- rc=18.0 exit=0 sec=128
+geomface_s+ rc=18.0 exit=0 sec=35
+geomface_s- rc=18.0 exit=0 sec=32
+exact_u+ rc=18.0 exit=0 sec=498
+exact_u- rc=18.0 exit=0 sec=449
+exact_s+ rc=18.0 exit=0 sec=123
+exact_s- rc=18.0 exit=0 sec=115
+DONE rc=18.0
+inj rc=19.0 exit=0 sec=115
+orient rc=19.0 exit=0 sec=6
+theta rc=19.0 exit=0 sec=15
+tranches rc=19.0 exit=0 sec=4
+geomface_u+ rc=19.0 exit=0 sec=83
+geomface_u- rc=19.0 exit=0 sec=84
+geomface_s+ rc=19.0 exit=0 sec=23
+geomface_s- rc=19.0 exit=0 sec=22
+exact_u+ rc=19.0 exit=0 sec=414
+exact_u- rc=19.0 exit=0 sec=393
+exact_s+ rc=19.0 exit=0 sec=170
+exact_s- rc=19.0 exit=0 sec=185
+DONE rc=19.0
+ALLDONE

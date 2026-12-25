@@ -1,0 +1,206 @@
+{
+ "systeme": "Lorenz sigma=10, beta=8/3, r=18",
+ "maillage_sha256": "08512a248b67591a554e81db925f43618f30015a58b5652b259af6ceccd2c91c",
+ "maillage_fichier": "maillage_conforme.npz (sommets = entiers / 2^30)",
+ "orientation": {
+  "tetraedres": 15000,
+  "jacobien_positif": 15000,
+  "jacobien_negatif": 0,
+  "degeneres": 0,
+  "ok": true
+ },
+ "injectivite": {
+  "paires_testees": 919624,
+  "separees_sans_sommet_commun": 511124,
+  "par_sommets_communs": {
+   "1": 291000,
+   "2": 89500,
+   "3": 28000
+  },
+  "echecs": 0,
+  "echecs_exemples": [],
+  "echecs_types": [],
+  "t": 3.4
+ },
+ "theta": {
+  "tetraedres": 15000,
+  "theta_point_min": 33.35571725458078,
+  "coefficients_non_positifs": 0,
+  "ok": true
+ },
+ "faces_LIO": {
+  "u+": {
+   "face": "u+",
+   "degre": 4,
+   "tetraedres_zone": 6000,
+   "coefficients_L": 336000,
+   "marge_L": 0.40319269995888446,
+   "tetraedres_interieurs": 9000,
+   "marge_signe_interieur": 0.04999999995633336,
+   "triangles_exterieurs": 1000,
+   "marge_signe_exterieur": 0.16665569824657095,
+   "ok": true,
+   "t_L": 135.2,
+   "t": 189.3
+  },
+  "u-": {
+   "face": "u-",
+   "degre": 4,
+   "tetraedres_zone": 6000,
+   "coefficients_L": 336000,
+   "marge_L": 0.4789087602355881,
+   "tetraedres_interieurs": 9000,
+   "marge_signe_interieur": 0.16365202798115466,
+   "triangles_exterieurs": 1000,
+   "marge_signe_exterieur": 0.050000000056319105,
+   "ok": true,
+   "t_L": 136.2,
+   "t": 190.7
+  },
+  "s+": {
+   "face": "s+",
+   "degre": 3,
+   "tetraedres_zone": 6000,
+   "coefficients_L": 210000,
+   "marge_L": 1.9999999990910735,
+   "tetraedres_interieurs": 9000,
+   "marge_signe_interieur": 0.04999999993803636,
+   "triangles_exterieurs": 1000,
+   "marge_signe_exterieur": 0.049709018011517635,
+   "ok": true,
+   "t_L": 44.5,
+   "t": 62.7
+  },
+  "s-": {
+   "face": "s-",
+   "degre": 3,
+   "tetraedres_zone": 6000,
+   "coefficients_L": 210000,
+   "marge_L": 1.9772909497255973,
+   "tetraedres_interieurs": 9000,
+   "marge_signe_interieur": 0.049999999942438034,
+   "triangles_exterieurs": 1000,
+   "marge_signe_exterieur": 0.05000000001158194,
+   "ok": true,
+   "t_L": 43.7,
+   "t": 61.8
+  }
+ },
+ "monotonie_pentes": {
+  "u+": {
+   "face": "u+",
+   "tetraedres_zone": 6000,
+   "derivee_transverse_min": 4.852608299796293,
+   "coefficients_non_positifs": 0,
+   "derivee_croisee_max": 0.7201022733740119,
+   "pente_max": 0.14839488969349557,
+   "pente_max_exacte": [
+    "32888457861931995169247861287034583930344831153/45671926166590716193865151022383844364247891968",
+    "3546047487738905304079724868267455074787998391733/730750818665451459101842416358141509827966271488"
+   ],
+   "ok": true,
+   "t": 39.7
+  },
+  "u-": {
+   "face": "u-",
+   "tetraedres_zone": 6000,
+   "derivee_transverse_min": 5.562928962737053,
+   "coefficients_non_positifs": 0,
+   "derivee_croisee_max": 0.8111063299789412,
+   "pente_max": 0.14580562423358062,
+   "pente_max_exacte": [
+    "3556299687941046332513218512580028937348471975421/4384504911992708754611054498148849058967797628928",
+    "8130229787395703858027543361532663786083502893043/1461501637330902918203684832716283019655932542976"
+   ],
+   "ok": true,
+   "t": 39.6
+  },
+  "s+": {
+   "face": "s+",
+   "tetraedres_zone": 6000,
+   "derivee_transverse_min": 2.885489690534175,
+   "coefficients_non_positifs": 0,
+   "derivee_croisee_max": 0.23129372582905386,
+   "pente_max": 0.08015752979045845,
+   "pente_max_exacte": [
+    "9838147059884131240008899002240984997/42535295865117307932921825928971026432",
+    "7670947356413556974471620618562825731/2658455991569831745807614120560689152"
+   ],
+   "ok": true,
+   "t": 10.3
+  },
+  "s-": {
+   "face": "s-",
+   "tetraedres_zone": 6000,
+   "derivee_transverse_min": 2.237702554190215,
+   "coefficients_non_positifs": 0,
+   "derivee_croisee_max": 0.11617531050287322,
+   "pente_max": 0.051917226570318234,
+   "pente_max_exacte": [
+    "9883102408923164648856671601859410303/85070591730234615865843651857942052864",
+    "190362680401218985153496471111879669933/85070591730234615865843651857942052864"
+   ],
+   "ok": true,
+   "t": 10.3
+  }
+ },
+ "lambda_u": 0.14839488969349557,
+ "lambda_s": 0.08015752979045845,
+ "produit_cone": 0.011894967791358168,
+ "produit_cone_exact": "323561485018489399363788411907956241660731979403112631902870271580470606650371211541/27201543601787690731026734380692020389667936545557491097270227222411338415847950081823",
+ "cone_ok": true,
+ "tranches": {
+  "tranches": {
+   "0": {
+    "coplanaire": true,
+    "T_min_normalise": 48.55809034705908,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "25": {
+    "coplanaire": true,
+    "T_min_normalise": 30.913387740241227,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "34": {
+    "coplanaire": true,
+    "T_min_normalise": 63.94007927138287,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "50": {
+    "coplanaire": true,
+    "T_min_normalise": 113.00476940028963,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "67": {
+    "coplanaire": true,
+    "T_min_normalise": 105.38675809398235,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   },
+   "75": {
+    "coplanaire": true,
+    "T_min_normalise": 97.89558147040117,
+    "T_positif": true,
+    "sommets_testes": 600,
+    "cotes_ok": true,
+    "ok": true
+   }
+  },
+  "ok": true
+ },
+ "tout_ok": true
+}

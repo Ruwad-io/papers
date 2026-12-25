@@ -1,0 +1,880 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage[no-math]{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Lef}{\operatorname{Lef}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\allowdisplaybreaks[1]
+
+\title[Isolating blocks by linear programming]{Isolating blocks by linear programming, with a periodic orbit of the Lorenz system}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026 (version 4)}
+
+\begin{document}
+
+\begin{abstract}
+An \emph{isolating block} is a compact set whose boundary the flow crosses in a controlled way. We compute
+its faces by solving one linear program per face. Bernstein coefficients turn differential inequalities
+into finitely many linear constraints, and a Lefschetz criterion forces a periodic orbit in a loop of
+isolating segments. For the Lorenz system at $(\sigma,\beta,r)=(10,8/3,18)$ this gives a block bounded by four
+polynomial surfaces (degrees $3,3,4,4$ with 110 coefficients) and cut by three planar slices. In the
+block of Mrozek, Srzednicki and Wanner, which proves more (symbolic dynamics), each tube is also cut along three slices, but its
+faces are assembled from $3\,200$ slabs. Exact rational checks and a Lefschetz number of $-1$ prove
+the existence of a periodic orbit winding once around the block. Two blocks that move with the
+parameter, each with faces affine in $r$ and checked with Bernstein coefficients in $r$, extend the
+conclusion to every $r\in[17.5,19.5]$. Uniqueness and Floquet multipliers remain uncertified. As a planar test, the same tools
+bound the amplitude of the van der Pol cycle by $2.0598$ for $\mu\in[1,10]$; a recent preprint of Yan announces the
+sharper bound $2.0235$ for all $\mu>0$.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The question}
+Let $\dot x=V(x)$ be a polynomial vector field on $\R^n$. To prove that it has a periodic orbit near a numerically
+observed one, the topological route goes through \emph{isolating blocks}: compact sets $B$ whose boundary splits into an
+exit set $B^-$, where the flow leaves, and an entrance set $B^+$, where it enters (\cref{def:block}). The homology of
+$(B,B^-)$, the Conley index, then forces invariant sets inside $B$, and when $B$ is a solid torus cut into a loop of
+\emph{segments} the Lefschetz number of a monodromy map forces a periodic orbit
+\cite{Srz94,MSW26}. No integration of the flow is needed: everything is a sign condition on $\nabla g\cdot V$ along the
+faces $\{g=0\}$.
+
+The difficulty is to find the block. In 2015 the author and coauthors verified, by sums of squares, blocks whose
+faces were fixed by hand, and concluded that an invariant set is non-empty \cite{FGMMP15,FGMMP21,FGPM16}; optimising the
+faces was left for later. For the Lorenz system at $r=18$, each of the two tubes in the block of Mrozek, Srzednicki and
+Wanner \cite{MSW26} is a stack of 3\,200 slabs, made of $51\,200$ prisms with ruled lateral faces and built from numerically computed
+trajectories; three slices cut it into segments. \emph{Can the faces be computed by convex optimisation, with few pieces and an
+exact certificate, around a numerical candidate of saddle type?}
+
+\subsection{Main result}
+\begin{center}
+\fbox{\parbox{0.93\linewidth}{%
+\begin{maintheorem}[\cref{thm:lorenz}]
+The Lorenz system $\dot x=10(y-x)$, $\dot y=x(18-z)-y$, $\dot z=xy-\tfrac83 z$ has a periodic orbit in the solid torus
+$B=\Phi(X)\cap\{g_{u+},g_{u-},g_{s+},g_{s-}\le0\}$, where $\Phi(X)$ is an explicit triangulated tube around the numerical
+orbit and $g_{s\pm}$, $g_{u\pm}$ are explicit polynomials of degrees $3$ and $4$ with dyadic coefficients (110 in all).
+$B$ is an isolating block with exit set $\{g_{u\pm}=0\}$ and entrance set $\{g_{s\pm}=0\}$; three planes cut it into a
+loop of three isolating segments with Lefschetz number $-1$. The orbit winds once around the loop.
+\end{maintheorem}}}
+\end{center}
+
+\smallskip
+\noindent\emph{Why this is interesting.} The numerical orbit $\Gamma^+$ used to design the block has estimated
+transverse Floquet multipliers $1.94$ and $3.7\cdot10^{-7}$. This suggests a saddle and motivates a method that
+allows both entrance and exit faces. The existence proof is independent of these estimates. Linear programs
+produce four polynomial faces, and three planes define the slices. An independent program verifies the
+inequalities in rational arithmetic on a mesh of $15\,000$ tetrahedra.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1-overview.pdf}
+\caption{What the certificates look like. (a) Van der Pol, $\mu=1$: the certified annulus between two 96-gons with
+exact rational vertices (\cref{sec:planar}); grey lines show every sixth ray, the orange segment is one slice $\Pi_k$,
+black is the limit cycle (numerical, for illustration). (b) Lorenz, $r=18$: the periodic orbit (numerical, projected on
+$(x,z)$) and the three slices $\Pi_0,\Pi_1,\Pi_2$ of the main theorem, drawn at their true size. (c) The block's
+section at $\Pi_0$ in the slice coordinates $(a,b)$ along the unstable and stable Floquet directions: the shaded
+curvilinear rectangle is $B\cap\Pi_0$; its left and right sides lie on the exit faces $g_{u\pm}=0$ (flow leaves), its
+top and bottom sides on the entrance faces $g_{s\pm}=0$ (flow enters). Exact coefficients from the certificate files of
+\cref{app:repro}.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{The method in one paragraph}
+A \emph{signed template} is a family of face functions $g_i$ with signs $\varepsilon_i=+1$ (exit) or $-1$ (entrance);
+if $\varepsilon_i\nabla g_i\cdot V>0$ wherever $g_i=0$ on $B=\bigcap_i\{g_i\le0\}$, then $B$ is an isolating block with
+the prescribed exit and entrance faces (\cref{thm:template}); no convexity condition at mixed edges is needed. We ask
+the inequality not on the unknown face but on a fixed \emph{zone} of a triangulation where the face is allowed to pass,
+and we write $\nabla g\cdot V$ in the Bernstein basis of each simplex. The conditions then become linear in the
+coefficients of $g$: one linear program per face (\cref{thm:lp}). Planar slices transverse to the flow cut the block
+into a loop of segments (\cref{thm:loop}); when the exit set consists of two faces and each slice is a disc meeting them
+in two arcs, the monodromy has Lefschetz number $-1$ and \cite[Theorem~3.4]{MSW26} gives a periodic orbit
+(\cref{thm:lef}). \Cref{fig:chain} shows the chain.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={draw,rounded corners,align=center,minimum height=1.15cm,text width=2.45cm,fill=gray!8},
+  cert/.style={draw,dashed,rounded corners,align=center,minimum height=1.0cm,text width=2.45cm},
+  arr/.style={-{Stealth},thick},node distance=0.42cm]
+\node[box] (lp) {one LP per face\\ (\cref{thm:lp})\\ $\to g_{u\pm},g_{s\pm}$};
+\node[box,right=of lp] (blk) {isolating block $B$\\ exit: $g_{u\pm}=0$\\ (\cref{prop:global})};
+\node[box,right=of blk] (loop) {loop of three\\ segments\\ (\cref{thm:loop})};
+\node[box,right=of loop] (lef) {$\Lef(h_B)=-1$\\ (\cref{thm:lef})};
+\node[box,right=of lef] (orb) {periodic orbit\\ in $B$\\ \cite[Thm.~3.4]{MSW26}};
+\node[cert,below=0.75cm of blk] (c1) {(H0)--(H2):\\ embedding, faces\\ (\cref{lem:embed})};
+\node[cert,below=0.75cm of loop] (c2) {(H5)--(H6):\\ $\dot\theta\ge33.36$,\\ planar slices};
+\node[cert,below=0.75cm of lef] (c3) {(H3)--(H4): slices\\ are rectangles\\ (\cref{lem:rect})};
+\draw[arr] (lp) -- (blk); \draw[arr] (blk) -- (loop); \draw[arr] (loop) -- (lef); \draw[arr] (lef) -- (orb);
+\draw[arr,dashed] (c1) -- (blk); \draw[arr,dashed] (c2) -- (loop); \draw[arr,dashed] (c3) -- (lef);
+\node[anchor=east,align=right,font=\footnotesize] at ([xshift=-0.3cm]c1.west) {exact rational\\ checks (\cref{tab:cert})};
+\end{tikzpicture}
+\caption{Structure of the proof of the main theorem. Top row: implications proved in this paper, or cited. Dashed
+boxes: hypotheses supplied by exact computations (\cref{sec:lorenz}). The rectangle structure of the slices, which comes
+from the monotonicity and cone conditions (H3)--(H4), is what turns the topological hypotheses of \cref{thm:lef} into
+checkable inequalities.}
+\label{fig:chain}
+\end{figure}
+
+\subsection{What is new}
+We found no earlier construction of a block with both exit and entrance faces, or of a chain of segments, by convex
+optimisation. Three lines of work come close, each from one side. (i) Sums of squares verify blocks whose template is
+fixed in advance \cite{FGMMP15,FGMMP21,FGPM16}; there the template and the Positivstellensatz multipliers cannot both be
+unknown without a bilinear problem. (ii) Validated blocks without integration \cite{SW14} and polygonal or combinatorial
+decompositions transverse to the flow \cite{BKM07,MSTW22} have the topology of mixed faces, but their candidate sets are
+supplied by the user or by mesh heuristics. (iii) Piecewise affine Lyapunov functions and contraction metrics are
+computed by linear or semidefinite programming \cite{Haf07,GH15,GH13}, but they only reach attracting sets, so a saddle
+orbit escapes them by construction. Thorpe and Wanner \cite{TW26} derive isolating blocks, and a criterion for periodic
+orbits, from any finite cellular decomposition of a region; there the cells are the input and no face is optimised.
+
+For the Lorenz system at $r=18$ the comparison point is \cite{MSW26}, which proves more than we do: its block joins two
+tubes and gives a semiconjugacy to the full shift on two symbols, with periodic orbits for all periodic sequences. The number of slices
+is the same for one tube, three in both cases. What differs is the description of the faces, four polynomials
+with 110 coefficients found by linear programs here, and the certified interval of parameters. The two tubes are not the
+same set, so the sizes of the meshes ($15\,000$ tetrahedra here, $51\,200$ prisms for one tube there) are only an indication.
+For families of periodic orbits, validated continuation by Newton-type arguments \cite{BQ21,CDHLV25} also gives local
+uniqueness, which our theorem does not. Rigorous
+integration \cite{Tuc02,ZG04,CAPD} can also prove existence and, with additional tests, local uniqueness.
+Our literature search used open indexes only.
+
+\subsection{What is missing}\label{sec:missing}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Uniqueness and identification.} Our conclusion is existence in $B$. The Lefschetz number concerns
+the whole loop. It does not determine the Floquet multipliers of an individual orbit. Identifying the certified
+orbit with $\Gamma^+$, proving local uniqueness or establishing hyperbolicity would require additional checks.
+\item \emph{Sources.} Every computation was redone by an independent program. Theorems
+\ref{thm:loop}--\ref{thm:lef} adapt \cite[Lemma~5.4]{MSW26}, and \cite[Theorem~3.4]{MSW26} is used as a black box.
+\item \emph{The certification mesh.} The faces carry 110 unknowns, but checking their signs still uses a mesh of
+15\,000 tetrahedra. A global positivity certificate (sums of squares on each segment) would remove it; we have not tried.
+\item \emph{Harder orbits.} We have not treated the classical parameter $r=28$, orbits of higher index (several unstable
+directions, \cref{rem:index}), or the symbolic dynamics of \cite{MSW26}. The completeness of the linear program as the
+mesh is refined (\cref{rem:complete}) rests on a duality theorem from unpublished companion work.
+\item \emph{Formal proof.} Nothing here is formalised in Lean yet; the exact certificates are a natural target.
+\end{enumerate}
+
+\subsection{Plan}
+\Cref{sec:blocks} recalls blocks and segments and proves the template theorem. \Cref{sec:lp} gives the linear programs.
+\Cref{sec:loops} proves the loop and Lefschetz theorems. \Cref{sec:planar} gives the planar certificates,
+\cref{sec:lorenz} the Lorenz proof, and \cref{sec:vdp} the van der Pol amplitude problem. \Cref{app:repro} lists the certificate files.
+
+%======================================================================
+\section{Blocks, segments and signed templates}\label{sec:blocks}
+%======================================================================
+
+Let $\varphi$ be the local flow of a $C^1$ field $V$ on an open set of $\R^n$. For a compact set $A$ let
+$A^-=\{x\in A:\varphi(x,[0,t])\not\subset A\text{ for all }t>0\}$ and $A^+=\{x\in A:\varphi(x,[-t,0])\not\subset A
+\text{ for all }t>0\}$ (exit and entrance sets).
+
+\begin{definition}\label{def:block}
+A compact set $B$ is an \emph{isolating block} if $B^-$ and $B^+$ are compact and $\partial B=B^-\cup B^+$. A
+\emph{segment} is a block whose maximal invariant subset $\Inv(B)$ is empty.
+\end{definition}
+
+Contiguous pairs, chains, loops, the translation maps $m$ and the transfer maps $h$ are those of
+\cite[Sections~2--3]{MSW26}; we only use the following consequence.
+
+\begin{theorem}[{\cite[Theorem~3.4]{MSW26}}]\label{thm:msw}
+Let $B=Z_0\cup\dots\cup Z_{p-1}$ be a loop of isolating segments with transfer map $h_B$ on the homology of the
+first slice relative to its exit part. If $\Lef(h_B)\ne0$, then $B$ contains a periodic orbit which runs through the
+loop once.
+\end{theorem}
+
+\emph{Face functions.} Let $K\subset\R^n$ be compact. A face function is a Lipschitz map $g:K\to\R$ which is either the
+restriction of a $C^1$ function or continuous and affine on each simplex of a finite triangulation $\mathcal T$ of $K$
+(CPA). Let $\partial g(x)$ be $\{\nabla g(x)\}$ in the first case and $\{\nabla g|_T:T\in\mathcal T,\ x\in T\}$ in the
+second.
+
+\begin{lemma}[one-sided derivatives]\label{lem:dini}
+For $x$ interior to $K$ the limits $D^+g(x)=\lim_{t\downarrow0}(g(\varphi(x,t))-g(x))/t$ and
+$D^-g(x)=\lim_{t\downarrow0}(g(x)-g(\varphi(x,-t)))/t$ exist and belong to $\{p\cdot V(x):p\in\partial g(x)\}$.
+\end{lemma}
+
+\begin{proof}
+In the $C^1$ case this is the chain rule. In the CPA case $\varphi(x,t)=x+tV(x)+o(t)$ and $g$ is Lipschitz, so
+$g(\varphi(x,t))=g(x+tV(x))+o(t)$; since the triangulation is finite there are a simplex $T\ni x$ and $\epsilon>0$ with
+$x+tV(x)\in T$ for $t\in[0,\epsilon]$, and $g$ is affine there with gradient $\nabla g|_T$. The same holds backwards.
+\end{proof}
+
+\begin{definition}[signed template]
+Face functions $g_1,\dots,g_m$ on $K$ with signs $\varepsilon_i\in\{+1,-1\}$ ($+1$: exit, $-1$: entrance). Put
+$B=\{x\in K:g_i(x)\le0\ \forall i\}$ and $F_i=B\cap\{g_i=0\}$. We require
+\begin{itemize}[leftmargin=*]
+\item[(C)] \emph{confinement}: every $x\in\partial K$ has $g_i(x)>0$ for some $i$, so $B\subset\operatorname{int}K$;
+\item[(H)] \emph{transversality}: $\varepsilon_i\,p\cdot V(x)>0$ for all $i$, $x\in F_i$, $p\in\partial g_i(x)$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[template $\Rightarrow$ block]\label{thm:template}
+Under (C) and (H), $B$ is an isolating block, $B^-=\bigcup_{\varepsilon_i=+1}F_i$ and $B^+=\bigcup_{\varepsilon_i=-1}F_i$.
+\end{theorem}
+
+\begin{proof}
+$B$ is compact. Let $x\in B$ and $I(x)=\{i:g_i(x)=0\}$. If $I(x)=\emptyset$, by continuity and (C) a neighbourhood of $x$
+lies in $B$, so $x\notin\partial B\cup B^-\cup B^+$. If $i\in I(x)$ and $\varepsilon_i=+1$, then $D^+g_i(x)>0$ by
+\cref{lem:dini} and (H), so $g_i(\varphi(x,t))>0$ for small $t>0$: $x\in B^-\cap\partial B$. If $\varepsilon_i=-1$,
+then $D^-g_i(x)<0$, so $g_i(\varphi(x,-t))>0$ for small $t>0$: $x\in B^+\cap\partial B$. Conversely, if every active
+index is an entrance, $D^+g_i(x)<0$ for $i\in I(x)$, so $\varphi(x,t)\in B$ for small $t>0$ and $x\notin B^-$; similarly
+for $B^+$. Hence $B^\pm$ are the stated finite unions of compact sets and $\partial B=\{I(x)\ne\emptyset\}=B^-\cup B^+$.
+\end{proof}
+
+\begin{remark}
+No convexity condition at edges where an exit face meets an entrance face is needed, unlike
+\cite[Lemma~5.1, (H2)]{MSW26}: $B$ is an intersection of sublevel sets, so such an edge is automatically an external
+tangency. When all signs are $-1$ we recover polyhedral and CPA Lyapunov functions (trapping regions).
+\end{remark}
+
+\begin{theorem}[segment]\label{thm:segment}
+If moreover there is a face function $W$ on $K$ with $p\cdot V(x)>0$ for all $x\in B$, $p\in\partial W(x)$, then
+$\Inv(B)=\emptyset$.
+\end{theorem}
+
+\begin{proof}
+Otherwise $S=\Inv(B)$ is compact and non-empty; $W$ attains its minimum on $S$ at $x_0$, and $\varphi(x_0,-t)\in S$ with
+$W(\varphi(x_0,-t))<W(x_0)$ for small $t>0$ because $D^-W(x_0)>0$. This is \cite[Proposition~5.5]{MSW26} for non-linear
+$W$.
+\end{proof}
+
+%======================================================================
+\section{Faces as unknowns of linear programs}\label{sec:lp}
+%======================================================================
+
+Let $V$ be polynomial of degree $d$. On a simplex $T=\operatorname{conv}(v_0,\dots,v_n)$, a polynomial $q$ of degree
+$k$ composed with the barycentric parametrisation has coefficients $b_\beta(q;T)$ in the Bernstein basis of degree $k$,
+and $\min_T q\ge\min_\beta b_\beta(q;T)$ (convex hull property). The coefficients are linear in $q$.
+
+\subsection{Piecewise affine faces}
+Fix a triangulation $\mathcal T$ of $K$ with rational vertices and, for each face $i$, a \emph{zone}
+$\mathcal Z_i\subset\mathcal T$: the simplices where $g_i$ is allowed to vanish. Every vertex of a simplex outside the
+zone is labelled \emph{inside} or \emph{outside}, consistently on each simplex, and every point of $\partial K$ lies,
+for some $i$, in a simplex whose vertices are all labelled outside for $i$. A CPA function $g$ is given by its nodal
+values $g_v$, and $\nabla g|_T=\sum_{v\in T}g_v\nabla\lambda_v$ with the barycentric gradients $\nabla\lambda_v$ fixed by
+the mesh.
+
+\begin{theorem}[LP for one face]\label{thm:lp}
+Consider the linear program in the unknowns $(g_v)_v$ and $\delta$: maximise $\delta$ subject to
+\begin{itemize}[leftmargin=*]
+\item[(a)] $\varepsilon_i\sum_{v\in T}g_v\,\nabla\lambda_v\cdot b_\beta(V;T)\ge\delta$ for all $T\in\mathcal Z_i$ and all
+multi-indices $\beta$;
+\item[(b)] $g_v\le-\eta$ at inside vertices, $g_v\ge\eta$ at outside vertices, $|g_v|\le1$.
+\end{itemize}
+If the optimum has $\delta>0$ for every face $i$, the faces satisfy (C) and (H), so $B=\bigcap_i\{g_i\le0\}$ is an
+isolating block with the prescribed exit and entrance faces.
+\end{theorem}
+
+\begin{proof}
+The constraints are linear. By the convex hull property, (a) gives $\varepsilon_i\nabla g|_T\cdot V(x)\ge\delta$ for
+all $x\in T\in\mathcal Z_i$. By (b) and consistent labelling, $g_i$ has a strict sign on every closed simplex outside the
+zone, so a point of $F_i$ lies only in zone simplices, $\partial g_i(x)$ contains only zone gradients, and (H) follows.
+The covering condition on $\partial K$ gives (C). Then apply \cref{thm:template}.
+\end{proof}
+
+The faces decouple: one linear program per face. The price of convexity is that (a) is imposed on the whole zone and
+not only on the unknown face; on the face itself the problem is bilinear, as in the Positivstellensatz formulation where
+template and multipliers are both unknown.
+
+\begin{remark}[completeness]\label{rem:complete}
+If a $C^2$ function $g$ with $\|g\|_\infty\le1$ satisfies $\varepsilon\,\nabla g\cdot V\ge2\delta_0>0$ near $\{g=0\}$,
+then on regular meshes of step $h$ whose zone contains $\{|g|\le c\}$ the nodal interpolant of $g$ is feasible with
+$\delta\ge\delta_0$ for $h$ small, because $\|\nabla I_hg-\nabla g\|_\infty=O(h)$ and the Bernstein coefficients of $V$
+on a simplex of diameter $h$ are $O(h)$-close to its values. We have not written the constants.
+
+The converse is a duality statement, proved in companion work \cite{DualNotes} (unpublished). For a face with zone $Z$, inner side $I$ and outer surface $O$, either
+there is a wall $g$ with $\varepsilon\,\nabla g\cdot V>0$ on $Z$, $g<0$ on $I$ and $g>0$ on $O$, or there are measures
+$(\mu,\alpha,\beta)$ with $\varepsilon\,\mu(\nabla g\cdot V)=\alpha(g)-\beta(g)$ for every $g$; when $I\cap O=\emptyset$
+the second case yields a full orbit in $Z$ or an arc of trajectory in $Z$ that crosses the face the wrong way. At the
+Bernstein level, Gordan's and Tucker's alternatives give an exact dual: an infeasible linear program returns a
+pseudo-measure on the blocking rows. As the mesh is refined and the degree grows, the program becomes feasible exactly
+when no such true obstruction exists; otherwise the normalised duals accumulate on one. For segment functions the
+alternative reads: a function increasing along the flow on a compact set exists exactly when the set carries no
+invariant probability measure. On van der Pol and on the Lorenz tube of \cref{sec:lorenz}, the dual of a failing
+segment program concentrates numerically near the periodic orbit.
+\end{remark}
+
+\subsection{Polynomial faces}\label{sec:globalfaces}
+The same scheme works when each face is \emph{one} polynomial $g$ of degree $k$ on the whole tube, as in the templates of
+\cite{FGMMP15}, but with unknown coefficients $c$. The mesh then carries no unknowns; it only certifies signs. For a face
+$(g,\varepsilon)$ with zone $Z$, inner side $I$ (simplices of $K$ on the inner side of $Z$) and outer surface $O$
+(boundary triangles of $|K|$ on that side), the conditions are
+\begin{itemize}[leftmargin=*]
+\item[(L)] $\varepsilon\,b_\beta(\nabla g\cdot V;T)\ge\delta$ for every $T\in Z$ (degree $k+d-1$);
+\item[(I)] $b_\beta(g;T)\le-\eta$ for every $T\in I$;
+\item[(O)] $b_\beta(g;\tau)\ge\eta$ for every triangle $\tau\in O$;
+\end{itemize}
+all linear in $c$. In matrix terms, the Lie derivative is a linear map $L_V:P_k\to P_{k+d-1}$ between polynomial
+spaces; on each simplex it is a rectangular matrix $M_T$ in Bernstein bases, and (L) reads $\varepsilon M_Tc\ge\delta$.
+When a space of polynomials is invariant under $L_V$ (linear fields, Darboux polynomials \cite{GJPS14}, closed bases
+\cite{San12}) the matrix is square and its eigenvectors give exact invariant faces $L_Vg=\lambda g$; for Lorenz no $P_k$
+is invariant, and the eigenvalue equation is replaced by the inequality. With $k=1$ and fixed directions this is the
+polyhedral template method of \cite{SSM05}.
+
+\begin{proposition}[polynomial template $\Rightarrow$ block]\label{prop:global}
+Let $K$ be a simplicial complex whose underlying space $|K|$ is embedded, and let faces $(g_f,\varepsilon_f)$ satisfy
+(L), (I), (O) with $\delta,\eta>0$, with $|K|=|I_f|\cup|Z_f|$ for each $f$, and assume (B): the topological boundary of
+$|K|$ is contained in $\bigcup_f|O_f|$. Then $B=|K|\cap\bigcap_f\{g_f\le0\}$ is an isolating block with
+$B^-=\bigcup_{\varepsilon_f=+1}B\cap\{g_f=0\}$ and $B^+=\bigcup_{\varepsilon_f=-1}B\cap\{g_f=0\}$.
+\end{proposition}
+
+\begin{proof}
+By (O) and (B), every point of $\partial|K|$ has some $g_f>0$, which is (C). By (I), $\{g_f=0\}\cap|K|\subset|Z_f|$,
+where $\varepsilon_f\nabla g_f\cdot V\ge\delta>0$ by (L) and the convex hull property, which is (H). Apply
+\cref{thm:template} in the $C^1$ case.
+\end{proof}
+
+%======================================================================
+\section{Loops of segments and their Lefschetz number}\label{sec:loops}
+%======================================================================
+
+Let $K=K_0\cup\dots\cup K_{p-1}$ ($p\ge3$, indices mod $p$), with compact $K_k$ such that
+\begin{itemize}[leftmargin=*]
+\item[(K1)] $K_j\cap K_k=\emptyset$ if $j-k\notin\{-1,0,1\}$, and $K_{k-1}\cap K_k\cap K_{k+1}=\emptyset$;
+\item[(K2)] $S_k:=K_{k-1}\cap K_k$ lies in a hypersurface $\{s_k=0\}$, $s_k\in C^1$, and near $S_k$ we have
+$K_{k-1}=K\cap\{s_k\le0\}$, $K_k=K\cap\{s_k\ge0\}$; the boundary of $K_k$ relative to $K$ is $S_k\cup S_{k+1}$.
+\end{itemize}
+Given a signed template on $K$ satisfying (C) and (H), with block $B$, put $Z_k=B\cap K_k$ and $\Pi_k=B\cap S_k$ (the
+\emph{slices}), and assume
+\begin{itemize}[leftmargin=*]
+\item[(T)] $\nabla s_k\cdot V>0$ on $\Pi_k$, and $\Pi_k\ne\emptyset$;
+\item[(S)] for each $k$ a face function $W_k$ near $Z_k$ as in \cref{thm:segment}.
+\end{itemize}
+
+\begin{theorem}[loop of segments]\label{thm:loop}
+Each $Z_k$ is an isolating segment with $Z_k^-=(B^-\cap K_k)\cup\Pi_{k+1}$ and $Z_k^+=(B^+\cap K_k)\cup\Pi_k$, and
+$(Z_0,\dots,Z_{p-1})$ is a loop in the sense of \cite{MSW26}.
+\end{theorem}
+
+\begin{proof}
+Blocks, $A^-$ and $A^+$ are local notions. Near a point of $Z_k$ off $S_k\cup S_{k+1}$, $Z_k$ coincides with $B$. Near a
+point of $\Pi_k$, $Z_k=B\cap\{-s_k\le0\}$, the template augmented by the entrance face $-s_k$, and \cref{thm:template}
+applies locally thanks to (T); likewise near $\Pi_{k+1}$ with the exit face $s_{k+1}$. So $Z_k$ is a block with the
+stated sets, and a segment by \cref{thm:segment}. The pair $(Z_{k-1},Z_k)$ is proper:
+$Z_{k-1}\cap Z_k=\Pi_k=Z_{k-1}^-\cap Z_k^+\neq\emptyset$ and $Z_{k-1}\ne Z_k$ (otherwise $\Pi_{k+1}\subset S_k\cap
+S_{k+1}=\emptyset$ by (K1), contradicting (T)). Its union coincides with $B$ near $\Pi_k$ and with $Z_{k-1}$ or $Z_k$
+elsewhere, hence is a block: the pair is contiguous. By (K1) no point lies in three segments and non-consecutive
+segments are disjoint.
+\end{proof}
+
+From now on $K_k$, $\Pi_k$, $F_i$ are compact polyhedra or semi-algebraic sets, hence simultaneously triangulable
+\cite{Loj64}.
+
+\begin{theorem}[index $0$ and index $1$]\label{thm:lef}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If all faces are entrances ($\varepsilon_i=-1$) and $\Pi_0$ is contractible, then $\Lef(h_B)=1$.
+\item Suppose exactly two faces $g_+,g_-$ are exits and for every $k$: (a) $\Pi_k$ is contractible; (b)
+$\partial^\pm\Pi_k:=\Pi_k\cap\{g_\pm=0\}$ are non-empty, connected, acyclic and disjoint; (c)
+$F_k^\pm:=Z_k\cap\{g_\pm=0\}$ are connected and disjoint; (d) $\partial^\pm\Pi_{k+1}\subset\cl(F_k^\pm\setminus
+\Pi_{k+1})$. Then $H_*(\Pi_k,\partial^+\Pi_k\cup\partial^-\Pi_k)\cong\Q$ in degree $1$, generated by an arc $\gamma_k$
+from $\partial^-\Pi_k$ to $\partial^+\Pi_k$; each transfer sends $[\gamma_k]$ to $[\gamma_{k+1}]$; so $h_B=\mathrm{id}$
+and $\Lef(h_B)=-1$.
+\end{enumerate}
+In both cases \cref{thm:msw} gives a periodic orbit in $B$ that runs through the loop once.
+\end{theorem}
+
+\begin{proof}
+(i) For every $k$, $\Pi_k\cap Z_k^-=\Pi_k\cap\Pi_{k+1}=\emptyset$, so the translation map sends $\Pi_k$ into
+$\Pi_{k+1}$ and the base point to itself; the composite sends $\Pi_0$ into itself. Since $\Pi_0$ is acyclic, the reduced
+homology of $\Pi_0\sqcup\{*\}$ is $\Q$ in degree $0$, generated by $[\mathrm{pt}]-[*]$, on which $h_B$ is the identity.
+
+(ii) The long exact sequence of the pair, with $\Pi_k$ acyclic and $\partial_u\Pi_k:=\partial^+\Pi_k\sqcup
+\partial^-\Pi_k$ having two acyclic components, gives $H_1(\Pi_k,\partial_u\Pi_k)\cong\tilde H_0(\partial_u\Pi_k)\cong\Q$
+and zero elsewhere. For the transfer we follow the proof of \cite[Lemma~5.4]{MSW26} with $C:=Z_k$, $A:=\Pi_k$,
+$\Omega:=\Pi_{k+1}$. Its hypothesis that slices are triangulated discs is used only through $H_1(\Omega)=0$ (acyclicity
+suffices), the existence of an arc from $\partial^-A$ to $\partial^+A$ (path-connectedness of a contractible
+polyhedron) and excision for a triangulated pair (simultaneous triangulation). We have $C^-=F_k^+\cup F_k^-\cup\Omega$
+and, by (d), $E'_\Omega:=\cl(C^-\setminus\Omega)=F_k^+\sqcup F_k^-$, two disjoint connected closed sets by (c), with
+$\partial^\pm A,\partial^\pm\Omega\subset F_k^\pm$. The hypotheses of the lemma become: $\Omega\cap E'_\Omega=
+\partial_u\Omega$ and $\Omega\cap Z_{k+1}^-=\partial_u\Omega$ (since $\Pi_{k+1}\cap\Pi_{k+2}=\emptyset$ by (K1));
+$A\cap C^-=\partial_uA$ since $A\cap\Omega=\emptyset$; and each $\partial^\pm A$ lies in the component $F_k^\pm$ that
+contains $\partial^\pm\Omega$. The homotopy $(x,t)\mapsto\varphi(x,t\tau_C(x))$, excision and the injectivity of the
+connecting maps then give the sign $+1$, and $\Lef(h_B)=-\operatorname{tr}(h_B|_{H_1})=-1$.
+
+Hypothesis (d) is necessary: without it $E'_\Omega$ need not contain $\partial_u\Omega$. Reversing time handles the case
+where all faces are exits.
+\end{proof}
+
+\begin{remark}\label{rem:index}
+Index $k$ with $2\le k\le n-2$ (several unstable and several stable directions) needs a degree computation on a sphere
+of dimension $k-1$ and is not treated; neither is the symbolic dynamics of \cite{MSW26} (a junction crossed by two
+tubes).
+\end{remark}
+
+%======================================================================
+\section{Planar certificates}\label{sec:planar}
+%======================================================================
+
+In the plane we take $K$ an annulus around a point $c$, cut by $p$ rational rays $c+\R_+u_k$. A CPA face equal to $-1$
+at $c$ and affine on each sector is $g(x)=N(x-c)-1$, with $N$ the gauge of a star-shaped polygon of vertices
+$c+\rho_ku_k$; the unknowns $m_k=1/\rho_k$ enter the sector gradients linearly. The block is the annulus between an
+outer and an inner gauge polygon, the slices $\Pi_k$ are the pieces of rays between them, and $W_k(x)=\sigma
+J(u_k+u_{k+1})\cdot x$ ($J$ the rotation by $\pi/2$, $\sigma=\pm1$ the sense of rotation) is the segment function. The
+exact check controls, in rational arithmetic with Bernstein subdivision: the geometry ($\det(u_k,u_{k+1})>0$, one turn,
+$0<\rho^{\rm int}_k<\rho^{\rm ext}_k$), the strict sign of $a_k\cdot V$ on every closed edge of both polygons, (T) on
+every slice and (S) on every sector.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+system & rays $p$ & margin on edges & margin (T) & margin (S)\\
+\midrule
+van der Pol, $\mu=1$ (\cref{fig:overview}a) & 96 & 0.010774 & 0.14846 & 0.25283\\
+van der Pol, time reversed & 96 & 0.010774 & 0.14846 & 0.25283\\
+perturbed cubic Hopf normal form & 48 & 0.0378 & 0.684 & 1.337\\
+\bottomrule
+\end{tabular}
+\caption{Exact planar certificates. The attracting van der Pol annulus has $\Lef=+1$ (\cref{thm:lef}(i)), the
+reversed one $\Lef=-1$ (\cref{thm:lef}(ii)). With $p=192$ rays and narrower bands the edge margin is $0.0106$.
+$p=24,48,64$ fail for van der Pol ($\delta<0$). For $p=96$ an independent verifier (Sturm sequences and resultants)
+gives the same minima and rejects five falsified annuli at the same edges.}
+\label{tab:planar}
+\end{table}
+
+In the plane these conclusions also follow from Poincaré--Bendixson, since the annulus is trapping (or repelling) and
+contains no equilibrium: the planar case validates the tool chain, it is not a new theorem. Transversal conics fitted to
+series expansions give planar annuli of the same kind without optimisation \cite{GG15}.
+
+\begin{remark}[why the edges are oblique]\label{rem:oblique}
+Axis-parallel boxes cannot do this job. If a component $V_i$ vanishes on a hyperplane $H=\{x_j=c\}$, no union $N$ of
+boxes that meets $H$ has all its boundary walls strictly transverse to $V$: at a point of $N\cap H$ where $x_i$ is
+maximal, the boundary wall has normal $e_i$ and $V_i=0$ there. For van der Pol $V_1=y$ vanishes on $\{y=0\}$, which
+every annulus around the cycle meets; the same holds in Liénard coordinates and for every mechanical system $\dot x=y$.
+Oblique (or polynomial) faces are therefore necessary, not a convenience. The argument is from companion work
+\cite{TropNotes} (unpublished).
+\end{remark}
+
+%======================================================================
+\section{The Lorenz system at \texorpdfstring{$r=18$}{r=18}}\label{sec:lorenz}
+%======================================================================
+
+\subsection{Setting}
+$V(x,y,z)=(10(y-x),\,x(18-z)-y,\,xy-\tfrac83z)$. Numerically, the periodic orbit $\Gamma^+$ through a point near
+$(2.118,0.024,17)$ has period $T\approx1.0357510$ and Floquet multipliers $\approx1.9423$, $3.67\cdot10^{-7}$ and $1$.
+
+\emph{Parameter space and mesh.} Let $X=(\R/100\Z)\times[-\tfrac{19}{64},\tfrac{19}{64}]\times[-\tfrac6{64},\tfrac6{64}]$
+with coordinates $(\theta,a,b)$, grid nodes $\theta\in\Z$, $a\in\{\pm19,\pm13,\pm6\}/64$, $b\in\{\pm6,\pm5,\pm3\}/64$, and
+its Freudenthal triangulation (15\,000 tetrahedra, 3\,600 vertices). The map $\Phi:X\to\R^3$ is affine on each
+tetrahedron with $\Phi(k,a,b)=O_k+aE_{u,k}+bE_{s,k}$ at the nodes, where $O_k$ are points of the numerical orbit and
+$E_{u,k},E_{s,k}$ its unstable and stable Floquet directions; all vertices are dyadic with denominator $2^{30}$, and the
+layer $\theta=100$ is glued to $\theta=0$ without twist. Let $K=\Phi(X)$.
+
+\emph{Faces.} In the variable $y=(x-(6,7,16))/8$, $g_{s\pm}$ have degree $3$ (20 coefficients each) and $g_{u\pm}$
+degree $4$ (35 each), all coefficients integers over $2^{34}$, found by the linear programs of \cref{sec:globalfaces}
+and rounded. Their zones in parameters are $Z_{u+}=\{a\in[\tfrac6{64},\tfrac{19}{64}]\}$,
+$Z_{u-}=\{a\in[-\tfrac{19}{64},-\tfrac6{64}]\}$, $Z_{s+}=\{b\in[\tfrac3{64},\tfrac6{64}]\}$,
+$Z_{s-}=\{b\in[-\tfrac6{64},-\tfrac3{64}]\}$; the inner side is the rest of $X$ towards the axis $a=b=0$, the outer
+surfaces are the four lateral faces of $\partial X$. Write $G_f=g_f\circ\Phi$. In degree $2$ the linear programs are
+infeasible, and $g_{u+}$ in degree $3$ gives $\delta\approx-0.19$ (floating point).
+
+\subsection{Certified inequalities}
+All the following are checked in exact rational arithmetic (\cref{app:repro}); \cref{tab:cert} lists the margins.
+\begin{itemize}[leftmargin=*]
+\item[(H0)] \emph{Orientation}: the 15\,000 Jacobians of $\Phi$ are non-zero and of the same sign.
+\item[(H1)] \emph{Injectivity}: for each of the 919\,624 pairs of tetrahedra whose bounding boxes meet,
+$\Phi(A)\cap\Phi(B)\subset\operatorname{conv}\Phi(A\cap B)$, proved by a separating plane (and, in degenerate contacts,
+a separating line in that plane); pairs with disjoint boxes have disjoint images.
+\item[(H2)] (L), (I), (O) for the four faces.
+\item[(H3)] \emph{Transverse monotonicity}: $\sigma_f\,\partial_tG_f>0$ on $Z_f$, with $t=a$ for $u\pm$, $t=b$ for
+$s\pm$ and $\sigma_{u+}=\sigma_{s+}=1$, $\sigma_{u-}=\sigma_{s-}=-1$.
+\item[(H4)] \emph{Cone condition}: the slope bounds
+\[
+\lambda_u:=\max_{f=u\pm}\frac{\sup_{Z_f}|\partial_bG_f|}{\inf_{Z_f}\sigma_f\partial_aG_f},\qquad
+\lambda_s:=\max_{f=s\pm}\frac{\sup_{Z_f}|\partial_aG_f|}{\inf_{Z_f}\sigma_f\partial_bG_f}
+\]
+satisfy $\lambda_u\lambda_s<1$.
+\item[(H5)] \emph{Angular advance}: $\theta\circ\Phi^{-1}$ is affine on each tetrahedron and
+$\nabla(\theta\circ\Phi^{-1})\cdot V\ge33.36$ on all of $K$.
+\item[(H6)] \emph{Slices}: for $\theta_k\in\{0,34,67\}$ (and also $\{0,25,50,75\}$) the vertices of the layer are
+coplanar, $n_k\cdot V>0$ on its triangles, and the tetrahedra of the two neighbouring layers lie on either side of the
+plane.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llr}
+\toprule
+condition & quantity & certified value\\
+\midrule
+(H0) & tetrahedra with positive Jacobian & 15\,000 / 15\,000\\
+(H1) & pairs tested / failures & 919\,624 / 0\\
+(H2) (L) & $\min\varepsilon_f b_\beta(\nabla g_f\cdot V)$: $u+,u-,s+,s-$ & 0.4032, 0.4789, 2.000, 1.977\\
+(H2) (I),(O) & sign margins & $\ge0.0497$\\
+(H3) & $\min\sigma_f\partial_tG_f$: $u+,u-,s+,s-$ & 4.853, 5.563, 2.885, 2.238\\
+(H4) & $\lambda_u$, $\lambda_s$, $\lambda_u\lambda_s$ & $\le0.1484$, $\le0.0802$, $\le0.01190$\\
+(H5) & $\min\dot\theta$ & 33.36\\
+(H6) & $\min n_k\cdot V$ (normalised), 3 / 4 slices & 48.56 / 30.91\\
+\bottomrule
+\end{tabular}
+\caption{Exact certificates for the Lorenz block. Each value is a lower (or upper) bound obtained from Bernstein
+coefficients over all tetrahedra concerned; they were recomputed by an independent program, which found the same
+rationals.}
+\label{tab:cert}
+\end{table}
+
+\subsection{The proof}
+\begin{lemma}[embedding]\label{lem:embed}
+$\Phi$ is a homeomorphism of $X$ onto $K$, and $\partial K=\Phi(\partial X)$ is the union of the four outer surfaces.
+\end{lemma}
+
+\begin{proof}
+If $\Phi(x)=\Phi(y)$ with $x\in A$, $y\in B$, then by (H1) $\Phi(x)\in\operatorname{conv}\Phi(A\cap B)$, so
+$\Phi(x)=\Phi(z)$ with $z\in A\cap B$, and $x=z=y$ since $\Phi$ is affine and injective on $A$ and on $B$ by (H0). A
+continuous injection of a compact space is a homeomorphism onto its image; by invariance of domain
+$\partial K=\Phi(\partial X)$, the faces $a=\pm\tfrac{19}{64}$, $b=\pm\tfrac6{64}$ of $X$.
+\end{proof}
+
+\begin{lemma}[each slice is a rectangle]\label{lem:rect}
+For every $\theta$, the set $D_\theta=\{(a,b):G_f(\theta,a,b)\le0\ \forall f\}$ is the image of a homeomorphism
+$h_\theta:[0,1]^2\to D_\theta$, continuous in $(\theta,s,t)$ and periodic in $\theta$, with $h_\theta(\{1\}\times[0,1])
+=D_\theta\cap\{G_{u+}=0\}$, $h_\theta(\{0\}\times[0,1])=D_\theta\cap\{G_{u-}=0\}$, $h_\theta([0,1]\times\{1\})=
+D_\theta\cap\{G_{s+}=0\}$ and $h_\theta([0,1]\times\{0\})=D_\theta\cap\{G_{s-}=0\}$.
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Roots.} At fixed $(\theta,b)$, $a\mapsto G_{u+}$ is negative for $a\le\tfrac6{64}$ by (I), strictly increasing on
+$[\tfrac6{64},\tfrac{19}{64}]$ by (H3), and positive at $\tfrac{19}{64}$ by (O): it has a unique root
+$\alpha_+(\theta,b)$, and $G_{u+}\le0\iff a\le\alpha_+$. Likewise $\alpha_-$, $\beta_+(\theta,a)$, $\beta_-$. These are
+continuous (simple roots of strictly monotone continuous functions) and periodic in $\theta$.
+
+(ii) \emph{Slopes.} On each tetrahedron of $Z_{u+}$, $|\partial_bG|\le M$ and $\partial_aG\ge m$ by (H4). For $b,b'$,
+the vertical segment from $(\alpha_+(b),b)$ to $(\alpha_+(b),b')$ stays in the zone, so
+$|G(\alpha_+(b),b')|\le M|b'-b|$, and monotonicity in $a$ at rate $\ge m$ gives
+$|\alpha_+(b')-\alpha_+(b)|\le(M/m)|b'-b|$. So $\alpha_\pm$ are $\lambda_u$-Lipschitz in $b$, and $\beta_\pm$ are
+$\lambda_s$-Lipschitz in $a$.
+
+(iii) \emph{Foliation.} For $s\in[0,1]$ let $a_s(\theta,b)=(1-s)\alpha_-+s\alpha_+$, which is $\lambda_u$-Lipschitz in
+$b$. Then $b\mapsto\beta_+(\theta,a_s(\theta,b))$ is a contraction (ratio $\lambda_u\lambda_s<1$) of
+$[-\tfrac6{64},\tfrac6{64}]$ into $]\tfrac3{64},\tfrac6{64}[$, with a unique fixed point $b_+(\theta,s)$; since
+$b\mapsto b-\beta_+(a_s(b))$ is increasing with slope $\ge1-\lambda_u\lambda_s$, on the curve $c_s:b\mapsto(a_s(b),b)$
+we have $G_{s+}\le0\iff b\le b_+(s)$. Similarly $b_-(\theta,s)$. On $c_s$, $G_{u\pm}\le0$ by construction, and every
+point of $D_\theta$ lies on exactly one curve, with $s=(a-\alpha_-(b))/(\alpha_+(b)-\alpha_-(b))$.
+
+(iv) $h_\theta(s,t):=(a_s(b),b)$ with $b=(1-t)b_-(s)+tb_+(s)$ is a continuous bijection $[0,1]^2\to D_\theta$ (the
+fixed points of contractions depend continuously on parameters), hence a homeomorphism, and $s=1\iff G_{u+}=0$,
+$t=1\iff G_{s+}=0$, and so on.
+\end{proof}
+
+\begin{corollary}\label{cor:torus}
+$H(\theta,s,t):=\Phi(\theta,h_\theta(s,t))$ is a homeomorphism of $(\R/100\Z)\times[0,1]^2$ onto
+$B:=K\cap\{g_f\le0\ \forall f\}$, sending $\{s\in\{0,1\}\}$ onto $B\cap\{g_{u\pm}=0\}$ and $\{t\in\{0,1\}\}$ onto
+$B\cap\{g_{s\pm}=0\}$. In particular $B$ is a solid torus in the interior of $K$ that contains the points $O_k$.
+\end{corollary}
+
+\begin{theorem}[periodic orbit of the Lorenz system]\label{thm:lorenz}
+The Lorenz system with $(\sigma,\beta,r)=(10,\tfrac83,18)$ has a periodic orbit in $B$, along which $\theta$ increases by
+$100$ in one period.
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Block.} By \cref{lem:embed}, (O) and (I), $B\subset\operatorname{int}K$ and $B\cap\{g_f=0\}\subset\Phi(Z_f)$,
+where $\varepsilon_f\nabla g_f\cdot V>0$ by (L); \cref{prop:global} applies: $B$ is an isolating block with
+$B^-=B\cap\{g_{u+}=0\}\cup B\cap\{g_{u-}=0\}$ and $B^+=B\cap\{g_{s+}=0\}\cup B\cap\{g_{s-}=0\}$.
+
+(2) \emph{Segments.} Take the slice indices $0=\theta_0<\theta_1<\theta_2<100$ (or the four indices of (H6)),
+$K_k=\Phi([\theta_k,\theta_{k+1}]\times[-\tfrac{19}{64},\tfrac{19}{64}]\times[-\tfrac6{64},\tfrac6{64}])$ and
+$s_k=n_k\cdot(x-O_{\theta_k})$. (K1) follows from \cref{lem:embed}. (K2): the slice $S_k$ lies in the plane
+$\{s_k=0\}$ and the tetrahedra touching it lie on either side (H6); the other tetrahedra are compact and disjoint from
+$S_k$. (T) is (H6). (S): on $K_k$ take the real lift $W_k$ of $\theta\circ\Phi^{-1}$ with values in
+$[\theta_k,\theta_{k+1}]$; it is CPA with $D^+W_k\ge33.36$ by (H5) and \cref{lem:dini}. \Cref{thm:loop} gives a loop of
+segments.
+
+(3) \emph{Topology.} By \cref{cor:torus}, $\Pi_k=H(\{\theta_k\}\times[0,1]^2)$ is a disc (a); $\partial^\pm\Pi_k=
+H(\{\theta_k\}\times\{1\text{ or }0\}\times[0,1])$ are two disjoint arcs (b); $F_k^\pm=H([\theta_k,\theta_{k+1}]\times
+\{1\text{ or }0\}\times[0,1])$ are disjoint squares (c); and $\partial^\pm\Pi_{k+1}$ lies in the closure of
+$H([\theta_k,\theta_{k+1}[\times\{1\text{ or }0\}\times[0,1])=F_k^\pm\setminus\Pi_{k+1}$ (d). All these sets are
+semi-algebraic, hence simultaneously triangulable. \Cref{thm:lef}(ii) gives $\Lef(h_B)=-1$ and \cref{thm:msw} a periodic
+orbit in $B$ running once through the loop. It is not an equilibrium since $\dot\theta>0$ on $B$.
+\end{proof}
+
+\subsection{A family of periodic orbits}
+The field is affine in $r$: $V=V_0+rV_1$ with $V_1=(0,x,0)$. Fixing the block, the conditions (L), (I),
+(O), (H5), (H6) become Bernstein coefficients affine in $r$, while (H0)--(H4) do not depend on $r$.
+Rerunning the fixed-block checker at $r=4499/250$ and $r=4501/250$ passes all twelve checks, so by
+convexity the same block $B$ gives a periodic orbit for every $r\in[17.996,18.004]$. A block that moves
+with $r$ goes much further.
+
+\begin{theorem}[a certified family]\label{thm:family}
+For every $r\in[17.5,19.5]$ the Lorenz system with $\sigma=10$, $\beta=8/3$ has a periodic orbit in a solid
+torus $B(r)$, along which the angular coordinate of the block increases by $100$ in one period.
+\end{theorem}
+
+\begin{proof}
+Take a centre $r_c\in\{18,19\}$ and $s=2(r-r_c)\in[-1,1]$. Each slice $\theta=k$ of the mesh is translated
+by a dyadic vector $d_k$ (a rounded numerical derivative of the orbit in $r$, on the $2^{-24}$ grid), so
+the vertices are affine in $s$, and each face is $g^0_f+s\,g^1_f$ with coefficients on the $2^{-34}$ grid,
+found by one linear program per face. Then every quantity in (H0)--(H6) is a polynomial in the barycentric
+coordinates of a tetrahedron and in $s$. The checkers expand it in the tensor Bernstein basis of the
+simplex times $[-1,1]$, with the degree in $s$ read off the construction: $d+2$ for (L), $d+1$ for (I),
+(O), (H3) and the numerators of (H4), $4$ for (H5), $2$ for $n_k\cdot V$ in (H6). (H0) is affine in $s$,
+since each tetrahedron spans two consecutive layers, so its two endpoints suffice; the same holds for the
+side conditions of (H6), whose normals do not move. In (H1), separating planes with a fixed normal give
+tests affine in $s$; moving normals give polynomials of degree at most $4$, checked in degree $6$. All
+decisions are taken in exact rational arithmetic. Thus for each fixed $r$ in the interval the frozen block
+satisfies (H0)--(H6) with the margins of \cref{tab:family}, and the proof of \cref{thm:lorenz} applies
+verbatim. The two intervals meet at $r=18.5$ and are closed.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+condition & $r_c=18$ ($r\in[17.5,18.5]$) & $r_c=19$ ($r\in[18.5,19.5]$)\\
+\midrule
+(H1) pairs tested / failures & 5\,302\,030 / 0 & 5\,469\,752 / 0\\
+(H2) (L) margins $u+,u-,s+,s-$ & 0.2683, 0.2905, 1.810, 1.947 & 0.3066, 0.2471, 1.954, 1.902\\
+(H2) (I),(O) margins & $\ge0.038$ & $\ge0.049$\\
+(H4) $\lambda_u\lambda_s$ & $\le0.0317$ & $\le0.0173$\\
+\bottomrule
+\end{tabular}
+\caption{Moving-tube certificates (rounded display of exact rationals). Files in
+\texttt{code/continuation-conley/} and \texttt{code/tube-review/}.}
+\label{tab:family}
+\end{table}
+
+\begin{remark}[status of the family certificate]\label{rem:continuation}
+The moving-tube checkers were reviewed line by line on 21 December 2026 and re-run for both centres
+(about 25 minutes per centre on one machine). A random-point test compares each tensor Bernstein expansion
+with direct exact evaluation, and detects a degree in $s$ lowered by one. Two defects were found and corrected for this version. First, the checkers rebuilt the mesh by a
+floating-point integration in each process. On another machine the rebuilt mesh differed from the archived
+one at $36$ vertices of slice $75$, by a few units of $2^{-30}$. The integer data (vertices, $d_k$, face
+coefficients) are now frozen in \texttt{code/tube-review/pinned/}; the checkers load them, verify their
+SHA-256 digests and cannot run any floating-point integration. Second, the coplanarity of the slices was
+not tested by the tube checker; it is now tested exactly at $s=-1,0,1$. With these corrections the full
+exact chain was re-run for both centres; every check passes with the same exact rationals as before.
+For $r_c=17$ the four linear programs are infeasible: the continuation lost the orbit (slice displacement
+about $64$). Nothing is claimed below $r=17.5$.
+\end{remark}
+
+\begin{remark}[one slice]
+By \cref{cor:torus} and (H5), after reparametrising time by $\theta$, $B$ is a periodic isolating segment in the sense of
+Srzednicki \cite{Srz94}, with exit set $S^1\times\{0,1\}\times[0,1]$ and Lefschetz number $\chi([0,1]^2)-\chi(\{0,1\}
+\times[0,1])=-1$; his theorem would give the same conclusion with a single slice. The reparametrisation goes through the
+merely Lipschitz chart $\Phi$, and we have not checked that this fits his framework; the proof above does not use it.
+\end{remark}
+
+\begin{remark}[a corrected mesh]\label{rem:mesh}
+A first version of the mesh cut the prisms between layers inconsistently: on 2\,045 of the 8\,415 lateral faces the two
+neighbouring prisms used different diagonals, leaving thin gaps and overlaps, and the injectivity test (H1) failed on
+3\,440 pairs. The Freudenthal triangulation used here makes the diagonal of a lateral face depend only on the face; all
+certificates were redone on it, with the same vertices and the same 110 coefficients. This is why (H0)--(H1) are part
+of the certificate and not an afterthought.
+\end{remark}
+
+%======================================================================
+\section{The amplitude of the van der Pol cycle}\label{sec:vdp}
+%======================================================================
+
+For $\mu>0$ the van der Pol equation $\ddot x-\mu(1-x^2)\dot x+x=0$ has a unique limit cycle; let $A(\mu)$ be its
+amplitude, the maximum of $|x|$ on it. Odani \cite{Oda00} suggested from numerical experiments that
+$2<A(\mu)<2.0235$ for every $\mu>0$; the lower bound has recently been proved by Liu and Zhuang \cite{LZ26}, also with
+Bernstein coefficients in exact arithmetic. Published upper bounds valid for all $\mu>0$ are $\sqrt5$ \cite{YZ15} and $2.0976$
+\cite{CL17}; the value $2.0672$ of \cite{TMS15} rests in part on numerical evidence, by its authors' own account.
+A preprint of Yan \cite{Yan26}, dated 5 December 2026 and not refereed as far as we know, announces a proof of the full
+conjecture, $2<A(\mu)<2.0235$ for all $\mu>0$, and of the uniqueness of the maximum of $A$. If it is correct, it
+supersedes the bound below, which we keep as a test of the linear programs of \cref{sec:planar}. The method is different:
+\cite{Yan26} encloses the two half-orbits by polynomial barriers and we compute one trapping polygon per parameter interval.
+
+\begin{proposition}\label{prop:vdp}
+Let $\mu$ range over an interval $[\mu_0,\mu_1]$, and let $C$ be a closed polygon around the origin such that the field
+$V_\mu(x,y)=(y,\,\mu(1-x^2)y-x)$ points strictly into $C$ on every edge for $\mu=\mu_0$ and $\mu=\mu_1$. Then
+$A(\mu)\le\max_{(x,y)\in C}x$ for all $\mu\in[\mu_0,\mu_1]$.
+\end{proposition}
+
+\begin{proof}
+$V_\mu$ is affine in $\mu$, so the inward condition on each edge (a sign condition on $\nu\cdot V_\mu$, $\nu$ the outer
+normal) holds on the whole interval once it holds at both ends. The region $D$ bounded by $C$ is then positively
+invariant. Every orbit other than the origin tends to the unique limit cycle, so the cycle lies in $\cl D$. Finally
+$V_\mu(-x,-y)=-V_\mu(x,y)$, so the image of the cycle under $(x,y)\mapsto(-x,-y)$ is again a limit cycle, hence the same
+one; thus $A(\mu)$ is the maximum of $x$ on the cycle, which is at most $\max_C x$.
+\end{proof}
+
+\begin{remark}\label{rem:vdp-continuation}
+\Cref{prop:vdp} is the case ``field affine in the parameter, block fixed'' of a continuation principle for isolating
+blocks in companion notes \cite{ContNotes} (Co-C1 there): sign conditions certified by Bernstein coefficients in the
+joint variables $(x,\lambda)$ hold for every parameter in an interval, and a family of blocks that moves with the
+parameter is allowed. \Cref{rem:continuation} uses the same principle for Lorenz. We keep the short proof above, which
+needs only convexity in $\mu$.
+\end{remark}
+
+\begin{theorem}\label{thm:vdp}
+For every $\mu\in[1,10]$ the amplitude of the van der Pol limit cycle satisfies $A(\mu)\le 2.0598$.
+\end{theorem}
+
+\begin{proof}
+Cut $[1,10]$ into $100$ intervals: steps of $1/20$ on $[1,2]$ and $1/10$ on $[2,10]$. On each interval
+$[\mu_0,\mu_1]$ we give a star-shaped polygon $C$ with $8\,000$ vertices $P_k=\rho_k(\cos\theta_k,\sin\theta_k)$ on
+uniformly spaced rays; the directions are rational with denominator $2^{24}$ and the radii $\rho_k$ are rounded outwards
+to multiples of $2^{-30}$. On each edge $[P_k,P_{k+1}]$, $\nu_k\cdot V_\mu$ is a cubic polynomial in the edge parameter;
+its Bernstein coefficients are computed in rational arithmetic for $\mu=\mu_0$ and $\mu=\mu_1$ and are all negative.
+\Cref{prop:vdp} then gives $A(\mu)\le\max_k x(P_k)$ on the interval. Over the $100$ intervals the largest of these
+maxima is $2.05979400\ldots$, computed exactly.
+\end{proof}
+
+The polygons are found by the linear program of \cref{sec:planar} with a trust region: a narrow band of radii is
+re-centred on the previous solution and the bound on $\max|x|$ is lowered step by step. The search and the exact check
+took $77$ minutes on four cores, between $90$ and $620$ seconds per interval. A later run of the same algorithm
+(interior-point solver with a simplex fallback, nine processes) certified the same $100$ intervals in $18$ minutes with the
+same largest maximum; about half of the gain comes from the number of processes. The numerical amplitude is largest near
+$\mu=3.3$, where it is about $2.0234$, so the gap to the truth is about $0.036$, against $0.074$ for the bound
+$2.0976$ of \cite{CL17}.
+
+\begin{remark}
+\Cref{thm:vdp} is not a uniform bound: \cite{YZ15,CL17,Yan26} hold for all $\mu>0$, ours only on $[1,10]$. The ranges $\mu<1$
+and $\mu>10$ need an asymptotic argument (or a different chart for the relaxation regime). Reaching Odani's $2.0235$
+would need faces that follow the cycle more closely, for instance polynomial arcs of degree $2$ or $3$ in place of
+straight edges; we have not tried. The $100$ certificates were checked a second time, in exact arithmetic, by
+independently written code (32 seconds); it accepts all of them and finds the same largest maximum,
+$4638243747506025/2^{51}\approx2.0597940009$.
+\end{remark}
+
+\section{Conclusion}\label{sec:conclusion}
+An isolating block need not be designed by hand: each of its faces can be the unknown of a linear program, and
+Bernstein coefficients make every sign condition a finite list of rational inequalities. For the Lorenz system at
+$r=18$ this gives a block with four polynomial faces, cut by three slices, and in the plane it gives the
+amplitude bound $2.0598$ for the van der Pol cycle on $\mu\in[1,10]$, weaker than the bound announced in \cite{Yan26}. For Lorenz the certificate proves existence
+and one winding around the block, and two moving blocks extend this to every $r\in[17.5,19.5]$.
+Uniqueness and hyperbolicity remain open for these certificates.
+Further directions include
+global positivity certificates instead of a mesh, the classical parameter $r=28$, orbits with several unstable
+directions, and a formal proof of the certificates.
+
+%======================================================================
+\appendix
+\section{Certificates and how to re-run them}\label{app:repro}
+%======================================================================
+
+All files are in the folder \texttt{code/blocs/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-automatic-isolating-blocks}; the Lorenz proof is in its
+subfolder \texttt{lorenz-preuve-s10/}, whose \texttt{README.md} gives the order of the runs (about ten minutes on four
+cores). A second checker with a Rust kernel (exact, or interval arithmetic with directed rounding) gives the same
+verdicts on the frozen certificates about a hundred times faster; the rational checker remains the reference.
+{\sloppy
+\begin{itemize}[leftmargin=*]
+\item \texttt{faces\_globales\_exactes.json}: the 110 coefficients (integers over $2^{34}$, variable
+$y=(x-(6,7,16))/8$).
+\item \texttt{maillage\_conforme.npz}: the 3\,600 vertices (integers over $2^{30}$) and 15\,000 tetrahedra; SHA-256 of
+vertices then tetrahedra \texttt{08512a248b67591a554e81db925f4361}\allowbreak\texttt{8f30015a58b5652b259af6ceccd2c91c}.
+\item \texttt{injectivite\_exacte.json} (H1), \texttt{preuve\_orientation.json} (H0), \texttt{exactg\_*.json} (H2),
+\texttt{preuve\_face\_*.json} (H3--H4), \texttt{preuve\_theta.json} (H5), slices (H6), and the summary
+\texttt{preuve\_synthese.json}.
+\item Planar certificates: \texttt{certificats/vdp\_attractif\_p96.json}, \texttt{vdp\_renverse\_p96.json},
+\texttt{hopf\_perturbe\_p48.json}; checker \texttt{planar.py}, independent checker \texttt{independent\_verif.py}.
+\item Van der Pol amplitude (\cref{thm:vdp}), in \texttt{vdp-amplitude/}: the $100$ polygons
+\texttt{certificats/couverture\_1\_10.json} (SHA-256 \texttt{e6fa095771ba43723fddebd6067b2aad}\allowbreak
+\texttt{d8127a0b1d5451256ccdcc8223d2181c}), independent checker \texttt{verif\_independante.py} and its output
+\texttt{certificats/verif\_independante\_1\_10.json}.
+\end{itemize}}
+Every decision is made on rationals; floating point is used only to find candidates (linear programs, numerical orbit,
+Floquet frame). The independent referee recomputed (H2)--(H5) with separately written code (Bernstein coefficients by
+multinomial division, columns of the Jacobian by Cramer's rule) and found the same extremal rationals; it ran
+mutation tests (a shifted coefficient, a flipped sign, a moved vertex, $r=28$ in the checker), all rejected by the full
+check. A mutation tested on a single face can pass: changing the sign of the $xy$ term of $\dot z$ leaves the face
+$s_{1}^{+}$ valid, while the full check rejects the mutated field on three other faces, on $\dot\theta$ and on the
+slices. Mutation tests should therefore be run on the full check, not on one face. It also
+found and corrected a sign error in the code of the slice test (the value now in \cref{tab:cert} is the true minimum).
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content. Each computation was redone by independently written code. The figures were drawn from
+the certificate files.
+
+\begin{thebibliography}{99}
+\bibitem{BKM07} E.~Boczko, W.~D.~Kalies, K.~Mischaikow, Polygonal approximation of flows,
+Topology Appl.\ 154 (2007), 2501--2520. \doi{10.1016/j.topol.2006.04.033}
+\bibitem{BQ21} J.~B.~van den Berg, E.~Queirolo, A general framework for validated continuation of periodic orbits in
+systems of polynomial ODEs, J.\ Comput.\ Dyn.\ 8 (2021), 59--97. \doi{10.3934/jcd.2021004}
+\bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczyński, CAPD::DynSys: a flexible C++ toolbox for rigorous
+numerical analysis of dynamical systems, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 101 (2021), 105578.
+\doi{10.1016/j.cnsns.2020.105578}
+\bibitem{CDHLV25} K.~E.~M.~Church, J.-Y.~Dai, O.~Hénot, P.~Lappicy, N.~Vassena, Global continuation of stable periodic
+orbits in systems of competing predators, arXiv:2504.03058, 2025.
+\bibitem{CL17} Y.~Cao, C.~Liu, The estimate of the amplitude of limit cycles of symmetric Liénard systems, J.\
+Differential Equations 262 (2017), 2025--2038. \doi{10.1016/j.jde.2016.10.034}
+\bibitem{ContNotes} Companion notes, \emph{Certified continuation of isolating blocks along a parameter}, research
+notebook, \S\S865--867, December 2026.
+
+\bibitem{DualNotes} Companion notes, \emph{Duality between isolating walls and invariant measures}, research notebook,
+\S\S972--974, December 2026, unpublished.
+\bibitem{FGMMP15} L.~Fribourg, E.~Goubault, S.~Mohamed, M.~Mrozek, S.~Putot, A topological method for finding invariant
+sets of continuous systems, in: Reachability Problems (RP 2015), LNCS 9328, Springer, 2015, 63--75.
+\doi{10.1007/978-3-319-24537-9_7}
+\bibitem{FGMMP21} L.~Fribourg, E.~Goubault, S.~Mohamed, M.~Mrozek, S.~Putot, A topological method for finding invariant
+sets of continuous systems, Inform.\ and Comput.\ 277 (2021), 104581. \doi{10.1016/j.ic.2020.104581}
+\bibitem{FGPM16} L.~Fribourg, E.~Goubault, S.~Putot, S.~Mohamed, A topological method for finding invariant sets of
+switched systems, in: Proc.\ HSCC 2016, ACM, 61--70. \doi{10.1145/2883817.2883822}
+\bibitem{GG15} H.~Giacomini, M.~Grau, Transversal conics and the existence of limit cycles, J.\ Math.\ Anal.\ Appl.\
+428 (2015), 563--586. \doi{10.1016/j.jmaa.2015.03.015}
+\bibitem{GH13} P.~Giesl, S.~Hafstein, Construction of a CPA contraction metric for periodic orbits using semidefinite
+optimization, Nonlinear Anal.\ 86 (2013), 114--134. \doi{10.1016/j.na.2013.03.012}
+\bibitem{GH15} P.~Giesl, S.~Hafstein, Review on computational methods for Lyapunov functions, Discrete Contin.\ Dyn.\
+Syst.\ Ser.\ B 20 (2015), 2291--2331. \doi{10.3934/dcdsb.2015.20.2291}
+\bibitem{GJPS14} E.~Goubault, J.-H.~Jourdan, S.~Putot, S.~Sankaranarayanan, Finding non-polynomial positive invariants
+and Lyapunov functions for polynomial systems through Darboux polynomials, in: Proc.\ American Control Conference 2014,
+3571--3578. \doi{10.1109/ACC.2014.6859330}
+\bibitem{Haf07} S.~F.~Hafstein, An algorithm for constructing Lyapunov functions, Electron.\ J.\ Differential
+Equations, Monograph 08, 2007. \doi{10.58997/ejde.mon.08}
+\bibitem{Loj64} S.~Łojasiewicz, Triangulation of semi-analytic sets, Ann.\ Scuola Norm.\ Sup.\ Pisa (3) 18 (1964),
+449--474.
+\bibitem{LZ26} C.~Liu, Z.~Zhuang, A strict amplitude lower bound for the van der Pol equation and extensions to
+symmetric Liénard systems, arXiv:2609.27305, 2026.
+\bibitem{MS14} I.~R.~Manchester, J.-J.~E.~Slotine, Transverse contraction criteria for existence, stability, and
+robustness of a limit cycle, Systems Control Lett.\ 63 (2014), 32--38. \doi{10.1016/j.sysconle.2013.10.005}
+\bibitem{MSTW22} M.~Mrozek, R.~Srzednicki, J.~Thorpe, T.~Wanner, Combinatorial vs.\ classical dynamics: recurrence,
+Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 108 (2022), 106226. \doi{10.1016/j.cnsns.2021.106226}
+\bibitem{MSW26} M.~Mrozek, R.~Srzednicki, T.~Wanner, On detecting periodic orbits and Lorenz-like chaotic dynamics,
+arXiv:2612.02185, 2026.
+\bibitem{Oda00} K.~Odani, On the limit cycle of the Liénard equation, Arch.\ Math.\ (Brno) 36 (2000), 25--31.
+\bibitem{San12} S.~Sankaranarayanan, Change-of-bases abstractions for non-linear systems, arXiv:1204.4347, 2012.
+\bibitem{Srz94} R.~Srzednicki, Periodic and bounded solutions in blocks for time-periodic nonautonomous ordinary
+differential equations, Nonlinear Anal.\ 22 (1994), 707--737. \doi{10.1016/0362-546X(94)90223-2}
+\bibitem{SSM05} S.~Sankaranarayanan, H.~B.~Sipma, Z.~Manna, Scalable analysis of linear systems using mathematical
+programming, in: VMCAI 2005, LNCS 3385, Springer, 2005, 25--41. \doi{10.1007/978-3-540-30579-8_2}
+\bibitem{SW14} T.~Stephens, T.~Wanner, Rigorous validation of isolating blocks for flows and their Conley indices,
+SIAM J.\ Appl.\ Dyn.\ Syst.\ 13 (2014), 1847--1878. \doi{10.1137/140971075}
+\bibitem{TMS15} N.~Turner, P.~V.~E.~McClintock, A.~Stefanovska, Maximum amplitude of limit cycles in Liénard systems,
+Phys.\ Rev.\ E 91 (2015), 012927. \doi{10.1103/PhysRevE.91.012927}
+\bibitem{TropNotes} Companion notes, \emph{Tropical signs and isolating blocks}, research notebook, \S\S876--880,
+December 2026, unpublished.
+\bibitem{Tuc02} W.~Tucker, A rigorous ODE solver and Smale's 14th problem, Found.\ Comput.\ Math.\ 2 (2002), 53--117.
+\doi{10.1007/s002080010018}
+\bibitem{TW26} J.~Thorpe, T.~Wanner, Global dynamics via multivector fields on Lefschetz complexes, arXiv:2612.08978,
+December 2026.
+\bibitem{Yan26} Z.~Yan, Strict unimodality of the limit-cycle amplitude of the van der Pol oscillator, preprint, Zenodo,
+5 December 2026. \doi{10.5281/zenodo.24857297}
+\bibitem{YZ15} L.~Yang, X.~Zeng, An upper bound for the amplitude of limit cycles in Liénard systems with symmetry, J.\
+Differential Equations 258 (2015), 2701--2710. \doi{10.1016/j.jde.2014.12.021}
+\bibitem{ZG04} P.~Zgliczyński, M.~Gidea, Covering relations for multidimensional dynamical systems, J.\ Differential
+Equations 202 (2004), 32--58. \doi{10.1016/j.jde.2004.03.013}
+\end{thebibliography}
+\end{document}

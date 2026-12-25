@@ -1,0 +1,2 @@
+it 1: lignes actives 60000, delta 2.0000, min sur toutes les lignes 1.9475, violées 0
+{"statut": 0, "delta_actif": 2.0, "delta_vrai": 1.9474796452228134, "face": "s-", "degre": 3, "rc": 18.0, "h": 0.5, "NS": 5, "iterations": 1, "t": 57.7, "deplacement_max_tranche": 1.1165949315703383}
