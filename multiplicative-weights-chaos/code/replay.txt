@@ -1,0 +1,4 @@
+judge_arb.py: OK
+witness.json: OK
+PROVED tests ['M', 'M', 'M', 'M', 'M'] period 1 edges [True, True, True, True, True] disjoint True rho >= 1.3802775690950841 h(F) >= 0.3222846159691971
+ALL CHECKED (1 certificate(s))

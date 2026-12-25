@@ -1,0 +1,528 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153D5A}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Chaos on a basin boundary in exponential multiplicative weights},pdfauthor={Sameh Mohamed}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\logit}{logit}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\G}{\Gamma}
+\newcommand{\La}{\Lambda}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title[Chaos on a basin boundary in exponential MWU]{Chaos on a basin boundary in exponential\\ multiplicative weights}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026 (version 4)}
+\keywords{multiplicative weights, learning in games, basin boundary, metric entropy, initial uncertainty, computer-assisted proof}
+\begin{abstract}
+For simultaneous exponential multiplicative weights in every strict two-player,
+two-action anti-coordination game, at arbitrary positive constant learning rates,
+the profiles avoiding both strict pure equilibria in the limit form the graph
+of an increasing homeomorphism. For an explicit box of costs and unequal rates,
+this curve contains a compact set conjugate to a one-sided shift of entropy
+$\log\rho$, where $\rho^4=\rho^3+1$ and $\rho>1$. The set and its basin of approach
+have Hausdorff dimension less than $1/2$. Observing only whether one player's
+probability exceeds $1/2$ retains the entire entropy of the associated Markov law.
+A single uniform initial perturbation of the other player's probability gives
+either pure limit with equal probability. The total observable entropy then grows
+as $\Theta(\log(1/\delta))$ with inverse noise amplitude, while the asymptotic
+rate is zero at each fixed small amplitude. Only five planar covering tests
+require interval computation.
+\end{abstract}
+\maketitle
+
+\section{Introduction: two kinds of long-run behaviour}
+
+Does a chaotic orbit in a learning rule describe what a typical pair of players sees?
+For exponential multiplicative weights, Palaiopanos, Panageas and Piliouras
+\cite[Corollary~5.6 and Section~6]{PPP} obtained Li--Yorke chaos in a symmetric
+two-player congestion game and asked about generic initial conditions. Their example
+uses identical starting strategies and a common step.
+
+We answer in two parts. In every strict two-action anti-coordination game, at all constant learning rates, the initial profiles that do not converge to a pure equilibrium form a single curve. For an explicit box of games, this curve carries a chaotic set, and we measure how much of it an observer can see.
+
+Two results are close to the first theorem below. For two-player linear
+congestion games on two links, with the same costs and the same step for both
+players, Chotibut, Falniowski, Misiurewicz and Piliouras \cite{CFMP} proved
+chaos on the invariant diagonal for large steps and unequal links. They also
+proved that every profile off the diagonal converges to a pure equilibrium
+\cite[Corollary~4.7]{CFMP}. For symmetric $2\times2$ games with two asymmetric
+pure equilibria and a common step, Wang et al.\ \cite[Theorem~1, Part~II]{WALZM}
+proved convergence to a pure equilibrium from all nonidentical interior profiles,
+at every step size, and left unequal steps open. In both settings the
+exceptional set is the diagonal, so chaos requires identical starting
+strategies. Theorem~\ref{basins} needs no symmetry of the costs and allows
+unequal steps. The exceptional curve is then no longer explicit, and an order
+argument replaces the invariant diagonal. Theorem~\ref{chaos} shows that chaos
+on this curve persists for unequal steps.
+
+In nonatomic two-link routing games, a one-dimensional map describes the
+population. Period doubling, chaos and positive entropy are proved in
+\cite{CFMPneurips}, the coexistence of equilibrium stability and chaos for
+regularized learning in \cite{BCK}, and a comparison with other discrete
+versions of the replicator dynamics in \cite{FM}. Natural measures of such maps
+are studied in \cite{BCF}. For zero-sum games, Cheung and Piliouras \cite{CP}
+proved Lyapunov chaos of the same algorithm in the space of cumulative payoffs.
+Metaxas and Sapsis \cite{MS} study the bifurcations of a
+two-dimensional risk-sensitive variant for a population. Here each player has a
+separate probability. The reference measure on starting profiles is area on the
+whole square.
+
+We first describe both basins for arbitrary strict anti-coordination games.
+We then certify a symbolic subsystem away from equal learning rates. Its dynamics
+is visible through one threshold. Measuring a single noisy initial coordinate
+lets us quantify how long that observation retains its entropy. No perturbation
+is applied during play.
+
+\subsection*{Game and update}
+Each player $i=1,2$ chooses action $1$ with probability $p_i$.
+Let $c_i(a,j)$ be the cost to player $i$ of action $a$ against opponent action
+$j$, and put
+\[
+ A_i=c_i(0,0)-c_i(1,0)>0,\qquad
+ B_i=c_i(1,1)-c_i(0,1)>0 .
+\]
+Thus the unique best reply to each pure action is its opposite. At each step
+each action probability is multiplied by the exponential of $-\eta_i$ times
+its expected cost, then normalized, with $\eta_i>0$ constant. Both players use
+the current profile. Write $T$ for this map of the closed square. The open square
+is invariant, as are the edges. In logits $x_i=\logit p_i=\log(p_i/(1-p_i))$
+the ratio of the two weights gives
+\begin{equation}\label{map}
+ F_i(x)=x_i+\eta_i[A_i-(A_i+B_i)\sigma(x_{3-i})],
+ \qquad \sigma(z)=(1+e^{-z})^{-1}.
+\end{equation}
+
+\begin{theorem}[Two basins]\label{basins}
+For every such game and pair of rates, the set $\G$ of initial profiles
+converging to neither $(1,0)$ nor $(0,1)$ is the graph of a strictly increasing
+homeomorphism of $[0,1]$. It is forward invariant and has Hausdorff and box
+dimensions one. Points strictly below the graph converge to $(1,0)$ and points
+strictly above converge to $(0,1)$. The only invariant probabilities with
+positive-area empirical basins are the two corresponding point masses.
+\end{theorem}
+
+\begin{proof}
+Center logits at the mixed equilibrium $x^*$ given by
+$\sigma(x^*_{3-i})=A_i/(A_i+B_i)$. In the centered coordinates $(u,v)$ the map is
+\[
+ (u,v)\mapsto (u-f(v),v-g(u)),
+\qquad f(v)=\eta_1(A_1+B_1)(\sigma(x_2^*+v)-\sigma(x_2^*)),
+\]
+with the analogous $g$. Both functions are bounded, vanish at zero and
+have strictly positive derivative. If $u\ge0\ge v$ away from the origin,
+both inequalities become strict after one step at most. Subsequent increments
+move the two coordinates apart by amounts bounded below by the first
+strict increments. Thus the orbit converges in probabilities to $(1,0)$.
+The opposite quadrant gives $(0,1)$. These basins in the interior are open
+since entry into the respective strict quadrant is necessary and sufficient.
+
+Exceptional orbits have equal strict signs at each iterate except at the fixed
+origin. Since the two terms in $u-f(v)$ then have the same sign,
+$|u'|\le\max(|u|,\|f\|_\infty)$, and likewise for $v$. Both logits stay bounded.
+For two initial points with $a=u_2-u_1\ge0$ and $b=v_1-v_2\ge0$,
+\begin{equation}\label{order}
+ a'=a+f(v_1)-f(v_2),\qquad b'=b+g(u_2)-g(u_1).
+\end{equation}
+Both gaps are nondecreasing. If both orbits are exceptional, their union
+lies in a bounded rectangle where $f',g'\ge\kappa>0$. Thus $a+b$ grows
+by a factor of at least $1+\kappa$ per step unless both gaps vanish.
+Distinct exceptional points cannot be ordered in this way.
+
+Each vertical line meets both basins. For fixed $u$, a sufficiently negative
+$v$ stays below $-1$ for enough steps to make $u$ positive, by boundedness
+of $g$ and the increment $-f(-1)>0$ available at each step. The upper end
+is symmetric. Connectedness and the gap argument give exactly one exceptional
+point, and likewise on every horizontal line. The resulting strictly increasing
+bijection is a homeomorphism and extends to both equal-action corners.
+These are fixed, while on every open edge the free logit has a nonzero constant
+increment toward a strict equilibrium.
+
+Parameterizing by $p_1+p_2$ gives a bi-Lipschitz curve, since its two coordinates
+are increasing. Its area vanishes. The two basins therefore account for
+area-almost every empirical limit. Both have positive area.
+\end{proof}
+
+Every invariant probability is supported on $\G\cup\{(1,0),(0,1)\}$.
+Indeed, distance to this closed union tends to zero along every orbit.
+Its integral is constant under iteration for an invariant probability,
+so dominated convergence gives the assertion. Thus any ergodic measure
+of positive entropy must live on the curve.
+
+For equal costs in own-action notation and equal rates the diagonal is invariant.
+Interior points on it cannot converge to either off-diagonal equilibrium,
+so the theorem identifies the entire exceptional curve with the diagonal
+and recovers the dichotomy of \cite{CFMP,WALZM} for these games.
+This applies in particular to the two-link example of \cite{PPP} with costs
+$\ell/4$ and $7\ell/20$ at load $\ell$. It gives no genericity assertion for
+larger games. Relabeling the second player's actions also yields a decreasing
+separator for strict coordination games.
+
+\section{An explicit box of asymmetric games}
+
+Use the following intervals independently for each player, in the order
+\emph{own action, opponent action}. All terminating decimals denote rationals.
+\begin{equation}\label{box}
+ (c_i(a,j))_{a,j=0,1}\in
+ \begin{pmatrix}
+  .50\pm .00002 & .25\pm .00001\\
+  .35\pm .00001 & .70\pm .00002
+ \end{pmatrix},
+ \qquad
+ \eta_1=40\pm .001,\quad \eta_2=34\pm .001 .
+\end{equation}
+These are ten independently varying entries. Their effects on the map need
+not be independent. The central game is the two-link game above.
+Write $\rho>1$ for the root of $\rho^{-1}+\rho^{-4}=1$.
+
+\begin{theorem}[A thin symbolic subsystem]\label{chaos}
+For every fixed choice in \eqref{box} there is a compact invariant
+$\La\subset\G\cap(0,1)^2$ conjugate to the one-sided shift on
+\begin{equation}\label{graph}
+ 0\longrightarrow 0,\qquad
+ 0\longrightarrow 1\longrightarrow 2\longrightarrow 3\longrightarrow 0 .
+\end{equation}
+Its topological entropy is $\log\rho$ and an ergodic probability $\nu$ on it
+has that metric entropy. With $\bb=\{p:\operatorname{dist}(T^np,\La)\to0\}$,
+\[
+ \bb=\bigcup_{n\ge0}T^{-n}\La,\qquad
+ \frac{\log\rho}{\log 7}\le\HH\La=\HH\bb
+ \le\frac{\log\rho}{\log(1.94)}<\tfrac12 .
+\]
+\end{theorem}
+
+The entropy claim concerns this subsystem. The basin $\bb$ requires pointwise
+approach and does not refer to convergence of time averages.
+
+\subsection*{A finite covering certificate}
+Let $Q=[-1,1]^2$. In the uncentered logits of \eqref{map} use the four charts
+$N_i=c_i^{\circ}+M_i Q$ given below. Here $c_i^{\circ}$ denotes a chart center.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$i$ & $1024(c_i^{\circ})^\top$ & first row of $1024 M_i$ & second row of $1024 M_i$ & $a_i$\\
+\midrule
+0 & $(-1125,-1125)$ & $(-226,-226)$ & $(208,-208)$ & $2.1$\\
+1 & $(-1684,-1618)$ & $(-14,-45)$ & $(13,-40)$ & $1.8$\\
+2 & $(262,224)$ & $(-50,75)$ & $(44,70)$ & $4.2$\\
+3 & $(-7218,-6329)$ & $(-259,-284)$ & $(245,-255)$ & $0.9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrices are nonsingular. The first-coordinate projections are disjoint,
+with endpoints multiplied by $1024$ given respectively by
+$[-1577,-673],[-1743,-1625],[137,387],[-7761,-6675]$.
+
+\begin{lemma}[Computer-assisted covering]\label{cover}
+For each of the five edges $i\to j$ in \eqref{graph}, $F(N_i)\supset N_j$.
+\end{lemma}
+\begin{proof}
+Set $G_{ij}(z)=M_j^{-1}(F(c_i^\circ+M_i z)-c_j^\circ)$.
+For $k=1,2$ and $s=\pm1$ the verified face inequalities are
+\begin{equation}\label{faces}
+ s\,d_{ij,k}\,(G_{ij}(z))_k>1\qquad (z\in Q,\ z_k=s),
+\end{equation}
+where $d_{00}=d_{01}=(1,-1)$ and $d_{12}=d_{23}=d_{30}=(1,1)$.
+For any $q\in Q$, the components of $\diag(d_{ij})(G_{ij}-q)$ have opposite
+strict signs on opposite faces. The Poincar\'e--Miranda theorem gives a zero.
+
+Here are the replay details for the twenty inequalities. Enclose the two
+increments in \eqref{map} using
+$\eta_i A_i(1-\sigma(x_{3-i}))-\eta_i B_i\sigma(x_{3-i})$.
+The two constant coefficients are intervals obtained by taking all endpoint
+products after rational cost subtraction. On each face use the following test,
+starting with $J=[-1,1]$ for the free coordinate.
+\begin{enumerate}
+\item Evaluate the source chart with the free coordinate in $J$. Enclose
+$\sigma(w)$ and $1-\sigma(w)$ by monotonicity at both endpoints of the
+logit interval, using ball arithmetic for the exponentials.
+\item Apply the increment formula and then the rational inverse target chart.
+Accept $J$ if the entire signed component in \eqref{faces} exceeds one.
+\item Otherwise repeat on the closed halves of $J$. Fail if a test is
+undecided at depth 22.
+\end{enumerate}
+All twenty tests succeed with Arb \cite{arb}. The accompanying files
+\texttt{witness.json} and \texttt{judge\_arb.py} reproduce the checks.
+The verifier chooses the orientation from face centers and then validates
+both full faces. Each of the five edges uses the face test, labeled M.
+Neither the entropy estimates printed by the verifier nor numerical orbit
+simulations enter the proof.
+\end{proof}
+
+\subsection*{Dilation over paths}
+Use $\|x\|_*=\max(|x_1|,13|x_2|/12)$.
+The coefficients $12\eta_1(A_1+B_1)/13$ and $13\eta_2(A_2+B_2)/12$
+are both between 22 and 23. In these scaled coordinates the difference
+of two images is $(I-P)$ applied to the difference of the arguments,
+where $P$ is antidiagonal. Its off-diagonal entries are the two scaled
+coefficients times $\sigma'$ at intermediate points. In particular $F$
+is globally $7$-Lipschitz in this norm since $\sigma'\le1/4$.
+
+For two points in the same chart we claim
+\begin{equation}\label{dilation}
+ \|F(x)-F(y)\|_*\ge a_i\|x-y\|_* \quad (x,y\in N_i).
+\end{equation}
+On the first three charts both logits have absolute value at most
+$W_i=1.55,1.71,0.40$, respectively. Both entries of $P$ exceed
+$1+a_i$ since $22/(2+2\cosh W_i)>1+a_i$. On the last chart both
+logits are below $-5.6$ and $23/(2+2\cosh 5.6)<0.1$.
+These comparisons follow by using
+$\sum_{j=0}^4 W^{2j}/(2j)!+W^{10}/(10!(1-W^2/132))$ as an upper bound
+on the first three hyperbolic cosines and the partial sum through degree ten as
+a lower bound on the fourth. The reverse triangle inequality proves
+\eqref{dilation}, using the lower bound on $P$ in the first three cases
+and the upper bound in the last.
+
+On the two simple circuits of \eqref{graph} the products of the factors
+are $2.1>1.94$ and $2.1\cdot1.8\cdot4.2\cdot0.9>1.94^4$.
+Repeatedly erasing circuits leaves at most three edges, so on every path of
+$n$ edges the product is at least $(0.9/1.94)^3\,1.94^n$.
+All the strict chart estimates persist on small disjoint convex enlargements.
+
+\begin{proof}[Proof of Theorem~\ref{chaos}]
+Work first in logits. For every path one can lift each finite prefix
+backwards from its last chart by Lemma~\ref{cover}. Nested compact sets
+give a realization of the infinite path. By the product estimate the
+diameter of the initial points sharing $n$ edges is at most $C\,1.94^{-n}$
+for a common constant $C$. Thus each path has a unique realization.
+The resulting map from paths is continuous and injective by the disjoint
+charts. It conjugates the shift to $F$ on its image, a compact set mapped
+onto itself since every symbol has a predecessor. The corresponding
+probability profiles form $\La$. Bounded logits imply $\La\subset\G$.
+
+Put $r=\rho^{-1}$ and $q=\rho^{-4}$. At vertex 0 give the loop probability
+$r$ and departure to 1 probability $q$. All other transitions are forced.
+The stationary weights are $(1,q,q,q)/(1+3q)$.
+The chain is irreducible and aperiodic. Its entropy rate is
+\[
+ \frac{-r\log r-q\log q}{1+3q}
+ =\frac{r+4q}{1+3q}\log\rho=\log\rho .
+\]
+This gives $\nu$ by conjugacy. The probability of any path cylinder of $n$
+edges lies between two positive constants times $\rho^{-n}$, since complete
+returns to 0 have weights $\rho^{-1}$ and $\rho^{-4}$ and end fragments
+have bounded length. Thus the number of such cylinders is comparable
+to $\rho^n$, giving the shift entropy and the upper dimension bound.
+The inequality $\rho<1.381$ follows by substitution, and $1.381^2<1.94$.
+
+For the other bound, let $d>0$ be the minimum chart separation in the
+scaled norm. A ball of radius $d\,7^{-n}/3$ meets at most one cylinder
+of $n$ edges by the Lipschitz bound. Its mass is therefore at most
+$C'\rho^{-n}$. Summing this bound over covers, with intermediate
+radii rounded up to the next scale, gives the lower dimension bound.
+Changing between logits and probabilities is bi-Lipschitz on this compact set.
+
+An orbit approaching $\La$ eventually lies in the enlarged charts. Its
+transitions eventually belong to \eqref{graph}, since otherwise a subsequence
+would limit to an orbit on $\La$ realizing a forbidden edge. Its entire tail
+therefore agrees with the unique realization of the tail itinerary, by dilation
+on the enlarged charts. This proves the basin formula.
+
+Finally, inverse images in the interior do not increase Hausdorff dimension
+even at critical points. Write $F(x,y)=(x+A-B\sigma(y),y+C-D\sigma(x))$.
+For a target $(u,v)$ eliminate $y=v-C+D\sigma(x)$ and set
+\[
+ L(x,u,v)=x+A-B\sigma(v-C+D\sigma(x))-u .
+\]
+This analytic function of $x$ is unbounded, hence each root has finite
+multiplicity $m$. Near each root of multiplicity $m$ the equation
+$\partial_x^{m-1}L=0$ gives a smooth graph over $(u,v)$ by the implicit
+function theorem. All nearby roots of \emph{the same multiplicity} lie
+on that graph. Countably many local patches over all $m$ suffice by second
+countability. The corresponding maps back to $(x,y)$ are locally Lipschitz.
+This proves the assertion for one inverse image and then for their countable
+union. The invariant boundary cannot approach the compact interior set.
+\end{proof}
+
+\section{One-bit observation and uncertainty in one initial coordinate}
+
+Let $Y\sim\nu$, let $Z$ be independent uniform on $[-1,1]$, and take
+$X=(Y_1,Y_2+\delta Z)$ in probability coordinates. For $n\ge1$ let
+\[
+ B_t(p)=\one_{\{(T^tp)_1>1/2\}},\qquad
+ H_n(\delta)=H(B_0(X),\ldots,B_{n-1}(X)),
+\]
+using Shannon entropy in nats. Only the initial state is perturbed.
+Let $\tau$ be the first entry time (including time zero) into the union
+of the two closed max-norm squares of radius $1/8$ about $(1,0),(0,1)$,
+intersected with the strategy square.
+
+\begin{theorem}[Observable entropy]\label{noise}
+Uniformly over \eqref{box}, $H_n(0)=n\log\rho+O(1)$.
+For every sufficiently small $\delta>0$ the two pure limits have probabilities
+$1/2$ each, even conditional on $Y$. Moreover
+\begin{align}
+ 0\le\delta\,7^{n-1}<10^{-6}
+ &\quad\Longrightarrow\quad H_n(\delta)=H_n(0),\label{window}\\
+ \E\tau=\Theta(\log(1/\delta)),\qquad
+ &\sup_{n\ge1}H_n(\delta)=\Theta(\log(1/\delta))
+ \qquad(\delta\downarrow0).\label{window2}
+\end{align}
+In particular
+\[
+ \lim_{n\to\infty}\lim_{\delta\downarrow0} H_n(\delta)/n=\log\rho,
+ \qquad
+ \lim_{\delta\downarrow0}\lim_{n\to\infty} H_n(\delta)/n=0 .
+\]
+\end{theorem}
+
+\begin{proof}
+On the coded set the first probability exceeds $1/2$ exactly in chart 2.
+In fact its possible infinite bit strings are precisely those with at least
+three zeros between successive ones. Necessity follows from the shortest return
+to 2. Conversely, put a 2 at every 1 of the string, a 1 immediately before
+each such 2 when that position exists, a 3 immediately after it, and a 0
+elsewhere. The gap condition makes these assignments consistent with
+\eqref{graph}.
+In the interior of a block, three consecutive bits determine the middle
+chart. A central 1 means chart 2, a 1 on the left means chart 3, a 1 on
+the right means chart 1, and three zeros mean chart 0.
+Thus the binary block entropy is bounded above by the entropy of $n$
+chart symbols and below by that of $n-2$ symbols for $n\ge3$.
+The stationary chain gives the first assertion.
+
+If $Z$ is positive or negative, the perturbed point is respectively above
+or below $\G$, proving the conditional statement by Theorem~\ref{basins}.
+Every chart has both logits in $[-8,1]$, with the same sign and absolute
+values greater than $0.1$. The corresponding probabilities lie in
+$[1/6600,3/4]$ since $e<3$. At distance at most $10^{-6}$ from these
+intervals the logit derivative is bounded by $30000$. The initial logit
+displacement in the scaled norm is therefore at most $32500\delta$.
+The Lipschitz estimate shows that under \eqref{window} the logit
+displacement for the first $n$ observations stays below $0.04$.
+The bits agree exactly and both coordinates retain the same sign in
+logits, ruling out trap entry. This proves \eqref{window} and the two
+lower bounds of \eqref{window2}.
+
+We give an elementary upper estimate uniform even conditionally on $Y$.
+In \eqref{box} the mixed logits are in $(-2,0)$ and
+$\|f\|_\infty,\|g\|_\infty<19$. An opponent probability at most $1/8$
+raises a logit by more than 2, and one at least $7/8$ lowers it by
+more than 2. Indeed $A_i=.15\pm.00003$ and $B_i=.45\pm.00003$.
+Both traps are absorbing. In centered logits, every perturbed start
+under consideration lies in $[-20,20]^2$. If both coordinates have
+the same sign, or one vanishes, a single step stays in this square by
+the bounds on $f,g$. An exit therefore occurs in opposite signs. The
+large coordinate then keeps its magnitude above 20 and drives the other
+one out to magnitude 20 on the opposite side in at most ten further
+steps. Both probabilities are then in a trap.
+
+Consequently any start with $\tau>m+10$ stays in the centered square
+up to time $m$. There $f',g'\ge4\cdot3^{-22}$, using
+$\sigma'(z)\ge e^{-|z|}/4$ and $\eta_i(A_i+B_i)>19$.
+Compare any two such starts on the same vertical line. By \eqref{order},
+the total logit gap grows at least by a factor
+$\lambda=1+4\cdot3^{-22}$ per step, and is at most 80 at time $m$.
+The initial vertical section has probability-coordinate diameter at most
+$20\lambda^{-m}$ because $\sigma'\le1/4$. Thus
+\begin{equation}\label{tail}
+ \Prob(\tau>m+10\mid Y)\le \min(1,10\delta^{-1}\lambda^{-m}).
+\end{equation}
+Summing up to $\lceil\log(10/\delta)/\log\lambda\rceil$ and then using
+the geometric tail gives the required upper bound on $\E\tau$.
+
+Once in a trap the bit is constant. The whole observation is determined
+by $\tau$, the trap index and the first $\tau$ bits. Hence
+$H_n(\delta)\le H(\tau)+(1+\E\tau)\log 2$.
+Comparison with the geometric masses $2^{-j-1}$, $j\ge0$, yields
+$H(\tau)\le(1+\E\tau)\log2$. This proves \eqref{window2} and the two limits.
+\end{proof}
+
+\paragraph{Scope.}
+The constants in \eqref{tail} are conservative. The estimate concerns
+the order of the transient as the perturbation vanishes. It gives no
+prediction for a process with fresh noise at every step. The same
+entropy orders hold for independent uniform perturbations of both
+coordinates by at most $\delta$, by conditioning also on the first
+perturbation in the vertical-section argument. The equal basin probabilities
+are asserted only for the single-coordinate experiment.
+
+\section{Conclusion}
+In every strict two-player, two-action anti-coordination game, exponential multiplicative weights with constant positive learning rates has a simple global picture: the profiles that avoid both strict pure equilibria in the limit form one curve, the graph of an increasing homeomorphism. For an explicit box of costs and unequal rates this curve carries chaos, a compact set conjugate to a one-sided shift of entropy $\log\rho$. The chaos sits on a basin boundary: the chaotic set and its basin of approach have Hausdorff dimension less than $1/2$. It is nevertheless visible. One bit per step retains the whole entropy, and a small uncertainty $\delta$ in one initial coordinate produces a transient whose observable entropy grows like $\log(1/\delta)$.
+
+The chaotic statement is proved for one explicit box of games, not for all anti-coordination games. The transient estimate gives no prediction for a process with fresh noise at every step, and the equal basin probabilities are asserted only for the single-coordinate experiment. Larger games and more players are not addressed here, and no formal verification is claimed.
+
+\section*{Verification and disclosure}
+The supplementary verifier uses Python with \texttt{python-flint} 0.9.0.
+The covering was also checked with the Rust \texttt{learning\_cover}
+implementation of \texttt{dynacert} (\url{https://github.com/Ruwad-io/dynacert}, tag v0.1.0). The independent Arb replay is sufficient
+for Lemma~\ref{cover}. The remaining arguments are mathematical proofs
+on paper. No Lean verification is claimed. The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{BCK}
+J. Bielawski, T. Chotibut, F. Falniowski, G. Kosiorowski, M. Misiurewicz
+and G. Piliouras,
+\emph{Follow-the-Regularized-Leader Routes to Chaos in Routing Games},
+Proceedings of ICML, PMLR \textbf{139} (2021), 925--935.
+\href{https://proceedings.mlr.press/v139/bielawski21a.html}{PMLR article}.
+
+\bibitem{BCF}
+J. Bielawski, T. Chotibut, F. Falniowski, M. Misiurewicz and G. Piliouras,
+\emph{Natural Invariant Measures for Chaotic Game Dynamics: Finding Order in Chaos},
+preprint (2026), \href{https://arxiv.org/abs/2607.21805}{arXiv:2607.21805}.
+
+\bibitem{CP}
+Y. K. Cheung and G. Piliouras,
+\emph{Vortices Instead of Equilibria in MinMax Optimization: Chaos and Butterfly
+Effects of Online Learning in Zero-Sum Games}, preprint (2019),
+\href{https://arxiv.org/abs/1905.08396}{arXiv:1905.08396}.
+
+\bibitem{CFMPneurips}
+T. Chotibut, F. Falniowski, M. Misiurewicz and G. Piliouras,
+\emph{The route to chaos in routing games: When is Price of Anarchy too
+optimistic?}, Advances in Neural Information Processing Systems \textbf{33}
+(2020), 766--777. \href{https://arxiv.org/abs/1906.02486}{arXiv:1906.02486}.
+
+\bibitem{CFMP}
+T. Chotibut, F. Falniowski, M. Misiurewicz and G. Piliouras,
+\emph{Family of chaotic maps from game theory}, Dynamical Systems \textbf{36}
+(2021), 48--63. \href{https://doi.org/10.1080/14689367.2020.1795624}{DOI
+10.1080/14689367.2020.1795624},
+\href{https://arxiv.org/abs/1807.06831}{arXiv:1807.06831}.
+
+\bibitem{FM}
+F. Falniowski and P. Mertikopoulos,
+\emph{On the discrete-time origins of the replicator dynamics: From convergence
+to instability and chaos}, preprint (2024),
+\href{https://arxiv.org/abs/2402.09824}{arXiv:2402.09824}.
+
+\bibitem{arb} F. Johansson,
+\emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Transactions on Computers \textbf{66} (2017), 1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{DOI 10.1109/TC.2017.2690633}.
+
+\bibitem{MS}
+K. Metaxas and T. P. Sapsis,
+\emph{Risk-Sensitive Learning in Population Games under Extreme Events:
+Bifurcations and Chaotic Dynamics}, preprint (2026),
+\href{https://arxiv.org/abs/2606.29967}{arXiv:2606.29967}.
+
+\bibitem{PPP}
+G. Palaiopanos, I. Panageas and G. Piliouras,
+\emph{Multiplicative Weights Update with Constant Step-Size in Congestion Games:
+Convergence, Limit Cycles and Chaos}, Advances in Neural Information
+Processing Systems \textbf{30} (2017).
+\href{https://arxiv.org/abs/1703.01138}{arXiv:1703.01138}.
+
+\bibitem{WALZM}
+G. Wang, K. Acharya, L. Lakshmikanthan, J. Ziani and V. Muthukumar,
+\emph{Last-iterate Convergence for Symmetric, General-sum, $2\times2$ Games
+Under The Exponential Weights Dynamic}, preprint (2025, revised 2026),
+\href{https://arxiv.org/abs/2502.08063}{arXiv:2502.08063}.
+\end{thebibliography}
+\end{document}
