@@ -1,0 +1,56 @@
+I1 point 0: I(F) 2.090619e-03, gap 3.9e-38
+I1 point 1: I(F) 5.768122e-05, gap 4.0e-39
+delta1 recomputed = [1.458662338e-16 +/- 3.88e-26], 1397586 terms
+I2 point 0: I(F) 2.620711e-03, gap 9.9e-38
+I2 point 1: I(F) 8.361146e-04, gap 3.2e-38
+delta2 recomputed = [1.253124076e-16 +/- 1.78e-26], 1393497 terms
+sigma 1e-3  gap relative to H, max over 4 points: k=0 1.80e-04 k=3 3.57e-04 k=12 2.20e-03   (|lam| s2/c = 1.1e-01) 1.9e-01) 6.4e-01)
+sigma 3e-4  gap relative to H, max over 4 points: k=0 1.60e-06 k=3 1.62e-06 k=12 3.25e-06   (|lam| s2/c = 1.0e-02) 1.7e-02) 5.7e-02)
+sigma 1e-4  gap relative to H, max over 4 points: k=0 1.99e-08 k=3 2.01e-08 k=12 2.63e-08   (|lam| s2/c = 1.1e-03) 1.9e-03) 6.4e-03)
+sigma 3e-5  gap relative to H, max over 4 points: k=0 1.69e-10 k=3 1.71e-10 k=12 1.98e-10   (|lam| s2/c = 1.0e-04) 1.7e-04) 5.7e-04)
+sigma 1e-5  gap relative to H, max over 4 points: k=0 2.87e-12 k=3 3.00e-12 k=12 2.57e-12   (|lam| s2/c = 1.1e-05) 1.9e-05) 6.4e-05)
+n=3e8
+tau 4.28e-07: gap 1.98e-19, bound 8.35e-11
+tau 3.85e-06: gap 2.23e-19, bound 8.32e-11
+tau 4.28e-05: gap 4.19e-19, bound 7.75e-11
+tau 6.84e-04: gap 5.36e-20, bound 5.77e-11
+tau 4.28e-03: gap 2.18e-17, bound 5.16e-11
+tau 1.71e-02: gap 1.54e-17, bound 3.66e-11
+tau 3.82e-02: gap 1.52e-19, bound 4.53e-11
+8 points, 7 times: gap/bound at most 7.92e-05
+n=3.4e8
+tau 4.85e-07: gap 1.73e-20, bound 5.64e-11
+tau 4.36e-06: gap 9.08e-21, bound 5.60e-11
+tau 4.85e-05: gap 2.25e-19, bound 4.94e-11
+tau 7.76e-04: gap 8.58e-19, bound 2.90e-11
+tau 4.85e-03: gap 1.93e-17, bound 2.69e-11
+tau 1.94e-02: gap 1.14e-19, bound 1.63e-11
+tau 4.33e-02: gap 3.89e-20, bound 1.99e-11
+8 points, 7 times: gap/bound at most 6.61e-05
+n=4e8
+tau 5.70e-07: gap 1.55e-19, bound 3.64e-11
+tau 5.13e-06: gap 1.74e-19, bound 3.60e-11
+tau 5.70e-05: gap 2.94e-19, bound 2.98e-11
+tau 9.13e-04: gap 2.23e-18, bound 1.02e-11
+tau 5.70e-03: gap 1.68e-17, bound 9.27e-12
+tau 2.28e-02: gap 8.87e-20, bound 4.89e-12
+tau 5.10e-02: gap 2.21e-19, bound 6.57e-12
+8 points, 7 times: gap/bound at most 0.000144
+n=5e8
+tau 7.13e-07: gap 2.19e-19, bound 5.11e-11
+tau 6.42e-06: gap 2.42e-19, bound 5.02e-11
+tau 7.13e-05: gap 3.74e-19, bound 4.03e-11
+tau 1.14e-03: gap 4.49e-18, bound 4.62e-12
+tau 7.13e-03: gap 1.39e-17, bound 4.34e-12
+tau 2.85e-02: gap 4.29e-19, bound 1.98e-12
+tau 6.37e-02: gap 1.33e-18, bound 2.55e-12
+8 points, 7 times: gap/bound at most 0.000196
+with lam falsified by 1e-4:
+tau 5.70e-07: gap 1.17e-15, bound 3.64e-11
+tau 5.13e-06: gap 1.15e-15, bound 3.60e-11
+tau 5.70e-05: gap 3.60e-16, bound 2.98e-11
+tau 9.13e-04: gap 1.35e-14, bound 1.02e-11
+tau 5.70e-03: gap 1.44e-12, bound 9.27e-12
+tau 2.28e-02: gap 9.42e-15, bound 4.89e-12
+tau 5.10e-02: gap 9.50e-15, bound 6.57e-12
+8 points, 7 times: gap/bound at most 0.616

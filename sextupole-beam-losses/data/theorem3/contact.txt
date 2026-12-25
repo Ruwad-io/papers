@@ -1,0 +1,40 @@
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 0/20: nodes 21912006, certified cubes 8502006, orbits 9870988, FAILURES 0 ; k max 245, |J| max 1.522, sum N^2 max 400.7 ; p <= 8.040e-04 OK ; 35s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 1/20: nodes 14055094, certified cubes 5284762, orbits 6162687, FAILURES 0 ; k max 249, |J| max 1.498, sum N^2 max 437.3 ; p <= 1.034e-03 OK ; 33s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 2/20: nodes 16067510, certified cubes 6213973, orbits 7217674, FAILURES 0 ; k max 249, |J| max 1.528, sum N^2 max 422.4 ; p <= 9.154e-04 OK ; 29s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 3/20: nodes 17644566, certified cubes 6981557, orbits 8083824, FAILURES 0 ; k max 250, |J| max 1.529, sum N^2 max 417.9 ; p <= 8.868e-04 OK ; 37s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 4/20: nodes 23406006, certified cubes 9163547, orbits 10625904, FAILURES 0 ; k max 245, |J| max 1.505, sum N^2 max 391.4 ; p <= 7.726e-04 OK ; 53s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 5/20: nodes 17821590, certified cubes 7008726, orbits 8122057, FAILURES 0 ; k max 249, |J| max 1.499, sum N^2 max 433.4 ; p <= 9.986e-04 OK ; 31s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 6/20: nodes 19890390, certified cubes 7761071, orbits 9003702, FAILURES 0 ; k max 249, |J| max 1.524, sum N^2 max 427.5 ; p <= 9.516e-04 OK ; 25s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 7/20: nodes 21928918, certified cubes 8727634, orbits 10097673, FAILURES 0 ; k max 250, |J| max 1.514, sum N^2 max 414.0 ; p <= 8.648e-04 OK ; 38s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 8/20: nodes 21006903, certified cubes 8253269, orbits 9565682, FAILURES 0 ; k max 245, |J| max 1.521, sum N^2 max 397.2 ; p <= 7.912e-04 OK ; 26s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 9/20: nodes 23540551, certified cubes 9253076, orbits 10723842, FAILURES 0 ; k max 249, |J| max 1.494, sum N^2 max 433.1 ; p <= 9.961e-04 OK ; 56s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 10/20: nodes 23670119, certified cubes 9227117, orbits 10705981, FAILURES 0 ; k max 249, |J| max 1.489, sum N^2 max 383.2 ; p <= 7.512e-04 OK ; 39s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 11/20: nodes 28310279, certified cubes 11210662, orbits 12979536, FAILURES 0 ; k max 250, |J| max 1.498, sum N^2 max 426.2 ; p <= 9.416e-04 OK ; 67s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 12/20: nodes 18687143, certified cubes 7338700, orbits 8506128, FAILURES 0 ; k max 245, |J| max 1.535, sum N^2 max 385.4 ; p <= 7.563e-04 OK ; 35s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 13/20: nodes 23383511, certified cubes 9184820, orbits 10645771, FAILURES 0 ; k max 249, |J| max 1.530, sum N^2 max 436.8 ; p <= 1.030e-03 OK ; 41s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 14/20: nodes 23585047, certified cubes 8945275, orbits 10418822, FAILURES 0 ; k max 249, |J| max 1.493, sum N^2 max 423.0 ; p <= 9.194e-04 OK ; 55s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 15/20: nodes 25710839, certified cubes 9989046, orbits 11595455, FAILURES 0 ; k max 250, |J| max 1.495, sum N^2 max 425.7 ; p <= 9.381e-04 OK ; 42s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 16/20: nodes 17178998, certified cubes 6767839, orbits 7841008, FAILURES 0 ; k max 245, |J| max 1.546, sum N^2 max 397.4 ; p <= 7.917e-04 OK ; 27s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 17/20: nodes 17610470, certified cubes 6684743, orbits 7784879, FAILURES 0 ; k max 249, |J| max 1.489, sum N^2 max 428.5 ; p <= 9.588e-04 OK ; 42s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 18/20: nodes 17096902, certified cubes 6470122, orbits 7538160, FAILURES 0 ; k max 249, |J| max 1.517, sum N^2 max 420.6 ; p <= 9.039e-04 OK ; 45s
+PARAM nu1=0.31 nu2=0.32 R=0.0669 a=0.045 c1=0.962 Y=0.885 d=0.002 sigma=5e-7 zq=3.2 T=250 mq=110 inv=2de53e7e23bd29b7
+packet 19/20: nodes 20487350, certified cubes 8110402, orbits 9390343, FAILURES 0 ; k max 250, |J| max 1.489, sum N^2 max 395.1 ; p <= 7.841e-04 OK ; 50s

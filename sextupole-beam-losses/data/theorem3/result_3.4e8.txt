@@ -1,0 +1,16 @@
+contact lemma: p <= 1.034e-03 (threshold 0.002), 0 failure
+c1/a^2=0.9620 Y/a^2=0.885 sigma=5e-7 xm-1 3.7e-04 e0 3.4e-03, 93 terms {(2, 0): '3.8e-07', (1, 1): '2.0e-07', (0, 2): '2.5e-07', (1, 0): '2.5e-07', (0, 1): '2.4e-07'}
+MH 1.423e-04 (zeta 0.006, q^n 1.026) MY/MH 0.001 (0.85, 0.9754066411781063, 0.346970354234068)
+   lam, cumulated: delta, corrector residuals, D4, chi, y part | residual of L, div, mu2, y part in lam
+     302    +0i 6.2e-03 6.0e-03 9.8e-05 2.2e-03 2.1e-03 8.0e-03 1.9e-08 1.9e-04 2.7e-06 total 2.5e-02 zeta 3.4e-01
+     302  +120i 5.4e-03 6.2e-03 1.0e-04 2.3e-03 2.0e-03 7.9e-03 2.0e-08 2.1e-04 3.0e-06 total 2.4e-02 zeta 3.0e-01
+     302  +240i 2.3e-03 2.3e-03 5.6e-05 1.4e-03 1.3e-03 5.2e-03 1.1e-08 9.1e-05 1.4e-06 total 1.3e-02 zeta 1.3e-01
+     302  +480i 6.1e-04 2.4e-04 3.6e-05 2.4e-04 3.0e-04 8.9e-04 1.6e-09 1.5e-05 2.0e-07 total 2.3e-03 zeta 1.7e-02
+     302  +960i 8.0e-04 2.0e-04 1.1e-04 1.6e-04 6.5e-06 2.3e-05 3.6e-10 2.3e-05 3.2e-08 total 1.3e-03 zeta 7.8e-03
+     302 +1440i 9.7e-04 2.8e-04 2.2e-04 3.3e-04 6.5e-06 2.1e-05 6.7e-10 4.7e-05 4.4e-08 total 1.9e-03 zeta 6.2e-03
+     302 +1920i 1.1e-03 3.6e-04 3.7e-04 5.6e-04 9.9e-06 2.7e-05 1.0e-09 8.1e-05 6.2e-08 total 2.5e-03 zeta 5.7e-03
+   -1082 +5873i 2.0e-03 1.1e-03 3.8e-03 5.8e-03 5.1e-05 8.6e-05 5.6e-09 7.9e-04 3.4e-07 total 1.4e-02 zeta 5.6e-03
+   -5314+17967i 4.9e-03 1.1e-02 3.4e-01 5.3e-01 7.4e-06 4.1e+03 1.3e-07 2.2e-02 1.4e-08 total 4.1e+03 zeta 1.0e-05
+cumulated errors: combination 2.49e-03, function by function 4.86e-03 (everything function by function: 4.64e-02) ; sup W/H 1.875 (sum 3.55)
+n=3.4e+08  sextupole: LOSS >= 1.7361e-05 | linear: LOSS <= 1.3161e-05 | RATIO >= 1.3192
+   disc I1<c1 (linear diffusion) 2.068e-05, linear program 1.883e-05 ; relative losses: t=0 1.6e-10, cumulated 5.6e-02, corr 1.7e-04, edge 3.4e-03, exit by I2 1.7e-02 ; sum|b| 1.88, MH/val 7.6 ; 31s
