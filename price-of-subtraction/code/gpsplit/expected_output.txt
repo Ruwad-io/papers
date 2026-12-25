@@ -1,0 +1,8 @@
+random lattice circuits (300 circuits, 40 gates, 3 summed outputs): A-B correct = true, every A_g,B_g additive on braid cones = true
+negative control max(w0+w1,w2+w3): non-additivity on a braid cone detected = true
+spanning trees n=3: lattice gates 7, (max,+) pair: 23 additions, 7 binary max; T=A-B vs Kruskal on 2000 inputs: true; A,B additive on braid cones (300 pairs): true
+spanning trees n=4: lattice gates 51, (max,+) pair: 157 additions, 51 binary max; T=A-B vs Kruskal on 2000 inputs: true; A,B additive on braid cones (300 pairs): true
+spanning trees n=5: lattice gates 126, (max,+) pair: 384 additions, 126 binary max; T=A-B vs Kruskal on 2000 inputs: true; A,B additive on braid cones (300 pairs): true
+spanning trees n=6: lattice gates 370, (max,+) pair: 1118 additions, 370 binary max; T=A-B vs Kruskal on 2000 inputs: true; A,B additive on braid cones (300 pairs): true
+spanning trees n=7: lattice gates 645, (max,+) pair: 1945 additions, 645 binary max; T=A-B vs Kruskal on 2000 inputs: true; A,B additive on braid cones (300 pairs): true
+spanning trees n=8: lattice gates 1029, (max,+) pair: 3099 additions, 1029 binary max; T=A-B vs Kruskal on 2000 inputs: true; A,B additive on braid cones (300 pairs): true

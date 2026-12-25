@@ -1,0 +1,15 @@
+{'n': 3, 'gates': 14, 'max_gates': 7, 'plus': 4, 'minus': 3, 'depth': 5, 'log2n_sq': 2.51, 'maxerr': 0.0, 'coef_min': 0, 'coef_max': 1, 'out_is_tree': True, 'trials': 200}
+{'n': 4, 'gates': 101, 'max_gates': 51, 'plus': 26, 'minus': 24, 'depth': 11, 'log2n_sq': 4.0, 'maxerr': 8.881784197001252e-16, 'coef_min': 0, 'coef_max': 2, 'out_is_tree': True, 'trials': 200}
+{'n': 5, 'gates': 249, 'max_gates': 126, 'plus': 63, 'minus': 60, 'depth': 12, 'log2n_sq': 5.39, 'maxerr': 8.881784197001252e-16, 'coef_min': 0, 'coef_max': 2, 'out_is_tree': True, 'trials': 200}
+{'n': 6, 'gates': 734, 'max_gates': 370, 'plus': 184, 'minus': 180, 'depth': 20, 'log2n_sq': 6.68, 'maxerr': 1.7763568394002505e-15, 'coef_min': 0, 'coef_max': 2, 'out_is_tree': True, 'trials': 200}
+{'n': 8, 'gates': 2043, 'max_gates': 1029, 'plus': 510, 'minus': 504, 'depth': 21, 'log2n_sq': 9.0, 'maxerr': 3.552713678800501e-15, 'coef_min': 0, 'coef_max': 2, 'out_is_tree': True, 'trials': 200}
+{'n': 12, 'gates': 10625, 'max_gates': 5335, 'plus': 2650, 'minus': 2640, 'depth': 31, 'log2n_sq': 12.85, 'maxerr': 7.105427357601002e-15, 'coef_min': 0, 'coef_max': 2, 'out_is_tree': True, 'trials': 30}
+{'n': 16, 'gates': 26999, 'max_gates': 13545, 'plus': 6734, 'minus': 6720, 'depth': 32, 'log2n_sq': 16.0, 'maxerr': 1.4210854715202004e-14, 'coef_min': 0, 'coef_max': 2, 'out_is_tree': True, 'trials': 30}
+ordre des sommets: contre-exemples = 0 sur 14400
+scission: identité g=g+-g- vérifiée: True ; max(prof(g±) - 2 prof(g)) = 0
+{'n': 3, 'nfact': 6, 'best_shadow_found': 6}
+{'n': 4, 'nfact': 24, 'best_shadow_found': 16}
+{'n': 5, 'nfact': 120, 'best_shadow_found': 23}
+{'n': 6, 'nfact': 720, 'best_shadow_found': 30}
+{'n': 7, 'nfact': 5040, 'best_shadow_found': 32}
+circuits: 200 tous corrects: True V max rencontré: 8

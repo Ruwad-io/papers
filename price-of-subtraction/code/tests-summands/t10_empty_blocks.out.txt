@@ -1,0 +1,50 @@
+n=2: all 16 sets B checked for (a) and (b)
+n=3: all 512 sets B checked for (a) and (b)
+n=4: all 65536 sets B checked for (a) and (b)
+n=5: 60000 random + circulant sets checked
+n=6: 20000 random + circulant sets checked
+n=7: 5000 random + circulant sets checked
+least u found with no empty kxk block, vs the two lower bounds  n^2/k-n  and  n^2-kst_rhs:
+  n=2 k=1: min u=4  (a): >2.00  (b): >2.00  exhaustive=True
+  n=2 k=2: min u=1  (a): >0.00  (b): >-1.41  exhaustive=True
+  n=3 k=1: min u=9  (a): >6.00  (b): >6.00  exhaustive=True
+  n=3 k=2: min u=3  (a): >1.50  (b): >-0.46  exhaustive=True
+  n=3 k=3: min u=1  (a): >0.00  (b): >-2.62  exhaustive=True
+  n=4 k=1: min u=16  (a): >12.00  (b): >12.00  exhaustive=True
+  n=4 k=2: min u=7  (a): >4.00  (b): >2.00  exhaustive=True
+  n=4 k=3: min u=3  (a): >1.33  (b): >-2.35  exhaustive=True
+  n=4 k=4: min u=1  (a): >0.00  (b): >-3.72  exhaustive=True
+  n=5 k=2: min u=13  (a): >7.50  (b): >6.06  exhaustive=False
+  n=5 k=3: min u=5  (a): >3.33  (b): >-1.05  exhaustive=False
+  n=6 k=2: min u=22  (a): >12.00  (b): >11.75  exhaustive=False
+  n=6 k=3: min u=11  (a): >6.00  (b): >1.36  exhaustive=False
+  n=7 k=2: min u=33  (a): >17.50  (b): >19.13  exhaustive=False
+  n=7 k=3: min u=20  (a): >9.33  (b): >4.95  exhaustive=False
+tangent and product inequalities: ok
+coordinate-basis lemma: 2925 (U, empty block) pairs checked, U ∩ R^block = 0 in all
+C(m,floor(m/3)) >= 3^floor(m/3), and 3 <= k < 4+3 log_3 s: ok
+floor(n^2/(n+u)) >= n-u: ok
+least integer > n^2/k-n  >=  floor(n/k)^2 for 3<=k<=n<300: ok
+polynomial s = n^a:  exact bound / n^2   vs  limit 1-3^(-1/(3a))  [and old floor(n/k)^2/n^2]
+  a=1 n=1e3: k=14  new=0.2622  simple(n^2/k-n)/n^2=0.0704  limit=0.3066  old=5.04e-03
+  a=1 n=1e4: k=18  new=0.2977  simple(n^2/k-n)/n^2=0.0555  limit=0.3066  old=3.08e-03
+  a=1 n=1e6: k=25  new=0.3465  simple(n^2/k-n)/n^2=0.0400  limit=0.3066  old=1.60e-03
+  a=1 n=1e9: k=36  new=0.3793  simple(n^2/k-n)/n^2=0.0278  limit=0.3066  old=7.72e-04
+  a=1 n=1e12: k=48  new=0.3907  simple(n^2/k-n)/n^2=0.0208  limit=0.3066  old=4.34e-04
+  a=2 n=1e3: k=25  new=0.1343  simple(n^2/k-n)/n^2=0.0390  limit=0.1673  old=1.60e-03
+  a=2 n=1e4: k=33  new=0.1592  simple(n^2/k-n)/n^2=0.0302  limit=0.1673  old=9.18e-04
+  a=2 n=1e6: k=48  new=0.1875  simple(n^2/k-n)/n^2=0.0208  limit=0.1673  old=4.34e-04
+  a=2 n=1e9: k=69  new=0.2127  simple(n^2/k-n)/n^2=0.0145  limit=0.1673  old=2.10e-04
+  a=2 n=1e12: k=91  new=0.2245  simple(n^2/k-n)/n^2=0.0110  limit=0.1673  old=1.21e-04
+  a=5 n=1e3: k=59  new=0.0434  simple(n^2/k-n)/n^2=0.0159  limit=0.0706  old=2.56e-04
+  a=5 n=1e4: k=77  new=0.0608  simple(n^2/k-n)/n^2=0.0129  limit=0.0706  old=1.66e-04
+  a=5 n=1e6: k=114  new=0.0766  simple(n^2/k-n)/n^2=0.0088  limit=0.0706  old=7.69e-05
+  a=5 n=1e9: k=168  new=0.0887  simple(n^2/k-n)/n^2=0.0060  limit=0.0706  old=3.54e-05
+  a=5 n=1e12: k=222  new=0.0953  simple(n^2/k-n)/n^2=0.0045  limit=0.0706  old=2.03e-05
+  a=10 n=1e3: k=114  new=0.0158  simple(n^2/k-n)/n^2=0.0078  limit=0.0360  old=6.40e-05
+  a=10 n=1e4: k=150  new=0.0271  simple(n^2/k-n)/n^2=0.0066  limit=0.0360  old=4.36e-05
+  a=10 n=1e6: k=222  new=0.0372  simple(n^2/k-n)/n^2=0.0045  limit=0.0360  old=2.03e-05
+  a=10 n=1e9: k=331  new=0.0441  simple(n^2/k-n)/n^2=0.0030  limit=0.0360  old=9.13e-06
+  a=10 n=1e12: k=440  new=0.0478  simple(n^2/k-n)/n^2=0.0023  limit=0.0360  old=5.17e-06
+general claim u >= c n^2 min(1, ln n/ln s) for n>=4e5, ln s <= n^(1/3): worst ratio on grid = 0.3342 (the paper uses c = 1/72 for n >= 9^6)
+constants 9 ln s, 9^6, 648 and 1-e^-x >= min(1,x)/2: ok
