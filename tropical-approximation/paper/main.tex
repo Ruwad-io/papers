@@ -1,0 +1,1274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{observation}[theorem]{Observation}
+\crefname{observation}{Observation}{Observations}
+\crefname{problem}{Problem}{Problems}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sizeplus}{\operatorname{size}_+}
+\newcommand{\MST}{\operatorname{MST}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\gm}{\operatorname{gm}}
+\newcommand{\Bell}{\operatorname{Bell}}
+\newcommand{\ff}[2]{(#1)_{#2}}
+\newcommand{\iveps}{\textup{(iv$_\eps$)}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[1]
+\emergencystretch=1.5em
+\title[Thresholds for approximation by tropical circuits]{Thresholds for approximating spanning trees\\ and matchings with tropical circuits}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 23, 2026}
+\subjclass[2020]{68Q17 (primary); 05C05, 05C70, 14T90, 90C27}
+\keywords{tropical circuits, approximation, spanning trees, perfect matchings, scalar multiplication gates, read-$k$ circuits}
+
+\begin{document}
+
+\begin{abstract}
+Jukna and Seiwert asked how well tropical circuits of polynomial size, the model of pure dynamic programming, can
+approximate spanning tree and matching problems. We determine the thresholds. For the minimum spanning tree every constant
+factor needs $2^{\Omega(n)}$ gates and $\Theta(\log n)$ is the best factor at polynomial size; for the maximum spanning tree the
+factor $2$ is reached with fewer than $n^2$ gates and every smaller factor needs $2^{\Omega(n)}$ gates; for bipartite perfect
+matchings the factor $r\le\sqrt n/16$ needs $2^{\Omega(n/r^2)}$ gates, and $2^{O(n/r^2)}n^{O(1)}$ gates suffice. The proofs cut
+parse trees into fragments that can be exchanged and, for the maximum spanning tree, turn them into an edge colouring of $K_n$
+without rainbow cycles. As a consequence, monotone read-$k$ circuits for connectivity need $\exp(n^{\Omega(1)})$ gates for
+$k\le(\log_2n)/90$, while read-$\lceil\log_2n\rceil$ circuits of cubic size exist. For the circuits with scalar multiplication
+gates of Hertrich and Stargalla, we show that reaching a fraction $1-\varepsilon$ of the optimal perfect matching needs
+$e^{0.29n}/(n+1)^2$ additions when $\varepsilon$ is at most $\frac1{60}$ of the smallest product of scalars along a path from a
+variable input to the output, and that for spanning trees $\frac23$ of the optimum on Hamiltonian paths costs fewer than $n^2$
+additions. Whether polynomial-size scalar circuits approximate the minimum spanning tree or the assignment problem within a
+constant factor, or the maximum spanning tree within a factor below $2$, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Question and results}
+A dynamic program that combines earlier values only by maxima (or minima) and sums is a tropical circuit, and its size is
+the number of operations it performs. For many optimisation problems, exact computation by such circuits is exponentially
+expensive \cite{JS82,Juk15,Juk23}. Jukna and Seiwert \cite{JS20} asked what happens when only an approximate value is
+required: can a pure dynamic program of polynomial size compute the weight of a minimum or a maximum spanning tree, or of a
+maximum perfect matching, within the factor $2$? The question asks whether approximation is a real source of power for this
+model, as it is for algorithms in general.
+
+We answer it for the three problems, and the three answers differ. For the minimum spanning tree, polynomial size forces a
+factor of order $\log n$ (\cref{thm:min-approx}). For the maximum spanning tree the factor $2$ costs fewer than $n^2$ gates, and
+every smaller factor costs $2^{\Omega(n)}$ gates (\cref{thm:max-approx}). For bipartite perfect matchings the threshold factor is
+of order $\sqrt{n/\log n}$ (\cref{thm:matching}). \Cref{fig:thresholds} sums up these thresholds. We then ask the same questions
+for the circuits with scalar multiplication gates of Hertrich and Stargalla \cite{HS26}, which model monotone neural networks:
+we prove an exponential lower bound for matchings when the scalars are bounded away from zero (\cref{thm:intro-matching}),
+and we show what one scalar gate can do for spanning trees (\cref{prop:S}).
+
+The rest of the introduction gives the model, the precise statements, the proof ideas and the related work. The proofs start
+in \cref{sec:prelim}, and \cref{sec:open} sums up what is proved and what is open.
+
+\subsection{The model}
+Tropical circuits are circuits over the semiring $(\R,\max,+)$ or $(\R,\min,+)$; they
+are the standard model for ``pure'' dynamic programs \cite{JS82,Juk15,Juk23}.
+Hertrich and Stargalla \cite{HS26} recently proposed to add a third kind of gate,
+multiplication by a positive real constant, motivated by neural networks without
+negative weights. We use their model.
+
+\begin{definition}[Scalar tropical circuits]\label{def:stc}
+Let $I$ be a finite set. A \emph{scalar tropical circuit} (STC) over the variables
+$(w_i)_{i\in I}$ is a finite directed acyclic graph with one designated output gate, whose
+gates are of four kinds:
+\emph{input gates}, of in-degree $0$, each labelled by a variable $w_i$ or by the constant $0$;
+\emph{$\max$ gates}, of arbitrary finite in-degree at least $1$;
+\emph{$+$ gates}, with exactly two incoming wires (which may come from the same gate);
+\emph{scalar gates}, with one incoming wire and a label $\lambda\in\R_{>0}$, computing $z\mapsto\lambda z$.
+Every gate $g$ computes a function $f_g\colon\R^I\to\R$ in the obvious way, and the circuit
+$\Phi$ computes the function $\Phi:=f_{\out}$ of its output gate. We write $\sizeplus(\Phi)$
+for the number of $+$ gates. A \emph{tropical circuit} is an STC without scalar gates.
+A $(\min,+)$ circuit is defined in the same way with $\min$ in place of $\max$.
+When we allow \emph{additive constants}, input gates may also carry arbitrary real numbers.
+\end{definition}
+
+This is the model of \cite[Section~2]{HS26}, except that there $\max$ gates have in-degree two;
+since only $+$ gates are counted, allowing larger in-degree changes nothing.
+Scalar gates are free. As in \cite{HS26}, an STC computes the support function
+$w\mapsto\max_{x\in P}\langle x,w\rangle$ of a polytope $P\subset\R^I_{\ge 0}$, and without
+scalar gates the vertices of $P$ are integral. With scalar gates they need not be, and the
+classical lower-bound arguments for tropical circuits, which are arguments about sets of
+integer vectors, break down. Hertrich and Stargalla overcame this for the Birkhoff
+polytope and for the directed spanning tree polytope, proving $\sizeplus\in 2^{\Omega(n)}$ in both
+cases \cite[Theorems~1.1 and~1.2]{HS26}. In their outlook they single out undirected spanning trees as an
+open case of particular interest: they do not expect polynomial-size STCs to exist, but they
+consider it hard to extend the lower bound of Jukna and Seiwert \cite{JS19}, because that proof relies on combinatorial structure
+which need not persist under scalar multiplication \cite[Section~1.3]{HS26}.
+
+
+\subsection*{Notation}
+$K_n$ is the complete graph on $[n]=\{1,\dots,n\}$, $E_n$ its edge set, and $N=n-1$. For $w\in\R^{E_n}$,
+$H_n(w)=\max_T\sum_{e\in T}w_e$ and $\MST_n(w)=\min_T\sum_{e\in T}w_e$, the maximum and minimum over the spanning trees $T$ of $K_n$.
+For $w\in\R^{n\times n}$, $A_n(w)=\max_{\pi\in S_n}\sum_iw_{i,\pi(i)}$ is the value of the assignment problem. For $F\subseteq I$, $\one_F\in\{0,1\}^I$ is
+its indicator vector, and $x(F)=\sum_{i\in F}x_i$. $\mathsf h(x)=-x\ln x-(1-x)\ln(1-x)$ is the binary entropy in nats. Letters such as $m$, $b$, $t$, $\tau$, $\eta$, $\delta$ and $h$ are local to the proof or section in which they are defined.
+
+\subsection{Approximation by ordinary tropical circuits}\label{sec:intro-approx}
+Jukna and Seiwert \cite{JS20} initiated the study of tropical circuits that \emph{approximate}
+optimisation problems, and asked whether the spanning tree problems can be approximated within
+the factor $2$ by circuits of polynomial size \cite[Problems~2 and~3]{JS20}, and the same for
+bipartite perfect matchings \cite[Problem~4]{JS20} (we use the numbering of \cite{JS20}); the questions are still listed as open in
+\cite{JukProblems}. In their model there are no scalar gates,
+and we stay in that model here. A $(\min,+)$ circuit $\Psi$ \emph{approximates $\MST_n$ within the
+factor $r\ge1$} if $\MST_n(w)\le\Psi(w)\le r\cdot\MST_n(w)$ for all $w\in\R_{\ge0}^{E_n}$; a
+$(\max,+)$ circuit $\Phi$ approximates $H_n$ within the factor $r$ if
+$H_n(w)/r\le\Phi(w)\le H_n(w)$ for all $w\in\R_{\ge0}^{E_n}$.
+
+\begin{theorem}[Minimum spanning tree]\label{thm:min-approx}
+Let $n\ge2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item Let $\Psi$ be a $(\min,+)$ circuit without scalar gates, with additive constants and with
+$s$ addition gates, that approximates $\MST_n$ within the factor $r$, and let $k=\lceil 3r\rceil$. Then
+\[
+   n-1\;<\;2^{46}\,k^{7}\,2^{24(k-1)}\,\ln\bigl(4(s+1)\bigr).
+\]
+In particular $\ln(4(s+1))\ge(n-1)/2^{O(r)}$ for all $r\ge1$, so $s\ge2^{\Omega(n)}$ for every fixed $r$, and if $s\le n^{a}$ then
+$r\ge(\log_2n)/90$ for all $n\ge n_0(a)$.
+\item There is a $(\min,+)$ circuit with fewer than $3n^3$ gates of in-degree two, without constants, that
+approximates $\MST_n$ within the factor $\lceil\log_2 n\rceil$.
+\end{enumerate}
+\end{theorem}
+
+Part (b) is the tropical reading of a classical fact: the circuit evaluates the cost of the greedy
+online Steiner tree algorithm of Imase and Waxman \cite{IW91} for a fixed arrival order of the
+vertices. So for polynomial size the best factor is $\Theta(\log n)$, and \cite[Problem~2]{JS20} has a
+negative answer.
+
+\begin{theorem}[Maximum spanning tree]\label{thm:max-approx}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item For every $n\ge2$ there is a $(\max,+)$ circuit with $n^2-n-1$ gates of in-degree two, without
+constants, that approximates $H_n$ within the factor $2$.
+\item Let $1\le r<2$, $\eps=\frac1r-\frac12$, and $n\ge 2^{24}\eps^{-7}$. Every $(\max,+)$ circuit without scalar gates, with additive constants,
+that approximates $H_n$ within the factor $r$ has at least $\tfrac14\exp\bigl(2^{-45}\eps^{13}n\bigr)-1$ addition gates.
+\end{enumerate}
+\end{theorem}
+
+Part (a) answers \cite[Problem~3]{JS20} positively, by an elementary construction that
+we did not find in the literature. The obvious candidate $\sum_v\max_uw_{uv}$ is at least $H_n$ but can reach $2H_n$, and without scalar gates it cannot be halved; the construction instead orients every choice along a fixed order of the vertices, so that every chosen set of edges is a spanning tree, and pays the factor $2$ by taking two opposite orders. Part (b) shows that $2$ is a sharp threshold, and it gives an
+explicit matroid (the graphic matroid of $K_n$) on which maximisation cannot be approximated
+by circuits of polynomial size within any factor below $2$; this is a positive answer to \cite[Problem~5]{JS20}.
+
+\begin{theorem}[Bipartite perfect matchings]\label{thm:matching}
+Let $1\le r\le n$, and let $\Phi$ be a $(\max,+)$ circuit without scalar gates, with additive constants and with $s$
+addition gates, such that $A_n(w)/r\le\Phi(w)\le A_n(w)$ for all $w\in\R_{\ge0}^{n\times n}$. Put $m=\lceil n/r\rceil$ and
+$t=\lfloor m^2/(64n)\rfloor$. If $t\ge4$ then $s\ge\frac18e^{t/4}-1$.
+Conversely, for every real $r\ge 1$ there is such a circuit with $2^{O(n/r^2)}n^{O(1)}$ gates.
+\end{theorem}
+
+The bound is informative once $t\ge9$; in the abstract and in \cref{fig:thresholds}, $2^{\Omega(n/r^2)}$ is meant as $n/r^2\to\infty$.
+So factor $2$ needs $2^{\Omega(n)}$ gates, which answers \cite[Problem~4]{JS20} negatively, and
+polynomial size is possible exactly for $r=\Omega(\sqrt{n/\log n})$.
+
+Finally, the proof of \cref{thm:min-approx}(a) is a statement about the \emph{length of
+witnesses} in monotone circuits, and it has a consequence for the read-$k$ circuits of
+Jukna \cite{JukReadK}. A monotone Boolean $(\lor,\land)$ circuit computing $f$ is \emph{read-$k$} if,
+in the polynomial produced by its arithmetic $(+,\times)$ version, every prime implicant of $f$
+has a monomial with the same set of variables in which every variable has degree at most $k$.
+
+\begin{corollary}[Read-$k$ circuits for connectivity]\label{cor:readk}
+Let $\mathrm{CONN}_n\colon\{0,1\}^{E_n}\to\{0,1\}$ be the function that accepts exactly the connected
+spanning subgraphs of $K_n$.
+For every fixed $k$, every monotone read-$k$ circuit computing $\mathrm{CONN}_n$ has
+$2^{\Omega_k(n)}$ AND gates; more precisely the number $s$ of AND gates satisfies
+$n-1<2^{46}(3k)^72^{24(3k-1)}\ln(4(s+1))$.
+On the other hand there is a monotone read-$\lceil\log_2n\rceil$ circuit of size less than $3n^3$
+computing $\mathrm{CONN}_n$.
+\end{corollary}
+
+The lower bound counts AND gates, hence it bounds the size; in terms of the number $m=\binom n2$ of variables it reads $2^{\Omega_k(\sqrt m)}$.
+Write $\mathsf B_k(f)$ for the least size of a monotone read-$k$ circuit computing $f$, and $\mathsf{Min}_k(A_f)$ for the least size of a $(\min,+)$ circuit that approximates within the factor $k$ the minimisation problem whose feasible solutions are the prime implicants of $f$. The lower bound follows from \cref{thm:min-approx}(a) through the inequality $\mathsf{Min}_k(A_f)\le\mathsf B_k(f)$ of \cite[Theorem~2]{JukReadK}; we give the
+short direct argument in \cref{sec:min}. The proof counts descriptions of fragments of parse trees and does not use the method of approximations.
+Since $\mathrm{CONN}_n$ has monotone circuits of size $O(n^3)$, general monotone lower bounds do not apply to it, and the bound holds for
+read-$k$ circuits of unbounded depth. To our knowledge, for $k=2$ this is the first superpolynomial lower bound for monotone read-$2$ circuits of
+unbounded depth computing a function with polynomial-size monotone circuits that is proved without the method of approximations; it answers
+\cite[Problem~1]{JukReadK} as posed. The bound also holds for $k$ growing with $n$: for $k\le(\log_2n)/90$ we have $2^{24(3k-1)}\le n^{4/5}$, so every
+read-$k$ circuit for $\mathrm{CONN}_n$ has $\exp(n^{1/5-o(1)})$ AND gates, while read-$\lceil\log_2n\rceil$ circuits of size $O(n^3)$ exist.
+So $\mathsf B_{k}(\mathrm{CONN}_n)/\mathsf B_{k'}(\mathrm{CONN}_n)$ is superpolynomial for $k=\lfloor(\log_2n)/90\rfloor$ and $k'=\lceil\log_2n\rceil$,
+with $k'/k\approx90$; this is a partial answer to \cite[Problem~2]{JukReadK}, for $k=\Theta(\log n)$ growing with $n$, and not for the gap between $k$ and $k+1$. In the terminology of
+\cite{LP23}, read-$k$ circuits are the $k$-multilinear circuits (for single-output circuits without constants); the exponential lower bounds there for $(k-1)$-multilinear circuits computing
+$\mathrm{Isol}_{k,n}$ \cite[Theorem~8]{LP23} count AND gates of $\Sigma_3$ circuits (alternation depth at most three, OR at the output).
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=0.75cm]
+\foreach \r/\name/\cut/\lab in {2/{$\min$ spanning tree}/7.5/{$\Theta(\log n)$},1/{$\max$ spanning tree}/3/{$2$},0/{bipartite perfect matching}/9/{$\Theta(\sqrt{n/\log n})$}}{
+ \node[anchor=east] at (1.3,\r) {\name};
+ \fill[black!35] (1.5,\r-0.3) rectangle (\cut,\r+0.3);
+ \fill[black!8] (\cut,\r-0.3) rectangle (11,\r+0.3);
+ \draw[very thick] (\cut,\r-0.4)--(\cut,\r+0.4); \node[right] at (\cut,\r) {\lab};
+}
+\draw[->] (1.5,-0.7)--(11.2,-0.7) node[right] {factor $r$};
+\node[below] at (1.5,-0.7) {$1$};
+\node[anchor=west] at (1.5,-1.6) {\tikz\fill[black!35] (0,0) rectangle (0.4,0.25); superpolynomial size needed};
+\node[anchor=west] at (7.2,-1.6) {\tikz\fill[black!8] (0,0) rectangle (0.4,0.25); polynomial size suffices};
+\end{tikzpicture}
+\caption{Thresholds for approximation by tropical circuits without scalar gates (\cref{thm:min-approx,thm:max-approx,thm:matching}).
+The horizontal axis is schematic, not to scale.}
+\label{fig:thresholds}
+\end{figure}
+
+\subsection{Scalar gates}\label{sec:intro-scalar}
+With scalar gates, the exact lower bounds are known: for the Birkhoff polytope and directed spanning trees \cite{HS26}, and, in the companion preprint \cite{A1}, for
+undirected spanning trees, where only the values on four families of tests are used (\cref{thm:A1} below). For
+approximation the questions are open \cite[Section~1.3]{HS26}. We prove one lower bound and one limitation.
+
+\begin{theorem}[Matchings with scalar gates, informal version of \cref{thm:as-matching}]\label{thm:intro-matching}
+Let $n\ge3$, $0\le\eps<1$, and let $\Phi$ be a scalar tropical circuit with $(1-\eps)A_n\le\Phi\le A_n$ on $\R^{n\times n}_{\ge0}$, and let $\gamma(\Phi)$ be the smallest
+product of the labels of the scalar gates along a path from an input gate labelled by a variable to the output; it is defined, since $\eps<1$ forces some variable to reach the output, and it is at most $1$ (\cref{thm:as-matching}). If $\eps\le\gamma(\Phi)/60$, then
+$\sizeplus(\Phi)\ge e^{0.29n}/(n+1)^2$.
+\end{theorem}
+
+Only the tests $\Phi(\one_{R_i})\le1$, $\Phi(\one_{C_j})\le1$ on rows and columns and $\Phi(\one_M)\ge(1-\eps)n$ on perfect matchings are used.
+For $\eps=0$ the proof gives at least the bound of \cite[Theorem~1.1]{HS26}. The scalars and $\eps$ enter only through $\eps/\gamma(\Phi)$, and
+\cref{rem:as-matching} explains why small scalars are the obstruction.
+
+\begin{proposition}[What scalar gates can do]\label{prop:S}
+Let $n\ge3$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item Let $\Phi_1(w)=\frac13\sum_{v\in[n]}\tau_v(w)$, where $\tau_v(w)$ is the sum of the two largest of the $n-1$ numbers
+$w_{uv}$, $u\ne v$. Then $\Phi_1$ is computed by a scalar tropical circuit with $n^2-n-1$ addition gates, it satisfies
+$\Phi_1(w)\le H_n(w)$ for all $w\in\R^{E_n}_{\ge0}$ (in particular the tests \textup{(i)}, \textup{(ii)}, \textup{(iii)} of \cref{thm:A1}),
+and $\Phi_1(\one_T)=\frac23(n-1)$ for every Hamiltonian path $T$.
+\item Let $\Phi_2(w)=\frac12\sum_{v\in[n]}\max_{u\ne v}w_{uv}$. Then $\Phi_2$ is computed by a scalar tropical circuit with
+$n-1$ addition gates and one scalar gate, and $H_n(w)/2\le\Phi_2(w)\le H_n(w)$ for all $w\in\R^{E_n}_{\ge0}$.
+\end{enumerate}
+\end{proposition}
+
+So the test (iv) of \cref{thm:A1} cannot be weakened to $\Phi(\one_T)\ge\frac23(n-1)$, even if (i)--(iii) are
+strengthened to $\Phi\le H_n$ on $\R^{E_n}_{\ge0}$: a proof of inapproximability with scalar gates whose only lower tests
+are Hamiltonian paths cannot reach the factor $\frac32$ (\cref{rem:twothirds}).
+
+\subsection{What is missing}\label{sec:missing}
+\begin{itemize}
+\item \emph{Scalar gates.} Whether the lower bounds of \cref{thm:min-approx}(a), \cref{thm:max-approx}(b) and \cref{thm:matching} survive arbitrary
+scalar gates is open (\cref{prob:approx}); \cref{thm:as-matching} handles matchings when the scalars are bounded from below, and
+\cref{rem:obstruction,rem:as-matching} explain where the arguments stop. Even the version of \cref{thm:A1} with $(1-\eps)$-tests on Hamiltonian
+paths is open for constant $\eps$ (\cref{prob:eps}).
+\item \emph{Read-$k$ circuits.} The threshold for polynomial-size read-$k$ circuits for connectivity is $k=\Theta(\log n)$, between $(\log_2n)/90$ and $\lceil\log_2n\rceil$; the constant is open.
+\end{itemize}
+
+\subsection{Proof ideas}\label{sec:overview}
+\emph{Approximation.} Without scalar gates, a term of the circuit is an integer vector and has a
+parse tree whose number of leaves is its degree. We cut parse trees into \emph{fragments} with few leaves and
+record only the shape of the cutting and the gates at the cuts. Fragments at the same position of parse
+trees with the same record are \emph{interchangeable}: every mixture is again a term of the circuit. For
+minimisation every term must be connected, so for every vertex set $S$ some position is
+``responsible'' for the cut of $S$ in every realisation. On a Hamiltonian path, windows of
+consecutive vertices at $k$ geometric scales then force about $k$ occurrences per edge unless the
+circuit is exponentially large. For maximisation every term is a forest, so the fragments induce
+an edge colouring of $K_n$ without rainbow cycles; in such a colouring a vertex of a random star sees only
+about half as many colours as its degree, which is the factor $2$.
+
+\emph{Scalar gates.} For \cref{thm:as-matching} we follow the decomposition of Hertrich and Stargalla \cite[Lemma~3.5]{HS26}, with the number of
+non-zero rows of a trace vector as the measure. A selected gate $v$ and a matching $M$ give $u=y+c\,x$ with $y+c\,P_v$ inside the doubly substochastic
+matrices. With approximation, a row may be shared by $y$ and $c\,x$; but it costs at least $\gamma$ to touch a row, and all the rows that are shared or
+misrouted pay from the same budget $\sum_i(1-u_{i,M(i)})\le\eps n$. So the row set of $v$ is mapped by $M$ onto its column set up to $2\eps n/\gamma$
+exceptions, and a direct count of the matchings $M$ for which $M(S_j)$ is that close to $J_j$ finishes the proof.
+
+
+\subsection{Related work}\label{sec:related}
+\emph{Approximation.} The model and the questions are from \cite{JS20}: in their notation, \cite[Problems~2 and~3]{JS20} ask whether
+$\mathsf{Min}_2(\mathcal T_n)$ and $\mathsf{Max}_2(\mathcal T_n)$ are polynomial in $n$ for the family $\mathcal T_n$ of spanning trees of $K_n$,
+\cite[Problem~4]{JS20} asks the same for $\mathsf{Max}_2(\mathcal M_n)$, $\mathcal M_n$ the perfect matchings of $K_{n,n}$, and
+\cite[Problem~5]{JS20} asks for a matroid whose maximisation problem cannot be approximated within some factor $1+\eps$, $\eps>0$ constant,
+by circuits of polynomial size. \Cref{thm:min-approx}(a) answers Problem~2 negatively, \cref{thm:max-approx}(a) answers Problem~3 positively,
+\cref{thm:matching} answers Problem~4 negatively, and \cref{thm:max-approx}(b) answers Problem~5 positively. See also \cite{Juk23,JukProblems}. Problem~1 of \cite{JS20}, an explicit matroid whose monotone Boolean circuit complexity is superpolynomial, is solved in \cite{CFMSY25}. The logarithmic upper bound in \cref{thm:min-approx}(b) is the classical analysis of the greedy
+algorithm for the online Steiner tree problem \cite{IW91}. Lower bounds for read-$k$ (called $k$-multilinear in \cite{LP23}) monotone circuits for other
+functions are in \cite{JukReadK,LP23}.
+
+\emph{Scalar gates and extension complexity.} Scalar tropical circuits were introduced by Hertrich and Stargalla \cite{HS26}. For matchings in general
+graphs, approximation lower bounds for scalar circuits follow from extension complexity: a monotone network that approximates the matching polytope
+within $1+\eps$ has size $2^{\Omega(\min(n,1/\eps))}$ \cite[Theorem~3.9]{HL26}; this applies to scalar circuits, since a scalar circuit with $s$ gates of in-degree at most two is a monotone maxout network of rank two with $O(s)$ neurons (a $\max$ gate of in-degree $d$ costs $d-1$ binary gates), and $(1-\eps)f\le\Phi\le f$ gives $f\le\Phi/(1-\eps)\le(1-\eps)^{-1}f$, the form used in \cite{HL26}. The same argument, which bounds the extension complexity of a polytope between $P_{\mathrm{MAT}}$ and $(1+\eps)P_{\mathrm{MAT}}$ by twice the size of the network plus $O(n^2)$, turns the bound $\binom n{\alpha/\eps}$ of Sinha \cite[Theorem~1.2]{Sin18} (an absolute constant $0<\alpha<1$, and $\eps$ in the range given there) into the lower bound $\frac12\binom n{\alpha/\eps}-O(n^2)$ on the number of neurons, hence on the number of gates up to a constant factor. For bipartite matchings and spanning trees the extension complexity is polynomial and this route gives nothing,
+which is why \cref{thm:as-matching} needs a different argument. Without monotonicity, polynomial $(\max,+,-)$ circuits for matchings in general graphs
+are claimed in \cite{KKT}.
+
+\subsection*{Organisation}
+\Cref{sec:prelim} collects the facts we use from \cite{A1} and \cite{HS26}. \Cref{sec:fragments} introduces fragments of parse trees, and
+\cref{sec:min,sec:max,sec:matching} prove \cref{thm:min-approx,thm:max-approx,thm:matching}. \Cref{sec:scalar} proves \cref{prop:S},
+\cref{sec:as-matching} proves \cref{thm:as-matching}, and \cref{sec:open} sums up and lists open problems.
+
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Circuits and additive constants}
+A \emph{tropical circuit} computes, at every gate $g$, a function $f_g(w)=\bigoplus_{(b,c)\in\tilde B_g}(\langle b,w\rangle+c)$, where $\oplus$ is
+$\max$ or $\min$ and $\tilde B_g\subset\N^I\times\R$ is finite: an input gate with a constant $c$ gives $\{(0,c)\}$, a variable $w_i$ gives
+$\{(e_i,0)\}$, a $\oplus$ gate takes the union and a $+$ gate the sumset. We write $\Psi^\circ$ for the circuit obtained by replacing every
+constant by $0$.
+
+\begin{lemma}[Removing additive constants]\label{lem:const}
+For every tropical circuit $\Psi$ with additive constants and every $w$, $\Psi^\circ(w)=\lim_{t\to\infty}\Psi(tw)/t$. Consequently, if
+$F_1\le\Psi\le F_2$ on $\R^I_{\ge0}$ for two positively homogeneous functions $F_1,F_2$, then $F_1\le\Psi^\circ\le F_2$ on $\R^I_{\ge0}$, and $\Psi^\circ$
+has the same addition gates as $\Psi$.
+\end{lemma}
+\begin{proof}
+The sets $\tilde B_g$ of $\Psi^\circ$ are those of $\Psi$ with the second coordinate replaced by $0$, because the rules above commute with
+this projection. Hence $\Psi^\circ(w)=\bigoplus_{(b,c)\in\tilde B_{\out}}\langle b,w\rangle=\lim_t\frac1t\bigoplus_{(b,c)}(\langle b,tw\rangle+c)$.
+If $F_1(tw)\le\Psi(tw)\le F_2(tw)$, divide by $t$ and let $t\to\infty$.
+\end{proof}
+
+\subsection{A concentration inequality for random permutations}
+\begin{lemma}[{\cite[Lemma~2.4]{A1}}]\label{lem:conc}
+Let $Z$ be a real function on the set of bijections $\sigma\colon[m]\to U$, where $|U|=m$, and let $L>0$ be such
+that $|Z(\sigma)-Z(\sigma\circ\tau)|\le L$ for every $\sigma$ and every transposition $\tau$ of two
+positions in $[m]$. For a uniformly random $\sigma$ and every $t>0$,
+\[
+  \Pr[Z-\E Z\ge t]\le\exp\Bigl(-\frac{2t^2}{mL^2}\Bigr)\qquad\text{and}\qquad
+  \Pr[Z-\E Z\le -t]\le\exp\Bigl(-\frac{2t^2}{mL^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $Z_i=\E[Z\mid\sigma(1),\dots,\sigma(i)]$, so $Z_0=\E Z$ and $Z_m=Z$. Fix $i$ and $\sigma(1),\dots,\sigma(i-1)$, and let $a,b$ be two
+elements of $U$ not among them. Exchanging the values $a$ and $b$ is a bijection between the permutations with this prefix and $\sigma(i)=a$
+and those with this prefix and $\sigma(i)=b$, and it changes $\sigma$ by a transposition of two positions. Hence the two conditional
+expectations differ by at most $L$, and the increment $D_i=Z_i-Z_{i-1}$ has conditional mean $0$ and lies, given the prefix, in an interval of
+length at most $L$. By Hoeffding's lemma $\E[e^{\theta D_i}\mid\sigma(1),\dots,\sigma(i-1)]\le e^{\theta^2L^2/8}$, so
+$\E e^{\theta(Z-\E Z)}\le e^{m\theta^2L^2/8}$, and Markov's inequality with $\theta=4t/(mL^2)$ gives the first bound. The second follows by
+applying the first to $-Z$.
+\end{proof}
+
+\subsection{Scalar tropical circuits, traces and the exact theorem}
+For a scalar tropical circuit $\Phi$ we use the polytopal view of \cite[Section~2]{HS26}: every gate $g$ carries a polytope
+$P_g\subset\R^I_{\ge0}$, with $P_g=\{e_i\}$ or $\{0\}$ at the inputs, $\conv(P_{g'}\cup P_{g''})$ at a $\max$ gate, $P_{g'}+P_{g''}$ at a
+$+$ gate and $\lambda P_{g'}$ at a scalar gate, and $f_g$ is the support function of $P_g$. A \emph{trace} is a subgraph of the circuit
+that contains the output, one input of every $\max$ gate it contains, both inputs of every $+$ gate and the input of every scalar gate
+\cite[Section~3]{HS26}; its vector $a_T$ is computed by the trace with every $\max$ gate replaced by its chosen input, and
+$P_\Phi=\conv\{a_T\}$, $\Phi(w)=\max_T\langle a_T,w\rangle$ \cite[Lemma~3.4]{HS26}.
+
+We quote the exact lower bound for spanning trees in the form in which we discuss it.
+
+\begin{theorem}[{\cite[Theorem~1.2]{A1}}]\label{thm:A1}
+Let $n\ge 4$ and let $\Phi$ be a scalar tropical circuit over $(w_e)_{e\in E_n}$ such that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=3em]
+\item $\Phi(\one_{\{e\}})\le 1$ for every edge $e$;
+\item $\Phi(\one_{E(S)})\le 2$ for every $3$-element set $S\subseteq[n]$;
+\item $\Phi(\one_{E_n})\le n-1$;
+\item $\Phi(\one_T)\ge n-1$ for every Hamiltonian path $T$ of $K_n$.
+\end{enumerate}
+Then $\sizeplus(\Phi)\ge S(n):=(9/8)^{n/3}/(80\,n^{1/4})$. In particular every scalar tropical circuit that computes $H_n$, even only on
+$\{0,1\}^{E_n}$, has at least $S(n)$ addition gates.
+\end{theorem}
+
+\Cref{thm:A1} is used only in \cref{sec:scalar}, to explain what \cref{prop:S} excludes; none of our proofs depends on it.
+
+
+\section{Fragments of parse trees}\label{sec:fragments}
+
+In this section and the next three, circuits have no scalar gates. Let $\Psi$ be a tropical circuit
+over $(w_i)_{i\in I}$ whose only constant is $0$; its gates $\oplus$ are all $\max$ or all $\min$, and
+the difference plays no role here.
+
+\begin{definition}[Parse trees]\label{def:parse}
+A \emph{parse tree rooted at a gate $g$} is a finite rooted ordered tree $\mathfrak T$ whose nodes are labelled
+by gates, such that the root is labelled $g$ and, for every node $\nu$ with label $g_\nu$: if $g_\nu$ is
+an input gate, $\nu$ is a leaf; if $g_\nu$ is a $\oplus$ gate, $\nu$ has exactly one child, labelled by
+one of the inputs of $g_\nu$; if $g_\nu=h+h'$, $\nu$ has two children, the first labelled $h$ and the
+second $h'$. A \emph{variable leaf} is a leaf labelled by a variable. For a set $F$ of nodes,
+$b(F)\in\N^I$ counts, for every $i$, the variable leaves in $F$ labelled $w_i$. A parse tree of $\Psi$ is
+one rooted at the output gate.
+\end{definition}
+
+The set $B_g:=\{b(\mathfrak T):\mathfrak T\text{ a parse tree rooted at }g\}$
+is the coefficient set of $g$; hence $B_g\subset\N^I$ and $f_g(w)=\bigoplus_{b\in B_g}\langle b,w\rangle$.
+We call $B:=B_{\out}$ the \emph{exponent set} of $\Psi$. (It is the set of exponent vectors of the
+polynomial computed by the arithmetic version of $\Psi$, in which $\oplus$ is $+$, $+$ is $\times$ and $0$ is $1$.)
+The number of variable leaves of $\mathfrak T$ is the degree $b(\mathfrak T)(I)$.
+
+\begin{definition}[Cutting]\label{def:cut}
+Let $\mathfrak T$ be a parse tree in which some variable leaves are \emph{marked}, and let $\tau\ge2$ be an integer.
+Going from the leaves to the root, we declare nodes \emph{cut} or not, as follows. For a node $\nu$ let
+$\varrho(\nu)$ be the number of marked leaves $\mu$ in the subtree of $\nu$ such that no node on the path
+from $\nu$ to $\mu$, other than possibly $\nu$ itself, is cut. The node $\nu$ is \emph{cut} if it is not the root and
+$\varrho(\nu)\ge\tau$. For $\nu$ the root or a cut node, the \emph{fragment} $F_\nu$ is the set of nodes
+$\mu$ in the subtree of $\nu$ such that no node on the path from $\nu$ to $\mu$ other than $\nu$ is cut.
+The fragments partition the nodes of $\mathfrak T$, and $F_\nu$ contains $\varrho(\nu)$ marked leaves. The \emph{holes}
+of $F_\nu$ are the cut nodes whose parent belongs to $F_\nu$, taken in the left-to-right order of $\mathfrak T$.
+\end{definition}
+
+\begin{lemma}[Cutting]\label{lem:cut}
+Every cut node is labelled by a $+$ gate and its fragment contains between $\tau$ and $2\tau-2$ marked
+leaves. The fragment of the root contains at most $2\tau-2$ marked leaves. If $\mathfrak T$ has $\ell$ marked
+leaves, the number of fragments is at most $1+\ell/\tau$.
+\end{lemma}
+\begin{proof}
+A child $\mu$ of a node $\nu$ contributes $0$ to $\varrho(\nu)$ if it is cut, and $\varrho(\mu)\le\tau-1$
+otherwise. Hence $\varrho(\nu)\le1\le\tau-1$ for a leaf, $\varrho(\nu)\le\tau-1$ for a node labelled by a
+$\oplus$ gate, and $\varrho(\nu)\le2\tau-2$ for a node labelled by a $+$ gate. So only the latter can be
+cut. The fragments of cut nodes are disjoint and contain at least $\tau$ marked leaves each.
+\end{proof}
+
+\begin{definition}[Description]\label{def:desc}
+The fragments of a cut parse tree form a rooted ordered tree: the children of $F_\nu$ are the
+fragments $F_\mu$ of its holes $\mu$, in order. The \emph{description} of the cut parse tree is this ordered tree together
+with, for every fragment $F_\mu$ other than the root fragment, the gate $g_\mu$ labelling the cut node $\mu$.
+The nodes of the ordered tree are called \emph{positions}; we number them $0,1,\dots,p$ in preorder, $0$
+being the root fragment.
+\end{definition}
+
+\begin{lemma}\label{lem:desc-count}
+If $\Psi$ has $s$ addition gates and $\Lambda\ge1$ is a real number, there are at most $(4(s+1))^{\Lambda}$ descriptions with at most $\Lambda$
+fragments.
+\end{lemma}
+\begin{proof}
+There are at most $4^{b-1}$ rooted ordered trees with $b$ nodes, and $s^{b-1}$ ways to label the non-root
+nodes by $+$ gates; and $\sum_{b=1}^{\lfloor\Lambda\rfloor}(4s)^{b-1}\le(4s+1)^{\lfloor\Lambda\rfloor-1}\le(4(s+1))^{\Lambda}$, where the first inequality keeps
+the terms $\binom{\lfloor\Lambda\rfloor-1}i(4s)^i\ge(4s)^i$ of the binomial expansion of $(4s+1)^{\lfloor\Lambda\rfloor-1}$.
+\end{proof}
+
+\begin{lemma}[Interchange]\label{lem:interchange}
+Let $\mathfrak T^1,\dots,\mathfrak T^m$ be parse trees of $\Psi$, each with some marked leaves and cut with the same
+$\tau$, and suppose that they have the same description, with positions $0,\dots,p$. Let $F^i_j$ be the
+fragment of $\mathfrak T^i$ at position $j$. Then for every map $c\colon\{0,\dots,p\}\to\{1,\dots,m\}$,
+\[
+   \sum_{j=0}^{p}b\bigl(F^{c(j)}_j\bigr)\;\in\;B .
+\]
+\end{lemma}
+\begin{proof}
+Let $g_j$ be the gate attached to position $j$ in the common description ($g_0$ is the output gate).
+In every $\mathfrak T^i$, the fragment $F^i_j$ is rooted at a node labelled $g_j$, and its holes are, in order,
+nodes labelled $g_{j_1},\dots,g_{j_a}$, where $j_1,\dots,j_a$ are the children of position $j$ in the description.
+We define trees $\mathfrak S_j$ for all positions, starting from the positions without children: $\mathfrak S_j$ is
+obtained from the fragment $F^{c(j)}_j$ by attaching the tree $\mathfrak S_{j_t}$ at its $t$-th hole, for
+$t=1,\dots,a$. By induction $\mathfrak S_j$ is a parse tree rooted at $g_j$: the conditions of
+\cref{def:parse} are local, they hold inside each fragment because fragments are parts of parse trees, and at a
+hole the attached tree is rooted at the gate that labelled the hole. The variable leaves of $\mathfrak S_0$ are
+those of the chosen fragments.
+\end{proof}
+
+A node labelled by a gate that occurs several times in a parse tree is treated like any other node:
+the lemma substitutes occurrences, not gates.
+
+\section{Minimum spanning trees: approximation}\label{sec:min}
+
+\subsection{Short witnesses are expensive}
+Let $\Psi$ be a tropical circuit without scalar gates, with no constant other than $0$, over
+$(w_e)_{e\in E_n}$, with $s$ addition gates and exponent set $B\subset\N^{E_n}$. We assume
+\begin{equation}\label{eq:connected}
+  \text{for every } b\in B,\ \text{the graph }([n],\supp b)\text{ is connected.}
+\end{equation}
+For a Hamiltonian path $T$ let $\ell(T)=\min\{b(E):b\in B,\ \supp b=T\}$, with $\ell(T)=\infty$ if there is
+no such $b$. Fix a vertex $z$, let $U=[n]\setminus\{z\}$ (so $|U|=N$), and for a bijection
+$\pi\colon[N]\to U$ let $T_\pi$ be the Hamiltonian path $\pi(1),\pi(2),\dots,\pi(N),z$. We put $\pi(N+1)=z$.
+
+\begin{theorem}\label{thm:witness}
+Let $k\ge1$ be an integer, $R=4096^{k-1}$ and $\eta=1/(65536k^2)$, and assume
+$N\ge\max\{2R^2,\,4R,\,4/\eta\}$. If $\Psi$ satisfies \eqref{eq:connected}, then for a uniformly
+random bijection $\pi\colon[N]\to U$,
+\[
+  \Pr\bigl[\ell(T_\pi)\le kN/3\bigr]\;\le\;\bigl(4(s+1)\bigr)^{10^5k^3}\exp\Bigl(-\frac{N}{2^{29}k^4R^2}\Bigr).
+\]
+\end{theorem}
+
+Averaging over $z$ gives the same bound for a uniformly random Hamiltonian path.
+
+\begin{proof}
+\emph{Step 1: classes.} Let $\Pi$ be the set of $\pi$ with $\ell(T_\pi)\le kN/3$. For $\pi\in\Pi$ fix
+$b_\pi\in B$ with $\supp b_\pi=T_\pi$ and $b_\pi(E)=\ell(T_\pi)$, and a parse tree $\mathfrak T_\pi$ of $\Psi$ with
+$b(\mathfrak T_\pi)=b_\pi$. Mark all its variable leaves and cut it with $\tau=\lfloor\eta N/2\rfloor$; as $\eta N\ge4$
+we have $\tau\ge2$ and $\tau\ge\eta N/4$. By \cref{lem:cut} every fragment has at most $2\tau-2<\eta N$ variable
+leaves, and the number of fragments is at most $1+\frac{kN/3}{\eta N/4}=1+\frac{4k}{3\eta}\le10^5k^3$. By
+\cref{lem:desc-count} there are at most $(4(s+1))^{10^5k^3}$ descriptions. Fix a description $\mathfrak d$ and let
+$\Pi_{\mathfrak d}$ be the set of $\pi\in\Pi$ whose cut parse tree has description $\mathfrak d$. It suffices to prove
+\begin{equation}\label{eq:class}
+   \Pr[\pi\in\Pi_{\mathfrak d}]\le\exp\Bigl(-\frac N{2^{29}k^4R^2}\Bigr),
+\end{equation}
+and we may assume $\Pi_{\mathfrak d}\ne\emptyset$. Let $0,\dots,p$ be the positions of $\mathfrak d$, and let
+$\mathcal F_j$ be the set of fragments at position $j$ of the trees $\mathfrak T_\pi$, $\pi\in\Pi_{\mathfrak d}$.
+
+\emph{Step 2: a responsible position for every cut.} For $S\subseteq[n]$ let $\delta(S)$ be the set of
+edges with exactly one end in $S$. We claim that for every $\emptyset\ne S\subsetneq[n]$ there is a position
+$j$ such that \emph{every} fragment in $\mathcal F_j$ has a variable leaf $w_e$ with $e\in\delta(S)$. If not,
+choose for every $j$ a fragment $F_j\in\mathcal F_j$ without such a leaf. By \cref{lem:interchange},
+$b=\sum_jb(F_j)\in B$, and $\supp b\cap\delta(S)=\emptyset$, contradicting \eqref{eq:connected}. Let $h(S)$
+be the smallest such position. The function $h$ depends on $\mathfrak d$ and on the \emph{set} $S$ only.
+
+\emph{Step 3: windows.} A \emph{window} is an interval $I=\{a,a+1,\dots,a'\}\subseteq[N]$ whose length
+$a'-a+1$ is one of the $k$ \emph{scales} $4096^i$, $0\le i<k$. The number of windows is
+$W=\sum_{i<k}(N-4096^i+1)\ge k(N-R)\ge3kN/4$. For a bijection $\pi$ and a window $I$, the set $\pi(I)$ is nonempty and
+does not contain $z$; the \emph{colour} of $I$ under $\pi$ is $c_\pi(I)=h(\pi(I))$. For $1\le t\le N$
+let $\beta_\pi(t)$ be the edge $\pi(t)\pi(t+1)$ of $T_\pi$. The edges of $T_\pi$ in $\delta(\pi(I))$ are
+$\beta_\pi(a')$ and, if $a\ge2$, $\beta_\pi(a-1)$; we call $a'$ and (if $a\ge2$) $a-1$ the \emph{borders} of $I$.
+Let $C(\pi)$ be the number of triples $(\{I,I'\},t)$ where $I\ne I'$ are windows with $c_\pi(I)=c_\pi(I')$
+and $t$ is a border of both.
+
+Let $\pi\in\Pi_{\mathfrak d}$, and let $F_j$ be the fragment of $\mathfrak T_\pi$ at position $j$. For every
+window $I$, with $j=c_\pi(I)$, the fragment $F_j\in\mathcal F_j$ has a variable leaf whose edge lies in
+$\delta(\pi(I))$; this edge lies in $\supp b_\pi=T_\pi$, so it is $\beta_\pi(t)$ for a border $t$ of $I$. Choose
+such a leaf $\lambda(I)$. We obtain:
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3.5em]
+\item For every scale and every position $j$, at most $2\eta N$ windows of that scale have colour $j$.
+Indeed $F_j$ has fewer than $\eta N$ variable leaves, and a given $t$ is a border of at most two
+windows of a given scale.
+\item $C(\pi)\ge W-\ell(T_\pi)\ge\frac{3kN}4-\frac{kN}3=\frac{5kN}{12}$. Indeed $\mathfrak T_\pi$ has
+$\ell(T_\pi)$ variable leaves. If a leaf is $\lambda(I)$ for $\nu\ge1$ windows $I$, these windows have the same
+colour and a common border, so they contribute $\binom\nu2\ge\nu-1$ triples to $C(\pi)$, and triples coming
+from different leaves are different.
+\end{enumerate}
+
+\emph{Step 4: probability.} Now let $\pi$ be uniformly random among \emph{all} bijections $[N]\to U$;
+the colours $c_\pi(I)$ and the number $C(\pi)$ are defined for all $\pi$. For a scale $q$ and a position $j$ let $p_{q,j}$ be the
+probability that $h(A)=j$ for a uniformly random $q$-element subset $A$ of $U$. For every window $I$ of
+length $q$, $\pi(I)$ is such a random subset.
+
+\emph{Case A: $p_{q,j}\ge8\eta$ for some $q,j$.} Let $X(\pi)$ be the number of windows of length $q$ with
+colour $j$. Then $\E X=(N-q+1)p_{q,j}\ge\frac{3N}4\cdot8\eta=6\eta N$. A transposition of two positions
+changes $\pi(I)$ for at most $2q\le2R$ windows of length $q$. By (P1) and \cref{lem:conc},
+\[
+  \Pr[\pi\in\Pi_{\mathfrak d}]\le\Pr[X\le2\eta N]\le\exp\Bigl(-\frac{2(4\eta N)^2}{N(2R)^2}\Bigr)=\exp\Bigl(-\frac{8\eta^2N}{R^2}\Bigr)
+  =\exp\Bigl(-\frac{N}{2^{29}k^4R^2}\Bigr).
+\]
+
+\emph{Case B: $p_{q,j}<8\eta$ for all $q,j$.} We bound $\E C$. Two different windows with a common
+border $t$ are either disjoint (one ends at $t$, the other starts at $t+1$) or nested with a common
+endpoint (both end at $t$, or both start at $t+1$).
+
+\emph{(B1) Disjoint windows $I,I'$ of lengths $a,q\le R$.} The pair $(\pi(I),\pi(I'))$ is uniform among pairs
+of disjoint subsets of $U$ of sizes $a$ and $q$. Let $A,A'$ be independent uniform subsets of these
+sizes. Then $\Pr[h(A)=h(A')]=\sum_jp_{a,j}p_{q,j}<8\eta$, and $\Pr[A\cap A'=\emptyset]\ge1-\E|A\cap A'|=1-aq/N\ge\frac12$
+because $R^2\le N/2$. Conditioning on disjointness,
+\[
+   \Pr[c_\pi(I)=c_\pi(I')]<16\eta .
+\]
+
+\emph{(B2) Nested windows $I\subset I'$ of lengths $a<q$ with a common endpoint.} Here $J=q/a$ is an integer.
+Cut $I'$ into $J$ consecutive intervals $I'_1,\dots,I'_J$ of length $a$; then $I$ is $I'_1$ or $I'_J$.
+Condition on the set $\pi(I')$; this fixes the colour $c$ of $I'$, and the sets $\pi(I'_1),\dots,\pi(I'_J)$
+form a uniformly random ordered partition of $\pi(I')$ into parts of size $a$, in particular an exchangeable sequence.
+Let $\zeta_j$ be the fraction of indices $i$ with $c_\pi(I'_i)=j$. By exchangeability the conditional
+probability that $c_\pi(I)=c$ is the conditional expectation of $\zeta_c$, and
+$\zeta_c\le\bigl(\sum_j\zeta_j^2\bigr)^{1/2}$. Now $\sum_j\zeta_j^2$ is the probability that two indices drawn
+independently and uniformly from $\{1,\dots,J\}$ give intervals of the same colour; they coincide with
+probability $1/J$, and otherwise (B1) applies to the two disjoint intervals. Taking expectations and using
+Jensen's inequality for the square root,
+\[
+  \Pr[c_\pi(I)=c_\pi(I')]\le\Bigl(\E\sum_j\zeta_j^2\Bigr)^{1/2}\le\Bigl(\frac aq+16\eta\Bigr)^{1/2}\le\sqrt{\frac aq}+4\sqrt\eta .
+\]
+
+\emph{Expectation of $C$.} Fix a border $t$. At most $k$ windows end at $t$ and at most $k$ start at $t+1$.
+There are at most $k^2$ disjoint pairs, each contributing less than $16\eta$ to $\E C$, and at most $2\binom k2$
+nested pairs; a nested pair whose scales are $4096^i<4096^{i'}$ contributes at most $64^{-(i'-i)}+4\sqrt\eta$,
+and for each difference $i'-i=\Delta\ge1$ there are at most $2k$ such pairs at $t$. With $\sqrt\eta=1/(256k)$,
+\[
+  \E C\le N\Bigl(16\eta k^2+k(k-1)\cdot4\sqrt\eta+2k\sum_{\Delta\ge1}64^{-\Delta}\Bigr)\le N\Bigl(\frac1{4096}+\frac{k-1}{64}+\frac{2k}{63}\Bigr)<\frac{kN}{12}.
+\]
+
+\emph{Concentration of $C$.} A transposition of two positions changes $\pi(I)$ for at most
+$2\sum_{i<k}4096^i\le4R$ windows, and every window belongs to fewer than $4k$ triples (it has at most two borders,
+each shared with at most $2k-1$ other windows). So $C$ changes by at most $16kR$. By (P2) and \cref{lem:conc},
+\[
+  \Pr[\pi\in\Pi_{\mathfrak d}]\le\Pr\Bigl[C-\E C\ge\frac{kN}3\Bigr]\le\exp\Bigl(-\frac{2(kN/3)^2}{N(16kR)^2}\Bigr)=\exp\Bigl(-\frac N{1152R^2}\Bigr).
+\]
+In both cases \eqref{eq:class} holds.
+\end{proof}
+
+\begin{corollary}\label{cor:witness}
+Let $\Psi$ satisfy \eqref{eq:connected}, and let $k\ge1$ be an integer with
+\[
+   n-1\;\ge\;2^{46}\,k^7\,2^{24(k-1)}\,\ln\bigl(4(s+1)\bigr).
+\]
+Then there is a Hamiltonian path $T$ of $K_n$ with $\ell(T)>k(n-1)/3$.
+\end{corollary}
+\begin{proof}
+Since $\ln(4(s+1))\ge\ln4>1$ and $4096^{2(k-1)}=2^{24(k-1)}=R^2$, the hypothesis implies $N\ge2^{46}k^7R^2$, hence
+the three conditions of \cref{thm:witness}. It also gives
+$N/(2^{29}k^4R^2)\ge2^{17}k^3\ln(4(s+1))>10^5k^3\ln(4(s+1))$, so the probability in \cref{thm:witness} is less than $1$.
+\end{proof}
+
+\subsection{Lower bounds for approximation and for read-\texorpdfstring{$k$}{k} circuits}
+
+\begin{proof}[Proof of \cref{thm:min-approx}(a)]
+Let $\Psi$ approximate $\MST_n$ within the factor $r$. By \cref{lem:const}, the circuit
+$\Psi^\circ$ obtained by replacing all constants by $0$ computes $\lim_{t\to\infty}\Psi(tw)/t$, and by
+homogeneity of $\MST_n$ it still satisfies $\MST_n\le\Psi^\circ\le r\MST_n$ on $\R^E_{\ge0}$. Let
+$B\subset\N^E$ be its exponent set, so $\Psi^\circ(w)=\min_{b\in B}\langle b,w\rangle$.
+
+For $b\in B$ and $w=\one_{E\setminus\supp b}$ we get $\MST_n(w)\le\langle b,w\rangle=0$, so $\supp b$ contains a
+spanning tree; this is \eqref{eq:connected}. Let $T$ be a Hamiltonian path and $w=\one_T+(rN+1)\one_{E\setminus T}$.
+Then $\MST_n(w)=N$, so some $b\in B$ has $\langle b,w\rangle\le rN$. As $b$ is integral, $b$ vanishes outside $T$,
+and by \eqref{eq:connected} $\supp b=T$; moreover $b(E)=\langle b,w\rangle\le rN$. Hence $\ell(T)\le rN\le kN/3$
+for all $T$, with $k=\lceil3r\rceil$, and \cref{cor:witness} shows $n-1<2^{46}k^72^{24(k-1)}\ln(4(s+1))$.
+
+For the last assertion, let $s\le n^a$ and suppose $r<(\log_2n)/90$. Then $k-1\le3r<(\log_2n)/30$, so
+$2^{24(k-1)}<n^{4/5}$ and $k\le\log_2n$ (for $n\ge 4$), and we would get $n-1<2^{46}(\log_2n)^7n^{4/5}\ln(4(n^a+1))$,
+which is false for large $n$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{cor:readk}]
+Let $C$ be a monotone read-$k$ circuit computing $\mathrm{CONN}_n$ (without constant inputs, as in
+\cite{JukReadK}), with $s$ AND gates. Replacing OR by $\min$ and AND by $+$ gives a tropical circuit $\Psi$
+with $s$ addition gates whose exponent set $B$ is the set of exponent vectors of the monomials of the
+polynomial produced by the arithmetic version of $C$. The Boolean function computed by $C$ is
+$\bigvee_{b\in B}\bigwedge_{e\in\supp b}x_e$. Hence $C$ accepts $\one_{\supp b}$ for every $b\in B$, which gives
+\eqref{eq:connected}. The prime implicants of $\mathrm{CONN}_n$ are the spanning trees, so the read-$k$ property gives
+for every Hamiltonian path $T$ some $b\in B$ with $\supp b=T$ and $b_e\le k$ for all $e$; thus $\ell(T)\le kN$.
+Apply \cref{cor:witness} with $3k$ in place of $k$.
+\end{proof}
+
+\subsection{The logarithmic upper bound}
+\begin{lemma}[Pairing]\label{lem:pairing}
+Let $T$ be a tree and $X$ a set of vertices of even size. Then $X$ can be partitioned into pairs such
+that the paths of $T$ joining the two vertices of each pair are pairwise edge-disjoint.
+\end{lemma}
+\begin{proof}
+Choose a partition into pairs minimising the total length of the joining paths. Suppose the paths of the pairs
+$\{x_1,x_2\}$ and $\{x_3,x_4\}$ share an edge $e$. Removing $e$ splits $T$ into two subtrees; $x_1,x_2$ lie in different
+ones, and so do $x_3,x_4$; say $x_1,x_3$ are in the same one. The paths from $x_1$ to $x_3$ and from $x_2$ to $x_4$
+avoid $e$ and are contained in the union of the two old paths minus $e$, so pairing $\{x_1,x_3\}$, $\{x_2,x_4\}$
+decreases the total length by at least $2$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Halving]\label{lem:halving}
+Let $T$ be a spanning tree of $K_n$, $n\ge2$. There are paths $\gamma_2,\dots,\gamma_n$ in $T$ such that
+$\gamma_v$ joins $v$ to a vertex $u_v<v$, and every edge of $T$ lies on at least one and on at most
+$\lceil\log_2n\rceil$ of these paths.
+\end{lemma}
+\begin{proof}
+Let $A_0=[n]$. Given a set $A_t$ with at least two elements, let $X_t\subseteq A_t$ have even size
+$|A_t|$ or $|A_t|-1$, pair $X_t$ as in \cref{lem:pairing}, and for every pair $\{x,x'\}$ with $x>x'$ let
+$\gamma_x$ be the path of $T$ from $x$ to $x'$; let $A_{t+1}$ be $A_t$ without the larger elements of the
+pairs. Then $|A_{t+1}|=\lceil|A_t|/2\rceil$, so after $t^*=\lceil\log_2n\rceil$ rounds one vertex is left; it is
+the vertex $1$, which is never removed. Every $v\ge2$ is removed exactly once, so $\gamma_v$ is defined exactly once.
+The paths defined in one round are edge-disjoint, so an edge lies on at most $t^*$ paths. The union of the
+paths is a connected spanning subgraph of $T$, because every $v\ge2$ is joined to a smaller vertex; hence it is $T$.
+\end{proof}
+
+Let $\Psi_n$ be the following $(\min,+)$ circuit over $(w_e)_{e\in E_n}$, without constants. For ordered pairs
+$u\ne v$ and $0\le i\le n$ it has gates $d^i_{uv}$ with $d^0_{uv}=w_{uv}$, and for $i\ge1$:
+$d^i_{uv}=d^{i-1}_{uv}$ if $i\in\{u,v\}$, and $d^i_{uv}=\min\bigl(d^{i-1}_{uv},\,d^{i-1}_{ui}+d^{i-1}_{iv}\bigr)$ otherwise.
+Its output is
+\[
+   \Psi_n=\sum_{v=2}^n\ \min_{u<v}\,d^n_{vu}.
+\]
+For $w\ge0$, $d^n_{vu}$ is the shortest-path distance (Floyd--Warshall), so $\Psi_n(w)$ is the sum over $v$ of
+the distance from $v$ to the nearest vertex of smaller number: the cost of the greedy online Steiner tree
+algorithm of \cite{IW91} when the vertices arrive in the order $1,\dots,n$. With gates of in-degree two, $\Psi_n$ has at most
+$2n(n-1)(n-2)+(n-1)(n-2)/2+(n-2)<3n^3$ gates.
+
+\begin{proposition}\label{prop:log}
+Let $B$ be the exponent set of $\Psi_n$. Every $b\in B$ has connected spanning support, and for every spanning tree
+$T$ of $K_n$ there is $b\in B$ with $\supp b=T$ and $b_e\le\lceil\log_2n\rceil$ for all $e$.
+\end{proposition}
+\begin{proof}
+By induction on $i$: (1) every element of the exponent set of $d^i_{uv}$ counts the edges of a walk from $u$ to
+$v$; (2) the exponent set of $d^i_{uv}$ contains $\one_\gamma$ for every path $\gamma$ from $u$ to $v$ whose interior
+vertices are at most $i$. For (2), if $\gamma$ passes through $i$, split it at $i$; the two parts have interior
+vertices at most $i-1$. By (1), every $b\in B$ is the sum over $v\ge2$ of the edge count of a walk from $v$ to a
+smaller vertex, so its support is connected and spanning. By (2) with $i=n$, $B$ contains $\sum_{v\ge2}\one_{\gamma_v}$
+for the paths of \cref{lem:halving}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:min-approx}(b) and of the upper bound in \cref{cor:readk}]
+Let $w\ge0$. For $b\in B$, the support of $b$ contains a spanning tree and $b_e\ge1$ on it, so
+$\langle b,w\rangle\ge\MST_n(w)$. For a minimum spanning tree $T$, the vector $b$ of \cref{prop:log} gives
+$\langle b,w\rangle\le\lceil\log_2n\rceil\,w(T)$. Hence $\MST_n\le\Psi_n\le\lceil\log_2n\rceil\MST_n$.
+
+Replacing $\min$ by OR and $+$ by AND in $\Psi_n$ gives a monotone Boolean circuit computing
+$\bigvee_{b\in B}\bigwedge_{e\in\supp b}x_e$, which by \cref{prop:log} is $\mathrm{CONN}_n$, and the circuit is
+read-$\lceil\log_2n\rceil$ by the second part of \cref{prop:log}.
+\end{proof}
+
+\section{Maximum spanning trees: approximation}\label{sec:max}
+
+\subsection{Factor two with two orders}
+\begin{proof}[Proof of \cref{thm:max-approx}(a)]
+Let
+\[
+  \Phi_n(w)=\max\Bigl(\ \sum_{v=2}^{n}\max_{u<v}w_{uv}\ ,\ \sum_{v=1}^{n-1}\max_{u>v}w_{uv}\Bigr).
+\]
+Each of the two sums is the maximum weight of a set of edges obtained by choosing, for every vertex $v$ but one, an
+edge from $v$ to a smaller (resp.\ larger) vertex; such a set is a spanning tree. Hence $\Phi_n\le H_n$.
+Let $w\ge0$, let $T$ be a maximum spanning tree, rooted at an arbitrary vertex, and let $\varphi(v)$ be the parent of a
+non-root vertex $v$. If $\varphi(v)<v$ then $\max_{u<v}w_{uv}\ge w_{v\varphi(v)}$, and if $\varphi(v)>v$ then
+$\max_{u>v}w_{uv}\ge w_{v\varphi(v)}$. All terms being nonnegative, the two sums add up to at least
+$\sum_vw_{v\varphi(v)}=H_n(w)$, so the larger one is at least $H_n(w)/2$. With gates of in-degree two, each sum uses
+$\sum_{j=1}^{n-1}(j-1)$ maxima and $n-2$ additions, and one more gate takes the maximum:
+$(n-1)(n-2)+2(n-2)+1=n^2-n-1$ gates.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm,v/.style={circle,draw,fill=white,inner sep=1.2pt,font=\scriptsize}]
+\node[v] (r01) at (1,1.9) {1};
+\node[v] (r02) at (2,1.9) {2};
+\node[v] (r03) at (3,1.9) {3};
+\node[v] (r04) at (4,1.9) {4};
+\node[v] (r05) at (5,1.9) {5};
+\node[v] (r06) at (6,1.9) {6};
+\node[anchor=west,font=\small] at (6.5,1.9) {$\Sigma_1=37$};
+\draw[thick] (r01) to[out=60,in=120,looseness=0.75] node[above,font=\tiny,inner sep=1pt]{5} (r02);
+\fill (r02) ++(0,-0.22) circle (0.8pt);
+\draw[thick] (r01) to[out=60,in=120,looseness=0.90] node[above,font=\tiny,inner sep=1pt]{6} (r03);
+\fill (r03) ++(0,-0.22) circle (0.8pt);
+\draw[thick] (r01) to[out=60,in=120,looseness=1.05] node[above,font=\tiny,inner sep=1pt]{9} (r04);
+\fill (r04) ++(0,-0.22) circle (0.8pt);
+\draw[thick] (r03) to[out=60,in=120,looseness=0.90] node[above,font=\tiny,inner sep=1pt]{8} (r05);
+\fill (r05) ++(0,-0.22) circle (0.8pt);
+\draw[thick] (r04) to[out=60,in=120,looseness=0.90] node[above,font=\tiny,inner sep=1pt]{9} (r06);
+\fill (r06) ++(0,-0.22) circle (0.8pt);
+\node[v] (r11) at (1,0) {1};
+\node[v] (r12) at (2,0) {2};
+\node[v] (r13) at (3,0) {3};
+\node[v] (r14) at (4,0) {4};
+\node[v] (r15) at (5,0) {5};
+\node[v] (r16) at (6,0) {6};
+\node[anchor=west,font=\small] at (6.5,0) {$\Sigma_2=32$};
+\draw[thick,densely dashed] (r11) to[out=60,in=120,looseness=1.05] node[above,font=\tiny,inner sep=1pt]{9} (r14);
+\fill (r11) ++(0,-0.22) circle (0.8pt);
+\draw[thick,densely dashed] (r12) to[out=60,in=120,looseness=0.75] node[above,font=\tiny,inner sep=1pt]{4} (r13);
+\fill (r12) ++(0,-0.22) circle (0.8pt);
+\draw[thick,densely dashed] (r13) to[out=60,in=120,looseness=0.90] node[above,font=\tiny,inner sep=1pt]{8} (r15);
+\fill (r13) ++(0,-0.22) circle (0.8pt);
+\draw[thick,densely dashed] (r14) to[out=60,in=120,looseness=0.90] node[above,font=\tiny,inner sep=1pt]{9} (r16);
+\fill (r14) ++(0,-0.22) circle (0.8pt);
+\draw[thick,densely dashed] (r15) to[out=60,in=120,looseness=0.75] node[above,font=\tiny,inner sep=1pt]{2} (r16);
+\fill (r15) ++(0,-0.22) circle (0.8pt);
+\end{tikzpicture}
+\caption{The two sums of the proof of \cref{thm:max-approx}(a) for $n=6$ and random integer weights. Top: every vertex
+$v\ge2$ keeps its heaviest edge to a smaller vertex. Bottom: every vertex $v\le5$ keeps its heaviest edge to a larger vertex. A dot
+marks the vertex that chose the edge. Each choice is a spanning tree, and the two sums together are at least the maximum weight of a
+spanning tree. Here $\Sigma_1=37$, $\Sigma_2=32$, and the maximum spanning tree weighs $38$.}
+\label{fig:orders}
+\end{figure}
+
+\subsection{Below two: rainbow cycles and stars}
+Let $1\le r<2$ and let $\Phi$ be a $(\max,+)$ circuit without scalar gates, with additive constants and
+$s$ addition gates, approximating $H_n$ within the factor $r$. By \cref{lem:const} we replace the
+constants by $0$; the resulting circuit $\Phi^\circ$ computes $\lim_t\Phi(tw)/t$, so
+$H_n/r\le\Phi^\circ\le H_n$ on $\R^E_{\ge0}$. Let $B\subset\N^E$ be its exponent set.
+
+\begin{lemma}\label{lem:forests}
+Every $b\in B$ is the indicator vector of a forest. In particular the variable leaves of a parse tree of
+$\Phi^\circ$ carry pairwise different edges, which form a forest.
+\end{lemma}
+\begin{proof}
+$b_e\le\Phi^\circ(\one_{\{e\}})\le1$, and for a cycle $Z$, $b(Z)\le\Phi^\circ(\one_Z)\le H_n(\one_Z)=|Z|-1$.
+\end{proof}
+
+A partial colouring of the edges of a complete graph has a \emph{rainbow cycle} if some cycle has all its
+edges coloured, with pairwise different colours.
+
+\begin{lemma}[Colour degrees]\label{lem:colours}
+Let some edges of the complete graph on $D+1$ vertices be coloured, without rainbow cycle, and let
+$\kappa(v)$ be the number of colours appearing on edges at $v$. Then
+\[
+   \sum_v\kappa(v)\;\le\;(D+1)\Bigl(\frac D2+\frac{1+\sqrt{3D}}2\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+For every vertex $v$ and every colour appearing at $v$ choose one edge at $v$ of this colour and put a mark on
+its end at $v$. The number of marks is $\sum_v\kappa(v)$, and it is at most $\binom{D+1}2$ plus the number of edges
+marked at both ends. Let $G_2$ be the graph of these doubly marked edges. Two edges of $G_2$ with a common vertex have
+different colours. We claim that two vertices $u\ne v$ have at most three common neighbours in $G_2$. Suppose
+they have four, and let $a$ be one of them. Among the three others, at most one vertex $b$ has
+$ub$ coloured like $av$, and at most one has $vb$ coloured like $au$. For a remaining $b$, the cycle $u,a,v,b$
+has four different colours, a contradiction. Counting paths with two edges in $G_2$ we get
+$\sum_v\binom{d_v}2\le3\binom{D+1}2$ for the degrees $d_v$ of $G_2$; by convexity the average degree $\bar d$ satisfies
+$\bar d(\bar d-1)\le3D$, hence $\bar d\le1+\sqrt{3D}$, and $G_2$ has at most $(D+1)(1+\sqrt{3D})/2$ edges.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:max-approx}(b)]
+Let $\eps=\frac1r-\frac12\in(0,\frac12]$ and
+\[
+   D=\lceil64/\eps^2\rceil,\qquad \eta=\frac{\eps^2}{16D^2},\qquad \delta=\frac{\eps^3}{256D^2},\qquad \tau=\lfloor\delta n/2\rfloor .
+\]
+Since $D\le65/\eps^2$, the hypothesis $n\ge2^{24}\eps^{-7}$ gives $n\ge4/\delta$; hence $\tau\ge2$, $\tau\ge\delta n/4$
+and $n\ge2(D+1)$.
+
+\emph{Random star forests.} Let $q=\lfloor n/(D+1)\rfloor$. For a bijection $\sigma\colon[n]\to[n]$ and $1\le i\le q$ let
+the $i$-th \emph{group} be $\{\sigma(t):(i-1)(D+1)<t\le i(D+1)\}$, with \emph{centre} $c_i=\sigma((i-1)(D+1)+1)$, and
+let $F_\sigma$ be the set of the $qD$ edges joining a centre to the other vertices of its group. As $n\ge2(D+1)$ we have
+$qD\ge n/4$. Since $F_\sigma$ is a forest, $H_n(\one_{F_\sigma})=qD$, so there is $b_\sigma\in B$, the indicator of a
+forest $F'_\sigma$, with
+\begin{equation}\label{eq:capture}
+   |F'_\sigma\cap F_\sigma|\ \ge\ \frac{qD}r=\Bigl(\frac12+\eps\Bigr)qD .
+\end{equation}
+
+\emph{Classes.} Fix a parse tree $\mathfrak T_\sigma$ with $b(\mathfrak T_\sigma)=b_\sigma$, mark all its variable leaves
+(there are at most $n-1$) and cut it with $\tau$. By \cref{lem:cut} every fragment has fewer than $\delta n$ variable
+leaves and there are at most $1+4/\delta$ fragments; by \cref{lem:desc-count} there are at most
+$(4(s+1))^{1+4/\delta}$ descriptions. Fix a description $\mathfrak d$ with positions $0,\dots,p$, let $\Sigma_{\mathfrak d}$
+be the set of bijections $\sigma$ whose cut parse tree has description $\mathfrak d$ (we may assume $\Sigma_{\mathfrak d}\ne\emptyset$), and let $\mathcal F_j$ be the set of
+fragments at position $j$ of the trees $\mathfrak T_\sigma$, $\sigma\in\Sigma_{\mathfrak d}$. For a fragment $F$ let $E(F)$ be the
+set of edges of its variable leaves. Let $L_j$ be the set of pairs $\{x,y\}$ of distinct vertices that are joined by a path
+inside $E(F)$ for at least one $F\in\mathcal F_j$. In particular $E(F)\subseteq L_j$ for $F\in\mathcal F_j$.
+
+\emph{Claim 1: the sets $L_j$ are pairwise disjoint, and the colouring of $\bigcup_jL_j$ that gives colour $j$ to
+the pairs in $L_j$ has no rainbow cycle.} Let $x_1,\dots,x_l$, $l\ge2$, be distinct vertices and $j_1,\dots,j_l$
+distinct positions with $\{x_i,x_{i+1}\}\in L_{j_i}$ (indices modulo $l$); for $l=2$ this is a pair lying in two sets, for $l\ge3$ a rainbow cycle. Choose $F_{j_i}\in\mathcal F_{j_i}$
+containing a path from $x_i$ to $x_{i+1}$, and arbitrary fragments at the other positions. By
+\cref{lem:interchange,lem:forests} the sum of their vectors is the indicator of a forest; so the sets $E(F_j)$ are
+pairwise disjoint and their union is a forest. But the $l$ paths are pairwise edge-disjoint and form a closed walk of positive length without repeated
+edge, which contains a cycle. This contradiction proves the claim.
+
+\emph{Captured edges.} Call a position $j$ \emph{dense} if $|L_j|>\eta\binom n2$ and \emph{rare} otherwise. By Claim 1
+there are at most $1/\eta$ dense positions. Let $\sigma\in\Sigma_{\mathfrak d}$ and let $F_j$ be the fragment of
+$\mathfrak T_\sigma$ at position $j$; then $F'_\sigma$ is the disjoint union of the sets $E(F_j)$. The dense positions
+contain at most $\delta n/\eta=\eps n/16$ edges of $F'_\sigma$. Consider the $i$-th group, with centre $c$, and a rare
+position $j$ such that $E(F_j)$ contains $a\ge1$ edges of the star of this group. These edges belong to $L_j$, so $j$ is
+one of the rare colours that appear at $c$ on pairs inside the group; let $\mathcal A_i(\sigma)$ be the number of such
+colours. If $cx,cx'\in E(F_j)$, then also $\{x,x'\}\in L_j$; so the $a$ edges give $\binom a2\ge a-1$ pairs $\{x,x'\}$
+in the group such that $\{c,x\},\{c,x'\},\{x,x'\}$ all belong to the same rare $L_j$; let $\mathcal B_i(\sigma)$ be the number of
+such pairs. Summing over the rare positions and the groups,
+\begin{equation}\label{eq:Z}
+   |F'_\sigma\cap F_\sigma|\ \le\ \frac{\eps n}{16}+Z(\sigma),\qquad Z(\sigma)=\sum_{i=1}^{q}\min\bigl(D,\ \mathcal A_i(\sigma)+\mathcal B_i(\sigma)\bigr).
+\end{equation}
+The quantity $Z(\sigma)$ depends on $\sigma$ and on the sets $L_j$ only; it is defined for every bijection $\sigma$.
+
+\emph{Expectation.} Let $\sigma$ be uniformly random. Given the vertex set of the $i$-th group, its centre is uniform
+in it, and by Claim 1 and \cref{lem:colours}, $\E\mathcal A_i\le\frac D2+\frac{1+\sqrt{3D}}2$. For a position $j$, the number
+of ordered triples $(c,x,x')$ of distinct vertices with all three pairs in $L_j$ is $\operatorname{tr}(M_j^3)$ for the
+adjacency matrix $M_j$ of $L_j$, and $\operatorname{tr}(M_j^3)\le(\operatorname{tr}M_j^2)^{3/2}=(2|L_j|)^{3/2}$, since the eigenvalues are real.
+For rare $j$ this is at most $\sqrt{\eta n(n-1)}\cdot2|L_j|$, and $\sum_j2|L_j|\le n(n-1)$. Hence a uniformly random ordered triple
+is such a triple for some rare $j$ with probability at most $\sqrt{\eta n(n-1)}/(n-2)\le2\sqrt\eta$, and
+$\E\mathcal B_i\le\binom D2\cdot2\sqrt\eta\le D^2\sqrt\eta$. Therefore
+\[
+  \E Z\le qD\Bigl(\frac12+\frac{1+\sqrt{3D}}{2D}+D\sqrt\eta\Bigr)\le qD\Bigl(\frac12+\frac\eps2\Bigr),
+\]
+because $D\sqrt\eta=\eps/4$, $\sqrt{3D}/(2D)\le\sqrt3\,\eps/16$ and $1/(2D)\le\eps^2/128$.
+
+\emph{Concentration.} For $\sigma\in\Sigma_{\mathfrak d}$, \eqref{eq:capture}, \eqref{eq:Z} and $n\le4qD$ give
+$Z(\sigma)\ge(\frac12+\frac{3\eps}4)qD$, hence $Z-\E Z\ge\eps qD/4\ge\eps n/16$. A transposition of two positions
+changes at most two groups, hence $Z$ by at most $2D$. By \cref{lem:conc},
+\[
+  \Pr[\sigma\in\Sigma_{\mathfrak d}]\le\exp\Bigl(-\frac{2(\eps n/16)^2}{n(2D)^2}\Bigr)=\exp\Bigl(-\frac{\eps^2n}{512D^2}\Bigr).
+\]
+Every bijection lies in some $\Sigma_{\mathfrak d}$, so
+$(4(s+1))^{1+4/\delta}\ge\exp(\eps^2n/(512D^2))$. Finally $1+4/\delta\le2048D^2/\eps^3$ and $D^4\le2^{25}\eps^{-8}$
+give $\ln(4(s+1))\ge\eps^5n/(2^{20}D^4)\ge2^{-45}\eps^{13}n$.
+\end{proof}
+
+\section{Bipartite perfect matchings}\label{sec:matching}
+
+Here the variables are $w_{ij}$, $i,j\in[n]$, the edges of $K_{n,n}$, and for a permutation $\pi$ we write
+$M_\pi=\{(i,\pi(i))\}$.
+
+\begin{proof}[Proof of the lower bound in \cref{thm:matching}]
+Replace the constants of $\Phi$ by $0$, as before; the resulting circuit $\Phi^\circ$ satisfies
+$A_n/r\le\Phi^\circ\le A_n$ on nonnegative inputs. Let $B$ be its exponent set. Testing a single edge and two edges
+with a common vertex shows that every $b\in B$ is the indicator vector of a matching.
+
+For a permutation $\pi$ some $b_\pi\in B$ has $\langle b_\pi,\one_{M_\pi}\rangle\ge n/r$, hence at least
+$m=\lceil n/r\rceil$. Fix a parse tree $\mathfrak T_\pi$ of $b_\pi$, mark exactly $m$ variable leaves whose edges lie
+in $M_\pi$, and cut with $\tau=\lfloor t/2\rfloor$. As $t\ge4$ we have $\tau\ge2$ and $\tau\ge t/4$. By \cref{lem:cut} every fragment has at most $t$
+marked leaves and there are at most $1+4m/t\le5m/t$ fragments (note $t\le m/64$). There are at most
+$(4(s+1))^{5m/t}$ descriptions. Fix one, $\mathfrak d$, with positions $0,\dots,p$, and define $\Pi_{\mathfrak d}$ and
+$\mathcal F_j$ as before. Let $U_j$ (resp.\ $V_j$) be the set of left (resp.\ right) vertices of the edges of
+variable leaves, marked or not, of the fragments in $\mathcal F_j$. The sets $U_j$ are pairwise disjoint, and so are
+the sets $V_j$: otherwise \cref{lem:interchange} would produce an element of $B$ that is not the indicator of a matching.
+Let $a_j=|U_j|$ and $b_j=|V_j|$; then $\sum_ja_j\le n$ and $\sum_jb_j\le n$.
+
+Let $\pi\in\Pi_{\mathfrak d}$ and let $k_j$ be the number of marked leaves of $\mathfrak T_\pi$ in its fragment at position
+$j$. Then $0\le k_j\le t$, $\sum_jk_j=m$, and $M_\pi$ contains $k_j$ edges of $U_j\times V_j$ for every $j$. For a fixed
+\emph{profile} $(k_j)_j$, the number of ways to choose a matching of size $k_j$ in $U_j\times V_j$ for every $j$ is at
+most $\prod_j(a_jb_j)^{k_j}/k_j!$, the union of the chosen matchings is a matching of size $m$, and a given matching
+of size $m$ is contained in $M_\pi$ with probability $(n-m)!/n!\le(e/n)^m$ for uniformly random $\pi$. (Indeed
+$n!/(n-m)!=n^m\prod_{i<m}(1-\frac in)\ge n^m\prod_{i<m}(1-\frac im)=n^m\,m!/m^m\ge(n/e)^m$.) By the weighted inequality of arithmetic and geometric
+means, $\prod_j(a_j/k_j)^{k_j}\le(\sum_ja_j/m)^m\le(n/m)^m$, the product being over the $j$ with $k_j>0$, and likewise for the $b_j$. With $k_j!\ge(k_j/e)^{k_j}$ and $k_j\le t$ we get that the probability that $M_\pi$ has $k_j$ edges in every $U_j\times V_j$ is at most
+\[
+  \Bigl(\frac en\Bigr)^m\Bigl(\frac nm\Bigr)^{2m}e^m\prod_jk_j^{k_j}\le\Bigl(\frac{e^2nt}{m^2}\Bigr)^m\le\Bigl(\frac{e^2}{64}\Bigr)^m .
+\]
+There are at most $2^{m+p}\le2^{m+5m/t}$ profiles. Summing over profiles and descriptions,
+\[
+   1\le\bigl(4(s+1)\bigr)^{5m/t}\,2^{5m/t}\,\Bigl(\frac{e^2}{32}\Bigr)^m ,
+\]
+so $\ln(8(s+1))\ge\frac t5\ln(32/e^2)\ge\frac t4$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \cref{thm:matching}]
+If $r<2$ we use an exact circuit of size $O(n2^n)$ \cite{JS82} (see \cite[Proposition~4.5]{HS26}). If $r\ge n$,
+the maximum of all $w_{ij}$ is within the factor $n$. Let $2\le r<n$, let $k$ be the largest power of two with
+$k\le r/2$, and $T=\min\{n,\lceil2+2n/k^2\rceil\}$.
+
+\emph{Hash functions.} Let $2^a$ be the least power of two that is at least $n$, and identify $[n]$ with a subset of
+the field $\mathbb F$ with $2^a$ elements. For $\alpha,\beta\in\mathbb F$ let $h_{\alpha,\beta}(x)$ consist of the first
+$\log_2k$ coordinates of $\alpha x+\beta$ in a fixed basis of $\mathbb F$ over $\mathbb F_2$. For $x\ne y$ the pair
+$(\alpha x+\beta,\alpha y+\beta)$ is uniform in $\mathbb F^2$, so the family $\mathcal H$ of these at most $4n^2$ functions
+$[n]\to[k]$ is pairwise independent and uniform.
+
+\emph{Colourings.} There is a family $\mathcal C$ of at most $\lceil e^Tn\rceil$ functions $[n]\to[T]$ such that every
+subset of $[n]$ of size at most $T$ is mapped injectively by some member: a uniformly random function is injective on a
+fixed $T$-set with probability $T!/T^T\ge e^{-T}$, so $\lceil e^Tn\rceil$ independent random functions fail for some
+$T$-set with probability at most $2^n\exp(-n)<1$.
+
+\emph{The circuit.} For $h,h'\in\mathcal H$, a bucket $c\in[k]$ and $\chi,\chi'\in\mathcal C$, let
+$W_{\alpha\beta}$, for $\alpha,\beta\in[T]$, be the maximum of $w_{ij}$ over $i\in h^{-1}(c)\cap\chi^{-1}(\alpha)$ and
+$j\in h'^{-1}(c)\cap\chi'^{-1}(\beta)$ (undefined if there is no such pair). Let $Q_0(\emptyset)=0$ and, for
+$\alpha=1,\dots,T$ and $Y\subseteq[T]$,
+$Q_\alpha(Y)=\max\bigl(Q_{\alpha-1}(Y),\ \max_{\beta\in Y}(Q_{\alpha-1}(Y\setminus\{\beta\})+W_{\alpha\beta})\bigr)$,
+undefined terms being omitted. Let $G_c$ be the maximum of $Q_T(Y)$ over all $Y$ and all $\chi,\chi'$, and let
+\[
+   \Phi=\max_{h,h'\in\mathcal H}\ \sum_{c\in[k]}G_c .
+\]
+Every term of $Q_T(Y)$ is the weight of a set of edges inside the bucket pair $h^{-1}(c)\times h'^{-1}(c)$ with pairwise
+different left colours and pairwise different right colours, hence of a matching with at most $T$ edges; conversely the
+weight of every matching with at most $T$ edges inside the bucket pair is at most $G_c$, by choosing $\chi$ and $\chi'$
+injective on its left and right ends. Bucket pairs for different $c$ are vertex-disjoint, so every term of $\Phi$ is
+the weight of a matching and $\Phi\le A_n$ on nonnegative inputs. The number of gates is at most
+$|\mathcal H|^2\,k\,|\mathcal C|^2\,(n^2+2T^22^T)=2^{O(T)}n^{O(1)}$, and $T\le3+2n/k^2\le3+32n/r^2$ since $k>r/4$.
+
+\emph{Approximation.} Let $w\ge0$ and let $M^*$ be a perfect matching of weight $A_n(w)$. Choose $h,h'$ independently and
+uniformly from $\mathcal H$. An edge $(i,j)\in M^*$ is \emph{aligned} if $h(i)=h'(j)$; this has probability $1/k$.
+Conditionally on $h(i)=h'(j)=c$, every other edge $(i',j')$ of $M^*$ satisfies $h(i')=h'(j')=c$ with probability $1/k^2$,
+by pairwise independence. So the expected number of edges of $M^*$ in the bucket pair $c$ is $1+(n-1)/k^2$, and by
+Markov's inequality this number exceeds $T$ with conditional probability less than $\frac12$ (if $T=n$ it never does).
+Let $M'$ be the set of aligned edges of $M^*$ whose bucket pair contains at most $T$ edges of $M^*$. Then
+$\E\,w(M')\ge A_n(w)/(2k)\ge A_n(w)/r$, and $w(M')\le\sum_cG_c$ for every $h,h'$. Hence $\Phi(w)\ge A_n(w)/r$.
+\end{proof}
+
+\section{Scalar gates and approximation}\label{sec:scalar}
+
+\begin{proof}[Proof of \cref{prop:S}]
+(a) For numbers $z_1,\dots,z_q$, $q\ge2$, let $b_j=\max(z_1,\dots,z_j)$ and let $t_j$ be the sum of the two largest among
+$z_1,\dots,z_j$. Then $t_2=z_1+z_2$ and $t_j=\max(t_{j-1},b_{j-1}+z_j)$, which uses $q-1$ additions for $t_q$; the terms of $t_q$ are
+the sums $z_a+z_b$, $a\ne b$. So each $\tau_v$ costs $n-2$ additions, the sum over $v$ costs $n-1$, in total $n(n-2)+n-1=n^2-n-1$, and
+one scalar gate multiplies by $\frac13$. Every coefficient vector of the circuit for $\Phi_1$ is
+$x=\frac13\sum_v(e_{va_v}+e_{vb_v})$, where $a_v\ne b_v$ are two vertices different from $v$. For $S\subseteq[n]$ with $|S|\ge2$,
+$x(E(S))=\frac13\sum_{v\in S}|\{a_v,b_v\}\cap S|\le\frac13|S|\min(2,|S|-1)\le|S|-1$ (for $|S|=2$ this reads $\frac23\le1$, for
+$|S|\ge3$ it reads $\frac23|S|\le|S|-1$). So $x$ lies in the forest polytope $\{x\ge0:x(E(S))\le|S|-1\text{ for all }S,\ |S|\ge2\}$, and
+$\langle x,w\rangle\le H_n(w)$ for $w\ge0$ by Edmonds' theorem (the maximum of a nonnegative linear function over the forest polytope is
+attained at a forest, hence at a spanning tree). This gives $\Phi_1\le H_n$ on $\R^{E_n}_{\ge0}$, and (i)--(iii) are values of $H_n$.
+For a Hamiltonian path $T$, $\tau_v(\one_T)$ is $2$ at the $n-2$ inner vertices and $1$ at the two ends, so $\Phi_1(\one_T)=\frac13(2n-2)$.
+(For a star, $\Phi_1=\frac{n+1}3$; $\Phi_1$ is not an approximation of $H_n$ within a factor below $3$.)
+
+(b) There are $n$ maxima (with $n(n-2)$ binary $\max$ gates), $n-1$ additions and the scalar $\frac12$. Every coefficient vector is
+$x=\frac12\sum_ve_{v\varphi(v)}$ for a map $\varphi$ with $\varphi(v)\ne v$. For $S\subseteq[n]$ with $|S|\ge2$ we have
+$x(E(S))\le\frac{|S|}2\le|S|-1$, so $x$ lies in the forest polytope and $\langle x,w\rangle\le H_n(w)$ for $w\ge0$, as in (a).
+Conversely, root a maximum spanning tree and let $\varphi(v)$ be the parent of $v$; then
+$\sum_v\max_uw_{uv}\ge\sum_{v\ne\mathrm{root}}w_{v\varphi(v)}=H_n(w)$.
+\end{proof}
+
+\begin{remark}[Part (b) and \cref{thm:max-approx}(a)]
+\Cref{thm:max-approx}(a) obtains the factor $2$ without scalar gates from two orders, with $n^2-n-1$ gates, of which $2(n-2)$ are
+additions. With one scalar gate $n-1$ additions suffice, and no order is needed. Twice a coefficient vector of $\Phi_2$ is a vector
+$\sum_ve_{v\varphi(v)}$, which satisfies $x(E(S))\le|S|$ for all $S$; the factor $2$ is the worst ratio $|S|/(|S|-1)$.
+\end{remark}
+
+\begin{remark}[What part (a) excludes]\label{rem:twothirds}
+\cref{thm:A1} is a statement about four families of tests. Part (a) shows that the statement obtained by replacing $n-1$ by
+$c\,(n-1)$ in (iv) is false for every $c\le\frac23$ and all large $n$ (since $n^2-n-1<S(n)$ for large $n$), and that it stays false if (i)--(iii) are replaced by $\Phi\le H_n$ on
+$\R^{E_n}_{\ge0}$, that is, by \emph{all} upper tests that $H_n$ passes. So a proof of inapproximability with scalar gates whose only
+lower tests are Hamiltonian paths cannot reach the factor $\frac32$, whatever upper tests it uses; a proof for a factor in
+$[\frac32,2)$ must use lower tests on spanning trees that are not paths (on a star, $\Phi_1=\frac{n+1}3$). We do not know the
+supremum of the $c$ for which polynomial size suffices in the statement with Hamiltonian paths; it lies in $[\frac23,1]$.
+\end{remark}
+
+
+\section{Bipartite perfect matchings with scalar gates bounded away from zero}\label{sec:as-matching}
+We prove \cref{thm:intro-matching}. The proof is short
+because the constraints are row and column sums, which are linear. We use the variables $w_{ij}$, $i,j\in[n]$,
+write $R_i$ and $C_j$ for the sets of entries of row $i$ and column $j$, $\rho_i(x)$ and $\kappa_j(x)$ for the row and column sums of
+$x\in\R^{n\times n}$, and $\mathcal M_n$ for the set of perfect matchings of $K_{n,n}$, identified with permutations. We consider the tests
+\begin{align*}
+ &\textup{(L)}\quad \Phi(\one_{R_i})\le1\ \text{ and }\ \Phi(\one_{C_j})\le1\qquad\text{for all } i,j\in[n],\\
+ &\textup{(P$_\eps$)}\quad \Phi(\one_M)\ge(1-\eps)\,n\qquad\text{for all } M\in\mathcal M_n .
+\end{align*}
+A circuit with $(1-\eps)A_n\le\Phi\le A_n$ on $\R^{n\times n}_{\ge0}$ passes them. Since $\Phi(\one_{R_i})=\max_{x\in P_\Phi}\rho_i(x)$, test (L) says that every point
+of $P_\Phi$ is doubly substochastic. As in the introduction, $\gamma(\Phi)$ denotes the minimum, over the directed paths from an input gate
+labelled by a variable to the output, of the product of the labels of the scalar gates on the path; it is positive for every circuit and equal
+to $1$ without scalar gates. For a real $\theta\in(0,\frac1{10}]$ put $h^*(x)=\mathsf h(\min(x,\frac12))$ and
+\[
+  F_\theta(\kappa)=\mathsf h(\kappa)-(\kappa+\theta)\,h^*\Bigl(\frac{2\theta}{\kappa+\theta}\Bigr)-(1-\kappa+\theta)\,h^*\Bigl(\frac{\theta}{1-\kappa+\theta}\Bigr),
+  \qquad F^*(\theta)=\min_{\frac13\le\kappa\le\frac23+\frac\theta2}F_\theta(\kappa).
+\]
+
+\begin{theorem}[Matchings, scalar gates bounded away from zero]\label{thm:as-matching}
+Let $n\ge3$ and let $\Phi$ be a scalar tropical circuit in which some variable reaches the output, that satisfies \textup{(L)} and \textup{(P$_\eps$)}. Then $\gamma(\Phi)\le1$, and for every $\theta$ with
+$2\eps/\gamma(\Phi)\le\theta\le\frac1{10}$,
+\[
+  \sizeplus(\Phi)\ \ge\ \frac{e^{\,F^*(\theta)\,n}}{(n+1)^2}.
+\]
+In particular $\sizeplus(\Phi)\ge e^{0.29\,n}/(n+1)^2$ if $\eps\le\gamma(\Phi)/60$, and $\sizeplus(\Phi)\ge e^{0.39\,n}/(n+1)^2$ if $\eps\le\gamma(\Phi)/100$.
+\end{theorem}
+
+For $\eps=0$ the proof below gives $\sizeplus(\Phi)\ge\min_{n/3<k\le2n/3}\binom nk\ge\binom n{\lfloor n/3\rfloor}$, at least the bound of \cite[Theorem~1.1]{HS26}, with the tests (L) and (P$_0$) only.
+Without scalar gates, \cref{thm:matching} is much stronger. The point of \cref{thm:as-matching} is that the scalars and $\eps$ enter only through $\eps/\gamma$. For spanning trees, \cite{A1} proves the exact bound, and we do not know a version with $(1-\eps)$-tests of this strength (\cref{prob:eps}). The bound is informative only where $F^*(\theta)>0$, that is for $\theta$ below about $0.0828$; at $\theta=\frac1{10}$ it is vacuous. \Cref{rem:gamma-star} replaces $\gamma(\Phi)$ by a larger quantity read off the proof.
+
+\begin{proof}
+We use the traces of \cref{sec:prelim} (a trace is a subgraph, \cite[Section~3]{HS26}), with $P_\Phi=\conv\{a_T\}$ and $\Phi(w)=\max_T\langle a_T,w\rangle$.
+
+\emph{Step 0: $\gamma(\Phi)\le1$.} Take a path from an input $w_{il}$ to the output, with product of scalars $\gamma'$. Choosing at every $\max$ gate of the path
+its input on the path, and arbitrary inputs elsewhere, gives a trace $T$ that contains the path. All scalars are positive, so $(a_T)_{il}\ge\gamma'$, and by (L)
+$1\ge\Phi(\one_{R_i})\ge\langle a_T,\one_{R_i}\rangle\ge\gamma'$. Hence $\gamma(\Phi)\le\gamma'\le1$.
+
+\emph{Step 1: selection of addition gates.} For a gate $g$ of a circuit let $\mu(g)$ be the largest number of non-zero rows of a trace
+vector of $g$ (the vector of a trace of the subcircuit rooted at $g$). Then $\mu\le1$ at the input gates; $\mu$ does not change at scalar
+gates; $\mu(g)\le\mu(g')+\mu(g'')$ at a $+$ gate $g$ with inputs $g',g''$, because every trace vector of $g$ is a sum of a trace vector of $g'$
+and one of $g''$ (also with parallel wires); and $\mu(g)=\max(\mu(g'),\mu(g''))$ at a $\max$ gate, whose trace vectors are those of its inputs.
+
+We follow the proof of \cite[Lemma~3.5]{HS26}. Put $\Phi^{(1)}=\Phi$. Given $\Phi^{(j)}$, stop if every trace of $\Phi^{(j)}$ has at most $n/3$
+non-zero rows. Otherwise the output gate has $\mu>n/3$; starting there, move to an input of the current gate whose $\mu$ exceeds $n/3$, as long
+as there is one. Since $\mu\le1\le n/3$ at the inputs ($n\ge3$), this walk stops at a gate $v_j$ with $\mu(v_j)>n/3$ whose inputs all have
+$\mu\le n/3$. By the four rules, $v_j$ is not an input, a scalar or a $\max$ gate, so it is a $+$ gate and $\mu(v_j)\le2n/3$. If $v_j$ is the output gate, the circuit $\Phi^{(j+1)}$ defined below is empty, has no trace, and the procedure stops. Let $\Phi^{(j)}_{v_j}$ be
+the circuit in which the wires into $v_j$ are removed and $v_j$ becomes a new input variable $w_\star$, and let $\Phi^{(j+1)}=\Phi^{(j)}_{-v_j}$ be the
+circuit obtained from $\Phi^{(j)}_{v_j}$ by deleting $w_\star$ and then, repeatedly, scalar and $+$ gates that lost an input and $\max$ gates without
+input, and contracting $\max$ gates with one input \cite[proof of Lemma~3.5]{HS26}. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.5em]
+\item the traces of $\Phi^{(j+1)}$ are exactly the traces of $\Phi^{(j)}$ that do not contain $v_j$, with the same vectors, since these
+operations do not affect such traces and a contraction does not change any trace vector \cite[proof of Lemma~3.5]{HS26};
+\item every path of $\Phi^{(j+1)}$ from an input to the output comes from a path of $\Phi^{(j)}$ with the same scalar gates, so
+$\gamma(\Phi^{(j+1)})\ge\gamma(\Phi^{(j)})$;
+\item $v_j$ is a $+$ gate of $\Phi$ that does not occur in $\Phi^{(j+1)}$, so the $v_j$ are distinct and the procedure stops after
+$K\le\sizeplus(\Phi)$ steps.
+\end{enumerate}
+By (a) and induction, the traces of $\Phi^{(j)}$ are the traces of $\Phi$ that avoid $v_1,\dots,v_{j-1}$, and by (b) $\gamma(\Phi^{(j)})\ge\gamma:=\gamma(\Phi)$.
+For each $j$ let $S_j$ (resp.\ $J_j$) be the union of the row (resp.\ column) supports of the trace vectors of $v_j$ in $\Phi^{(j)}$; these sets depend
+only on the circuit.
+
+\emph{Step 2: one gate for each matching.} Fix $M\in\mathcal M_n$, a trace $T$ of $\Phi$ with $u:=a_T$ and $u(M)=\Phi(\one_M)$, and put
+$\delta_i=1-u_{i,M(i)}\ge0$. By (L) and (P$_\eps$), $\sum_i\delta_i\le\eps n$, and the mass of $u$ outside $M$ is at most $\delta_i$ in row $i$ and at most $\delta_{M^{-1}(l)}$ in column $l$.
+A zero row $i$ of $u$ has $\delta_i=1$, so $u$ has at most $\sum_i\delta_i\le\eps n$ zero rows; as $\eps\le\gamma\theta/2\le\gamma/20<\frac23$, $u$ has more than $n/3$ non-zero rows, so $T$ is not a trace of the final circuit $\Phi^{(K+1)}$, all of whose traces have at most $n/3$ non-zero rows. Let $j$ be the least index such that $T$ contains $v:=v_j$; then $T$ is a
+trace of $\Phi^{(j)}$. \emph{(i) Splitting.} Remove the wires of $T$ into $v$, so that $v$ becomes the input $w_\star$, and keep the gates of $T$ that are still joined to the output by a path in
+what remains (a gate below $v$ that is also reached by a path avoiding $v$ is kept). This gives a trace $T'$ of $\Phi^{(j)}_v$ with vector $(a_{T'},c)$, where $c>0$ is the sum over the
+paths from $v$ to the output in $T'$ of the products of their scalars. Let $T_v$ be the part of $T$ below $v$; since $T$ is a subgraph, $T_v$ is a single trace of $v$,
+however many paths of $T$ pass through $v$, so $x:=a_{T_v}$ is a trace vector of $v$. Every path of $T$ from an input to the output either avoids $v$ or passes through $v$, and the two kinds are counted
+in $a_{T'}$ and in $c\,x$ respectively; hence $u=y+c\,x$ with $y:=a_{T'}$.
+
+\emph{(ii) The substitution inequality.} Moreover $\Phi^{(j)}(w)=\Phi^{(j)}_v(w,f_v(w))=\max_{T'}\bigl(\langle a_{T'},w\rangle+c_{T'}f_v(w)\bigr)$, hence $P_{\Phi^{(j)}}\supseteq\conv\bigcup_{T'}(\{a_{T'}\}+c_{T'}P_{v})$ \cite[proof of Lemma~3.5]{HS26}, and $P_{\Phi^{(j)}}\subseteq P_\Phi$ by (a), so $y+c\,p\in P_\Phi$ for every
+$p\in P_v$, and by (L)
+\begin{equation}\label{eq:as-m-subst}
+   c\,\rho_i(x')\le1-\rho_i(y),\qquad c\,\kappa_l(x')\le1-\kappa_l(y)\qquad\text{for every trace vector $x'$ of $v$ and all $i,l$.}
+\end{equation}
+\emph{(iii) Entries.} Every non-zero entry of $c\,x'$ is a non-empty sum of products of scalars along paths from an input through $v$ to the output, so it is at least $\gamma$; the same holds
+for $z:=c\,x\le u$.
+
+\emph{Step 3: rigidity.} Let $\mathrm{Bad}=\{i:\delta_i\ge\gamma\}$, so $|\mathrm{Bad}|\le b:=\eps n/\gamma$. Let $S_x$ and $J_x$ be the row and column supports of $x$.
+If $i\in S_j\setminus S_x$, then row $i$ of $u$ is row $i$ of $y$, and some trace vector $x'$ of $v$ has $c\rho_i(x')\ge\gamma$; by \eqref{eq:as-m-subst},
+$\gamma\le1-\rho_i(u)\le\delta_i$. If $i\in S_x$ and $M(i)\notin J_x$, then $z$ has an entry $\ge\gamma$ in row $i$ outside $M$, so again $\delta_i\ge\gamma$. These two
+sets of rows are disjoint and contained in $\mathrm{Bad}$, so
+\[
+   |M(S_j)\setminus J_j|\ \le\ |S_j\setminus S_x|+|\{i\in S_x:M(i)\notin J_x\}|\ \le\ b ,
+\]
+using $S_x\subseteq S_j$ and $J_x\subseteq J_j$. The same argument for columns (with $1-\kappa_l(u)\le\delta_{M^{-1}(l)}$) gives $|J_j\setminus M(S_j)|\le b$. Hence
+$|M(S_j)\,\triangle\,J_j|\le2b$. Finally, since $\mu(v_j)>n/3$, some trace vector of $v$ has more than $n/3$ non-zero rows, all of them in $S_j$, so $|S_j|>n/3$; and every trace vector of $v$ has at most
+$2n/3$ non-zero rows, so $|S_x|\le2n/3$ and $n/3<|S_j|\le|S_x|+b\le2n/3+b$.
+
+\emph{Step 4: counting.} Call $j$ \emph{used} if Step~2 selects $v_j$ for at least one $M$; Step~3 applies to used indices only. So every $M\in\mathcal M_n$ lies in one of the events $E_j=\{|M(S_j)\triangle J_j|\le m\}$, $j\le K$ used, with $m=\lfloor2b\rfloor$, and
+$K\ge1/\max_j\Pr[E_j]$ for a uniformly random $M$, the maximum over the used $j$. Fix a used $j$ and $k=|S_j|$, and let $\theta$ be as in the statement, so $\theta\ge2\eps/\gamma\ge m/n$ and $\theta/2\ge b/n$. On $E_j$ we have $k-m\le|J_j|\le k+m$. The set $M(S_j)$ is a uniform
+$k$-subset of $[n]$, and a $k$-subset $X$ with $|X\setminus J_j|=t\le m$ is determined by $X\cap J_j$ and $X\setminus J_j$, so the number of $X$ with $|X\triangle J_j|\le m$ is at most
+$\sum_{t=0}^m\binom{k+m}{k-t}\binom{n-k+m}{t}$. We use $\binom ac\le e^{a\,h^*(c/a)}$ for $0\le c\le a$ (as $\binom ac=\binom a{a-c}$), the fact that $a\,h^*(c/a)$ is non-decreasing in $a$ for fixed $c$ and in $c$ for fixed $a$, applied to $\binom{k+m}{k-t}=\binom{k+m}{m+t}$ with $m+t\le2\theta n$, $k+m\le(\kappa+\theta)n$ and to $\binom{n-k+m}t$ with $t\le\theta n$, $n-k+m\le(1-\kappa+\theta)n$, where $\kappa=k/n$, and
+$\binom nk\ge e^{n\mathsf h(k/n)}/(n+1)$,
+\[
+   \Pr[E_j]\ \le\ (m+1)(n+1)\,e^{-n\,F_\theta(k/n)}\ \le\ (n+1)^2e^{-n\,F^*(\theta)} ,
+\]
+because $k/n\in(\frac13,\frac23+\frac\theta2]$; here $\frac{2\theta}{\kappa+\theta}<\frac12$ and $\frac{\theta}{1-\kappa+\theta}<\frac12$ on that range, as $\theta\le\frac1{10}$.
+This proves the first statement. The numerical values $F^*(\frac1{30})>0.2924$ and $F^*(\frac1{50})>0.3999$ are certified by interval arithmetic
+(\cref{obs:as-matching}).
+\end{proof}
+
+\begin{observation}[Constants in \cref{thm:as-matching}]\label{obs:as-matching}
+For $\theta=\frac1{30}$ and $\theta=\frac1{50}$ the interval $[\frac13,\frac23+\frac\theta2]$ was cut into $20\,000$ pieces, and $F_\theta$ was evaluated on each
+piece with the interval arithmetic of \texttt{mpmath} at $40$ digits; the pieces are closed intervals with interval endpoints, so their union contains the whole range, both ends included, and all lower endpoints exceed $0.2924$, resp.\ $0.3999$ (script \texttt{certif\_F.py}). Numerically, in floating point, the minimum is attained
+at the right end of the range; this is not used.
+\end{observation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\draw[->] (0,0)--(10.4,0) node[right,font=\small]{$\theta$};
+\draw[->] (0,-0.8)--(0,5.4) node[above,font=\small]{$F^*(\theta)$};
+\draw (2,0.08)--(2,-0.08) node[below,font=\scriptsize]{$0.02$};
+\draw (4,0.08)--(4,-0.08) node[below,font=\scriptsize]{$0.04$};
+\draw (6,0.08)--(6,-0.08) node[below,font=\scriptsize]{$0.06$};
+\draw (8,0.08)--(8,-0.08) node[below,font=\scriptsize]{$0.08$};
+\draw (10,0.08)--(10,-0.08) node[below,font=\scriptsize]{$0.1$};
+\draw (0.08,0.8)--(-0.08,0.8) node[left,font=\scriptsize]{$0.1$};
+\draw (0.08,1.6)--(-0.08,1.6) node[left,font=\scriptsize]{$0.2$};
+\draw (0.08,2.4)--(-0.08,2.4) node[left,font=\scriptsize]{$0.3$};
+\draw (0.08,3.2)--(-0.08,3.2) node[left,font=\scriptsize]{$0.4$};
+\draw (0.08,4.0)--(-0.08,4.0) node[left,font=\scriptsize]{$0.5$};
+\draw (0.08,4.8)--(-0.08,4.8) node[left,font=\scriptsize]{$0.6$};
+\draw[thick] plot coordinates {(0.10,4.926) (0.20,4.793) (0.30,4.672) (0.40,4.560) (0.50,4.454) (0.60,4.352) (0.70,4.255) (0.80,4.161) (0.90,4.070) (1.00,3.981) (1.10,3.895) (1.20,3.811) (1.30,3.729) (1.40,3.649) (1.50,3.570) (1.60,3.494) (1.70,3.418) (1.80,3.344) (1.90,3.271) (2.00,3.200) (2.10,3.129) (2.20,3.060) (2.30,2.992) (2.40,2.925) (2.50,2.859) (2.60,2.793) (2.70,2.729) (2.80,2.665) (2.90,2.603) (3.00,2.541) (3.10,2.480) (3.20,2.419) (3.30,2.359) (3.40,2.300) (3.50,2.242) (3.60,2.185) (3.70,2.128) (3.80,2.071) (3.90,2.015) (4.00,1.960) (4.10,1.905) (4.20,1.851) (4.30,1.798) (4.40,1.745) (4.50,1.692) (4.60,1.640) (4.70,1.589) (4.80,1.538) (4.90,1.487) (5.00,1.437) (5.10,1.388) (5.20,1.338) (5.30,1.290) (5.40,1.241) (5.50,1.193) (5.60,1.146) (5.70,1.099) (5.80,1.052) (5.90,1.006) (6.00,0.960) (6.10,0.914) (6.20,0.869) (6.30,0.824) (6.40,0.779) (6.50,0.735) (6.60,0.691) (6.70,0.648) (6.80,0.605) (6.90,0.562) (7.00,0.519) (7.10,0.477) (7.20,0.435) (7.30,0.394) (7.40,0.352) (7.50,0.311) (7.60,0.271) (7.70,0.230) (7.80,0.190) (7.90,0.150) (8.00,0.111) (8.10,0.071) (8.20,0.032) (8.30,-0.007) (8.40,-0.045) (8.50,-0.083) (8.60,-0.121) (8.70,-0.159) (8.80,-0.197) (8.90,-0.234) (9.00,-0.271) (9.10,-0.308) (9.20,-0.344) (9.30,-0.381) (9.40,-0.417) (9.50,-0.452) (9.60,-0.488) (9.70,-0.524) (9.80,-0.559) (9.90,-0.594) (10.00,-0.628)};
+\fill (2.00,3.200) circle (1.6pt); \draw[gray] (2.00,3.200)--(3.20,3.800) node[right,font=\scriptsize,black]{$\theta=\frac1{50}$: $0.39$};
+\fill (3.33,2.340) circle (1.6pt); \draw[gray] (3.33,2.340)--(4.53,2.940) node[right,font=\scriptsize,black]{$\theta=\frac1{30}$: $0.29$};
+\draw[gray,densely dotted] (8.28,0)--(8.28,1.4); \draw[gray] (8.28,0.05)--(8.9,1.0) node[above right,font=\scriptsize,black,inner sep=1pt]{zero at $\theta\approx0.0828$};
+\end{tikzpicture}
+\caption{The exponent $F^*(\theta)$ of \cref{thm:as-matching}, computed in floating point on a grid of $3000$ points of
+$[\frac13,\frac23+\frac\theta2]$. The marked values are certified by interval arithmetic (\cref{obs:as-matching}). The bound
+is informative for $\theta$ below about $0.0828$.}
+\label{fig:Fstar}
+\end{figure}
+
+\begin{remark}[A sharper parameter]\label{rem:gamma-star}
+Fix the gates $v_1,\dots,v_K$ of Step~1. Let $\gamma^*$ be the minimum of $1$ and of the non-zero entries of the vectors $c_{T'}x'$, where $j\le K$, $T'$ is a trace of
+$\Phi^{(j)}_{v_j}$ whose coefficient $c_{T'}$ at $w_\star$ is positive, and $x'$ is a trace vector of $v_j$ in $\Phi^{(j)}$. By Step~0 and Step~2(iii),
+$\gamma^*\ge\gamma(\Phi)$, and $\gamma^*\le1$ by definition. Steps~2 and~3 use $\gamma$ only
+through the facts that the non-zero entries of $c_{T'}x'$ and of $z=c\,x$ are at least $\gamma$, and Step~4 only through $b=\eps n/\gamma$ and
+$\theta\ge2\eps/\gamma$; Step~0 is not needed once $\gamma^*\le1$ is known. Hence \cref{thm:as-matching} holds with $\gamma^*$ in place of
+$\gamma(\Phi)$, with the same proof.
+\end{remark}
+
+\begin{remark}[Where the proof uses $\gamma$]\label{rem:as-matching}
+The lower bound $\gamma$ is proved in Step~2(iii) and used in Step~3, to say that a row touched by a trace vector of $v$ costs at least $\gamma$; it enters Step~4 only through $b=\eps n/\gamma$. Without it, the mass $c\,|x|$ of the
+selected piece and its row support are decoupled: the selected gate may carry weight $c\approx\frac1R$, as in the chain of \cref{rem:obstruction}, and then
+\eqref{eq:as-m-subst} says nothing. If one selects $+$ gates by the mass of their trace vectors instead, the weight is kept, but a selected
+vector such as $\frac12\one_{M'}$, $M'\in\mathcal M_n$, has mass $\frac n2$ and meets every row; then $S_j=J_j=[n]$, and the events $E_j$ of Step~4
+have probability one. What is missing is an inequality that charges the nested
+nodes of a chain additively. The circuits $\max_k\lambda_k\Psi_k$ with ordinary tropical circuits $\Psi_k$ and $\lambda_k\ge\frac1L$ (one layer of scalar gates below a $\max$ gate) give nothing more than the case $\frac1L\Psi$: every path from an input to the output passes through exactly one scalar gate, so $\gamma(\Phi)=\min_k\lambda_k\ge\frac1L$, and
+\cref{thm:as-matching} gives $e^{0.29n}/(n+1)^2$ for $\eps\le\frac1{60L}$ and nothing for larger $\eps$.
+\end{remark}
+
+
+\section{Conclusion and open problems}\label{sec:open}
+
+\emph{What is proved.} Without scalar gates, the questions of Jukna and Seiwert on spanning trees and bipartite perfect matchings
+are settled up to the constant in the threshold: the threshold factor at polynomial size is $\Theta(\log n)$ for the minimum
+spanning tree, exactly $2$ for the maximum spanning tree, and $\Theta(\sqrt{n/\log n})$ for bipartite perfect matchings. The same
+counting gives the threshold $\Theta(\log n)$ for monotone read-$k$ circuits for connectivity. With scalar gates, perfect matchings
+need exponential size as soon as the error is small compared with the scalars (\cref{thm:as-matching}).
+
+\emph{What is not proved.} We do not know whether arbitrary scalar gates change any of these thresholds. The arguments stop
+where small scalars spread a contribution over many occurrences (\cref{rem:as-matching,rem:obstruction}), and
+\cref{prop:S} shows that tests on Hamiltonian paths alone cannot settle the question for spanning trees. The constants in the
+thresholds $\Theta(\log n)$ are also open.
+
+\emph{What comes next.} The natural next step is a lower bound for scalar circuits without a lower bound on the scalars, first
+for perfect matchings, where \cref{thm:as-matching} already covers scalars bounded away from zero. The problems below make this
+precise.
+
+\begin{problem}[Approximation with scalar gates]\label{prob:approx}
+Do \cref{thm:min-approx}(a), \cref{thm:max-approx}(b) and the lower bound of \cref{thm:matching} remain true for circuits
+with scalar gates? For instance: is there a $(\min,+)$ circuit with scalar gates, of size polynomial in $n$, that
+approximates $\MST_n$ within a constant factor? Is there a $(\max,+)$ circuit with scalar gates and polynomial size that
+approximates $H_n$ within a factor smaller than $2$, or $A_n$ within a constant factor?
+\end{problem}
+
+Size lower bounds for approximating scalar circuits are asked for in \cite[Section~1.3]{HS26}. Our approximation proofs
+count leaves: a term of cost at most $rN$ has at most $rN$ variable leaves, and each fragment has a bounded capacity.
+With scalar gates a term is a real vector, and it may be an average of very many terms, each occurrence carrying an
+arbitrarily small coefficient; the number of leaves is then unrelated to the cost, and a cut may be served by
+many fragments, each providing a small fraction of the demand. In the exact case \cite{HS26,A1} tight
+inequalities replace counting, but an approximating circuit does not have to saturate anything. \Cref{thm:as-matching} combines the two
+arguments when the scalars are bounded from below. By \cref{prop:S}(a), lower tests on Hamiltonian paths alone cannot give inapproximability
+within the factor $\frac32$ for spanning trees (\cref{rem:twothirds}).
+
+\begin{remark}[Where the argument for exact computation stops]\label{rem:obstruction}
+This is a discussion, not a theorem. Let $u\in P_\Phi$ and let $u=y+c\,x$ be the splitting at a selected gate, as in the proof of
+\cref{thm:as-matching}. In the exact case every row touched by a trace vector of the gate is saturated, and the factor $c$ cancels.
+With approximation, the identities hold only up to the slack of $u$, divided by $c$, and nothing bounds $c$ from below. A circuit can
+distribute a contribution over many occurrences with small factors: consider a chain of gates $g_i=\frac1R\,h_{b(i)}+g_{i+1}$ in which the
+indices $b(i)$ run $R$ times through a list of blocks $h_b$. Every block occurs $R$ times with the factor $\frac1R$, and the row sums of a chain
+gate take two values that differ by $\frac1R$. The gate selected by the measure of \cref{thm:as-matching} lies in the last round of the chain and
+carries the weight $\frac1R$; selecting by mass instead keeps the weight but may select a vector whose support meets every row (\cref{rem:as-matching}).
+In both cases the inequalities carry no information once the slack exceeds $\frac1R$. What would suffice is an inequality that charges the
+nested nodes of such a chain additively; we do not know one. This is an obstruction to the proof, not an approximating circuit: we know no
+polynomial-size scalar circuit that approximates $A_n$ within a constant factor, or that satisfies \textup{(i)}--\textup{(iii)} of \cref{thm:A1}
+and exceeds $\frac23(n-1)$ on all Hamiltonian paths. For approximation within a factor $r>1$ there is a second obstruction: a point $u$ with
+$u(T)\ge(n-1)/r$ need not satisfy any inequality of the forest polytope with equality (take $u=\frac1r\one_T$), so there is no tight inequality to transfer.
+\end{remark}
+
+\begin{problem}\label{prob:eps}
+Is there $\eps>0$ such that every scalar tropical circuit with \textup{(i)--(iii)} of \cref{thm:A1} and $\Phi(\one_T)\ge(1-\eps)(n-1)$ for all
+Hamiltonian paths $T$ has $2^{\Omega(n)}$ addition gates? By \cref{prop:S}(a), necessarily $\eps<\frac13$. The analogous question for $A_n$,
+with \textup{(L)} and \textup{(P$_\eps$)} of \cref{sec:as-matching}, is open for every constant $\eps>0$ already when $\Phi=\frac1L\Psi$ with $\Psi$ an ordinary
+tropical circuit and $L$ unbounded (\cref{rem:as-matching}).
+\end{problem}
+
+\begin{problem}
+Monotone read-$k$ circuits of polynomial size for $\mathrm{CONN}_n$ exist for $k=\lceil\log_2n\rceil$ and do not exist for
+$k\le(\log_2n)/90$ (\cref{cor:readk} and the remark after it). What is the least constant $c$ such that they exist for $k=c\log_2n$?
+\end{problem}
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content. The script that certifies the constants of
+\cref{thm:as-matching} is distributed with the paper (file \texttt{certif\_F.py}).
+
+
+\begin{thebibliography}{99}
+
+\bibitem{CFMSY25} B.~Cavalar, T.~Bor\'em Fabris, P.~Mukhopadhyay, S.~Srinivasan and A.~Yehudayoff,
+\emph{Negations are powerful even in small depth},
+arXiv:2512.19515, December 2025.
+
+\bibitem{HL26} C.~Hertrich and G.~Loho,
+\emph{Neural networks and (virtual) extended formulations},
+arXiv:2411.03006v4, May 2026.
+
+\bibitem{HS26} C.~Hertrich and M.~Stargalla,
+\emph{Tropical circuits with scalar multiplication gates},
+arXiv:2607.11540v2, October 2026; to appear in Proceedings of the 2027 ACM--SIAM Symposium on Discrete Algorithms (SODA).
+
+\bibitem{IW91} M.~Imase and B.~M.~Waxman,
+\emph{Dynamic Steiner tree problem},
+SIAM J. Discrete Math. 4 (1991), no.~3, 369--384.
+
+\bibitem{JS82} M.~Jerrum and M.~Snir,
+\emph{Some exact complexity results for straight-line computations over semirings},
+J. ACM 29 (1982), no.~3, 874--897.
+
+\bibitem{Juk15} S.~Jukna,
+\emph{Lower bounds for tropical circuits and dynamic programs},
+Theory Comput. Syst. 57 (2015), no.~1, 160--194. arXiv:1406.3065.
+
+\bibitem{Juk23} S.~Jukna,
+\emph{Tropical Circuit Complexity: Limits of Pure Dynamic Programming},
+SpringerBriefs in Mathematics, Springer, 2023.
+
+\bibitem{JukReadK} S.~Jukna,
+\emph{Notes on Boolean read-$k$ and multilinear circuits},
+Discrete Appl. Math. (2024), doi:10.1016/j.dam.2024.09.023. arXiv:2207.08701v3.
+
+\bibitem{JukProblems} S.~Jukna,
+\emph{Matroids, greedy algorithm and approximating tropical circuits} (web page of open problems),
+\url{https://web.vu.lt/mif/s.jukna/tropical/problem-setA4.html}, consulted in December 2026.
+
+\bibitem{JS19} S.~Jukna and H.~Seiwert,
+\emph{Greedy can beat pure dynamic programming},
+Inform. Process. Lett. 142 (2019), 90--95. arXiv:1803.05380 (version~1, March 2018; version~2, May 2018).
+
+\bibitem{JS20} S.~Jukna and H.~Seiwert,
+\emph{Approximation limitations of pure dynamic programming},
+SIAM J. Comput. 49 (2020), no.~1, 170--207. arXiv:2012.12831.
+
+\bibitem{KKT} P.~Kolman, M.~Kore\v{c}ek and H.~R.~Tiwary,
+\emph{Virtual extended formulations from efficient optimization},
+arXiv:2612.21167, December 2026.
+
+\bibitem{LP23} A.~Lingas and M.~Persson,
+\emph{Improved lower bounds for monotone $q$-multilinear Boolean circuits},
+arXiv:2305.07364, 2023.
+
+\bibitem{A1} S.~Mohamed, \emph{Spanning trees are exponentially hard for tropical circuits with scalar gates}, Zenodo, December 2026, doi:10.5281/zenodo.25435817.
+
+\bibitem{Sin18} M.~Sinha,
+\emph{Lower bounds for approximating the matching polytope},
+Proceedings of the 29th ACM--SIAM Symposium on Discrete Algorithms (SODA), 2018, 1585--1604; arXiv:1711.10145.
+\end{thebibliography}
+
+\end{document}
