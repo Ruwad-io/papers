@@ -1,0 +1,23 @@
+name = "arithmeticproofs"
+version = "1.0.0"
+keywords = ["math"]
+allowNonModules = true
+defaultTargets = ["ArithmeticProofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "AlphaCentauri"
+git = "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+rev = "639affd056abde0ec92b786abed50df1fcb1c377"
+
+[[require]]
+name = "threecolourproofs"
+path = "../lean"
+
+[[lean_lib]]
+name = "ArithmeticProofs"
+globs = ["ArithmeticProofs.+"]

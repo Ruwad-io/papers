@@ -1,0 +1,4 @@
+Lemma 7: 32161 lists of block sizes, all separated
+Lemma 6: 6800 colourings
+Implication (4): 400 colourings, 11443 homogeneous sets transferred
+ALL PASS
