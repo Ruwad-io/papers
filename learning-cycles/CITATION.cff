@@ -8,8 +8,8 @@ authors:
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
 doi: "10.5281/zenodo.25458189"
-version: "v2"
-date-released: "2026-12-20"
+version: "v3"
+date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/learning-cycles"
 keywords:
