@@ -12,6 +12,8 @@ version: "v3"
 date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/six-limit-cycles-cubic"
+keywords:
+  - limit-cycles
 type: software
 preferred-citation:
   type: article

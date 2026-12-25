@@ -11,6 +11,9 @@ doi: "10.5281/zenodo.25507064"
 date-released: "2026-12-21"
 license: CC-BY-4.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/local-covers-time-averages"
+keywords:
+  - averages
+  - certificates
 type: software
 preferred-citation:
   type: article

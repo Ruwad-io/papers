@@ -12,6 +12,9 @@ version: "v2"
 date-released: "2026-12-20"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/learning-cycles"
+keywords:
+  - learning-dynamics
+  - chaos
 type: software
 preferred-citation:
   type: article

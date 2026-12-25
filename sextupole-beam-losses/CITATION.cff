@@ -11,6 +11,8 @@ doi: "10.5281/zenodo.25627474"
 date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/sextupole-beam-losses"
+keywords:
+  - accelerators
 type: software
 preferred-citation:
   type: article

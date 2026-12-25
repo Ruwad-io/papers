@@ -12,6 +12,8 @@ version: "v2"
 date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/tropical-approximation"
+keywords:
+  - circuit-complexity
 type: software
 preferred-citation:
   type: article

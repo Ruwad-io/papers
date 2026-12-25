@@ -11,6 +11,8 @@ doi: "10.5281/zenodo.25577968"
 date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/inverter-network-basins"
+keywords:
+  - power-grids
 type: software
 preferred-citation:
   type: article

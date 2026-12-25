@@ -11,6 +11,8 @@ doi: "10.5281/zenodo.25435816"
 date-released: "2026-12-20"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/tropical-spanning-trees"
+keywords:
+  - circuit-complexity
 type: software
 preferred-citation:
   type: article

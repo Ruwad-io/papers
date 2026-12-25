@@ -11,6 +11,8 @@ doi: "10.5281/zenodo.25586195"
 date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/one-layer-attention-safety"
+keywords:
+  - undecidability
 type: software
 preferred-citation:
   type: article
