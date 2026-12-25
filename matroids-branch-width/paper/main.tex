@@ -1,0 +1,651 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\crefname{problem}{Problem}{Problems}
+\newtheorem{observation}[theorem]{Observation (numerical)}
+\crefname{observation}{Observation}{Observations}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sizeplus}{\operatorname{size}_+}
+\newcommand{\MST}{\operatorname{MST}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\gm}{\operatorname{gm}}
+\newcommand{\Bell}{\operatorname{Bell}}
+\newcommand{\ff}[2]{(#1)_{#2}}
+\newcommand{\iveps}{\textup{(iv$_\eps$)}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[1]
+\emergencystretch=1.5em
+\title[Tropical circuits for matroids of bounded branch-width]{Tropical circuits for matroids:\\ branch-width decides, but the exponent is quadratic}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026 (version 2)}
+
+\begin{document}
+
+\begin{abstract}
+For a matroid $\cM$ let $f_{\cM}(w)$ be the maximum weight of a basis. For graphs, tropical circuits computing the maximum
+spanning tree have size $2^{\Theta(\tw)}$ up to a logarithmic factor in the exponent \cite{A1}. We show that for matroids
+representable over a finite field the qualitative picture is the same but the quantitative one is not. A minor-closed class
+either has bounded branch-width, and then a dynamic program over subspaces gives tropical circuits of linear size, or it
+contains all grids and needs $2^{\Omega(\sqrt m)}$ additions, even with scalar gates. But the exponent in the branch-width is
+quadratic, not linear: the binary projective geometry of rank $r$, of branch-width at most $r$, needs $2^{2r^2/9-O(r)}$ additions
+without scalar gates, while $2^{r^2/2+O(r)}$ suffice. The lower bound rests on a new inequality for families of pairwise
+complementary subspaces, $|\mathcal S|\,|\mathcal T|<(q/(q-1))^2q^{de+\min(d,e)}$, which is tight up to the last factor.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Dynamic programs over tree decompositions compute the maximum spanning tree of a graph of small tree-width, and tropical circuits make this precise: the size is $2^{\Theta(\tw)}$, up to a logarithmic factor in the exponent \cite{A1}. Does the same hold for matroids, with branch-width in place of tree-width? For matroids representable over a finite field we show that bounded branch-width is still the dividing line, but that the exponent is quadratic in the branch-width, not linear. We work in the model of \cite{A1}, which we recall.
+
+Tropical circuits are circuits over the semiring $(\R,\max,+)$ or $(\R,\min,+)$; they
+are the standard model for ``pure'' dynamic programs \cite{JS82,Juk15,Juk23}.
+Hertrich and Stargalla \cite{HS26} recently proposed to add a third kind of gate,
+multiplication by a positive real constant, motivated by neural networks without
+negative weights. We use their model.
+
+\begin{definition}[Scalar tropical circuits]\label{def:stc}
+Let $I$ be a finite set. A \emph{scalar tropical circuit} (STC) over the variables
+$(w_i)_{i\in I}$ is a finite directed acyclic graph with one designated output gate, whose
+gates are of four kinds:
+\emph{input gates}, of in-degree $0$, each labelled by a variable $w_i$ or by the constant $0$;
+\emph{$\max$ gates}, of arbitrary finite in-degree at least $1$;
+\emph{$+$ gates}, with exactly two incoming wires (which may come from the same gate);
+\emph{scalar gates}, with one incoming wire and a label $\lambda\in\R_{>0}$, computing $z\mapsto\lambda z$.
+Every gate $g$ computes a function $f_g\colon\R^I\to\R$ in the obvious way, and the circuit
+$\Phi$ computes the function $\Phi:=f_{\out}$ of its output gate. We write $\sizeplus(\Phi)$
+for the number of $+$ gates. A \emph{tropical circuit} is an STC without scalar gates.
+A $(\min,+)$ circuit is defined in the same way with $\min$ in place of $\max$.
+When we allow \emph{additive constants}, input gates may also carry arbitrary real numbers.
+\end{definition}
+
+This is the model of \cite[Section~2]{HS26}, except that there $\max$ gates have in-degree two;
+since only $+$ gates are counted, allowing larger in-degree changes nothing.
+Scalar gates are free. As in \cite{HS26}, an STC computes the support function
+$w\mapsto\max_{x\in P}\langle x,w\rangle$ of a polytope $P\subset\R^I_{\ge 0}$, and without
+scalar gates the vertices of $P$ are integral. With scalar gates they need not be, and the
+classical lower-bound arguments for tropical circuits, which are arguments about sets of
+integer vectors, break down. Hertrich and Stargalla overcame this for the Birkhoff
+polytope and for the directed spanning tree polytope, proving $\sizeplus\in 2^{\Omega(n)}$ in both
+cases \cite[Theorems~1.1 and~1.2]{HS26}. In their outlook they single out undirected spanning trees as an
+open case of particular interest: they do not expect polynomial-size STCs to exist, but they
+consider it hard to extend the lower bound of Jukna and Seiwert \cite{JS19}, because that proof relies on combinatorial structure
+which need not persist under scalar multiplication \cite[Section~1.3]{HS26}.
+
+
+\subsection{Results}
+The same arguments apply to matroids. For a matroid $\cM$ on $E$ let $f_{\cM}(w)=\max\{w(B):B\text{ a basis of }\cM\}$; for the
+cycle matroid $M(G)$ of a connected graph, $f_{M(G)}=h_G$.
+
+\begin{proposition}[Matroids]\label{prop:matroid}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item Let $N$ be a minor of a matroid $\cM$ on $E$. If a scalar tropical circuit computes $f_{\cM}$ on $\R^E_{\ge0}$, then a scalar
+tropical circuit with no more addition gates computes $f_N$ on $\R^{E(N)}_{\ge0}$.
+\item Let $\mathbb F$ be a finite field and $\mathfrak M$ a class of $\mathbb F$-representable matroids, closed under taking minors,
+whose branch-width is unbounded. Then $\mathfrak M$ contains the cycle matroid of $G_k$ for every $k\ge2$, and every scalar tropical
+circuit computing $f_{M(G_k)}=h_{G_k}$ on $\{0,1\}^{E(G_k)}$ has at least $\frac18(64/63)^{(k-1)/6}$ addition gates.
+\end{enumerate}
+\end{proposition}
+
+Regular matroids are representable over every field. For them Hertrich, Kober and Loho \cite{HKL} construct $(\max,+,-)$ circuits of
+size $O(m^3)$ computing $f_{\cM}$ for every regular matroid $\cM$ on $m$ elements. So in every minor-closed class of regular matroids of
+unbounded branch-width, a single kind of gate, subtraction, saves an exponential factor; for graphic matroids this was known for
+$K_n$ (by \cite{FGK16,HS25} and \cite[Theorem~1.2]{A1}), and by \cite[Theorem~1.13]{A1} it holds for every minor-closed class of graphs of unbounded
+treewidth.
+
+\Cref{prop:matroid}(b) is one half of a dichotomy for matroids. The other half is a dynamic program over a branch decomposition
+whose states are subspaces of the boundary of a separation; branch-width, written $\operatorname{bw}$, is defined in \cref{sec:bw-def}.
+
+\begin{theorem}[Bounded branch-width]\label{thm:bw-upper}
+Let $\mathbb F$ be a field with $q$ elements, and let $\cM$ be a matroid on a set $E$ of $m\ge2$ elements that is representable over
+$\mathbb F$ and has branch-width at most $k$. Then $f_{\cM}$ is computed on $\R^E_{\ge0}$ by a tropical circuit without scalar gates,
+with no constant other than $0$, with at most $(m-1)\,\sigma_q(k-1)^2\le64\,(m-1)\,q^{(k-1)^2/2}$ addition gates, where $\sigma_q(j)$ is
+the number of subspaces of $\mathbb F^j$.
+\end{theorem}
+
+\begin{theorem}[Dichotomy for minor-closed classes of matroids]\label{thm:matroid-dichotomy}
+Let $\mathbb F$ be a field with $q$ elements and $\mathfrak M$ a class of $\mathbb F$-representable matroids closed under taking minors.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=3em]
+\item If the matroids in $\mathfrak M$ have branch-width at most $k$, then for every $\cM\in\mathfrak M$ with $m\ge2$ elements,
+$f_{\cM}$ is computed on $\R^{E}_{\ge0}$ by a tropical circuit without scalar gates with at most $64\,q^{(k-1)^2/2}\,(m-1)$ addition gates.
+\item Otherwise $\mathfrak M$ contains the cycle matroid of the grid $G_k$ for every $k\ge2$, and every scalar tropical circuit
+computing $f_{M(G_k)}$ on $\{0,1\}^{E(G_k)}$ has at least $\frac18(64/63)^{(k-1)/6}=2^{\Omega(\sqrt m)}$ addition gates, $m=2k(k-1)$.
+\end{enumerate}
+\end{theorem}
+
+For graphs the exponent of the upper bound is almost linear in the width: $2^{O(\tw\log\tw)}$ by \cite[Theorem~10.1]{A1}. For matroids over a
+finite field this fails for tropical circuits without scalar gates, already for binary matroids. The \emph{binary projective geometry} of rank $r$ is the
+matroid represented over $\mathbb F_2$ by all nonzero vectors of $\mathbb F_2^r$; it has $m=2^r-1$ elements and, for $r\ge2$, branch-width at most
+$r$ (\cref{lem:pg-bw}).
+
+\begin{theorem}[Projective geometries]\label{thm:pg}
+Let $r\ge2$ and let $\cM$ be the binary projective geometry of rank $r$, on the set $E$. Every tropical circuit without scalar gates
+that computes $f_{\cM}$ on $\{0,1\}^E$ has at least
+\[
+    \frac{2^{\,2r^2/9-3r/2-4}}{r+3}
+\]
+addition gates. The same holds for tropical circuits with additive constants that compute $f_{\cM}$ on $\R^E_{\ge0}$.
+\end{theorem}
+
+So for tropical circuits without scalar gates there is no bound of the form $2^{O(\operatorname{bw}(\cM))}m^{O(1)}$, already for
+binary matroids, and by \cref{thm:bw-upper} the exponent of the worst case is then quadratic in the branch-width, between
+$\frac29k^2$ and $\frac12k^2$ up to terms $O(k)+\log_2m$ (\cref{cor:bw-quadratic}). In terms of $m=2^r-1$ the bound of \cref{thm:pg} is
+quasi-polynomial, $m^{(2/9)\log_2m-O(1)}$. We do not know whether \cref{thm:pg} holds for circuits with scalar gates. Its proof is a decomposition
+into balanced rectangles, and the rectangles are bounded by the following statement about subspaces, which may be of independent interest.
+
+\begin{theorem}[Pairwise complementary subspaces]\label{thm:compl}
+Let $\mathbb F$ be a field with $q$ elements, $d,e\ge1$ and $r=d+e$. Let $\mathcal S$ be a set of $d$-dimensional subspaces and
+$\cT$ a set of $e$-dimensional subspaces of $\mathbb F^r$ such that $S\cap T=0$ for all $S\in\mathcal S$ and $T\in\cT$. Then
+\[
+    |\mathcal S|\cdot|\cT|\;<\;\Bigl(\frac q{q-1}\Bigr)^{2}q^{\,de+\min(d,e)} .
+\]
+\end{theorem}
+
+A single $d$-dimensional subspace has $q^{de}$ complements, so the bound is tight up to the factor $(q/(q-1))^2q^{\min(d,e)}$; the
+trivial bound is of order $q^{2de}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.09cm,font=\small]
+\draw[->] (0,0) -- (8.6,0) node[right] {branch-width $k$};
+\draw[->] (0,0) -- (0,36) node[above] {$\log_2(\text{additions})$};
+\foreach \x in {2,4,6,8} \draw (\x,0.6)--(\x,-0.6) node[below] {$\x$};
+\foreach \y in {10,20,30} \draw (0.1,\y)--(-0.1,\y) node[left] {$\y$};
+\draw[very thick,domain=1:8,samples=40] plot (\x,{0.5*(\x-1)^2}) node[right,yshift=9pt] {upper bound (\cref{thm:bw-upper})};
+\draw[very thick,dashed,domain=1:8,samples=40] plot (\x,{2*\x*\x/9}) node[right] {projective geometries (\cref{thm:pg})};
+\draw[thick,dotted,domain=1:8,samples=40] plot (\x,{\x*ln(\x)/ln(2)}) node[right,yshift=-9pt] {graphs: $k\log_2k$ \cite{A1}};
+\end{tikzpicture}
+\caption{Leading terms of the exponents, as functions of the branch-width $k$, for binary matroids and tropical circuits without
+scalar gates (lower-order terms and $\log_2 m$ omitted). For graphic matroids the exponent is almost linear; for binary
+matroids it is quadratic, and the constant lies between $\frac29$ and $\frac12$.}
+\label{fig:exponents}
+\end{figure}
+
+\subsection{What is missing}
+\begin{itemize}
+\item The constant between $\frac29$ and $\frac12$ (\cref{prob:bw}(c)), and whether a single matroid of branch-width $k$ always needs
+$2^{ck}$ additions (\cref{prob:bw}(a)).
+\item Whether \cref{thm:pg} holds with scalar gates (\cref{prob:pg-scalar}); its proof uses that the output vectors are $0/1$.
+\item The sharp form of \cref{thm:compl}: is $|\mathcal S|\,|\mathcal T|\le2^{de}$ over $\mathbb F_2$ (\cref{prob:compl})?
+\end{itemize}
+
+\subsection{Proof ideas}
+The upper bound is a dynamic program over a branch decomposition whose states, at a separation $(A,E\setminus A)$, are the subspaces
+of the boundary space $\langle A\rangle\cap\langle E\setminus A\rangle$: the state records which part of the boundary is already
+spanned. For the lower bound, a tropical circuit without scalar gates computing $f_{\cM}$ has a balanced decomposition into
+rectangles of bases; for the projective geometry, the bases that cross a balanced cut in a prescribed way correspond to pairs of
+complementary subspaces, and \cref{thm:compl} bounds the size of a rectangle, hence the number of rectangles needed.
+
+\subsection*{Organisation}
+\Cref{sec:matroid-minors} proves \cref{prop:matroid}. \Cref{sec:bw} proves \cref{thm:bw-upper,thm:matroid-dichotomy,thm:pg,thm:compl}.
+\Cref{sec:open} lists open problems.
+
+\section{Minors of matroids}\label{sec:matroid-minors}
+\begin{proof}[Proof of \cref{prop:matroid}]
+(a) Every minor of $\cM$ is $\cM/I\setminus D$ with $I$ independent: if $N=\cM/X\setminus Y$ and $I$ is a basis of $X$, the elements
+of $X\setminus I$ are loops of $\cM/I$, and $\cM/X=\cM/I\setminus(X\setminus I)$. The bases of $\cM$ containing $I$ are the sets
+$B'\cup I$ with $B'$ a basis of $\cM/I$, and they are exactly the maximisers of $|B\cap I|$ over the bases $B$. As in the proof of
+\cite[Theorem~1.11]{A1} (\cite[Lemma~2.5]{A1} and \cite[Lemma~2.6]{A1} with $d=\one_I$, and exactness of the given circuit $\Phi$ at the points $w+c\one_I$),
+$\Phi^{\one_I}$ computes $w\mapsto\max_{B\supseteq I}w(B)$ on $\R^E_{\ge0}$. Replace the variables of $I\cup D$ by $0$. For $w\ge0$
+the result is $\max\{w(B'\setminus D):B'\text{ a basis of }\cM/I\}$, which is the maximum weight of an independent set of
+$(\cM/I)\setminus D$, that is, $f_N(w)$.
+
+(b) Geelen, Gerards and Whittle \cite[Theorem~1.1]{GGW07} proved that for every finite field $\mathbb F$ and every $k$ there is
+$\omega$ such that every $\mathbb F$-representable matroid of branch-width at least $\omega$ has the cycle matroid $M(G_k)$ as a minor.
+A matroid of $\mathfrak M$ of branch-width at least $\omega$ therefore has the minor $M(G_k)$, which lies in $\mathfrak M$. The bound is
+\cite[Theorem~1.10]{A1}(a).
+\end{proof}
+
+\section{Matroids: bounded branch-width and projective geometries}\label{sec:bw}
+
+In this section $\mathbb F$ is a finite field with $q$ elements. A matroid $\cM$ on $E$ is \emph{represented} over $\mathbb F$ by vectors
+$(v_e)_{e\in E}$ of a vector space over $\mathbb F$ if a set $I\subseteq E$ is independent in $\cM$ exactly when the family $(v_e)_{e\in I}$
+is linearly independent. For $A\subseteq E$ we write $\langle A\rangle$ for the span of $\{v_e:e\in A\}$; so
+the rank of $A$ is $r(A)=\dim\langle A\rangle$. For integers $0\le k\le n$ we write $\genfrac{[}{]}{0pt}{}{n}{k}_q$ for the number of
+$k$-dimensional subspaces of $\mathbb F^n$, and $\sigma_q(n)=\sum_{k=0}^n\genfrac{[}{]}{0pt}{}{n}{k}_q$ for the number of all subspaces
+of $\mathbb F^n$; $\sigma_2(n)=1,2,5,16,67,374$ for $n=0,\dots,5$.
+
+\subsection{Branch-width}\label{sec:bw-def}
+Let $\cM$ be a matroid on $E$ with rank function $r$. For $A\subseteq E$ let
+\[
+   \lambda_{\cM}(A)=r(A)+r(E\setminus A)-r(E)+1 .
+\]
+A \emph{branch decomposition} of $\cM$ is a tree $T$ all of whose internal nodes have degree three, together with a bijection between
+the leaves of $T$ and $E$. Deleting an edge $f$ of $T$ splits the leaves, hence $E$, into two sets $A_f$ and $E\setminus A_f$; the
+\emph{width} of the decomposition is the maximum of $\lambda_{\cM}(A_f)$ over the edges $f$ of $T$, and the \emph{branch-width}
+$\operatorname{bw}(\cM)$ is the least width of a branch decomposition of $\cM$ (and $1$ if $|E|\le1$). Some authors define
+$\lambda_{\cM}$ without the term $+1$; this changes the branch-width by one and does not affect \cref{prop:matroid}(b). Since $r(A),r(E\setminus A)\le r(E)$,
+\begin{equation}\label{eq:bw-trivial}
+   \operatorname{bw}(\cM)\le r(E)+1 .
+\end{equation}
+If $\cM$ is represented by $(v_e)$, then $\dim\bigl(\langle A\rangle+\langle E\setminus A\rangle\bigr)=r(E)$, so the \emph{boundary}
+$\partial A=\langle A\rangle\cap\langle E\setminus A\rangle$ satisfies
+\begin{equation}\label{eq:boundary}
+   \dim\partial A=\lambda_{\cM}(A)-1 .
+\end{equation}
+
+\subsection{The dynamic program}\label{sec:bw-dp}
+
+\begin{lemma}\label{lem:galois}
+$\sigma_q(n)\le 8\,q^{n^2/4}$ for all $n\ge0$ and every prime power $q$.
+\end{lemma}
+\begin{proof}
+We have $\genfrac{[}{]}{0pt}{}{n}{k}_q=\prod_{t=1}^{k}\frac{q^{n-k+t}-1}{q^{t}-1}\le q^{k(n-k)}\prod_{t\ge1}(1-q^{-t})^{-1}
+\le q^{k(n-k)}\prod_{t\ge1}(1-2^{-t})^{-1}<3.47\,q^{k(n-k)}$, because $\prod_{t\ge1}(1-2^{-t})>0.2887$. Moreover
+$k(n-k)=\frac{n^2}4-(k-\frac n2)^2$, and $\sum_{k}q^{-(k-n/2)^2}\le\sum_k2^{-(k-n/2)^2}$, a sum over all integers $k$ that equals
+$1+2\sum_{j\ge1}2^{-j^2}<2.13$ if $n$ is even and $2\sum_{j\ge0}2^{-(j+1/2)^2}<2.13$ if $n$ is odd. Finally $3.47\cdot2.13<8$.
+\end{proof}
+
+\begin{lemma}\label{lem:bw-glue}
+Let $\cM$ be represented by $(v_e)_{e\in E}$, let $A_1,A_2\subseteq E$ be disjoint, $A=A_1\cup A_2$, and let $I_1\subseteq A_1$,
+$I_2\subseteq A_2$ be independent. Put $U_i=\langle I_i\rangle\cap\partial A_i$. Then
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item $\langle I_1\rangle\cap\langle I_2\rangle=U_1\cap U_2$; in particular $I_1\cup I_2$ is independent if and only if $U_1\cap U_2=0$;
+\item $\bigl(\langle I_1\rangle+\langle I_2\rangle\bigr)\cap\partial A=(U_1+U_2)\cap\partial A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $A_2\subseteq E\setminus A_1$, we have $\langle I_1\rangle\cap\langle I_2\rangle\subseteq\langle A_1\rangle\cap\langle E\setminus A_1\rangle=\partial A_1$,
+and in the same way it is contained in $\partial A_2$. So $\langle I_1\rangle\cap\langle I_2\rangle=
+(\langle I_1\rangle\cap\partial A_1)\cap(\langle I_2\rangle\cap\partial A_2)=U_1\cap U_2$. As $I_1$ and $I_2$ are independent and disjoint,
+$I_1\cup I_2$ is independent if and only if $\dim\langle I_1\cup I_2\rangle=|I_1|+|I_2|$, that is, if and only if
+$\langle I_1\rangle\cap\langle I_2\rangle=0$.
+
+(b) The inclusion $\supseteq$ is clear. Let $x=a+b\in\partial A$ with $a\in\langle I_1\rangle$, $b\in\langle I_2\rangle$. Then
+$x\in\langle E\setminus A\rangle$, so $a=x-b\in\langle E\setminus A\rangle+\langle A_2\rangle=\langle E\setminus A_1\rangle$; as also
+$a\in\langle A_1\rangle$, we get $a\in\partial A_1$ and $a\in U_1$. By symmetry $b\in U_2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bw-upper}]
+Let $(v_e)_{e\in E}$ represent $\cM$ over $\mathbb F$ and let $T$ be a branch decomposition of width at most $k$. Subdivide one edge of
+$T$ by a new node $\rho$ and root the tree at $\rho$: every node that is not a leaf now has exactly two children, and there are $m-1$
+such nodes. For a node $t$ let $A_t\subseteq E$ be the set of leaves in the subtree of $t$. Then $A_\rho=E$ and $\partial A_\rho=0$;
+for $t\ne\rho$ the partition $(A_t,E\setminus A_t)$ is the partition given by an edge of $T$, so
+$\dim\partial A_t\le k-1$ by \eqref{eq:boundary}; and $A_t$ is the disjoint union of $A_{t_1}$ and $A_{t_2}$ for the children $t_1,t_2$
+of a node $t$ that is not a leaf.
+
+For a node $t$ and an independent set $I\subseteq A_t$ let $\pi_t(I)=\langle I\rangle\cap\partial A_t$, the \emph{state} of $I$.
+Let $\mathcal U_t$ be the set of the subspaces of $\partial A_t$ of the form $\pi_t(I)$, and for $U\in\mathcal U_t$ let
+\[
+   D_t(U)=\max\{w(I):\ I\subseteq A_t\text{ independent},\ \pi_t(I)=U\}.
+\]
+By \cref{lem:galois}, $|\mathcal U_t|\le\sigma_q(k-1)\le 8q^{(k-1)^2/4}$ for $t\ne\rho$, and $\mathcal U_\rho=\{0\}$.
+
+\emph{Leaves.} Let $t$ be the leaf of $e$, so $A_t=\{e\}$. The independent subsets are $\emptyset$, of state $0$ and weight $0$, and
+$\{e\}$ if $v_e\ne0$, of state $\langle e\rangle\cap\partial A_t$ and weight $w_e$. So every $D_t(U)$ is $0$, $w_e$ or $\max(0,w_e)$;
+no addition gate is used.
+
+\emph{Other nodes.} Let $t$ have the children $t_1,t_2$. Every independent $I\subseteq A_t$ is uniquely $I_1\cup I_2$ with
+$I_i=I\cap A_{t_i}$ independent. Conversely, for independent $I_i\subseteq A_{t_i}$ with states $U_i$, \cref{lem:bw-glue}(a) shows that
+$I_1\cup I_2$ is independent if and only if $U_1\cap U_2=0$, and \cref{lem:bw-glue}(b) that its state is then
+$(U_1+U_2)\cap\partial A_t$, because $\langle I_1\cup I_2\rangle=\langle I_1\rangle+\langle I_2\rangle$. Both depend only on $(U_1,U_2)$.
+Hence $\mathcal U_t=\{(U_1+U_2)\cap\partial A_t:\ U_i\in\mathcal U_{t_i},\ U_1\cap U_2=0\}$ and
+\[
+   D_t(U)=\max\bigl\{D_{t_1}(U_1)+D_{t_2}(U_2):\ U_i\in\mathcal U_{t_i},\ U_1\cap U_2=0,\ (U_1+U_2)\cap\partial A_t=U\bigr\}.
+\]
+This costs at most $|\mathcal U_{t_1}|\,|\mathcal U_{t_2}|\le\sigma_q(k-1)^2$ addition gates at the node $t$.
+
+\emph{Root.} $D_\rho(0)$ is the maximum weight of an independent set of $\cM$, which equals $f_{\cM}(w)$ for $w\ge0$. The circuit
+has no scalar gate and no constant other than $0$, and at most $(m-1)\sigma_q(k-1)^2\le64\,(m-1)\,q^{(k-1)^2/2}$ addition gates.
+\end{proof}
+
+Dynamic programming over branch decompositions of represented matroids, with subspaces of the boundary as the information kept
+about one side, goes back to Hlin\v{e}n\'y \cite{Hli06}. The only point of \cref{thm:bw-upper} is that for the maximum weight of a
+basis the operations $\max$ and $+$ suffice, with at most $\sigma_q(k-1)$ states at each node.
+
+\begin{remark}[How many states]\label{rem:bw-states}
+For the cycle matroid of a graph, with the usual representation over $\mathbb F_2$, the state of a forest $I\subseteq A_t$ is a
+function of the partition that $I$ induces on the vertices incident with both $A_t$ and $E\setminus A_t$; in our computations there
+are far fewer states than subspaces (for a branch decomposition of the $3\times4$ grid, $136$ states at the fullest node of a
+decomposition whose boundary has $2825$ subspaces). For the binary projective geometry of rank $r\le6$ and the decomposition of width
+$r$ that we used, every subspace of the boundary is a state at some node ($5,16,67,374$ states for $r=3,4,5,6$). By \cref{thm:pg},
+for projective geometries and circuits without scalar gates an exponent of order $r^2$ cannot be avoided.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:matroid-dichotomy}]
+(i) is \cref{thm:bw-upper}. (ii) is \cref{prop:matroid}(b).
+\end{proof}
+
+\subsection{Pairwise complementary subspaces}\label{sec:compl}
+Let $V=\mathbb F^r$ with $r=d+e$ and $d,e\ge1$. Write $\operatorname{Gr}(k)$ for the set of $k$-dimensional subspaces of $V$ and
+$\gamma_k=|\operatorname{Gr}(k)|=\genfrac{[}{]}{0pt}{}{r}{k}_q$; then
+\begin{equation}\label{eq:gauss-ratio}
+   \frac{\gamma_{k-1}}{\gamma_k}=\frac{q^{k}-1}{q^{r-k+1}-1}\qquad(1\le k\le r).
+\end{equation}
+We use two standard facts. First, if $W\subseteq\mathbb F^n$ has dimension $n-j$, there are exactly $q^{j(n-j)}$ subspaces $X$ of
+dimension $j$ with $X\cap W=0$: fixing one of them, $X_0$, they are the graphs $\{x+\varphi(x):x\in X_0\}$ of the linear maps
+$\varphi\colon X_0\to W$. Secondly, with $\mu_k=(-1)^kq^{k(k-1)/2}$, for every subspace $W$ of $V$,
+\begin{equation}\label{eq:mobius}
+   \sum_{U\subseteq W}\mu_{\dim U}=\begin{cases}1&\text{if }W=0,\\0&\text{otherwise,}\end{cases}
+\end{equation}
+the sum being over the subspaces $U$ of $W$. Indeed, for $\dim W=n$ the left-hand side is
+$\sum_k(-1)^kq^{k(k-1)/2}\genfrac{[}{]}{0pt}{}{n}{k}_q$, the value at $x=1$ of $\prod_{i=0}^{n-1}(1-q^ix)$ by the $q$-binomial theorem,
+and this product vanishes at $x=1$ if $n\ge1$.
+
+By taking orthogonal complements with respect to the standard bilinear form we may assume $d\le e$ in \cref{thm:compl}: the map
+$X\mapsto X^\perp$ exchanges $\operatorname{Gr}(d)$ and $\operatorname{Gr}(e)$, and $S^\perp\cap T^\perp=(S+T)^\perp$ is $0$ if and
+only if $S+T=V$, that is, if and only if $S\cap T=0$, for $S\in\operatorname{Gr}(d)$ and $T\in\operatorname{Gr}(e)$. So let $d\le e$.
+
+Let $D_0$ be the matrix with rows indexed by $\operatorname{Gr}(d)$ and columns by $\operatorname{Gr}(e)$, with $D_0[S,T]=1$ if
+$S\cap T=0$ and $D_0[S,T]=0$ otherwise; we regard it as a linear map $\R^{\operatorname{Gr}(e)}\to\R^{\operatorname{Gr}(d)}$. Let
+$\operatorname{Up}\colon\R^{\operatorname{Gr}(d)}\to\R^{\operatorname{Gr}(e)}$, $(\operatorname{Up}f)(T)=\sum_{S\subseteq T}f(S)$, and let
+\[
+   Y=\Bigl\{f\in\R^{\operatorname{Gr}(d)}:\ \sum_{S\supseteq W}f(S)=0\ \text{ for every }W\in\operatorname{Gr}(d-1)\Bigr\},
+\]
+where $S$ ranges over $\operatorname{Gr}(d)$.
+
+\begin{lemma}\label{lem:compl-eigen}
+Let $d\le e$ and $f\in Y$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item $\sum_{S\supseteq U}f(S)=0$ for every subspace $U$ of dimension less than $d$.
+\item For every subspace $X$ of dimension at least $d$, $\sum_{S\cap X=0}f(S)=\mu_d\sum_{S\subseteq X}f(S)$.
+\item $D_0^{\mathsf T}f=\mu_d\operatorname{Up}f$, \ $D_0\operatorname{Up}f=\mu_d\,q^{d(e-d)}f$, and so $D_0D_0^{\mathsf T}f=q^{d(e-1)}f$.
+\item $\dim Y\ge\gamma_d-\gamma_{d-1}$, and $Y$ is invariant under the action of $GL(V)$ on $\R^{\operatorname{Gr}(d)}$.
+\end{enumerate}
+In \textup{(a)} and \textup{(b)} the sums are over $S\in\operatorname{Gr}(d)$.
+\end{lemma}
+\begin{proof}
+(a) Let $j=\dim U<d$. Summing the relations that define $Y$ over the $W\in\operatorname{Gr}(d-1)$ that contain $U$ gives
+$0=\sum_{S\supseteq U}f(S)\cdot\#\{W\in\operatorname{Gr}(d-1):U\subseteq W\subseteq S\}$, and the number of these $W$ is the number of
+hyperplanes of $S/U$, which is $\genfrac{[}{]}{0pt}{}{d-j}{1}_q\ge1$ and does not depend on $S$.
+
+(b) By \eqref{eq:mobius} applied to $W=S\cap X$,
+\[
+  \sum_{S\cap X=0}f(S)=\sum_{S}f(S)\sum_{U\subseteq S\cap X}\mu_{\dim U}=\sum_{U\subseteq X}\mu_{\dim U}\sum_{S\supseteq U}f(S).
+\]
+Only subspaces $U$ of dimension at most $d$ contribute. If $\dim U<d$ the inner sum is $0$ by (a); if $\dim U=d$ it is $f(U)$.
+
+(c) $(D_0^{\mathsf T}f)(T)=\sum_{S\cap T=0}f(S)=\mu_d(\operatorname{Up}f)(T)$ by (b) with $X=T$. Next, for $S\in\operatorname{Gr}(d)$,
+\[
+  (D_0\operatorname{Up}f)(S)=\sum_{T\cap S=0}\ \sum_{S'\subseteq T}f(S')=\sum_{S'\in\operatorname{Gr}(d)}c(S,S')f(S'),
+\]
+where $c(S,S')$ is the number of $T\in\operatorname{Gr}(e)$ with $S'\subseteq T$ and $T\cap S=0$.
+If $S\cap S'\ne0$ then $c(S,S')=0$. Let $S\cap S'=0$. For $T\supseteq S'$ we have $T\cap S=0$ if and only if
+$(T/S')\cap\bigl((S+S')/S'\bigr)=0$ in $V/S'$: if $0\ne v\in T\cap S$ then $v\notin S'$ and its class is a nonzero element of both;
+and if the class of $x$ is nonzero and lies in both, write $x=t=s+s'$ with $t\in T$, $s\in S$, $s'\in S'$; then $s=t-s'\in T\cap S$,
+and $s\ne0$ because $x\notin S'$. Now $V/S'$ has dimension $e$, $(S+S')/S'$ has dimension $d$ and $T/S'$ has dimension $e-d$, so
+$c(S,S')=q^{d(e-d)}$ by the first standard fact. Hence $(D_0\operatorname{Up}f)(S)=q^{d(e-d)}\sum_{S'\cap S=0}f(S')=q^{d(e-d)}\mu_df(S)$,
+by (b) with $X=S$. Finally $\mu_d^2q^{d(e-d)}=q^{d(d-1)+d(e-d)}=q^{d(e-1)}$.
+
+(d) $Y$ is the kernel of a linear map from $\R^{\operatorname{Gr}(d)}$ to $\R^{\operatorname{Gr}(d-1)}$, and its definition is invariant
+under $GL(V)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:compl}]
+Let $d\le e$, so $\min(d,e)=d$. Let $P_Y$ be the orthogonal projection of $\R^{\operatorname{Gr}(d)}$ onto $Y$, let
+$\theta=q^{d(e-1)}$, and let $Q=\theta^{-1/2}P_YD_0$. The group $GL(V)$ acts on $\operatorname{Gr}(d)$ and $\operatorname{Gr}(e)$, hence by
+permutation matrices on the two spaces of functions; these commute with $P_Y$, because $Y$ and therefore $Y^\perp$ are invariant
+(\cref{lem:compl-eigen}(d)), and $D_0[gS,gT]=D_0[S,T]$. So $Q[gS,gT]=Q[S,T]$ for all $g\in GL(V)$. By \cref{lem:compl-eigen}(c),
+$D_0D_0^{\mathsf T}P_Y=\theta P_Y$, so $QQ^{\mathsf T}=\theta^{-1}P_YD_0D_0^{\mathsf T}P_Y=P_Y$ and the operator norm of $Q$ is at
+most $1$.
+
+Let $\mathcal E=\{(S,T)\in\operatorname{Gr}(d)\times\operatorname{Gr}(e):S\cap T=0\}$. It is a single orbit of $GL(V)$, because any two
+decompositions $V=S\oplus T$ with $\dim S=d$ are mapped to each other by a linear automorphism; and $|\mathcal E|=\gamma_dq^{de}$ by the
+first standard fact. So $Q$ takes a constant value $c$ on $\mathcal E$, and, $D_0$ being the indicator matrix of $\mathcal E$,
+\[
+   c\,|\mathcal E|=\sum_{(S,T)\in\mathcal E}Q[S,T]=\operatorname{tr}(QD_0^{\mathsf T})
+   =\theta^{-1/2}\operatorname{tr}(P_YD_0D_0^{\mathsf T})=\theta^{1/2}\dim Y .
+\]
+Now let $\mathcal S,\cT$ be as in the theorem; if one of them is empty there is nothing to prove. As
+$\mathcal S\times\cT\subseteq\mathcal E$,
+\[
+   c\,|\mathcal S|\,|\cT|=\one_{\mathcal S}^{\mathsf T}Q\,\one_{\cT}\le\|\one_{\mathcal S}\|\,\|\one_{\cT}\|=\sqrt{|\mathcal S|\,|\cT|},
+\]
+so $|\mathcal S|\,|\cT|\le c^{-2}$. With \cref{lem:compl-eigen}(d),
+\[
+  |\mathcal S|\,|\cT|\le\Bigl(\frac{\gamma_dq^{de}}{q^{d(e-1)/2}\dim Y}\Bigr)^2\le q^{de+d}\Bigl(\frac{\gamma_d}{\gamma_d-\gamma_{d-1}}\Bigr)^2 .
+\]
+By \eqref{eq:gauss-ratio} and $d\le e$, $\gamma_{d-1}/\gamma_d=(q^d-1)/(q^{e+1}-1)\le(q^d-1)/(q^{d+1}-1)<1/q$, so
+$\gamma_d/(\gamma_d-\gamma_{d-1})<q/(q-1)$.
+\end{proof}
+
+\begin{remark}[The exact maximum]\label{rem:compl-exact}
+The trivial bound is $|\mathcal S|\,|\cT|\le\gamma_dq^{de}$, of order $q^{2de}$. For $q=2$ we know no pair with
+$|\mathcal S|\,|\cT|>2^{de}$, and $2^{de}$ is attained, for instance by one subspace $S$ and all its complements. Exhaustive
+enumeration gives the maximum $2^{de}$ for $d+e\le5$, and a constraint solver reports the same for $(d,e)=(2,4)$ and $(3,3)$; the
+case $d=1$ is elementary. For $q\ge3$ the bound $q^{de}$ fails: for $d=e=1$ the maximum is
+$\lfloor(q+1)^2/4\rfloor>q$. The method of the proof does not seem to give $2^{de}$: numerically, on the cases with $d+e\le6$ that we computed, the best bound
+obtained with a matrix invariant under $GL(V)$ in place of $Q$ exceeds $2^{de}$ by a factor between $1.125$ and $2.25$. See \cref{prob:compl}.
+Families of subspaces with pairwise nontrivial intersections are classical \cite{FW86}, and pairs of cross-intersecting
+families of subspaces are studied in \cite{WW26,ZLW26}; these conditions are the opposite of ours. We have not found \cref{thm:compl}, or a
+bound of the form $q^{de+O(r)}$ for pairwise complementary families, in the literature.
+\end{remark}
+
+\subsection{Projective geometries}\label{sec:pg}
+
+\begin{lemma}\label{lem:pg-bw}
+For $r\ge2$ the binary projective geometry of rank $r$ has branch-width at most $r$, and so has every matroid obtained from it by
+adding loops.
+\end{lemma}
+\begin{proof}
+Let $E=\mathbb F_2^r\setminus\{0\}$, let $W$ be a subspace of codimension two and $H_1,H_2,H_3$ the three hyperplanes that contain $W$.
+Every vector lies in one of them, and $H_i\cap H_j=W$ for $i\ne j$; so $X_1=H_1\setminus W$, $X_2=H_2\setminus W$ and
+$X_3=H_3\setminus\{0\}$ partition $E$ into three nonempty sets, to one of which we add the loops, if any. Take a tree with a node $c$ of degree three whose removal leaves three subtrees, the
+$i$-th of which is a single leaf if $|X_i|=1$ and otherwise has its other internal nodes of degree three and its leaves labelled by $X_i$.
+For every edge of this tree, one of the two sets of the partition is contained in some $X_i$, hence has rank at most $r-1$, and the
+other has rank at most $r$; so $\lambda\le(r-1)+r-r+1=r$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:pg}]
+Let $E=\mathbb F_2^r\setminus\{0\}$ and let $\cM$ be the matroid represented by $v_x=x$, $x\in E$; its bases are the bases of $\mathbb F_2^r$,
+and its rank is $r\ge2$. Its branch-width is at most $r$ by \cref{lem:pg-bw}. For $k\ge0$ let $\beta_k=\frac1{k!}\prod_{i=0}^{k-1}(2^k-2^i)$
+be the number of bases of a $k$-dimensional space over $\mathbb F_2$. Then $\beta_k\le2^{k^2}/k!$ and
+$\beta_r=\frac{2^{r^2}}{r!}\prod_{j=1}^r(1-2^{-j})>\frac{2^{r^2}}{4\,r!}$.
+
+Let $\Phi$ be a tropical circuit with $\Phi=f_{\cM}$ on $\{0,1\}^E$ and $s=\sizeplus(\Phi)$. Since $\Phi$ has no scalar gates,
+$A_g\subset\N^E$ for every gate $g$; write $|x|=\sum_{u\in E}x_u$. We first show
+\begin{equation}\label{eq:pg-sandwich}
+   \{\one_B:B\text{ a basis}\}\subseteq A_{\out}\subseteq\{\one_I:I\text{ independent}\}.
+\end{equation}
+Let $a\in A_{\out}$. If $a_u\ge2$ for some $u\in E$, then $\Phi(\one_{\{u\}})\ge2>1=f_{\cM}(\one_{\{u\}})$ by \cite[Lemma~2.1]{A1}. So $a=\one_D$
+for some $D\subseteq E$, and $|D|=\langle a,\one_D\rangle\le\Phi(\one_D)=r(D)$, so $D$ is independent. For a basis $B$,
+$\Phi(\one_B)=r$ gives some $\one_I\in A_{\out}$ with $|I\cap B|=r$; then $I\supseteq B$ and $I=B$.
+
+Let $B$ be a basis and $\mathfrak D$ a derivation of $\one_B$ (\cite[Definition~2.2]{A1}). Walk down from the root: from a node whose
+gate is a $\max$ gate go to its child, and from a node whose gate is a $+$ gate go to a child $\nu'$ with the larger value of
+$|x_{\nu'}|$. At the root $|x|=r>2r/3$, and at a leaf $|x|\le1\le2r/3$. Let $\nu$ be the first node of the walk with $|x_\nu|\le2r/3$
+and $\nu^+$ its parent. Since $|x_{\nu^+}|>2r/3\ge|x_\nu|$, the gate of $\nu^+$ is a $+$ gate, and $|x_\nu|\ge\frac12|x_{\nu^+}|>r/3$. Let $h=g_\nu$
+and $k=|x_\nu|$; so $h$ is an input of a $+$ gate and $k$ is an integer with $r/3<k\le2r/3$. By \cite[Lemma~2.3]{A1}, in whose proof
+$\alpha=1$ when there are no scalar gates, there is $y\in\N^E$ with
+\[
+    \one_B=x_\nu+y\qquad\text{and}\qquad x'+y\in A_{\out}\ \text{ for every }x'\in A_h .
+\]
+Let $A_h^{(k)}=\{x'\in A_h:|x'|=k\}$. For $x'\in A_h^{(k)}$ the vector $x'+y\in A_{\out}$ has $|x'+y|=r$, so by
+\eqref{eq:pg-sandwich} it is $\one_{B'}$ for a basis $B'$. Hence $y=\one_J$ with $|J|=r-k$, every $x'\in A_h^{(k)}$ is $\one_{I'}$ for a
+$k$-set $I'$ disjoint from $J$, and $I'\cup J$ is a basis. For a gate $h$ and an integer $k$ let
+$\mathcal P_{h,k}=\{I':\one_{I'}\in A_h^{(k)}\}$, and let $\mathcal Q_{h,k}$ be the set of the $J\subseteq E$ with $|J|=r-k$ such that
+$I'\cap J=\emptyset$ and $I'\cup J$ is a basis for every $I'\in\mathcal P_{h,k}$.
+We have shown that every basis $B$ is $I'\cup J$ with $I'\in\mathcal P_{h,k}$ and $J\in\mathcal Q_{h,k}$, for some gate $h$ that is
+an input of a $+$ gate and some integer $k\in(r/3,2r/3]$. There are at most $2s$ such gates and at most $r/3+1$ such integers, so
+\begin{equation}\label{eq:pg-count}
+   \beta_r\le\frac{2s(r+3)}3\ \max_{h,k}\ |\mathcal P_{h,k}|\,|\mathcal Q_{h,k}| ,
+\end{equation}
+the maximum being over the pairs with $\mathcal P_{h,k},\mathcal Q_{h,k}\ne\emptyset$.
+
+Fix such a pair. For $I'\in\mathcal P_{h,k}$ and $J\in\mathcal Q_{h,k}$ the set $I'\cup J$ is a basis, so $\langle I'\rangle$ has dimension
+$k$, $\langle J\rangle$ has dimension $r-k$, and $\langle I'\rangle\cap\langle J\rangle=0$. So
+$\mathcal S=\{\langle I'\rangle:I'\in\mathcal P_{h,k}\}$ and $\cT=\{\langle J\rangle:J\in\mathcal Q_{h,k}\}$ satisfy the hypothesis of
+\cref{thm:compl} with $q=2$ and the dimensions $k\ge1$ and $r-k\ge1$, and $|\mathcal S|\,|\cT|<2^{k(r-k)+\min(k,r-k)+2}$. Each $I'$ is a basis of
+$\langle I'\rangle$, so $|\mathcal P_{h,k}|\le\beta_k|\mathcal S|$, and likewise $|\mathcal Q_{h,k}|\le\beta_{r-k}|\cT|$. With
+\eqref{eq:pg-count}, and since $r^2-k^2-(r-k)^2=2k(r-k)$,
+\[
+  \frac{2s(r+3)}3\ \ge\ \min_{k}\ \frac{2^{r^2}/(4\,r!)}{2^{k(r-k)+\min(k,r-k)+2}\cdot2^{k^2+(r-k)^2}/(k!\,(r-k)!)}
+  \ =\ \min_k\ \frac{2^{k(r-k)-\min(k,r-k)-4}}{\binom rk}.
+\]
+For $r/3<k\le2r/3$ we have $k(r-k)\ge2r^2/9$, $\min(k,r-k)\le r/2$ and $\binom rk\le2^r$. So
+$s\ge\frac{3}{2(r+3)}2^{2r^2/9-3r/2-4}\ge2^{2r^2/9-3r/2-4}/(r+3)$.
+
+For a circuit with additive constants that equals $f_{\cM}$ on $\R^E_{\ge0}$, replace the constants by $0$: as in the proof of
+\cite[Corollary~1.4]{A1} the new circuit computes $w\mapsto\lim_{t\to\infty}\Phi(tw)/t$, which is $f_{\cM}(w)$ for $w\ge0$ because $f_{\cM}$ is
+positively homogeneous, and it has the same number of $+$ gates.
+\end{proof}
+
+The bound of \cref{thm:pg} exceeds $1$ for $r\ge11$ and exceeds the number $m=2^r-1$ of elements for $r\ge14$. In terms of $m$ it
+is quasi-polynomial, $m^{(2/9)\log_2m-O(1)}$, and \cref{thm:bw-upper} gives the upper bound $m^{O(\log m)}$; the other exponential bounds
+of this paper are exponential in a power of the number of variables. The argument is the
+decomposition of a monotone computation into balanced rectangles \cite{JS82,Val80}; what is specific to projective geometries is
+\cref{thm:compl}, which bounds the rectangles. It uses that the vectors of $A_{\out}$ are integral, and we do not know whether
+\cref{thm:pg} holds for circuits with scalar gates (\cref{prob:pg-scalar}).
+
+\begin{corollary}\label{cor:bw-quadratic}
+There are no constant $c$ and polynomial $p$ such that every binary matroid $\cM$ with $m$ elements has a tropical circuit with at
+most $2^{c\,\operatorname{bw}(\cM)}p(m)$ addition gates computing $f_{\cM}$ on $\R^E_{\ge0}$. More precisely, let
+$s(k,m)$ be the least $s$ such that every binary matroid with $m\ge2$ elements and branch-width at most $k$ has a tropical circuit
+with at most $s$ addition gates computing $f_{\cM}$ on $\R^E_{\ge0}$. Then for $k\ge2$ and $m\ge 2^{k}-1$,
+\[
+   \frac{2^{2k^2/9-3k/2-4}}{k+3}\ \le\ s(k,m)\ \le\ 64\,(m-1)\,2^{(k-1)^2/2}.
+\]
+\end{corollary}
+\begin{proof}
+The upper bound is \cref{thm:bw-upper}. For the lower bound let $\cM$ be the binary projective geometry of rank $k$
+together with $m-(2^k-1)$ loops. Its branch-width is at most $k$ by \cref{lem:pg-bw}; and a
+tropical circuit for $f_{\cM}$ on $\R^E_{\ge0}$ becomes one for the projective geometry, exact on $\{0,1\}$ inputs, when the variables
+of the loops are replaced by $0$. Apply \cref{thm:pg} with $r=k$. The first statement follows with $m=2^{k}-1$: a bound $2^{O(k)}p(m)$ would be
+$2^{O(k)}$.
+\end{proof}
+
+So for binary matroids and tropical circuits without scalar gates the exponent of the worst case is quadratic in the branch-width,
+between $\frac29k^2$ and $\frac12k^2$ up to terms $O(k)+\log_2m$; for cycle matroids of graphs of treewidth $k$ the upper bound of
+\cite[Theorem~10.1]{A1} has exponent $O(k\log k)$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Branch-width]\label{prob:bw}
+\Cref{thm:matroid-dichotomy} is a statement about minor-closed classes, not about single matroids.
+(a) Is there, for every finite field $\mathbb F$, a constant $c>0$ such that every tropical circuit computing $f_{\cM}$ on
+$\R^E_{\ge0}$ has at least $2^{c\operatorname{bw}(\cM)}$ addition gates, for every $\mathbb F$-representable matroid $\cM$? The grid
+theorem of \cite{GGW07} gives only an unspecified function of the branch-width. The question is open already for cycle matroids of
+graphs, where \cite[Corollary~1.12]{A1}(c) gives $\exp\bigl(\tw(G)^{1/9-o(1)}\bigr)$.
+(b) By \cref{thm:bw-upper,thm:pg}, for circuits without scalar gates the exponent of the worst case is quadratic in the branch-width,
+while for graphs it is at most $O(\tw\log\tw)$. Which parameter of a binary matroid governs the exponent?
+The least number of states of the dynamic program of \cref{sec:bw-dp} (\cref{rem:bw-states}) is a candidate.
+(c) Determine the constant between $\frac29$ and $\frac12$ in \cref{cor:bw-quadratic}.
+\end{problem}
+
+\begin{problem}[Projective geometries and scalar gates]\label{prob:pg-scalar}
+Does \cref{thm:pg} hold for scalar tropical circuits? Its proof uses that the vectors of $A_{\out}$ are $0/1$ vectors. The
+criterion of \cite[Theorem~3.6]{A1} would need a family of bases and a family of circuits of the projective geometry with exponentially small
+$\eps_A$ and $\eps_B$.
+\end{problem}
+
+\begin{problem}[Pairwise complementary subspaces]\label{prob:compl}
+Let $\mathcal S$ and $\cT$ be families of subspaces of $\mathbb F_2^{d+e}$ of dimensions $d$ and $e$ with $S\cap T=0$ for all
+$S\in\mathcal S$, $T\in\cT$. Is $|\mathcal S|\,|\cT|\le2^{de}$? This holds for $d+e\le5$, and for $d+e=6$ according to a constraint solver (\cref{rem:compl-exact}); \cref{thm:compl}
+gives $4\cdot2^{de+\min(d,e)}$. What is the maximum over $\mathbb F_q$ for $q\ge3$?
+\end{problem}
+
+\subsection*{Lean formalization}\label{sec:lean}
+The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
+\url{https://github.com/Ruwad-io/paper-matroids-branch-width} (files \texttt{MatroidsBranchWidth/A2\_*.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
+Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
+The file \texttt{lean/ETAT.md} lists every numbered statement with its status.
+\begin{itemize}
+\item \emph{Checked:} Theorem~\ref{thm:bw-upper}, Lemma~\ref{lem:galois}, Lemma~\ref{lem:bw-glue}, \eqref{eq:boundary} (with rooted branch decompositions and matroids given by vectors).
+\item \emph{Partly checked:} \eqref{eq:bw-trivial}, Remark~\ref{rem:bw-states}.
+\end{itemize}
+The other statements are proved in the text only.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{FGK16} S.~Fomin, D.~Grigoriev and G.~Koshevoy,
+\emph{Subtraction-free complexity, cluster transformations, and spanning trees},
+Found. Comput. Math. 16 (2016), no.~1, 1--31. arXiv:1307.8425.
+
+\bibitem{FW86} P.~Frankl and R.~M.~Wilson,
+\emph{The Erd\H{o}s--Ko--Rado theorem for vector spaces},
+J. Combin. Theory Ser. A 43 (1986), no.~2, 228--236.
+
+\bibitem{GGW07} J.~Geelen, B.~Gerards and G.~Whittle,
+\emph{Excluding a planar graph from $\mathrm{GF}(q)$-representable matroids},
+J. Combin. Theory Ser. B 97 (2007), no.~6, 971--998.
+
+\bibitem{HKL} C.~Hertrich, S.~Kober and G.~Loho,
+\emph{Arithmetic circuits and neural networks for regular matroids},
+arXiv:2511.02406v2, October 2026; extended abstract in IPCO 2026.
+
+\bibitem{HS25} C.~Hertrich and L.~Sering,
+\emph{ReLU neural networks of polynomial size for exact maximum flow computation},
+Math. Program. 210 (2025), 377--406. arXiv:2102.06635.
+
+\bibitem{HS26} C.~Hertrich and M.~Stargalla,
+\emph{Tropical circuits with scalar multiplication gates},
+arXiv:2607.11540v2, October 2026; to appear in Proceedings of the 2027 ACM--SIAM Symposium on Discrete Algorithms (SODA).
+
+\bibitem{Hli06} P.~Hlin\v{e}n\'y,
+\emph{Branch-width, parse trees, and monadic second-order logic for matroids},
+J. Combin. Theory Ser. B 96 (2006), no.~3, 325--351.
+
+\bibitem{JS82} M.~Jerrum and M.~Snir,
+\emph{Some exact complexity results for straight-line computations over semirings},
+J. ACM 29 (1982), no.~3, 874--897.
+
+\bibitem{Juk15} S.~Jukna,
+\emph{Lower bounds for tropical circuits and dynamic programs},
+Theory Comput. Syst. 57 (2015), no.~1, 160--194. arXiv:1406.3065.
+
+\bibitem{Juk23} S.~Jukna,
+\emph{Tropical Circuit Complexity: Limits of Pure Dynamic Programming},
+SpringerBriefs in Mathematics, Springer, 2023.
+
+\bibitem{JS19} S.~Jukna and H.~Seiwert,
+\emph{Greedy can beat pure dynamic programming},
+Inform. Process. Lett. 142 (2019), 90--95. arXiv:1803.05380 (version~1, March 2018; version~2, May 2018).
+
+\bibitem{Val80} L.~G.~Valiant,
+\emph{Negation can be exponentially powerful},
+Theoret. Comput. Sci. 12 (1980), no.~3, 303--314.
+
+\bibitem{WW26} J.-C.~Wan and Y.~Wang,
+\emph{A proof of the Frankl--Tokushige product conjecture for $r$-cross-intersecting families of subspaces},
+arXiv:2612.27169 (2026).
+
+\bibitem{ZLW26} Y.~Zhu, B.~Lv and K.~Wang,
+\emph{Extremal cross $t$-intersecting families under $t$-covering number constraints for vector spaces},
+arXiv:2608.00505 (2026).
+
+\bibitem{A1} S.~Mohamed, Spanning trees are exponentially hard for tropical circuits with scalar gates, manuscript, 2026.
+\end{thebibliography}
+
+\end{document}
+
