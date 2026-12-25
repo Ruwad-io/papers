@@ -1,0 +1,36 @@
+PASS F_5 has 22 distinct clauses
+PASS F_5 has the unique model (+,-,-,+,+)
+PASS F_5 is connected
+PASS C^T 1 = 0
+PASS G = 12 I + 2 v v^T
+PASS eigen-pairs of (2G-D,G): V(22,18) W(12,12) T(10,12)
+PASS 2G-D positive definite
+PASS law aK: (a,c) table
+PASS law aK: orderings a, c, mu
+PASS law aK2: (a,c) table
+PASS law aK2: orderings a, c, mu
+PASS law K: (a,c) table
+PASS law K: orderings a, c, mu
+PASS law K2: (a,c) table
+PASS law K2: orderings a, c, mu
+PASS Q(1)>0 except K/V; there Q(9/8)>0 and 1-a/8-c/128>0
+PASS mu_W = 1 exactly for laws aK and K
+PASS closed form for mu=1 (lambda=0) solves the profile ODE with F(1)=1, F'(1)=-a
+PASS closed form for mu=1 (lambda=1/2) solves the profile ODE with F(1)=1, F'(1)=-a
+   law aK: zeros V 1.4422 W 1.6337 T 1.6723; min gaps/x^-mu_T inc 1.741e-01 dec 5.392e-02
+   law aK2: zeros V 1.0794 W 1.1177 T 1.1271; min gaps/x^-mu_T inc 5.813e-02 dec 2.178e-02
+   law K: zeros V 1.9588 W 2.4249 T 2.5281; min gaps/x^-mu_T inc 2.037e-01 dec 6.626e-02
+   law K2: zeros V 1.1611 W 1.2413 T 1.2614; min gaps/x^-mu_T inc 6.046e-02 dec 2.251e-02
+PASS linear profiles: z_V<z_W<z_T, one zero on V and W up to x=60 (numerical)
+PASS linear profiles: both read-outs excluded on [1,60] (numerical)
+PASS parity systems: C^T 1 = 0 and G = 4 diag(r_i)
+PASS replicator: dw_m/dt = w_m (K_m - Kbar)
+PASS replicator: dA/dt = A Kbar
+PASS replicator: d KL(p||w)/dt = <w-p, K>
+   law aK: |y(T)| = 6.98e-06, read-outs excluded on grid: True
+   law aK2: |y(T)| = 5.06e-06, read-outs excluded on grid: True
+   law K: |y(T)| = 4.22e-05, read-outs excluded on grid: True
+   law K2: |y(T)| = 2.78e-05, read-outs excluded on grid: True
+PASS nonlinear simulations (eps=0.02, a(0)=1): no threshold read-out on the grid, spins decay (sanity only)
+ALL PASS
+exit 0

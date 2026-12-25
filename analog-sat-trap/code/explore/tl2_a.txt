@@ -1,0 +1,7 @@
+  x=1.2824 n=25 h=0.0127 width s=5.12e-03 D=1.17e-02 alpha=6.13e-04 good=1/1
+  x=1.6446 n=50 h=0.0163 width s=1.06e-03 D=1.22e-02 alpha=8.01e-04 good=1/1
+  x=2.1091 n=75 h=0.0209 width s=2.53e-03 D=1.26e-02 alpha=1.11e-03 good=1/1
+  x=2.7048 n=100 h=0.0268 width s=3.05e-03 D=1.35e-02 alpha=2.22e-03 good=1/1
+steps 111 time 90.8
+hull widths: s 0.0030592150150078982 D 0.014023585216020651 alpha 0.0030573334903540093 B 0.0007330781531571517
+containment of float solutions: True

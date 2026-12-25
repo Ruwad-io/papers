@@ -1,0 +1,39 @@
+  x=1.4835 n=50 h=0.0020 width s=1.51e-03 D=5.61e-03 alpha=6.03e-04 good=1/1
+  x=1.5835 n=100 h=0.0020 width s=9.99e-04 D=5.67e-03 alpha=6.21e-04 good=1/1
+  x=1.6835 n=150 h=0.0020 width s=6.19e-04 D=5.70e-03 alpha=6.27e-04 good=1/1
+  x=1.7835 n=200 h=0.0020 width s=6.59e-04 D=5.72e-03 alpha=6.27e-04 good=1/1
+  x=2.1711 n=250 h=0.0215 width s=9.37e-04 D=5.83e-03 alpha=6.09e-04 good=1/1
+  x=4.2216 n=300 h=0.0828 width s=6.05e-04 D=6.30e-03 alpha=5.63e-04 good=1/1
+  x=11.3629 n=350 h=0.2228 width s=2.97e-04 D=6.88e-03 alpha=5.49e-04 good=1/1
+push2/tests/ia.py:109: RuntimeWarning: overflow encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: overflow encountered in multiply
+  p2 = self.lo * o.hi
+push2/tests/ia.py:111: RuntimeWarning: overflow encountered in multiply
+  p3 = self.hi * o.lo
+push2/tests/ia.py:112: RuntimeWarning: overflow encountered in multiply
+  p4 = self.hi * o.hi
+push2/tests/ia.py:109: RuntimeWarning: invalid value encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: invalid value encountered in multiply
+  p2 = self.lo * o.hi
+  x=20.6227 n=400 h=0.2042 width s=1.62e-04 D=8.65e-03 alpha=5.55e-04 good=1/1
+  x=31.4836 n=450 h=0.1566 width s=1.17e-04 D=1.03e-02 alpha=5.59e-04 good=1/1
+push2/tests/ia.py:87: RuntimeWarning: overflow encountered in add
+  return I(dn(self.lo + o.lo), up(self.hi + o.hi))
+Traceback (most recent call last):
+  File "push2/tests/certify_boxes.py", line 71, in <module>
+    main()
+    ~~~~^^
+  File "push2/tests/certify_boxes.py", line 49, in main
+    out = check(EQS, 4, X0, hs[:, b], hD[:, b], ha[:, b], hB[:, b], p)
+  File "push2/tests/late.py", line 239, in check
+    dneed = float((I(max(dX0, kappa)) + IE * 2.0 / I(zeta)).hi)
+                                        ~~~~~~~~~^~~~~~~~~
+  File "push2/tests/ia.py", line 132, in __truediv__
+    return self * _as(o).recip()
+                  ~~~~~~~~~~~~^^
+  File "push2/tests/ia.py", line 126, in recip
+    assert np.all((self.lo > 0) | (self.hi < 0)), "division by interval containing 0"
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: division by interval containing 0

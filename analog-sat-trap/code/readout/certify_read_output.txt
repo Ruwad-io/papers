@@ -1,0 +1,9 @@
+box: s(0) in [-0.1102  0.6801 -0.3186  0.8146] .. [-0.11    0.6803 -0.3184  0.8148], |a_m(0)-1| <= 1e-05
+  lo = np.where((a <= 0) & (b >= 0), 0.0, np.minimum(a * a, b * b))
+  hi = np.maximum(a * a, b * b)
+  p1 = self.lo * o.lo
+  p2 = self.lo * o.hi
+  p3 = self.hi * o.lo
+  p4 = self.hi * o.hi
+step failed at x = 1.6820000000000006
+not certified

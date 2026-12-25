@@ -1,0 +1,21 @@
+1. constants (floating point)
+   r = 1:  x_r = 2.3409041438  chi_r(x_r) = +0.72794787  phi_r'(x_r) = -0.42718537  c_r = +1.70405618  I_r = +0.37259798
+   r = 2:  x_r = 1.8372878161  chi_r(x_r) = +0.24835882  phi_r'(x_r) = -0.54428054  c_r = +0.45630664  I_r = +0.20917923
+   r = 3:  x_r = 1.6337777226  chi_r(x_r) = +0.12920837  phi_r'(x_r) = -0.61207837  c_r = +0.21109776  I_r = +0.14642206
+   r = 4:  x_r = 1.5191180732  chi_r(x_r) = +0.08036535  phi_r'(x_r) = -0.65827668  c_r = +0.12208446  I_r = +0.11286733
+   r = 5:  x_r = 1.4440687417  chi_r(x_r) = +0.05524930  phi_r'(x_r) = -0.69248781  c_r = +0.07978379  I_r = +0.09190446
+   r = 6:  x_r = 1.3904967520  chi_r(x_r) = +0.04051065  phi_r'(x_r) = -0.71916745  c_r = +0.05632993  I_r = +0.07754219
+2. flip times of the original system, instance (ii) (r = 3), unit weights
+   trial 0, eps = 0.01: max |x_i - x_r - eps c_r W_i/sigma_i| = 2.356e-04   (shift scale 7.82e-03)   same order: True
+   trial 0, eps = 0.001: max |x_i - x_r - eps c_r W_i/sigma_i| = 2.290e-06   (shift scale 7.82e-04)   same order: True
+      error ratio for eps 1e-2 / 1e-3 = 102.9  (eps^2 scaling predicts 100)
+   trial 1, eps = 0.01: max |x_i - x_r - eps c_r W_i/sigma_i| = 6.540e-05   (shift scale 5.13e-03)   same order: True
+   trial 1, eps = 0.001: max |x_i - x_r - eps c_r W_i/sigma_i| = 6.451e-07   (shift scale 5.13e-04)   same order: True
+      error ratio for eps 1e-2 / 1e-3 = 101.4  (eps^2 scaling predicts 100)
+   trial 2, eps = 0.01: max |x_i - x_r - eps c_r W_i/sigma_i| = 3.673e-05   (shift scale 3.29e-03)   same order: True
+   trial 2, eps = 0.001: max |x_i - x_r - eps c_r W_i/sigma_i| = 3.682e-07   (shift scale 3.29e-04)   same order: True
+      error ratio for eps 1e-2 / 1e-3 = 99.8  (eps^2 scaling predicts 100)
+3. persistent weight asymmetries h_{e,i}(X)/eps^2 against I_r (sigma_e sigma_j sigma_k - W_i/r)
+   eps = 0.01, X = 1000: max |h/eps^2 - prediction| = 3.327e-02  (|I_3| = 0.1464)
+   eps = 0.003, X = 1000: max |h/eps^2 - prediction| = 1.109e-01  (|I_3| = 0.1464)
+ALL CHECKS PASSED

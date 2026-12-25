@@ -1,0 +1,45 @@
+{
+ "summary": {
+  "c": [
+   -0.2,
+   0.2,
+   -0.3,
+   0.3
+  ],
+  "rad": 0.002,
+  "n": 1,
+  "da": 0.0,
+  "X0": 20.0,
+  "boxes": 1,
+  "certified": 0,
+  "steps": 397,
+  "seconds": 303.2,
+  "volume_s": 0.0,
+  "cube_fraction": 0.0,
+  "max_width": {
+   "s": 0.00016188035060920106,
+   "D": 0.008637624249726805,
+   "alpha": 0.000555497162109387,
+   "B": 0.00012048824595378704
+  }
+ },
+ "boxes": [
+  {
+   "centre": [
+    -0.2,
+    0.2,
+    -0.3,
+    0.3
+   ],
+   "transit_ok": false,
+   "late_ok": false,
+   "why": "growth exponent",
+   "sign_margin": null,
+   "dhat": null,
+   "kappa": null,
+   "cmin": null,
+   "IE": null,
+   "numax": null
+  }
+ ]
+}

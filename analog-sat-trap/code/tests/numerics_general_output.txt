@@ -1,0 +1,2 @@
+3-XORSAT (ii), N=6, M=24: |C^T 1| = 0, eigenvalues of L in [12.000, 12.000]
+    law da/dt = a K   : proved exponent beta = 0.50; sup |s| alpha^beta/|s(0)| = 1.000; observed slope of log|s| vs log alpha: -1.001

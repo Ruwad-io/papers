@@ -1,0 +1,29 @@
+10 boxes, X1=4.0, X0=300.0
+x=4.04 alive 10/10 (0s)
+x=10.93 alive 10/10 (5s)
+x=27.85 alive 10/10 (8s)
+x=47.85 alive 10/10 (11s)
+x=67.85 alive 10/10 (15s)
+x=87.85 alive 10/10 (18s)
+x=107.85 alive 10/10 (21s)
+x=127.85 alive 10/10 (23s)
+x=147.85 alive 10/10 (26s)
+x=167.85 alive 10/10 (28s)
+x=187.85 alive 10/10 (31s)
+x=207.85 alive 10/10 (33s)
+x=227.85 alive 10/10 (36s)
+x=247.85 alive 10/10 (38s)
+x=267.85 alive 10/10 (41s)
+x=287.85 alive 10/10 (43s)
+funnels done: 10/10 alive, 8 with no-read test passed, 1562 steps, 45s
+CERTIFIED boxes: 0/10
+  box 0: funnel True noread False why None
+  box 1: funnel True noread False why None
+  box 2: funnel True noread True why sign condition
+  box 3: funnel True noread True why sign condition
+  box 4: funnel True noread True why sign condition
+  box 5: funnel True noread True why sign condition
+  box 6: funnel True noread True why sign condition
+  box 7: funnel True noread True why sign condition
+  box 8: funnel True noread True why sign condition
+  box 9: funnel True noread True why sign condition

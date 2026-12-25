@@ -1,0 +1,58 @@
+  x=1.4835 n=50 h=0.0020 width s=1.11e-03 D=4.06e-03 alpha=3.72e-04 good=81/81
+  x=1.5835 n=100 h=0.0020 width s=7.82e-04 D=4.11e-03 alpha=3.82e-04 good=81/81
+  x=1.6835 n=150 h=0.0020 width s=6.08e-04 D=4.15e-03 alpha=3.86e-04 good=81/81
+  x=1.7835 n=200 h=0.0020 width s=6.97e-04 D=4.18e-03 alpha=3.87e-04 good=81/81
+  x=2.1711 n=250 h=0.0215 width s=9.62e-04 D=4.34e-03 alpha=3.80e-04 good=81/81
+  x=4.2216 n=300 h=0.0828 width s=4.70e-04 D=4.80e-03 alpha=3.63e-04 good=81/81
+  x=11.3629 n=350 h=0.2228 width s=2.01e-04 D=5.21e-03 alpha=3.60e-04 good=81/81
+push2/tests/ia.py:109: RuntimeWarning: overflow encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: overflow encountered in multiply
+  p2 = self.lo * o.hi
+push2/tests/ia.py:111: RuntimeWarning: overflow encountered in multiply
+  p3 = self.hi * o.lo
+push2/tests/ia.py:112: RuntimeWarning: overflow encountered in multiply
+  p4 = self.hi * o.hi
+push2/tests/ia.py:87: RuntimeWarning: overflow encountered in add
+  return I(dn(self.lo + o.lo), up(self.hi + o.hi))
+push2/tests/ia.py:109: RuntimeWarning: invalid value encountered in multiply
+  p1 = self.lo * o.lo
+push2/tests/ia.py:110: RuntimeWarning: invalid value encountered in multiply
+  p2 = self.lo * o.hi
+push2/tests/lohner.py:145: RuntimeWarning: overflow encountered in subtract
+  out.append(I(np.nextafter(y.lo - e, -np.inf), np.nextafter(y.hi + e, np.inf)))
+push2/tests/lohner.py:145: RuntimeWarning: overflow encountered in add
+  out.append(I(np.nextafter(y.lo - e, -np.inf), np.nextafter(y.hi + e, np.inf)))
+push2/tests/ia.py:98: RuntimeWarning: overflow encountered in subtract
+  return I(dn(self.lo - o.hi), up(self.hi - o.lo))
+  x=21.2413 n=400 h=0.2103 width s=1.12e-04 D=6.13e-03 alpha=3.64e-04 good=81/81
+  x=32.4281 n=450 h=0.1613 width s=7.33e-05 D=6.61e-03 alpha=3.65e-04 good=81/81
+{
+ "c": [
+  -0.15,
+  0.15,
+  -0.225,
+  0.225
+ ],
+ "rad": 0.0015,
+ "n": 3,
+ "da": 1e-05,
+ "X0": 40.0,
+ "boxes": 81,
+ "certified": 81,
+ "steps": 492,
+ "seconds": 1513.2,
+ "volume_s": 6.561e-09,
+ "cube_fraction": 4.100625e-10,
+ "max_width": {
+  "s": 6.506580470642433e-05,
+  "D": 0.0066743042413730524,
+  "alpha": 0.00036495440674763624,
+  "B": 0.00010761923564017728
+ }
+}
+{'centre': [-0.153, 0.147, -0.228, 0.222], 'transit_ok': True, 'late_ok': True, 'why': None, 'sign_margin': 0.01942126555259358, 'dhat': 1.3645244303506028, 'kappa': 1.143636723644319, 'cmin': 0.0009277650138166056, 'IE': 0.016095828171313376, 'numax': 0.03147587204494033}
+{'centre': [-0.153, 0.147, -0.228, 0.225], 'transit_ok': True, 'late_ok': True, 'why': None, 'sign_margin': 0.01730705500482233, 'dhat': 1.390746167929259, 'kappa': 1.1660464057872515, 'cmin': 0.0009180161920950181, 'IE': 0.01614323589841603, 'numax': 0.03171435432440325}
+{'centre': [-0.153, 0.147, -0.228, 0.228], 'transit_ok': True, 'late_ok': True, 'why': None, 'sign_margin': 0.015181073121567466, 'dhat': 1.4178239865470252, 'kappa': 1.1891721594736138, 'cmin': 0.0009081840579764803, 'IE': 0.016192138100853584, 'numax': 0.031961719761144765}
+{'centre': [-0.153, 0.147, -0.225, 0.222], 'transit_ok': True, 'late_ok': True, 'why': None, 'sign_margin': 0.02166969842757439, 'dhat': 1.3359867475243332, 'kappa': 1.1200677677742774, 'cmin': 0.0009309580102524296, 'IE': 0.015882511535713812, 'numax': 0.03151092863419913}
+{'centre': [-0.153, 0.147, -0.225, 0.225], 'transit_ok': True, 'late_ok': True, 'why': None, 'sign_margin': 0.019558985765097504, 'dhat': 1.3613760089471756, 'kappa': 1.141789382292398, 'cmin': 0.000921279834789996, 'IE': 0.01592795566153517, 'numax': 0.03174036792566792}
