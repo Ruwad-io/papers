@@ -1,0 +1,945 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage[no-math]{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\newtheorem{question}[theorem]{Question}
+\crefname{question}{Question}{Questions}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Numerical observation}
+
+\crefname{observation}{Observation}{Observations}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\BRD}{\mathrm{BRD}}
+\newcommand{\RD}{\mathrm{RD}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\definecolor{pone}{HTML}{1B6CA8}
+\definecolor{ptwo}{HTML}{D1495B}
+\definecolor{pthree}{HTML}{2A9D8F}
+\allowdisplaybreaks[1]
+
+\title[Two players need not take turns]{Two players need not take turns:\\
+certified cycles of learning in games}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 20, 2026}
+
+\begin{document}
+
+\begin{abstract}
+When players learn by best response or by the replicator dynamics, play often settles into a cycle of pure
+profiles. Biggar and Papadimitriou characterised the stable cycles through a Poincaré matrix and conjectured that, in
+two-player games, every stable cycle alternates between the players. We exhibit a $3\times3$ game with integer payoffs
+with a stable seven-cycle in which the column player deviates twice in a row. The limiting ratio of successive
+tour durations is $\lambda\approx21.51$, the largest root of $4\lambda^3-85\lambda^2-22\lambda-4$. The proof is an exact
+certificate based on a rational cone that one tour of the dynamics maps strictly into itself. We also analyse the
+zero-sum/coordination triangle of Nagarajan, Mohamed and Piliouras. On the invariant square of the symmetric game,
+every interior replicator orbit except the equilibrium approaches the heteroclinic boundary cycle for $0<k\le1$.
+For $k>1$ two pure equilibria each attract an open set, while some interior orbits approach mixed boundary equilibria.
+We certify stable six-cycles for explicit perturbations and nearby parameters.
+Finally, we prove that the learning dynamics of Sato, Akiyama and Farmer has a topological horseshoe.
+For zero-sum rock--paper--scissors with tie payoffs $\frac12$ and $-\frac12$, the first-return map on
+an energy level is semi-conjugate on a compact invariant set to a subshift of finite type. Covering relations
+give a lower bound of $0.193$ on the topological entropy of this return map and periodic orbits of every
+minimal period $n\ge9$.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The question}
+Two players repeat a finite game and adapt. Under the \emph{best-response dynamics} (BRD, continuous-time fictitious
+play) each player switches to whatever pure strategy has earned the most so far; under the \emph{replicator dynamics}
+(RD, equivalently continuous-time exponential weights) each player weighs its strategies by the exponential of their
+cumulative payoffs. In both, play typically wanders from pure profile to pure profile along the arcs of the game's
+\emph{preference graph}, and often it repeats a cycle of profiles for ever, each visit longer than the last.
+
+Biggar and Papadimitriou \cite{BP26} recently asked which of these cycles are \emph{stable}, meaning that an open set
+of initial conditions follows the cycle and all of them approach it from the same direction
+(\cref{def:stable}). They gave an exact criterion through the spectrum of a Poincaré matrix, proved that stability
+under BRD and under RD coincide, and noticed that in $2\times n$ games the only stable cycles have length four, in
+which the players alternate. They conjectured \cite[\S5]{BP26}:
+
+\begin{conjecture}[Biggar--Papadimitriou]\label{conj:bp}
+In a two-player game, every stable cycle alternates players.
+\end{conjecture}
+
+Alternation would make the stable cycles of two-player games a small, almost combinatorial family. The first aim of this
+paper is to settle the conjecture; the second is to show that the same certificates turn observed learning cycles into
+theorems.
+
+\subsection{Main results}
+\begin{center}
+\fbox{\parbox{0.93\linewidth}{%
+\begin{theoremA}[\cref{thm:counter}]
+Let $G_0$ be the $3\times3$ game with payoff matrices
+\[
+A=\begin{pmatrix}1&6&4\\0&8&2\\6&2&3\end{pmatrix}\ \text{(row player)},\qquad
+B=\begin{pmatrix}4&8&7\\5&1&0\\4&7&8\end{pmatrix}\ \text{(column player)}.
+\]
+The closed walk $c:(1,2)\to(2,2)\to(2,1)\to(3,1)\to(3,2)\to(3,3)\to(1,3)\to(1,2)$ of its preference graph, in which
+the column player moves twice in a row, is a stable cycle of the best-response dynamics, with expansion factor
+$\lambda=21.5078\ldots$ per tour. Stability persists in a neighbourhood of $G_0$ and extends to the replicator
+dynamics by the equivalence theorem of Biggar and Papadimitriou. In particular, stable cycles of two-player games need
+not alternate.
+\end{theoremA}}}
+\end{center}
+
+\smallskip
+\noindent\emph{Why this matters.} Stable cycles are the long-run behaviour of learning when it does not converge.
+\Cref{conj:bp} would have reduced them, in two-player games, to cycles that look like the four-cycles of matching
+pennies. Theorem~A shows that the structure is richer already at size $3\times3$, which is the smallest size where it
+can happen (\cref{rem:minimal}), and the phenomenon is not rare: in a random sample of $3\times3$ games, most stable
+cycles found do not alternate (\cref{obs:frequency}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=2.15cm,y=1.45cm,font=\small,
+  prof/.style={draw,rounded corners=2pt,minimum width=1.25cm,minimum height=0.62cm,fill=gray!6,inner sep=1pt},
+  m1/.style={-{Stealth[length=2.4mm]},very thick,pone},
+  m2/.style={-{Stealth[length=2.4mm]},very thick,ptwo,dashed}]
+\foreach \i in {1,2,3} \node[font=\footnotesize] at (0.25,-\i) {row \i};
+\foreach \j in {1,2,3} \node[font=\footnotesize] at (\j,-0.45) {column \j};
+\def\pay{{"1, 4","6, 8","4, 7","0, 5","8, 1","2, 0","6, 4","2, 7","3, 8"}}
+\foreach \i in {1,2,3}{\foreach \j in {1,2,3}{
+  \pgfmathsetmacro{\idx}{int(3*(\i-1)+\j-1)}
+  \node[prof] (p\i\j) at (\j,-\i) {\pgfmathparse{\pay[\idx]}\pgfmathresult};}}
+\draw[m1] (p12) -- node[right,font=\scriptsize]{1} (p22);
+\draw[m2] (p22) -- node[above,font=\scriptsize]{2} (p21);
+\draw[m1] (p21) -- node[left,font=\scriptsize]{3} (p31);
+\draw[m2] (p31) -- node[below,font=\scriptsize]{4} (p32);
+\draw[m2] (p32) -- node[below,font=\scriptsize]{5} (p33);
+\draw[m1] (p33.east) to[out=20,in=-20,looseness=1.1] node[right,font=\scriptsize]{6} (p13.east);
+\draw[m2] (p13) -- node[above,font=\scriptsize]{7} (p12);
+\draw[ptwo!60,rounded corners=6pt,thick,dotted] ($(p31.south west)+(-0.08,-0.28)$) rectangle ($(p33.north east)+(0.08,0.12)$);
+\node[ptwo,font=\footnotesize,align=center] at (2,-3.72) {the column player moves twice in a row};
+\node[anchor=west,font=\footnotesize,align=left] at (3.75,-1.3) {\tikz\draw[m1](0,0)--(0.6,0); row player moves\\[2pt]
+\tikz\draw[m2](0,0)--(0.6,0); column player moves};
+\node[anchor=west,font=\footnotesize,align=left] at (3.75,-2.45) {movers along the tour:\\ $1,2,1,2,\mathbf{2},1,2$};
+\end{tikzpicture}
+\caption{The game $G_0$ of Theorem~A and its stable seven-cycle. Each box is a pure profile with its payoffs
+(row player, column player). Solid blue arrows: the row player switches to a strictly better row against the current
+column; dashed red arrows: the column player switches to a strictly better column. Numbers give the order along the
+tour. In row $3$ the column player moves from column $1$ to $2$ and then to $3$ ($4<7<8$): the tour has odd length and
+cannot alternate. Stability is proved in \cref{sec:counter}.}
+\label{fig:game}
+\end{figure}
+
+The second family of results answers a question from the author's earlier work with Nagarajan and Piliouras
+\cite{NMP18} on three-player \emph{triangle games}: three agents on the vertices of a triangle, each edge a two-player
+game, each agent playing one strategy against both neighbours. When two edges are zero-sum (matching pennies) and the
+third is a coordination game of weight $k>0$ (the ``z-z-c'' triangle), the replicator dynamics showed cycles in
+simulation that no reduction could explain \cite[\S4]{NMP18}.
+
+\begin{center}
+\fbox{\parbox{0.93\linewidth}{%
+\begin{theoremB}[\cref{thm:zzc}]
+In the symmetric z-z-c triangle game with coordination weight $k$, the replicator dynamics preserves volume in
+log-ratio coordinates and keeps the plane $\Pi=\{x_2=x_3\}$ invariant. If $0<k\le1$, every orbit in the interior of
+$\Pi$, except the interior equilibrium, has as $\omega$-limit the heteroclinic cycle
+$(0,0,0)\to(0,1,1)\to(1,1,1)\to(1,0,0)\to(0,0,0)$ on the boundary. If $k>1$, the profiles $(0,0,0)$ and $(1,1,1)$
+are strict Nash equilibria and attract an open set.
+\end{theoremB}}}
+\end{center}
+
+\begin{center}
+\fbox{\parbox{0.93\linewidth}{%
+\begin{theoremC}[\cref{prop:generic}]
+For the perturbed triangle game with payoff offsets $e=(\tfrac1{10},\tfrac1{20},-\tfrac1{20})$ and
+$k\in\{\tfrac14,\tfrac12,\tfrac34\}$, the six-cycle of pure profiles
+$(0,0,0)\to(0,1,0)\to(0,1,1)\to(1,1,1)\to(1,1,0)\to(1,0,0)\to(0,0,0)$ is a stable cycle of the best-response
+dynamics, with expansion factors approximately $2.498$, $7.893$ and $39.35$ per tour, respectively.
+Stability persists near these parameters and extends to the replicator dynamics.
+\end{theoremC}}}
+\end{center}
+
+So the ``limit cycle'' of the z-z-c triangle is a cycle on the boundary of the cube, made of pure profiles: one agent
+sits near a pure strategy while the other two switch in turn, which is the behaviour described in \cite[\S4.4]{NMP18}.
+Volume preservation (Theorem~B) shows that no attracting cycle can live in the interior.
+
+\begin{center}
+\fbox{\parbox{0.93\linewidth}{%
+\begin{theoremD}[\cref{thm:saf}]
+Let two players learn rock--paper--scissors with tie payoff $\frac12$ for one and $-\frac12$ for the other by the
+replicator dynamics, as in Sato, Akiyama and Farmer \cite{SAF02}. On an energy level $\mathcal H=h_0\approx-9.4774$, the
+first-return map to a section has a compact invariant set on which it is semi-conjugate to a subshift of finite type of
+entropy $\log\rho\approx0.193$ ($\rho^9=\rho^8+1$). In particular the return map has positive topological
+entropy and periodic orbits of minimal period $n$ for every $n\ge9$, and the learning dynamics has infinitely many
+periodic orbits on this energy level.
+\end{theoremD}}}
+\end{center}
+
+\subsection{The method in one paragraph}
+Along a cycle $c$ of pure profiles, the best-response dynamics is affine on each arc in payoff space, so one tour of $c$
+acts on a transversal section $H$ as a linear map $M_c$, the Poincaré matrix of \cite{BP26}. We certify stability by a
+\emph{cone} in the quotient of $H$ by the payoff gauge, spanned by rational vectors. We check the one-tour
+inequalities on each generator, positivity of the return matrix in this basis, and strict dominance of its
+expanding Perron root in the full matrix $M_c$. Every nonzero point of the cone returns to its interior,
+and the normalised successive returns have a common limiting direction (\cref{thm:cone}).
+
+\subsection{What is new}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item A stable cycle of a two-player game in which a player moves twice in a row (Theorem~A), on an open set of games.
+\item Exact, self-contained stability certificates for cycles of the best-response dynamics (\cref{thm:cone}); they do
+not rely on the spectral criterion of \cite{BP26}, and they come with a short independent checker.
+\item A proof of the boundary cycle of the z-z-c triangle game in its invariant plane, with the exact threshold $k=1$
+(Theorem~B), and certified stable boundary cycles for an open set of perturbations (Theorem~C).
+\item A proof of chaos for the learning dynamics of Sato, Akiyama and Farmer \cite{SAF02}, observed only numerically
+since 2002: a topological horseshoe (semi-conjugacy to a subshift of finite type) for the first-return map on an
+energy level, with positive topological entropy (\cref{thm:saf}), obtained by covering relations along a homoclinic
+orbit with rigorous integration.
+\end{itemize}
+
+\subsection{What comes next}\label{sec:next}
+The certificates are finite and exact, so they can be formalised; we plan to do so in Lean. Three questions follow
+naturally. Which closed walks of the preference graph of a two-player game can be stable? (In all our examples the
+double move is framed by moves of the other player.) Can stable cycles be found in polynomial time, as asked in
+\cite{BP26}? And can the attraction to the plane $\Pi$ of Theorem~B, which we observe numerically
+(\cref{rem:transverse}), be proved for the full three-dimensional dynamics?
+
+\subsection{Plan}
+\Cref{sec:setting} recalls the dynamics and the notion of stability. \Cref{sec:certificates} proves the cone criterion.
+\Cref{sec:counter} proves Theorem~A, \cref{sec:triangle} proves Theorems~B and~C, and \cref{sec:saf} proves the chaos of the
+Sato--Akiyama--Farmer dynamics (\cref{thm:saf}). \Cref{sec:repro} lists the certificates and how to re-run them.
+
+%======================================================================
+\section{Learning dynamics and stable cycles}\label{sec:setting}
+%======================================================================
+
+We follow \cite{BP26}. A finite game has players $i=1,\dots,N$ with finite strategy sets $S_i$ and payoffs
+$u_i(s_i,s_{-i})$. Its \emph{payoff space} is $W=\prod_i\R^{S_i}$: the coordinate $w^i_s$ is the cumulative payoff
+that strategy $s$ of player $i$ has earned.
+
+\begin{definition}[Dynamics in payoff space]\label{def:dyn}
+The \emph{best-response dynamics} is the differential inclusion
+$\dot w^i_s\in\{u_i(s,p_{-i}) : p_{-i}\in\arg\max w^{-i}\}$, where $\arg\max w^{-i}$ is the set of profiles of the
+other players made of their currently best strategies \cite[Def.~1.2]{BP26}. Away from ties it is the ODE
+$\dot w=u(p(t))$, where $p(t)=\arg\max w(t)$ is the current pure profile and $u(p)\in W$ collects the payoffs
+$u_i(s,p_{-i})$. The \emph{replicator dynamics} is $\dot w^i_s=u_i(s,x_{-i})$ with mixed strategies
+$x_i=\mathrm{softmax}(w^i)$; in the coordinates $x$ it is the usual replicator equation.
+\end{definition}
+
+\begin{remark}[multiplicative weights]\label{rem:mwu}
+In payoff space, the exponential multiplicative weights update (Hedge) with step $\eta$,
+$x^{k+1}_i(s)\propto x^k_i(s)\exp(\eta\,u_i(s,x^k_{-i}))$, is exactly $w^{k+1}=w^k+\eta\,u(x^k)$: the explicit Euler
+scheme, with step $\eta$, of the replicator dynamics $\dot w=u(\mathrm{softmax}\,w)$. Indeed
+$\mathrm{softmax}(w^k+\eta u)(s)\propto e^{w^k_s}e^{\eta u_s}\propto x^k(s)e^{\eta u_s}$. The linear variant
+$x(1+\eta u)/(\cdot)$ is not an exact Euler scheme. So certified objects of the continuous dynamics are natural
+candidates for the discrete one when $\eta$ is small, best for games without a first integral; in zero-sum games the
+discrete update has its own behaviour \cite{BP18}.
+\end{remark}
+
+The \emph{sequence of play} of a trajectory is the sequence of profiles $p(t)$. Between two switches $w$ moves on a
+straight line, and a switch of player $i$ from $s$ to $s'$ follows an arc $p\to p'$ of the \emph{preference graph},
+along which $u_i(s',p_{-i})>u_i(s,p_{-i})$. Payoff space carries the \emph{gauge} group $G\cong\R^N$ of adding a
+constant to all coordinates of one player; it does not change $\arg\max$ and commutes with both dynamics.
+
+\begin{definition}[Stable cycle {\cite[Def.~1.4]{BP26}}]\label{def:stable}
+A closed walk $c$ of the preference graph is \emph{persistent} if there is a non-empty open set $U\subset W$ such that the
+sequence of play from every $w\in U$ is $c$ repeated for ever; it is \emph{stable} if moreover it is isolated: the
+normalised trajectories $w(t)/\lVert w(t)\rVert$, $w\in U$, all have the same limit set.
+\end{definition}
+
+\begin{definition}[Arc and Poincaré matrices {\cite[Defs.~2.3, 2.5]{BP26}}]
+For an arc $a:p\to p'$ in which player $i$ switches from $s$ to $s'$ let
+$c_a=(e_{s}-e_{s'})/(u_i(s',p_{-i})-u_i(s,p_{-i}))\in W$ (coordinates of player $i$) and
+$M_a=I+u(p)\,c_a^{\mathsf T}$. If the dynamics enters $p$ at $w$ and leaves it through $a$, it does so at time
+$c_a^{\mathsf T}w$ and at the point $M_aw$. For a cycle $c=(a_1,\dots,a_L)$ set $M_c=M_{a_L}\cdots M_{a_1}$.
+\end{definition}
+
+Biggar and Papadimitriou prove that stability of $c$ is equivalent to a spectral condition on $M_c$ together with
+inequalities \cite[Thm.~2.7]{BP26}, and that \emph{$c$ is stable under BRD if and only if it is stable under the
+replicator dynamics} \cite[Thm.~3.1]{BP26}. We use the second result to transfer our conclusions to the replicator
+dynamics; our proofs of stability under BRD are self-contained.
+
+%======================================================================
+\section{Cone certificates}\label{sec:certificates}
+%======================================================================
+
+Fix a closed walk $c=(a_1,\dots,a_L)$ through profiles $p_0\to p_1\to\cdots\to p_L=p_0$. Let $H\subset W$ be the
+hyperplane of the tie at which the last arc $a_L$ enters $p_0$ (for a switch of player $i$ from $s$ to $s'$,
+$H=\{w^i_s=w^i_{s'}\}$). $H$ is invariant under the gauge $G$, and we write $\bar H=H/G$.
+
+\begin{definition}[One-tour conditions]\label{def:onetour}
+For $w\in H$ put $w_0=w$, $w_k=M_{a_k}w_{k-1}$ for $1\le k\le L$, and $a_0=a_L$.
+The \emph{one-tour conditions} require positive dwell times $\tau_k=c_{a_k}^{\mathsf T}w_{k-1}$ for $1\le k\le L$.
+At each $w_k$, $0\le k\le L$, the two strategies of the switch $a_k$ must tie for first place, strictly above
+the mover's other strategies. Every other player must have the strategy in $p_k$ as unique maximiser.
+\end{definition}
+
+The required ties hold identically by the definition of $H$ and of the arc matrices. All remaining conditions
+are strict linear inequalities in $w$, invariant under the gauge. On the open segment from $w_{k-1}$ to $w_k$,
+every payoff gap favouring the prescribed profile $p_{k-1}$ is positive by linear interpolation. Indeed it is
+nonnegative at both ends, and a tie at entry breaks strictly in favour of the incoming strategy by the
+preference inequality for $a_{k-1}$. Equivalently, after checking the initial maximisers one can check at
+each step that the prescribed switch occurs at a positive time strictly before any competing event.
+Only a strategy with a higher payoff rate can close a positive gap.
+
+\begin{theorem}[Cone certificate]\label{thm:cone}
+Let $g_1,\dots,g_m\in H$ be such that their classes form a basis of $\bar H$ and let $K=\mathrm{cone}(\bar g_1,\dots,
+\bar g_m)$. Assume:
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=2.6em]
+\item\label{c1} the one-tour conditions hold at each $g_l$;
+\item\label{c2} $\bar M_c\bar g_l=\sum_k\alpha_{kl}\bar g_k$ with all $\alpha_{kl}>0$;
+\item\label{c3} the Perron root $\lambda$ of $\alpha=(\alpha_{kl})$ is $>1$, and it is a simple eigenvalue of
+$M_c$ on $W$ of strictly largest modulus.
+\end{enumerate}
+Then $c$ is a stable cycle of the best-response dynamics, and corresponding dwell times on successive tours have
+limiting ratio $\lambda$.
+Moreover the same conclusion holds for every game whose payoffs are close enough to those of the given game.
+\end{theorem}
+
+\begin{proof}
+\emph{Invariance.} The one-tour conditions are strict linear inequalities, true at the generators by \ref{c1}, hence
+on $K\setminus\{0\}$. By \ref{c2}, $\bar M_c(K\setminus\{0\})\subset\operatorname{int}K$. By induction, from every
+$w\in H$ with $\bar w\in K\setminus\{0\}$ the dynamics follows $c$ for ever, and its successive returns to $H$ are
+$M_c^nw$.
+
+\emph{Uniqueness of solutions.} Along such a trajectory, at each switching time exactly one player has a tie, between
+its current strategy and the next one. The other players have unique best strategies, so
+$\dot w$ is single-valued on both sides, and the tie is crossed transversally because the next strategy earns strictly
+more. Hence the inclusion has a unique solution through these points.
+
+\emph{Persistence.} Let $K^\circ$ be the set of $w\in H$ with $\bar w\in\operatorname{int}K$, an open subset of $H$.
+Let $u_0=u(p_{L-1})$ be the payoff vector before the last switch; it is transverse to $H$, since along $a_L$ the
+difference $w^i_{s'}-w^i_s$ grows at the positive rate $u_i(s',\cdot)-u_i(s,\cdot)$. For $h\in K^\circ$, the strict
+conditions at $h$ give a continuous $\varepsilon(h)>0$ such that from $h-\sigma u_0$, $0<\sigma<\varepsilon(h)$, the
+current profile is $p_{L-1}$ and the dynamics reaches $h$ at time $\sigma$. The map $(h,\sigma)\mapsto h-\sigma u_0$ is
+an affine injection of $K^\circ\times(0,\infty)$, so $U=\{h-\sigma u_0:h\in K^\circ,0<\sigma<\varepsilon(h)\}$ is a
+non-empty open subset of $W$ whose points all follow $c$ for ever.
+
+\emph{Isolation.} By \ref{c3} write $W=\R\hat v\oplus E$ with $M_c\hat v=\lambda\hat v$ and $E$ the sum of the other
+generalised eigenspaces, on which the spectral radius is $<\lambda$. The gauge $G$ is fixed pointwise by every $M_a$
+(since $c_a^{\mathsf T}$ vanishes on $G$), so $G\subset E$ and the $\hat v$-component of $w$ depends only on $\bar w$.
+For $\bar w\in K\setminus\{0\}$ it is the coefficient of $\bar w$ on the Perron vector of the positive matrix $\alpha$,
+which is strictly positive. Hence $M_c^nw/\lVert M_c^nw\rVert\to\hat v/\lVert\hat v\rVert$ for every $w$ that enters
+$K^\circ$, in particular for every $w\in U$. Between two returns the trajectory is the polygonal path through
+$M_c^nw, M_{a_1}M_c^nw,\dots$, so $w(t)/\lVert w(t)\rVert$ accumulates exactly on the closed spherical polygon through
+the normalised points $\hat v, M_{a_1}\hat v, M_{a_2}M_{a_1}\hat v,\dots$, the same for all $w\in U$. The dwell
+times are linear in $w$ and positive on the limiting eigenvector, so the ratio of corresponding dwell times
+on successive tours tends to $\lambda$.
+
+\emph{Open set of games.} The section $H$, the generators and the combinatorics of $c$ do not depend on the payoffs. The
+quantities in \ref{c1}--\ref{c3} are continuous functions of the payoffs near the given game (rational functions with
+non-vanishing denominators, and a simple eigenvalue), and all conditions are strict, so they persist.
+\end{proof}
+
+\begin{remark}
+Condition \ref{c3} is checked from the characteristic polynomial of $M_c$, computed exactly. The certificate also
+verifies the hypotheses of the converse direction of \cite[Thm.~2.7]{BP26}, but the proof above does not use it.
+\end{remark}
+
+%======================================================================
+\section{A stable cycle that does not alternate}\label{sec:counter}
+%======================================================================
+
+Number the strategies $1,2,3$ for both players of the game $G_0$ of Theorem~A. All payoffs in a column of $A$ and in a
+row of $B$ are distinct, so the preference graph has an arc between any two profiles that differ in one coordinate. The
+seven arcs of $c$ in \cref{fig:game} are improving: $6<8$, $5>1$, $6>0$, $7>4$, $8>7$, $4>3$, $8>7$. The movers are
+$1,2,1,2,2,1,2$. The arc $(3,1)\to(3,2)$ is an improvement but not a best response (column $3$ is best against row
+$3$); in every double move the intermediate strategy is of this kind, which is why the best-response dynamics, rather
+than a cycle of best responses, is the right object.
+
+We use the section $H=\{w^2_2=w^2_3\}$, where the column player enters column $2$ from column $3$, and the gauge-free
+coordinates $q=(w^1_2-w^1_1,\;w^1_3-w^1_1,\;w^2_2-w^2_1,\;w^2_3-w^2_1)$, in which $\bar H=\{q_3=q_4\}$ has dimension
+three.
+
+\begin{theorem}\label{thm:counter}
+Let
+\[
+g_1=\Bigl(-\tfrac{25137}{51400},-\tfrac{11485}{86773},1,1\Bigr),\quad
+g_2=\Bigl(-\tfrac{5233}{10280},-\tfrac{487477}{4338650},1,1\Bigr),\quad
+g_3=\Bigl(-\tfrac{27193}{51400},-\tfrac{661023}{4338650},1,1\Bigr)
+\]
+in the coordinates $q$. Then \ref{c1}--\ref{c3} hold for $c$. Consequently $c$ is a stable cycle of the best-response
+dynamics of $G_0$ and of every game near $G_0$. For $G_0$ the expansion factor per tour is the largest root
+$\lambda=21.50788195\ldots$ of $4\lambda^3-85\lambda^2-22\lambda-4$, and
+\[
+\det(\lambda I-M_c)=\tfrac14\,\lambda(\lambda-1)^2\bigl(4\lambda^3-85\lambda^2-22\lambda-4\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Each displayed generator has $q_1,q_2<0$ and $q_3=q_4=1$, so row $1$ uniquely maximises and columns
+$2,3$ tie above column $1$. Starting from each generator, exact rational event comparisons verify the seven
+successive switches with positive dwell times and no simultaneous event (\cref{sec:repro}).
+The matrix $\alpha$ of \ref{c2} has rational entries between $6.71$ and $7.82$
+(they are listed in the certificate file, \cref{sec:repro}); its characteristic polynomial is
+$\frac14(4\lambda^3-85\lambda^2-22\lambda-4)$. The cubic has one real root $21.50788\ldots$ and two complex roots of
+modulus $1/\sqrt{\lambda}$, approximately $0.216$, by the product of the roots.
+The remaining eigenvalues of $M_c$ are $1$ (twice, on the gauge directions) and $0$. This gives
+\ref{c3}, and \cref{thm:cone} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:rd}
+The cycle $c$ is stable for the replicator dynamics of $G_0$ and of every game near $G_0$, by
+\cite[Thm.~3.1]{BP26}. \Cref{conj:bp} does not hold.
+\end{corollary}
+
+\Cref{fig:dyn} shows both dynamics. Under BRD, computed exactly from a point of the cone, the dwell times grow
+geometrically and the ratio of successive tours is $21.507882$ to the printed precision; under RD, integrated
+numerically from a point of $U$, play visits the profiles of $c$ in order, ever more slowly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig2-cycle-dynamics.pdf}
+\caption{Both learning dynamics follow the non-alternating cycle of \cref{fig:game}. (a) Replicator dynamics of $G_0$
+started at $3(g_1+g_2+g_3)$ plus a small perturbation (numerical integration, DOP853, relative tolerance $10^{-10}$, up
+to $t=3\cdot10^6$): probabilities of the three rows (top) and of the three columns (bottom) against time on a log
+scale. Each switch of the column player from column $1$ to $2$ is followed, without a move of the row player, by a
+switch to column $3$. (b) Best-response dynamics computed exactly from $g_1+g_2+g_3$: time spent at each profile
+during four tours (28 steps), coloured and shaped by the player who moves next. Grey lines separate tours; each tour
+lasts $\lambda\approx21.51$ times longer than the previous one.}
+\label{fig:dyn}
+\end{figure}
+
+\begin{remark}[Which notion of stability]\label{rem:notion}
+\Cref{conj:bp} is about stability in the sense of \cref{def:stable}, which is the notion of \cite{BP26} and the one used
+here. For \emph{asymptotic} stability of the union of the edges of the cycle under the replicator dynamics, the
+alternation statement holds for a simple reason: if player $2$ moves $s\to s'\to s''$ against row $r$, then $s''$ is
+strictly better than $s$ against $r$, so the replicator flow on the boundary edge $\{r\}\times[s,s'']$ leads from the
+cycle to the profile $(r,s'')$ along an edge that is not part of the cycle; such a union of edges is never
+Lyapunov stable. Stable cycles in the sense of \cref{def:stable} are open-set attractors of the sequence of play, which
+is the natural notion for these dynamics \cite{BP26}.
+\end{remark}
+
+\begin{remark}[Size]\label{rem:minimal}
+A double move needs three strategies for the mover: a move $s\to s'\to s$ would require $u(s')>u(s)>u(s')$ against the
+same opponent strategy. If the other player has only two strategies, the analysis of Berger \cite{Ber05}, as stated in
+\cite[\S2.3]{BP26}, shows that in non-degenerate $2\times n$ games almost every trajectory of the best-response dynamics
+ends in a pure equilibrium or a four-cycle, and a four-cycle alternates. So $3\times3$ is the smallest size at which
+Theorem~A can occur.
+\end{remark}
+
+\begin{observation}[Non-alternating cycles are common]\label{obs:frequency}
+Among $4\,000$ random $3\times3$ games with independent standard Gaussian payoffs, six best-response runs each detected
+a stable cycle (by the spectral test of \cite{BP26}) in $24$ games; in $14$ of them the cycle does not alternate, with
+lengths from $6$ to $26$. These counts come from floating-point runs and are an indication, not a theorem.
+\end{observation}
+
+%======================================================================
+\section{The zero-sum/coordination triangle}\label{sec:triangle}
+%======================================================================
+
+\subsection{The game}
+Three agents $1,2,3$ sit on a triangle and choose a strategy in $\{0,1\}$; $x_i\in[0,1]$ is the probability that agent
+$i$ plays $1$. Agent $1$ plays matching pennies against agents $2$ and $3$: on each of these edges it earns $+1$ for
+matching and $-1$ otherwise, and its opponent earns the opposite. Agents $2$ and $3$ play a coordination game of weight
+$k>0$: each earns $k$ for matching and $-k$ otherwise. This is the z-z-c triangle of \cite{NMP18}. The differential
+payoffs $\Delta_i=u_i(1,x_{-i})-u_i(0,x_{-i})$ are
+\[
+\Delta_1=4(x_2+x_3)-4,\qquad \Delta_2=2-4x_1+k(4x_3-2),\qquad \Delta_3=2-4x_1+k(4x_2-2),
+\]
+and the replicator dynamics on the cube is $\dot x_i=x_i(1-x_i)\Delta_i$. In the log-ratio coordinates
+$z_i=\log\frac{x_i}{1-x_i}$ it reads $\dot z_i=\Delta_i$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,scale=1.0]
+\begin{scope}[xshift=-4.6cm]
+\node[circle,draw,thick,minimum size=0.75cm] (a1) at (0,2.1) {1};
+\node[circle,draw,thick,minimum size=0.75cm] (a2) at (-1.9,-0.7) {2};
+\node[circle,draw,thick,minimum size=0.75cm] (a3) at (1.9,-0.7) {3};
+\draw[thick] (a1) -- node[left=7pt,align=right,font=\footnotesize]{zero-sum\\(matching\\pennies)} (a2);
+\draw[thick] (a1) -- node[right=7pt,align=left,font=\footnotesize]{zero-sum\\(matching\\pennies)} (a3);
+\draw[thick,double] (a2) -- node[below=4pt,font=\footnotesize]{coordination, weight $k$} (a3);
+\node[font=\bfseries] at (-3.1,2.4) {a};
+\end{scope}
+\begin{scope}[xshift=1.6cm,yshift=-0.2cm,x={(1.9cm,0cm)},y={(0.85cm,0.62cm)},z={(0cm,1.9cm)}]
+\node[font=\bfseries] at (-1.05,0,1.35) {b};
+\foreach \a/\b/\c/\d/\e/\f in {0/0/0/1/0/0,0/0/0/0/1/0,0/0/0/0/0/1,1/0/0/1/1/0,1/0/0/1/0/1,0/1/0/1/1/0,0/1/0/0/1/1,0/0/1/1/0/1,0/0/1/0/1/1,1/1/0/1/1/1,1/0/1/1/1/1,0/1/1/1/1/1}
+  \draw[gray!45] (\a,\b,\c) -- (\d,\e,\f);
+\tikzset{c1/.style={-{Stealth[length=2.6mm]},very thick,pone},c2/.style={-{Stealth[length=2.6mm]},very thick,ptwo,dashed},
+c3/.style={-{Stealth[length=2.6mm]},very thick,pthree,densely dotted}}
+\draw[c2] (0,0,0) -- (0,1,0);
+\draw[c3] (0,1,0) -- (0,1,1);
+\draw[c1] (0,1,1) -- (1,1,1);
+\draw[c3] (1,1,1) -- (1,1,0);
+\draw[c2] (1,1,0) -- (1,0,0);
+\draw[c1] (1,0,0) -- (0,0,0);
+\foreach \p/\l/\pos in {{(0,0,0)}/000/below left,{(0,1,0)}/010/above left,{(0,1,1)}/011/above left,{(1,1,1)}/111/above right,{(1,1,0)}/110/right,{(1,0,0)}/100/below right}
+  \node[font=\scriptsize,\pos] at \p {$\l$};
+\foreach \p in {{(0,0,0)},{(0,1,0)},{(0,1,1)},{(1,1,1)},{(1,1,0)},{(1,0,0)}} \fill \p circle (1.4pt);
+\node[anchor=west,font=\footnotesize,align=left] at (1.45,0,0.95) {\tikz\draw[c1](0,0)--(0.55,0); agent 1 moves\\[1pt]
+\tikz\draw[c2](0,0)--(0.55,0); agent 2 moves\\[1pt]\tikz\draw[c3](0,0)--(0.55,0); agent 3 moves};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The z-z-c triangle game of \cite{NMP18}. (b) The cube of mixed strategies $(x_1,x_2,x_3)$ and the stable
+six-cycle of pure profiles of Theorem~C (perturbed game, $k\in\{\frac14,\frac12,\frac34\}$): agent $1$ stays put while
+agents $2$ and $3$ switch, then agent $1$ switches, and so on. In the symmetric game of Theorem~B the moves of agents $2$
+and $3$ merge into the diagonal moves $000\to011$ and $111\to100$ of the plane $x_2=x_3$.}
+\label{fig:triangle}
+\end{figure}
+
+\subsection{The symmetric game}
+\begin{theorem}\label{thm:zzc}
+For the replicator dynamics of the z-z-c triangle game with $k>0$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item In the coordinates $z$ the vector field has divergence zero. No compact subset of the open cube is
+asymptotically stable.
+\item The plane $\Pi=\{x_2=x_3\}$ is invariant, $(\frac12,\frac12,\frac12)$ is the unique interior equilibrium, and
+inside $\Pi$ it is a source.
+\item If $0<k\le1$, every orbit of the interior of $\Pi$ other than the equilibrium has as $\omega$-limit set the
+boundary of the square $\Pi\cap[0,1]^3$, which is the heteroclinic cycle
+$(0,0,0)\to(0,1,1)\to(1,1,1)\to(1,0,0)\to(0,0,0)$.
+\item If $k>1$, the profiles $(0,0,0)$ and $(1,1,1)$ are strict Nash equilibria, hence asymptotically stable, and the
+boundary of $\Pi\cap[0,1]^3$ carries two more equilibria, at $x_1=0$, $x_2=x_3=\frac{k-1}{2k}$ and at $x_1=1$,
+$x_2=x_3=\frac{k+1}{2k}$; it is no longer a heteroclinic cycle.
+\item Along every interior orbit $|z_2-z_3|$ is non-increasing.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\dot z_i=\Delta_i$ does not depend on $z_i$, so $\partial\dot z_i/\partial z_i=0$ and the flow preserves volume in
+$z$. A compact asymptotically stable set has a compact neighbourhood mapped by the time-$t$ map into its own interior
+for large $t$, which is impossible for a volume-preserving map. The same argument applies to the replicator dynamics
+of any polymatrix game; for bimatrix games it goes back to Hofbauer \cite{Hof96}.
+
+(b) If $x_2=x_3$ then $\Delta_2=\Delta_3$, so $\Pi$ is invariant. Interior equilibria have $\Delta=0$, i.e.
+$x_2+x_3=1$ and $x_2=x_3$ (subtract the last two equations), hence $x=(\frac12,\frac12,\frac12)$. On $\Pi$ use
+$(z_1,y)$ with $y=z_2=z_3$; then
+\begin{equation}\label{eq:plane}
+\dot z_1=4\tanh\tfrac y2,\qquad \dot y=-2\tanh\tfrac{z_1}2+2k\tanh\tfrac y2 .
+\end{equation}
+The Jacobian at the origin is $\bigl(\begin{smallmatrix}0&2\\-1&k\end{smallmatrix}\bigr)$, with trace $k>0$ and
+determinant $2$: a source.
+
+(c) Let $V(z_1,y)=4\log(2\cosh\frac{z_1}2)+8\log(2\cosh\frac y2)$, a proper function on $\R^2$. By \eqref{eq:plane},
+\[
+\dot V=2\tanh\tfrac{z_1}2\cdot4\tanh\tfrac y2+4\tanh\tfrac y2\bigl(-2\tanh\tfrac{z_1}2+2k\tanh\tfrac y2\bigr)
+=8k\tanh^2\tfrac y2\ \ge0 .
+\]
+\emph{Step 1: orbits go to the boundary.} Let $\gamma$ be an orbit other than the origin. If $V$ stayed bounded on
+$\gamma$, the forward orbit would be precompact and, by LaSalle's invariance principle, its $\omega$-limit would be an
+invariant subset of $\{\dot V=0\}=\{y=0\}$. On $\{y=0\}$, $\dot y=-2\tanh\frac{z_1}2$ vanishes only at the origin, so
+the $\omega$-limit would be the origin, which repels. Hence $V\to\infty$, and in the coordinates $x$ the distance from
+$\gamma(t)$ to the boundary of the square tends to $0$.
+
+\emph{Step 2: no convergence to a corner.} Near $(0,0,0)$ ($z_1,y\to-\infty$) we have $\dot y\to2-2k$. If $k<1$ this is
+positive, so $y$ cannot tend to $-\infty$. If $k=1$, $\dot z_1\to-4$, so $z_1(t)\le C-3t$ eventually and
+$\int^\infty(1+\tanh\frac{z_1}2)\,dt$ converges; since
+$\dot y=2\tanh\frac y2-2\tanh\frac{z_1}2\ge-2\bigl(1+\tanh\frac{z_1}2\bigr)$, $y$ stays bounded below, a
+contradiction. The corner $(1,1,1)$ is
+symmetric to $(0,0,0)$ under $x\mapsto 1-x$, which maps the vector field to itself. Near $(0,1,1)$ ($z_1\to-\infty$,
+$y\to+\infty$) we have $\dot z_1\to4>0$, and near $(1,0,0)$, $\dot z_1\to-4<0$; neither corner can be a limit.
+
+\emph{Step 3: the whole boundary.} On the sides of the square the flow is: on $x_1=0$, $\dot x_2=x_2(1-x_2)(2-2k+4kx_2)$,
+positive for $0<x_2<1$ because $k\le1$; on $x_1=1$, $\dot x_2=x_2(1-x_2)(-2-2k+4kx_2)<0$; on $x_2=x_3=0$,
+$\dot x_1=-4x_1(1-x_1)$; on $x_2=x_3=1$, $\dot x_1=4x_1(1-x_1)$. So the boundary is the stated cycle, with the four
+corners as only equilibria. The set $\Omega=\omega(\gamma)$ is non-empty, compact, connected, invariant and contained in
+the boundary (Step 1). Since every point of an open side flows to a corner, $\Omega$ contains a corner $p$, and
+$\Omega\neq\{p\}$ by Step 2. Let $e_{\mathrm{in}}$ and $e_{\mathrm{out}}$ be the sides entering and leaving $p$, and $Q$ a
+small closed square at $p$. The orbit enters and leaves $Q$ infinitely often: it comes close to $p$ infinitely often,
+and if it stayed in $Q$ for ever its $\omega$-limit would be an invariant subset of $Q\cap\partial\Pi$, which is $\{p\}$.
+The exit points accumulate on $\Omega\cap\partial Q$, which consists of at most the two points where $\partial Q$ meets
+$e_{\mathrm{in}}$ and $e_{\mathrm{out}}$. Near the first, the flow enters $Q$; so exits accumulate at the second, which
+lies on $e_{\mathrm{out}}$. Hence $\Omega$ contains a point of $e_{\mathrm{out}}$, so its closed orbit, which is
+$\overline{e_{\mathrm{out}}}$ and contains the next corner. Repeating, $\Omega$ is the whole boundary.
+
+(d) At $(0,0,0)$, $\Delta=(-4,2-2k,2-2k)$, and at $(1,1,1)$, $\Delta=(4,2k-2,2k-2)$; for $k>1$ every agent strictly
+prefers its current strategy, so these are strict Nash equilibria, which are asymptotically stable for the replicator
+dynamics \cite{HS98}. On $x_1=0$, $\dot x_2$ vanishes at $x_2=\frac{k-1}{2k}\in(0,1)$, and on $x_1=1$ at
+$x_2=\frac{k+1}{2k}\in(0,1)$.
+
+(e) $\frac{d}{dt}(z_2-z_3)=\Delta_2-\Delta_3=-4k(x_2-x_3)$, which has the sign opposite to $z_2-z_3$.
+\end{proof}
+
+\begin{remark}[Interior orbits approaching mixed equilibria]
+For $k>1$, put $x=x_1$, $y=x_2=x_3$ and $a=(k-1)/(2k)$. On the invariant square the equations are
+\[
+ \dot x=x(1-x)(8y-4),\qquad \dot y=y(1-y)(2-4x+k(4y-2)).
+\]
+At $(0,a)$ the Jacobian is lower triangular with diagonal entries $-4/k$ and $4ka(1-a)$.
+The stable eigendirection is transverse to $x=0$. By the stable manifold theorem one local stable branch enters
+the open square, so interior orbits on it converge to the mixed equilibrium $(0,a,a)$.
+The symmetry $(x,y)\mapsto(1-x,1-y)$ gives the same conclusion at $(1,1-a,1-a)$.
+\end{remark}
+
+\Cref{fig:plane} shows the two regimes. The threshold $k=1$ makes precise the observation of \cite[\S4.4]{NMP18} that a
+strong enough coordination edge breaks the cycle.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig3-zzc-plane.pdf}
+\caption{The invariant plane $x_2=x_3$ of the symmetric z-z-c game. Horizontal axis: probability that agent $1$ plays
+$1$; vertical axis: common probability for agents $2$ and $3$. Grey: streamlines of the replicator field. (a) $k=0.2$:
+an orbit started near the interior equilibrium (open circle, a source) spirals out to the heteroclinic cycle on the
+boundary (red, Theorem~B(c)). (b) $k=5$: orbits from six starting points converge to the strict Nash equilibria
+$(0,0)$ and $(1,1)$ (red squares, Theorem~B(d)). Orbits integrated numerically in log-ratio coordinates (DOP853,
+relative tolerance $10^{-10}$).}
+\label{fig:plane}
+\end{figure}
+
+\begin{remark}[Off the plane]\label{rem:transverse}
+By (e), the difference $z_2-z_3$ never grows. In simulations of the full three-dimensional dynamics with $k=0.2$, six
+random interior starting points all end on the boundary cycle with $z_2-z_3\to0$, after $56$ to $69$ passages near a
+corner; with $k=5$ all six converge to $(0,0,0)$ or $(1,1,1)$.
+\end{remark}
+
+\subsection{Stable six-cycles under perturbations}
+The symmetric game is degenerate: $\Delta_1=0$ on the edges $\{x_2\neq x_3\}$ of the cube where one of agents $2,3$
+plays $0$ and the other $1$, which are lines of equilibria. Adding small payoff offsets $e_i$ for playing $1$ removes
+the degeneracy; then the best-response dynamics in payoff space moves the differences $d_i=w^i_1-w^i_0$ at the rates
+$\Delta_i(p)+e_i$, where $p$ is the current pure profile.
+
+\begin{proposition}\label{prop:generic}
+Let $e=(\frac1{10},\frac1{20},-\frac1{20})$ and $k\in\{\frac14,\frac12,\frac34\}$. The six-cycle of
+\cref{fig:triangle}(b), with movers $2,3,1,3,2,1$, satisfies \ref{c1}--\ref{c3} for the explicit rational cones of the
+certificate file (\cref{sec:repro}), in the section $\{d_1=0\}$. Hence it is a stable cycle of the best-response
+dynamics, with expansion factor per tour the largest root of
+\begin{gather*}
+527067177\lambda^2-1527734354\lambda+527067177,\qquad
+62939961\lambda^2-504759922\lambda+62939961,\\
+921153519\lambda^2-36266627038\lambda+921153519
+\end{gather*}
+for $k=\frac14,\frac12,\frac34$ respectively ($\lambda\approx2.498$, $7.893$, $39.35$). Stability persists for
+nearby parameters and extends to the replicator dynamics by \cite[Thm.~3.1]{BP26}.
+\end{proposition}
+
+\begin{proof}
+For each $k$ both generators in the certificate have $d_1=0$ and $d_2,d_3<0$. Player $1$ enters profile
+$(0,0,0)$ with $\Delta_1+e_1=-4+1/10<0$. The exact event comparisons give the prescribed six switches with
+positive dwell times and no simultaneous event. The matrices $\alpha$ are positive, with smallest entries
+approximately $1.025$, $3.801$ and $19.25$, and their characteristic polynomials are the monic normalisations
+of the reciprocal quadratics above, whose roots are
+$\lambda$ and $1/\lambda$ (volume preservation). The remaining eigenvalues of $M_c$ are $1$ on the gauge and $0$, so
+\cref{thm:cone} applies. The finitely many strict inequalities persist by continuity for nearby payoff
+parameters, with the same cones.
+\end{proof}
+
+In the replicator dynamics, stability of this cycle means that an open set of interior initial conditions is drawn
+along the six boundary edges of \cref{fig:triangle}(b), with agent $1$ near a pure strategy while agents $2$ and $3$
+switch in turn. In simulations with $k=\frac12$, six random interior starting points all end on this cycle.
+
+%======================================================================
+\section{Chaos in learning rock--paper--scissors}\label{sec:saf}
+%======================================================================
+
+Sato, Akiyama and Farmer \cite{SAF02} let two players learn a rock--paper--scissors game by the replicator dynamics
+\[
+\dot x_i=x_i\bigl((Ay)_i-x^{\mathsf T}Ay\bigr),\qquad \dot y_j=y_j\bigl((Bx)_j-y^{\mathsf T}Bx\bigr),
+\]
+\[
+A=R+\varepsilon_xI,\ B=R+\varepsilon_yI,\ R=\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix},
+\]
+on $\Delta^2\times\Delta^2$, where $\varepsilon_x,\varepsilon_y\in(-1,1)$ are the payoffs of a tie. For
+$\varepsilon_x=-\varepsilon_y=\varepsilon$ the game is zero-sum and the dynamics is Hamiltonian \cite{Hof96}. For
+$\varepsilon=0.25$ and $0.5$ they reported positive Lyapunov exponents and broken invariant tori, the founding example
+of chaotic learning in a two-person game; see \cite{GF13,SFG18} for later numerical work. A proof of chaos for this
+system is, to our knowledge, not available; chaos has been proved for related learning rules in discrete time
+\cite{CP19} and for fictitious play in $3\times3$ games \cite{SvSH08}. We give one here (\cref{thm:saf}).
+
+\begin{proposition}\label{prop:saf}
+Let $\varepsilon_x=-\varepsilon_y=\varepsilon$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item $\mathcal H=\sum_i\log x_i+\sum_j\log y_j$ is a first integral \cite{Hof96}.
+\item Let $Q$ swap strategies $2$ and $3$. The involution $\psi(x,y)=(Qy,Qx)$ reverses time:
+$\psi\circ\varphi_t=\varphi_{-t}\circ\psi$ for the flow $\varphi_t$. Its fixed set $\{y=Qx\}$ is two-dimensional, and an
+orbit that starts on it and returns to it at time $T/2$ is periodic of period $T$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\frac{d}{dt}\mathcal H=\mathbf 1^{\mathsf T}Ay-3x^{\mathsf T}Ay+\mathbf 1^{\mathsf T}Bx-3y^{\mathsf T}Bx$. The
+columns of $R$ sum to zero, so $\mathbf 1^{\mathsf T}Ay=\varepsilon$ and $\mathbf 1^{\mathsf T}Bx=-\varepsilon$; and
+$R^{\mathsf T}=-R$ gives $y^{\mathsf T}Bx=-x^{\mathsf T}Ay$. Hence $\dot{\mathcal H}=0$.
+(b) $Q^{\mathsf T}RQ=R^{\mathsf T}$, so $Q^{\mathsf T}AQ=A^{\mathsf T}=-B$ and $Q^{\mathsf T}BQ=-A$; substituting into
+the vector field gives $f(\psi(z))=-D\psi\,f(z)$, which is the reversibility identity. The statement on symmetric
+periodic orbits is the standard property of reversible systems: if $z_0$ and $\varphi_{T/2}(z_0)$ are fixed by $\psi$,
+then $\varphi_{-T/2}(z_0)=\psi\varphi_{T/2}(z_0)=\varphi_{T/2}(z_0)$.
+\end{proof}
+
+\begin{remark}\label{rem:saf-symmetric}
+Part (b) turns the search for symmetric periodic orbits into one-parameter shooting. It also gives a route to proofs
+without rigorous integration: in companion work on graphs of isolating tubes \cite{TubeNotes}, a certified half-orbit
+from a curve in the fixed set of a reverser to a wall contained in that fixed set gives a symmetric periodic orbit, by
+the intermediate value theorem only (Theorem~R there, unpublished). We do not use it below.
+\end{remark}
+
+\begin{observation}[A saddle orbit and its homoclinic tangle]\label{obs:saf}
+For $\varepsilon=0.5$, on the energy level of the initial condition $k=1$ of \cite{SAF02}
+($\mathcal H=-9.4774$), one-parameter shooting from the fixed set of $\psi$ finds $83$ symmetric periodic orbits with
+periods between $12.4$ and $84.3$, both elliptic and hyperbolic. The shortest hyperbolic one with positive multipliers
+has period $T=15.7396$ and multipliers $7.1095$ and $0.1407$. Its stable and unstable manifolds, computed in the
+first-return map on a section of the energy level, cross transversally at $97$ points, $16$ of them among the first
+seven iterates. Lyapunov exponents agree with Table~1 of \cite{SAF02}. All of this is numerical (\cref{fig:saf}).
+\end{observation}
+
+By the Smale--Birkhoff theorem, a transverse homoclinic point of the saddle orbit gives a horseshoe for the
+first-return map. We prove such a horseshoe directly, by covering relations \cite{ZG04} along the homoclinic orbit,
+checked with rigorous integration \cite{CAPD21}.
+
+\subsection{A horseshoe for tie payoff one half}\label{sec:saf-horseshoe}
+We work in the log-ratio coordinates
+\[
+w=\Bigl(\log\frac{x_1}{x_3},\log\frac{x_2}{x_3},\log\frac{y_1}{y_3},\log\frac{y_2}{y_3}\Bigr)\in\R^4,
+\]
+a diffeomorphism of the interior of $\Delta^2\times\Delta^2$ onto $\R^4$. The dynamics
+reads $\dot w=V(w)$ with $V_i=(Ay)_i-(Ay)_3$ and $V_{2+j}=(Bx)_j-(Bx)_3$ for $i,j\in\{1,2\}$, and
+$\mathcal H=w_1+w_2-3\log(1+e^{w_1}+e^{w_2})+w_3+w_4-3\log(1+e^{w_3}+e^{w_4})$, so that
+$\nabla\mathcal H(w)=(1-3x_1,1-3x_2,1-3y_1,1-3y_2)$ vanishes only at the Nash equilibrium $w=0$.
+
+Fix $\varepsilon=\frac12$, the energy level $h_0=-9.4774031572252291\ldots$, a binary number equal, up to rounding, to the level of
+\cref{obs:saf}, that is of the initial condition $k=1$ of \cite{SAF02}, a point $w_s$ near the
+saddle orbit and a vector $\nu$ (all are given as exact binary numbers in the certificate, \cref{sec:repro}), the
+hyperplane $\Sigma=\{w:(w-w_s)\cdot\nu=0\}$ and $\Sigma_{h_0}=\Sigma\cap\{\mathcal H=h_0\}$. Let $P$ be the first-return
+map of the dynamics to $\Sigma_{h_0}$, crossing in the direction of increasing $(w-w_s)\cdot\nu$. Since
+$w_s\cdot\nu\ne0$, the Nash equilibrium does not lie on $\Sigma$.
+
+\begin{theorem}[Chaos in learning rock--paper--scissors]\label{thm:saf}
+For $\varepsilon_x=-\varepsilon_y=\frac12$ there are nine pairwise disjoint compact parallelepipeds
+$N_0,N_4,N_5,\dots,N_{11}\subset\Sigma$ and a compact set $\Lambda\subset\Sigma_{h_0}\cap\bigcup_iN_i$ such that $P$ is
+defined and continuous on $\Lambda$, $P(\Lambda)=\Lambda$, and there is a continuous surjection $\pi:\Lambda\to\Omega_G$
+with $\pi\circ P=\sigma\circ\pi$, where $\sigma$ is the shift on the bi-infinite paths $\Omega_G$ of the graph
+\[
+G:\quad N_0\to N_0,\qquad N_0\to N_4\to N_5\to\dots\to N_{11}\to N_0 .
+\]
+Consequently:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item the topological entropy of $P|_\Lambda$ is at least $\log\rho\approx0.1932$, where $\rho\approx1.2131$ is the largest
+root of $\rho^9=\rho^8+1$;
+\item every periodic path of $G$ is the itinerary of a periodic point of $P$; in particular $P$ has a periodic orbit of
+minimal period $n$ for $n=1$ and for every $n\ge9$, and the learning dynamics has infinitely many periodic orbits on the
+energy level $\mathcal H=h_0$.
+\end{enumerate}
+\end{theorem}
+
+The parallelepipeds follow a homoclinic orbit of the saddle orbit of \cref{obs:saf}: $N_0$ surrounds its point on
+$\Sigma$, in the frame of its unstable, stable and energy-normal directions, and $N_4,\dots,N_{11}$ surround the
+fourth to eleventh returns of a point of its unstable manifold that comes back near the saddle orbit after twelve
+returns. Each $N_i$ has one expanding direction and two contracting ones, one of which is transverse to the energy
+level (\cref{fig:saf-chain}).
+
+The level $\mathcal H=h_0$ is three-dimensional and $P$ is not defined off it, while rigorous integration needs open sets
+of initial conditions. We therefore integrate the corrected field
+\[
+V_c=V-c\,(\mathcal H-h_0)\nabla\mathcal H,\qquad c=\tfrac12,
+\]
+whose first-return map $P_c$ to $\Sigma$ (same crossing direction) is defined on open sets of $\Sigma$.
+This is the field used in all the computations below, with $\mathcal H$ the first integral of \cref{prop:saf}(a) written in
+the coordinates $w$. The proof uses reversibility only for the original system. In the log-ratio coordinates,
+the swap of strategies $2$ and $3$ acts on each pair by $(u,v)\mapsto(u-v,-v)$. This map is not orthogonal,
+so invariance of $\mathcal H$ under $\psi$ alone does not give equivariance of its Euclidean gradient.
+The following argument uses the evolution of $\mathcal H$ directly.
+
+\begin{lemma}\label{lem:saf-level}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The level $\{\mathcal H=h_0\}$ is invariant under $V_c$, and $V_c=V$ on it; hence $P_c=P$ on $\Sigma_{h_0}$.
+\item Let $K\subset\Sigma$ be compact and assume that $P_c$ and its return time are defined and continuous on $K$. If
+$(z_n)_{n\in\mathbb Z}\subset K$ satisfies $z_{n+1}=P_c(z_n)$ for all $n$, then $\mathcal H(z_n)=h_0$ for all $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Along $V_c$, $\frac{d}{dt}(\mathcal H-h_0)=\nabla\mathcal H\cdot V-c(\mathcal H-h_0)|\nabla\mathcal H|^2
+=-c(\mathcal H-h_0)|\nabla\mathcal H|^2$, because $\nabla\mathcal H\cdot V=0$ by \cref{prop:saf}(a). This gives (i),
+and along the orbit $\varphi^c_t(z)$ of $z\in K$,
+\[
+\mathcal H\bigl(P_c(z)\bigr)-h_0=\bigl(\mathcal H(z)-h_0\bigr)\,e^{-c\,g(z)},\qquad
+g(z)=\int_0^{\tau(z)}\bigl|\nabla\mathcal H(\varphi^c_t(z))\bigr|^2\,dt,
+\]
+where $\tau$ is the return time. The orbit of $z$ is not the equilibrium $w=0$, which is not on $\Sigma$, so it never
+meets it and $g(z)>0$. The function $g$ is continuous on the compact set $K$, hence $g\ge g_*>0$ there. For $n<0$ we get
+$|\mathcal H(z_n)-h_0|\ge|\mathcal H(z_0)-h_0|\,e^{c\,g_*|n|}$. Since $\mathcal H$ is bounded on $K$, this forces
+$\mathcal H(z_0)=h_0$, and the same holds for every $z_n$.
+\end{proof}
+
+\begin{remark}
+\Cref{lem:saf-level}(ii) is the return-map form of a lemma on first integrals for flows in \cite{TubeNotes} (Lemma~I
+there, unpublished): a solution of the corrected field defined on all of $\R$ and contained in a
+compact set on which the correction is non-degenerate lies on the level. The proof above is self-contained.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:saf}]
+Write $N_i=\{z_i+B_i\xi:\xi\in[-1,1]^3\}$ in the coordinates $(w_2,w_3,w_4)$ of $\Sigma$, with $\xi_1$ the expanding
+coordinate. For each edge $N_i\to N_j$ of $G$ the program \texttt{couvre\_saf} (CAPD, $C^0$ Lohner method of order $20$)
+computes, for a box $X$ of $\xi$-coordinates of $N_i$, a rigorous enclosure of the $\xi$-coordinates of $P_c(X)$ in
+$N_j$; along the way it checks that every contact of every orbit from $X$ with $\Sigma$, up to the return, is
+transversal (\texttt{checkTransversability} of the CAPD Poincaré map), so that $P_c$ and its return time are defined
+and continuous on $X$. (The $N_i$ are boxes in the sup norm rather than balls, which changes nothing in
+\cite{ZG04} up to a homeomorphism that preserves the faces.) An adaptive subdivision checks that
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item[(C1)] the image of every box lies in $\{\xi_1'>1\}$, in $\{\xi_1'<-1\}$, or in $\{|\xi_2'|<1,\ |\xi_3'|<1\}$;
+\item[(C2)] the image of the face $\xi_1=-1$ lies in $\{\xi_1'<-1\}$ and that of $\xi_1=1$ in $\{\xi_1'>1\}$, or the
+reverse.
+\end{itemize}
+With one expanding direction these two conditions give the covering relation $N_i\overset{P_c}{\Longrightarrow}N_j$ in the
+sense of \cite{ZG04}: the homotopy that first shrinks the contracting coordinates $\xi_2',\xi_3'$ of the image to $0$,
+then the contracting coordinates $\xi_2,\xi_3$ of the source to $0$, and finally deforms $\xi_1'$ linearly to $\pm2\xi_1$, keeps
+the image in the region allowed by (C1) and the two exit faces on their sides by (C2), and ends at the linear map
+$\xi\mapsto(\pm2\xi_1,0,0)$, of degree $\pm1$. All ten relations
+hold ($13\,839$ boxes in all). The nine parallelepipeds are pairwise disjoint, which we check in exact rational
+arithmetic: for each pair, all vertices of one lie beyond a face of the other. Finally, an interval evaluation of
+$\nu\cdot V_c$ on each $N_i$ (one box each, outward rounding) gives $\nu\cdot V_c\ge0.249$: the orbits through
+the $N_i$ cross $\Sigma$ in the increasing direction. Hence $P_c$ is injective on $K=\bigcup_iN_i$: if
+$P_c(a)=P_c(b)$ with $a\ne b$, then $a=\varphi^c_t(b)$ for some $0<t<\tau(b)$, a crossing of $\Sigma$ in the increasing
+direction before the first return of $b$, which is impossible.
+
+Let $\Lambda$ be the set of $z_0\in\Sigma$ for which there are a path $s\in\Omega_G$ and points
+$z_n\in N_{s_n}$ with $z_{n+1}=P_c(z_n)$ for all $n\in\mathbb Z$. Since $P_c$ is injective on $K$ and the $N_i$ are
+disjoint, $s$ and $(z_n)$ are unique given $z_0$; set $\pi(z_0)=s$. By \cref{lem:saf-level}(ii), applied to
+$K=\bigcup_iN_i$, $\Lambda\subset\Sigma_{h_0}$, and by \cref{lem:saf-level}(i) $P_c=P$ on $\Lambda$. The set $\Lambda$
+is compact because $P_c$ is continuous on each $N_i$ and $G$ is finite; $\pi$ is continuous because the $N_i$ are
+disjoint and compact; $P(\Lambda)=\Lambda$ and $\pi\circ P=\sigma\circ\pi$ by construction. The theorem of \cite{ZG04} on
+closed chains of covering relations gives, for every periodic path of $G$, a periodic point of $P_c$ that follows it;
+it lies in $\Lambda$, which gives (b) once its minimal period is known. For surjectivity, let $s\in\Omega_G$. Since $G$
+is strongly connected, each block $s_{-m}\dots s_m$ extends to a periodic path, which gives $x_m\in N_{s_0}$ with
+$P_c^n(x_m)\in N_{s_n}$ for $|n|\le m$; a limit point of $(x_m)$ lies in $\Lambda$ and has itinerary $s$, by continuity
+of $P_c$ on the compact sets $N_i$. Entropy does not
+increase under factors, and $\sigma$ on $\Omega_G$ has entropy $\log\rho$, the log of the spectral radius of the
+adjacency matrix of $G$, whose characteristic polynomial is $\rho^9-\rho^8-1$. For (b), the path that goes $k\ge0$ times
+round the loop at $N_0$ and then once round the long loop has minimal period $k+9$, and the loop at $N_0$ alone gives a
+fixed point of $P$ in $N_0$. By disjointness, a point whose itinerary has minimal period $n$ has minimal period $n$.
+\end{proof}
+
+\begin{remark}
+The covering relations are checked for the corrected field $V_c$ only to work with open sets; by
+\cref{lem:saf-level} every orbit they produce lies on the energy level and is an orbit of the learning dynamics itself.
+Each relation uses a single return, so the coding by $\pi$ is a coding of $P$ itself, not of a power of it.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig6-saf-chain.pdf}
+\caption{The covering chain of \cref{thm:saf}. (a) Centres of the nine parallelepipeds on the section $\Sigma$, in the
+coordinates $(w_2,w_3)$, and the long loop $N_0\to N_4\to\dots\to N_{11}\to N_0$ of the graph $G$; $N_0,N_4,N_5,N_{11}$ are
+close to the saddle orbit. (b) $N_4$ and $N_{11}$ seen in the frame of $N_0$ (unstable and stable coordinates): the
+homoclinic orbit leaves $N_0$ along the unstable direction and comes back along the stable one.}
+\label{fig:saf-chain}
+\end{figure}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig5-saf-sections.pdf}
+\caption{Poincaré sections of the Sato--Akiyama--Farmer dynamics (zero-sum case $\varepsilon_x=-\varepsilon_y=
+\varepsilon$), at upward crossings of $y_1=x_1$, plotted as $(x_1,x_2-x_3)$, for the $25$ initial conditions
+$x=(0.5,0.01m,0.5-0.01m)$, $y=(0.5,0.25,0.25)$, $m=1,\dots,25$, of \cite{SAF02}, each on its own energy level. (a)
+$\varepsilon=0$; (b) $\varepsilon=0.5$, where many orbits leave the invariant curves. Numerical integration in log-ratio
+coordinates (DOP853, relative tolerance $10^{-10}$, up to $t=3000$).}
+\label{fig:saf}
+\end{figure}
+
+\section{Conclusion}\label{sec:conclusion}
+A rational cone certifies a stable seven-cycle in a $3\times3$ game in which one player moves twice in a row.
+In the invariant square of the symmetric zero-sum/coordination triangle, every interior orbit except the equilibrium
+approaches the heteroclinic boundary cycle for $0<k\le1$. For $k>1$, two pure equilibria have open basins,
+and stable branches of mixed boundary saddles enter the interior.
+The first-return map in the Sato--Akiyama--Farmer example has topological entropy at least $0.193$ on the
+compact invariant set of \cref{thm:saf}. The computational checks can be re-run (\cref{sec:repro}).
+The questions left open are listed in
+\cref{sec:next}: which closed walks can be stable, whether stable cycles can be found in polynomial time, and whether
+the attraction to the invariant plane holds in the full dynamics.
+
+%======================================================================
+\section{Certificates and how to re-run them}\label{sec:repro}
+%======================================================================
+
+\sloppy The repository of this paper, \url{https://github.com/Ruwad-io/paper-learning-cycles}, contains:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \texttt{certificates/alternance\_certificat\_7cycle.json}: the game $G_0$, the cycle, the generators $g_l$, the
+matrix $\alpha$ and the characteristic polynomial of \cref{thm:counter};
+\item \texttt{certificates/zzc\_certificats\_zzc.json}: the same data for \cref{prop:generic};
+\item \texttt{tests/check\_certificates.py}: an independent checker that runs the best-response dynamics event by event
+in exact rational arithmetic from each generator, checks the order and times of events, recomputes $\alpha$ and
+compares it with the certificate. For the seven-cycle it also recomputes $M_c$ from the arc matrices and its
+characteristic polynomial (output in
+\texttt{tests/OUTPUT-check\_certificates.txt}; it runs in under a second);
+\item \texttt{certificates/saf/}: the data of \cref{thm:saf} (\texttt{resume.json}: centres and matrices of the
+nine parallelepipeds as exact binary numbers, and the ten relations; \texttt{params.txt}: $w_s$, $\nu$, $h_0$, $c$ and
+the payoffs), the CAPD program \texttt{couvre\_saf.cpp}, the drivers \texttt{saf\_verif.py} and \texttt{lancer\_verif.py},
+the output of the run (\texttt{verif\_resume.json}, \texttt{verif\_log.txt}), and the interval check of
+$\nu\cdot V_c>0$ (\texttt{verifier\_transversalite.py}, output \texttt{transversalite.json}, a few seconds). With CAPD~6.1 installed,
+\texttt{g++ -O2 -std=c++17 couvre\_saf.cpp -o couvre\_saf \$(capd-config --cflags --libs)} and
+\texttt{python3 lancer\_verif.py} re-check all ten relations and the disjointness in about $30$ minutes on four cores;
+\item \texttt{tests/OUTPUT-symbolic.txt}: symbolic checks of the identities used for \cref{thm:zzc} and
+\cref{prop:saf}.
+\end{itemize}
+The certificates of \cref{sec:counter,sec:triangle} were produced by one program and re-checked by two others
+written independently, all in exact arithmetic; the proof of \cref{thm:saf} uses interval arithmetic (CAPD) for the
+integration and exact rational arithmetic for the disjointness. The numerical experiments behind \cref{fig:dyn,fig:plane,fig:saf} and \cref{obs:frequency,obs:saf}
+use floating point and are illustrations only.
+
+\section*{Acknowledgements}
+The author thanks Georgios Piliouras and Sai Ganesh Nagarajan for the collaboration on triangle games that started this
+work. The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content. Every certificate is exact and can be re-checked with the programs listed in
+\cref{sec:repro}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BP18} J.~P.~Bailey, G.~Piliouras, Multiplicative weights update in zero-sum games, in: Proc.\ 2018 ACM
+Conference on Economics and Computation (EC'18), 2018, 321--338, doi:10.1145/3219166.3219235.
+\bibitem{Ber05} U.~Berger, Fictitious play in $2\times n$ games, J.\ Econom.\ Theory 120 (2005), 139--154.
+\doi{10.1016/j.jet.2004.02.003}
+
+\bibitem{BP26} O.~Biggar, C.~Papadimitriou, Computing stable limit cycles of learning in games, preprint, 2026.
+\arxiv{2602.11315}
+
+\bibitem{CAPD21} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczyński, CAPD::DynSys: a flexible C++ toolbox for rigorous
+numerical analysis of dynamical systems, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 101 (2021), 105578.
+\doi{10.1016/j.cnsns.2020.105578}
+
+\bibitem{CP19} Y.~K.~Cheung, G.~Piliouras, Vortices instead of equilibria in min-max optimization: chaos and butterfly
+effects of online learning in zero-sum games, Proc.\ COLT 2019. \arxiv{1905.08396}
+
+\bibitem{GF13} T.~Galla, J.~D.~Farmer, Complex dynamics in learning complicated games, Proc.\ Natl.\ Acad.\ Sci.\ USA
+110 (2013), 1232--1236. \doi{10.1073/pnas.1109672110}
+
+\bibitem{Hof96} J.~Hofbauer, Evolutionary dynamics for bimatrix games: a Hamiltonian system?, J.\ Math.\ Biol.\ 34
+(1996), 675--688. \doi{10.1007/BF02409754}
+
+\bibitem{HS98} J.~Hofbauer, K.~Sigmund, Evolutionary Games and Population Dynamics, Cambridge University Press, 1998.
+\doi{10.1017/CBO9781139173179}
+
+\bibitem{NMP18} S.~G.~Nagarajan, S.~Mohamed, G.~Piliouras, Three body problems in evolutionary game dynamics:
+convergence, periodicity and limit cycles, Proc.\ AAMAS 2018, 685--693. \doi{10.65109/gxgy4690}
+
+\bibitem{SAF02} Y.~Sato, E.~Akiyama, J.~D.~Farmer, Chaos in learning a simple two-person game, Proc.\ Natl.\ Acad.\
+Sci.\ USA 99 (2002), 4748--4751. \doi{10.1073/pnas.032086299}
+
+\bibitem{SFG18} J.~B.~T.~Sanders, J.~D.~Farmer, T.~Galla, The prevalence of chaotic dynamics in games with many
+players, Sci.\ Rep.\ 8 (2018), 4902. \doi{10.1038/s41598-018-22013-5}
+
+\bibitem{SvSH08} C.~Sparrow, S.~van Strien, C.~Harris, Fictitious play in $3\times3$ games: the transition between
+periodic and chaotic behaviour, Games Econom.\ Behav.\ 63 (2008), 259--291. \doi{10.1016/j.geb.2007.08.005}
+
+\bibitem{TubeNotes} Companion notes, \emph{Graphs of isolating tubes} (``theory G''), research notebook, \S\S852--859 and
+\S\S900--904, December 2026, unpublished.
+\bibitem{ZG04} P.~Zgliczyński, M.~Gidea, Covering relations for multidimensional dynamical systems, J.\ Differential
+Equations 202 (2004), 32--58. \doi{10.1016/j.jde.2004.03.013}
+
+\end{thebibliography}
+\end{document}

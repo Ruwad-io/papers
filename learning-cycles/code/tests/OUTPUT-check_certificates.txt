@@ -1,0 +1,13 @@
+Theorem 4.1 (3x3 game, non-alternating 7-cycle):
+  generator ok, smallest gap between first and second event: 0.1281
+  generator ok, smallest gap between first and second event: 0.1320
+  generator ok, smallest gap between first and second event: 0.1351
+  alpha matches the certificate, min entry 6.7153
+  charpoly of M_c: lam*(lam - 1)**2*(4*lam**3 - 85*lam**2 - 22*lam - 4)/4
+  charpoly of alpha: (4*lam**3 - 85*lam**2 - 22*lam - 4)/4
+  roots of the cubic: [21.5078819520787, -0.128940976039349 - 0.172825945905962*I, -0.128940976039349 + 0.172825945905962*I]
+Proposition 5.4 (triangle game, generic 6-cycle):
+  k=1/4: alpha matches, min entry 1.0254, charpoly (527067177*lam**2 - 1527734354*lam + 527067177)/527067177, expansion 2.498282
+  k=1/2: alpha matches, min entry 3.8008, charpoly (62939961*lam**2 - 504759922*lam + 62939961)/62939961, expansion 7.893011
+  k=3/4: alpha matches, min entry 19.2517, charpoly (921153519*lam**2 - 36266627038*lam + 921153519)/921153519, expansion 39.345467
+ALL CHECKS PASSED
