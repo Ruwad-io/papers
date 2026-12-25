@@ -1,0 +1,18 @@
+n 2 labelled graphs 1 extremal iso classes for l=1: 1
+   edges [(0, 1)] deg [1, 1] corona
+n 3 labelled graphs 4 extremal iso classes for l=1: 1
+   edges [(0, 1), (0, 2)] deg [1, 1, 2] 
+n 4 labelled graphs 41 extremal iso classes for l=1: 2
+   edges [(0, 1), (2, 3)] deg [1, 1, 1, 1] corona
+   edges [(0, 1), (0, 2), (1, 3)] deg [1, 1, 2, 2] corona
+n 5 labelled graphs 768 extremal iso classes for l=1: 5
+   edges [(0, 1), (0, 2), (3, 4)] deg [1, 1, 1, 1, 2] 
+   edges [(0, 1), (0, 2), (0, 3), (1, 4)] deg [1, 1, 1, 2, 3] 
+   edges [(0, 1), (0, 2), (1, 3), (2, 4)] deg [1, 1, 2, 2, 2] 
+   edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4)] deg [1, 1, 2, 3, 3] 
+   edges [(0, 1), (0, 2), (1, 3), (2, 4), (3, 4)] deg [2, 2, 2, 2, 2] 
+n 6 labelled graphs 27449 extremal iso classes for l=1: 4
+   edges [(0, 1), (2, 3), (4, 5)] deg [1, 1, 1, 1, 1, 1] corona
+   edges [(0, 1), (0, 2), (1, 3), (4, 5)] deg [1, 1, 1, 1, 2, 2] corona
+   edges [(0, 1), (0, 2), (0, 3), (1, 4), (2, 5)] deg [1, 1, 1, 2, 2, 3] corona
+   edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5)] deg [1, 1, 1, 3, 3, 3] corona

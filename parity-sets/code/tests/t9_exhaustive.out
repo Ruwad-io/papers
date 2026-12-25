@@ -1,0 +1,10 @@
+n=2 labelled graphs(delta>=1)=1 | A1 fail=0 (equality cases 1) | A2 fail=0 (equality cases 3) | A3 fail=0 (min ratio 1.0000) | A4 fail=0 | A5 fail=0 | l=1 extremal labelled=1 (coronas 1, odd family 0) | B fail=0 of 2
+n=3 labelled graphs(delta>=1)=4 | A1 fail=0 (equality cases 4) | A2 fail=0 (equality cases 4) | A3 fail=0 (min ratio 1.0000) | A4 fail=0 | A5 fail=0 | l=1 extremal labelled=3 (coronas 0, odd family 3) | B fail=0 of 12
+n=4 labelled graphs(delta>=1)=41 | A1 fail=0 (equality cases 8) | A2 fail=0 (equality cases 5) | A3 fail=0 (min ratio 1.0000) | A4 fail=0 | A5 fail=0 | l=1 extremal labelled=15 (coronas 15, odd family 0) | B fail=0 of 164
+n=5 labelled graphs(delta>=1)=768 | A1 fail=0 (equality cases 6) | A2 fail=0 (equality cases 6) | A3 fail=0 (min ratio 1.0000) | A4 fail=0 | A5 fail=0 | l=1 extremal labelled=222 (coronas 0, odd family 210) | B fail=0 of 3840
+n=6 labelled graphs(delta>=1)=27449 | A1 fail=0 (equality cases 7) | A2 fail=0 (equality cases 7) | A3 fail=0 (min ratio 1.0000) | A4 fail=0 | A5 fail=0 | l=1 extremal labelled=675 (coronas 675, odd family 0) | B fail=0 of 164694
+n=7 labelled graphs(delta>=1)=1887284 | A1 fail=0 (equality cases 8) | A2 fail=0 (equality cases 8) | A3 fail=0 (min ratio 1.0000) | A4 fail=0 | A5 fail=0 | l=1 extremal labelled=32487 (coronas 0, odd family 32235) | B fail=0 of 13210988
+
+real	0m30.458s
+user	0m18.808s
+sys	0m0.011s

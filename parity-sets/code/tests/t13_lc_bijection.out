@@ -1,0 +1,5 @@
+n=1: (G,i,l) tested=2 failures=0
+n=2: (G,i,l) tested=16 failures=0
+n=3: (G,i,l) tested=192 failures=0
+n=4: (G,i,l) tested=4096 failures=0
+n=5: (G,i,l) tested=163840 failures=0
