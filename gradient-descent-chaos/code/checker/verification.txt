@@ -1,0 +1,24 @@
+36 separators: min 143237884878664483080811277982181361638088461/2208388092573762575262447336974395245609353216 ~ 0.064860830105
+0->0 axis 0 orientation 1
+0->0 axis 1 orientation -1
+0->1 axis 0 orientation 1
+0->1 axis 1 orientation 1
+1->2 axis 0 orientation 1
+1->2 axis 1 orientation 1
+2->3 axis 0 orientation 1
+2->3 axis 1 orientation 1
+3->4 axis 0 orientation 1
+3->4 axis 1 orientation 1
+4->5 axis 0 orientation 1
+4->5 axis 1 orientation 1
+5->6 axis 0 orientation 1
+5->6 axis 1 orientation 1
+6->7 axis 0 orientation 1
+6->7 axis 1 orientation 1
+7->8 axis 0 orientation 1
+7->8 axis 1 orientation 1
+8->0 axis 0 orientation 1
+8->0 axis 1 orientation 1
+PASS radius 11/50000, 5120 coefficients, minimum 8983841066152476659144979544456806186658084490234005819872744567577929064403/62377958793680124995089519046652362586670723104355324413412078377762816000000000 ~ 0.000144022684292, 6->7 axis 1 face -1 k=0 mask=12
+Loss on charts 0..7 <= 1846745041/5000000000, loss on chart 8 >= 5525314097/10000000000
+Entropy > 19322/100000 by the first three positive terms

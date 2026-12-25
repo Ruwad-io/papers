@@ -1,0 +1,112 @@
+cycle length 4: 1380277/1000000 < rho < 690139/500000, log rho > 0.3222834 > 0.2509
+cycle length 5: 1324717/1000000 < rho < 662359/500000, log rho > 0.2811986 > 0.2509
+cycle length 6: 1285199/1000000 < rho < 3213/2500, log rho > 0.2509134 > 0.2509
+101 leaves: cycle length 4: 16, 5: 80, 6: 5
+tiling: area with multiplicity 7/500, defects 0
+disjointness: 101 leaves, minimum separating margin 0.023031417
+faces: 2380 polynomial inequalities, 2380 Bernstein cells (max depth 9), minimum final coefficient 0.001112166
+--- loss diagnostic (exact Bernstein enclosures over whole charts) ---
+leaf   0 n=5: loss on vertices 0..3 <= 0.355196, on vertex 4 >= 0.544741 separated
+leaf   1 n=5: loss on vertices 0..3 <= 0.354039, on vertex 4 >= 0.549062 separated
+leaf   2 n=5: loss on vertices 0..3 <= 0.353932, on vertex 4 >= 0.548431 separated
+leaf   3 n=5: loss on vertices 0..3 <= 0.352772, on vertex 4 >= 0.551577 separated
+leaf   4 n=5: loss on vertices 0..3 <= 0.353947, on vertex 4 >= 0.547558 separated
+leaf   5 n=5: loss on vertices 0..3 <= 0.353597, on vertex 4 >= 0.548779 separated
+leaf   6 n=5: loss on vertices 0..3 <= 0.353423, on vertex 4 >= 0.549388 separated
+leaf   7 n=5: loss on vertices 0..3 <= 0.353336, on vertex 4 >= 0.549691 separated
+leaf   8 n=5: loss on vertices 0..3 <= 0.353322, on vertex 4 >= 0.549611 separated
+leaf   9 n=5: loss on vertices 0..3 <= 0.353395, on vertex 4 >= 0.549228 separated
+leaf  10 n=5: loss on vertices 0..3 <= 0.353542, on vertex 4 >= 0.548458 separated
+leaf  11 n=5: loss on vertices 0..3 <= 0.354071, on vertex 4 >= 0.546395 separated
+leaf  12 n=5: loss on vertices 0..3 <= 0.353424, on vertex 4 >= 0.548001 separated
+leaf  13 n=5: loss on vertices 0..3 <= 0.352717, on vertex 4 >= 0.549996 separated
+leaf  14 n=5: loss on vertices 0..3 <= 0.353985, on vertex 4 >= 0.546574 separated
+leaf  15 n=5: loss on vertices 0..3 <= 0.354108, on vertex 4 >= 0.545394 separated
+leaf  16 n=5: loss on vertices 0..3 <= 0.353458, on vertex 4 >= 0.547019 separated
+leaf  17 n=5: loss on vertices 0..3 <= 0.354004, on vertex 4 >= 0.545471 separated
+leaf  18 n=5: loss on vertices 0..3 <= 0.355400, on vertex 4 >= 0.540850 separated
+leaf  19 n=5: loss on vertices 0..3 <= 0.353428, on vertex 4 >= 0.546186 separated
+leaf  20 n=5: loss on vertices 0..3 <= 0.355210, on vertex 4 >= 0.540370 separated
+leaf  21 n=5: loss on vertices 0..3 <= 0.353948, on vertex 4 >= 0.543779 separated
+leaf  22 n=5: loss on vertices 0..3 <= 0.354044, on vertex 4 >= 0.545572 separated
+leaf  23 n=5: loss on vertices 0..3 <= 0.353397, on vertex 4 >= 0.547183 separated
+leaf  24 n=5: loss on vertices 0..3 <= 0.353369, on vertex 4 >= 0.546353 separated
+leaf  25 n=5: loss on vertices 0..3 <= 0.352660, on vertex 4 >= 0.548364 separated
+leaf  26 n=5: loss on vertices 0..3 <= 0.353340, on vertex 4 >= 0.545509 separated
+leaf  27 n=5: loss on vertices 0..3 <= 0.352736, on vertex 4 >= 0.546562 separated
+leaf  28 n=5: loss on vertices 0..3 <= 0.353310, on vertex 4 >= 0.544653 separated
+leaf  29 n=5: loss on vertices 0..3 <= 0.352601, on vertex 4 >= 0.547369 separated
+leaf  30 n=5: loss on vertices 0..3 <= 0.352486, on vertex 4 >= 0.546680 separated
+leaf  31 n=4: loss on vertices 0..2 <= 0.359356, on vertex 3 >= 0.530694 separated
+leaf  32 n=4: loss on vertices 0..2 <= 0.356369, on vertex 3 >= 0.537950 separated
+leaf  33 n=5: loss on vertices 0..3 <= 0.351248, on vertex 4 >= 0.551937 separated
+leaf  34 n=5: loss on vertices 0..3 <= 0.350568, on vertex 4 >= 0.554355 separated
+leaf  35 n=5: loss on vertices 0..3 <= 0.350229, on vertex 4 >= 0.555225 separated
+leaf  36 n=5: loss on vertices 0..3 <= 0.350459, on vertex 4 >= 0.553690 separated
+leaf  37 n=5: loss on vertices 0..3 <= 0.351026, on vertex 4 >= 0.550580 separated
+leaf  38 n=4: loss on vertices 0..2 <= 0.356324, on vertex 3 >= 0.534303 separated
+leaf  39 n=5: loss on vertices 0..3 <= 0.354998, on vertex 4 >= 0.537850 separated
+leaf  40 n=5: loss on vertices 0..3 <= 0.352603, on vertex 4 >= 0.545264 separated
+leaf  41 n=5: loss on vertices 0..3 <= 0.352496, on vertex 4 >= 0.545735 separated
+leaf  42 n=5: loss on vertices 0..3 <= 0.352151, on vertex 4 >= 0.546976 separated
+leaf  43 n=5: loss on vertices 0..3 <= 0.351980, on vertex 4 >= 0.547594 separated
+leaf  44 n=5: loss on vertices 0..3 <= 0.351894, on vertex 4 >= 0.547815 separated
+leaf  45 n=5: loss on vertices 0..3 <= 0.351950, on vertex 4 >= 0.547420 separated
+leaf  46 n=5: loss on vertices 0..3 <= 0.352092, on vertex 4 >= 0.546626 separated
+leaf  47 n=5: loss on vertices 0..3 <= 0.352607, on vertex 4 >= 0.544510 separated
+leaf  48 n=5: loss on vertices 0..3 <= 0.351977, on vertex 4 >= 0.546094 separated
+leaf  49 n=5: loss on vertices 0..3 <= 0.352537, on vertex 4 >= 0.543488 separated
+leaf  50 n=5: loss on vertices 0..3 <= 0.352574, on vertex 4 >= 0.543619 separated
+leaf  51 n=5: loss on vertices 0..3 <= 0.351943, on vertex 4 >= 0.545208 separated
+leaf  52 n=5: loss on vertices 0..3 <= 0.351908, on vertex 4 >= 0.544309 separated
+leaf  53 n=6: loss on vertices 0..4 <= 0.349800, on vertex 5 >= 0.550146 separated
+leaf  54 n=5: loss on vertices 0..3 <= 0.353767, on vertex 4 >= 0.538385 separated
+leaf  55 n=6: loss on vertices 0..4 <= 0.349722, on vertex 5 >= 0.549079 separated
+leaf  56 n=6: loss on vertices 0..4 <= 0.349382, on vertex 5 >= 0.549994 separated
+leaf  57 n=6: loss on vertices 0..4 <= 0.349603, on vertex 5 >= 0.548330 separated
+leaf  58 n=6: loss on vertices 0..4 <= 0.348539, on vertex 5 >= 0.551420 separated
+leaf  59 n=5: loss on vertices 0..3 <= 0.352267, on vertex 4 >= 0.540673 separated
+leaf  60 n=5: loss on vertices 0..3 <= 0.351299, on vertex 4 >= 0.548068 separated
+leaf  61 n=5: loss on vertices 0..3 <= 0.350103, on vertex 4 >= 0.551097 separated
+leaf  62 n=5: loss on vertices 0..3 <= 0.351229, on vertex 4 >= 0.546300 separated
+leaf  63 n=5: loss on vertices 0..3 <= 0.350028, on vertex 4 >= 0.549347 separated
+leaf  64 n=5: loss on vertices 0..3 <= 0.348784, on vertex 4 >= 0.553057 separated
+leaf  65 n=5: loss on vertices 0..3 <= 0.351156, on vertex 4 >= 0.545224 separated
+leaf  66 n=5: loss on vertices 0..3 <= 0.350817, on vertex 4 >= 0.546476 separated
+leaf  67 n=5: loss on vertices 0..3 <= 0.350648, on vertex 4 >= 0.546915 separated
+leaf  68 n=5: loss on vertices 0..3 <= 0.350755, on vertex 4 >= 0.546105 separated
+leaf  69 n=5: loss on vertices 0..3 <= 0.351032, on vertex 4 >= 0.544476 separated
+leaf  70 n=5: loss on vertices 0..3 <= 0.349951, on vertex 4 >= 0.547544 separated
+leaf  71 n=5: loss on vertices 0..3 <= 0.351175, on vertex 4 >= 0.543114 separated
+leaf  72 n=5: loss on vertices 0..3 <= 0.350561, on vertex 4 >= 0.544674 separated
+leaf  73 n=5: loss on vertices 0..3 <= 0.351136, on vertex 4 >= 0.542165 separated
+leaf  74 n=5: loss on vertices 0..3 <= 0.350521, on vertex 4 >= 0.543731 separated
+leaf  75 n=5: loss on vertices 0..3 <= 0.349870, on vertex 4 >= 0.545687 separated
+leaf  76 n=5: loss on vertices 0..3 <= 0.348624, on vertex 4 >= 0.549459 separated
+leaf  77 n=4: loss on vertices 0..2 <= 0.353114, on vertex 3 >= 0.543229 separated
+leaf  78 n=4: loss on vertices 0..2 <= 0.350272, on vertex 3 >= 0.549062 separated
+leaf  79 n=4: loss on vertices 0..2 <= 0.352972, on vertex 3 >= 0.538660 separated
+leaf  80 n=4: loss on vertices 0..2 <= 0.352530, on vertex 3 >= 0.535554 separated
+leaf  81 n=4: loss on vertices 0..2 <= 0.348033, on vertex 3 >= 0.548141 separated
+leaf  82 n=4: loss on vertices 0..2 <= 0.346629, on vertex 3 >= 0.556979 separated
+leaf  83 n=4: loss on vertices 0..2 <= 0.344160, on vertex 3 >= 0.563125 separated
+leaf  84 n=4: loss on vertices 0..2 <= 0.344634, on vertex 3 >= 0.558659 separated
+leaf  85 n=4: loss on vertices 0..2 <= 0.344235, on vertex 3 >= 0.555594 separated
+leaf  86 n=4: loss on vertices 0..2 <= 0.342201, on vertex 3 >= 0.561769 separated
+leaf  87 n=4: loss on vertices 0..2 <= 0.340447, on vertex 3 >= 0.571502 separated
+leaf  88 n=4: loss on vertices 0..2 <= 0.339767, on vertex 3 >= 0.565481 separated
+leaf  89 n=4: loss on vertices 0..2 <= 0.337503, on vertex 3 >= 0.571162 separated
+leaf  90 n=5: loss on vertices 0..3 <= 0.353996, on vertex 4 >= 0.545115 separated
+leaf  91 n=5: loss on vertices 0..3 <= 0.354058, on vertex 4 >= 0.544512 separated
+leaf  92 n=5: loss on vertices 0..3 <= 0.353731, on vertex 4 >= 0.545326 separated
+leaf  93 n=5: loss on vertices 0..3 <= 0.354045, on vertex 4 >= 0.544089 separated
+leaf  94 n=5: loss on vertices 0..3 <= 0.353717, on vertex 4 >= 0.544904 separated
+leaf  95 n=5: loss on vertices 0..3 <= 0.352803, on vertex 4 >= 0.547196 separated
+leaf  96 n=5: loss on vertices 0..3 <= 0.353703, on vertex 4 >= 0.544479 separated
+leaf  97 n=5: loss on vertices 0..3 <= 0.352519, on vertex 4 >= 0.543124 separated
+leaf  98 n=5: loss on vertices 0..3 <= 0.352346, on vertex 4 >= 0.543570 separated
+leaf  99 n=5: loss on vertices 0..3 <= 0.352575, on vertex 4 >= 0.542490 separated
+leaf 100 n=5: loss on vertices 0..3 <= 0.352256, on vertex 4 >= 0.543294 separated
+loss: 101/101 leaves separate the last excursion vertex; global max over other vertices 0.359356, global min on last vertex 0.530694
+readout: exact check 681748334585335556946067474274122965476117877724057497473919529772708821374482337/1897137590064188545819787018382342682267975428761855001222473056385648716020711424 + 17/200 < 89/200 < 60009976054407443832421684463320356563478989493148955163024479067711425473/113078212145816597093331040047546785012958969400039613319782796882727665664 - 17/200 holds on every leaf
+PASS: exact tiling, chart structure, disjointness and all covering faces, without dynacert.
