@@ -1,0 +1,44 @@
+m=6 r=3 q=8 K=4 N=48
+gates: square=4 karatsuba=106 reduce=10 rs_tree=92 inner=15 outputs=48
+variables n = 281 (inputs 6); XOR=203 AND=24; max degree in x = 2
+bounds: karatsuba <= 7*3^ceil(log2 m) = 189; rs_tree <= q r^3 (r+1)/2 = 432; inner <= q r(r-1) = 48
+n_bound(formula) = 743
+outputs match direct field arithmetic on 64 values of x (all)
+T Sidon: true (|T|=64)
+code minimum distance (enumerated) d = 10; N/d = 4.80
+
+m=18 r=5 q=32 K=8 N=320
+gates: square=13 karatsuba=1058 reduce=34 rs_tree=1924 inner=245 outputs=320
+variables n = 3612 (inputs 18); XOR=3088 AND=186; max degree in x = 2
+bounds: karatsuba <= 7*3^ceil(log2 m) = 1701; rs_tree <= q r^3 (r+1)/2 = 12000; inner <= q r(r-1) = 640
+n_bound(formula) = 14747
+outputs match direct field arithmetic on 300 values of x (random)
+
+m=54 r=6 q=64 K=18 N=768
+gates: square=40 karatsuba=4322 reduce=106 rs_tree=11788 inner=774 outputs=768
+variables n = 17852 (inputs 54); XOR=16334 AND=696; max degree in x = 2
+bounds: karatsuba <= 7*3^ceil(log2 m) = 5103; rs_tree <= q r^3 (r+1)/2 = 48384; inner <= q r(r-1) = 1920
+n_bound(formula) = 56441
+outputs match direct field arithmetic on 300 values of x (random)
+
+m=162 r=7 q=128 K=47 N=1792
+gates: square=121 karatsuba=35966 reduce=322 rs_tree=50926 inner=2247 outputs=1792
+variables n = 91536 (inputs 162); XOR=84140 AND=5442; max degree in x = 2
+bounds: karatsuba <= 7*3^ceil(log2 m) = 45927; rs_tree <= q r^3 (r+1)/2 = 175616; inner <= q r(r-1) = 5376
+n_bound(formula) = 229517
+(m>120: no direct check, counts only)
+
+m=486 r=8 q=256 K=122 N=4096
+gates: square=364 karatsuba=132414 reduce=970 rs_tree=214474 inner=6152 outputs=4096
+variables n = 358956 (inputs 486); XOR=334838 AND=19536; max degree in x = 2
+bounds: karatsuba <= 7*3^ceil(log2 m) = 137781; rs_tree <= q r^3 (r+1)/2 = 589824; inner <= q r(r-1) = 14336
+n_bound(formula) = 748463
+(m>120: no direct check, counts only)
+
+m=1458 r=10 q=1024 K=292 N=20480
+gates: square=1093 karatsuba=1072938 reduce=2914 rs_tree=1871268 inner=40970 outputs=20480
+variables n = 3011121 (inputs 1458); XOR=2833405 AND=155778; max degree in x = 2
+bounds: karatsuba <= 7*3^ceil(log2 m) = 1240029; rs_tree <= q r^3 (r+1)/2 = 5632000; inner <= q r(r-1) = 92160
+n_bound(formula) = 6991955
+(m>120: no direct check, counts only)
+

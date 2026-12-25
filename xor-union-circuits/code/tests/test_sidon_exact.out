@@ -1,0 +1,8 @@
+  prefixes of 3 nodes enumerated: 159848
+n=3: 52 leaves (affine subspaces and empty set); max Sidon size by number of nodes: {1: 2, 2: 2, 3: 4, 4: 4} | predicted {1: 2, 2: 2, 3: 4, 4: 4} | time 0s
+  prefixes of 3 nodes enumerated: 29884008
+n=4: 308 leaves (affine subspaces and empty set); max Sidon size by number of nodes: {1: 2, 2: 2, 3: 4, 4: 4} | predicted {1: 2, 2: 2, 3: 4, 4: 4} | time 135s
+n=5: 2452 leaves (affine subspaces and empty set); max Sidon size by number of nodes: {1: 2, 2: 2, 3: 4} | predicted {1: 2, 2: 2, 3: 4} | time 210s
+6-element Sidon set of F_2^4 produced with 5 nodes: True
+5-element subset with 5 nodes
+ALL CHECKS PASSED

@@ -1,0 +1,443 @@
+===== tests/test_local_lemmas.py =====
+PASS edge gadget rigidity, all pairs of nonempty subsets of F_2^2 (8 admissible pairs, 0 violations)
+PASS four-corners identity on one edge (exhaustive) (116 triples)
+PASS edge gadget forcing prescriptions 
+PASS edge gadget: no affine L with P <= L <= R 
+PASS R6 is {|z|<=2} u {C,D} and has 24 words; 18 clauses 
+PASS the only complementary pair inside R6 is {C, D} 
+PASS every site lies in exactly 9 of the 18 clauses 
+PASS forcing by ones: {1,2,3}->C, {4,5,6}->D, {1,4}->X 
+PASS P varies on all six sites 
+PASS R6 rigidity step 1 (all 64^3 decompositions) (128 admissible triples, 0 violations)
+PASS R6 rigidity step 2 (y + P <= R6 only for y = 0) 
+PASS R6 rigidity, randomized pairs (20000 pairs, 11 with P <= A+B, 0 violations)
+PASS R6: C+D+X is not in R6 (no affine L with P <= L <= R6) 
+PASS B1+B1 realises all 7 patterns on each clause but misses C, D 
+SUMMARY: ALL PASS
+===== tests/test_local_lemmas.py: exit ok =====
+===== tests/test_situations.py =====
+PASS cycle C8 [edge] situations 1-2 (n=8, |M|=47, h=1/2, 1950 pairs, 10568 complete edges seen, 0 violations)
+PASS cycle C8 [edge] situation 3 (affine factor) (750 pairs, 4142 complete edges seen, 0 violations)
+PASS cube Q3 [edge] situations 1-2 (n=8, |M|=35, h=1, 1950 pairs, 15759 complete edges seen, 0 violations)
+PASS cube Q3 [edge] situation 3 (affine factor) (750 pairs, 5347 complete edges seen, 0 violations)
+PASS K33 [edge] situations 1-2 (n=6, |M|=15, h=5/3, 1950 pairs, 11143 complete edges seen, 0 violations)
+PASS K33 [edge] situation 3 (affine factor) (750 pairs, 3483 complete edges seen, 0 violations)
+PASS Petersen [edge] situations 1-2 (n=10, |M|=76, h=1, 780 pairs, 8244 complete edges seen, 0 violations)
+PASS Petersen [edge] situation 3 (affine factor) (300 pairs, 3503 complete edges seen, 0 violations)
+PASS single edge [six] situations 1-2 (n=6, |M|=24, h=1, 1575 pairs, 155 complete edges seen, 0 violations)
+PASS single edge [six] situation 3 (affine factor) (750 pairs, 46 complete edges seen, 0 violations)
+PASS path P3 [six] situations 1-2 (n=11, |M|=338, h=1, 315 pairs, 43 complete edges seen, 0 violations)
+PASS path P3 [six] situation 3 (affine factor) (150 pairs, 10 complete edges seen, 0 violations)
+SUMMARY: ALL PASS
+===== tests/test_situations.py: exit ok =====
+===== tests/test_covering.py =====
+PASS produced set = set of derived words (4000 circuits)
+PASS covering lemma on random circuits, all thresholds t = 1..n+1 (4000 circuits over F_2^6; pieces of type 1/2/3: 4468/23684/5363; max #pieces/(2s+1) = 0.33; 0 violations)
+PASS repeated squaring: 3 sum gates give all words of F_2^8 
+PASS covering lemma on the repeated-squaring circuit 
+SUMMARY: ALL PASS
+===== tests/test_covering.py: exit ok =====
+===== tests/test_end_to_end.py =====
+PASS C8: branching circuit for Ind(G), every piece incomplete as predicted (size 35, |S|=47, h_G=1/2, 22 pieces checked)
+PASS C8: random sub-circuit #0 (size 9, |S|=19, h_G=1/2, 15 pieces checked)
+PASS C8: random sub-circuit #1 (size 9, |S|=20, h_G=1/2, 14 pieces checked)
+PASS C8: random sub-circuit #2 (size 7, |S|=14, h_G=1/2, 12 pieces checked)
+PASS Q3: branching circuit for Ind(G), every piece incomplete as predicted (size 43, |S|=35, h_G=1, 31 pieces checked)
+PASS Q3: random sub-circuit #0 (size 7, |S|=32, h_G=1, 12 pieces checked)
+PASS Q3: random sub-circuit #1 (size 5, |S|=15, h_G=1, 6 pieces checked)
+PASS Q3: random sub-circuit #2 (size 5, |S|=16, h_G=1, 9 pieces checked)
+PASS Petersen: branching circuit for Ind(G), every piece incomplete as predicted (size 73, |S|=76, h_G=1, 57 pieces checked)
+PASS Petersen: random sub-circuit #0 (size 5, |S|=13, h_G=1, 9 pieces checked)
+PASS Petersen: random sub-circuit #1 (size 7, |S|=30, h_G=1, 12 pieces checked)
+PASS Petersen: random sub-circuit #2 (size 5, |S|=23, h_G=1, 9 pieces checked)
+PASS Moebius-Kantor: branching circuit for Ind(G), every piece incomplete as predicted (size 335, |S|=1091, h_G=3/4, 296 pieces checked)
+PASS Moebius-Kantor: random sub-circuit #0 (size 7, |S|=54, h_G=3/4, 16 pieces checked)
+PASS Moebius-Kantor: random sub-circuit #1 (size 9, |S|=208, h_G=3/4, 20 pieces checked)
+PASS Moebius-Kantor: random sub-circuit #2 (size 7, |S|=134, h_G=3/4, 16 pieces checked)
+SUMMARY: ALL PASS
+===== tests/test_end_to_end.py: exit ok =====
+===== tests/test_upper_bound.py =====
+PASS repair lemma (exhaustive on random negative CNFs of width <= 3) (89095 (formula, prescription, word) triples)
+PASS (n,a)-universal set + repair is k-universal for M (120 cases)
+PASS powering construction: bias <= (n-1)/Q on all nonempty index sets (n=9, Q=1024, worst bias 0.00781 <= 0.00781)
+PASS powering construction is (n,a)-universal (a=6, 512 distinct words out of Q^2=1048576 sample points)
+PASS repaired sample space is k-universal for Ind(C9) (k=2, |S|=76, |M|=76)
+PASS size bound Q^2 < 4 n^2 4^a 
+PASS random lists of the stated size succeed with positive frequency (T=33, 179/200 successes; union bound guarantees > 0.63)
+SUMMARY: ALL PASS
+===== tests/test_upper_bound.py: exit ok =====
+===== tests/test_reset.py =====
+PASS reset circuit and swap-with-reservoir circuit = model set (negative CNFs) (400 random formulas)
+PASS reset circuit = independent sets, 1 + 3|E| nodes (200 random graphs)
+PASS mixed signs: set-to-1 analogue re-creates the forbidden word 11 
+PASS E_i(W) = W n {x_i=0} fails for W = {111} 
+PASS composed diagonal masks of the reset circuit of R6 = its 24 models 
+PASS composed masks = models whose zero set injects into the clauses (subset of M) (150 random graphs; strict subset of M in 120 of them)
+PASS unfolding of wire maps: same set, at most 5K nodes (600 circuits)
+PASS fibres of a sum = unions of sums of fibres; fibres of a union (1200 fibre checks)
+PASS hyperplane filters: W_j = union of (W_{j-1} n H_literal) gives all CNFs 
+PASS dual rail: weight-n slice of the reset-circuit set = models of an arbitrary CNF (300 random CNFs with mixed signs)
+PASS parity branching: A n {q=b} = lam(A) + (W n {q=b}) (800 checks)
+SUMMARY: ALL PASS
+===== tests/test_reset.py: exit ok =====
+===== tests/test_dnnf_and_demands.py =====
+PASS DNNF -> (union, sum)-circuit: same models, size <= 5s+2 (1500 random DNNFs)
+PASS affine space = {a} + ({0} u {b_1}) + ... + ({0} u {b_d}) 
+PASS forcing prescriptions [edge] 
+PASS forcing prescriptions [six] 
+PASS C6: one choice excludes at most 2*Delta^2 edges (worst 5, bound 8)
+PASS C6 [edge]: test words on induced matchings extend by zeros (45 demands with up to 3 edges)
+PASS C6 [six]: test words on induced matchings extend by zeros (45 demands with up to 3 edges)
+PASS Q3: one choice excludes at most 2*Delta^2 edges (worst 11, bound 18)
+PASS Q3 [edge]: test words on induced matchings extend by zeros (90 demands with up to 3 edges)
+PASS Q3 [six]: test words on induced matchings extend by zeros (90 demands with up to 3 edges)
+PASS K4: one choice excludes at most 2*Delta^2 edges (worst 6, bound 18)
+PASS K4 [edge]: test words on induced matchings extend by zeros (18 demands with up to 3 edges)
+PASS K4 [six]: test words on induced matchings extend by zeros (18 demands with up to 3 edges)
+PASS Petersen: one choice excludes at most 2*Delta^2 edges (worst 13, bound 18)
+PASS Petersen [edge]: test words on induced matchings extend by zeros (315 demands with up to 3 edges)
+PASS Petersen [six]: test words on induced matchings extend by zeros (315 demands with up to 3 edges)
+SUMMARY: ALL PASS
+===== tests/test_dnnf_and_demands.py: exit ok =====
+===== tests/test_constants.py =====
+PASS appendix: base e(4e)^(1/4)(5/4)^7 2^(-23/4) < 0.44 and series < 1 (base = 0.43735, series bound = 0.7773)
+PASS example constants: beta = 1/24, delta = 1/1008, r <= N/18816, rate formula (exponent per vertex = 5.272e-08)
+PASS r >= 1 from N = 18816 on 
+PASS bound >= 1 node first at N about 2.1e7 (N = 20848128)
+PASS bound >= N first at N about 3.9e8 (N = 388268160)
+PASS threshold constants: lower exponent k/2016 (nats), upper exponent 15k (bits) 
+PASS forms (II), (III) with t = ceil(N/4): more than N/8, 3N/8 incomplete edges 
+PASS 7 random permutations: degree <= 14, edge expansion >= 1/4 (small N, smoke test) (160/160 samples)
+SUMMARY: ALL PASS
+===== tests/test_constants.py: exit ok =====
+===== tests/test_perm_rigidity.py =====
+PASS row lemma exhaustive n=2 (1 pairs with |X|,|Y|>=2, 0 in Y)
+PASS row lemma exhaustive n=3 (3 pairs with |X|,|Y|>=2, 0 in Y)
+PASS row lemma exhaustive n=4 (6 pairs with |X|,|Y|>=2, 0 in Y)
+PASS largest affine set of unit vectors in F_2^3 has 2 elements
+PASS largest affine set of unit vectors in F_2^4 has 2 elements
+PASS largest affine set of unit vectors in F_2^5 has 2 elements
+PASS rectangle structure, n=3 exhaustive (264 pairs A,A' with 0 in A')
+PASS rectangle structure, n=4, 4000 random pairs (1992 with |B(A)|>1, 768 with a shared row)
+PASS rectangle structure, n=5, 1500 random pairs (742 with |B(A)|>1, 284 with a shared row)
+PASS rectangle structure, n=4, 154 translated product rectangles
+PASS rectangle structure, n=5, 160 translated product rectangles
+PASS rectangle structure, n=6, 164 translated product rectangles
+PASS case (I.2): max_kappa kappa^(m)(n-kappa)^(m)/n^(2m) <= 2^-m, n=5..60
+PASS case (I.1): prod_{l<m} 2/(n-l) <= 2^-m, n=5..60
+PASS case (II): 1/n^(c) <= 2^-m with c = n-3(t-1), n=5..60
+PASS case (III): prod_{l<t} 2/(n-l) <= 2^-m, n=5..60
+PASS exact count of permutations with pi(R_A) in K, pi(R_A') in K^c, n=4
+PASS permutations with two allowed columns on q rows: fraction <= prod 2/(n-l), n=4
+PASS exact count of permutations with pi(R_A) in K, pi(R_A') in K^c, n=5
+PASS permutations with two allowed columns on q rows: fraction <= prod 2/(n-l), n=5
+PASS exact count of permutations with pi(R_A) in K, pi(R_A') in K^c, n=6
+PASS permutations with two allowed columns on q rows: fraction <= prod 2/(n-l), n=6
+PASS exact count of permutations with pi(R_A) in K, pi(R_A') in K^c, n=7
+PASS permutations with two allowed columns on q rows: fraction <= prod 2/(n-l), n=7
+PASS row lemma, all pairs of subsets of F_2^3 with at least 2 elements each (12 pairs with X+Y inside the unit vectors)
+INFO  n : exponent log2(1/bound)/n for t = floor(n/4)+1, and for the best t
+INFO     8 : 0.4430 (t=3)   0.4430 (t=3)
+INFO    16 : 0.3547 (t=5)   0.3547 (t=5)
+INFO    32 : 0.3042 (t=9)   0.3111 (t=11)
+INFO    64 : 0.2776 (t=17)   0.3390 (t=21)
+INFO   128 : 0.2639 (t=33)   0.3259 (t=41)
+INFO   256 : 0.2570 (t=65)   0.3192 (t=81)
+INFO   512 : 0.2535 (t=129)   0.3237 (t=165)
+PASS every piece has at most n! 2^(-ceil(t/2)) <= n! 2^(-n/8) elements for t = floor(n/4)+1 (n = 8..512)
+PASS eps=1/4: every piece has at most n! * 2 * 4^(-m), m = ceil(t/2), t = floor((1-eps)n/3)+1, for all n from 12 to 399
+PASS piece bound (I) on 41 explicit rectangles with rows of type A, A' and shared (largest ratio |Q|/bound = 0.500)
+SUMMARY perm_rigidity: 28 passed, 0 failed
+===== tests/test_perm_rigidity.py: exit ok =====
+===== tests/test_perm_circuits.py =====
+PASS DP circuit n=1 produces Perm_n with 3 nodes <= n2^n+n^2 = 3
+PASS DP circuit n=2 produces Perm_n with 10 nodes <= n2^n+n^2 = 12
+PASS DP circuit n=3 produces Perm_n with 27 nodes <= n2^n+n^2 = 33
+PASS DP circuit n=4 produces Perm_n with 66 nodes <= n2^n+n^2 = 80
+PASS DP circuit n=5 produces Perm_n with 155 nodes <= n2^n+n^2 = 185
+PASS DP circuit n=6 produces Perm_n with 358 nodes <= n2^n+n^2 = 420
+PASS transposition circuit n=1 produces Perm_n with 1 nodes = 1+n(n-1)/2
+PASS transposition circuit n=2 produces Perm_n with 2 nodes = 1+n(n-1)/2
+PASS transposition circuit n=3 produces Perm_n with 4 nodes = 1+n(n-1)/2
+PASS transposition circuit n=4 produces Perm_n with 7 nodes = 1+n(n-1)/2
+PASS transposition circuit n=5 produces Perm_n with 11 nodes = 1+n(n-1)/2
+PASS transposition circuit n=6 produces Perm_n with 16 nodes = 1+n(n-1)/2
+PASS transposition circuit n=7 produces Perm_n with 22 nodes = 1+n(n-1)/2
+PASS covering (row variation) of the DP circuit, n=3 t=1: 6 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=3 t=2: 6 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=3 t=3: 3 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=4 t=1: 6 pieces, forms ['I']
+PASS covering (row variation) of the DP circuit, n=4 t=2: 6 pieces, forms ['I']
+PASS covering (row variation) of the DP circuit, n=4 t=3: 12 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=4 t=4: 4 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=5 t=1: 10 pieces, forms ['I']
+PASS covering (row variation) of the DP circuit, n=5 t=2: 10 pieces, forms ['I']
+PASS covering (row variation) of the DP circuit, n=5 t=3: 40 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=5 t=4: 20 pieces, forms ['II']
+PASS covering (row variation) of the DP circuit, n=5 t=5: 5 pieces, forms ['II']
+PASS covering lemma with row variation on 4500 random circuit/threshold pairs (forms seen: ['I', 'II', 'III'])
+PASS largest affine subspace inside Perm_3 has 2 elements (so >= 3 affine pieces are needed)
+PASS Perm_3 has a plain circuit with 5 nodes (three pairs)
+PASS 0 is not in Perm_3 (excludes the 4-node shape (a u b)+(a u b))
+SUMMARY perm_circuits: 29 passed, 0 failed
+===== tests/test_perm_circuits.py: exit ok =====
+===== tests/test_2cnf_resets.py =====
+PASS retraction lemma sigma_l(Mod G) = Mod(G) n {l}: all satisfiable 2-CNFs on 3 variables (85824 pairs)
+PASS construction = Mod(F), <= m+1 nodes: all 2^18 2-CNFs on 3 variables (26365 satisfiable, 235779 unsatisfiable detected)
+PASS construction on random 2-CNFs with 2..9 variables (2049 satisfiable instances)
+PASS class (*): 8239 random satisfiable instances (7757 with clauses of mixed signs)
+PASS negative CNFs: the construction specialises to the reset circuit of Observation 6.1
+PASS mixed 3-CNFs: the recipe fails on 2865 of 3000 random satisfiable instances (as expected)
+PASS expansion into (union, sum, Z_i)-circuits: correct, at most 1+m(2n+5) nodes (1184 instances)
+PASS W = Mod(x1&x2 -> x3): W n {x3=0} is the image of W under none of the 4096 affine maps of F_2^3
+PASS ... but it is the union of two reset images Z_1Z_3(W) u Z_2Z_3(W)
+INFO  pairs (W, l) on 3 variables with W n {l} a nonempty proper subset: 1350; not the image of W under one 'set' map: 336; under no affine map at all: 24
+PASS single-map filtering fails for 24 of 1350 pairs (W,l) on 3 variables
+SUMMARY 2cnf_resets: 10 passed, 0 failed
+===== tests/test_2cnf_resets.py: exit ok =====
+===== tests/test_wiremaps.py =====
+PASS orbit circuits for 250 random permutation groups on <= 7 points (unions <= N(N-1)/2)
+PASS ranges of 400 random quadratic maps F_2^m -> F_2^n produced with m+1 nodes
+PASS affine hull computed bottom-up = true affine hull, 13700 nodes of random circuits with wire maps (4276 singletons detected)
+PASS 3-SAT <-> 0 in the range of the quadratic map (300 3-CNFs, 226 satisfiable)
+PASS the circuit with n+m+1 nodes produces a set containing 0 iff F is satisfiable (40 instances, 30 satisfiable)
+PASS 3-SAT <-> membership of 1^m in a plain circuit with 4n-1 nodes (300 instances, 223 satisfiable)
+PASS F' has the model 1...1, and another model iff F is satisfiable (300 instances, 244 satisfiable)
+PASS any N words are produced with 1+ceil(log2 N) nodes over F_2^N (ambient dimension must be charged)
+PASS projection on k coordinates computed node by node (plain circuits, 1500 instances)
+PASS with wire maps the projection of an input does not determine the projection of its image
+PASS one linear map decodes every word that agrees with a codeword outside < d coordinates (303 codes)
+PASS deleting reset nodes changes the produced words on the reset coordinates only (1500 circuits)
+PASS span of the degree-k monomial vectors computed bottom-up, and k-bit prescriptions read from it: 3518 nodes of random circuits with wire maps (1642 satisfiable prescriptions)
+SUMMARY wiremaps: 13 passed, 0 failed
+===== tests/test_wiremaps.py: exit ok =====
+===== tests/test_write_programs.py =====
+PASS chain argument on 72 write-programs for codes with d>=3 (7187 paths, 72 programs with several paths per word): the word is a function of the sequence of cut nodes
+PASS with a cut size violating 2a<d the sequence does not determine the word on 17 of these programs (hypothesis used)
+PASS Claim A: two tails with at most a written coordinates act identically (56 triples)
+PASS unions and single-coordinate flips produce every linear code with at most 1+k(N+1) nodes
+PASS the cube F_2^n is produced by a write-program with 2n+1 nodes
+PASS union bound constant: 16 e^3 / 700 = 0.4591 < 1/2, sum_u theta^u = 0.8488 < 1
+PASS sparse checks: weight 8, N/2 rows, dimension >= N/2; a set met exactly once by a check is no codeword support
+PASS a check of weight w becomes w-2 XOR-3 constraints with w-3 new variables; the model set is a code with the same dimension and at least the same distance
+PASS floor(N'/a)+1 <= 5000 for N >= 70704, hence s >= 2^(N/10000) - 1
+PASS floor(N/a)+1 <= 1402 for N >= 1.4e6, hence s > 2^(N/2804) - 1 for the code itself
+SUMMARY write_programs: 10 passed, 0 failed
+===== tests/test_write_programs.py: exit ok =====
+===== tests/test_merge_checks.py =====
+PASS (2^{n/8}-1)/2 >= 1 exactly for n >= 13 (n <= 2000)
+PASS (2^{n/8}-1)/2 >= n exactly for n >= 55 (n <= 2000)
+PASS (2^{n/8}-1)/2 >= n^2 exactly for n >= 119 (n <= 2000)
+PASS Theorem 1.2(b): every inequality of the proof holds for n >= 2^{3+1/(3eps)} (11 values of eps, no failure)
+PASS min_{y>=4} 2^{y/3}/y = 0.6281 >= 5/8, so eps n >= 8 eps 2^{1/(3 eps)} >= 5
+PASS n!/r! >= 4^m exactly for eps in {1/4,1/5,1/6,1/8}, all n from the threshold to 1500
+PASS integer formula for t = floor((1-eps)n/3)+1 at eps = 1/4
+PASS eps=0.05: the form-(II) estimate fails for some n < 2^{3+1/(3eps)} = 813 (e.g. n = 76) and holds above it
+PASS d >= 3 implies ceil(d/2)-1 >= d/4
+PASS d = 2 does not (hypothesis d >= 3 used)
+PASS n >= 2N >= 1400 (N >= 700) and d > n/700 give d >= 3
+PASS syntactically read-once NBP -> write-program with <= 2n+1+2e nodes, same set (400 random programs)
+PASS a program testing x_0 twice on a path is not simulated (accepts [], write-program produces [1])
+PASS Ind(G) is produced by a write-program with 2N+1+3|E| nodes (200 random graphs, N <= 8)
+SUMMARY merge_checks: 14 passed, 0 failed
+===== tests/test_merge_checks.py: exit ok =====
+===== tests/test_sidon_sets.py =====
+m=2: irreducible poly 0b111, |S_m|=4, Sidon=True
+m=3: irreducible poly 0b1011, |S_m|=8, Sidon=True
+m=4: irreducible poly 0b10011, |S_m|=16, Sidon=True
+m=5: irreducible poly 0b100101, |S_m|=32, Sidon=True
+m=6: irreducible poly 0b1000011, |S_m|=64, Sidon=True
+m=7: irreducible poly 0b10000011, |S_m|=128, Sidon=True
+m=2, N=8: code distance 3; T=E(S_m): |T|=4, P1 min dist 3, P2 min 4-sum weight 5
+m=2, N=9: code distance 4; T=E(S_m): |T|=4, P1 min dist 4, P2 min 4-sum weight 6
+m=3, N=12: code distance 3; T=E(S_m): |T|=8, P1 min dist 3, P2 min 4-sum weight 3
+m=3, N=13: code distance 4; T=E(S_m): |T|=8, P1 min dist 4, P2 min 4-sum weight 4
+m=3, N=16: code distance 5; T=E(S_m): |T|=8, P1 min dist 5, P2 min 4-sum weight 5
+Sidon sets of size >=3 in F_2^4: 5376
+sum-rigidity: 7600 pairs (X,Y) with X(+)Y inside a Sidon set checked, violations: 0
+ALL PASS
+===== tests/test_sidon_sets.py: exit ok =====
+===== tests/test_sidon_plain.py =====
+random plain circuits with Sidon output (after a random linear map): 42379; bound |T| <= 2s+1 always holds; largest ratio |T|/(2s+1) = 0.571
+m=2: |S_m| = 4, lower bound (|S_m|-1)/2 = 1.5, union of singletons: 7 nodes
+m=3: |S_m| = 8, lower bound (|S_m|-1)/2 = 3.5, union of singletons: 15 nodes
+m=4: |S_m| = 16, lower bound (|S_m|-1)/2 = 7.5, union of singletons: 31 nodes
+m=5: |S_m| = 32, lower bound (|S_m|-1)/2 = 15.5, union of singletons: 63 nodes
+ALL PASS
+===== tests/test_sidon_plain.py: exit ok =====
+===== tests/test_sidon_sum_elimination.py =====
+part A (general affine maps allowed: False): 60000 random circuits, 24305 with Sidon output, elimination correct in 24305, 6490 contain a sum of two sets of size >=2, 92 where both translates are needed
+part B (general affine maps allowed: True): 60000 random circuits, 24580 with Sidon output, elimination correct in 24580, 6594 contain a sum of two sets of size >=2, 87 where both translates are needed
+part C (sanity): 564 circuits with non-Sidon output and a sum of two sets of size >=2; the replacement changes the output in 227
+ALL PASS
+===== tests/test_sidon_sum_elimination.py: exit ok =====
+===== tests/test_sidon_elimination_exhaustive.py =====
+circuits with <= 5 nodes over F_2^3 enumerated: 2475312; with Sidon output and a sum node: 139503 (a sum of two sets of size >= 2 in 9130); replacements checked: 195675; output always unchanged
+ALL PASS
+===== tests/test_sidon_elimination_exhaustive.py: exit ok =====
+===== tests/test_sidon_awp_recursion.py =====
+random programs generated: 52430; kept (Sidon output of distance >=3, |T|>=3): 1500 (with a>=2: 15); largest |T| = 5
+words certified and decoded: 4604; pairs of light paths checked in the four-word lemma: 2493 (exchanges seen: 0)
+case A: 2488, case A at an alive leaf: 2054, case B2: 62, case B (recursion): 158, max recursion depth 2; paths with a flip on the live part: 1474
+ALL PASS
+===== tests/test_sidon_awp_recursion.py: exit ok =====
+===== tests/test_sidon_awp_planted.py =====
+m=2, N=8, code distance >= 3, Sidon distance of T: 3: done
+m=2, N=9, code distance >= 4, Sidon distance of T: 4: done
+m=2, N=12, code distance >= 5, Sidon distance of T: 5: done
+m=3, N=12, code distance >= 3, Sidon distance of T: 4: done
+m=3, N=13, code distance >= 4, Sidon distance of T: 4: done
+m=3, N=16, code distance >= 5, Sidon distance of T: 5: done
+m=3, N=18, code distance >= 6, Sidon distance of T: 6: done
+planted programs: 220 (accepted moves 3351, largest program 46 nodes); words certified and decoded: 1237
+pairs of light paths checked in the four-word lemma: 7175 (exchanges seen: 48)
+case A: 1221, alive leaf: 0, case B2: 16, case B: 20, max recursion depth 2; paths with a flip on the live part: 66
+ALL PASS
+===== tests/test_sidon_awp_planted.py: exit ok =====
+===== tests/test_sidon_full_pipeline.py =====
+planted (U,(+),Z)-circuits: 240, of which 28 contain a sum of two sets of size >= 2; sums eliminated, output unchanged in all
+proof of Theorem 10.11 executed on the eliminated programs: 1340 words certified and decoded, 2808 pairs in the four-word lemma (80 exchanges), case B 13, case B2 12
+ALL PASS
+===== tests/test_sidon_full_pipeline.py: exit ok =====
+===== tests/test_sidon_cnf_and_wiremaps.py =====
+(a) Phi_3^1: degree 2, irreducible over F_2: True
+(a) Phi_3^2: degree 6, irreducible over F_2: True
+(a) Phi_3^3: degree 18, irreducible over F_2: True
+(a) Phi_3^4: degree 54, irreducible over F_2: True
+(a) Phi_3^5: degree 162, irreducible over F_2: True
+(b) RS(q=4,K=1) o Hadamard: N=16, dim=2, distance 8 >= 8: True
+(b) RS(q=4,K=2) o Hadamard: N=16, dim=4, distance 6 >= 6: True
+(b) RS(q=4,K=3) o Hadamard: N=16, dim=6, distance 4 >= 4: True
+(b) RS(q=4,K=4) o Hadamard: N=16, dim=8, distance 2 >= 2: True
+(b) RS(q=8,K=1) o Hadamard: N=64, dim=3, distance 32 >= 32: True
+(b) RS(q=8,K=2) o Hadamard: N=64, dim=6, distance 28 >= 28: True
+(c) gate clauses define the gates: True
+(c) m=2: N=8, code distance >= 3, Sidon distance of T: 3; 3-CNF with n=26 variables, 80 clauses, max width 3; projection of models = E(S_m): True; max ANF degree of a variable in x: 2
+(d) m=2: wire-map circuit with 3 nodes over F_2^26 produces Mod(F_m): True
+(c) m=3: N=12, code distance >= 4, Sidon distance of T: 4; 3-CNF with n=43 variables, 135 clauses, max width 3; projection of models = E(S_m): True; max ANF degree of a variable in x: 2
+(d) m=3: wire-map circuit with 4 nodes over F_2^43 produces Mod(F_m): True
+(c) m=4: N=20, code distance >= 6, Sidon distance of T: 6; 3-CNF with n=101 variables, 362 clauses, max width 3; projection of models = E(S_m): True; max ANF degree of a variable in x: 2
+(d) m=4: wire-map circuit with 5 nodes over F_2^101 produces Mod(F_m): True
+(e) m=6: |T|=64, Sidon distance of T = 20 >= 20: True
+(e) m=6: r=3, q=8, K=4, N=q^2=64, distance >= 20 > N/4: True; variables n=297, 55 m^2 = 1980, n < 55 m^2: True; encoder agrees with direct encoding of (x,x^3) on the words checked: True
+(e) m=18: r=5, q=32, K=8, N=q^2=1024, distance >= 400 > N/4: True; variables n=5766, 55 m^2 = 17820, n < 55 m^2: True; encoder agrees with direct encoding of (x,x^3) on the words checked: True
+(e) m=54: r=6, q=64, K=18, N=q^2=4096, distance >= 1504 > N/4: True; variables n=37929, 55 m^2 = 160380, n < 55 m^2: True; encoder agrees with direct encoding of (x,x^3) on the words checked: True
+ALL PASS
+===== tests/test_sidon_cnf_and_wiremaps.py: exit ok =====
+===== tests/test_wm_counting.py =====
+encoding of 500 random WM circuits has the stated length and decodes to a circuit producing the same set: True
+N=10, n'=N: circuits with <= 2^N/(5n'^2) = 2 nodes number at most 2^549, against 2^(2^N) = 2^1024 subsets; log2 of the fraction of producible subsets <= -475
+N=16, n'=N: circuits with <= 2^N/(5n'^2) = 51 nodes number at most 2^28715, against 2^(2^N) = 2^65536 subsets; log2 of the fraction of producible subsets <= -36821
+N=24, n'=N: circuits with <= 2^N/(5n'^2) = 5825 nodes number at most 2^7153677, against 2^(2^N) = 2^16777216 subsets; log2 of the fraction of producible subsets <= -9623539
+N=32, n'=N: circuits with <= 2^N/(5n'^2) = 838860 nodes number at most 2^1806905465, against 2^(2^N) = 2^4294967296 subsets; log2 of the fraction of producible subsets <= -2488061831
+Sidon subsets of T_0 (N=420, |T_0| = 2^105): s = 2^(N/4)/(5N^2) ~ 2^85.2 gives log2(#circuits) - log2(#subsets) <= 103.7-bit number minus 2^105: True
+Sidon subsets of T_0 (N=840, |T_0| = 2^210): s = 2^(N/4)/(5N^2) ~ 2^188.2 gives log2(#circuits) - log2(#subsets) <= 208.7-bit number minus 2^210: True
+PASS
+===== tests/test_wm_counting.py: exit ok =====
+===== tests/test_wm_reformulation.py =====
+(a) 389 random satisfiable 3-CNFs (n <= 8): range of x0 + F(x)(x + x0) = Mod(F), output bits are CNF/DNF as stated: True
+(b) 200 random circuits: Tseitin models = graph, projection = range(C), width <= 3: True
+PASS
+===== tests/test_wm_reformulation.py: exit ok =====
+===== tests/test_wm_chain_normal_form.py =====
+chain normal form: 1472 random union-only circuits (n'<=4, s<=11, fan-out, empty leaves, affine wire maps): lam(S_out) = output of the chain, pure final states, s'<=3s, w<=3s(n'+1), D within bound, chain = circuit with D+1 nodes: True
+Corollary 11.6 pipeline: 300 random circuits with sum nodes and Sidon output (>=4 words): elimination keeps lam(S), chain reproduces it: True
+PASS
+===== tests/test_wm_chain_normal_form.py: exit ok =====
+===== tests/test_wm_chain_controls.py =====
+chain normal form: 1472 random union-only circuits (n'<=4, s<=11, fan-out, empty leaves, affine wire maps): lam(S_out) = output of the chain, pure final states, s'<=3s, w<=3s(n'+1), D within bound, chain = circuit with D+1 nodes: True
+Corollary 11.6 pipeline: 300 random circuits with sum nodes and Sidon output (>=4 words): elimination keeps lam(S), chain reproduces it: True
+PASS
+===== tests/test_wm_chain_controls.py: exit ok =====
+===== tests/test_wm_inverse.py =====
+m=3: chain with m=3 union nodes produces {(x,x^-1): x!=0}: True; graph of x^(2^m-2) (with 0) is Sidon: True
+m=4: chain with m=4 union nodes produces {(x,x^-1): x!=0}: True; graph of x^(2^m-2) (with 0) is Sidon: False
+m=5: chain with m=5 union nodes produces {(x,x^-1): x!=0}: True; graph of x^(2^m-2) (with 0) is Sidon: True
+m=6: chain with m=6 union nodes produces {(x,x^-1): x!=0}: True; graph of x^(2^m-2) (with 0) is Sidon: False
+m=7: chain with m=7 union nodes produces {(x,x^-1): x!=0}: True; graph of x^(2^m-2) (with 0) is Sidon: True
+PASS
+===== tests/test_wm_inverse.py: exit ok =====
+===== tests/test_wm_transvections.py =====
+m=2: n=26 variables, 80 clauses; circuit with 1 leaf, 2 unions, 43 elementary unary nodes (bound m+(n-m)m(m+1)/2 = 74) produces Mod(F_m): True; projection on the 8 output variables is a Sidon set of distance 3
+m=3: n=43 variables, 135 clauses; circuit with 1 leaf, 3 unions, 91 elementary unary nodes (bound m+(n-m)m(m+1)/2 = 243) produces Mod(F_m): True; projection on the 12 output variables is a Sidon set of distance 4
+m=4: n=101 variables, 362 clauses; circuit with 1 leaf, 4 unions, 357 elementary unary nodes (bound m+(n-m)m(m+1)/2 = 974) produces Mod(F_m): True; projection on the 20 output variables is a Sidon set of distance 6
+m=5: n=165 variables, 605 clauses; circuit with 1 leaf, 5 unions, 761 elementary unary nodes (bound m+(n-m)m(m+1)/2 = 2405) produces Mod(F_m): True; projection on the 24 output variables is a Sidon set of distance 6
+PASS
+===== tests/test_wm_transvections.py: exit ok =====
+===== tests/test_wm_perm_chain.py =====
+(a) random permutation chains: N, m, exact Sidon distance of 3 samples
+    N=  32 m=6  |T|=  64  Sidon distances [4, 4, 4]  (N/12 = 2.7)
+    N=  48 m=7  |T|= 128  Sidon distances [6, 8, 6]  (N/12 = 4.0)
+    N=  64 m=8  |T|= 256  Sidon distances [10, 10, 10]  (N/12 = 5.3)
+    N=  96 m=8  |T|= 256  Sidon distances [20, 22, 20]  (N/12 = 8.0)
+    N= 128 m=8  |T|= 256  Sidon distances [32, 32, 32]  (N/12 = 10.7)
+(b) exact union bound < 1 for every N in [24, 599]: True; and at the 57 sample points in [600, 6000]: True
+    entropy form 2(N+1)2^(2m-(1-H(1/4))N) + (N+1)2^(4m-(H(1/4)-H(1/12))N) < 1 for every N in [445, 100000]; at N=600 the two terms are 2^-3.0 and 2^-29.2; exponents per coordinate 1/6-(1-H(1/4)) = -0.02206, 1/3-(H(1/4)-H(1/12)) = -0.06413
+PASS
+===== tests/test_wm_perm_chain.py: exit ok =====
+===== tests/test_merge2_checks.py =====
+PASS Cor 1.9: inputs+(i)-(iv) <= 5m^2, qr(2m-1) < 64m^2/3, rq^2 < 256m^2/9 for m = 2*3^l, l = 2..8
+PASS Cor 1.9: 5 + 64/3 + 256/9 = 493/9 < 55
+PASS Cor 1.9: the addendum's chain m + 5m^2 + (493/9)m^2 < 55m^2 is false (m = 18)
+PASS Cor 1.9: F_18 built literally has n = 5766 < (493/9) m^2 = 17748; encoder correct
+PASS Cor 1.9: F_54 built literally has n = 37929 < (493/9) m^2 = 159732; encoder correct
+PASS Sec 1.5: 2^((m-3)/9)/3 = 1.06, 16.9, 6.9e4 for m = 18, 54, 162 (m=18: 1.058, m=54: 16.93, m=162: 6.935e+04, m=486: 4.766e+15)
+PASS Sec 1.5: the bound is below n for m = 18, 54 (measured n) and m = 162 (n > 2.5e5), above 55 m^2 for m = 486
+PASS Cor 10.15(a): 2^(N/84)/4 = 8 at N = 420
+PASS Prop 11.11: 1 + 2m + (55m^2 - m)m(m+1)/2 < 30 m^4 for 18 <= m < 3000
+PASS Prop 11.11: with the measured n of F_18
+PASS Thm 11.5(c): Hadamard code produced by a chain of width w+1, its 2^w output coordinates are pairwise distinct (w <= 6), so rc >= 2^w
+PASS Sec 11.4: invertible matrices are products of at most n^2 transvections (134 random invertible matrices, n <= 8)
+PASS Sec 11.4: an exchange of two coordinates is a product of three transvections
+PASS Thm 11.2(a): the circuit for x0 + F(x)(x + x0) has at most 4n + l nodes
+PASS Thm 11.2(c), (ii)=>(iii): range complexity at most 3 sigma + 2
+PASS Thm 11.2(c), (iii)=>(i): sum_{w<=3} C(2n,w) <= (2n+1)^3 for n <= 200
+PASS Rem 11.10: the chain of width < 2^(2b+2)+N, length N(b+2), produces the support (200 random sources, N <= 6, b <= 2)
+PASS Rem 11.10: rectangles inside {<x,z>=0} have at most 2^(N/2) words, |set| > 2^(N-1) (N <= 6)
+PASS Thm 11.1: N 2^(N/3) + 1 <= 2^N/10 (N >= 10), N 2^(N/12) + 1 <= 2^(N/4)/10 (N >= 420), 4n'+2 <= 2n'^2
+PASS Lemma 10.14: H(1/10) < 0.47 and H(1/10) < 1/2
+PASS Cor 10.15 and Cor 1.9: a > N/21 (N >= 420), a > N/9 (N >= 256), 9 sqrt(55) < 67, constants
+PASS Thm 11.12: d >= 50, a >= N/25, ceil(N/a) <= 25, constants, union bound < 0.07 at N = 600
+SUMMARY merge2_checks: 22 passed, 0 failed
+===== tests/test_merge2_checks.py: exit ok =====
+===== tests/test_rank_removal_lemma.py =====
+lemma + connectivity OK on 3000 random chains; Sidon outputs checked against Thm 2: 1256
+===== tests/test_rank_removal_lemma.py: exit ok =====
+===== tests/test_rank_one_sidon.py =====
+rank<=1: largest Sidon |T| found per D: {1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 6}  bound D*(2^r-1)+1 = {1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7}
+rank<=2: largest Sidon |T| found per D: {1: 2, 2: 4, 3: 7, 4: 8, 5: 8, 6: 8}  bound D*(2^r-1)+1 = {1: 4, 2: 7, 3: 10, 4: 13, 5: 16, 6: 19}
+===== tests/test_rank_one_sidon.py: exit ok =====
+===== tests/test_rank_parabola.py =====
+Gold m=3: |T|=8 Sidon=True ranks=[1, 2, 3]  rank-1 chains need D >= 7;  with D=m steps some rank >= 2
+   inversion m=3: Sidon=True ranks=[6, 6, 6] (+1 union with the point 0)
+Gold m=5: |T|=32 Sidon=True ranks=[1, 2, 3, 4, 5]  rank-1 chains need D >= 31;  with D=m steps some rank >= 3
+   inversion m=5: Sidon=True ranks=[10, 10, 10, 10, 10] (+1 union with the point 0)
+Gold m=7: |T|=128 Sidon=True ranks=[1, 2, 3, 4, 5, 6, 7]  rank-1 chains need D >= 127;  with D=m steps some rank >= 5
+   inversion m=7: Sidon=True ranks=[14, 14, 14, 14, 14, 14, 14] (+1 union with the point 0)
+Gold m=9: |T|=512 Sidon=True ranks=[1, 2, 3, 4, 5, 6, 7, 8, 9]  rank-1 chains need D >= 511;  with D=m steps some rank >= 6
+   inversion m=9: Sidon=True ranks=[18, 18, 18, 18, 18, 18, 18, 18, 18] (+1 union with the point 0)
+===== tests/test_rank_parabola.py: exit ok =====
+===== tests/test_avoid_nc0_to_chain.py =====
+t1: 300 random NC0_k instances (n<=10, k<=4, N=n+1..n+6), D=n, max width 120
+t1_nc0_to_chain: PASS
+===== tests/test_avoid_nc0_to_chain.py: exit ok =====
+===== tests/test_avoid_encoding.py =====
+t2a: degree-3 AIK encoding checked on 27 random BPs, ell = 1..5 (|r| up to 14):  ok
+t2a: NC0 version (sum decomposition) checked; localities observed [0, 1, 2, 3, 4, 5]: ok
+t2a_aik_perfect: PASS
+===== tests/test_avoid_encoding.py: exit ok =====
+===== tests/test_avoid_reduction.py =====
+t2b: 40 random chains (D=2,w=2,N=3); encoded map has 17 inputs -> 18 outputs (stretch N-D=1 kept); 40 instances with range != F_2^3
+t2b_reduction: PASS
+===== tests/test_avoid_reduction.py: exit ok =====
+===== tests/test_avoid_inner_product.py =====
+n=1: |T|=3 log2|T|=1.585 width=4 length=4 seed bits=2 range==T_n: True
+n=2: |T|=10 log2|T|=3.322 width=6 length=6 seed bits=4 range==T_n: True
+n=3: |T|=36 log2|T|=5.170 width=8 length=8 seed bits=6 range==T_n: True
+n=4: |T|=136 log2|T|=7.087 width=10 length=10 seed bits=8 range==T_n: True
+n=5: |T|=528 log2|T|=9.044 width=12 length=12 seed bits=10 range==T_n: True
+n=6: |T|=2080 log2|T|=11.022 width=14 length=14 seed bits=12 range==T_n: True
+n=7: |T|=8256 log2|T|=13.011 width=16 length=16 seed bits=14 range==T_n: True
+t3_inner_product: PASS
+===== tests/test_avoid_inner_product.py: exit ok =====
+===== overall: ALL PASSED =====
