@@ -1,0 +1,8 @@
+aux_3(par_4) = 1   (found with 8 clauses; 0s)
+aux_3(par_5) = 2   (found with 12 clauses; 0s)
+aux_3(par_6) = 3   (found with 16 clauses; 1s)
+aux_3(par_7) = 4   (found with 20 clauses; 13s)
+aux_3(th2_4) = 0   (found with 4 clauses; 0s)
+aux_3(th2_5) = 2   (found with 7 clauses; 0s)
+aux_3(th2_6) = 3   (found with 9 clauses; 0s)
+(th2_7 and th3 runs stopped at the session time limit; not reported)

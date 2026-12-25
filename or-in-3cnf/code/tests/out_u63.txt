@@ -1,0 +1,6 @@
+n=6 h=3: no encoding with 1 clauses
+n=6 h=3: no encoding with 2 clauses
+n=6 h=3: no encoding with 3 clauses
+n=6 h=3: no encoding with 4 clauses
+n=6 h=3: no encoding with 5 clauses
+n=6 h=3: no encoding with 6 clauses

@@ -1,0 +1,4 @@
+n=10000 mode=unique: aux=227 (H_or=227), clauses=231871, max length=3
+n=10000 mode=count: aux=227 (H_or=227), clauses=11465, max length=3
+n=1000000 mode=unique: aux=1692 (H_or=1692), clauses=75613031, max length=3
+n=1000000 mode=count: aux=1692 (H_or=1692), clauses=1015826, max length=3

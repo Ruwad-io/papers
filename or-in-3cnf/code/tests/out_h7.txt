@@ -1,0 +1,1 @@
+h=7 no hidden triples: W>=14 bound=14 status=OPTIMAL |M|=14
