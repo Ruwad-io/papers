@@ -1,0 +1,22 @@
+1 mismatches 0
+('empty', 'none in box', 'direct') 6
+('empty', 'none in box', 'quotient') 21
+('nonempty', 'witness', 'direct') 19
+('nonempty', 'witness', 'quotient') 14
+2 mismatches 0
+('empty', 'none in box', 'direct') 5
+('empty', 'none in box', 'quotient') 16
+('nonempty', 'witness', 'direct') 23
+('nonempty', 'witness', 'quotient') 16
+far witness [[3, -4, -1, -1], [4, 0, -3, 2], [-1, 2, -2, -4]] ['0', '2', '2', '2'] None
+3 mismatches 0
+('empty', 'none in box', 'direct') 7
+('empty', 'none in box', 'quotient') 20
+('nonempty', 'none in box', 'direct') 1
+('nonempty', 'witness', 'direct') 22
+('nonempty', 'witness', 'quotient') 10
+4 mismatches 0
+('empty', 'none in box', 'direct') 5
+('empty', 'none in box', 'quotient') 24
+('nonempty', 'witness', 'direct') 26
+('nonempty', 'witness', 'quotient') 5

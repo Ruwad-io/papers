@@ -1,0 +1,3 @@
+(a) P=z^2-4, T=86194: N = T^2: True, o*N^1.5 = 1.7182 (>= 0.6)
+(b) P=z^2-2: largest N^1.5 * o found over 200 hill climbs = 0.0000 (must be <= 0)
+ELEVEN CHECK PASSED

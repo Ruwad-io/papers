@@ -1,0 +1,7 @@
+scores: ['2649/8192', '1303/4096', '-6735/8192', '-39/256']
+shortest error among a=b+1 / a=b texts of length < 400: (24, 23, 5, 1) [-0.01773735715899486508230640356540719663629113603027757543 +/- 1.38e-57]
+one a, no b: wrong from c = 61 [-0.13338315 +/- 4.56e-11]
+accept: certified for every length when the winner has >= 1.13 x the loser + 1; patterns excluded: 256
+   error found at (1.075, (215, 200, 570))
+reject: certified for every length when the winner has >= 1.0 x the loser + 1; patterns excluded: 256
+   error found at None
