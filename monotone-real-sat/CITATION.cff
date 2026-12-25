@@ -8,8 +8,8 @@ authors:
     email: abonur@ruwad.io
     orcid: "https://orcid.org/0009-0005-2774-8718"
 doi: "10.5281/zenodo.25446129"
-version: "v3"
-date-released: "2026-12-22"
+version: "v4"
+date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/Ruwad-io/papers/tree/main/monotone-real-sat"
 keywords:
