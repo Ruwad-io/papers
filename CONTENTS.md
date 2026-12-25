@@ -66,7 +66,7 @@ An analog solver that replaces search by a flow can get stuck: open sets of star
 
 [Folder](analog-sat-trap/) · [10.5281/zenodo.25458765](https://doi.org/10.5281/zenodo.25458765)
 
-**[Satisfiability on the lines of F_p^k is governed by the cap-set exponent](complete-instances/paper/main.pdf)**
+**[Satisfiability on the lines of F<sub>p</sub><sup>k</sup> is governed by the cap-set exponent](complete-instances/paper/main.pdf)**
 
 Satisfiability with one clause on every line of 𝔽<sub>p</sub><sup>k</sup> is NP-complete, and the exponent of our algorithm is optimal under a weak exponential-time hypothesis.
 
@@ -86,7 +86,7 @@ Ising ground states and Max-Cut are solvable in polynomial time when the smalles
 
 [Folder](ising-minus-two/) · [10.5281/zenodo.25435833](https://doi.org/10.5281/zenodo.25435833)
 
-**[Vertex sets with prescribed induced-degree parities: the optimal lower bound 2^(n/2)](parity-sets/paper/main.pdf)**
+**[Vertex sets with prescribed induced-degree parities: the optimal lower bound 2<sup>n/2</sup>](parity-sets/paper/main.pdf)**
 
 Every graph without isolated vertices has at least 2<sup>n/2</sup> vertex sets with prescribed induced-degree parities, and stars show this is tight.
 

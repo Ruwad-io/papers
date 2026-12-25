@@ -44,7 +44,7 @@ Each paper has its own folder, which stands alone:
 |---|---|---|
 | [How many auxiliary variables does a 3-CNF need to express a long disjunction?](or-in-3cnf/paper/main.pdf) | [`or-in-3cnf`](or-in-3cnf/)<br>[text](or-in-3cnf/paper/) · [code](or-in-3cnf/code/) · [Lean](or-in-3cnf/lean/) | [10.5281/zenodo.25435858](https://doi.org/10.5281/zenodo.25435858) |
 | [Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai](analog-sat-trap/paper/main.pdf) | [`analog-sat-trap`](analog-sat-trap/)<br>[text](analog-sat-trap/paper/) · [code](analog-sat-trap/code/) | [10.5281/zenodo.25458765](https://doi.org/10.5281/zenodo.25458765) |
-| [Satisfiability on the lines of F_p^k is governed by the cap-set exponent](complete-instances/paper/main.pdf) | [`complete-instances`](complete-instances/)<br>[text](complete-instances/paper/) · [code](complete-instances/code/) · [Lean](complete-instances/lean/) | [10.5281/zenodo.25458092](https://doi.org/10.5281/zenodo.25458092) |
+| [Satisfiability on the lines of F<sub>p</sub><sup>k</sup> is governed by the cap-set exponent](complete-instances/paper/main.pdf) | [`complete-instances`](complete-instances/)<br>[text](complete-instances/paper/) · [code](complete-instances/code/) · [Lean](complete-instances/lean/) | [10.5281/zenodo.25458092](https://doi.org/10.5281/zenodo.25458092) |
 
 ### Networks and magnets
 
@@ -52,7 +52,7 @@ Each paper has its own folder, which stands alone:
 |---|---|---|
 | [Explicit basins of attraction for lossy networks of grid-forming inverters](inverter-network-basins/paper/main.pdf) | [`inverter-network-basins`](inverter-network-basins/)<br>[text](inverter-network-basins/paper/) · [code](inverter-network-basins/code/) · [Lean](inverter-network-basins/lean/) | [10.5281/zenodo.25577968](https://doi.org/10.5281/zenodo.25577968) |
 | [Max-Cut and Ising ground states near smallest eigenvalue -2: polynomial up to 2.021, NP-hard beyond 2.086](ising-minus-two/paper/main.pdf) | [`ising-minus-two`](ising-minus-two/)<br>[text](ising-minus-two/paper/) · [code](ising-minus-two/code/) · [Lean](ising-minus-two/lean/) | [10.5281/zenodo.25435833](https://doi.org/10.5281/zenodo.25435833) |
-| [Vertex sets with prescribed induced-degree parities: the optimal lower bound 2^(n/2)](parity-sets/paper/main.pdf) | [`parity-sets`](parity-sets/)<br>[text](parity-sets/paper/) · [code](parity-sets/code/) · [Lean](parity-sets/lean/) | [10.5281/zenodo.25435430](https://doi.org/10.5281/zenodo.25435430) |
+| [Vertex sets with prescribed induced-degree parities: the optimal lower bound 2<sup>n/2</sup>](parity-sets/paper/main.pdf) | [`parity-sets`](parity-sets/)<br>[text](parity-sets/paper/) · [code](parity-sets/code/) · [Lean](parity-sets/lean/) | [10.5281/zenodo.25435430](https://doi.org/10.5281/zenodo.25435430) |
 
 ### Chemistry and oscillations
 
