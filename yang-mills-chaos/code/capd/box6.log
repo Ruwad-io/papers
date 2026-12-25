@@ -1,0 +1,3 @@
+EDGE 6 5 sigma 1 face_margin 141.84122353273943 strip_margin 0.34393507792127287
+BOX 6 cells 192 fails 0 T_inf 17.486565900842589 T_sup 17.630526757696625 order 20 grid 8 maxdepth 30
+VERDICT PROVED

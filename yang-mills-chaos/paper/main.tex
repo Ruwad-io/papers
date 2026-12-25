@@ -1,0 +1,640 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=1.1in]{geometry}
+\definecolor{ink}{HTML}{213554}
+\definecolor{ocean}{HTML}{006869}
+\definecolor{rust}{HTML}{A34522}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\htop}{h_{\mathrm{top}}}
+\newcommand{\flow}{\Phi}
+\newcommand{\YM}{\mathrm{YM}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\raggedbottom
+\begin{document}
+\title[Entropy of classical Yang--Mills mechanics]{A lower bound for topological entropy in classical\\ homogeneous SU(2) Yang--Mills mechanics}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{22 December 2026 (version 4)}
+\begin{abstract}
+For each positive energy $E$ and coupling $g\ne0$, the homogeneous classical
+SU(2) equations in temporal gauge admit a compact invariant set on the Gauss
+constraint surface with topological entropy at least $0.060185\,(2g^2E)^{1/4}$.
+We certify nine covering relations for the planar quartic oscillator at one
+energy, around a homoclinic excursion and its time reversal. A symmetry
+preserving the oriented section doubles both. The resulting symbolic factor has
+entropy $\log\rho\approx0.5587$ per return, where $\rho>1$ solves
+$\rho^4=\rho^3+4$. Box-wise interval bounds on the first-return times and a
+pressure equation convert this into a bound per unit of physical time. Two
+independent implementations, the CAPD library and the dynacert verifier,
+certify all nine relations. The same bound holds
+on the quotient by global colour rotations and for the time record of the
+electric energy in one fixed spatial direction. A finite window of sufficiently
+frequent exact samples identifies the reduced state. Given the oriented
+return times, one noisy electric measurement per return recovers the
+entire symbolic itinerary with explicit error bounds.
+\end{abstract}
+\maketitle
+
+\section{Introduction: the dynamical statement}
+
+Spatially constant Yang--Mills fields obey a Hamiltonian system with finitely many degrees of freedom, which has long been studied as a model of chaos in gauge theory \cite{Sav}. Rigorous statements about this chaos are scarce. We prove one: for every positive energy and every nonzero coupling, the SU(2) system has a compact invariant set with positive topological entropy, with an explicit lower bound per unit of physical time. The proof is computer-assisted. It reduces the flow to a planar quartic oscillator, certifies nine covering relations for a return map, and converts entropy per return into entropy per unit of time. The last two sections show that one electric signal carries the same entropy and that its symbols can be read with bounded error.
+
+Write $A_i\in\R^3$ for the three colour vectors of a spatially constant
+gauge potential in temporal gauge, $i=1,2,3$, and $B_i=\dot A_i$. We use
+the Hamiltonian and constraint
+\begin{equation}\label{ym}
+ H_{\YM}=\frac12\sum_i |B_i|^2+
+ \frac{g^2}2\sum_{i<j}|A_i\times A_j|^2,\qquad
+ \sum_i A_i\times B_i=0.
+\end{equation}
+We use natural logarithms and the entropy of the time-one map on a specified
+compact invariant set. The energy surface itself need not be compact.
+\begin{theorem}\label{main}
+For every real $g\ne0$ and $E>0$, the Hamiltonian flow of \eqref{ym} has a
+compact invariant set $\Lambda_E$ on the constraint surface at energy $E$ with
+\[
+  \htop(\flow_1|_{\Lambda_E}) \ \ge\ 0.060185\,(2g^2E)^{1/4}.
+\]
+The first-return map to the section of Section~2 has entropy at least
+$0.5587$ per return on the corresponding compact invariant set.
+One can take both $A$ and $B$ diagonal with zero third row on this set.
+\end{theorem}
+
+The homogeneous reduction has a long history \cite{Sav}. The questions of
+additional first integrals \cite{Ziglin,Yoshida} and of stable islands are
+distinct from the entropy question. Dahlqvist and Russberg \cite{DR} found
+stable orbits in the planar potential. Moreno Mej\'ia \cite{KAM} reports
+a computer-assisted KAM stability result for a period-nine orbit.
+Contopoulos and Harsoula \cite{CH} compute families of periodic orbits near
+this potential. Bhatt, Nenmeli and Vaidya \cite{BNV} study numerically the
+chaos of the SU(2) matrix model, whose potential also has quadratic and cubic
+terms. We found no earlier rigorous lower bound for the entropy of the
+planar quartic flow.
+Our result concerns a subsystem and gives no estimate of the measure of
+chaotic initial conditions.
+
+Butler \cite[Theorem 1.2 and equations (6)--(7)]{Butler} proves existence
+of horseshoes on an open set of coadjoint orbits for a related Hamiltonian.
+The saddle-centre reduction used there includes quadratic terms. We work
+directly with the pure quartic potential.
+Section~\ref{signal} proves that one electric signal retains the full
+entropy of the constructed subsystem after global colour reduction.
+Quantization and the mass gap are outside the scope of this result.
+
+\section{Reduction to a planar return}
+
+Regard the rows of $A$ as the vectors $A_i$. The potential is invariant
+under $A\mapsto RAO^{\mathsf T}$ with $R,O\in O(3)$, since the sum of
+squared cross products is the sum of squares of all two-row, two-column
+minors, equivalently
+$\big((\operatorname{tr}AA^{\mathsf T})^2-\operatorname{tr}((AA^{\mathsf T})^2)\big)/2$.
+The gradient commutes with these orthogonal actions. Thus simultaneous
+fixed subspaces for position and velocity are invariant. Taking $R=O$
+diagonal with independent signs gives the diagonal model, with potential
+$\tfrac{g^2}2\sum_{i<j}q_i^2q_j^2$. The constraint holds termwise. Imposing
+also $R=\operatorname{diag}(1,1,-1)$, $O=I$ leaves the plane $q_3=p_3=0$.
+
+On this plane $(q,p)\mapsto(gq,gp)$ conjugates the equations to those of
+\begin{equation}\label{ham}
+ H(q,p)=\tfrac12(p_1^2+p_2^2)+\tfrac12q_1^2q_2^2
+\end{equation}
+at energy $g^2 E$ without changing time. All solutions are complete because
+energy bounds the speed. For $S_a(q,p)=(aq,a^2p)$, $a>0$, direct substitution
+gives $H\circ S_a=a^4H$ and $\flow_t S_a=S_a\flow_{at}$ for this planar flow.
+Taking $a=(2g^2 E)^{1/4}$ transports the level $1/2$ to $g^2E$. The entropy
+on the transported compact set is multiplied by $a$, by the time-scaling
+law for flows (equivalently, rescale the length of the orbit segments in
+the continuous-time separated-set definition).
+
+Henceforth $H=1/2$. On the section $q_1=q_2$, $p_1>p_2$ use the chart
+\begin{equation}\label{chart}
+  (x,P)\longmapsto(x,x,P+\pi,P-\pi),\qquad
+  \pi=\sqrt{1/2-P^2-x^4/2}>0 .
+\end{equation}
+The inverse reads $x=q_1$ and $P=(p_1+p_2)/2$. Write $F$ for the first
+return to this oriented section, $\tau$ for its time. Since
+$\dot q_1-\dot q_2=2\pi$ on the section, the crossing is transverse.
+An intermediate tangency would have both $q_1=q_2$ and $p_1=p_2$.
+This plane is invariant by exchange symmetry, so uniqueness excludes any
+such tangency. At any returning point the crossings on the compact time
+segment are therefore isolated and finite. The implicit function theorem
+tracks them in order, and away from small crossing windows the section
+function is bounded away from zero. Thus $F$ and $\tau$ are continuous
+locally wherever the return exists.
+
+\begin{lemma}\label{sym}
+In these coordinates $F(-z)=-F(z)$ and $\tau(-z)=\tau(z)$, with the
+domain of the first return invariant under negation.
+\end{lemma}
+\begin{proof}
+The involution $(q_1,q_2)\mapsto(-q_2,-q_1)$, applied also to the
+velocity pair, preserves the Hamiltonian and the
+quantity $q_1-q_2$. It preserves the orientation of every crossing and
+acts on \eqref{chart} by $(x,P)\mapsto(-x,-P)$.
+\end{proof}
+
+\section{From finite coverings to flow entropy}
+
+Take parallelograms $N_v=c_v+M_v Q$ with $Q=[-1,1]^2$ and $M_v$ invertible.
+For a proposed edge $v\to w$ let
+$f=M_w^{-1}(F(c_v+M_v\zeta)-c_w)$.
+We use two sufficient tests for a planar covering relation \cite{ZG}.
+For some sign $\sigma=\pm1$ depending on the edge, require
+\begin{align}
+ \sigma s f_1(s,y)&>1 && (s=\pm1,\ |y|\le1),\label{faces}\\
+ |f_1(\zeta)|&>1\ \ \text{or}\ \ |f_2(\zeta)|<1 &&(\zeta\in Q).\label{strip}
+\end{align}
+The second test allows the image to bend out of the horizontal strip
+when it is already beyond the left or right side of the target.
+
+\begin{proposition}\label{coding}
+Suppose the $N_v$ are pairwise disjoint, $F$ is defined on their union
+and $\tau\le T$ there. If \eqref{faces}--\eqref{strip} hold along every
+edge of a finite strongly connected graph with adjacency matrix $D$ and
+spectral radius $\rho>1$, then there are compact invariant sets $K$ on the
+section and $\Lambda$ in the energy level with
+\[
+  \htop(F|_K)\ge\log\rho,\qquad
+  \htop(\flow_1|_\Lambda)\ge(\log\rho)/T .
+\]
+Suppose moreover that every cycle of the graph passes through one vertex $0$,
+that the graph is a bouquet (two first-return cycles at $0$ share no other vertex),
+and that $\tau\le T_v$ on $N_v$. For a first-return cycle $\ell$ at $0$ put
+$T(\ell)=\sum_{v\in\ell}T_v$, each vertex counted once. If $s_*>0$ solves
+$\sum_\ell e^{-s_*T(\ell)}=1$, then $\htop(\flow_1|_\Lambda)\ge s_*$.
+\end{proposition}
+\begin{proof}
+Here is a direct proof of realization. For a closed walk of length $m$
+index edges and variables cyclically. Denote the local maps and signs by
+$f^i,\sigma_i$ and put $C(t)=\max(-1,\min(t,1))$. On $Q^m$ update all
+variables simultaneously by
+\[
+ x_i' = C\big(x_i-\sigma_i(f^i_1(x_i,y_i)-x_{i+1})\big),
+ \qquad y_{i+1}'=C(f^i_2(x_i,y_i)).
+\]
+Brouwer gives a fixed point. At either endpoint of the $x_i$ interval
+\eqref{faces} moves the coordinate strictly away from that endpoint.
+Thus $|x_i|<1$, forcing $f^i_1=x_{i+1}$. By \eqref{strip} the second
+coordinate is also unclipped. This realizes the walk by a periodic orbit.
+
+Every finite admissible word extends to a closed walk by strong connectivity.
+In the compact product of the union of boxes indexed by $\mathbb Z$, impose
+the closed equations $F(z_i)=z_{i+1}$ and allowed transitions. Each prescribed
+bi-infinite path is realized by compactness applied to its finite windows.
+Let $K$ be the projection to index zero. Then $F(K)=K$, and $F$ is injective
+there since two different previous hits of the same point would contradict
+minimality of the longer return time. Thus $F|_K$ is a homeomorphism.
+Disjointness gives a continuous itinerary map onto the two-sided shift,
+so the shift entropy $\log\rho$ is a lower bound.
+
+The positive continuous roof $\tau$ on $K$ has a positive minimum. Its
+suspension maps onto the compact invariant set
+$\Lambda=\{\flow_s z:z\in K,\ 0\le s\le\tau(z)\}$.
+Representatives with $0\le s<\tau(z)$ have unique images since a second
+representation would insert an earlier oriented hit. The resulting continuous
+bijection from the compact suspension is a conjugacy. For $0<\epsilon<\log\rho$
+choose an ergodic base measure of entropy at least $\log\rho-\epsilon$
+by the variational principle and ergodic decomposition. By Abramov's
+formula \cite[Theorem 4.1.4]{FH} its suspension has time-one entropy at
+least $(\log\rho-\epsilon)/T$. Letting $\epsilon$ decrease to zero proves
+the second bound.
+
+For the weighted bound let $\Sigma$ be the two-sided vertex shift of the graph,
+$\pi:K\to\Sigma$ the itinerary map and $\varphi(x)=T_{x_0}$. Since $\pi$ is
+continuous and onto, any $\sigma$-invariant $\nu$ lifts: pick a probability
+$\mu_0$ with $\pi_*\mu_0=\nu$, average $F^k_*\mu_0$ over $0\le k<n$ and take a
+weak-$*$ limit $\mu$. It is $F$-invariant with $\pi_*\mu=\nu$, so
+$h_\mu(F)\ge h_\nu(\sigma)$ and $\int\tau\,d\mu\le\int\varphi\,d\nu$.
+Abramov's formula gives
+$\htop(\flow_1|_\Lambda)\ge h_\mu(F)/\int\tau\,d\mu\ge h_\nu(\sigma)/\int\varphi\,d\nu$.
+The potential $-s\varphi$ depends on one coordinate. Since cylinders of
+length $n$ form a generating cover, its pressure is
+$\lim_n\frac1n\log\sum_w e^{-sS_n\varphi(w)}$ over admissible words $w$ of length
+$n$ \cite[Chapter~9]{Wal82}, that is the logarithm of the spectral radius of the
+matrix $A_s$ with entries $e^{-sT_v}$ on the edges $v\to w$. For a bouquet,
+$\det(I-zA_s)=1-\sum_\ell z^{|\ell|}e^{-sT(\ell)}$, whose smallest positive root
+is $1/\rho(A_s)$ by Perron--Frobenius. The sum is increasing in $z$, so
+$\rho(A_{s_*})=1$ and the pressure of $-s_*\varphi$ vanishes. By the variational
+principle for pressure \cite[Chapter~9]{Wal82}, for each $\epsilon>0$ some
+invariant $\nu$ has $h_\nu(\sigma)-s_*\int\varphi\,d\nu>-\epsilon$. Hence
+$h_\nu(\sigma)/\int\varphi\,d\nu>s_*-\epsilon/\min_vT_v$. Letting $\epsilon\to0$
+gives the claim.
+\end{proof}
+
+\section{Seven input boxes and their reflections}\label{certificate}
+
+The input file \texttt{code/reversible.json} gives all centres $c_j$ and
+matrices $M_j$ as exact dyadic rationals. Boxes $0$--$3$ are those of a
+preliminary five-relation computation (\texttt{code/symmetric.json}). A numerical search near a
+candidate homoclinic excursion suggested them, and $c_0=(0,0)$ exactly.
+Boxes $4$--$6$ follow the time reversal of the same excursion.
+
+The map $S(q_1,q_2,p_1,p_2)=(q_2,q_1,-p_2,-p_1)$ preserves $H$ and reverses
+time. It preserves $q_1=q_2$ and $p_1-p_2$, hence the oriented section, and acts
+on \eqref{chart} by $(x,P)\mapsto(x,-P)$. Thus $F^{-1}=SFS$ where defined. If an
+orbit visits $N_0,N_1,N_2,N_3,N_0$, a reversed orbit passes near
+$S N_3,SN_2,SN_1$ in this order. We took $N_6,N_5,N_4$ to be $SN_3,SN_2,SN_1$
+with the two matrix columns exchanged, so that the first column again
+follows the expanding direction. The first column of $N_6$ was then divided
+by four and the second multiplied by about $0.8$. The full-size box $SN_3$
+fails test \eqref{strip} near two of its corners. Reversibility is used only
+to place the boxes. All relations below are verified directly.
+No homoclinic intersection, eigenvector estimate or claim of hyperbolicity
+enters the argument. Table~\ref{tab:coords} gives outward bounds on the
+projections, obtained by adding and subtracting the absolute row sums of
+$M_j$ from $c_j$.
+
+\begin{table}[ht]
+\centering
+\caption{Section data. Centres are rounded for display only. The last
+column is an upper bound for the first-return time on the box, from the
+CAPD run of Section~\ref{replay}.}
+\label{tab:coords}
+\begin{tabular}{crrllc}
+\toprule
+Box & $10^3 c_{j,1}$ & $10^3 c_{j,2}$ & Range of $10^3 x$ & Range of $10^3P$ & $T_j$\\
+\midrule
+$0$ & $0$ & $0$ & $[-0.803,\,0.803]$ & $[-0.422,\,0.422]$ & $7.42506$\\
+$1$ & $-1.73322$ & $-0.91148$ & $[-2.536,\,-0.930]$ & $[-1.334,\,-0.489]$ & $7.43707$\\
+$2$ & $-223.89118$ & $-112.79556$ & $[-224.730,\,-223.053]$ & $[-113.140,\,-112.451]$ & $17.78442$\\
+$3$ & $12.03954$ & $-6.33146$ & $[11.236,\,12.843]$ & $[-6.753,\,-5.909]$ & $7.42598$\\
+$4$ & $-1.73322$ & $0.91148$ & $[-2.536,\,-0.930]$ & $[0.489,\,1.334]$ & $7.42504$\\
+$5$ & $-223.89118$ & $112.79556$ & $[-224.730,\,-223.053]$ & $[112.451,\,113.140]$ & $7.43042$\\
+$6$ & $12.03954$ & $6.33146$ & $[11.618,\,12.461]$ & $[6.110,\,6.553]$ & $17.63053$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{section}
+\caption{Local view of the five closest boxes (rounded) and the graph
+of guaranteed transitions. The barred symbols are images under
+$(x,P)\mapsto(-x,-P)$. Each arrow represents one first return.}
+\label{fig:section}
+\end{figure}
+
+\begin{lemma}[Interval calculation]\label{computed}
+On $N_0\cup\dots\cup N_6$ the first oriented return exists, with
+$\tau\le T_j$ on $N_j$ for the values of Table~\ref{tab:coords}. Tests
+\eqref{faces}--\eqref{strip} hold for the nine edges
+\[
+  0\to0,\quad 0\to1\to2\to3\to0,\quad 0\to6\to5\to4\to0 .
+\]
+\end{lemma}
+The verification of this lemma is detailed in Section~\ref{replay}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $N_{\bar j}=-N_j$ for $j=1,\dots,6$.
+Table~\ref{tab:coords} separates all thirteen sets by their $x$ or $P$
+ranges, including pairs from different excursions; the exact check is in
+\texttt{code/bornes}. Since $-N_0=N_0$, Lemma~\ref{sym} reflects the
+two four-edge walks into $0\to\bar1\to\bar2\to\bar3\to0$ and
+$0\to\bar6\to\bar5\to\bar4\to0$. In charts with reflected centres and
+unchanged matrices the new local map is $-f(-\zeta)$, which satisfies the
+same tests with the same sign. Return times are unchanged.
+
+The graph in Figure~\ref{fig:section} is a bouquet: a loop at $0$ and four
+excursions of four returns. A right eigenvector has value $1$ at $0$ and
+values $\rho^{-3},\rho^{-2},\rho^{-1}$ in order on each excursion, so the
+spectral radius solves $\rho^4=\rho^3+4$, with a unique root above one.
+For $r=874201/500000$ exact arithmetic gives $r^4-r^3-4<0$, and the series
+$2\operatorname{arctanh}((r-1)/(r+1))$, truncated after positive terms, gives
+$\log\rho>\log r>0.5587$. This is the bound per return.
+
+For the bound per unit time, the two excursions of each type have the
+total return-time bounds $T_0+T_1+T_2+T_3\le40.07253$ and
+$T_0+T_6+T_5+T_4\le39.91105$. The weighted part of
+Proposition~\ref{coding} applies with
+\[
+  e^{-sT_0}+2e^{-40.07253\,s}+2e^{-39.91105\,s}=1 .
+\]
+At $s=12037/200000=0.060185$ the left side exceeds one, by rational lower
+bounds for $e^{-x}$ (truncated Taylor series after an odd term, with
+halving and squaring). The left side decreases in $s$, so $s_*>0.060185$.
+For comparison, the cruder bound $(\log\rho)/\max_jT_j$ gives $0.0314$, and the
+preliminary computation gave $0.024204$. The reduction in Section~2 completes the proof.
+\end{proof}
+
+\section{Verification of the interval calculation}\label{replay}
+
+\subsection{Domain and chart}
+For each source square the verifier checks both exit faces and all of $Q$.
+It starts the interior test with an $8\times8$ grid of closed squares.
+On each cell $Z$, let $S$ enclose $c_v+M_v Z$ and $s_0$ be the centre
+of $S$. An interval Newton inclusion for
+$P^2+\pi^2+x^4/2-1/2=0$ with positive $\pi$ verifies the lift of $S$
+to \eqref{chart}. Strict inclusion gives existence for each parameter
+in $S$ and positivity gives uniqueness on the chosen branch.
+
+Put $e=(0,0,1,-1)^\top$ and let $W$ have columns
+$(1,1,0,0)^\top,(0,0,1,1)^\top$. With $b$ a dyadic approximation to
+$\nabla\pi(s_0)$ the lifted cell lies in
+\[
+  Ws_0+e\pi(s_0)+(W+eb^\top)(S-s_0)
+       +e(\nabla\pi(S)-b)^\top(S-s_0).
+\]
+Here $\nabla\pi(S)$ is enclosed by implicit differentiation. This is the
+mean-value theorem, valid for any $b$. The code rounds $b$ to a $2^{-40}$
+grid and checks exact binary64 representation of the initial matrix by
+rational arithmetic.
+
+\subsection{Validated propagation}
+For $X$ the Hamiltonian vector field and step $h$, interval Picard inclusions
+for a tube $U$ and derivative tube $V$ take the form
+\[
+ X_0+[0,h]X(U)\subset\operatorname{int}U,\qquad
+ I+[0,h]DX(U)V\subset\operatorname{int}V,
+\]
+where $X_0$ encloses the initial states. These enclose the solutions and
+their variational matrices throughout the step by the first-exit argument.
+Taylor terms through degree nine use the initial enclosures and the
+degree-ten remainder uses the tubes. The code controls wrapping by writing
+the moving set as $c+B R$. If $J$ encloses the step derivative on its hull,
+a centre $m$ and change of basis $Q_*$ give new coordinates enclosed by
+\[
+ (Q_*^{-1}JB)R+ Q_*^{-1}\big(\flow_h(c)-m\big).
+\]
+The computed basis is treated as an exact floating matrix. Its inverse
+is enclosed by a Neumann bound using $\delta\ge
+\|I-Q_*^\top Q_*\|_\infty$, $\delta<1/2$ and error at most
+$\|Q_*^\top\|_\infty\delta/(1-\delta)$ from the transpose.
+Products of the factors $Q_*^{-1}JB$ transport derivatives between bases.
+
+\subsection{First hit and image}
+Write $a=(1,-1,0,0)^\top$ and $G(z)=a^\top z$.
+Departure requires a positive normal velocity where the initial tube
+meets the plane. Subsequent tubes either miss the plane, cross with
+negative orientation, or require a positive-velocity check. On a
+positive-velocity window starting at $z$ with $G(z)<0$, a hit lies in
+$-G(z)/(a^\top X(U))$ relative to the window start. A strictly positive
+lower velocity bound that carries even the last point to the plane by
+the window end proves existence and uniqueness. A window spanning
+several steps uses a common positive lower bound and a strictly positive
+final section function. Earlier positive hits are excluded up to this
+window. With $z_*$ the hit and $z_0$ the initial point of the flight,
+differentiation of $G(z_*)=0$ gives the ambient hitting derivative
+\[
+ \left(I-\frac{X(z_*)a^\top}{a^\top X(z_*)}\right)D\flow_{\tau}(z_0),
+\]
+where the derivative on the right holds time fixed. Composition with
+the lift, projection and chart matrices encloses $Df$. Direct and
+mean-value images are intersected. Target inverses use rational elimination.
+
+\subsection{Acceptance and reproduction}
+The face check bounds $\sigma s f_1-1$ below.
+For each square cell it suffices to bound one of $f_1-1,-1-f_1$ or
+$1-|f_2|$ strictly above zero throughout that cell. A failed enclosure
+on a coarse box gives no positive evidence. Both children of any
+subdivision must pass, with a maximum recursion depth of twelve.
+The common time bound is taken over successful enclosures.
+
+\subsection{Two independent implementations}
+The description above is that of the open-source dynacert verifier,
+\url{https://github.com/Ruwad-io/dynacert}. We ran it from a clean archive of commit
+\texttt{a3e33dd}, built with its
+lock file, on \texttt{code/reversible.json}; the report is
+\texttt{code/replay\_reversible.json}: \texttt{proved}, all nine relations, disjoint input, smallest margin $0.0233$ (edge $2\to3$), common time bound $\tau<17.93751$.
+
+A second program, \texttt{code/capd/ym\_cover.cpp}, shares no code with
+dynacert. It uses the CAPD library~\cite{CAPD}, version~6.1, with the
+$C^0$ Lohner method, a high-order enclosure and Taylor order~$20$. Each cell
+$Z$ of $Q$ is lifted to the energy level by the mean-value form
+$\mathrm{lift}(s_0)+D\mathrm{lift}(S)M(Z-\zeta_0)$, written as an affine set
+$x_0+Cr_0+r$ that lies exactly in the hyperplane $q_1=q_2$. CAPD's
+Poincar\'e map to $\{q_1-q_2=0\}$ in the direction of increasing $q_1-q_2$
+then encloses the first oriented return and its time. CAPD stops with an
+error if a step enclosure meets the section where the normal velocity can
+vanish, so every crossing it passes is transverse and no oriented hit is
+missed. Cells start on an $8\times8$ grid and are bisected along $\zeta_1$
+(and along $\zeta_2$ only below width $2^{-16}$) until they pass; the two
+faces are checked as segments. The program printed \texttt{VERDICT PROVED}
+for all seven source boxes. The smallest strip margins are $0.14$ (edge
+$5\to4$) and $0.25$ (edge $3\to0$); the face margins exceed $98$. The
+time bounds of Table~\ref{tab:coords} are the largest upper endpoints of
+the CAPD return-time enclosures. The runs used 128 to 336 accepted cells per box and took a few
+minutes per box on one core.
+
+Both programs certify the nine covering relations and the disjointness.
+The box-wise time bounds $T_j$ of Table~\ref{tab:coords}, and hence the
+constant $0.060185$, come from the CAPD run alone. Dynacert certifies the
+common bound $\tau<17.93751$, which with Proposition~\ref{coding} gives
+$0.5587/17.93751>0.0311$ independently of CAPD. The CAPD programs are x86-64
+binaries (CAPD~6.1 with the filib interval library, \texttt{-frounding-math}),
+run under Rosetta~2 on Apple silicon; \texttt{code/capd/rounding\_test.cpp}
+checks that directed rounding is active in this build. Lemma~\ref{computed}
+holds subject to the correctness of these interval implementations and their
+floating-point environment. The exact arithmetic
+for disjointness and for the two entropy constants is in
+\texttt{code/bornes} (Rust, rational arithmetic) and its output in
+\texttt{code/bornes.txt}. No formal verification is claimed.
+
+\section{Entropy in one electric signal}\label{signal}
+
+Take the compact set $\Lambda_E$ of Theorem~\ref{main}. Fix the spatial axes
+and write $D$ for its saturation under simultaneous global colour rotations
+$O\in SO(3)$ of all $A_i,B_i$. This is a compact invariant set since the
+action commutes with the flow. Consider the continuous record
+\[
+  \mathcal E(z)(t)=|B_1(\flow_t z)|^2,\qquad t\in\R,
+\]
+with uniform convergence on compact time intervals, and let $\sigma$ be
+translation of a record by one unit of time. This observable is twice
+the electric energy in the first spatial direction. It is invariant
+under the residual spatially constant gauge action in temporal gauge.
+
+\begin{proposition}\label{observed}
+The record system $(\mathcal E(D),\sigma)$ is topologically conjugate
+to the time-one map on $D/SO(3)$. Both have entropy equal to
+$\htop(\flow_1|_{\Lambda_E})$. In particular both satisfy the lower
+bound in Theorem~\ref{main}.
+\end{proposition}
+
+\begin{proof}
+Before the scaling of Section~2 write $x,y$ for the two active
+diagonal slots of the potential. Then
+\[
+ x''=-g^2xy^2,\qquad y''=-g^2yx^2,\qquad \mathcal E=(x')^2.
+\]
+Every complete bounded solution of positive energy has both coordinates
+changing sign. Indeed, if $x\ge0$ on $\R$, then $x$ is concave and bounded
+on the whole line, hence constant. Either $x=0$ and $y$ is affine, or
+$y=0$. Boundedness forces zero energy in either case. Apply the same
+argument to $-x$ and to the other slot.
+
+Suppose two solutions in $\Lambda_E$ have the same record.
+Real analyticity and $(x_1')^2=(x_2')^2$ give $x_2'=\pm x_1'$ with
+one sign on the whole line. After a coordinate reflection we have
+$x_2=x_1+c$. If $c\ne0$, the sign change gives an open interval
+where the two coordinates have opposite signs. Their equal second
+derivatives must vanish there by the equations. This forces both
+second slots to vanish on the interval, impossible by analyticity and
+the sign change. Thus $c=0$. Now $y_1^2=y_2^2$ wherever $x_1\ne0$.
+Analyticity gives a single relative sign for the second slot as well.
+Hence the record map restricted to $\Lambda_E$ has fibres of size at
+most four, including velocities.
+
+For clarity, a continuous factor between compact metric systems with
+at most four points per fibre preserves topological entropy. Given an
+open cover of the source and a block length $l$, each fibre lies in the
+union of at most four elements of the $l$-step joined cover. By compactness
+this union contains the inverse image of a neighbourhood in the factor.
+Take a finite cover by these neighbourhoods. Over each element of its
+$n$-step join under the $l$th power, at most $4^n$ source names of length
+$nl$ suffice to cover the inverse image. The source entropy for the
+original cover is at most the factor entropy plus $(\log 4)/l$, by the
+power rule. Let $l$ increase and use monotonicity under factors.
+
+Finally, the two sign choices $\epsilon_1,\epsilon_2$ act on the diagonal
+representatives by the colour rotation
+$\operatorname{diag}(\epsilon_1,\epsilon_2,\epsilon_1\epsilon_2)$.
+Thus the continuous factor from $D/SO(3)$ onto
+$\mathcal E(D)=\mathcal E(\Lambda_E)$ is injective. It is a homeomorphism
+by compactness. The fibre argument applied to $\Lambda_E$ gives the
+claimed entropy equality.
+\end{proof}
+
+In fact a finite window of exact measurements suffices.
+\begin{proposition}\label{samples}
+There is an integer $m\ge1$ independent of $g,E$ such that, for each
+compact set $D$ above, there is $\ell>0$ with the following property.
+The values of $\mathcal E$ at any $m$ distinct times in $[0,\ell]$
+embed $D/SO(3)$ in $\R^m$. For all sufficiently small sampling intervals
+$\Delta>0$, the shift on the sampled records has entropy at least
+$0.060185\,\Delta(2g^2E)^{1/4}$ per sample.
+\end{proposition}
+\begin{proof}
+On two copies of the polynomial system, with $g$ a further variable
+of derivative zero, let $p_0$ be the difference of the values of
+$|B_1|^2$ on the two copies. Define $p_{j+1}$ by differentiating $p_j$
+along the joint field. By the Hilbert basis theorem the ideals
+$(p_0,\dots,p_j)$ stabilize, so $p_m=\sum_{j<m}a_jp_j$ for polynomials
+$a_j$ and some $m\ge1$. Consequently every difference $w$ of two
+records solves a homogeneous linear equation of order $m$ with coefficient
+bounds $C_j=\max_{D\times D}|a_j|$ at fixed coupling. Choose $\ell>0$
+so that $\sum_{j<m}C_j\ell^{m-j}<1$. If $w$ has $m$ distinct zeros in
+this interval, Rolle's theorem gives at least one zero of each derivative
+of order less than $m$. Repeated integration yields
+$\|w^{(j)}\|_\infty\le\ell^{m-j}\|w^{(m)}\|_\infty$ there.
+The equation forces $w^{(m)}=0$ on the interval and hence $w=0$ for
+all time by uniqueness. Proposition~\ref{observed} and compactness give
+the embedding. If $(m-1)\Delta\le\ell$, the record sampled at multiples
+of $\Delta$ therefore conjugates the time-$\Delta$ map on the quotient
+to the shift on its image. Apply the time-scaling law.
+\end{proof}
+The argument gives neither a numerical sampling threshold nor a
+conditioning estimate for noisy measurements. The spatial axes remain
+fixed throughout.
+
+\section{Reading the symbols with bounded error}
+
+There is a quantitative alternative when the oriented section hits are
+marked. We recover the symbols, without trying to reconstruct the full
+state. Put $a=(2g^2E)^{1/4}$ and $e=\mathcal E/(2E)$. Under the scaling
+of Section~2, $e$ is precisely $p_1^2$ in the unit system $H=1/2$ and a
+physical time increment $h$ corresponds to $ah$ in that system.
+
+\begin{proposition}
+For an orbit coded by the seven boxes $0,1,2,3,\bar1,\bar2,\bar3$, suppose each oriented return is
+marked once, in order, within $1/(100a)$ of its true time. At each mark
+take one reading of $e$ with absolute error at most $4\cdot10^{-5}$.
+The readings uniquely determine every box visited, for arbitrary errors
+within these bounds. In particular the recoverable words of the imposed
+graph language have exponential growth rate $\log\rho_7\approx0.4342$ per
+return, where $\rho_7^4=\rho_7^3+2$.
+\end{proposition}
+The reading cannot separate the reversed excursion from the reflected one.
+Box $\bar1$ and box $4$ have the same range of $P$ and differ only in the
+sign of $x$, which $p_1^2$ barely sees. The proposition therefore concerns
+the seven-box subsystem of the preliminary computation.
+\begin{proof}
+In the chart~\eqref{chart}, $p_1^2-1/2=2P\pi-x^4/2$.
+The second rows of the four chart matrices give the following bounds
+by the same row sums used for Table~\ref{tab:coords}. The last column
+includes both sources of error. Here $\widehat e$ denotes the reading.
+\[
+\begin{array}{c|r|r}
+j & 10^6 P & 10^6(\widehat e-1/2)\\ \hline
+0&[-422,422]&[-640,640]\\
+1&[-1334,-489]&[-1940,-650]\\
+2&[-113140,-112451]&[-170000,-145000]\\
+3&[-6753,-5909]&[-9700,-8300]
+\end{array}
+\]
+For the reflected boxes negate both intervals. To check the last
+column let $X$ bound $|x|$ in the corresponding row of
+Table~\ref{tab:coords}. By squaring we have $\pi<0.708$ and
+$\pi>0.707$ except in box 2 and its reflection, where $\pi>0.690$.
+Both speeds are at most one, so during the timing error both positions
+are bounded in absolute value by $X+0.01$. Since
+$(p_1^2)'=-2p_1q_1q_2^2$, the distance of $\widehat e-1/2$ from $2P\pi$
+is at most
+\[
+ X^4/2+0.02(X+0.01)^3+0.00004.
+\]
+Substitution gives the stated intervals for both signs. The seven
+intervals are disjoint. Every admissible word occurs by
+Proposition~\ref{coding}, and no admissible measurement error changes
+its decoded symbols. The word count now follows from the graph.
+\end{proof}
+This experiment uses external timing information. The estimate does
+not detect the events from a scalar trace, and it gives no stability
+bound for the inverse of the embedding in Proposition~\ref{samples}.
+The arithmetic check in \texttt{code/electric} reads the exact chart
+data independently of the integration report.
+
+\section{Conclusion}
+For every positive energy $E$ and every coupling $g\ne0$, the homogeneous classical SU(2) Yang--Mills equations have a compact invariant set on the Gauss constraint surface with topological entropy at least $0.060185\,(2g^2E)^{1/4}$. The certificate is small: nine covering relations for the planar quartic oscillator at one energy, checked by two independent implementations. The bound survives the quotient by global colour rotations, and it is carried by a single electric signal, from which the symbolic itinerary can be recovered with explicit error bounds once the return times are given.
+
+This is a lower bound for one invariant set of the spatially homogeneous classical model. It says nothing about typical orbits or about the field theory. The recovery of the itinerary uses external timing information, does not detect the events from a scalar trace, and comes with no stability bound for the inverse of the embedding.
+
+\section*{Acknowledgements}
+The author used generative AI tools in the preparation of this work,
+including for proofs and code, and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{BNV} C.~Bhatt, V.~Nenmeli and S.~Vaidya, Order and chaos in the
+SU(2) matrix model: ergodicity and classical phases, preprint (2023),
+\href{https://arxiv.org/abs/2303.17822}{arXiv:2303.17822}.
+\bibitem{Butler} L.~T. Butler, Positive-entropy Hamiltonian systems on
+nilmanifolds via scattering, \emph{Nonlinearity} 27 (2014), 2479--2488.
+\doi{10.1088/0951-7715/27/10/2479}.
+\bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak and P.~Zgliczy\'nski, CAPD::DynSys: a flexible
+C++ toolbox for rigorous numerical analysis of dynamical systems, \emph{Commun. Nonlinear
+Sci. Numer. Simul.} 101 (2021), 105578. \doi{10.1016/j.cnsns.2020.105578}.
+\bibitem{CH} G.~Contopoulos and M.~Harsoula, Periodic orbits in a near
+Yang--Mills potential, \emph{Phys. Scr.} 98 (2023), 085203.
+\doi{10.1088/1402-4896/ace00e}; \href{https://arxiv.org/abs/2302.12071}{arXiv:2302.12071}.
+\bibitem{DR} P.~Dahlqvist and G.~Russberg, Existence of stable orbits in the
+$x^2y^2$ potential, \emph{Phys. Rev. Lett.} 65 (1990), 2837.
+\doi{10.1103/PhysRevLett.65.2837}.
+\bibitem{FH} T.~Fisher and B.~Hasselblatt, \href{https://www.ms.u-tokyo.ac.jp/publication/docs/lecturenotes16-hasselblatt.pdf}{\emph{Hyperbolic Flows}},
+University of Tokyo, Lecture Notes in Mathematical Sciences 16, Chapter~4.
+\bibitem{KAM} E.~J. Moreno Mej\'ia, Code and data for \emph{Classical homogeneous
+SU(2) Yang--Mills mechanics is not ergodic: a computer-assisted proof},
+Zenodo (2026). \doi{10.5281/zenodo.24802020}; version 1.1,
+\doi{10.5281/zenodo.24804964}.
+\bibitem{Sav} G.~K. Savvidy, Classical and quantum mechanics of non-abelian
+gauge fields, \emph{Nucl. Phys. B} 246 (1984), 302--334.
+\doi{10.1016/0550-3213(84)90298-0}.
+\bibitem{Wal82} P.~Walters, \emph{An Introduction to Ergodic Theory}, Graduate Texts in
+Mathematics 79, Springer, New York, 1982.
+\bibitem{Yoshida} H.~Yoshida, A criterion for the non-existence of an
+additional integral in Hamiltonian systems with a homogeneous potential,
+\emph{Physica D} 29 (1987), 128--142. \doi{10.1016/0167-2789(87)90050-9}.
+\bibitem{ZG} P.~Zgliczy\'nski and M.~Gidea, Covering relations for
+multidimensional dynamical systems, \emph{J. Differential Equations}
+202 (2004), 32--58. \doi{10.1016/j.jde.2004.03.013}.
+\bibitem{Ziglin} S.~L. Ziglin, Branching of solutions and the nonexistence of
+first integrals in Hamiltonian mechanics. II, \emph{Funct. Anal. Appl.}
+17 (1983), 6--17. \doi{10.1007/BF01083174}.
+\end{thebibliography}
+\end{document}

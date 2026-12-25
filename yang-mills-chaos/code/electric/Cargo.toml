@@ -1,0 +1,11 @@
+[package]
+name = "check-electric-bands"
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+overflow-checks = true

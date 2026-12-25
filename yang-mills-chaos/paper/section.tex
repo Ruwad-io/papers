@@ -1,0 +1,34 @@
+% Local view of the five closest parallelograms and the induced symbolic graph (bouquet of four excursions).
+\begin{tikzpicture}[font=\small,>=Stealth,thick,
+  vtx/.style={circle,draw,fill=white,minimum size=5.6mm,inner sep=.5pt,font=\footnotesize}]
+  \begin{scope}[x=1.28cm,y=1.28cm]
+    \node[anchor=west,font=\small\bfseries] at (-2.85,1.98) {A\quad Oriented section};
+    \draw[gray!25,thin] (-2,-1.5) grid (2,1.5);
+    \draw[->,thin] (-2.8,0) -- (2.9,0) node[below] {$10^3x$};
+    \draw[->,thin] (0,-1.56) -- (0,1.64) node[left] {$10^3P$};
+    \foreach \a in {-2,-1,1,2}{
+      \draw[thin] (\a,.045)--(\a,-.045) node[below,font=\scriptsize] {$\a$};}
+    \foreach \a in {-1,1}{
+      \draw[thin] (.045,\a)--(-.045,\a) node[left,font=\scriptsize] {$\a$};}
+    \draw[ink,fill=ink!15] (-.8024,0)--(0,-.422)--(.8024,0)--(0,.422)--cycle;
+    \node at (0,0) {$0$};
+    \foreach \sx/\sy/\col/\lab in {1/1/ocean/1,-1/-1/rust/\bar{1},1/-1/violet/4,-1/1/orange/\bar{4}}{
+      \begin{scope}[shift={(\sx*-1.73322,\sy*-.91148)}]
+        \draw[\col,fill=\col!15] (-.8024,0)--(0,-.422)--(.8024,0)--(0,.422)--cycle;
+        \node[text=\col] at (0,0) {$\lab$};
+      \end{scope}}
+  \end{scope}
+  \begin{scope}[shift={(7.0cm,0)},x=1cm,y=1cm]
+    \node[anchor=west,font=\small\bfseries] at (-2.05,2.534) {B\quad Certified itineraries};
+    \node[vtx,draw=ink,text=ink] (O) at (0,0) {$0$};
+    \draw[->,ink] (O) edge[loop below,looseness=10,min distance=8mm] (O);
+    \foreach \ang/\col/\a/\b/\c in {90/ocean/1/2/3,270/rust/\bar{1}/\bar{2}/\bar{3},20/violet/6/5/4,160/orange/\bar{6}/\bar{5}/\bar{4}}{
+      \node[vtx,draw=\col,text=\col] (a) at (\ang-28:1.25) {$\a$};
+      \node[vtx,draw=\col,text=\col] (b) at (\ang:1.95) {$\b$};
+      \node[vtx,draw=\col,text=\col] (c) at (\ang+28:1.25) {$\c$};
+      \draw[->,\col] (O)--(a);
+      \draw[->,\col] (a)--(b);
+      \draw[->,\col] (b)--(c);
+      \draw[->,\col] (c)--(O);}
+  \end{scope}
+\end{tikzpicture}
