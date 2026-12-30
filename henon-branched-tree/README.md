@@ -4,8 +4,6 @@
 
 Paper, computer checks and Lean proofs. arXiv: *to be added*. DOI: [10.5281/zenodo.25602505](https://doi.org/10.5281/zenodo.25602505).
 
-Preprint, not peer reviewed.
-
 <!-- figure -->
 ![A four-sided region holds the thin folded curve of the Hénon attractor. Stable curves cut it into pieces; three of them, A on the left, C on the right and K at the top, are tinted. Below, a fork with three branches ends at A, C and K.](figure.png)
 

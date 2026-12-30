@@ -4,8 +4,6 @@
 
 Paper and computer checks. arXiv: *to be added*. DOI: [10.5281/zenodo.25627474](https://doi.org/10.5281/zenodo.25627474).
 
-Preprint, not peer reviewed.
-
 <!-- figure -->
 ![A closed path of dots between two dark blocks, the collimators. A lens enlarges the left contact: the red path, with the sextupole, enters the block and the grey circle does not. Below, 79 dark dots and 99 red dots show the proved losses per million.](figure.png)
 
