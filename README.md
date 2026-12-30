@@ -2,7 +2,7 @@
 
 Research papers by Sameh Mohamed (Ruwad, Paris, France) in mathematics, theoretical computer science and mathematical physics, with their sources, programs, data and Lean 4 proofs.
 
-The collection holds 35 papers. 20 of them come with statements checked in Lean and 31 with programs that can be run again. They are preprints and have not been peer reviewed. The README of each paper says what is proved, what is checked by computer and what is checked in Lean.
+The collection holds 35 papers. 20 of them come with statements checked in Lean and 31 with programs that can be run again. The README of each paper says what is proved, what is checked by computer and what is checked in Lean.
 
 ## Navigating the collection
 
