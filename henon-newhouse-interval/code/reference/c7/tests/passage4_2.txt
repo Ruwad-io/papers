@@ -1,0 +1,3 @@
+groups (x,y,step): 11
+{'folds': 6, 'skipped': 0, 'sides': 12, 'end1': 2, 'end2': 4, 'end3': 6, 'no_end': 0, 'outside': 0, 'long': 6, 'c5': 0, 'case5': 34, 'case6': 6} ; contradictions 0
+{'first_fold': 58.0, 'ratio': 9000000000.0, 'fold_tip': 0.003206, 'arcA': 7.055e-05, 'zone': 1.067e-08, 'long_step': 53.0, 'e3': 3.448e-06, 'D_tip': 0.0002463}

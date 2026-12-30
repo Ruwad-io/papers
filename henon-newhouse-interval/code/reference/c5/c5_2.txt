@@ -1,0 +1,19 @@
+63181 bands, 0 undecided, time 5.2 s
+(C5): 63181 bands, 203309 after further cuts (at most 2461 for one band, min thickness 5.0e-19), undecided 0; time 55.3 s
+ends: steps Some(48) to Some(93); end 1: 3418, end 2: 66775, end 3: 10
+pieces 634; triples (band, side, step): 432; pairs (band, step): 216; pieces by step {22: 328, 31: 34, 37: 30, 49: 210, 52: 8, 56: 20, 58: 2, 59: 2}
+tip at >= 1.2699e-6 from the virtual fold (|D|), X* at >= 1.2717e-6, overlaps 0
+   step 22 x -6.908347835869197e-2 y 2.7667757165916446e-1 side -1 tip-fold -1.2699e-6 -1.2699e-6 half-hole 1.807e-9 2.572e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835869197e-2 y 2.7667757165916446e-1 side 1 tip-fold -1.2699e-6 -1.2699e-6 half-hole 1.807e-9 2.572e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835874015e-2 y 2.7667757165916956e-1 side -1 tip-fold -1.2699e-6 -1.2699e-6 half-hole 1.802e-9 2.577e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835874015e-2 y 2.7667757165916956e-1 side 1 tip-fold -1.2699e-6 -1.2699e-6 half-hole 1.802e-9 2.577e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835846938e-2 y 2.766775716591406e-1 side -1 tip-fold -1.2699e-6 -1.2699e-6 half-hole 1.802e-9 2.577e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835846938e-2 y 2.766775716591406e-1 side 1 tip-fold -1.2699e-6 -1.2699e-6 half-hole 1.802e-9 2.577e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835869565e-2 y 2.7667757165916407e-1 side -1 tip-fold -1.2700e-6 -1.2700e-6 half-hole 1.807e-9 2.572e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.908347835869565e-2 y 2.7667757165916407e-1 side 1 tip-fold -1.2700e-6 -1.2700e-6 half-hole 1.807e-9 2.572e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.90834783586903e-2 y 2.766775716591581e-1 side -1 tip-fold -1.2707e-6 -1.2707e-6 half-hole 1.809e-9 2.570e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.90834783586903e-2 y 2.766775716591581e-1 side 1 tip-fold -1.2707e-6 -1.2707e-6 half-hole 1.809e-9 2.570e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.90834783586925e-2 y 2.766775716591583e-1 side -1 tip-fold -1.2707e-6 -1.2707e-6 half-hole 1.809e-9 2.570e-9 W 1.361e5 h 1.9e-17
+   step 22 x -6.90834783586925e-2 y 2.766775716591583e-1 side 1 tip-fold -1.2707e-6 -1.2707e-6 half-hole 1.809e-9 2.570e-9 W 1.361e5 h 1.9e-17
+fold on the side of the leaf, half-hole <1.2e-3: at >= 1.3357e-5 (|D|) from the tip
+prolonged lines: 634 pieces followed on both sides, ends 1, 2, 3: [0, 1268, 0]; new prolongations 0 []; virtual fold at >= 1.2992e-6 (distance) from the tip

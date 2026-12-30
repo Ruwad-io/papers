@@ -1,0 +1,7 @@
+63181 bands, 0 undecided, 103734 after cutting in length, time 6.3 s
+(C9)(1): 15820 bands x 2 sides, 3989536 cells, 73286 followed alone, 2567 arrivals with z>=1.084e-3, max step 91, undecided 4; time 61.0 s
+   (-0.0689115342216396, 0.27826737553842285, 5.8482587698776234e-8, 52, 3)
+   (-0.0689115342216396, 0.27826737553842285, 5.848252916707828e-8, 52, 3)
+   (-0.0689115342216396, 0.27826737553842285, -5.8482587698776234e-8, 52, 3)
+   (-0.0689115342216396, 0.27826737553842285, -5.848252916707828e-8, 52, 3)
+(C9)(2): 924 triples s_j>0, j from 22 to 69, s_j <= 5.630e-5; variation of h / eta <= 0.6046, total variation / 0.06 <= 0.4033; part excluded next to the fold: s<6.3e-13, image <1.7e-19; failures 0

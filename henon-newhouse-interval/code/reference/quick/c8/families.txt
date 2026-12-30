@@ -1,0 +1,5 @@
+parameter changed: sb=0
+63181 bands, 0 undecided, 103734 after cutting in length; 914 prolonged lines, undecided 0
+58 families, 96 classes of distance from 3.5e-8 to 3e-4, time 5.5 s
+(C8): 64314 bands, 0 cells, 0 raw edges, 0 distinct edges, 0 without a line in front, 0 wide, 0 followed alone, 0 reserve exits; first arrivals at the steps 999 to 0; undecided 0; time 6.4 s
+E >= 9.00000e99  (x 0.000000000000, s 0.0000e0, growth 0.0000e0, step 0); distance x growth at the first arrival >= 9.0000e99; distance at the arrival >= 9.000e0

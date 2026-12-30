@@ -1,0 +1,6 @@
+(C5) distance leaf - prolongation: 30 pieces, 1674 cells, undecided 0; |W| >= 1.360e5; s up to 4.602e-5; |dT/dy| <= 1.911e0
+vertical distance <= 1.096e-21; slopes <= 5.636e-16; second derivatives <= 1.299e-7 (available 6.5e-5)
+   step 22 x -6.908347839718382e-2 |W| 1.361e5 e0 1.10e-21 e1 5.64e-16 e2 1.30e-7 s1 4.60e-5 H 1.065e-7
+   step 31 x -7.174016546298786e-3 |W| 2.065e6 e0 3.74e-28 e1 5.05e-23 e2 8.13e-16 s1 1.18e-5 H 1.065e-7
+   step 37 x -6.888948759770468e-2 |W| 3.647e7 e0 3.57e-33 e1 1.88e-28 e2 4.50e-22 s1 2.81e-6 H 6.385e-8
+   step 56 x 1.907430049710888e-2 |W| 2.468e9 e0 7.80e-46 e1 3.02e-42 e2 4.08e-38 s1 3.42e-7 H 1.065e-7

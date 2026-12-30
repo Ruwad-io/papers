@@ -1,0 +1,4 @@
+h<=3.0e-17: 626403 bands examined, 63181 bands kept, 0 undecided, time 4.1 s; r<=1.5e-8 slope to 6.4e-8 K to 5.5e-1 sigma to 1.8e-9 |m|<=0.1537 |x|<=0.0839
+   r: quantiles 10/50/90/99/100 = 1.1e-10 2.4e-10 1.0e-9 1.5e-8 1.5e-8
+   slope: quantiles 10/50/90/99/100 = 5.4e-10 1.2e-9 4.7e-9 5.8e-8 6.4e-8
+   sigma: quantiles 10/50/90/99/100 = 5.6e-12 2.1e-11 1.1e-10 1.6e-9 1.8e-9

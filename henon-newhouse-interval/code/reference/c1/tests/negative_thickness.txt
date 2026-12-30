@@ -1,0 +1,11 @@
+contexts 992 496 missing 0 time 3.7 s
+overflows 8.0e-03 6.7e-03 9.4e-03 3.7e-03 7.6e-03 6.6e-03 6.0e-03 4.6e-03 3.1e-03 1.2e-03  ... 0.0e+00
+invariant True after 13 rounds: |even| [0.1282,0.8533] odd [0.3330,1.1734] time 3.8 s
+tightened: |even| [0.1382,0.8526] odd [0.3341,1.1725] time 4.0 s
+rho: rounds 6 max odd 0.3207 even 0.6266, product of two neighbours 0.1038, min 0.0914 time 4.0 s
+constant of the common future 7.68e+03
+FAILURE ++++ True 8 ['[0.02524 +/- 2.90e-6]', '[0.00839 +/- 4.23e-6]']
+FAILURE ++++ True 8 ['[0.02524 +/- 2.91e-6]', '[0.00839 +/- 4.23e-6]']
+FAILURE ++++ True 8 ['[0.02524 +/- 2.92e-6]', '[0.00839 +/- 4.23e-6]']
+FAILURE ++++ True 8 ['[0.02524 +/- 2.94e-6]', '[0.00839 +/- 4.23e-6]']
+nodes 319 leaves 197 splits of x0 28 largest length 11 failures 4 least lower bound 0.008400 at ('+-+---+++', False) THRESHOLD 0.0084000 NOT DECIDED time 8 s

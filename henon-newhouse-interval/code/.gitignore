@@ -1,0 +1,6 @@
+# working folders of run_all.sh and run_quick.sh
+henon-check-*/
+henon-quick-*/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,17 @@
+parameter changed: dt=2.0e-4
+63181 bands, 0 undecided, time 4.1 s
+(C7): 5265 bands, 105789 after further cuts, reasons [0, 0, 0, 0, 1362, 29666, 0, 0, 0, 0, 19263], undecided 4; time 18.7 s
+   (-0.06891101111729872, 0.27828249992408605, 3.840049054504551e-21, 8.963917703355765e-14, 10, 95)
+   (-0.06891101120314622, 0.2782824999332511, 3.840055731862594e-21, 6.228902334571046e-14, 10, 95)
+   (-0.007174016000101143, -0.29670930967945525, 3.844582627526015e-21, 5.648351101403819e-14, 10, 95)
+   (-0.007173751673959433, -0.29670577341943566, 7.688562192864627e-21, 1.135470605935377e-13, 10, 95)
+ends: steps Some(48) to Some(92); end 1: 1002, end 2: 24647, end 3: 4
+(1) first possible fold in the half-hole: step 49; fold at >= 3.943e-6 (|D|) from the tip; folds possibly before the image of the point 1e-9: 0
+(2) 206 passages with a fold outside the half-hole, on the side of X*: distance/H' >= 4009.1; and 0 where no line fits
+(3) 164 passages beyond the tip with l<1.2e-3 (list of (C5)), tip at >= 1.270e-6, first step <41: 22
+(4) 8 passages with l>=1.2e-3 (0 of them where the fold can be in the end zone): at least 55 steps since the last passage at <3e-5; point 3e-9 at <= 5.30e-6 from the tip when l(A)<=4.4e-3
+after step 31, image of the end zone in (3) <= 3.51e-11; in (4), |D| at the point 3e-9 <= 3.800e-4, and a passage is certain there, except in 0 cases with l(A)>4.4e-3; point 3e-9 at <= 5.30e-6 from the tip
+X* almost on a fold: 554 pieces continued with 0.75 H
+(2) by step (step, passages, longest half-hole): [(31, 26, 3.757300575903826e-8), (33, 2, 1.6950838040521194e-6), (41, 2, 1.974316018902072e-5), (42, 4, 4.481989423889345e-6), (43, 8, 0.00012215184372884593), (44, 4, 4.758245720792021e-6), (45, 6, 3.166926825817938e-5), (46, 2, 0.0002738552778530683), (48, 6, 0.00024529162568931163), (49, 4, 0.0002126864787754749), (50, 6, 0.0007433159868122956), (51, 6, 2.831596521148747e-5), (52, 112, 0.0015992559459513712), (55, 8, 0.0018386004305021013), (58, 2, 0.0030379757157108153), (61, 8, 0.0021658758041136943)]
+(6) 180 cases where a point of the half-hole can be at a passage: |D| at the tip <= 1.7395e-4
+(5) 164504 cases, end zone <= 8.574e-7 of the half-hole

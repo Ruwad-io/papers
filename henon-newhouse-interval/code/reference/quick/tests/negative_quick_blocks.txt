@@ -1,0 +1,13 @@
+parameter changed: garr=2.48
+mode 1: 2669 cells of Z, 61751 bands examined, 10027 settled, of which 30 stops, time 0.2 s
+undecided cases = 68
+max step 27; choice of E: t <= 18; sigma(E) at the arrivals [0.2874,0.2875]
+exit: growth >= 1.2501 (>= 5.0370 if |D0|<=1e-3), domination <= 2.5688, curvature/bound <= 0.7431
+arrivals: growth of the abscissa >= 2.4800 (>= 9000000000.0000 if |D0|<=1e-3), of the length >= 2.4678, domination <= 0.4052, curvature <= 0.04165; at the stops old part <= 1.05e-6, derivative <= 0.04
+reasons of the splits [18139, 0, 6626, 0, 0, 16, 206, 0, 926, 0, 0, 409, 105, 0, 0, 0]
+   undecided reason 99 (1 bands): x=-0.08420143308929232 y=0.24110208820338128 m=-0.145739834 r=2.7e-5 h=1.0e-9
+   undecided reason 99 (1 bands): x=-0.07564466993790138 y=0.23924481431209885 m=-0.146407485 r=1.2e-10 h=2.8e-12
+   undecided reason 99 (1 bands): x=-0.06880788855448475 y=0.27664881199962243 m=-0.107105865 r=2.7e-5 h=6.0e-11
+   undecided reason 99 (1 bands): x=-0.00744548236699503 y=-0.29663127227770003 m=0.111479422 r=4.1e-5 h=1.0e-10
+   undecided reason 99 (1 bands): x=-0.00687706560889061 y=-0.29667714709022963 m=0.111461071 r=4.1e-5 h=1.4e-10
+   undecided reason 99 (1 bands): x=0.01934247882295453 y=-0.19945358694301837 m=0.153583105 r=5.2e-6 h=3.4e-11

@@ -1,0 +1,6 @@
+parameter changed: k0=0.113
+parameter changed: fixed=1
+parameter changed: past=12
+mode d: 8007 cells of Z, 127554 bands examined, 566 settled, of which 18943 stops, time 0.1 s
+undecided cases = 0
+dD/dx in [-1.06674,-0.93301] on 566 bands for |D|<=1e-3, curvature <= 0.113; 18943 bands not concerned (larger |D| or ordinary tangency)

@@ -1,0 +1,4 @@
+{'chains': 60, 'passages': 310, 'true': 306, 'virtual': 4, 'in_a_hole': 0, 'bad_stops': 0, 'scans': 280, 'aimed': 73} ; contradictions 0 []
+distance / H at the true folds >= 1.0633; steps of the tips in front of a virtual fold {22: 3, 31: 1}, distance tip - fold >= 5.382e-05, long half-holes 0
+curvature <= 0.1121; vectors of the 19 preceding steps / present <= 0.5054; distortion on W <= 0.1016 (246 arcs)
+distance x stretch / Y_k: 9.76 2.99e+04 3.51e+13 1.82e+20 3.89e+27 1.47e+39

@@ -1,0 +1,16 @@
+parameter changed: virt=3.59e-8
+63181 bands, 0 undecided, time 5.3 s
+virtual folds: 914 pairs (band, step), undecided 0
+(C6): 914 bands x 2 sides, d from 1e-11 to 3.01e-4, 114256 cells, 114253 exits, 0 stops, 0 empty parts, undecided 0; time 9.3 s
+exits: steps 13 to 76 (d>=2e-8: 55), growth >= 1.3005, largest vector/last <= 2.4846 (d>=1e-9: 2.8250), |zA-1| <= 0.0289
+stops: steps 999 to 0 (d>=2e-8: 0), start/stop <= 0.0, max/stop <= 0.0, curvature <= 0.00000, old part <= 0.00e0, derivative <= 0.000, slope <= 0.0000, |zA-1| (d>=2e-8) <= 0.0000
+arrivals at |D|<1e-3: first one (d>=2e-8) at step 31, (d>=1e-9) earlier vectors, steps>=41: 0.000; d>=2e-8, steps 22 to 40: 8.8; d>=3e-5: 0.000 (first one at step 999)
+(6) |zA-1| at every arrival at |D|<1e-3, d>=2e-8: <= 0.0062
+transit at a passage: 108 cells, steps <= 8, d <= 1.52e-9; point not healthy at |D|<1e-3: steps <= 31
+past, exit+trip: vector <= 0.3737, first <= 0.3737, curvature: coefficient of .3^k <= 0.0440
+past, stops: vector k steps before / present: 1:0.000 2:0.000 3:0.000 4:0.000 5:0.000 6:0.000 7:0.000 8:0.000 9:0.000 10:0.000 11:0.000 12:0.000 13:0.000 14:0.000 15:0.000 16:0.000 17:0.000 18:0.000 19:0.000 20:0.000 21:0.000 22:0.000 23:0.000 24:0.000 25:0.000 26:0.000 27:0.000 28:0.000 29:0.000 30:0.000 31:0.000 32:0.000 33:0.000 34:0.000 35:0.000 36:0.000 37:0.000 38:0.000 39:0.000 40:0.000 41:0.000 42:0.000 43:0.000 44:0.000 45:0.000 46:0.000 47:0.000
+past, stops: curvature older than k / .3^k: 0:0.000e0 1:0.000e0 2:0.000e0 3:0.000e0 4:0.000e0 5:0.000e0 6:0.000e0 7:0.000e0 8:0.000e0 9:0.000e0 10:0.000e0 11:0.000e0 12:0.000e0 13:0.000e0 14:0.000e0 15:0.000e0 16:0.000e0 17:0.000e0 18:0.000e0 19:0.000e0 20:0.000e0 21:0.000e0 22:0.000e0 23:0.000e0 24:0.000e0 25:0.000e0 26:0.000e0 27:0.000e0 28:0.000e0 29:0.000e0 30:0.000e0 31:0.000e0 32:0.000e0 33:0.000e0 34:0.000e0 35:0.000e0 36:0.000e0 37:0.000e0 38:0.000e0 39:0.000e0 40:0.000e0 41:0.000e0 42:0.000e0 43:0.000e0 44:0.000e0 45:0.000e0 46:0.000e0 47:0.000e0
+d<=2e-8: growth >= 1.3 possible at step 33 at the earliest
+first healthy arrival at |D|<=5.6e-4: step 999
+stops, start/stop by step:
+regions (vector less than 32 steps before > 1.34): 0

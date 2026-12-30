@@ -1,0 +1,11 @@
+contexts 992 496 missing 0 time 3.8 s
+overflows 8.0e-03 6.7e-03 9.4e-03 3.7e-03 7.6e-03 6.6e-03 6.0e-03 4.6e-03 3.1e-03 1.2e-03  ... 0.0e+00
+invariant True after 13 rounds: |even| [0.1282,0.8533] odd [0.3330,1.1734] time 3.9 s
+tightened: |even| [0.1382,0.8526] odd [0.3341,1.1725] time 4.1 s
+rho: rounds 6 max odd 0.3207 even 0.6266, product of two neighbours 0.1038, min 0.0914 time 4.1 s
+constant of the common future 7.68e+03
+central leaf, radius 3.4e-96; distance of the leaves <= 1.1e-33; effect of x0 <= 1.3e-34
+time 1: (1.26999743, -0.0207250106); radius at time 141 1.7e-03; min|x| at times 1..141 >= 0.125743, >0.12 True
+|h_142| >= 1.7717e+30, >=1.74e30 True
+sigma_1 [0.287798724042 +/- 3.08e-13] speed, times -41..120: [0.519760520 +/- 1.47e-10]
+fold condition at c0: |D| <= 1.2e-31

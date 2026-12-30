@@ -1,6 +1,6 @@
 # Contents
 
-**33 papers.** Titles link to the PDF. Back to the [README](README.md).
+**34 papers.** Titles link to the PDF. Back to the [README](README.md).
 
 **[Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai](analog-sat-trap/paper/main.pdf)**
 
@@ -37,6 +37,12 @@ Full-batch gradient descent on a quadratic-activation network trained on two non
 At the classical parameters a = 1.4, b = 0.3, the one-dimensional model of the Hénon map given by an ergodic measure can be taken to be a dendrite with a branch point for every ergodic measure of entropy above ½ log 2, and with at least five for a natural family of measures. For b = 0.3 and some a within 10⁻¹⁰⁰ of 1.4 it has infinitely many. The proofs are computer-assisted; the topological part of the last step is checked in Lean.
 
 `chaos` · [Folder](henon-branched-tree/) · [10.5281/zenodo.25602505](https://doi.org/10.5281/zenodo.25602505)
+
+**[The classical Hénon parameter lies inside a Newhouse interval](henon-newhouse-interval/paper/main.pdf)**
+
+The parameter a = 7/5, b = 3/10 of Hénon lies in the interior of a Newhouse interval: near it, homoclinic tangencies are dense, sinks exist for an open and dense set of parameters, and infinitely many sinks coexist for a residual set. Computer-assisted proof (interval arithmetic), with a part of the arguments checked in Lean 4. It does not decide whether the classical attractor is chaotic.
+
+`certificates` `chaos` · [Folder](henon-newhouse-interval/) · [10.5281/zenodo.25791176](https://doi.org/10.5281/zenodo.25791176)
 
 **[Certified bounds on invariant averages from noisy samples: an exact minimax law](invariant-averages-minimax/paper/main.pdf)**
 

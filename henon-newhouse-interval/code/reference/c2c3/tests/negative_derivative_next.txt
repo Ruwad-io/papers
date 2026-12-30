@@ -1,0 +1,17 @@
+parameter changed: afin=30
+mode a: 2669 cells of Z, 71811 bands examined, 11828 settled, of which 119 stops, time 0.2 s
+undecided cases = 1557
+max step 36; choice of E: t <= 18; sigma(E) at the arrivals [0.2874,0.4384]
+exit: growth >= 1.2501 (>= 5.0203 if |D0|<=1e-3), domination <= 8.4061, curvature/bound <= 1.0000
+arrivals: growth of the abscissa >= 2.4690 (>= 22.3369 if |D0|<=1e-3), of the length >= 2.4569, domination <= 0.4070, curvature <= 0.04271; at the stops old part <= 1.05e-6, derivative <= 0.04
+A: at the arrivals <= 77.693, at the next arrival in Z <= 29.999
+reasons of the splits [18136, 0, 6556, 0, 9, 21, 4342, 0, 16, 0, 15, 1328, 718, 1537, 0, 0]
+   undecided reason 6 (938 bands): x=0.02294921874994406 y=-0.19889892456310623 m=0.153798108 r=5.7e-14 h=7.1e-15
+   undecided reason 13 (498 bands): x=-0.08203541388598963 y=0.24078686207803054 m=-0.145998508 r=5.7e-14 h=6.9e-15
+   undecided reason 99 (1 bands): x=-0.08420143308929232 y=0.24110208820338128 m=-0.145739834 r=2.7e-5 h=1.0e-9
+   undecided reason 99 (1 bands): x=-0.08203541394868789 y=0.24078686208716188 m=-0.145998508 r=1.8e-12 h=5.9e-15
+   undecided reason 99 (1 bands): x=-0.06880788855448475 y=0.27664881199962243 m=-0.107105865 r=2.7e-5 h=6.0e-11
+   undecided reason 99 (1 bands): x=-0.00747600616432098 y=-0.29663457876271820 m=0.111545560 r=9.2e-5 h=9.1e-8
+   undecided reason 99 (1 bands): x=-0.00687706560889061 y=-0.29667704756523705 m=0.111465980 r=4.1e-5 h=5.7e-9
+   undecided reason 99 (1 bands): x=0.01934247882295453 y=-0.19945358694301837 m=0.153583105 r=5.2e-6 h=3.4e-11
+   undecided reason 99 (1 bands): x=0.02294921872510314 y=-0.19889892456692670 m=0.153798108 r=1.1e-13 h=6.9e-15

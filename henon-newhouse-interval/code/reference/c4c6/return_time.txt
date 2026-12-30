@@ -1,0 +1,8 @@
+start: 7265 cells of Z with |x|<=0.12, y in [-0.3022,0.2839]; 7265 boxes
+step 1: no arrival possible
+step 2: no arrival possible
+step 3: no arrival possible
+step 4: no arrival possible
+step 5: no arrival possible
+step 6: no arrival possible
+step 7: no arrival possible

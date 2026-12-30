@@ -1,0 +1,14 @@
+41627 bands, 0 undecided, time 2.6 s
+(C6): 13876 bands x 2 sides, d from 1e-11 to 1e-9, 917212 cells, 914886 exits, 1628 stops, 0 empty parts, undecided 0; time 13.2 s
+exits: steps 36 to 88 (d>=2e-8: 0), growth >= 1.3000, largest vector/last <= 3.7879 (d>=1e-9: 0.0000), |zA-1| <= 0.0116
+stops: steps 37 to 64 (d>=2e-8: 0), start/stop <= 443.1, max/stop <= 443.1, curvature <= 0.24834, old part <= 1.17e-11, derivative <= 58.481, slope <= 0.1537, |zA-1| (d>=2e-8) <= 0.0000
+arrivals at |D|<1e-3: first one (d>=2e-8) at step 999, (d>=1e-9) earlier vectors, steps>=41: 0.000; d>=2e-8, steps 22 to 40: 0.0; d>=3e-5: 0.000 (first one at step 999)
+(6) |zA-1| at every arrival at |D|<1e-3, d>=2e-8: <= 0.0000
+transit at a passage: 105476 cells, steps <= 31, d <= 1.00e-9; point not healthy at |D|<1e-3: steps <= 37
+past, exit+trip: vector <= 0.9146, first <= 0.3980, curvature: coefficient of .3^k <= 0.6436
+past, stops: vector k steps before / present: 1:0.685 2:0.433 3:0.286 4:0.210 5:0.387 6:0.183 7:0.063 8:0.211 9:0.105 10:0.065 11:0.026 12:0.023 13:0.015 14:0.008 15:0.014 16:0.007 17:0.016 18:0.052 19:0.026 20:0.008 21:0.003 22:0.006 23:0.002 24:0.002 25:0.001 26:0.001 27:0.008 28:0.035 29:0.126 30:0.977 31:11.738 32:136.638 33:440.222 34:5.780 35:28.995 36:337.740 37:1088.125 38:0.000 39:0.000 40:0.000 41:0.000 42:0.000 43:0.001 44:0.004 45:0.019 46:0.067 47:0.582
+past, stops: curvature older than k / .3^k: 0:2.491e-1 1:6.788e-2 2:1.881e-2 3:1.288e-2 4:4.684e-2 5:5.036e-3 6:2.363e-3 7:7.877e-3 8:8.846e-4 9:2.326e-4 10:2.423e-4 11:8.074e-4 12:2.691e-3 13:8.972e-3 14:2.991e-2 15:9.968e-2 16:3.323e-1 17:1.108e0 18:3.692e0 19:1.231e1 20:4.102e1 21:1.367e2 22:4.558e2 23:1.519e3 24:5.064e3 25:1.688e4 26:5.627e4 27:1.876e5 28:6.252e5 29:2.084e6 30:6.947e6 31:2.316e7 32:7.734e7 33:3.148e7 34:1.049e8 35:3.498e8 36:1.168e9 37:3.472e8 38:4.965e-2 39:1.655e-1 40:5.516e-1 41:1.839e0 42:6.129e0 43:2.043e1 44:6.810e1 45:2.270e2 46:7.567e2 47:2.522e3
+d<=2e-8: growth >= 1.3 possible at step 36 at the earliest
+first healthy arrival at |D|<=5.6e-4: step 33
+stops, start/stop by step: 37:443.058 49:3.152 52:4.722 55:67.100 56:16.109 63:0.506 64:11.947
+regions (vector less than 32 steps before > 1.34): 0

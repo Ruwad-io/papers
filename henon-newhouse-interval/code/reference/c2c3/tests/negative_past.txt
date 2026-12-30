@@ -1,0 +1,21 @@
+parameter changed: past=8
+mode 1: 2669 cells of Z, 69241 bands examined, 8183 settled, of which 31 stops, time 0.6 s
+undecided cases = 9643
+max step 26; choice of E: t <= 18; sigma(E) at the arrivals [0.2874,0.2875]
+exit: growth >= 1.2501 (>= 5.0473 if |D0|<=1e-3), domination <= 2.5688, curvature/bound <= 0.7431
+arrivals: growth of the abscissa >= 2.4603 (>= 9000000000.0000 if |D0|<=1e-3), of the length >= 2.4482, domination <= 0.4085, curvature <= 0.04165; at the stops old part <= 1.05e-6, derivative <= 0.04
+reasons of the splits [18109, 0, 21077, 0, 0, 16, 174, 0, 16, 0, 0, 435, 105, 0, 0, 0]
+   undecided reason 2 (938 bands): x=-0.08417319207962040 y=0.24112127469651523 m=-0.145735357 r=6.1e-14 h=7.0e-15
+   undecided reason 2 (950 bands): x=-0.06933370035802905 y=0.27743509998125815 m=-0.107159896 r=6.6e-14 h=1.0e-14
+   undecided reason 2 (918 bands): x=-0.06883258296626862 y=0.27666595742075711 m=-0.107105483 r=9.1e-14 h=9.2e-15
+   undecided reason 2 (907 bands): x=-0.06881716106839221 y=0.27724217893573988 m=-0.107102132 r=7.5e-14 h=7.6e-15
+   undecided reason 2 (940 bands): x=-0.00742696046257309 y=-0.29649689808888285 m=0.111384665 r=7.5e-14 h=9.4e-15
+   undecided reason 2 (933 bands): x=-0.00692518752820447 y=-0.29661607335163964 m=0.111409610 r=8.3e-14 h=7.8e-15
+   undecided reason 2 (924 bands): x=-0.00611980826401525 y=-0.29524354783186119 m=0.113306716 r=6.0e-14 h=7.3e-15
+   undecided reason 2 (927 bands): x=-0.00613683130853217 y=-0.29508589383164013 m=0.113217160 r=5.6e-14 h=1.0e-14
+   undecided reason 2 (935 bands): x=0.01881323011700426 y=-0.19953485383973321 m=0.153523518 r=9.1e-14 h=9.3e-15
+   undecided reason 2 (920 bands): x=0.01941786824011769 y=-0.19935399965917888 m=0.153762468 r=9.2e-14 h=5.5e-15
+   undecided reason 99 (1 bands): x=-0.08417319219339148 y=0.24112127471309569 m=-0.145735357 r=1.2e-13 h=6.8e-15
+   undecided reason 99 (1 bands): x=-0.06933370052073361 y=0.27743509999869354 m=-0.107159896 r=1.8e-13 h=8.8e-15
+   undecided reason 99 (1 bands): x=-0.06916015847445857 y=0.27834077549509845 m=-0.106720379 r=1.1e-6 h=2.7e-13
+   undecided reason 99 (1 bands): x=-0.06914954749011325 y=0.27807991236302448 m=-0.106641650 r=1.2e-5 h=1.9e-11

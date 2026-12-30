@@ -1,0 +1,3 @@
+294 periodic orbits: min|x| 0.163466, distance to the boundary of Q >= 0.0067, multiplier per period of F^2 >= 2.9393
+derivative of the logarithm of the difference: at most 1.0595, reached at ('+-+-+-+-', '--+-+-+-', -0.066)
+contradictions 0

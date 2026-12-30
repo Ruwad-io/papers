@@ -1,0 +1,5 @@
+cone of the cell 74428 made narrower
+cells 222315 arrows 1150547
+least angular margin -0.000920; largest slope at the arrival 0.159446
+R: violated inequalities 0 ; least R 1.89780
+computed again, 64 rounds: stretch >= 1.89778, sum of the inverses <= 19.738, curvature on the trip <= 42.62, at the arrival <= 0.16538

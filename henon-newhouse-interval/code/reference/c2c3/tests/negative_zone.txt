@@ -1,0 +1,27 @@
+h=2^-12, cells that meet Q: 24868170
+covering: 14 rounds, so it is valid for every point with 14 preimages in Q
+attractor: 222315 cells; in Z 7374 (x from -0.1399 to 0.0632), outside Z 214941
+   no finite image: x=-0.03857 y=0.27368 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03833 y=0.27368 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03809 y=0.27368 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03784 y=0.27368 slopes [-0.1118,-0.1051]
+   no finite image: x=-0.03760 y=0.27368 slopes [-0.1118,-0.1052]
+   no finite image: x=-0.03857 y=0.27393 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03833 y=0.27393 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03809 y=0.27393 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03784 y=0.27393 slopes [-0.1117,-0.1051]
+   no finite image: x=-0.03760 y=0.27393 slopes [-0.1117,-0.1052]
+   no finite image: x=-0.03833 y=0.27441 slopes [-0.1113,-0.1047]
+   no finite image: x=-0.03809 y=0.27441 slopes [-0.1113,-0.1047]
+   no finite image: x=-0.03784 y=0.27441 slopes [-0.1113,-0.1047]
+   no finite image: x=-0.03760 y=0.27441 slopes [-0.1113,-0.1047]
+   no finite image: x=-0.03833 y=0.27466 slopes [-0.1113,-0.1047]
+   no finite image: x=-0.03809 y=0.27466 slopes [-0.1114,-0.1047]
+   no finite image: x=-0.03784 y=0.27466 slopes [-0.1114,-0.1047]
+   no finite image: x=-0.03760 y=0.27466 slopes [-0.1114,-0.1047]
+   no finite image: x=-0.03833 y=0.27490 slopes [-0.1113,-0.1048]
+   no finite image: x=-0.03809 y=0.27490 slopes [-0.1114,-0.1048]
+   no finite image: x=-0.03784 y=0.27490 slopes [-0.1114,-0.1048]
+   no finite image: x=-0.03760 y=0.27490 slopes [-0.1114,-0.1048]
+cones: 3 rounds, changes 95628, cells without finite image 22
+FAILED

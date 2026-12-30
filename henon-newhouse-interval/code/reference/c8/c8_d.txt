@@ -1,0 +1,12 @@
+parameter changed: src=1
+parameter changed: sa=1e-7
+parameter changed: sb=1e-6
+parameter changed: gm=5e4
+parameter changed: zu=6
+parameter changed: lm=0.05
+parameter changed: rs=1.0001
+parameter changed: cr=1.04
+bands outside the families 63
+58 families, 231 classes of distance from 3.5e-8 to 3e-4, time 3.3 s
+(C8): 48880 bands, 6445234 cells, 6168607 raw edges, 13376 distinct edges, 18791 without a line in front, 18424 wide, 219189 followed alone, 768 reserve exits; first arrivals at the steps 22 to 76; undecided 0; time 78.0 s
+E >= 1.31108e5  (x -0.069083478458, s -1.0208e-6, growth 3.8635e-1, step 22); distance x growth at the first arrival >= 3.5989e-9; distance at the arrival >= -4.941e-324

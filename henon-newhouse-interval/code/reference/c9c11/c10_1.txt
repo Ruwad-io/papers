@@ -1,0 +1,3 @@
+63181 bands, 0 undecided, time 3.3 s
+(C10): 18547 pairs (band, H) x 2 sides x every curvature, j0 from 49 to 99, 2015 cells removed, not certified 1; time 30.4 s
+   (-0.0071740165776829415, -0.2967093097438413, 1.065e-7, 3, 64.0)

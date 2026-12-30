@@ -1,0 +1,6 @@
+c_T -0.0690833686590574868861694214998 sigma_1 0.28779872404169
+folds - c_T: ['3.399e-38', '5.241e-35', '8.324e-40', '8.26e-40', '5.241e-35', '5.241e-35']
+t : ['3.7314e-37', '5.753e-34', '9.1367e-39', '9.0672e-39', '5.7528e-34', '5.753e-34']
+min|x| 0.12574 distance 0.0090807 |h142| 1.7729e+30 1.797e+30 earlier/h142 0.63728 curvature 139 0.048838 A 139 0.16245 difference of sigma 1.3265e-33 x139 -0.43427 -0.43025
+inside the certified bounds: [True, True, True, True, True, True, True]
+contradictions 0

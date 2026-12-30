@@ -1,0 +1,14 @@
+h=2^-12, cells that meet Q: 24868170
+covering: 14 rounds, so it is valid for every point with 14 preimages in Q
+attractor: 222315 cells; in Z 8007 (x from -0.1399 to 0.0647), outside Z 214308
+cones: 11 rounds, changes 0, cells without finite image 0
+opening: max 0.1019 rad, 1/1000 quantile 0.0440, median 0.0070
+   0.1019 at x=0.3076 y=0.2085, slopes [-0.3811,-0.2685]
+   0.1012 at x=0.3062 y=0.2087, slopes [-0.3804,-0.2686]
+   0.0967 at x=0.3074 y=0.2085, slopes [-0.3811,-0.2740]
+invariance: faults 0, min angular margin 0.00308 rad; max |slope| at the arrival in Z 0.15945
+length at the arrival / length at any earlier time >= 1.89780 (rounds 9, inequalities violated 0), worst start x=-0.6409 y=-0.3604
+growth e^(n/10): C >= 0.10706 (rounds 3, violated 0)
+sum of the inverses <= 20.657 (rounds 36, violated 0)
+curvature (<=1 at the start): max during the trip 42.439, at the arrival 0.165352901 (rounds 3)
+derivative of the log, 0 at the start: during the trip 664.96, at the arrival 9.393 (rounds 38)

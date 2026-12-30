@@ -1,0 +1,4 @@
+parameter changed: jr=64
+parameter changed: hr=6.4e-8
+63181 bands, 0 undecided, time 3.3 s
+(C10): 322 pairs (band, H) x 2 sides x every curvature, j0 from 72 to 99, 83 cells removed, not certified 0; time 4.0 s

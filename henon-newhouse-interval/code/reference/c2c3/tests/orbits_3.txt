@@ -1,0 +1,5 @@
+seed 3: 8000000 points, outside the covering 0, blocks 195851, not finished after 60 steps 0, arrivals at |D|<7e-4 149
+  largest step 27, exit: growth >= 1.2500 (>= 5.0001 if |D|<=1e-3), domination <= 2.685; arrivals: growth of the abscissa >= 2.4726, curvature <= 0.0416
+  trips 195800, not in the cone 0, stretch >= 1.9014, slope <= 0.1591, sum of the inverses <= 11.780, curvature <= 30.92
+  outside Z, |x|<=.12, |slope|<=1/4, any sigma: |D| >= 0.0198
+contradictions 0

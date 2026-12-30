@@ -1,0 +1,11 @@
+parameter changed: s22=2e-8
+parameter changed: s31=1e-11
+parameter changed: slope=3.0e-15
+(C5) distance leaf - prolongation: 30 pieces, 1008 cells, undecided 0; |W| >= 1.360e5; s up to 1.065e-7; |dT/dy| <= 1.894e0
+cells without a stop: slope >1/4 0, vector <1/6083 0
+vertical distance <= 2.565e-24; slopes <= 2.988e-15; second derivatives <= 1.936e-5 (available 6.5e-5)
+yes  slopes <= 3.000e-15
+   step 22 x -6.90834784580936e-2 |W| 1.360e5 e0 2.57e-24 e1 2.99e-15 e2 1.94e-5 s1 1.07e-7 H 1.065e-7
+   step 37 x -6.888948759770468e-2 |W| 3.647e7 e0 7.94e-35 e1 1.19e-24 e2 1.15e-10 s1 6.39e-8 H 6.385e-8
+   step 31 x -7.174016546298786e-3 |W| 2.065e6 e0 3.33e-30 e1 2.65e-22 e2 1.17e-13 s1 1.07e-7 H 1.065e-7
+   step 56 x 1.907430049710888e-2 |W| 2.468e9 e0 2.41e-46 e1 3.19e-38 e2 4.80e-26 s1 1.07e-7 H 1.065e-7

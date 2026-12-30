@@ -1,0 +1,19 @@
+parameter changed: s22=1e-11
+parameter changed: s31=1e-11
+parameter changed: end=2e-8
+parameter changed: k3=1
+parameter changed: slope=6.0e-12
+parameter changed: join=1.05e-4
+(C5) distance leaf - prolongation: 3164 pieces, 1214976 cells, undecided 0; |W| >= 1.360e5; s up to 2.000e-8; |dT/dy| <= 6.781e0
+length of the image of the cells: from 7.643e-11 to 5.165e-8
+cells without a stop: slope >1/4 0, vector <1/6083 0
+vertical distance <= 4.613e-25; slopes <= 5.976e-12; second derivatives <= 1.548e5 (available 6.5e-5)
+yes  slopes <= 6.000e-12
+yes  graph through v and u: |2a| <= 1.0478e-4, step 22 x -6.90834784580868e-2 s 1.9223375624759706e-8; required 1.050e-4
+derivative of y'' along the prolongation <= 2.453e-1
+   step 22 x -6.90834784580868e-2 |W| 1.360e5 e0 4.61e-25 e1 5.98e-12 e2 1.55e5 s1 2.00e-8 H 1.065e-7
+   step 27 x -7.174005342655666e-3 |W| 1.580e5 e0 9.65e-28 e1 1.12e-14 e2 2.58e2 s1 2.00e-8 H 1.065e-7
+   step 31 x -7.174016543486313e-3 |W| 2.065e6 e0 5.98e-31 e1 5.29e-19 e2 9.37e-4 s1 2.00e-8 H 1.065e-7
+   step 35 x -8.388185595851182e-2 |W| 2.315e6 e0 4.32e-33 e1 3.24e-21 e2 4.86e-6 s1 2.00e-8 H 1.065e-7
+   step 33 x -6.909138908037059e-2 |W| 9.015e7 e0 1.23e-33 e1 2.41e-23 e2 9.43e-10 s1 2.00e-8 H 1.065e-7
+   step 37 x -6.888948759770469e-2 |W| 3.647e7 e0 2.47e-35 e1 1.19e-24 e2 1.15e-10 s1 2.00e-8 H 6.385e-8

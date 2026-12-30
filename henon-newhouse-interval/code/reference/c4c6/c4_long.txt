@@ -1,0 +1,16 @@
+parameter changed: l=5.2e-4
+parameter changed: kc=1
+parameter changed: k2=1
+(C4)(1): 626403 bands examined, 63181 kept, 0 undecided, time 4.0 s
+(C4)(2): 63181 bands, 0 without fold after tightening, undecided 0, outside the bounds 0; time 8.5 s
+   reasons {} []
+   uncertainty of half-length r: 50/90/99/100 % = 2.4e-10 1.0e-9 1.5e-8 1.5e-8
+   uncertainty of slope: 50/90/99/100 % = 1.2e-9 4.7e-9 5.8e-8 6.4e-8
+   uncertainty of sigma(E): 50/90/99/100 % = 2.1e-11 1.1e-10 1.6e-9 1.8e-9
+|m| <= 0.1537, |x| <= 0.0839, |y''(c)| <= 0.1131, fitted |y'''| <= 0.245, derivative of the recent curvature <= 1.505
+at the folds: sigma(E) in [0.2873,0.4385]
+direct maxima on |s|<=5.2e-4, past included: curvature <= 0.1084, y'' <= 0.1123
+distance to k+k's on |s|<=5.2e-4: y'' <= 7.289e-4, curvature <= 7.038e-4 (of which 3.60e-5 for the past); steps back >= 11
+   worst: x 0.019074195291 distance 7.289e-4 k 0.1117 k' 0.243 n 14
+   worst: x 0.019074195291 distance 7.278e-4 k 0.1117 k' 0.243 n 14
+   worst: x 0.019074195291 distance 7.266e-4 k 0.1117 k' 0.243 n 14

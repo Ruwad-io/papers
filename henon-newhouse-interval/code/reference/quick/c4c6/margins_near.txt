@@ -1,0 +1,2 @@
+uses at most 8 preimages, and (H1) for k <= 8
+near: |D|<=1e-3; 46129 boxes examined, 1210 kept, 0 undecided; sigma in [0.2873,0.4387], |x|<=0.0933, |m|<=0.1707; time 0.3 s

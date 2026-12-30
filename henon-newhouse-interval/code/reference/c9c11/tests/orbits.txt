@@ -1,0 +1,17 @@
+x -0.083928121520 side +1: j0 = 58, cells removed 0/64
+x -0.083928121520 side -1: j0 = 58, cells removed 0/64
+x -0.083931265842 side +1: j0 = 59, cells removed 0/64
+x -0.083931265842 side -1: j0 = 59, cells removed 0/64
+x -0.068889561434 side +1: j0 = 57, cells removed 0/64
+x -0.068889561434 side -1: j0 = 57, cells removed 0/64
+x 0.019074195279 side +1: j0 = 70, cells removed 0/64
+x 0.019074195279 side -1: j0 = 70, cells removed 0/64
+x -0.007169306276 side +1: j0 = 72, cells removed 0/64
+x -0.007169306276 side -1: j0 = 72, cells removed 0/64
+x -0.007174005347 side +1: j0 = 71, cells removed 0/64
+x -0.007174005347 side -1: j0 = 71, cells removed 0/64
+x -0.083881793386 side +1: j0 = 59, cells removed 0/64
+x -0.083881793386 side -1: j0 = 59, cells removed 0/64
+x 0.019153902742 side +1: j0 = 67, cells removed 0/64
+x 0.019153902742 side -1: j0 = 67, cells removed 0/64
+contradictions with j0<=118: 0

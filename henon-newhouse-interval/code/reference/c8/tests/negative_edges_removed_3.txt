@@ -1,0 +1,3 @@
+{'folds': 60, 'skipped': 0, 'starts': 480, 'hole': 47, 'no_family': 0, 'directed': 322, 'exits': 268, 'edges': 61} ; contradictions 1 [(-0.007173751758428254, 6.656137257769661e-07, 47, 3601.551976461175, 7.092620533986682e-06, -0.007169306643882965, [41])]
+E observed 6.302e+05; stretch / lower bound of the edge >= 1.0000
+distance x stretch / Y_k of the article: 1.6e+07 5.6e+12

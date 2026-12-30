@@ -1,0 +1,2 @@
+distance of F(Q) from the edges of Q: 7.476165e-04
+yes  it is at least 0.0007 (exact comparison)

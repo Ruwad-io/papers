@@ -1,0 +1,15 @@
+10640 bands, 0 undecided, time 0.5 s
+(C6): 266 bands x 2 sides, d from 1e-9 to 2e-7, 21322 cells, 20897 exits, 138 stops, 0 empty parts, undecided 0; time 0.7 s
+exits: steps 27 to 67 (d>=2e-8: 56), growth >= 1.3001, largest vector/last <= 0.0000 (d>=1e-9: 3.6563), |zA-1| <= 0.0119
+stops: steps 22 to 37 (d>=2e-8: 22), start/stop <= 145.8, max/stop <= 145.8, curvature <= 0.24256, old part <= 2.93e-5, derivative <= 54.821, slope <= 0.1537, |zA-1| (d>=2e-8) <= 0.0057
+arrivals at |D|<1e-3: first one (d>=2e-8) at step 22, (d>=1e-9) earlier vectors, steps>=41: 0.000; d>=2e-8, steps 22 to 40: 145.8; d>=3e-5: 0.000 (first one at step 999)
+(6) |zA-1| at every arrival at |D|<1e-3, d>=2e-8: <= 0.0116
+transit at a passage: 237 cells, steps <= 22, d <= 2.00e-8; point not healthy at |D|<1e-3: steps <= 37
+past, exit+trip: vector <= 0.6203, first <= 0.3993, curvature: coefficient of .3^k <= 0.2008
+past, stops: vector k steps before / present: 1:0.665 2:0.362 3:0.300 4:0.206 5:0.145 6:0.044 7:0.062 8:0.208 9:0.103 10:0.064 11:0.025 12:0.021 13:0.007 14:0.006 15:0.003 16:0.003 17:0.012 18:0.045 19:0.345 20:4.134 21:48.085 22:154.911 23:0.203 24:1.636 25:7.131 26:41.047 27:126.084 28:0.000 29:0.000 30:0.000 31:0.000 32:0.001 33:0.007 34:0.058 35:0.251 36:1.441 37:4.431 38:0.000 39:0.000 40:0.000 41:0.000 42:0.000 43:0.000 44:0.000 45:0.000 46:0.000 47:0.000
+past, stops: curvature older than k / .3^k: 0:2.426e-1 1:4.044e-2 2:2.311e-2 3:6.650e-3 4:4.850e-3 5:1.450e-2 6:4.828e-2 7:1.609e-1 8:5.363e-1 9:1.788e0 10:5.959e0 11:1.986e1 12:6.621e1 13:2.207e2 14:7.356e2 15:2.452e3 16:8.174e3 17:2.725e4 18:9.082e4 19:3.027e5 20:1.009e6 21:3.370e6 22:1.002e6 23:4.869e4 24:1.623e5 25:5.406e5 26:1.815e6 27:5.393e5 28:5.131e-3 29:1.710e-2 30:5.701e-2 31:1.900e-1 32:6.335e-1 33:2.112e0 34:7.039e0 35:2.345e1 36:7.869e1 37:2.339e1 38:0.000e0 39:0.000e0 40:0.000e0 41:0.000e0 42:0.000e0 43:0.000e0 44:0.000e0 45:0.000e0 46:0.000e0 47:0.000e0
+d<=2e-8: growth >= 1.3 possible at step 31 at the earliest
+first healthy arrival at |D|<=5.6e-4: step 22
+stops, start/stop by step: 22:145.783 37:4.431
+regions (vector less than 32 steps before > 1.34): 1
+   step 22 x from -0.06908348 to -0.06908348, ratio <= 145.8, d <= 2.00e-7, 68 cells

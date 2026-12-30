@@ -1,0 +1,5 @@
+parameter changed: young=9.5e-4
+63181 bands, 0 undecided, time 5.0 s
+(C5): 63181 bands, 15795 after further cuts (at most 1 for one band, min thickness 1.6e-17), undecided 0; time 5.3 s
+pieces 790; triples (band, side, step): 790; pairs (band, step): 395; pieces by step {22: 436, 27: 138, 31: 116, 33: 8, 35: 62, 37: 30}
+young tips: |D| from 1.2699e-6 to 8.4789e-4

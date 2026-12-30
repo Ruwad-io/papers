@@ -1,0 +1,12 @@
+63181 bands, 0 undecided, time 4.0 s
+(C7): 15795 bands, 220111 after further cuts, reasons [0, 320, 0, 0, 2648, 91798, 0, 0, 0, 0, 7392], undecided 0; time 41.4 s
+ends: steps Some(48) to Some(92); end 1: 3596, end 2: 71104, end 3: 246
+(1) first possible fold in the half-hole: step 49; fold at >= 2.886e-6 (|D|) from the tip; folds possibly before the image of the point 1e-9: 0
+(2) 576 passages with a fold outside the half-hole, on the side of X*: distance/H' >= 4002.2; and 0 where no line fits
+(3) 576 passages beyond the tip with l<1.2e-3 (list of (C5)), tip at >= 1.270e-6, first step <41: 22
+(4) 572 passages with l>=1.2e-3 (320 of them where the fold can be in the end zone): at least 53 steps since the last passage at <3e-5; point 3e-9 at <= 4.61e-6 from the tip when l(A)<=4.4e-3
+after step 31, image of the end zone in (3) <= 3.47e-11; in (4), |D| at the point 3e-9 <= 4.664e-4, and a passage is certain there, except in 0 cases with l(A)>4.4e-3; point 3e-9 at <= 5.28e-5 from the tip
+X* almost on a fold: 7330 pieces continued with 0.75 H
+(2) by step (step, passages, longest half-hole): [(31, 58, 3.757315315411936e-8), (33, 8, 1.6951289965140637e-6), (41, 4, 1.9744275972378077e-5), (42, 12, 4.481989623031511e-6), (43, 16, 0.00012214900047181364), (44, 6, 4.758220620145519e-6), (45, 20, 3.166917315998849e-5), (46, 2, 0.00027386539765616595), (48, 22, 0.0002452942447185624), (49, 10, 0.00021318779473279917), (51, 46, 2.8320708660478613e-5), (52, 308, 0.0015992480082760647), (53, 2, 0.0044753768616282675), (54, 2, 0.011147460846919734), (55, 36, 0.001839049636623439), (56, 2, 0.00024268853756070956), (59, 2, 0.004584864213489666), (60, 4, 0.002929393520105493), (61, 12, 0.002165743016435961), (65, 4, 0.005344847107518377)]
+(6) 1176 cases where a point of the half-hole can be at a passage: |D| at the tip <= 2.8240e-4
+(5) 358894 cases, end zone <= 1.056e-6 of the half-hole

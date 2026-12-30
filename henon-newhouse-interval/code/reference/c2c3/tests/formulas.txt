@@ -1,0 +1,1 @@
+curvature and A over 14 steps: largest relative difference 1.8e-29 (final A 6289.4780, final curvature -0.53247)

@@ -1,0 +1,15 @@
+1000 folds, 0 skipped (past outside the hypotheses); blocks {'exit': 46, 'stop': 954, 'left': 0, 'transit': 15}; contradictions 0 []
+  arrival |D|<1e-3, d>=2e-8: -step: -22
+  exit: curvature: 0.3464
+  exit: max/last: 1.625
+  exit: step (d<2e-8): 66
+  exit: step (d>=2e-8): 30
+  exit: |zA-1|: 0.01161
+  least D in transit: -|D|: -1.77e-06
+  measured difference: 2.28e-08
+  measured difference/certified difference: 0.0006009
+  stop: -step: -22
+  stop: curvature: 0.1082
+  stop: max/stop: 392.1
+  transit: d: 4.989e-11
+  transit: step: 8

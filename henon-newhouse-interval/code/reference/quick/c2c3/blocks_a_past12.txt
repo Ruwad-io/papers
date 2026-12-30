@@ -1,0 +1,8 @@
+parameter changed: past=12
+mode a: 8007 cells of Z, 205509 bands examined, 33924 settled, of which 119 stops, time 0.3 s
+undecided cases = 0
+max step 31; choice of E: t <= 18; sigma(E) at the arrivals [0.2874,0.2875]
+exit: growth >= 1.2500 (>= 5.0008 if |D0|<=1e-3), domination <= 5.6495, curvature/bound <= 0.9975
+arrivals: growth of the abscissa >= 2.4600 (>= 22.3369 if |D0|<=1e-3), of the length >= 2.4484, domination <= 0.4084, curvature <= 0.04184; at the stops old part <= 1.06e-6, derivative <= 0.04
+A: at the arrivals <= 78.501, at the next arrival in Z <= 59.990
+reasons of the splits [54611, 0, 27958, 0, 3, 43, 2239, 0, 69, 0, 36, 1624, 1058, 0, 0, 0]

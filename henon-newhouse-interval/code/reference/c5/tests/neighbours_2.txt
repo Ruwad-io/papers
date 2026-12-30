@@ -1,0 +1,2 @@
+{'folds': 60, 'skipped': 0, 'passages': 0, 'common': 0, 'outside': 0, 'missing': 0, 'gaps': 0} ; contradictions 0
+distance tip - virtual fold >= 9.0000e+00; measured distances / bounds: position 0.0000, slope 0.0000, second derivative 0.0000

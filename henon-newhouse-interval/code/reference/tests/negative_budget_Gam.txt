@@ -1,0 +1,138 @@
+parameter changed: Gam=1e17
+--- constants certified by the programs E=1.305e5, H from 3.59e-8 to 1.065e-7
+    Y_k = 4.14193e-9 1.47826e-6 3.96402e-6 0.000488456 0.00379310 0.467466 3.63018 447.376 3474.26 4.28086e+5 3.32434e+6 4.09695e+8 3.18141e+9 3.92104e+11
+--- the constants and the outputs of the programs
+yes E: the programs give >= 1.30536e5, used 1.305e5
+yes dlog: the programs give <= 24.513, used 24.6
+yes ratio: the programs give >= 0.0083400, used 0.00834
+yes h142: the programs give >= 1.7724e+30, used 1.772e30
+yes Nsum: the programs give <= 2.4775e17, used 2.4775e17
+yes Nmax: the programs give <= 1.2063e17, used 1.2063e17
+yes N1: the programs give <= 3.9037, used 3.9037
+yes Sinv: the programs give <= 20.657, used 20.657
+yes C80: the programs give <= 78.501, used 80
+yes C94: the programs give <= 95.098, used 96
+yes zA: the programs give <= 0.1278, used 0.3
+yes zA: the programs give <= 0.0116, used 0.3
+yes C41: the programs give <= 0.671, used 4.1
+yes c7: the programs give >= 4002.1, used 4002
+yes zmin: the programs give >= 1.084e-3, used 1.084e-3
+yes half-widths from 3.59e-8 to 1.065e-7
+yes Gam: c12.py is run with 2.4e22, used 1e17
+--- Durable arcs: lengths and |D|
+yes curvature on a true line, at distance <=5.2e-4 from the fold: 0.108400 < 0.113000
+yes curvature on an extended line, up to 7.3e-4 from the tip: 0.112400 < 0.113000
+yes length / |D|, any healthy point: 1.14531 < 1.14600
+yes length of |D|<1.5e-4: 0.000171796 < 0.000172000
+yes (1) what remains after the cut: 9.80000e-5 < 9.82039e-5
+yes (1) growth 5: 0.000450000 < 0.000490000
+yes (1) after another cut: 9.80000e-5 < 0.000318000
+yes (1) arc from d0 to 1e-3: 0.000450000 < 0.000636364
+yes (2) length 4e-3, factor 8.8: 0.000450000 < 0.000454545
+--- Neighbouring tips: lengths in the steps of the proof
+yes first case: D vanishes at distance <3.6e-4 from the tip: 0.000342000 < 0.000360000
+yes first case (ii): the arc is still durable after the cut: 0.000270000 < 0.000278000
+yes third case: the remaining arc is durable: 0.000270000 < 0.000349091
+yes folds are on lines: length to go: 0.000343592 < 0.000344000
+yes folds are on lines: passage in the list (C5), and the arc is too short to be durable: 0.000344000 < 0.000360000
+--- Growth and edges
+yes uniform growth: five arrivals multiply by more than 4: 4.00000 < 12.6437
+yes forbidden zone: 0.000128056 < 0.000129000
+yes choice of an edge: arc that remains: 0.000160000 < 0.000160973
+yes choice of an edge: contains [d,d+1.1e-4]: 0.000258056 < 0.000288056
+yes choice of an edge: (C11) stays outside the zones: 0.000128056 < 0.000340000
+--- Holes and tips
+yes holes: margin N of the edges: 900.000 < 1000.00
+yes w >= 451 x 2.4 H: 0.000115276 < 0.000115300
+yes returns of tips: dist(e,W)/|W|: 2.69700 < 2.69956
+yes returns of tips: distance that is followed: 0.000310964 < 0.000311000
+--- Distortion: one step
+yes W is close to its fold at time n: 0.000115428 < 0.000300000
+yes between two passages: length: 0.000150000 < 0.000158610
+yes between two passages: |D| on W', stopped at 2.995e-4: 0.000319566 < 0.000320000
+yes between two passages: distance: 0.000276000 < 0.000276440
+yes between two passages: |D|: 0.000254000 < 0.000257508
+yes between two passages: the arc is too long: 2.30600e-5 < 0.000129500
+yes |W| one passage earlier: 2.51215e-5 < 2.74000e-5
+yes two passages earlier: 1.17261e-5 < 1.34000e-5
+yes three or more: 8.01138e-6 < 9.40000e-6
+yes arc Gamma, Step 2: length after a cut: 0.000649290 < 0.000654545
+yes arc Gamma, Step 2: allowed length: 0.000432375 < 0.000440000
+yes arc Gamma, Step 3: part beyond 3.01e-4: 4.88889e-5 < 4.90000e-5
+yes arc Gamma, Step 4: distance to the tip along the leaf: 0.000355080 < 0.000359000
+yes arc Gamma, Step 4: error of the model curve: 0.000195060 < 0.000200000
+yes arc Gamma, Step 4: preimages: 3.34520e+12 < 4.00000e+12
+yes arc Gamma, Step 4: the preimages are in Q: 4.00000e-6 < 0.000700000
+yes arc Gamma, Step 5: window case: 7.56863e-5 < 8.00000e-5
+yes arc Gamma: start far from the virtual fold: 2.40000e-8 < 1.19000e-6
+yes young tips: length without the end zone: 0.000400060 < 0.000450000
+yes young tips: distance to the fold: 0.000140000 < 0.000143540
+yes case alpha, s<s_min: length of the rest: 5.70000e-11 < 6.88242e-11
+yes case alpha, s<s_min: lengths: 2.98246e-9 < 3.00000e-9
+yes case alpha, s<s_min: integrals: 9.92250e-10 < 1.10000e-9
+yes derivative of the stretch: constant 100: 96.0000 < 100.000
+yes derivative of the stretch: first arrival: 9.70800 < 10.0000
+yes returns of tips: arc up to the fold: 0.000426300 < 0.000430000
+yes tips: length of a walk: 0.000343900 < 0.000350000
+yes case gamma, beyond W: w: 0.0669384 < 0.0675000
+yes case gamma, beyond W: 2.74e-5: 0.0173469 < 0.0180000
+--- Distortion: the last three passages
+    k=1 eta 0.0121200 n 2.69700 R 0.163751 Pi 0.413577
+yes case alpha: variation of h: 0.00733085 < 0.0121200
+yes case alpha: variation of h: 0.00733744 < 0.0121200
+yes (B_k), case gamma: 0.147499 < 0.163751
+yes (A_k), case gamma: 0.106365 < 0.413577
+yes 0.99 n_k: 0.318110 < 0.319582
+yes (A_k), virtual fold: 0.0426610 < 0.0818754
+yes (A_k), beyond W: 0.0675000 < 0.0818754
+yes n_k >= 1.41: 1.41000 < 2.67003
+yes n_k <= 2.7: 2.69700 < 2.70000
+    k=2 eta 0.00596981 n 1.95230 R 0.209773 Pi 0.528634
+yes case alpha: variation of h: 0.00373864 < 0.00596981
+yes case alpha: variation of h: 0.00374243 < 0.00596981
+yes (B_k), case gamma: 0.0350518 < 0.209773
+yes (A_k), case gamma: 0.0252768 < 0.528634
+yes 0.99 n_k: 0.416993 < 0.417777
+yes (A_k), virtual fold: 0.0101380 < 0.104887
+yes (A_k), beyond W: 0.0180000 < 0.104887
+yes n_k >= 1.41: 1.41000 < 1.93277
+yes n_k <= 2.7: 1.95230 < 2.70000
+    k=3 eta 0.00596981 n 1.43552 R 0.267302 Pi 0.672454
+yes case alpha: variation of h: 0.00385941 < 0.00596981
+yes case alpha: variation of h: 0.00386350 < 0.00596981
+yes (B_k), case gamma: 0.0350518 < 0.267302
+yes (A_k), case gamma: 0.0252768 < 0.672454
+yes 0.99 n_k: 0.532772 < 0.532834
+yes (A_k), virtual fold: 0.0101380 < 0.133651
+yes (A_k), beyond W: 0.0180000 < 0.133651
+yes n_k >= 1.41: 1.41000 < 1.42116
+yes n_k <= 2.7: 1.43552 < 2.70000
+yes the window is short enough: 0.000307854 < 0.000320000
+--- Distortion: older passages
+    sum of w/Y^k, k>=4: 0.266726; sum of the lengths: 2.41178e-5
+    last three 0.664886, older 0.348673, start 0.00922400
+yes total distortion: 1.02278 < 1.12000
+yes 1.12 < ln(450/120): 1.12000 < 1.32176
+--- Contracted directions
+NO  Gamma: block that shortens: 9.19586e+18 < 1.00000e+17
+NO  Gamma: other block: 1.50630e+17 < 1.00000e+17
+yes trip outside Z: 2379.65 < 3000.00
+yes Gamma: trip: 3.00000e+16 < 1.00000e+17
+yes sum over a block and its trip: 1.90100e+19 < 5.00000e+24
+    1/(2.8 H E) = 76.2319; sum of the 1/|h_e| <= 2139.29/|h_142|
+yes number of blocks: 1786.74 < 2139.29
+yes sum of the |w_j|: 0.00603637 < 0.0300000
+yes stable leaves: terms j>=142 of the derivative of ln|h|: 1.12002e-45 < 1.00000e-40
+yes stable leaves: ln|h_n|: 6.86800e-33 < 1.00000e-32
+yes stable leaves: image at time 142: 1.51883e-108 < 1.00000e-100
+yes stable leaves: the curve is complete: 0.0300000 < 0.0400000
+yes stable leaves: difference compared with the hole: 7.66214e-91 < 1.00000e-90
+yes thickness: ratio: 140.000 < 143.918
+yes tangency: passage from x0 to x1: 139.000 < 140.000
+yes (C1): 119.904 < 120.000
+yes tangency: a hole is shorter than the distance of (C12)(5): 2.51215e-5 < 0.00100000
+--- Speed
+    speed 0.519761, rest <= 0.0106777
+yes speed >= 0.44: 0.440000 < 0.509083
+yes speed <= 0.60: 0.530438 < 0.600000
+BUDGET NOT CLOSED, 2 failure(s)

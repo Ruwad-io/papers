@@ -1,0 +1,5 @@
+1. Q convex: True; F(Q) in the interior of Q: True, at distance >= 0.00074 from each side
+   negative test (two vertices moved: 1.32 -> 1.27, 1.245 -> 1.195): False
+2. p: x = [0.631354477090 +/- 4.96e-13]; lambda = [0.0243192554398 +/- 3.32e-14]; sigma = [3.70077119437 +/- 6.26e-13]; ln(1/lambda)/ln(sigma) = [2.8401755753485746627 +/- 1.11e-20]; order: True
+   closest: 3873 q - 11000 = [3.3250297e-6 +/- 3.14e-14] for l+m <= 1000000; no resonance: True
+OPEN INTERVAL OK

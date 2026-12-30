@@ -1,0 +1,38 @@
+contexts 992 496 missing 0 time 4.0 s
+overflows 8.0e-03 6.7e-03 9.4e-03 3.7e-03 7.6e-03 6.6e-03 6.0e-03 4.6e-03 3.1e-03 1.2e-03  ... 0.0e+00
+invariant True after 13 rounds: |even| [0.1282,0.8533] odd [0.3330,1.1734] time 4.2 s
+tightened: |even| [0.1382,0.8526] odd [0.3341,1.1725] time 4.3 s
+rho: rounds 6 max odd 0.3207 even 0.6266, product of two neighbours 0.1038, min 0.0914 time 4.4 s
+constant of the common future 7.68e+03
+parameter changed: signs=+-+-+-+--------++--+-
+fold c_T = -0.06908336865905748688616942149979110162882, radius 4.5e-50; T = (1.2699974328079, -0.020725010597717); sigma_1 = 0.28779872404169
+central leaf: xi radius 1.9e-60, sigma_1 radius 3.8e-51
+8 pieces of C0; abscissas t of the leaves: [-1.9483e-34, 1.0735e-39], effect of x0 <= 2.9e-64
+derivative of sigma: along h [-0.24832 +/- 1.34e-6], along v [-0.066866 +/- 1.68e-7]
+yes  dD/dx in [-1.1,-0.9]: [-1.01331 +/- 8.08e-7]
+yes  Delta'' = 2.8 dD/dx: the tangency is quadratic: [-2.8372657 +/- 3.96e-8]
+yes  radius of c_T justified
+folds of the leaves of C0, c-c_T: [-1.7750e-35, 5.2747e-40]
+yes  (1) one fold for each leaf, at distance at most 1.7750e-35 from c_T; farther away, D has the sign of c_T-x up to 1.0000e-32
+yes  (1) ordinates of the tips: 0.3 Rc <= h0: 5.3250e-36
+yes  (1) h0/0.3 > Rc
+yes  (2)(3) |x|>0.12 at the times 1 to 142: 1.2574e-01
+yes  (2) |x|>0.5 at the times 140 to 142: 6.1664e-01
+NO   (3) distance to the orbit of T <= 9.2e-3: 9.3005e-03
+yes  (3) |h_142| >= 1.74e30: 1.8171e+30
+yes  (3) |h_142| <= 1.9e30: 1.8404e+30
+yes  (2) no vector longer than at time 142: 6.1435e-01
+yes  (3) sigma up to 1e-6: 1.3265e-33
+yes  (3) sum of the terms j<=141 in the derivative of ln|h| <= 3.4: 3.3248e+00
+yes  (3) |w_j| <= 1.1: 1.0406e+00
+yes  (2) time 139: cells of the table, outside Z, direction in the cone: 19 cells, x from -0.4267 to -0.4226, margin 0.0033 rad
+yes  (2) time 139: curvature <= 0.06: 4.9405e-02
+yes  (2) time 139: derivative of the logarithm <= 0.2: 1.5443e-01
+yes  (2) time 139: no earlier vector is longer: 4.1629e-01
+yes  induction: curvature older than k steps <= 6.3 x 0.3^k, k<=19: worst ratio 2.3276e-02
+yes  (4) |t| + error < half-length of S': 1.9483e-34 + 1.3398e-66
+NO   (4) half-length of S' at time 142 <= 1.04e-3: 1.0637e-03
+yes  (4) S+ extends beyond S' by at least 7e-3: 8.1588e-03
+extreme leaves that were found: t=[-1.94830e-34 +/- 2.36e-40] ((-1, 1, 1, 1)) and t=[+/- 1.17e-50] ((1, 1, 1, 1))
+NO   (5) two leaves at a distance >= 1e-3 at time 142: 3.5403e-04
+FAILURE time 6 s

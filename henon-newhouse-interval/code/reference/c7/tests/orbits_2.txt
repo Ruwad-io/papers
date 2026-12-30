@@ -1,0 +1,2 @@
+{'folds': 7, 'skipped': 0, 'sides': 14, 'end1': 0, 'end2': 14, 'end3': 0, 'no_end': 0, 'outside': 0, 'long': 0, 'c5': 0, 'case5': 36, 'case6': 0} ; contradictions 0
+{'first_fold': 999.0, 'ratio': 9000000000.0, 'fold_tip': 9.0, 'arcA': 0.0146, 'zone': 7.641e-08, 'long_step': 999.0, 'e3': 0.0, 'D_tip': 0.0}

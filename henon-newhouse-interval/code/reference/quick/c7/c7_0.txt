@@ -1,0 +1,12 @@
+63181 bands, 0 undecided, time 3.8 s
+(C7): 157 bands, 1622 after further cuts, reasons [0, 0, 0, 0, 30, 650, 0, 0, 0, 0, 52], undecided 0; time 4.1 s
+ends: steps Some(49) to Some(86); end 1: 40, end 2: 672, end 3: 0
+(1) first possible fold in the half-hole: step 65; fold at >= 4.076e-3 (|D|) from the tip; folds possibly before the image of the point 1e-9: 0
+(2) 2 passages with a fold outside the half-hole, on the side of X*: distance/H' >= 948464.4; and 0 where no line fits
+(3) 4 passages beyond the tip with l<1.2e-3 (list of (C5)), tip at >= 5.261e-5, first step <41: 22
+(4) 0 passages with l>=1.2e-3 (0 of them where the fold can be in the end zone): at least 999 steps since the last passage at <3e-5; point 3e-9 at <= 0.00e0 from the tip when l(A)<=4.4e-3
+after step 31, image of the end zone in (3) <= 0.00e0; in (4), |D| at the point 3e-9 <= 0.000e0, and a passage is certain there, except in 0 cases with l(A)>4.4e-3; point 3e-9 at <= 0.00e0 from the tip
+X* almost on a fold: 22 pieces continued with 0.75 H
+(2) by step (step, passages, longest half-hole): [(42, 2, 4.481989433017884e-6)]
+(6) 4 cases where a point of the half-hole can be at a passage: |D| at the tip <= 1.5754e-4
+(5) 3638 cases, end zone <= 5.623e-7 of the half-hole

@@ -1,0 +1,21 @@
+yes  C6 without undecided case
+yes  C3 without undecided case
+yes  C4 without undecided case
+yes  ranges of d without gaps from 1e-11 to 3.01e-4: [('1e-11', '1e-9'), ('1e-9', '2e-7'), ('2e-7', '3.01e-4')]
+yes  the three parts C cover all bands: 41627
+yes  no parameter changed
+yes  trip: vectors <= arrival: stretch >= 1.8977
+yes  trip: old curvature <= 6.3 x 0.3^k: 6.210
+yes  blocks followed by the trip: every vector <= the present one, k<=19: 0.9147 and 0.3115
+yes  the first vector too
+yes  old curvature <= 6.3 x 0.3^k: 0.644 and 2.479
+yes  arrivals of C3: vector <= the present one, old curvature: 0.4309, 0.0734
+yes  stops of C6: at step 22 or later: steps [22, 31, 37, 49, 50, 52, 55, 56, 58, 63, 64]
+yes  stops: the observed ratios are below the thresholds: 443.1 <= 5900, 443.2 <= 8200
+yes  (H) for k<=19
+yes  (H) for k>=20: Q f^(k//22) <= G_k: Q=8200.0, f=5900.0
+yes  block after a stop: at least 12 steps: C6 12, first healthy arrival of C6 22, C3 if |D|<=3.01e-4: 15, arrivals 999
+     curvature at the stops <= 0.24902
+yes  stops: curvature <= 1/4
+yes  hypotheses of C4 = bounds tested in C6 (c0=6.3, reg=3.6e-5)
+INDUCTION CLOSED
