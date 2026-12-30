@@ -1,0 +1,7 @@
+p ~ -8.380941742835
+   exponent E at these ages <= 0.0573
+E1 40 words, H=1e-39: on both sides a point of W^s(p) with t in [H,1.2H]; exit ages <= 430, covered intervals >= 6.31e-4, chains of length <= 26, |y-C| >= 0.0099 afterwards
+S1 before j0: D_i/D_j0 <= 0.383, sum of D_i/(|a_i| D_j0) <= 0.357
+S1 start: age j0=264, y=-7.355204, log10 D=48.162, half-length s0=10^-49.415, E=0.0395; at age j0 the segment covers [-q,q], q=5.000e-2 (extent <= 5.807e-2); ends X+- at distance >= 1.00e-2 on W^s(p), chains 10 15
+V1 sigma_1 in [1.910051,1.910214]; dY/dc at C (first term) [-1.82541,-1.81590]; past term [-0.00255,-0.00233]; tail <= 2.81e-6; SPEED in [-0.69924,-0.65757]
+   second derivative at the folds: kappa in [1.59253,1.61011]

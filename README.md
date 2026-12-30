@@ -2,7 +2,7 @@
 
 Research papers by Sameh Mohamed (Ruwad, Paris, France) in mathematics, theoretical computer science and mathematical physics, with their sources, programs, data and Lean 4 proofs.
 
-The collection holds 34 papers. 19 of them come with statements checked in Lean and 30 with programs that can be run again. They are preprints and have not been peer reviewed. The README of each paper says what is proved, what is checked by computer and what is checked in Lean.
+The collection holds 35 papers. 20 of them come with statements checked in Lean and 31 with programs that can be run again. They are preprints and have not been peer reviewed. The README of each paper says what is proved, what is checked by computer and what is checked in Lean.
 
 ## Navigating the collection
 
@@ -53,6 +53,7 @@ All papers sit side by side in this repository, in alphabetical order. Tags give
 | [Limit cycles in the whole plane near a line of quadratic double centers](quadratic-double-centers/paper/main.pdf) | `limit-cycles` | [`quadratic-double-centers`](quadratic-double-centers/)<br>[text](quadratic-double-centers/paper/) · [code](quadratic-double-centers/code/) | [10.5281/zenodo.25534570](https://doi.org/10.5281/zenodo.25534570) |
 | [Rational periodic sums on products of quadratic repellers](rational-periodic-sums/paper/main.pdf) | `averages` | [`rational-periodic-sums`](rational-periodic-sums/)<br>[text](rational-periodic-sums/paper/) | [10.5281/zenodo.25507169](https://doi.org/10.5281/zenodo.25507169) |
 | [Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole](relativistic-chaos/paper/main.pdf) | `chaos` | [`relativistic-chaos`](relativistic-chaos/)<br>[text](relativistic-chaos/paper/) · [code](relativistic-chaos/code/) | [10.5281/zenodo.25458201](https://doi.org/10.5281/zenodo.25458201) |
+| [The classical parameter of the Rössler system lies inside a Newhouse interval](rossler-newhouse-interval/paper/main.pdf) | `certificates` `chaos` | [`rossler-newhouse-interval`](rossler-newhouse-interval/)<br>[text](rossler-newhouse-interval/paper/) · [code](rossler-newhouse-interval/code/) · [Lean](rossler-newhouse-interval/lean/) | [10.5281/zenodo.25796103](https://doi.org/10.5281/zenodo.25796103) |
 | [A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map](sextupole-beam-losses/paper/main.pdf) | `accelerators` | [`sextupole-beam-losses`](sextupole-beam-losses/)<br>[text](sextupole-beam-losses/paper/) · [code](sextupole-beam-losses/code/) · [data](sextupole-beam-losses/data/) | [10.5281/zenodo.25627474](https://doi.org/10.5281/zenodo.25627474) |
 | [Six limit cycles and no more in a box of planar cubic vector fields](six-limit-cycles-cubic/paper/main.pdf) | `limit-cycles` | [`six-limit-cycles-cubic`](six-limit-cycles-cubic/)<br>[text](six-limit-cycles-cubic/paper/) · [code](six-limit-cycles-cubic/code/) | [10.5281/zenodo.25508545](https://doi.org/10.5281/zenodo.25508545) |
 | [Three colours suffice for long proofs of Paris–Harrington instances](three-colour-paris-harrington/paper/main.pdf) | `proof-length` | [`three-colour-paris-harrington`](three-colour-paris-harrington/)<br>[text](three-colour-paris-harrington/paper/) · [code](three-colour-paris-harrington/code/) · [Lean](three-colour-paris-harrington/lean/) | [10.5281/zenodo.25545501](https://doi.org/10.5281/zenodo.25545501) |

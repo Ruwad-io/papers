@@ -1,0 +1,4 @@
+seed 1: 21 points, 315 numbers, 0 outside; nearest to an end: 0.0022 of the width
+seed 2: 21 points, 315 numbers, 0 outside; nearest to an end: 0.0275 of the width
+seed 3: 21 points, 315 numbers, 0 outside; nearest to an end: 0.0431 of the width
+seed 4: 21 points, 315 numbers, 0 outside; nearest to an end: 0.0578 of the width

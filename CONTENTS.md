@@ -1,6 +1,6 @@
 # Contents
 
-**34 papers.** Titles link to the PDF. Back to the [README](README.md).
+**35 papers.** Titles link to the PDF. Back to the [README](README.md).
 
 **[Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai](analog-sat-trap/paper/main.pdf)**
 
@@ -151,6 +151,12 @@ For T(x) = μx(1−x) with rational μ > 4 and a rational polynomial on a finite
 Computer-assisted proofs, at explicit parameters, of positive topological entropy in the Bianchi IX cosmology of Hořava–Lifshitz gravity (loops of 2 and 28 returns, freely concatenated) and for a charged particle around a Schwarzschild black hole in Wald's magnetic field (entropy above 0.19321 per return, from a fixed point and a loop of nine returns), by covering relations checked with the CAPD library.
 
 `chaos` · [Folder](relativistic-chaos/) · [10.5281/zenodo.25458201](https://doi.org/10.5281/zenodo.25458201)
+
+**[The classical parameter of the Rössler system lies inside a Newhouse interval](rossler-newhouse-interval/paper/main.pdf)**
+
+The classical parameter c = 5.7 of the Rössler system (a = b = 1/5) lies in the interior of a Newhouse interval: near it, homoclinic tangencies of the periodic orbit that turns once are dense, attracting periodic orbits exist for an open and dense set of parameters, and infinitely many of them coexist for a residual set. Computer-assisted proof (interval arithmetic), with a part of the arguments checked in Lean 4. It does not decide whether the classical attractor is chaotic.
+
+`certificates` `chaos` · [Folder](rossler-newhouse-interval/) · [10.5281/zenodo.25796103](https://doi.org/10.5281/zenodo.25796103)
 
 **[A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map](sextupole-beam-losses/paper/main.pdf)**
 

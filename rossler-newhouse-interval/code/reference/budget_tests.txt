@@ -1,0 +1,23 @@
+refused   H=1e-38         [le:dist] N: 3.9077e+31 > 3.8e+32   {previous entries}
+refused   H=1e-41         [le:pass] the critical orbits are long enough: exit before the largest D_j: 0.000069669 > 0.0266   {F5, F6}
+refused   w=2e-6          [le:dist] variation between two arrivals: 0.10706 <= 0.054   {F6(iv)}
+refused   xe=4e-5         [le:pass] (e) displacement on B divided by its lower bound: 0.25 >= 0.42   {F6(ii)}
+refused   G=41            [le:pass] (d) growth from an arrival, with the errors 2e-9 and 1e-12: 41.000 >= 43   {F6(iii)}
+refused   E=0.1           [le:pass] (e) constant 1.7 of the first contribution: 1.7783 < 1.7   {F6(i)}
+refused   S=2.75          [le:pass] D_i/D_j before the exit: 7.3150 < 7   {F1, F6(iv)}
+refused   tau7=-93        [le:strip] vertical distance of two curves of the family: 2.0000e-100 <= 1e-100   {eta, F3}
+refused   detmax=4e-6     [le:cone] det/|A|^3 at age 1: 0.0000010948 <= 1e-7   {F1, F5}
+refused   D4=2.5          [le:grow] |h_i|/|h_m| at the ages >=4: 3.4835e-39 > 4.8e-39   {le:pass(b), F5}
+refused   amin=5.7e-3     [le:pass] |A| at x_i in Z1: 0.0055248 > 0.0056   {F5}
+refused   logD0=48        [le:grow] |h| at the first arrival after j_0: 1.6881e+48 >= 2.4e+48   {F4, F8}
+refused   detZ=1e-16      [le:grow] product of the four determinants of a step P^4: 1.3794e-56 < 1e-56   {F5}
+refused   V4=1e-49        [le:pass] |R_i|/(kappa s D_i e^-E), i>=4: 1.5003e-8 <= 1e-9   {F5, F6(i)}
+refused   ratio=6.75e-29  [le:thin] child/gap at the first node: 6.7484e-29 >= 6.76e-29   {F10}
+refused   LipA=1e11       [le:thin] quotient of the two factors tau, above: 1.0060 <= 1.005   {F10}
+refused   LBlo=4.7e-55    [pr:tang] Step 1: width of the noses: 2.7260e-55 >= 2.8e-55   {le:M, le:thin}
+refused   vhi=-0.64       [le:speed] speed from above: -0.6357 <= -0.64   {F11}
+refused   dpre=0.1        [le:cone] the word is constant: no return to Z in 7 steps: 0.1 > 0.101   {F3}
+refused   kCmin=1.57      [le:M] Delta'' from below: 1.5693 >= 1.58   {F1, le:stable}
+refused   xe=5.3e-5       LOG: xe = 0.000053 (F6(ii)) does not follow from the value 5.211e-5 of the log
+refused   D4=3.46         LOG: D4 = 3.46 (F5) does not follow from the value 3.4560 of the log
+22 changes, 22 refused, 0 accepted

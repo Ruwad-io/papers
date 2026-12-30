@@ -1,0 +1,42 @@
+refused      a cell is missing: cell 8000 missing
+refused      a cell occurs twice: cell 8000 twice
+refused      the integration of a cell has failed: bad line 8000 FAIL
+refused      the enclosure of a on one cell is shifted by 0.01: empty interval 0.11148499999999999 0.10323442324026674
+refused      a word is missing in the list: (F3) list of the 40 words: 39 words in words-missing
+refused      the interval I_W of one word is shifted: (F5) LLLLRLL: s_W is in the interval I_W, distance to its ends: found -5.115522e-4, required > 1.000000e-9
+refused      the orbit of one word is missing: lines-missing/RLLRLRL.txt: No such file or directory (os error 2)
+refused      one row of an orbit is missing: lines-row/RLLRLRL.txt: row 200 missing
+refused      one value of an orbit is changed by 3e-6: RLLRLRL, step 199: y is not in the enclosure of the table of cells
+refused      a line of the output of sep is missing: (F10) the line of the output of sep belongs to the piece of A0
+refused      the last line of the output of sep is missing: (F10) one line for each piece of A0
+refused      the distance F changes its sign on one piece: (F10) the distance has a constant sign
+refused      smaller zone, t = 0.0902: (F2) |A| outside Z: found 1.414095e-1, required > 1.560000e-1
+refused      zone t = 0.0512, with |A| >= 0.08 instead of 0.156: (F4) growth to any time: found 7.036746e-2, required > 1.358000e-1
+refused      H = 1e-41: (F6) LLLLLLL: no exit age for the depth 1.000e-41
+refused      rho = 0.05: (F6) relative change of A in one step of a passage: found 4.029586e-2, required < 4.000000e-2
+refused      the sign of A is reversed: (F2) A < 0 on the left of C
+refused      (F1) with -10.57 instead of -10.5750: (F1) abscissas of P(T): found [-1.0574965e1, -3.0915210e0], required inside (-1.0570000e1, -3.0915000e0)
+refused      (F1) with 1.86 instead of 1.87: (F1) |D^2 Y(v,v)| in the cone: found 1.867083e0, required < 1.860000e0
+refused      (F1) with det DP > 1.05e-17: (F1) ln det DP, lower bound: found -3.913449e1, required > -3.909516e1
+refused      (F2) with 2.2e-6 instead of 2.3e-6: (F2) slope of an image: found 2.287160e-6, required < 2.200000e-6
+refused      (F3) with 39 words: (F3) there are 40 words
+refused      (F3) with 0.39 instead of 0.38: (F3) distance of the preimages to C: found 3.818821e-1, required > 3.900000e-1
+refused      (F4) with 1.76 instead of 1.7575: (F4) growth to the arrival: found 1.757718e0, required > 1.760000e0
+refused      (F4) with the rate 1.2 instead of 1.1501: (F4) growth to any time: found 1.302834e-1, required > 1.358000e-1
+refused      (F5) with a fold at -6.738713871: (F5) LLLLLLL: |y_W - C|: found 7.142448e-10, required < 1.000000e-11
+refused      (F5) with |a_j| >= 5.9e-3: (F5) |a_j|: found 5.819373e-3, required > 5.900000e-3
+refused      (F6) with exit ages <= 430: (F6) exit ages <= 431
+refused      (F6) with 43.4 instead of 43.39: (F6) growth, with kappa in [1.517, 1.676]: found 4.339679e1, required > 4.340000e1
+refused      (F6) with 2.6 instead of 2.62: (F6) sum of D_i/(|a_i| D_j): found 2.611104e0, required < 2.600000e0
+refused      (F7) with the depths [H, 1.05 H]: (F7) LLLLLLL: displacement at the outer end of the arc: found 2.188032e-2, required > 2.632108e-2
+refused      (F8) with the age 263: (F8) j0 = 264
+refused      (F8) with 0.38 instead of 0.4: (F8) D_i / D_j0: found 3.830180e-1, required < 3.800000e-1
+refused      (F8) with e^0.039 instead of e^0.04: (F8) exponent E at the age j0: found 3.946890e-2, required < 3.900000e-2
+refused      (F9) with lambda_s > -1.28e-14: (F9) lambda_s: found [-1.2846881e-14, -1.2808422e-14], required inside (-1.2800000e-14, 0.0000000e0)
+refused      (F9) with lambda_u < -2.4039602: (F9) lambda_u: found [-2.4039610e0, -2.4039461e0], required inside (-2.4100000e0, -2.4039602e0)
+refused      (F9) with 0.82 instead of 0.83: (F9) cone of the stable direction: found 8.245840e-1, required < 8.200000e-1
+refused      (F10) with A0 shifted by 0.02: (F10) ends of A0: found 2.004164e-2, required < 1.000000e-4
+refused      (F10) with 6.81e-29 instead of 6.769e-29: (F10) quotient child/gap: found 6.780722e-29, required > 6.810000e-29
+refused      (F11) with [-0.6990, -0.6575]: (F11) speed: found [-6.9924318e-1, -6.5757160e-1], required inside (-6.9900000e-1, -6.5750000e-1)
+refused      (F11) with the opposite sign: (F11) speed: found [-6.9924318e-1, -6.5757160e-1], required inside (6.5750000e-1, 6.9930000e-1)
+refused      (F11) with 2.5e-6 instead of 2.9e-6: (F11) terms with n > 28: found 2.809929e-6, required < 2.500000e-6

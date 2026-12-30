@@ -1,0 +1,14 @@
+G1 image in [-10.574965,-3.091521] x |u|<=5.091e-8
+|a|<=2.6574 b in [0.0074,3.0460] |U_y|<=6.305e-7 |U_u|<=7.479e-7 M2=1.8671 (entries 5.0724) D2U<=2.545e-3 (entries 2.544e-3) log det in [-39.13,-14.91] |P_c|<=4.156 5.387e-3
+zone |y-C|<0.1: Y_yy in [1.52108,1.67140] b in [0.5247,0.6511] log det in I { l: -38.289062433098266, r: -37.87550408872203 }
+G2 |A|>=0.0056: slope <= 2.287e-6 (cone 0.0001), curvature <= 1.7893 (k0 2.5)
+   at an arrival in Z1: slope <= 5.697e-8, curvature <= 8.772e-5
+   on y=C: |A| <= 5.960e-5 in the cone (1 cells)
+   for |y-C|<=1e-6: kappa in [1.5936,1.6094], b in [0.5854,0.5857]
+   distance between the ends of Z and the ends of the cells >= 7.52e-5
+   all 97 preimages are complete (their images cross the target)
+G3 40 words of length 7; preimages stay at distance >= 0.3819 from C; log10 of the transverse contraction over 7 steps <= -93.4
+   |A| >= 0.5798 on all preimages
+G4 outside the zone |A| >= 0.1563
+G4 growth to the arrival (rate 1.000): min factor 1.7577, starting at |y-C|>0.2: 1.7577  [10 sweeps]
+G4 growth to any time (rate 1.150): min factor 0.1359, starting at |y-C|>0.2: 0.2089  [5 sweeps]

@@ -1,0 +1,1 @@
+40 orbits, 16699 steps, 0 outside; largest width of an interval for y: 6.1e-07

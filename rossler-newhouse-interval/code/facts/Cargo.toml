@@ -1,0 +1,11 @@
+[package]
+name = "facts"
+version = "1.0.0"
+edition = "2021"
+description = "Verification of the facts (F1)-(F11) from the tables of the programs cells, det, sep and lines"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+overflow-checks = true

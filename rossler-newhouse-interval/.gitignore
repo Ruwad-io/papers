@@ -1,0 +1,23 @@
+# LaTeX build files (paper/ only: code/ keeps its .out and .log outputs)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Rust
+target/
+# Lean
+lean/.lake/
+# macOS
+.DS_Store
+# Secrets
+.env
+.env.*

@@ -1,0 +1,13 @@
+[package]
+name = "orbits"
+version = "1.0.0"
+edition = "2021"
+description = "Validated return map of the Rossler system with 384 binary digits: the critical orbits of the article"
+publish = false
+
+[dependencies]
+rug = { version = "1", default-features = false, features = ["float", "integer", "std"] }
+rayon = "1"
+
+[profile.release]
+opt-level = 3

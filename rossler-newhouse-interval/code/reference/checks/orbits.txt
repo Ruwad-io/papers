@@ -1,0 +1,5 @@
+LLLLLLL: agreement up to the age 430, largest difference 1.8e-15
+LRLRLLL: agreement up to the age 430, largest difference 1.8e-15
+LLLLRLR: agreement up to the age 430, largest difference 1.8e-15
+RLLRLRL: agreement up to the age 387 (end of the table), largest difference 1.8e-15
+RLRRLRL: agreement up to the age 400 (end of the table), largest difference 1.8e-15

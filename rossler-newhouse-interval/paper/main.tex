@@ -1,0 +1,1115 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,enumitem,booktabs,array,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,calc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\fact}[2]{\needspace{4\baselineskip}\medskip\noindent\textbf{Fact (F#1): #2.}\phantomsection\label{fact:#1}\ }
+\newcommand{\F}[1]{\hyperref[fact:#1]{(F#1)}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\e}[1]{\cdot10^{#1}}
+\newcommand{\Tu}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\step}[1]{\medskip\noindent\emph{#1}\ }
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.2em}
+\setlist[itemize]{leftmargin=1.8em}
+\definecolor{unst}{RGB}{178,58,38}
+\definecolor{stab}{RGB}{30,92,150}
+\definecolor{gold}{RGB}{201,154,46}
+\title[The classical R\"ossler parameter and Newhouse intervals]{The classical parameter of the R\"ossler system\\ lies inside a Newhouse interval}
+\author{Sameh Mohamed}
+\address{Ruwad, Paris, France}
+\email{abonur@ruwad.io}
+\date{December 2026}
+\subjclass[2020]{Primary 37D45, 37G25; Secondary 37C29, 34C28, 65G30, 68V20}
+\keywords{R\"ossler system, homoclinic tangency, Newhouse phenomenon, thickness of Cantor sets, computer-assisted proof}
+\begin{document}
+\begin{abstract}
+The Rössler system $x'=-y-z$, $y'=x+\frac15y$, $z'=\frac15+z(x-c)$ with $c=5.7$ is a standard example of a chaotic flow. We prove that $5.7$ is an interior point of a Newhouse interval. There is an open interval $J$ around $5.7$ such that, for every $c\in J$, an unstable leaf of a horseshoe of the second iterate of the return map is tangent to a limit of arcs of the stable manifold of the periodic orbit that turns once. The parameters for which this periodic orbit has a quadratic homoclinic tangency are dense in $J$. It follows that the chain recurrent set of the return map is not hyperbolic for $c=5.7$, that attracting periodic orbits exist for an open and dense set of $c\in J$, and that infinitely many of them coexist for a residual set of $c\in J$. The proof is Newhouse's comparison of a thin and a thick Cantor set. The strong contraction of the flow makes the first set extremely thin. The same contraction allows us to make the second set extremely thick. The two thicknesses are about $10^{-28}$ and $10^{32}$, and the method works because their product is larger than~1. The proof is computer-assisted: eleven lists of inequalities are verified in interval arithmetic, and a part of the arguments that use them is also checked in Lean~4. The theorem does not decide whether the classical attractor is chaotic.
+\end{abstract}
+
+\maketitle
+\section{Introduction}
+
+\subsection{The question}
+In 1976 R\"ossler \cite{Rossler} introduced the system
+\begin{equation}\label{eq:R}
+x'=-y-z,\qquad y'=x+\tfrac15y,\qquad z'=\tfrac15+z(x-c).
+\end{equation}
+For $c=5.7$ its solutions seem to approach a band that is stretched and folded once at each turn (Figure~\ref{fig:attractor}). It is one of the simplest flows that look chaotic, and one of the most studied. Still, we do not know whether this attractor is chaotic. It is possible that almost all solutions converge to a periodic orbit whose period is too long to be seen. Galias \cite{Galias} describes this as an open problem. He proves that some parameters extremely close to the classical ones have an attracting periodic orbit.
+
+One source of difficulty is the presence of tangencies between stable and unstable manifolds. Newhouse \cite{Newhouse} proved that such a tangency can be \emph{persistent}. There are then whole intervals of parameters in which tangencies cannot be avoided, and in which attracting periodic orbits appear for a dense set of parameters \cite{NewhouseSinks,Robinson}.
+
+Let $\Sigma=\{x=0,\ x'>0\}$, and let $P=P_c$ be the first return map to $\Sigma$. For $c$ close to $5.7$ this map has a saddle fixed point $p=p_c$ with $y\simeq-8.3809$, which depends smoothly on $c$. It is the periodic orbit of \eqref{eq:R} that turns once.
+
+\begin{definition}\label{de:newhouse}
+An open interval $J$ is a \emph{Newhouse interval} for $(p_c)$ if the parameters $c$ for which the stable and the unstable manifold of $p_c$ have a tangency are dense in $J$.
+\end{definition}
+
+Caby \cite{Caby} proved in 2026 that $p$ has homoclinic tangencies for some parameters very close to $5.7$, one of them at a distance less than $5.5\e{-5}$. The theory then gives Newhouse intervals very close to $5.7$. It does not tell whether a \emph{given} parameter belongs to one of them. We answer this question for the classical parameter.
+
+\begin{figure}[t]
+\includegraphics[width=.98\textwidth]{fig-attractor.pdf}
+\caption{Left: a solution of \eqref{eq:R} for $c=5.7$, projected to the plane $(x,y)$, and the section $\Sigma$. Right: the return map on the attractor. The points of the attractor in $\Sigma$ are so close to a curve that $y$ determines the next value of $y$ up to an error that is not visible. The folds are in the zone $Z$, a strip of width $0.2$ around $y=-6.7387$. The pictures are not used in the proof.}\label{fig:attractor}
+\end{figure}
+
+\subsection{Results}
+We study $P$ on a very thin strip $\Tu\subset\Sigma$ around a curve, defined in Section~\ref{sec:facts}. For $c$ close to $5.7$ one has $P(\Tu)\subset\inter\Tu$. In numerical experiments the classical attractor meets $\Sigma$ inside $\Tu$.
+
+We use the following terms. A compact invariant set of $P$ is \emph{hyperbolic} if at each of its points the plane is a direct sum $E^s\oplus E^u$ of two subspaces that are invariant under $DP$, where $E^s$ is contracted and $E^u$ is expanded, with uniform rates. One of the two subspaces may be $\{0\}$, so a sink is a hyperbolic set. A \emph{horseshoe} is a hyperbolic set on which the map is conjugate to a full shift on at least two symbols. An \emph{unstable leaf} is an arc of the unstable manifold of one of its points. A \emph{sink} is a periodic orbit of $P$ whose multipliers have modulus less than~1; the corresponding periodic orbit of \eqref{eq:R} attracts all nearby solutions. A point $x\in\Tu$ is \emph{chain recurrent in $\Tu$} if for every $\varepsilon>0$ there is a chain $x=x_0,x_1,\ldots,x_n=x$ in $\Tu$, $n\ge1$, with $\abs{P(x_i)-x_{i+1}}<\varepsilon$. A tangency \emph{unfolds with non-zero speed} if the two curves move through each other with non-zero speed when $c$ varies. A subset of $J$ is \emph{residual} if it contains a countable intersection of open dense subsets of $J$. An \emph{SRB measure} is an invariant probability measure that has a positive Lyapunov exponent and is absolutely continuous along the unstable manifolds.
+
+\begin{theorem}\label{th:main}
+There is an open interval $J$ that contains $5.7$ and has the following properties.
+\begin{enumerate}
+\item \emph{Tangency for every parameter.} For every $c\in J$ the following holds.
+\begin{itemize}
+\item[(a)] There are a horseshoe $\Lambda\ni p_c$ of $P_c^2$ and a point $s$ whose local stable manifold is tangent to an unstable leaf of $\Lambda$. The tangency is quadratic.
+\item[(b)] This local stable manifold is a limit of arcs of $W^s(p_c)$, and the point of tangency is chain recurrent in $\Tu$.
+\item[(c)] The set of all chain recurrent points of $P_c$ in $\Tu$ is not hyperbolic.
+\end{itemize}
+\item \emph{Homoclinic tangencies.} For a dense set of $c\in J$ the manifolds $W^u(p_c)$ and $W^s(p_c)$ have a quadratic tangency that unfolds with non-zero speed. So $J$ is a Newhouse interval.
+\item \emph{Sinks.} The set of $c\in J$ for which $P_c$ has a sink in $\Tu$ is open and dense in $J$.
+\item \emph{Infinitely many sinks.} For a residual set of $c\in J$ the map $P_c$ has infinitely many sinks in $\Tu$.
+\end{enumerate}
+\end{theorem}
+
+Part (1) contains a statement on the classical system itself.
+
+\begin{corollary}\label{co:classical}
+For $c=5.7$ the chain recurrent set of the return map in $\Tu$ is not hyperbolic.
+\end{corollary}
+
+This does not follow from the picture of a folded band. If the attractor were a sink of long period, the chain recurrent set could be hyperbolic, and consist of this sink and of saddles. Part (2) answers a question of Caby \cite[Open problems]{Caby}: the parameters for which $p$ has a homoclinic tangency accumulate at $5.7$.
+
+\begin{corollary}\label{co:srb}
+Every neighbourhood of every $c\in J$, in particular of $5.7$, contains a set of positive Lebesgue measure of parameters for which \eqref{eq:R} has a strange attractor that supports an SRB measure. More precisely, there are a power $T$ of $P$ and a closed disc $R\subset\Tu$ with $T(R)\subset\inter R$ such that the attractor $\bigcap_nT^n(R)$ supports an SRB measure of $T$.
+\end{corollary}
+
+These strange attractors are born near a tangency. They are contained in small discs and in the images of these discs. They are not a model of the attractor in Figure~\ref{fig:attractor}.
+
+\subsection{What the theorem does not say}\label{ss:not}
+Parts (2)--(4) of Theorem~\ref{th:main} concern dense or residual sets of parameters. They do not tell whether \eqref{eq:R} has an attracting periodic orbit for $c=5.7$, nor whether $W^s(p)$ and $W^u(p)$ are tangent for this value. We prove no lower bound for the length of $J$. Our proof controls orbits that amplify a change of $c$ by factors up to $10^{78}$, so with these constants the method cannot give more than about $10^{-80}$.
+
+\subsection{The idea in one page}\label{ss:idea}
+We mark on a line the positions of the stable leaves. The map folds the unstable leaves. The \emph{nose} of a folded leaf is its extreme point, where the tangent is vertical. We mark the positions of the noses on the same line (Figure~\ref{fig:mech}). This gives two Cantor sets, and a common point is a tangency.
+
+Two Cantor sets are \emph{linked} if neither of them lies in a gap of the other one or outside the other one. Newhouse's criterion says that two linked Cantor sets have a common point if the product of their thicknesses is larger than~1. The \emph{thickness} compares each gap of the Cantor set with the pieces that remain next to it. We build two such sets for $c=5.7$.
+\begin{itemize}
+\item \emph{The thin set} is given by the unstable leaves of an explicit horseshoe $\Lambda$ with two symbols. Its thickness is at least $6.7\e{-29}$.
+\item \emph{The thick set} is given by the stable manifolds of the points of a tiny segment $S$ whose orbits avoid all \emph{bands}. A band is a neighbourhood of a fold of an unstable leaf, with half-width about $H=10^{-39}$. The thickness of this set is at least $3.7\e{32}$.
+\end{itemize}
+The product is larger than $2\e4$, so some unstable leaf of $\Lambda$ is tangent to the stable manifold of a point of $S$. The proof uses only finitely many strict inequalities. So it remains valid for all $c$ close to $5.7$, and this is why $5.7$ is in the \emph{interior} of $J$.
+
+The two exponents have the same origin. At each turn the return map multiplies areas by a factor between $10^{-17}$ and $3.4\e{-7}$. So the unstable leaves lie in groups, and each group is extremely thin compared with the gap between two groups. This is why the first set is extremely thin. For the same reason only $40$ different folds can be distinguished with an accuracy of $10^{-100}$. We can compute the orbits of these $40$ folds for about $400$ turns, until a small error is multiplied by $10^{78}$, and this allows us to take bands of half-width $10^{-39}$. Section~\ref{sec:over} gives a more detailed overview.
+
+The same strategy was used in \cite{HenonN} for the H\'enon map with $a=1.4$, $b=0.3$. There the contraction is weak, the product of the two thicknesses is only $1.16$, and most of the work is to control the distortion and an infinite list of folds. Here both difficulties disappear, and the proof is much shorter. The new difficulty is the size of the numbers. The segment $S$ has length about $10^{-49}$, and we have to compare it with objects of size $10^{-55}$ and $10^{-86}$.
+
+\subsection{What is computed, and what is proved by hand}\label{ss:who}
+The proof has three layers. Table~\ref{tab:layers} says where each part is verified.
+
+\begin{table}[ht]\centering\small
+\caption{The three layers of the proof.}\label{tab:layers}
+\begin{tabular}{p{.31\textwidth}p{.29\textwidth}p{.30\textwidth}}
+\toprule layer & where & how it is verified\\ \midrule
+Eleven facts \F1--\F{11} on the return map at $c=5.7$: growth, folds, critical orbits, horseshoe & Section~\ref{sec:facts} & interval arithmetic; no case is left undecided\\[2pt]
+Arguments that apply the facts to all orbits & Sections~\ref{sec:pass}--\ref{sec:open} & by hand; a part of the steps is also checked in Lean (Section~\ref{ss:lean}); numerical inequalities by program\\[2pt]
+Two published theorems, on maps close to a tangency \cite{GST} and on H\'enon-like maps \cite{Berger} & Corollary~\ref{co:srb} only & cited\\ \bottomrule
+\end{tabular}
+\end{table}
+
+Theorem~\ref{th:main} needs only the first two layers. For parts (3) and (4) one usually cites the theory of the unfolding of a tangency. We give a short direct proof, which uses only second derivatives (Lemma~\ref{le:renorm}). Only Corollary~\ref{co:srb} uses theorems that we do not prove.
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{Tangencies and SRB measures.} The closest work is the paper of Caby \cite{Caby}. It proves, with computer assistance, that $p$ has quadratic homoclinic tangencies for some parameters close to $5.7$, and deduces that strange attractors with an SRB measure exist for a set of parameters of positive measure close to $5.7$. It does not contain a persistent tangency. Newhouse \cite[Theorem~3]{Newhouse} proved that arbitrarily close to a parameter at which a non-degenerate tangency of a dissipative saddle is created there are parameters with persistent tangencies. (A saddle is \emph{dissipative} if the product of its multipliers has modulus less than~1.) So the tangencies of \cite{Caby} already give Newhouse intervals very close to $5.7$. The point here is that $5.7$ itself lies in one. A general computable criterion for isolated tangencies is given in \cite{CKP}.
+
+\emph{Chaos.} Zgliczy\'nski \cite{Zgl} proved the existence of symbolic dynamics for the R\"ossler system with the classical parameters. Igra gives topological criteria for the existence of an attractor \cite{Igra2} and, under a heteroclinic condition, for infinitely many periodic orbits \cite{Igra1}.
+
+\emph{Attracting periodic orbits.} Galias proved that such orbits exist for $c=5.699999143892$, at a distance less than $10^{-6}$ from $5.7$ \cite{GaliasB}. If $c=5.7$ is fixed and the two coefficients $\frac15$ are varied together, he finds them at a distance less than $2\e{-22}$ from $\frac15$ \cite{Galias}. By Theorem~\ref{th:main}(3) the parameters $c$ with an attracting periodic orbit accumulate at $5.7$, and they are dense in $J$. Our interval $J$ may be much shorter than these distances, so the results do not overlap.
+
+\emph{Newhouse intervals of differential equations.} Newhouse intervals are known for other concrete equations, for example in celestial mechanics \cite{GMP}. As far as we know, the only earlier proof that a parameter given in advance belongs to a Newhouse interval is that of our companion paper \cite{HenonN} for the H\'enon map. A tangency for the forced pendulum was proved by computer in \cite{WZ}, for a parameter in an interval of length $2.4\e{-10}$.
+
+\emph{The H\'enon map.} The companion paper \cite{HenonN} proves the analogous theorem for the classical H\'enon map.
+
+\subsection{Plan of the paper}
+Section~\ref{sec:over} explains the strategy with pictures. Section~\ref{sec:facts} defines the coordinates and lists the eleven facts that are verified by computer. Section~\ref{sec:pass} studies the passages of an orbit near a fold. Section~\ref{sec:thick} defines the bands and the thick set, and estimates the distortion. Section~\ref{sec:stable} constructs the stable leaves, and Section~\ref{sec:thin} studies the thin set. Section~\ref{sec:tang} finds the tangency at $c=5.7$, and Section~\ref{sec:open} proves the main results. Section~\ref{sec:prog} describes the programs and the formal verification, and Section~\ref{sec:concl} collects what remains open. A reader who wants only the main idea can read Section~\ref{sec:over}, and then the statements in Sections~\ref{sec:thick}--\ref{sec:tang}.
+
+\section{Overview of the proof}\label{sec:over}
+
+This section is an informal guide. All definitions are repeated later, and nothing here is used in the proof.
+
+\subsection{Thin and thick Cantor sets}
+Let $K\subset\R$ be a Cantor set. A \emph{gap} of $K$ is a bounded component of its complement. When we remove the gaps one after the other, from the longest to the shortest, each gap $U$ has two neighbours: the pieces on its left and on its right that have not been cut yet. The thickness of $K$ is the infimum of the quotients $\abs{\text{neighbour}}/\abs U$. The usual middle-third Cantor set has thickness~1.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x in {0,0.1,...,1.25}{\draw[stab,line width=.4pt] (\x,0) .. controls (\x+.06,1) .. (\x,2.3);}
+\foreach \x in {1.34,1.44,...,2.65}{\draw[stab,line width=.4pt] (\x,0) .. controls (\x+.06,1) .. (\x,2.3);}
+\foreach \x in {2.76,2.86,...,3.9}{\draw[stab,line width=.4pt] (\x,0) .. controls (\x+.06,1) .. (\x,2.3);}
+\foreach \t in {0,0.05}{\draw[unst,line width=.8pt] plot[domain=-1.0:1.0,samples=40] ({1.42+\t+1.9*\x*\x},{1.15+\x});}
+\foreach \t in {0.85,0.90}{\draw[unst,line width=.8pt] plot[domain=-1.0:1.0,samples=40] ({1.42+\t+1.9*\x*\x},{1.15+\x});}
+\draw[fill=white] (1.42,1.15) circle (.055);
+\node[stab] at (1.8,2.62) {\small stable leaves: thick set, tiny gaps};
+\node[unst] at (2.6,-.38) {\small folded unstable leaves: thin set, large gaps};
+\node[anchor=west,align=left,text width=5.6cm] at (5.3,1.3) {\small When a family of folded unstable leaves crosses a set of stable leaves with very small gaps, the noses of the folds cannot all be in gaps: one of them touches a stable leaf.};
+\end{tikzpicture}
+\caption{The mechanism (not to scale). The noses of the folded unstable leaves form a thin Cantor set, and the stable leaves form a thick one.}\label{fig:mech}
+\end{figure}
+
+\emph{Newhouse's gap lemma.} Suppose that the product of the thicknesses of two Cantor sets $K$ and $K'$ is larger than~1, and that neither of them is contained in a gap of the other one or in an unbounded component of its complement. Then $K\cap K'\ne\emptyset$. In our case $K$ consists of the noses of folded unstable leaves, and $K'$ is a set of stable leaves (Figure~\ref{fig:mech}). A common point is a tangency. Section~\ref{sec:tang} contains a complete proof in this setting. It compares one gap of the first set with two gaps of the second one, and does not use the general lemma.
+
+\subsection{A passage near a fold}
+The return map is close to a map of an interval with one turning point (Figure~\ref{fig:attractor}, right). An unstable leaf is almost a graph $u=\varphi(y)$ over the $y$-axis. If it crosses the vertical line $y=C$, it is folded there, and its image is a very thin parabola with a vertical nose.
+
+Consider an orbit that arrives at a distance $t$ from the fold. We call $t$ the \emph{depth} of the passage. Two things happen.
+\begin{itemize}
+\item \emph{Loss.} A tangent vector is multiplied by about $1.6\,t$. If $t=10^{-39}$, it becomes $10^{39}$ times shorter.
+\item \emph{Recovery.} The image is at a distance of about $0.8\,t^2$ from the nose. So the orbit follows the orbit of the nose, and separates from it only when $t^2D_j$ is no longer small, where $D_j$ is the growth along the orbit of the nose up to the age $j$. At this moment the vector has the size $t\,D_j$, which is about $1/t$ up to a factor like $10^{-2}$. So it is much \emph{longer} than before the passage.
+\end{itemize}
+So a passage at small depth is long, but at its end the loss is more than recovered. Figure~\ref{fig:passage} shows this for four values of $t$. The only condition is that the orbit of the nose itself does not come too close to the fold before that time. This is verified by computer for each nose, up to an age that is larger than all exit ages of this nose.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.86\textwidth]{fig-passage.pdf}
+\caption{The size of a tangent vector during a passage, for four depths $t$. The vector has length 1 when it arrives near the fold. It becomes about $t$ times shorter at once, and then grows with the orbit of the nose. The dot marks the exit age, at which the two orbits separate. (Numerical values for one of the $40$ folds.)}\label{fig:passage}
+\end{figure}
+
+\subsection{Why the bands can be so narrow}
+The past of a point determines its unstable leaf, up to an error that is multiplied at each turn by a factor less than $10^{-4}$, and often much less. After seven turns the error is less than $10^{-100}$. The points of the zone $Z$ have only $40$ different pasts of length seven, if we record at each turn only on which side of the fold the point was. So all folds are, up to $10^{-100}$, given by $40$ curves. We compute the orbits of the $40$ noses with $384$ binary digits. The \emph{bands} are the intervals of half-width between $H$ and $1.2H$ around the folds, with $H=10^{-39}$.
+
+Figure~\ref{fig:scales} shows the sizes that occur in the proof. They have to be compared with each other all the time, and it is useful to keep this picture in mind.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=.138cm,y=1cm,>=Stealth]
+\draw[->] (-104,0) -- (2,0);
+\foreach \x in {-100,-80,-60,-40,-20,0}{\draw (\x,-.09) -- (\x,.09);\node[below,font=\scriptsize] at (\x,-.1) {$10^{\x}$};}
+\foreach \x/\h/\t/\k in {
+ -6.5/.45/{$w$, height of $\Tu$}/black,
+ -25/1.0/{all leaves\\of $\Lambda$}/unst,
+ -39/.45/{band, $H$}/stab,
+ -49.4/1.0/{segment $S$}/stab,
+ -54.3/.45/{leaves $\cL_B$}/unst,
+ -86/1.0/{holes in $S$\\(at most)}/stab,
+ -100/.45/{error of\\a fold}/black}{
+ \draw[\k,thick] (\x,0) -- (\x,\h);\fill[\k] (\x,0) circle (.05);
+ \node[\k,above,align=center,font=\scriptsize,inner sep=1.5pt] at (\x,\h) {\t};}
+\end{tikzpicture}
+\caption{Sizes in the proof, on a logarithmic scale. Blue: thick set. Red: thin set.}\label{fig:scales}
+\end{figure}
+
+\subsection{Why the second set is thick}
+We start from a horizontal segment $S$ of length about $10^{-49}$ around a nose, and follow its images. Each time an image crosses the band of a fold, we remove the points that are in the band: this is a \emph{hole}. The points that are never removed form the set $K_1$.
+
+At the moment when a hole is created, its length is at most $2.41H$. On both sides there are arcs of length $w=10^{-6}$ that contain no older hole, because the ends of the older holes were chosen so that their later images stay far from all folds. So the quotient is more than $10^{32}$ at this moment. But the thickness is measured in $S$, at time~1, and not at the time when the hole is created. Hence we have to control how unequally the iterates of $P$ stretch the hole and its neighbour. This is easy here: from the beginning of one passage near a fold to the beginning of the next one all vectors grow by a factor at least $43$. So going back in time the lengths decrease like a geometric series, and the total distortion is less than $e^{0.06}$.
+
+\subsection{How the parts fit together}
+Figure~\ref{fig:logic} shows the logical structure.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Stealth,node distance=5mm and 6mm,
+ f/.style={draw=stab,rounded corners=2pt,fill=stab!7,align=center,font=\footnotesize,inner sep=3.5pt},
+ l/.style={draw=black!70,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3.5pt},
+ t/.style={draw=unst,rounded corners=2pt,fill=unst!8,align=center,font=\footnotesize,inner sep=4pt}]
+\node[f] (f1) {Map, growth\\ \F1, \F2, \F4};
+\node[f,right=of f1] (f2) {Folds, passages\\ \F3, \F5, \F6};
+\node[f,right=of f2] (f3) {Edges, start\\ \F7, \F8, \F9};
+\node[f,right=of f3] (f4) {Horseshoe\\ \F{10}};
+\node[f,right=of f4] (f5) {Speed\\ \F{11}};
+\node[l,below=9mm of $(f1)!.5!(f2)$] (s4) {Section~\ref{sec:pass}: every passage\\ is recovered};
+\node[l,below=9mm of f3] (s5) {Section~\ref{sec:thick}: holes,\\ neighbour $\ge3.8\e{32}\,\times$ hole};
+\node[l,below=25mm of f4,xshift=11mm] (s7) {Section~\ref{sec:thin}: thin set,\\ $\ge6.7\e{-29}$};
+\node[l,below=8mm of s5] (s6) {Section~\ref{sec:stable}: stable leaves};
+\node[t,below=8mm of s6] (s8) {Section~\ref{sec:tang}: tangency at $c=5.7$};
+\node[t,below=8mm of s8] (s9) {Section~\ref{sec:open}: Theorem~\ref{th:main}};
+\node[l,left=9mm of s9] (cl) {finitely many strict\\ inequalities: open in $c$};
+\draw[->] (f1) -- (s4); \draw[->] (f2) -- (s4); \draw[->] (f3) -- (s5); \draw[->] (s4) -- (s5);
+\draw[->] (f4) -- (s7); \draw[->] (s5) -- (s6); \draw[->] (s6) -- (s8);
+\draw[->] (s7.south) .. controls +(0,-.5) and +(.9,0) .. (s8.east);
+\draw[->] (f5.south) .. controls +(1.6,-4.6) and +(4.6,0) .. (s9.east);
+\draw[->] (s8) -- (s9); \draw[->] (cl) -- (s9);
+\end{tikzpicture}
+\caption{The logical structure. First row (blue): verified by computer. White: proved by hand from the facts. Last two boxes (red): conclusions. Only the main dependencies are shown; Table~\ref{tab:facts} gives all of them.}\label{fig:logic}
+\end{figure}
+
+\section{The return map and the facts verified by computer}\label{sec:facts}
+
+\subsection{Coordinates}
+Let $\zeta_0$ be the polynomial of degree 14 given in Appendix~\ref{app:zeta}. Its graph is close to the attractor in $\Sigma$. We use the coordinates $(y,u)$ on $\Sigma$ with $u=z-\zeta_0(y)$. Put $\eta=10^{-7}$ and
+\[\Tu=\{-10.58\le y\le-3.08,\ \abs u\le\eta\}.\]
+We write $P(y,u)=(Y,U)$ and $DP=\bigl(\begin{smallmatrix}a&b\\ \alpha&\beta\end{smallmatrix}\bigr)$. From now on $a,b,\alpha,\beta$ denote these functions on $\Tu$. We write $x_n=P^n(x)$, also for $n<0$ when a past is given. Vectors are $v=(v^y,v^u)$, and $\abs v$ is the maximum norm.
+
+\emph{Slopes and the cone.} The \emph{slope} of a vector $v$ is $v^u/v^y$. The \emph{cone} is the set of the vectors with slope at most $\mu_0=10^{-4}$ in modulus. For a vector of slope $\mu$, the number $A=a+b\mu$ is the factor by which its first coordinate is multiplied, and the slope of the image is $(\alpha+\beta\mu)/A$.
+
+\emph{Distances between curves.} If a curve $u=\varphi(y)$ is mapped to a curve that is also a graph, and a second such curve is close to it, then the vertical distance of the two curves is multiplied by about
+\[\tau=\abs{\det DP}/\abs A.\]
+More precisely, for a smooth family $\varphi_\theta$ with images $\Phi_\theta$ one has
+\begin{equation}\label{eq:tc}\partial_\theta\Phi_\theta(Y)=\frac{\det DP}{A}\,\partial_\theta\varphi_\theta(y)\quad\text{at the point }Y=Y(y,\varphi_\theta(y)).\end{equation}
+Where $\abs A\ge5.6\e{-3}$, the number $\tau$ is between $10^{-18}$ and $10^{-4}$. It can be large only very close to a fold, where $A$ is almost $0$. When an orbit passes there, we take four steps together and use $P^4$ instead of $P$ (Section~\ref{sec:stable}). The second derivative of a graph is called its \emph{curvature}.
+
+\emph{The zone of the folds.} Put
+\[C=-6.738713871714,\qquad Z=\{\abs{y-C}\le0.1\},\qquad Z_1=\{\abs{y-C}\le0.101\}.\]
+All folds are close to the line $\{y=C\}$. A point with $y<C$ has the symbol $L$, and a point with $y>C$ has the symbol~$R$. Table~\ref{tab:const} lists the numbers that are used in the whole paper.
+
+\begin{table}[ht]\centering\small
+\caption{Fixed numbers.}\label{tab:const}
+\begin{tabular}{lll@{\qquad}lll}\toprule
+$\eta$&$10^{-7}$&height of $\Tu$&$H$&$10^{-39}$&half-width of a band\\
+$\mu_0$&$10^{-4}$&size of the cone&$w$&$10^{-6}$&length of the neighbour of a hole\\
+$\kappa^-,\kappa^+$&$1.517,\ 1.676$&second derivative at a fold&$\rho$&$10^{-2}$&defines the exit age\\
+$j_0$&$264$&time of the start&$h_0$&$10^{-48}$&half-height of the stable leaves\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The facts}
+The following eleven facts are statements about $P$ at $c=5.7$. They are, or follow from, finitely many strict inequalities on compact sets, each of them for finitely many iterates of $P$. They are verified by the programs of Section~\ref{sec:prog}. Table~\ref{tab:facts} says where they are used.
+
+\begin{table}[ht]\centering\small
+\caption{The facts, and where they are used.}\label{tab:facts}
+\begin{tabular}{lll}\toprule fact&content&used in\\ \midrule
+\F1&bounds for $P$ and its derivatives&everywhere\\
+\F2&the cone and curvatures are preserved&everywhere\\
+\F3&the $40$ pasts of the points of $Z_1$&Lemmas~\ref{le:strip}, \ref{le:cone}, \ref{le:hole}\\
+\F4&growth outside $Z$&Lemmas~\ref{le:pass}, \ref{le:dense}, \ref{le:dist}, \ref{le:grow}, \ref{le:speed}, Proposition~\ref{pr:homo}\\
+\F5&the $40$ critical orbits&Section~\ref{sec:pass}, Lemmas~\ref{le:dense}, \ref{le:grow}, \ref{le:M}\\
+\F6&the exit ages&Lemma~\ref{le:pass}, and through it everywhere\\
+\F7&edges of the bands&Lemma~\ref{le:edge}\\
+\F8&the starting segment&Sections~\ref{sec:thick}--\ref{sec:tang}, Lemma~\ref{le:speed}\\
+\F9&the fixed point $p$&Lemma~\ref{le:edge}, Section~\ref{sec:open}\\
+\F{10}&the horseshoe&Section~\ref{sec:thin}, Lemma~\ref{le:speed}, Proposition~\ref{pr:homo}\\
+\F{11}&the speed of the tangency&Lemma~\ref{le:speed}\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\fact1{bounds for the map} $P$ is defined and smooth on a neighbourhood of $\Tu$, and
+\[P(\Tu)\subset\{-10.5750\le y\le-3.0915,\ \abs u\le5.1\e{-8}\}.\]
+\begin{itemize}
+\item On $\Tu$: $\abs A\le2.66$ in the cone, $0<b\le3.05$, $\abs\alpha,\abs\beta\le7.5\e{-7}$, $10^{-17}<\det DP\le3.4\e{-7}$ and $\abs{\partial_cP}\le4.2$. The second derivatives of $Y$ are at most $5.08$ in modulus, and those of $U$ at most $2.6\e{-3}$. In the cone $\abs{D^2Y(v,v)}\le1.87\,(v^y)^2$.
+\item On $Z_1$: $b\in[0.52,0.66]$. Let $u=\varphi(y)$ be a curve in $Z_1$ with slopes in the cone and curvature at most $6\e{-3}$, and let $(Y(y),U(y))$ be its image, parametrized by $y$. Then $Y''\in[\kappa^-,\kappa^+]$ and $\abs{U''}\le4.1\e{-5}\,Y''$.
+\item On $\{y=C\}$ we have $\abs A\le6\e{-5}$ in the cone. For $\abs{y-C}\le10^{-6}$ the number $Y''$ is in $[1.592,1.611]$, and $b\in[0.585,0.586]$.
+\end{itemize}
+
+\fact2{the cone and the curvature}
+\begin{itemize}
+\item If $\abs A\ge5.6\e{-3}$ for a vector in the cone, then its image has slope at most $2.3\e{-6}$.
+\item If a curve has slopes in the cone, curvature at most $2.5$ and $\abs A\ge5.6\e{-3}$, then its image has curvature at most $1.79$. If moreover the image is in $Z_1$, then the image has slope at most $5.7\e{-8}$ and curvature at most $8.8\e{-5}$.
+\item Outside $Z$ one has $\abs A\ge0.156$ in the cone, and $A$ has the sign of $y-C$.
+\end{itemize}
+
+\fact3{forty pasts} Let $x\in Z_1$, and suppose that $x_{-1},\dots,x_{-7}$ exist in $P(\Tu)$. Then these seven points are at distance at least $0.38$ from $\{y=C\}$, and their symbols form a word
+\[W=(\text{symbol of }x_{-1},\dots,\text{symbol of }x_{-7})\]
+that belongs to a list of $40$ words. For each word $W$ of the list there is an interval $I_W$ of abscissas that contains the abscissa of $x_{-7}$ for all these $x$, such that $P^7$ maps each curve $\{u=\mathrm{const}\}$ over $I_W$ to a curve that crosses $Z_1$ completely. Along the way $\abs A\ge0.5$ in the cone, and the product of the seven factors $\tau$ is at most $10^{-93.35}$.
+
+\fact4{growth outside $Z$} $\Tu$ is covered by $15\,360$ rectangles $Q_i=I_i\times[-\eta,\eta]$. No end of $Z$ is at distance less than $7\e{-5}$ from an end of an interval $I_i$. There are numbers $g_i,g_i'$ such that for every $i$, every point of $Q_i\setminus Z$ and every vector in the cone
+\[\ln\abs A>g_i-g_k-10^{-12},\qquad\ln\abs A>\ln1.1501+g_i'-g_k'-10^{-12}\]
+for all $k$ with $P(Q_i\setminus Z)\cap Q_k\ne\emptyset$. The first inequality also holds with $g_k$ replaced by $0$ if $Q_k$ meets $Z$. Moreover $g_i\ge\ln1.7575$ and $\ln0.1358\le g_i'\le0$. The number $g_i$ is a lower bound for the logarithm of the growth of a vector from $Q_i$ to the next visit of $Z$. The number $g_i'$ has the same role for the growth up to any time $n$, compared with $1.1501^n$.
+
+We add these inequalities along an orbit and obtain the following. Let $x_0,\dots,x_{n-1}\notin Z$, $n\ge1$, and take a vector at $x_0$ in the cone. At time $n$ its first coordinate has been multiplied by at least $0.135\cdot1.15^n$. If $x_n$ is in a rectangle that meets $Z$, it has been multiplied by at least $1.757$. (The difference between $1.1501$ and $1.15$ pays for the errors $10^{-12}$ in the first bound. In the second one they are negligible for $n\le10^3$, and for $n>10^3$ the first bound is much better.)
+
+\fact5{critical orbits} For each word $W$ a point $s_W\in I_W$ is given, a binary number with $384$ digits. Let
+\[\hat c=P^7(s_W,0),\qquad c_j=P^j(\hat c),\qquad y_W=\text{the abscissa of }\hat c.\]
+The point $\hat c$ is, up to a very small error, the fold of the curve $\ell_W=P^7(\{u=0\}|_{I_W})$, and the points $c_j$ are the orbit of the nose. Let $a_j$ be the factor $A$ at $c_j$ for the image of the vector $(1,0)$ at $c_1$, and let
+\[D_j=\prod_{1\le i<j}\abs{a_i}.\]
+So $D_j$ is the growth along the critical orbit from the age 1 to the age $j$. We have $\abs{y_W-C}<10^{-11}$. For all $j\ge1$ up to the first age with $D_j>10^{78}$, which is larger than all ages used below,
+\[\abs{a_j}\ge5.8\e{-3},\qquad\abs{y(c_j)-C}\ge3.6\e{-3},\qquad D_j\ge1,\qquad D_j\ge3.45\ \text{ if }j\ge4,\]
+and $\abs{a_1}\ge1.57$. For every $W$ the largest $D_j$ is more than $10^{78}$.
+
+Let $V_0$ be the tangent vector of $\ell_W$ at $\hat c$ with first component $1$, and let $V_j$ be its image under $DP^j$. The point $\hat c$ is not exactly the point of $\ell_W$ where $A=0$. It is chosen such that the short vector $V_1$ is almost exactly in the direction that is contracted by $DP^3$ at $c_1$. This is why the next vectors are so small. We have
+\[\abs{V_1}\le10^{-14},\qquad\abs{V_2}\le10^{-21},\qquad\abs{V_3}\le10^{-37},\qquad\abs{V_4}\le10^{-52}.\]
+Finally $\det DP$ is at most $3.6\e{-17}$ on $Z_1$, and at most $3.3\e{-7}$, $3.8\e{-17}$, $1.1\e{-17}$ at distance at most $10^{-6}$ from $c_1,c_2,c_3$ respectively.
+
+\fact6{exit ages} The interval $[H,0.101]$ is covered by $4420$ intervals $[t_-,t_+]$ with $t_+/t_-\le1.02$. For each word $W$ and each of these intervals we define numbers $E_i$ and $X_i$ by $E_1=10^{-9}$ and
+\begin{equation}\label{eq:E}
+X_i=\tfrac12\kappa^+t_+^2D_i\,e^{E_i},\qquad E_{i+1}=E_i-\ln\Bigl(1-\frac{1.001\,M_2\,X_i+b^+m_i+10^{-13}}{\abs{a_i}}\Bigr).
+\end{equation}
+Here $M_2\simeq1.87$ and $b^+\simeq3.05$ are the upper bounds of $\abs{D^2Y(v,v)}/(v^y)^2$ in the cone and of $b$ found by the program, $m_1=4.1\e{-5}$, and $m_i=2.1\,(\sup\abs\alpha+\mu_0\sup\abs\beta)/\abs{a_{i-1}}$ for $i\ge2$. The \emph{exit age} $j=j(W,t)$, for $t$ in this interval, is the first age with $X_j>\rho\abs{a_j}$. In all cases the following holds.
+\begin{itemize}
+\item[(i)] $2\le j\le431$ and $E_j\le0.085$.
+\item[(ii)] $\underline X:=\frac12\kappa^-t_-^2D_j\,e^{-E_j}\ge5.2\e{-5}$.
+\item[(iii)] $\kappa^-t_-D_j\,e^{-E_j}\cdot e^{g}\ge43.39$. Here $g$ is the minimum of the numbers $g_i$ of \F4 for the rectangles that meet the interval of abscissas $\{\underline X\le\abs{y-y(c_j)}\le X_j\}$ on the side given by the sign of $a_1\cdots a_{j-1}$, and $g_i$ is replaced by $0$ if $Q_i$ meets $Z$.
+\item[(iv)] $\Theta:=e^{2E_j}\sum_{i<j}D_i/(\abs{a_i}D_j)\le2.62$ and $2.2\,(\kappa^+/\kappa^-)^2e^{2E_j}/\underline X+(M_2+2.5\,b^+)\,\Theta\le5.2\e4$.
+\end{itemize}
+The meaning of these numbers is explained in Section~\ref{sec:pass}: $X_i$ is an upper bound for the distance to the critical orbit at the age $i$, and $E_i$ bounds the distortion up to this age.
+
+\fact7{edges} For each word $W$ we define $E_i$ and $X_i$ as in \eqref{eq:E}, with $t_+=1.2H$, with $\kappa^+$ replaced by the upper bound $1.611$ of $Y''$ near $C$, and with $m_1=10^{-4}$. Let $j$ be the first age with $X_j>\rho\abs{a_j}$. Then $j\le430$ and $E_j\le0.085$. Let $I$ be the interval of the abscissas $y$ with
+\[\tfrac12\cdot1.611\,H^2D_j\,e^{E_j}\le\abs{y-y(c_j)}\le\tfrac12\cdot1.592\,(1.2H)^2D_j\,e^{-E_j}\]
+on the side of $c_j$ given by the sign of $a_1\cdots a_{j-1}$, made shorter at both ends by $10^{-9}X_j+10^{-12}$. There is a finite chain of intervals $I\supset I_0,I_1,\dots,I_m$, $m\le26$, at distance at least $0.0099$ from $C$, such that $I_m\supset[y(p)-10^{-4},y(p)+10^{-4}]$ and for $k<m$ the map $P$ sends the two vertical sides of $I_k\times[-\eta,\eta]$ to different sides of $I_{k+1}\times[-\eta,\eta]$, one to the left of it and the other one to the right.
+
+\fact8{the start} For the word $W_0=L^7$ and $j_0=264$ one has $D_{j_0}\ge10^{48.16}$ and $y(c_{j_0})\simeq-7.3552$. There is a number $s_0$, $\log_{10}s_0\simeq-49.4$, such that the segment
+\[S'=\{\abs{y-y(c_1)}\le s_0,\ u=u(c_1)\}\]
+has the following properties. At each age $j<j_0$ its image stays at distance at most $\rho\abs{a_j}$ from $c_j$. At the age $j_0$ its image covers $\{\abs{y-y(c_{j_0})}\le0.05\}$ and is contained in $\{\abs{y-y(c_{j_0})}\le0.0581\}$. The images of $(1,0)$ at the points of $S'$ have a first coordinate $\pm D_ie^{\pm0.04}$ at the ages $i\le j_0$. Moreover $D_i<0.4\,D_{j_0}$ for $i<j_0$, and $\sum_{i<j_0}D_i/(\abs{a_i}D_{j_0})<0.4$. On both sides of $c_{j_0}$, at a distance between $0.01$ and $0.05$, there are intervals $I$ with chains as in \F7.
+
+\fact9{the fixed point} $p$ is the only fixed point of $P$ with $\abs{y-y(p)}\le0.01$. Its multipliers satisfy $-2.41<\lambda_u<-2.40$ and $-1.3\e{-14}<\lambda_s<0$.
+For $\abs{y-y(p)}\le0.01$ one has $A\in[-2.42,-2.39]$ in the cone, and $DP^{-1}$ maps the cone $\{\abs{v^y}\le0.83\,\abs{v^u}\}$ into its interior. So the points whose orbits stay there form a graph $y=h(u)$ over $[-\eta,\eta]$ with $\abs{h'}\le0.83$, and this graph is an arc of $W^s(p)$.
+
+\fact{10}{the horseshoe} Let $N_0=[-8.3909,-4.6602]$, $A_0=[-9.8311,-8.3689]$, $B_0=[-8.3859,-7.6712]$ and $D_0=[-5.6654,-4.6628]$ be intervals of abscissas. (The ends are rounded, with errors less than $10^{-4}$.) Put $R(I)=I\times[-\eta,\eta]$. We say that $P$ maps $R(I)$ \emph{across} $R(I')$ if it sends the two vertical sides of $R(I)$ to different sides of $R(I')$, as in \F7.
+\begin{itemize}
+\item $P$ maps $R(A_0)$ across $R(N_0)$, and it maps $R(B_0)$ and $R(D_0)$ across $R(A_0)$.
+\item In the cone $\abs A\ge2.39$ over $A_0$, $\abs A\ge1.58$ over $B_0$ and $\abs A\ge1.21$ over $D_0$. The number $\tau$ is in $[1.1\e{-14},3\e{-10}]$ over $A_0$, in $[4\e{-16},1.4\e{-14}]$ over $B_0$ and in $[7.2\e{-18},8.4\e{-18}]$ over $D_0$. Over $A_0$ the logarithm of $\tau$ has, for vectors in the cone, a Lipschitz constant less than $8\e{10}$ as a function of the point.
+\item If a point of $P(R(B_0))$ and a point of $P(R(D_0))$ have the same abscissa $y\in A_0$, then their vertical distance is in an interval $F(y)\subset[3.9\e{-16},1.31\e{-14}]$ given by a table, and its sign is constant.
+\item For all $y'\in A_0$ and both choices $X_0\in\{B_0,D_0\}$,
+\begin{equation}\label{eq:thincheck}0.995\cdot\frac{\tau(x)\,\tau(x')\,\min F(x')}{\max F(y')}\ge6.769\e{-29},\end{equation}
+where $x\in X_0$ is the abscissa of a point of $\Tu$ that $P$ maps to a point of abscissa $y'$, and $x'\in A_0$ is the abscissa of a point of $\Tu$ that $P$ maps to a point of abscissa $x$. This holds for all choices of the ordinates in $[-\eta,\eta]$ and of the slopes in the cone.
+\item We use the word \emph{preimage} of an abscissa $y$ for the abscissa of a point of $\Tu$ that $P$ maps to a point of abscissa $y$. If $x_1\in A_0$ is a preimage of a point of $N_0$, then $\tau(x_1)\max F(x_1)\le1.2\e{-25}$. If $\abs{y-C}\le10^{-6}$ and if $x_1\in A_0$, $x_2\in B_0$, $x_3\in A_0$ are preimages of $y$, $x_1$, $x_2$, then the numbers in $\tau(x_1)\tau(x_2)\tau(x_3)F(x_3)$ are in $[5.0\e{-55},5.3\e{-55}]$. Again this holds for all ordinates and all slopes in the cone.
+\end{itemize}
+
+\fact{11}{the speed} Let the critical orbit $(c_n)$ belong to the word $L^7$, and put $c_0=\hat c$. Let $x_{-1},x_0,\dots,x_{29}$ be points of $\Tu$ with $\abs{x_n-c_n}\le10^{-9}$ for $n\ge0$, $P(x_{-1})=x_0$ and $y(x_{-1})<C$. Let $\pi_0,\dots,\pi_{30}$ be linear forms with $\pi_n=\pi_{n+1}\circ DP(x_n)$, $\pi_1(1,0)=1$, $\abs{\pi_{30}(0,1)}\le500\,\abs{\pi_{30}(1,0)}$ and $\abs{\pi_0(1,0)}\le10^{-7}\abs{\pi_0(0,1)}$. Then
+\[\sum_{-1\le n\le28}\pi_{n+1}(\partial_cP(x_n))\in[-0.6993,-0.6575],\]
+and this remains true if we add numbers whose sum has modulus at most $1.2\e{-5}$. Moreover $\sum_{28<n\le j_0}1.3\,\sup(\abs{\partial_cY}+530\,\abs{\partial_cU})/D_{n+1}\le2.9\e{-6}$. So this second sum may be added too, and also further terms whose sum is at most $9\e{-6}$.
+
+\section{Passages near the fold}\label{sec:pass}
+
+In this section we compare an orbit that arrives in $Z$ with the critical orbit of its word. The result is Lemma~\ref{le:pass}. It says that every passage at a depth of at least $H$ ends after at most $431$ steps, and that tangent vectors have then recovered more than what they had lost.
+
+\subsection{All folds are on forty lines}
+The first lemma controls the distance of two graphs. We use it in the next lemma and in Section~\ref{sec:thin}.
+
+\begin{lemma}\label{le:logdist}
+Let $\varphi_\theta$, $0\le\theta\le1$, be a smooth family of graphs with slopes in the cone, curvature at most $2.5$ and $\partial_\theta\varphi_\theta\ne0$, and let $\Phi_\theta$ be their images. Suppose that along these graphs $\abs A\ge A_-$, and that the derivative of $\ln\tau$ along them with respect to $y$ is at most $L$ in modulus. If $\ln\abs{\partial_\theta\varphi_\theta}$ is Lipschitz in $y$ with constant $\Lambda$ for every $\theta$, then $\ln\abs{\partial_\theta\Phi_\theta}$ and $\ln\abs{\Phi_1-\Phi_0}$ are Lipschitz with constant $(\Lambda+L)/A_-$, the second one at the abscissas over which both $\Phi_0$ and $\Phi_1$ are defined. If $A_-\ge0.156$, one can take $L=1.6\e{15}$.
+\end{lemma}
+\begin{proof}
+We take the logarithm of \eqref{eq:tc} and differentiate with respect to $Y$ at fixed $\theta$. Since $\abs{dy/dY}=1/\abs A\le1/A_-$, we get $\abs{\partial_Y\partial_\theta\Phi_\theta}\le\frac{\Lambda+L}{A_-}\abs{\partial_\theta\Phi_\theta}$. The number $\partial_\theta\Phi_\theta$ has a constant sign. The ends of the graph of $\Phi_\theta$ move monotonically with $\theta$, because $b>0$ and $\partial_\theta\varphi_\theta$ has a constant sign. So all $\Phi_\theta$ are defined at an abscissa where $\Phi_0$ and $\Phi_1$ are defined. There we can integrate the inequality over $\theta$ and obtain the statement on $\Phi_1-\Phi_0$. By \F1 the derivative of $\det DP$ along a graph is at most $(2\cdot5.08\cdot7.5\e{-7}+5.71\cdot2.6\e{-3})(1+\mu_0)<1.5\e{-2}$, and $\det DP\ge10^{-17}$. The derivative of $\ln\abs A$ is at most $(1.87+3.05\cdot2.5)/0.156<61$.
+\end{proof}
+
+The next lemma says that the past of a point determines its unstable leaf up to an error of $10^{-100}$. Recall that $\ell_W=P^7(\{u=0\}|_{I_W})$.
+
+\begin{lemma}\label{le:strip}
+Let $x\in Z_1$ with $x_{-7},\dots,x_{-1}\in P(\Tu)$ and word $W$. Let $v$ be a vector at $x$ that is the image under $DP^7$ of a vector in the cone at $x_{-7}$. Then the vertical distance of $x$ to $\ell_W$ is at most $10^{-100}$, and the slope of $v$ differs by at most $10^{-78}$ from the slope of $\ell_W$ at the same abscissa.
+\end{lemma}
+\begin{proof}
+The images under $P^7$ of the horizontal segments over $I_W$ are graphs over the projection of $Z_1$. By \eqref{eq:tc} and \F3 their vertical distances are at most $2\eta\cdot10^{-93.35}<10^{-100}$. This is the first statement. The slopes of $v$ and of the curve of this family through $x$ differ by at most $10^{-4}\prod(\det DP/A^2)<10^{-90}$.
+
+It remains to compare the slopes of two curves of the family. At the time of $x_{-7}$ the family is $\varphi_\theta=\theta$, and $\ln\abs{\partial_\theta\varphi_\theta}=0$. By \F3 we can use Lemma~\ref{le:logdist} seven times with $A_-=\frac12$. After seven steps the Lipschitz constant is at most $(2+2^2+\dots+2^7)\cdot1.6\e{15}<4.1\e{17}$. So the slopes of the two curves at the same abscissa differ by at most $4.1\e{17}$ times their distance, that is, by less than $10^{-82}$. Together with the first part of the proof this gives $10^{-78}$.
+\end{proof}
+
+\subsection{Comparison with the critical orbits}
+Let $x$ and $v$ be as in Lemma~\ref{le:strip}, with $v=(1,\cdot)$. We call $t=\abs{y(x)-y_W}$ the \emph{depth} of $x$, and the index $j$ of $x_j$ the \emph{age}. Let $T_j$ be the image of $v$ at age $j$, and let $j(W,t)$ be the exit age of \F6. Recall from Section~\ref{sec:over} what we expect: the displacement $y(x_i)-y(c_i)$ is about $\frac12\kappa t^2D_i$, and the vector $T_i$ has length about $\kappa tD_i$.
+
+\begin{lemma}\label{le:pass}
+Let $x$ and $v$ be as above, with word $W$ and depth $t\in[H,0.101]$, and let $j=j(W,t)$, so $2\le j\le431$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Before the exit.} For $1\le i<j$ we have $\abs{y(x_i)-y(c_i)}\le\rho\abs{a_i}$ and $\abs{y(x_i)-C}\ge3.5\e{-3}$, and $\abs A\ge5.6\e{-3}$ at $x_i$ for all vectors in the cone.
+\item \emph{Size.} For $1\le i\le j$, if $i\ge4$ or $t\ge10^{-5}$,
+\[\abs{y(x_i)-y(c_i)}=\tfrac12\kappa t^2D_i\,e^{\pm0.085},\qquad\abs{T_i^y}=\kappa'tD_i\,e^{\pm0.085},\]
+and $T_i$ is in the cone. The numbers $\kappa,\kappa'\in[\kappa^-,\kappa^+]$ depend on $x$. Up to a relative error $2\e{-9}$ they do not depend on $i$.
+\item \emph{At the exit} $\abs{y(x_j)-y(c_j)}\ge5.2\e{-5}$.
+\item \emph{Recovery.} Let $n\ge j$ and $x_j,\dots,x_{n-1}\notin Z$. Then $\abs{T_n^y}\ge0.135\cdot1.15^{n-j}\abs{T_j^y}$. If moreover $x_n$ is at distance at most $7\e{-5}$ from $Z$, then $\abs{T_n^y}\ge43$.
+\item \emph{Distortion.} Let $B$ be an arc of points $x$ as above, on one side of $y_W$, with depths in $[H,0.101]$, whose tangent vectors are the vectors $v$ and whose curvature is at most $6\e{-3}$. Let $j$ be the \emph{smallest} exit age of its points. If the image $B_j$ of $B$ at age $j$ has length at most $3\e{-5}$, then $\ln\abs{T_j^y}$ varies by at most $5.2\e4\,\abs{B_j}$ on $B$. Moreover $\abs{T_i^y}\le8.3\,\abs{T_j^y}$ for the ages $i\le j$ as in (b).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{Step 1: the path from $\hat c$ to $x$.} We join $\hat c$ to $x$ by the arc $q(s)$, $0\le s\le t$, of $\ell_W$, parametrized by the distance $s$ of the abscissas, and by a vertical segment of length at most $10^{-100}$. Let $T_i(s)$ be the image at age $i$ of the tangent vector of $\ell_W$ at $q(s)$, and let $\xi_i(s)=P^i(q(s))-c_i$. So $\xi_i(t)=\int_0^tT_i(s)\,ds$. The curvature of $\ell_W$ over $Z_1$ is at most $6\e{-3}$ by \F2. So \F1 gives
+\[T_1(s)=V_1+s\,G(s),\qquad G^y(s)\in[\kappa^-,\kappa^+],\qquad\abs{G^u}\le4.1\e{-5}\,G^y,\]
+where $s$ is measured on one side of $\hat c$. On the other side $G$ is replaced by $-G$, and $\xi_i(t)=-\int_0^tT_i(s)\,ds$. We use only absolute values. Put $G_i(s)=DP^{i-1}G(s)$ and $R_i(s)=DP^{i-1}V_1$, both along the orbit of $q(s)$. Then
+\[T_i=s\,G_i+R_i.\]
+The first term is the main part. The second one comes from the short vector $V_1$.
+
+We prove (a) and (b) together, by induction on the age. Suppose that they hold at all ages smaller than $i$. Steps 2 and 3 then give (b) and the bound $\abs{\xi_i^y}\le X_i$ at the age $i$. If $i<j$, we have $X_i\le\rho\abs{a_i}$ by the definition of $j$, and Step 4 gives (a) at the age $i$.
+
+\step{Step 2: the main part.} The factor $A$ at $P^i(q(s))$ in the direction of $G_i$ differs from $a_i$ by at most
+\[1.87\,\abs{\xi_i^y}\,(1+10^{-3})+3.05\,m_i+10^{-13},\]
+where $m_i$ is the sum of the slopes of $G_i$ and of the vector that defines $a_i$. These slopes are at most $4.1\e{-5}$ in sum for $i=1$. For $i\ge2$ each of them is at most $1.05\,(\sup\abs\alpha+\mu_0\sup\abs\beta)/\abs{a_{i-1}}$ by \F1. This is the recursion \eqref{eq:E} of \F6. So, if $\abs{\xi_k^y}\le X_k\le\rho\abs{a_k}$ for all $k\le i$, then (with the bound for the remainder of Step 3)
+\[\abs{G_{i+1}^y}=G^yD_{i+1}\,e^{\pm E_{i+1}}\qquad\text{and}\qquad\abs{\xi^y_{i+1}}\le X_{i+1}.\]
+By \F6(i) this is true up to the exit age $j\le431$, with $E_j\le0.085$.
+
+\step{Step 3: the remainder.} In the maximum norm $\norm{DP}\le5.72$ and $\norm{D^2P}\le21$. Hence
+\[\abs{R_{i+1}-V_{i+1}}\le5.72\,\abs{R_i-V_i}+21\,\abs{\xi_i}\abs{V_i},\qquad\abs{\xi_i}\le5.72^{i-1}s\,(10^{-14}+1.7s).\]
+With \F5 this gives $\abs{R_4(s)}\le10^{-52}+10^{-24}s+3\e{-11}s^2$. For $i\ge4$ we follow a vertical vector from the age 4 on. At each step its image is $b$ times a vector of the cone, plus a vertical vector multiplied by $\pm\tau$. Since $\tau/\abs A\le0.011$ and $b/\abs A\le545$ at these points, we obtain $\abs{R_i^y}\le700\,\abs{R_4}\,D_i/D_4$. For $H\le s\le0.101$ this is at most $10^{-9}$ times $\kappa sD_i$, and $\int_0^t\abs{R_i^y}\,ds$ is at most $10^{-9}$ times $\frac12\kappa t^2D_i$ for $t\ge H$.
+
+For $i\le3$ the same recursion gives $\abs{R_i}\le\abs{V_i}+10^{-25}s+3\e{-12}s^2$. This is less than $7\e{-10}$ times $\kappa sD_i$ if $s\ge10^{-5}$. For $i\le3$ and $t<10^{-5}$ we only need (a), which is clear since $\abs{\xi_i}\le6\e{-9}$. The recursion \eqref{eq:E} contains the term $10^{-13}/\abs{a_i}$, which is larger than the effect of the remainder on $\xi_i$ at these ages.
+
+It remains to compare $x$ with the end $q(t)$ of the arc. The vertical segment between them has length at most $10^{-100}$, and at the age $k\ge1$ its image has length at most $10^{-100}D_k$. So it contributes less than $10^{-97}D_i$ to $\xi_i$. It changes $T_i$ through the second derivatives of $P$, which act at the age $k$ on this segment and on a vector of length at most $2tD_k$. The sum of these effects is at most
+\[17\cdot10^{-100}\,t\,D_i\sum_{k<j}\frac{D_k}{\abs{a_k}}\le17\cdot10^{-100}\cdot2.62\,t\,D_iD_j\le\tfrac12\cdot10^{-60}D_i .\]
+Here we used \F6(iv), and $t^2D_j\le0.11$, which follows from $X_{j-1}\le\rho\abs{a_{j-1}}$. (For $k\le3$ and $t<10^{-5}$ we use $\abs{T_k}\le1$; these terms are less than $10^{-90}D_i$.) The difference of slopes $10^{-78}$ in Lemma~\ref{le:strip} contributes less than $10^{-77}D_i$ to $T_i$. All this is negligible for the same reason. So we have proved the two formulas of (b).
+
+\step{Step 4: end of the proof of (a) and (b).} The first inequality of (a) is the definition of $j$. For $c_i\in Z$ we have $\abs{a_i}\le1.68\,\abs{y(c_i)-C}+6\e{-5}$ by \F1. With \F5 this gives $\abs{y(x_i)-C}\ge0.983\cdot3.6\e{-3}-10^{-6}>3.5\e{-3}$. For $c_i\notin Z$ the same bound is clear.
+
+The factors $A$ at $x_i$ for a vector in the cone and $a_i$ differ by at most $1.87\rho\abs{a_i}+(10^{-4}+2.3\e{-6})\,b$. If $x_i\in Z_1$, this gives $\abs A\ge5.8\e{-3}(1-0.0188)-6.8\e{-5}>5.6\e{-3}$. If $x_i\notin Z$, we use \F2. The same holds at the points $P^i(q(s))$. So by \F2 the slopes of the vectors $G_i$ are at most $2.3\e{-6}$ for $i\ge2$. By the bounds for $R_i$, the slope of $T_i$ is at most $4.1\e{-5}+10^{-8}$ for $i=1$ if $t\ge10^{-5}$, and for $i=4$ if $t<10^{-5}$. So $T_i$ is in the cone at this age, and by \F2 at all later ages $i\le j$.
+
+\step{Step 5: (c) and (d).} (c) is \F6(ii), and the first bound in (d) is \F4. For the second bound let $x_n$ be at distance at most $7\e{-5}$ from $Z$. Then $x_n$ is in a rectangle $Q_k$ that meets $Z$. By \F4 the vector is multiplied by at least $e^{g_i}$ from the age $j$ to the time $n$, where $Q_i\ni x_j$, up to errors that are negligible as in \F4. If $n=j$, the factor is $1$, and then $x_j$ itself is in a rectangle that meets $Z$. So (d) follows from (b) and \F6(iii).
+
+\step{Step 6: (e).} All points of $B$ satisfy (b) for the ages at most $j$. We parametrize $B$ by the depth $s$. The vector $\dot T_i=dT_i/ds$ satisfies
+\[\dot T_{i+1}=DP\,\dot T_i+D^2P(T_i,T_i),\]
+and $\dot T_1$ has the same bounds as $G$. As in Steps 2 and 3 we obtain
+\[\abs{\dot T_j^y}\le\kappa^+D_j\,e^{E_j}(1+10^{-9})+\sum_{i<j}4.4\,e^{2E_j}(T_i^y)^2\,\frac{D_j}{D_{i+1}}.\]
+Here $4.4>1.88+700\cdot2.7\e{-3}$ bounds the effect of the second derivatives. For $i\ge4$ or $s\ge10^{-5}$ we use (b) for $T_i^y$. For $i\le3$ and $s<10^{-5}$ we use $\abs{T_i}\le5.72^{i-1}(10^{-14}+1.7s)$; these terms are at most $2\e{-3}D_j$ in sum. The derivative of $\ln\abs{T_j^y}$ with respect to the length of $B_j$ is at most $\abs{\dot T_j^y}/\abs{T_j^y}^2$, up to a factor $1+10^{-4}$.
+
+By (b) the first term contributes at most
+\[\frac{\kappa^+D_je^{E_j}}{(\kappa's\,D_je^{-E_j})^2}=\frac{\kappa^+e^{3E_j}}{\kappa'^2s^2D_j}\le\frac{\kappa^+\kappa\,e^{4E_j}}{2\kappa'^2\,\abs{\xi_j^y(s)}},\]
+up to a factor $1+2\e{-3}$. At a point with exit age $j$ we have $\abs{\xi_j^y}\ge\underline X\ge5.2\e{-5}$. Since $\abs{B_j}\le3\e{-5}$, we have $\abs{\xi_j^y}\ge0.42\,\underline X$ on $B$. The numbers $E_j$ of all points of $B$ are at most $0.085$, and $e^{0.34}/0.84<1.7$. So the first contribution is at most $1.7\,(\kappa^+/\kappa^-)^2/\underline X$. In the second term the factors $s$ and $\kappa'$ cancel in $(T_i^y)^2/(T_j^y)^2\le e^{4E_j}D_i^2/D_j^2$, and we obtain at most $4.4\,e^{0.51}\sum_{i<j}D_i/(\abs{a_i}D_j)<7.4\,\Theta$. So both contributions are smaller than the two terms in \F6(iv), where $M_2+2.5\,b^+>9$. It remains to prove the last claim. By \F6(iv) we have $D_i/D_j\le2.62\,\abs{a_i}\le2.62\cdot2.66<7$ for $i<j$. So the claim follows from (b), because $7\,e^{0.17}<8.3$.
+\end{proof}
+
+\subsection{A clock for arcs}\label{ss:free}
+Two points of the same arc can have different exit ages. So we need a definition of a passage for arcs (Figure~\ref{fig:clock}).
+
+Let $B$ be a smooth arc in $P(\Tu)$ whose slope is in the cone and whose curvature is at most $2.5$ at time~$0$. We also allow that $B$ is a single point of such an arc, together with the tangent vector and the curvature of the arc at this point. Then its length is $0$. We suppose that the images $B_m$ of $B$ at the times that we consider have length at most $3\e{-5}$.
+\begin{itemize}
+\item $B$ \emph{arrives} at time $m$ if $B_m$ meets $Z$ and no passage of $B$ is in progress. Then $B_m\subset Z_1$.
+\item If $B$ arrives at time $m$ and all depths on $B_m$ are at least $H$, a \emph{passage} of $B$ starts. It ends at the smallest exit age of the points of $B_m$. If the image meets $Z$ at the exit age, this is a new arrival.
+\item $B$ is \emph{free until $n$} if all depths at all arrivals before $n$ are at least $H$.
+\end{itemize}
+During a passage an image of $B$ may meet $Z$, but there $\abs{y-C}\ge3.5\e{-3}$ by Lemma~\ref{le:pass}(a). In particular, if $B$ is free until $n$ and $B_n$ contains a point with $\abs{y-C}<3.5\e{-3}$, then $B$ arrives at time $n$. The next lemma shows that Lemma~\ref{le:pass} can be applied at every arrival, so that these definitions make sense.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[->] (0,0) -- (13.4,0) node[right]{\small time};
+\fill[gold!45] (1.6,-.12) rectangle (6.1,.12);
+\fill[gold!45] (9.0,-.12) rectangle (11.4,.12);
+\foreach \x in {1.6,9.0}{\draw[thick,unst] (\x,-.25) -- (\x,.25);}
+\foreach \x in {6.1,11.4}{\draw[thick,stab] (\x,-.25) -- (\x,.25);}
+\foreach \x in {0.4,0.8,...,13.1}{\draw[black!50] (\x,-.05) -- (\x,.05);}
+\node[above,unst,align=center,font=\small] at (1.6,.25) {arrival $m$\\depth $t\ge H$};
+\node[above,stab,align=center,font=\small] at (6.1,.25) {exit};
+\node[above,unst,align=center,font=\small] at (9.0,.25) {next arrival};
+\node[above,stab,align=center,font=\small] at (11.4,.25) {exit};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1.65,-.32) -- (6.05,-.32) node[midway,below=4pt,align=center,font=\footnotesize]{passage: at most $431$ steps\\along a critical orbit};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (6.15,-.32) -- (8.95,-.32) node[midway,below=4pt,align=center,font=\footnotesize]{outside $Z$:\\growth by \F4};
+\draw[<->] (1.6,1.45) -- (9.0,1.45) node[midway,fill=white,font=\small]{all vectors grow by a factor at least $43$};
+\end{tikzpicture}
+\caption{The clock of a free arc.}\label{fig:clock}
+\end{figure}
+
+\begin{lemma}\label{le:cone}
+Let $B$ be free until $n$, with first arrival at a time $\ge7$.
+\begin{enumerate}[label=(\alph*)]
+\item At an arrival $m\le n$ all points of $B_m$ have the same word, Lemma~\ref{le:strip} applies to them, and $B_m$ is a graph with slope at most $5.7\e{-8}$ and curvature at most $6\e{-3}$.
+\item At all times up to $n$ outside passages $B$ has slopes in the cone and curvature at most $2.5$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+After a passage, (b) follows from \F2 until the next arrival, if it holds at the exit age. Now let (a) hold at an arrival $m$, and let $j\ge2$ be the exit age of $B$. All points of $B$ satisfy Lemma~\ref{le:pass}(a) and (b) up to the age $j$. By Lemma~\ref{le:pass}(c) the displacement at the age $j$ is at least $5.2\e{-5}$ for one of them. The image of $B$ at this age has length at most $3\e{-5}$. So the displacement is at least $2.2\e{-5}$ for all points. At the ages at most $3$ a point of depth less than $10^{-5}$ has a displacement of at most $6\e{-9}$, so Lemma~\ref{le:pass}(b) applies to all points at the age $j$. It shows that their depths satisfy $t^2D_j\ge2.4\e{-5}$.
+
+\step{Claim.} For each point of $B$,
+\begin{equation}\label{eq:curv}\begin{aligned}&\text{the slope is in the cone at the ages }i\ge1\text{ with }j-7\le i\le j,\\&\text{the curvature is at most }2.5\text{ at the ages }i\ge2\text{ with }j-1\le i\le j.\end{aligned}\end{equation}
+To prove this, we use the cross product $\chi_i=T_i\times\dot T_i$. It satisfies
+\begin{equation}\label{eq:X}\chi_{i+1}=\det DP\cdot\chi_i+T_{i+1}\times D^2P(T_i,T_i),\end{equation}
+and the curvature is $\abs{\chi_i}/\abs{T_i^y}^3$.
+
+\emph{Depth $t\ge10^{-5}$.} The slopes are in the cone at all ages $\ge1$ by Lemma~\ref{le:pass}(b). At age 1 we have $\abs{\chi_1}\le4\e{-14}+2.4\e{-4}t$, so the curvature is at most $7.2\e5$. The factor $\det DP/\abs A^3\le10^{-7}$ at age 1, which follows from \F1, \F5 and Lemma~\ref{le:pass}(a), reduces it to less than $0.1$. We add this to the bound $1.79$ of \F2 at age 2. At the later ages we use \F2.
+
+\emph{Depth $t<10^{-5}$.} Then $D_j\ge2.4\e5$, and $j\ge14$ because $\abs A\le2.66$. So the slopes are in the cone at the ages $\ge j-7\ge4$. Let $i\in\{j-1,j\}$. Then $t^2D_i\ge9\e{-6}$ and $\abs{T_i^y}^3\ge(1.39\,t^2D_i)^3t^{-3}>1$. By \eqref{eq:X} the terms of $\chi_i$ that come from the ages $0,1,2,3$ are less than $10^{-20}$. The other terms are the same as for a curve that has the same tangent vectors and the curvature $0$ at the age 4. By \F2 the curvature of such a curve is at most $1.79$ at all later ages. This proves the claim.
+
+\step{The next arrival.} By the claim, (b) holds until the next arrival $m'$, if $m'$ exists. A point of $B_{m'}$ is in $Z_1$. So by \F3 its images at the times $m'-1,\dots,m'-7$ are at distance at least $0.38$ from $C$. As the images of $B$ are connected, the word is the same for all points. Moreover $m'\ge m+8$, because $B_m\subset Z_1$. The time $m'-7$ is outside passages, or at an age $i\ge1$ with $i\ge j-7$. The time $m'-1$ is outside passages, or at the age $j-1\ge7$. So by \eqref{eq:curv} Lemma~\ref{le:strip} applies at time $m'$, and \F2 gives the bounds in (a). The same argument, without a previous passage, applies to the first arrival.
+\end{proof}
+
+\section{The thick set}\label{sec:thick}
+
+\subsection{Bands and edges}
+We remove the points whose orbits come too close to a fold. The ends of the removed intervals have to be chosen with care: their later images must stay away from all folds. We choose them on the stable manifold of $p$.
+
+An \emph{edge} created at time $n$ is a point $X$ such that $X_m\in W^s(p)$ for some $m$, and $\abs{y(X_i)-C}\ge2w$ for all $i>n$.
+
+\begin{lemma}\label{le:edge}
+Let $\gamma$ be a curve in $Z_1$ over $\{\abs{y-C}<2w\}$ whose points arrive at time $n$, with word $W$, as in Lemma~\ref{le:cone}. On each side of the abscissa $y_W$ there is an edge created at time $n$ on $\gamma$, with depth in $[H,1.2H]$.
+\end{lemma}
+\begin{proof}
+Let $j$ be the age in \F7. In \F7 the recursion \eqref{eq:E} is used with one interval of depths, $[H,1.2H]$, instead of the short intervals of \F6. The proof of Lemma~\ref{le:pass}(a),(b) is the same for this interval. So these two statements hold up to the age $j$ of \F7. Hence the image at age $j$ of the arc of the points with depth in $[H,1.2H]$ is a graph with slope in the cone, and it covers the interval $I$ of \F7. By the intermediate value theorem there are sub-arcs whose successive images cross $I_0\times[-\eta,\eta],\dots,I_m\times[-\eta,\eta]$. The graph of the function $h$ in \F9 is contained in $I_m\times[-\eta,\eta]$, because $\abs{h-y(p)}\le0.83\cdot2\eta$. So the last image crosses this graph. The point of intersection is the image of a point $X\in\gamma$ with $X_m\in W^s(p)$ for some $m$. The orbit of $X$ is at distance at least $3.5\e{-3}$ from $C$ before the age $j$, and at distance at least $0.0099$ later.
+\end{proof}
+
+\subsection{Holes}\label{ss:holes}
+Let $S'$ be the segment of \F8, where $c_1$ belongs to the word $L^7$. We count the time so that $S'$ is at time~1. At the times $1,\dots,j_0$ the segment follows the critical orbit of $L^7$. We treat these times like a passage: even if an image meets $Z$ at such a time, this is not called an arrival. At the ages $j<j_0$ the images of $S'$ are within $\rho\abs{a_j}$ of $c_j$ by \F8. So $\abs A\ge5.6\e{-3}$ there, as in Step~4 of the proof of Lemma~\ref{le:pass}. Since $S'$ is horizontal, \F2 shows that its images at the times $1,\dots,j_0$ have slopes in the cone and curvatures at most $2.5$.
+
+By \F8 and the proof of Lemma~\ref{le:edge} there are points $X^-<X^+$ of $S'$, on the two sides of $c_1$ and at distance at least $0.15s_0$ from $c_1$, that belong to $W^s(p)$ and satisfy $\abs{y(X_i^\pm)-C}\ge2w$ for all $i\ge1$. Let
+\[S=[X^-,X^+]\subset S'.\]
+Up to time $j_0$ the vectors tangent to $S$ are in the cone and are multiplied by $D_ie^{\pm0.04}$. At time $j_0$ the image of $S$ does not meet~$Z$.
+
+We define \emph{holes} by induction on $n>j_0$ (Figure~\ref{fig:hole}). Let $I$ be a component of $S$ minus the holes created before $n$. For each point of $I$ that arrives at time $n$ exactly at the abscissa $y_W$ of its word $W$, we choose one edge on each side of this point, as in Lemma~\ref{le:edge}, and remove the open arc between the two edges. This arc is a hole created at time~$n$.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[thick,unst] (-5.6,0) -- (5.6,0);
+\draw[line width=3.4pt,unst!40] (-4.2,0) -- (-.75,0); \draw[line width=3.4pt,unst!40] (.75,0) -- (4.2,0);
+\draw[line width=4.5pt,white] (-.75,0) -- (.75,0);
+\draw[thick,densely dotted,unst] (-.75,0) -- (.75,0);
+\foreach \x in {-.75,.75}{\filldraw[stab] (\x,0) circle (.07);}
+\draw[thick] (0,-.12) -- (0,.12);
+\node[above] at (0,.15) {\small fold $y_W$};
+\node[stab,align=center,font=\small] at (-2.1,1.0) {edge, on $W^s(p)$};
+\draw[->,stab] (-1.7,.8) -- (-.85,.12);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-.75,-.22) -- (.75,-.22) node[midway,below=4pt,align=center,font=\footnotesize]{hole $U$,\\$\le2.41H$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (.82,-.22) -- (4.2,-.22) node[midway,below=4pt,align=center,font=\footnotesize]{length $w$,\\no other hole};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-4.2,-.22) -- (-.82,-.22) node[midway,below=4pt,align=center,font=\footnotesize]{length $w$,\\no other hole};
+\draw[|<->|] (-5.4,1.65) -- (5.4,1.65) node[midway,fill=white,font=\small]{the arc contains a graph over $\{\abs{y-C}<2w\}$};
+\node[unst,font=\small] at (5.1,-.35) {$P^{n-1}(I)$};
+\end{tikzpicture}
+\caption{The creation of a hole at time $n$ (not to scale: $w=10^{33}H$).}\label{fig:hole}
+\end{figure}
+
+\begin{lemma}\label{le:hole}
+The definition makes sense, and the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item The points of $I$ are free until $n$. If a point $x\in I$ has $\abs{y(x_n)-C}<w$, then $P^{n-1}(I)$ contains, around $x_n$, a graph over $\{\abs{y-C}<2w\}$ with a single word $W$.
+\item A hole $U$ created at time $n$ has length at most $2.41H$ at time $n$. On both sides of it, $I$ contains arcs that have length $w$ at time $n$ and meet no other hole created at a time $\le n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose that this holds before $n$. Consider a point of $I$ that arrives at a time $m<n$ with depth less than $H$. It satisfies $\abs{y-C}<w$ at this time. So by (a) at time $m$ it is in the graph described there, and hence in a hole. This is a contradiction. So the points of $I$ are free until $n$.
+
+Let $x$ be as in (a). It arrives at time $n$, by Section~\ref{ss:free}. Consider the largest arc of $I$ around $x$ whose image at time $n$ is in $\{\abs{y-C}<2w\}$. All its points arrive at time $n$. So by Lemma~\ref{le:cone}(a), applied to each of its points, its image is a graph with slope at most $5.7\e{-8}$. It has a single word, because by \F3 the points at the times $n-1,\dots,n-7$ are far from $C$. This arc does not reach an end of $I$, because the ends of $I$ are edges created before $n$, or $X^\pm$. So its image is a graph over the whole interval, and (a) follows. It contains exactly one point of abscissa $y_W$, and Lemma~\ref{le:edge} applies. This gives (b).
+
+The graphs that we obtain in this way for the different holes created at time $n$ are disjoint arcs of $P^{n-1}(S)$ of length at least $4w$. Since $P^{n-1}(S)$ has finite length, only finitely many holes are created at each time. So the components of the complement of the holes created up to time $n$ are closed arcs, and their ends are edges or $X^\pm$.
+\end{proof}
+
+Let $K_1\subset S$ be the complement of all holes. It is compact, it contains $X^\pm$ and all ends of holes, and the orbits of its points are free forever.
+
+\begin{lemma}\label{le:dense}
+Every open arc $\gamma\subset S$ meets a hole. Every point of $K_1$ is a limit of points of $K_1\cap W^s(p)$.
+\end{lemma}
+\begin{proof}
+Suppose that $\gamma$ meets no hole. Then its points are free forever. The idea is that the images of $\gamma$ would have to become infinitely long, but $\Tu$ is bounded. Let $T_n(x)$ be the image of $(1,0)$ at time $n$.
+
+\step{Step 1: the bad set.} Let $\mathcal B_n$ be the set of the points of $\gamma$ that are, at time $n$, at one of the ages $1,2,3$ of a passage of depth less than $10^{-5}$. We show that
+\[\inf\{\abs{T_n^y(x)}:x\in\gamma\setminus\mathcal B_n\}\to\infty.\]
+Consider an arrival of the point $x$ with depth $t$. We compare $\abs{T^y}$ at later times with its value at this arrival.
+\begin{itemize}
+\item At the next arrival it is at least $43$ times larger, by Lemma~\ref{le:pass}(d).
+\item During the passage it is at least $4\e{-39}$ times this value at the ages $\ge4$, and at all ages if $t\ge10^{-5}$.
+\item At the exit it is at least $5\e{-4}$ times this value, because $\abs{T^y_j}\ge\abs{\xi_j^y}/t$ by Lemma~\ref{le:pass}(b),(c).
+\item In $l$ steps outside $Z$ after the exit it is multiplied by at least $0.135\cdot1.15^l$, by \F4.
+\end{itemize}
+So there is a constant $c>0$, independent of $x$, such that $\abs{T_n^y(x)}\ge c\cdot43^{k}$ if $x\notin\mathcal B_n$ has $k$ arrivals between $j_0$ and $n$. Moreover $\abs{T_n^y(x)}\ge c\cdot1.15^{l}$ if one of the parts of the orbit outside $Z$ before the last arrival, or after the last exit, has length $l$. If $n$ is large, then $k$ or $l$ is large, because a passage has at most $431$ steps. This proves the statement.
+
+\step{Step 2: the bad set is not always large.} A passage of depth less than $10^{-5}$ has an exit age of at least $15$. So $\mathcal B_n\cap\mathcal B_{n+4}=\emptyset$, and for infinitely many $n$ the set $\mathcal B_n$ has at most half of the length of $\gamma$.
+
+\step{Step 3: the bad set has at most six components.} Let $x\in\mathcal B_n$ have age $i$ and let $m=n-i$. All points of $\gamma$ with $\abs{y-C}<3.5\e{-3}$ at time $m$ arrive at this time. So, as in the proof of Lemma~\ref{le:hole}, the largest arc of $\gamma$ around $x$ whose image at time $m$ is in $\{\abs{y-C}<3.5\e{-3}\}$ is mapped to a graph with a single word $W$. This arc contains no point of abscissa $y_W$, since $\gamma$ meets no hole. So, if we go from $x$ towards $y_W$, the depth decreases until we reach an end of $\gamma$. Hence the component of $x$ in the set of the points of $\mathcal B_n$ of age $i$ has an end of $\gamma$ in its closure. For each of the three ages there are at most two such components.
+
+\step{Step 4: the contradiction.} So $\gamma\setminus\mathcal B_n$ has at most $7$ components. On each of them $y(x_n)$ is monotone, because $T_n^y\ne0$ there. Since the projection of $\Tu$ has length $7.5$, we get $\int_{\gamma\setminus\mathcal B_n}\abs{T_n^y}\le7\cdot7.5$ for all $n$. This contradicts Steps 1 and 2.
+
+Now let $s\in K_1$. Every open arc around $s$ meets a hole, but $s$ is in no hole. So the arc contains an end of a hole, which is a point of $K_1\cap W^s(p)$.
+\end{proof}
+
+\subsection{Distortion}
+\begin{lemma}\label{le:dist}
+Let $U$ be a hole created at time $n$, and let $\widehat U$ be the union of $U$ and of an adjacent arc of length $w$ at time $n$ as in Lemma~\ref{le:hole}(b). Let $T_n$ be the image of the vector $(1,0)$ at time $n$. Then $\ln\abs{T_n^y}$ varies by at most $0.06$ on $\widehat U$. So in $S$
+\[\abs{\widehat U\setminus U}\ge N\abs U,\qquad N=3.8\e{32}.\]
+\end{lemma}
+\begin{proof}
+Let $B\subset \widehat U$ be an arc whose images at the times $1,\dots,n$ have length at most $3\e{-5}$. We show that these images then have length at most $1.01\e{-5}$, and that the variation on $B$ is at most $0.06$. Now let $B$ grow continuously from a point to $\widehat U$. The lengths of its images depend continuously on its ends. They are $0$ at the beginning, and they can never be between $1.01\e{-5}$ and $3\e{-5}$. So they are always at most $1.01\e{-5}$, and the estimate holds for $B=\widehat U$.
+
+\step{Step 1: $B$ is free until $n$, and arrives at time $n$.} Let $m\in(j_0,n)$ be an arrival of $B$, and suppose that $B$ is free until $m$. We show that all depths on $B_m$ are at least $H$. Then $B$ is free until the next arrival, and so on. Let $x\in B$. We apply the definitions of Section~\ref{ss:free} to the single point $x$ instead of the arc $B$. Its passages can end at other times than those of $B$. By Lemma~\ref{le:hole}(a) it is free until $n$. If $x_m\in Z$, then either $x$ arrives at time $m$ and its depth is at least $H$, or a passage of the point $x$ is in progress and $\abs{y(x_m)-C}\ge3.5\e{-3}$. If $x_m\in Z_1\setminus Z$, its depth is larger than $0.09$. So all depths are at least $H$, and $B_m$ is on one side of the abscissa of the fold of its word. At time $n$ we have $\abs{y-C}<2w$ on $B_n$, so $B$ arrives.
+
+\step{Step 2: the lengths at the arrivals.} Let $n=n_0>n_1>\dots>n_r>j_0$ be the arrivals of $B$, and let $L_k$ be the length at time $n_k$. So $L_0\le1.01w$. We show that $L_i\le40^{-i}\cdot1.01w$, and we estimate the variation at the same time.
+
+Outside passages all points of $B$ are outside $Z$, and at the arrival they are at distance at most $3\e{-5}$ from $Z$, so in rectangles $Q_i$ that meet $Z$. By \F4 the length at $k\ge1$ steps before the arrival at time $n_i$, outside passages, is at most $L_i\min(1/1.757,\,7.5\cdot1.15^{-k})$. In particular the length at the exit age is at most $L_i$. At such times $\ln\abs A$ varies by at most $(1.87+3.05\cdot2.5)/0.156<61$ times the length, and $\sum_{k\ge1}\min(1/1.757,7.5\cdot1.15^{-k})<16$. In a passage the variation is at most $5.2\e4$ times the length at the exit age, by Lemma~\ref{le:pass}(e). So between the times $n_{i+1}$ and $n_i$ the function $\ln\abs{T^y}$ varies by at most $(5.2\e4+10^3)L_i$ on $B$.
+
+The point of $B$ with the smallest exit age is multiplied by at least $43$ between these two times, by Lemma~\ref{le:pass}(d). Since $43\,e^{-0.054}>40$, the bound $L_i\le40^{-i}\cdot1.01w$ follows by induction on $i$.
+
+\step{Step 3: the total variation.} From the time $j_0$ to $n$ the variation is at most $5.3\e4\cdot1.01w\sum_i40^{-i}<0.055$. Up to time $j_0$ it is less than $10^{-3}$. This is the same computation as in Lemma~\ref{le:pass}(e), with $\sum_{i<j_0}D_i/(\abs{a_i}D_{j_0})<0.4$ from \F8, and with a length at time $j_0$ of at most $1.01w$.
+
+\step{Step 4: all lengths are at most $1.01\e{-5}$.} Outside passages the lengths are at most $1.01w$. Before the time $j_0$ they are at most $1.01w$ too, because $D_i<0.4D_{j_0}$. At an age $i$ of a passage, if $i\ge4$ or if the depths are at least $10^{-5}$, the length is at most $8.3\cdot1.01w\cdot1.01$ by Lemma~\ref{le:pass}(e). At the ages $i\le3$ and at depths less than $10^{-5}$ we have $\abs{T_i}\le5.72^2\cdot1.8\e{-5}<1$, and the length is less than at the arrival. (If the depth $10^{-5}$ is attained on $B$, we divide $B$ at this point.) So all lengths are less than $1.01\e{-5}$.
+
+Finally $e^{-0.06}w/(2.41H)>3.8\e{32}$.
+\end{proof}
+
+\section{Stable leaves}\label{sec:stable}
+
+Through each point of $K_1$ passes a local stable manifold. In this section we show that these curves are regular, and that the comparison of Lemma~\ref{le:dist} remains true for them. The proofs are standard, but they need care at the ages 1, 2, 3 of a deep passage, where a tangent vector is almost vertical.
+
+\subsection{Horizontal and vertical directions}
+Let $h_0=10^{-48}$, and let $\cY$ be the interval of the ordinates $u$ with $\abs{u-u(c_1)}\le h_0$. Let $z$ be a point with $u(z)\in\cY$. We say that $z$ is at time~1, so its position at time $i$ is $P^{i-1}(z)$. Let $h_1=(1,0)$ be the horizontal vector at $z$, and let $h_i=DP^{i-1}h_1$ be its image at time $i$. We use the times $1,2,3,\dots$ except the ages $1,2,3$ of the passages of depth less than $10^{-5}$. At such a passage we use one step $P^4$ instead of four steps. Let $\mathcal N$ be the set of these times. For a step from the time $i\in\mathcal N$ to the next one let $\det_i$ be the determinant of the derivative of this step, and let $\tau_i=\det_i\,\abs{h_i^y}/\abs{h_{i+1}^y}$. Here and below $i+1$ denotes the next time in $\mathcal N$. So $\tau_i$ is the factor $\tau$ of \eqref{eq:tc} for the direction $h_i$.
+
+\begin{lemma}\label{le:grow}
+Let $z\in S$ be free until $n$. For the times in $\mathcal N$ up to $n$
+\begin{equation}\label{eq:h}\abs{h_i^y}\ge0.96\ (i\le j_0),\qquad\abs{h_i^y}\ge10^{10}\ (i>j_0),\qquad\tau_i\le10^{-4}.\end{equation}
+\end{lemma}
+\begin{proof}
+By \F8 we have $\abs{h_i^y}\ge D_ie^{-0.04}\ge0.96$ for $i\le j_0$, and $\abs{h_{j_0}^y}\ge10^{48.16}e^{-0.04}$. At the first arrival after $j_0$ it is at least $1.757$ times larger, hence at least $2.4\e{48}$, and it increases from one arrival to the next. In a passage it is multiplied by at least $\kappa^-H\cdot3.45\,e^{-0.085}(1-10^{-9})>4.8\e{-39}$ at the ages $\ge4$. At the exit age it has been multiplied by at least $5\e{-4}$, because $\abs{T_j^y}\ge\abs{\xi_j^y}/t$ by Lemma~\ref{le:pass}(b), and $\abs{\xi_j^y}\ge5.2\e{-5}$ by (c). After the exit we use \F4.
+
+The bound for $\tau_i$ has three cases. Where $\abs A\ge5.6\e{-3}$, it follows from $3.4\e{-7}/5.6\e{-3}<10^{-4}$. At an arrival of depth at least $10^{-5}$ it follows from $\det DP\le3.6\e{-17}$ on $Z_1$. At a step $P^4$ the points at the ages $1,2,3$ are at distance at most $10^{-8}$ from $c_1,c_2,c_3$. So by \F5 the product of the four determinants is less than $10^{-56}$. We have seen that the factor of $h^y$ is at least $4.8\e{-39}$.
+\end{proof}
+
+Now we go backwards. Let $v_n$ be a vertical vector at a time $n\in\mathcal N$, and let $v_i$ be its preimages. We choose the length of $v_n$ such that $v_1=(\sigma,1)$. Let $\omega_i$ be the linear form with kernel $v_i$ and $\omega_i(h_i)=1$. A vertical vector at time $i$ is mapped to $b_ih_{i+1}/h_{i+1}^y$ plus $\pm\tau_i$ times a vertical vector, where $b_i\le3.05$, or $b_i\le5.72^4$ for a step $P^4$. Since $\omega_i=\omega_{i+1}\circ DP$ and $\omega_{i+1}(h_{i+1})=1$ (with $DP^4$ instead of $DP$ for a step $P^4$), this gives $\omega_i(0,1)=b_i/h_{i+1}^y\pm\tau_i\,\omega_{i+1}(0,1)$, and $\omega_n(0,1)=0$. It follows that
+\begin{equation}\label{eq:omega}\omega_i(0,1)=\sum_{i\le k<n}\pm\Bigl(\prod_{i\le l<k}\tau_l\Bigr)\frac{b_k}{h_{k+1}^y},\qquad\norm{\omega_i}\le10\ (i\le j_0),\quad\norm{\omega_i}\le10^{-6}\ (i>j_0).\end{equation}
+In particular $\sigma=-\omega_1(0,1)$. Moreover
+\begin{equation}\label{eq:v}\abs{v_i}\le2\,\norm{\omega_i}\prod_{l<i}\det\nolimits_l,\end{equation}
+because $h_i\wedge v_i=\prod_{l<i}\det_l$. So the direction $v_i$ is contracted at least as fast as the area.
+
+\subsection{Curves that become vertical}
+Let $q\in S$ be free until $n\in\mathcal N$, and let $\ell_q$ be the curve through $q$ that is mapped into a vertical line at time $n$.
+
+\begin{lemma}\label{le:ell}
+$\ell_q$ is a graph $y=\ell_q(u)$ over $\cY$. The estimates \eqref{eq:h} and \eqref{eq:omega} hold along $\ell_q$ up to a relative change less than $10^{-30}$, and $\ln\abs{h_n^y}$ varies by less than $10^{-43}$ on $\ell_q$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:v} the orbits of $q$ and of another point of $\ell_q$ over $\cY$ are at distance at most $20h_0\prod_{l<i}\det_l$ at time $i\in\mathcal N$. (At the ages $1,2,3$ we go back from the age 4. As $DP^{-1}$ has norm at most $5.72/\det DP$, the bound holds with the additional factor $5.72^3<200$.) For $i\le j_0$ this is much smaller than $\abs A$. For $i>j_0$ it is less than $10^{-1700}$, while the depths are at least $H$. So \eqref{eq:h} and \eqref{eq:omega} remain true along $\ell_q$ with a relative change less than $10^{-30}$. It follows that $\ell_q$ is a graph over $\cY$. Indeed, we start at $q$ and follow the curve in both directions. As long as $u$ stays in $\cY$, the estimates hold, and so $\abs{dy/du}=\abs{\omega_1(0,1)}\le10$. So the curve does not become horizontal before $u$ reaches the ends of $\cY$. The derivative of $\ln\abs{h_n^y}$ along $\ell_q$ is at most
+\begin{equation}\label{eq:lnh}2\sum_{i<n}\norm{D^2(\text{step})}\,\abs{h_i}\norm{\omega_i}\norm{\omega_{i+1}}\prod_{l<i}\det\nolimits_l\le10^4,\end{equation}
+for the following reason. We move along $\ell_q$ with the velocity $v_1$. Then the point at time $i$ moves with the velocity $v_i$, and the step from the time $i$ adds the vector $D^2(\text{step})(h_i,v_i)$ to the derivative of $h_{i+1}$. We write this vector as $\lambda_ih_{i+1}+\mu_iv_{i+1}$, where $\lambda_i=\omega_{i+1}\bigl(D^2(\text{step})(h_i,v_i)\bigr)$. Its image at time $n$ is $\lambda_ih_n+\mu_iv_n$, and $v_n$ is vertical. So this step adds $\lambda_i$ to the derivative of $\ln\abs{h_n^y}$, and \eqref{eq:v} gives the bound. Here $\norm{D^2P}\le21$, and $\norm{D^2(P^4)}\le10^6$ appears only after time $264$. The length of $\cY$ is $2h_0=2\e{-48}$.
+\end{proof}
+
+\subsection{The direction field}
+The curves $\ell_q$ depend on $n$. To pass to the limit $n\to\infty$ we write them as solutions of a differential equation. Let $\mathcal E'$ be the set of the points $z$ whose orbit follows the orbit of a point of $K_1$. More precisely, $z\in\mathcal E'$ if $u(z)\in\cY$ and if there is an $s\in K_1$ with
+\[\abs{P^{i-1}(z)-P^{i-1}(s)}\le4000h_0(3.4\e{-7})^{i-1}\qquad\text{for all }i\ge1.\] For $n\ge1$ let $\mathcal E'_n$ be the set defined in the same way with $i\le n$ and with the points $s\in S$ that are free until $n$ and for which $n\in\mathcal N$. As $K_1$ is compact, $\mathcal E'$ is closed. As in Lemma~\ref{le:ell}, the estimates \eqref{eq:h} and \eqref{eq:omega} hold on $\mathcal E'$, and on $\mathcal E_n'$ up to time $n$, up to a relative change of $10^{-30}$.
+
+For $z\in\mathcal E'_n$ put, with $\Delta_k=\prod_{l<k}\det_l$ and since $\prod_{l<k}\tau_l=\Delta_k/\abs{h_k^y}$,
+\begin{equation}\label{eq:sigma}\sigma_n(z)=\sum_{1\le k<n}\pm t_k,\qquad t_k=\Delta_k\,\frac{b_k}{h_k^yh_{k+1}^y},\qquad\abs{t_k}\le4\,(3.4\e{-7})^{k-1},\end{equation}
+where the indices are the times of $\mathcal N$. For $z\in\mathcal E'$ let $\sigma(z)$ be the infinite sum. The curves $\ell_q$ are solutions of $dy/du=\sigma_n$ in $\mathcal E'_n$.
+
+\begin{lemma}\label{le:lip}
+Let $q,\tilde q\in\mathcal E'_n$ have the same ordinate. Then $\abs{\sigma_n(q)-\sigma_n(\tilde q)}\le10^6\abs{q-\tilde q}$. The same holds for $\sigma$ on $\mathcal E'$.
+\end{lemma}
+\begin{proof}
+Let $\delta=\abs{q-\tilde q}$. All points of $\mathcal E_n'$ are at distance less than $5\e{-45}$ from $c_1$, so $\delta\le10^{-44}$. At time $l$ the two orbits are at distance at most $d_l=5.72^{l-1}\delta$, since the domain $\Tu$ is convex. Let $m_*$ be the first time with $d_{m_*}\ge10^{-6}$. Then $m_*\ge50$.
+
+\step{Late terms.} The terms with $k\ge m_*-4$ are at most $8\,(3.4\e{-7})^{m_*-5}$ in sum for each orbit, and $\delta\ge10^{-6}\cdot5.72^{-m_*}$. So they contribute less than $10^{-100}\delta$.
+
+\step{Early terms.} Let $k<m_*-4$. Up to time $m_*$ we can use the same set $\mathcal N$ for the two orbits. Indeed, if one of them has an arrival of depth less than $10^{-5}$, the other one is in $Z$ at distance less than $3.5\e{-3}$ from $C$, so it arrives too. At such an arrival we use one step $P^4$ for both orbits, also if one of the two depths is at least $10^{-5}$. This depth is less than $2\e{-5}$, so the exit age is larger than $4$. The estimate of $h_i$ in \eqref{eq:h} holds at the age $4$, and in this case the factor of $h^y$ is at least $4\e{-5}$ and the product of the four determinants is less than $10^{-35}$, so $\tau\le10^{-4}$. This common set contains $n$ if $n\le m_*$, because $n$ is in the set $\mathcal N$ of each of the two points.
+
+The derivatives of $DP$ are at most $21$ and those of $\det DP$, very roughly, at most $240$. So the vectors $h_k$ differ by at most $21k\cdot5.72^{2k}\delta$. The numbers $\Delta_k$ differ by at most $240k(3.4\e{-7})^{k-2}\,5.72^k\delta$ for $k\ge2$, and by $0$ for $k=1$. We have $\abs{h_k^y}\ge0.96$ and $\abs{h_k}\le5.72^{k-1}$. (We count the time by the iterates of $P$. After $j_0$ the steps $P^4$ change the constants only by powers of $5.72$, which are negligible in comparison with $(3.4\e{-7})^{260}$.) So the two terms $t_k$ differ by at most $2\e4k^2(5.72^4\cdot3.4\e{-7})^{k-2}\delta$ for $k\ge2$, and by at most $10^3\delta$ for $k=1$. The sum is less than $10^6\delta$.
+\end{proof}
+
+\subsection{The stable leaves}
+\begin{lemma}\label{le:stable}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every $s\in K_1$ has a local stable manifold that is a graph $y=g_s(u)$ over $\cY$, with $\abs{g_s'}\le10$ and $\abs{g_s''}\le10^8$. If $z$ is on this graph, the points of $z$ and $s$ at time $i$ are at distance at most $20(3.4\e{-7})^{i-1}h_0$, where this bound is multiplied by $200$ at the ages $1,2,3$ of the passages of depth less than $10^{-5}$.
+\item Two of these graphs are disjoint or equal, and they depend continuously on $s$ in the $C^2$ topology.
+\item Let $U$ and $\widehat U$ be as in Lemma~\ref{le:dist}. Let $e,e'$ be the ends of $U$, with $e'$ in the interior of $\widehat U$, and let $e''\in K_1$ be beyond $\widehat U$ on the side of $e'$, or at its end. Then everywhere on $\cY$
+\[\abs{g_e-g_{e'}}\le1.01\abs U,\qquad\abs{g_{e''}-g_{e'}}\ge0.99\abs{\widehat U\setminus U}.\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\step{Step 1: convergence.} Let $s\in K_1$, and let $\ell^{n}$ be the curve $\ell_s$ for a time $n\in\mathcal N$. For $m>n$ in $\mathcal N$ the curves $\ell^n,\ell^m$ are solutions of $dy/du=\sigma_n$ and $dy/du=\sigma_m$ through $s$ in $\mathcal E_n'$, and $\abs{\sigma_n-\sigma_m}\le8(3.4\e{-7})^{n-1}$. By Lemma~\ref{le:lip} and Gronwall's lemma they converge uniformly to a graph $g_s$ in $\mathcal E'$, which is a solution of $dy/du=\sigma$. The bounds for $g_s'$ and for the distances follow from \eqref{eq:omega} and from the proof of Lemma~\ref{le:ell}.
+
+\step{Step 2: uniqueness and continuity.} By Lemma~\ref{le:lip} two solutions of $dy/du=\sigma$ in $\mathcal E'$ that meet are equal. So two graphs $g_s$ are disjoint or equal. Let $s_i\to s$ in $K_1$. By the theorem of Arzel\`a and Ascoli, each subsequence of $g_{s_i}$ has a subsequence that converges uniformly. The limit is in the closed set $\mathcal E'$. On this set $\sigma$ is continuous as a uniform limit of continuous functions. (The set $\mathcal N$ depends on the point. But the sum $\sigma$ does not change if we use one step $P^4$ at a passage of depth larger than $10^{-5}$. So for finitely many terms we can use the same set $\mathcal N$ for all points near a given one.) So the limit is a solution of $dy/du=\sigma$ through $s$, that is, $g_s$. Hence $g_{s_i}\to g_s$ in the $C^1$ topology. In particular the union $\mathcal E$ of the graphs $g_s$, $s\in K_1$, is compact.
+
+\step{Step 3: second derivatives.} The derivatives of the terms $t_k$ along a leaf are bounded as in Lemma~\ref{le:lip}, with $20$ instead of $\delta$. Indeed the point at time $l$ moves with speed at most $4000(3.4\e{-7})^{l-1}\le20\cdot5.72^{l-1}$ for $l\ge2$, and at most $20$ for $l=1$. So $\abs{g_s''}\le10^8$. The derivative of $\sigma$ along the leaves is a uniform limit of continuous functions on $\mathcal E$. This gives the convergence in the $C^2$ topology.
+
+\step{Step 4: comparison of the widths.} Let $n$ be the time at which $U$ is created. The curves $\ell_q$, $q\in\widehat U$, fill the region between $\ell_e$ and the last of them. By \eqref{eq:lnh} the horizontal distances between them are the same at all ordinates, up to a factor $1\pm10^{-40}$. So (c) would be clear with $\ell_e$, $\ell_{e'}$ and the last curve instead of the stable leaves.
+
+At the same point the slopes $\sigma_n$ and $\sigma$ differ by the terms of \eqref{eq:omega} with $k\ge n$. Their sum is at most $10^4\prod_{l<n}\tau_l$. We have $\abs U\ge1.9H/\sup\abs{h_n}$ and $\prod_{l<n}\tau_l\abs{h_n}\le2\prod_{l<n}\det_l\le2(3.4\e{-7})^{264}$. So Lemma~\ref{le:lip} and Gronwall's lemma show that the distance between $\ell_e$ and $g_e$ is less than $10^{-1000}\abs U$. The same holds for $e'$. Now let $q$ be the end of $\widehat U$ on the side of $e'$. This point is free until $n$, but it may belong to a hole that is created later, so we compare $g_{e''}$ with $\ell_q$. If they do not meet over $\cY$, then $g_{e''}$ is on the other side of $\ell_q$, and there is nothing to prove. If they meet at a point $z$, then the points of $z$ at the times $i\le n$ are at distance at most $4000h_0(3.4\e{-7})^{i-1}$ from those of $q$ and from those of $e''$. At time $n$ the point $q$ satisfies $\abs{y-C}\le2w$, so the point $e''$ satisfies $\abs{y-C}<3.5\e{-3}$. Hence $e''$ arrives at time $n$ too, by Section~\ref{ss:free}. So $n$ is in its set $\mathcal N$, and $g_{e''}\subset\mathcal E'_n$. Now $\ell_q$ is a solution of $dy/du=\sigma_n$, and $g_{e''}$ is a solution up to the tail of \eqref{eq:omega}. As before, their distance is less than $10^{-1000}\abs U$ over $\cY$. This proves (c).
+\end{proof}
+
+The \emph{strip} of a hole is the region between the leaves $g_e,g_{e'}$ of its ends over $\cY$.
+
+\begin{proposition}[the set is thick]\label{pr:thick}
+Let $U\ne V$ be two holes, where $U$ was not created before $V$. At all ordinates in $\cY$ the horizontal distance of their strips is at least $N'=3.7\e{32}$ times the width of the strip of $U$ at any ordinate in $\cY$.
+\end{proposition}
+\begin{proof}
+Let $\widehat U$ be the union of $U$ and of the adjacent arc on the side of $V$. By Lemma~\ref{le:hole}(b), $V$ does not meet $\widehat U$. Now use Lemmas~\ref{le:dist} and~\ref{le:stable}(c), where $e''$ is the end of $V$ on the side of $U$.
+\end{proof}
+
+\section{The thin set}\label{sec:thin}
+
+By \F{10} the map $P^2$ has a horseshoe $\Lambda$ in $\{y\in B_0\cup D_0\}$. It is conjugate to the full shift on two symbols and contains $p$ (Figure~\ref{fig:shoe}). Its unstable leaves are graphs over $N_0$. They are limits of images of horizontal segments. So by \F2 and \F{10} their slopes are at most $2.3\e{-6}$ and their curvatures at most $1.79$. Let $\cL$ be the compact set of these leaves. It is the disjoint union of
+\[\cL_B=P^2(\cL|_{B_0})\qquad\text{and}\qquad\cL_D=P^2(\cL|_{D_0}).\]
+By iteration we obtain a binary tree of subsets of $\cL$, the \emph{nodes}. Each node has two \emph{children}. Leaves are ordered by their ordinate. The \emph{size} of a node at the abscissa $y$ is the distance of its extreme leaves at $y$, and its \emph{gap} is the distance of its two children.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1.35cm,y=1cm,>=Stealth]
+\draw[black!45] (-10.1,0) -- (-4.4,0); \draw[black!45] (-10.1,-1.9) -- (-4.4,-1.9);
+\draw[thick,|-|] (-8.3909,.62) -- (-4.6602,.62) node[midway,above]{\small $N_0$};
+\draw[line width=2pt,unst] (-8.3859,0) -- (-7.6712,0) node[midway,above]{\small $B_0$};
+\draw[line width=2pt,unst] (-5.6654,0) -- (-4.6628,0) node[midway,above]{\small $D_0$};
+\draw[densely dashed] (-6.7387,-.2) -- (-6.7387,.2) node[above]{\small $C$};
+\draw[line width=2pt,stab] (-9.8311,-1.9) -- (-8.3689,-1.9) node[midway,below]{\small $A_0$};
+\draw[->] (-8.0,-.12) -- node[right,font=\small,pos=.35]{$P$} (-8.75,-1.76);
+\draw[->] (-5.2,-.12) -- node[below right,font=\small,pos=.4]{$P$} (-8.45,-1.78);
+\draw[->] (-9.5,-1.76) .. controls (-9.7,.1) and (-9.2,.62) .. node[left,font=\small,pos=.45]{$P$} (-8.5,.62);
+\begin{scope}[xshift=-4.6cm,yshift=-1.75cm,x=1cm,y=1cm]
+\draw[thick,unst] (0,1.72) -- (3.2,1.78); \draw[thick,unst] (0,1.66) -- (3.2,1.72);
+\draw[thick,unst] (0,.10) -- (3.2,.16); \draw[thick,unst] (0,.03) -- (3.2,.09);
+\draw[<->] (1.6,.18) -- (1.6,1.64) node[midway,fill=white,font=\small]{gap};
+\node[right,font=\small] at (3.25,1.74) {child}; \node[right,font=\small] at (3.25,.11) {child};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the intervals of \F{10} and the covering relations. Right: a node of the tree of leaves (not to scale: each child is about $10^{28}$ times thinner than the gap).}\label{fig:shoe}
+\end{figure}
+
+\begin{lemma}[the set is not too thin]\label{le:thin}
+At every $y\in N_0$ the size of each of the two children of a node is at least $6.7\e{-29}$ times the gap of the node. The size of $\cL$ is at most $1.2\e{-25}$. The size of $\cL_B$ at $y$ is in $[5.0\e{-55},5.3\e{-55}]$ for $\abs{y-C}\le10^{-6}$. If $\varphi<\psi$ are two leaves, then $\ln(\psi-\varphi)$ is Lipschitz with constant $10^{16}$.
+\end{lemma}
+\begin{proof}
+\step{Step 1: the node $\cL$.} We first write \eqref{eq:tc} for two graphs $\varphi<\psi$ with slopes in the cone. We integrate it over the family $\varphi+\theta(\psi-\varphi)$ and use the mean value theorem. So the distance of the two images at the abscissa $y$ is $\tau(y')\,(\psi-\varphi)(y')$, where $y'$ and $\tau(y')$ belong to some point between the two graphs that $P$ maps to a point of abscissa $y$. We call $y'$ a preimage of $y$.
+
+Let $y\in N_0$. The gap at $y$ is at most $\tau(y')\max F(y')$, where $y'\in A_0$ is a preimage of $y$. The size of $\cL_B$ at $y$ is $\tau(y')\tau(x)$ times the size of $\cL$ at $x$, where $x\in B_0$ is a preimage of $y'$. The size of $\cL$ at $x$ is at least $\tau(x')\min F(x')$, where $x'\in A_0$ is a preimage of $x$. For $\cL_D$ the same holds with $x\in D_0$.
+
+In the quotient the factor $\tau(y')$ appears twice, but at two points of the same image abscissa. Their distance is at most $2\cdot1.31\e{-14}(1+3.05/2.39)<6\e{-14}$. The slopes at these points are at most $2.3\e{-6}$ by \F2, so they change $\ln\tau$ by at most $6\e{-6}$. By \F{10} the quotient of the two factors is between $0.995$ and $1.005$. There is one more difference: in \eqref{eq:thincheck} the function $F$ is taken at the abscissa $y'$ that belongs to the child, but the gap is obtained at another abscissa $y''$ with the same image. We have $\abs{y'-y''}\le1.31\e{-14}\cdot3.05/2.39\cdot(1+10^{-3})<1.7\e{-14}$. Over $A_0$ the logarithm of the distance of the two leaves that bound the gap has a Lipschitz constant less than $1.2\e{10}$ (see the beginning of Step 2). So this distance at $y''$ is at most $e^{2.1\e{-4}}\max F(y')$. The inequality \eqref{eq:thincheck} holds for all slopes in the cone. So the quotient of the child and the gap is at least $6.76\e{-29}$ at this node. In the same way the bounds for the sizes of $\cL$ and $\cL_B$ follow from the last item of \F{10}.
+
+\step{Step 2: the Lipschitz constant.} We go back in the past until the two leaves are in different children of $\cL$. Then they are images under $P$ of two graphs over $A_0$ at distance at least $3.9\e{-16}$, with slopes at most $2.3\e{-6}$. So over $A_0$ the logarithm of their distance has a Lipschitz constant less than $1.2\e{10}$. Now we follow the two leaves forward. At each step we join the two graphs $\varphi<\psi$ by the family $\varphi+\theta(\psi-\varphi)$ and use Lemma~\ref{le:logdist}. The slopes and the curvatures of these graphs are between those of $\varphi$ and $\psi$, so the hypotheses of the lemma hold. We apply it over $A_0$, over $B_0$ and over $D_0$. By \F{10} the images of all graphs of the family cross $R(N_0)$ or $R(A_0)$ completely. Over $A_0$ we can take $L=9\e{10}$ by \F{10}. So the constant over $N_0$ is less than $10^{15}$. At each of the next steps a Lipschitz constant $\Lambda'$ is replaced by at most $(\Lambda'+1.6\e{15})/1.21$, since $\abs A\ge1.21$ over $A_0$, $B_0$ and $D_0$. So it remains less than $1.6\e{15}/0.21<10^{16}$.
+
+\step{Step 3: the other nodes.} A node of depth $m$ is the image of $\cL$ under a branch of $P^{2m}$. By \eqref{eq:tc} its gap and the sizes of its children are obtained from those of $\cL$ by products of factors $\tau=\det DP/\abs{a+b\mu}$, where $\mu$ is the slope of a leaf or of a curve between two leaves. We compare these factors for the gap and for the children.
+
+At the first step the leaves are at distance at most $1.2\e{-25}$ from each other, and the points of the same image abscissa at distance at most $5\e{-25}$. The slopes differ by at most $10^{16}\cdot1.2\e{-25}+3\e{-24}<2\e{-9}$ by Step 2. The logarithm of $\tau$ is Lipschitz with constant $10^{16}$ as a function of the point, by \F1 and because $\det DP\ge10^{-17}$. As a function of the slope it is Lipschitz with constant $3.05/1.21$. So the quotient of two factors differs from 1 by at most $2\e{-8}$ at the first step. At each of the next steps the distances and the differences of the slopes are multiplied by less than $10^{-9}$, where Step 2 is used again (its recursion bounds the Lipschitz constant also for the images over $A_0$). The gap and the size of the child are also taken at two different abscissas, whose distance is at most $5\e{-25}$ at the first step. By Step 2 this changes the logarithm of their quotient by at most $10^{16}\cdot5\e{-25}=5\e{-9}$, and by much less at the next steps. Hence in total the quotient of the child and the gap changes by a factor between $1-10^{-7}$ and $1+10^{-7}$.
+\end{proof}
+
+\section{A tangency at \texorpdfstring{$c=5.7$}{c=5.7}}\label{sec:tang}
+
+\subsection{The position of a nose}
+Let $y_*=y_{W_0}$ be the abscissa of the fold of the word $W_0=L^7$, and let $\hat c$, $c_1$ belong to this word. Let $\varphi_p\in\cL_B$ be the leaf that contains $p$. The past of its point of abscissa $y_*$ is in $A_0\cup B_0$, so the word of this point is $L^7$. By Lemma~\ref{le:strip} the vertical distance of $\varphi_p$ and $\hat c$ is at most $10^{-100}$. By Lemma~\ref{le:thin} the vertical distance of any leaf of $\cL_B$ and $\hat c$ at the abscissa $y_*$ is at most $5.4\e{-55}$. For $\varphi\in\cL_B$, $s\in K_1$ and $\abs t\le10^{-35}$ let $q=(y_*+t,\varphi(y_*+t))$ and
+\begin{equation}\label{eq:M}\Delta_{s,\varphi}(t)=Y(q)-g_s(U(q)),\qquad M(s,\varphi)=\min_{\abs t\le10^{-35}}\Delta_{s,\varphi}(t).\end{equation}
+So $M(s,\varphi)$ is the signed horizontal distance between the leaf $g_s$ and the nose of $P(\varphi)$. We have $U(q)\in\cY$, since $\abs{U(q)-u(c_1)}<10^{-48}$. Indeed this number is at most $10^{-60}$ at $t=0$, and $\abs{T_1^u}\le2\e{-14}$.
+
+\begin{lemma}\label{le:M}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta_{s,\varphi}''\in[1.58,1.62]$, and $\Delta_{s,\varphi}$ has its minimum at an interior point $t^*$. If $M(s,\varphi)=0$, the curve $P(\varphi)$ has a quadratic tangency with $g_s$.
+\item $M$ is continuous. There is a number $\theta\in[0.58,0.59]$ such that for $\varphi<\psi$ in $\cL_B$ and all $s$
+\[M(s,\psi)-M(s,\varphi)=\theta\,(\psi-\varphi)(y_*)\,(1\pm10^{-10}).\]
+For $s<\tilde s$ in $K_1$, $M(s,\varphi)-M(\tilde s,\varphi)$ is between the minimum and the maximum of $g_{\tilde s}-g_s$ over $\cY$.
+\item $M(X^-,\varphi)>0>M(X^+,\varphi)$ for all $\varphi\in\cL_B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $T_1(t)=DP(1,\varphi')$ be the derivative of $P(q)$ with respect to $t$. The curvature of $\varphi$ over $Z_1$ is at most $8.8\e{-5}$ by \F2, so we can use \F1. We have
+\[\Delta'=T_1^y-g_s'T_1^u,\qquad\Delta''=\dot T_1^y-g_s'\dot T_1^u-g_s''(T_1^u)^2.\]
+Here $\dot T_1^y\in[1.592,1.611]$ and $\abs{\dot T_1^u}\le7\e{-5}$ near $C$ by \F1, $\abs{g_s'}\le10$ and $\abs{g_s''}\le10^8$ by Lemma~\ref{le:stable}, and $\abs{T_1^u}\le2\e{-14}$. This gives the bounds for $\Delta''$.
+
+To find the minimum we estimate $\Delta'(0)$. By Lemma~\ref{le:thin} the slopes of $\varphi$ and $\varphi_p$ at $y_*$ differ by at most $10^{16}\cdot5.4\e{-55}<6\e{-39}$, and those of $\varphi_p$ and $\ell_{W_0}$ by at most $10^{-78}$. The difference of the slopes enters in $T_1$ with the factors $b\le0.6$ and $\beta$, so the first component of $T_1(0)-V_1$ is at most $4\e{-39}$, and the second one is at most $10^{-44}$. The form $(1,-g_s')$ is the form $\omega_1$ of Section~\ref{sec:stable} at the corresponding point of $g_s$. This point is at distance at most $2s_0$ from $c_1$, and $\norm{D^2(P^3)}\le3\e4$. So
+\[\abs{\omega_1(V_1)}\le\norm{\omega_4}\bigl(\abs{V_4}+3\e4\cdot2s_0\cdot10^{-14}\bigr)<10^{-50}.\]
+As $\omega_1(1,0)=1$ and $\norm{\omega_1}\le10$, we get $\abs{\Delta'(0)}<5\e{-39}$ and $\abs{t^*}<4\e{-39}$. Since $\Delta''>0$, this critical point is the minimum. If $M(s,\varphi)=0$, then $\Delta$ and $\Delta'$ vanish at $t^*$, so $P(\varphi)$ and $g_s$ are tangent there. (The derivative $T_1(t^*)$ is not zero, because $DP$ is invertible.) The tangency is quadratic because $\Delta''\ne0$.
+
+(b) At a fixed $t$ we have $\Delta_{s,\psi}-\Delta_{s,\varphi}=(b-g'\beta)(\psi-\varphi)(y_*+t)$, with $g'$ and the derivatives taken at intermediate points. The images of the points between two leaves also have an ordinate in $\cY$, so $g'$ is defined there. We have $b-g'\beta\in[0.58,0.59]$. This number varies by less than $10^{-20}$ with $t$, $s$, $\varphi$ and $\psi$, by Lemma~\ref{le:stable} and because $\abs S\le2s_0<10^{-49}$. By Lemma~\ref{le:thin}, $\ln(\psi-\varphi)$ varies by at most $2\cdot10^{16}\cdot10^{-35}$. This proves the formula. The second statement is clear, since $\Delta_{s,\varphi}-\Delta_{\tilde s,\varphi}=(g_{\tilde s}-g_s)(U(q))$.
+
+(c) We have $0\le\Delta(0)-\Delta(t^*)\le(t^*)^2<10^{-70}$. At $t=0$ we have $\abs{U(q)-u(c_1)}\le10^{-60}$ and $\abs{Y(q)-y(c_1)}\le4\e{-55}$. So $M(s,\varphi)=y(c_1)-y(s)$ up to $5\e{-55}$, while $\abs{y(X^\pm)-y(c_1)}\ge0.15s_0>10^{-51}$.
+\end{proof}
+
+\subsection{The two sets meet}
+\begin{proposition}\label{pr:tang}
+There are $\varphi\in\cL_B$ and $s\in K_1$ such that $P(\varphi)$ has a quadratic tangency with $g_s$.
+\end{proposition}
+\begin{proof}
+Suppose that $M(s,\varphi)\ne0$ for all $s\in K_1$ and $\varphi\in\cL_B$. For $s<\tilde s$ in $K_1$ the leaves $g_s$ and $g_{\tilde s}$ are disjoint by Lemma~\ref{le:stable}(b), so $g_s<g_{\tilde s}$. By Lemma~\ref{le:M}(b) the function $M(\cdot,\varphi)$ is decreasing on $K_1$ for each $\varphi$. Let $e$ be the largest point of $K_1$ with $M(e,\varphi)>0$, and $e'$ the smallest one with $M(e',\varphi)<0$. They exist by Lemma~\ref{le:M}(c) and continuity. There is no point of $K_1$ between them, so they are the ends of a hole $U_\varphi$. In other words, the nose of $P(\varphi)$ is in the strip of the hole $U_\varphi$. By continuity $U_\varphi$ is locally constant in~$\varphi$.
+
+\step{Step 1: $U_\varphi$ is not constant on $\cL_B$.} Suppose that it is a constant hole $U$ with ends $e<e'$. Let $\varphi_-<\varphi_+$ be the extreme leaves of $\cL_B$. By Lemmas~\ref{le:thin} and~\ref{le:M}(b), $M(e',\varphi_+)-M(e',\varphi_-)\ge2.8\e{-55}$. Since $M(e',\varphi_+)<0<M(e,\varphi_-)$, we get $M(e,\varphi_-)-M(e',\varphi_-)>2.8\e{-55}$, and so $\abs U>2.7\e{-55}$ by Lemmas~\ref{le:M}(b) and~\ref{le:stable}(c). But $U$ has length at most $2.41H$ at its creation, and by the proof of Lemma~\ref{le:grow} vectors are multiplied by at least $10^{48}$ between time 1 and an arrival after $j_0$. So $\abs U<10^{-86}$, a contradiction.
+
+\step{Step 2: two children in two holes.} As $\cL_B$ is compact, $U_\varphi$ is constant on all nodes that are deep enough. So there is a node on which $U_\varphi$ is not constant, but is constant on each of its two children $\mathcal A<\mathcal B$. Let $U$ and $V$ be the two holes. By Lemma~\ref{le:M}(b), $M(s,\cdot)$ is increasing. So a point $s$ with $M(s,\varphi)>0$ for the leaves of $\mathcal A$ satisfies the same for the leaves of $\mathcal B$, and $V$ is to the right of $U$. Let $e_U<e_U'\le e_V<e_V'$ be the ends, $\varphi_1<\varphi_2$ the extreme leaves of $\mathcal A$, and $\psi_1<\psi_2$ those of $\mathcal B$ (Figure~\ref{fig:end}).
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\fill[stab!14] (0,0) rectangle (1.5,2.3); \fill[stab!14] (8.6,0) rectangle (10.4,2.3);
+\foreach \x/\t in {0/$g_{e_U}$,1.5/$g_{e_U'}$,8.6/$g_{e_V}$,10.4/$g_{e_V'}$}{\draw[thick,stab] (\x,0) -- (\x,2.3) node[above]{\small \t};}
+\foreach \x in {1.7,1.9,...,8.5}{\draw[stab!45,line width=.3pt] (\x,0) -- (\x,2.3);}
+\foreach \x/\t in {.35/$\varphi_1$,1.0/$\varphi_2$,9.0/$\psi_1$,9.8/$\psi_2$}{\filldraw[unst] (\x,1.15) circle (.06) node[above=2pt]{\small \t};}
+\node[font=\small] at (.75,.35) {strip of $U$}; \node[font=\small] at (9.5,.35) {strip of $V$};
+\draw[<->] (.35,-.3) -- (1.0,-.3) node[midway,below]{\small $\mathcal A$};
+\draw[<->] (9.0,-.3) -- (9.8,-.3) node[midway,below]{\small $\mathcal B$};
+\draw[<->] (1.0,-.3) -- (9.0,-.3) node[midway,below]{\small gap between $\mathcal A$ and $\mathcal B$};
+\draw[<->] (1.55,1.15) -- (8.55,1.15) node[midway,fill=white,align=center,font=\small]{$\ge3.7\e{32}$ times the strip of $U$ (or of $V$)};
+\end{tikzpicture}
+\caption{The end of the proof. The red points are the noses of the images of the four leaves. The gap would be at least $3.6\e{32}$ times one of the children. But it is at most $1.5\e{28}$ times each of them.}\label{fig:end}
+\end{figure}
+
+\step{Step 3: the contradiction.} We have $M(e_U',\varphi_2)<0<M(e_V,\psi_1)$ and $M(e_U',\varphi_2)<0<M(e_U,\varphi_1)$. So by Lemma~\ref{le:M}(b)
+\begin{align*}
+M(e_U',\psi_1)-M(e_U',\varphi_2)&>M(e_U',\psi_1)-M(e_V,\psi_1)\ge\min(g_{e_V}-g_{e_U'}),\\
+M(e_U',\varphi_2)-M(e_U',\varphi_1)&<M(e_U,\varphi_1)-M(e_U',\varphi_1)\le\max(g_{e_U'}-g_{e_U}),
+\end{align*}
+and in the same way $M(e_V,\psi_2)-M(e_V,\psi_1)\le\max(g_{e_V'}-g_{e_V})$. The left-hand sides are, up to the factor $\theta$, the gap between $\mathcal A$ and $\mathcal B$ and the sizes of $\mathcal A$ and $\mathcal B$ at $y_*$. If $U$ was not created before $V$, Proposition~\ref{pr:thick} shows that the gap is at least $3.6\e{32}$ times the size of $\mathcal A$. Otherwise it is at least $3.6\e{32}$ times the size of $\mathcal B$. But by Lemma~\ref{le:thin} it is at most $1.5\e{28}$ times each of them. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{pr:nonhyp}
+The point of tangency $x^*$ is chain recurrent, and the chain recurrent set of $P$ in $\Tu$ is not hyperbolic.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{le:dense} there are $s_i\in K_1\cap W^s(p)$ that converge to $s$. By Lemma~\ref{le:stable} the leaves $g_{s_i}$, which are arcs of $W^s(p)$, converge to $g_s$. So there are points $x^i\to x^*$ in $W^s(p)$. The points $P^{-2k-1}(x^*)$, $k\ge0$, are on leaves of $\cL$, and they converge to $\Lambda$ for $k\to\infty$. The set $\Lambda$ is transitive for $P^2$ and contains $p$. Now we can go from $x^*$ back to $x^*$ with small jumps. We jump from $x^*$ to some $P(x^i)$, and follow its orbit until it is close to $p$. Then we follow orbits of $\Lambda$ until we are close to a point $P^{-2k-1}(x^*)$ with $k$ large. The orbit of this point leads to $x^*$.
+
+Suppose that the chain recurrent set is hyperbolic. The common tangent vector of $P(\varphi)$ and $g_s$ at $x^*$ has images that tend to $0$ in the future, by \eqref{eq:v}. So it is in $E^s_{x^*}$. It is tangent to the image of an unstable leaf of $\Lambda$, so its images in the past tend to $0$ too, and it is in $E^u_{x^*}$. This is impossible.
+\end{proof}
+
+\section{An open interval, and proofs of the main results}\label{sec:open}
+
+\subsection{All parameters close to \texorpdfstring{$5.7$}{5.7}}
+\begin{proposition}\label{pr:open}
+There is an open interval $J\ni5.7$ such that the facts of Section~\ref{sec:facts} and Propositions~\ref{pr:tang} and~\ref{pr:nonhyp} hold for all $c\in J$.
+\end{proposition}
+\begin{proof}
+We keep the function $\zeta_0$, the numbers $s_W$, $s_0$, $H$, $w$, all intervals and all constants. The facts of Section~\ref{sec:facts} follow from finitely many strict inequalities between functions that are continuous in $c$, on compact sets. For \F4 we keep the numbers $g_i$, $g_i'$, for \F6 and \F7 the exit ages, and for \F9 the cones. (Before the exit age the inequalities $X_i<\rho\abs{a_i}$ are strict. In \F6(iii) the program uses a slightly larger interval of abscissas, so for $c$ close to $5.7$ no new rectangle has to be considered. The set of the pairs $(i,k)$ with $P(Q_i\setminus Z)\cap Q_k\ne\emptyset$ can change with $c$. The program uses a weaker condition: an open neighbourhood of an enclosure of the image meets $Q_k$. For $c$ close to $5.7$ every pair with $P_c(Q_i\setminus Z)\cap Q_k\ne\emptyset$ satisfies this weaker condition.) So the facts hold for all $c$ in an open interval $J\ni5.7$. Sections~\ref{sec:pass}--\ref{sec:tang} use only these facts, and we apply them for each $c\in J$ separately. The edges, the holes and $K_1$ depend on $c$, but no continuity of these sets is needed.
+\end{proof}
+
+\subsection{The speed of a tangency}
+Let $M(s,\varphi)$ be the number defined in Section~\ref{sec:tang}. It measures the signed distance between the nose of $P(\varphi)$ and the stable leaf $g_s$, and it is $0$ if and only if they are tangent.
+
+\begin{lemma}\label{le:speed}
+Let $\varphi\in\cL_B$ and $s\in K_1$ for a parameter $c_0\in J$. Suppose that $\varphi$ and $g_s$ have continuations $\varphi_c(y)$, $g_{s,c}(u)$ that are $C^1$ functions of $(c,y)$ and of $(c,u)$, such that the backward orbits of the points of $\varphi_c$ and the forward orbits of the points of $g_{s,c}$ are $C^1$ functions of $c$ with values in the space of bounded sequences. Let $\abs{M(s,\varphi)}\le10^{-60}$. Let $q$ be the point of $\varphi$ of abscissa $y_*+t^*$, where the minimum in the definition of $M$ is attained, and let $z\in g_s$ be the point of the same ordinate as $P(q)$. Put $x_n=P^{n}(q)$ for $n\le0$, and $x_n=P^{n-1}(z)$ for $n\ge1$. Let $M(c)$ be the minimum defined as in \eqref{eq:M} with $P_c$, $\varphi_c$, $g_{s,c}$ and with the number $y_*$ of the parameter $c_0$. So $M(c_0)=M(s,\varphi)$. Then the derivative of $M(c)$ at $c_0$ is
+\[\sum_{n\in\Z}\pi_{n+1}\bigl(\partial_cP(x_n)\bigr)\in[-0.71,-0.64],\]
+where $\pi_1=(1,-g_s')$ with the derivative at the ordinate of $z$, and $\pi_n=\pi_{n+1}\circ DP(x_n)$. If $M(s,\varphi)=0$, then $(x_n)$ is the orbit of the point of tangency.
+\end{lemma}
+\begin{proof}
+\step{The formula.} As $\Delta'(t^*)=0$, the derivative of $M(c)$ at $c_0$ is the partial derivative of $\Delta(t^*)$ with respect to $c$. This is $\pi_1$ applied to the velocity of the point of $P(\varphi_c)$, minus $\pi_1$ applied to the velocity of the point of $g_{s,c}$. Since $\pi_1$ vanishes on the tangent vectors of the two curves, we can take the velocities of any points that move with the curves. The velocities $\nu_n$ of the points of an orbit satisfy $\nu_{n+1}=DP\,\nu_n+\partial_cP$, so
+\[\pi_{n+1}(\nu_{n+1})=\pi_n(\nu_n)+\pi_{n+1}(\partial_cP(x_n)).\]
+We add these equations for $n\le0$ along the orbit of $P(q)$ and for $n\ge1$ along the orbit of $z$. For $n\to\pm\infty$ the numbers $\pi_n(\nu_n)$ tend to $0$, because the velocities are bounded by hypothesis, and $\pi_n\to0$.
+
+\step{The terms with $1\le n\le j_0$.} For $n\ge1$, $\pi_n$ is the form $\omega_n$ of \eqref{eq:omega}. We check the hypotheses of \F{11}. By the proof of Lemma~\ref{le:M}, $P(q)$ is at distance less than $10^{-48}$ from $c_1$, and $\abs{z-P(q)}=\abs{M(s,\varphi)}\le10^{-60}$. Since $\norm{DP}\le5.72$ and $\Tu$ is convex, $\abs{x_n-c_n}\le5.72^{28}\cdot2\e{-48}<10^{-9}$ for $1\le n\le29$. Also $x_0=q$ is at distance less than $10^{-34}$ from $\hat c$. For $30\le n\le j_0$ we write $\pi_n(0,1)=\pi_n^-+\pi_n^+$, where $\pi_n^-$ is the sum of the terms with $k<j_0$ in \eqref{eq:omega}, and $\pi_n^+$ the sum of the terms with $k\ge j_0$.
+
+At the times $k<j_0$ we have $\abs A\ge5.6\e{-3}$, and $b\le0.66$ if $\abs A<0.156$, by \F1 and \F2. So $b/\abs A\le118$ and $\tau/\abs A\le0.011$, and hence $\abs{\pi_n^-}\le120/\abs{h_n^y}\le125/D_n$. For $\pi_n^+$ we use $\abs{h_i^y}\ge10^{10}$ for $i>j_0$ and $\tau_i\le10^{-4}$. This gives $\abs{\pi_{30}^+}<10^{-900}$, and in the same way $\norm{\pi_{j_0+1}}\le1.1\e{-7}$. The sum of the numbers $\abs{\pi_n^+}$, $n\le j_0$, and of $\norm{\pi_{j_0+1}}$ is at most $2.3\e{-7}$. Since $\pi_n(h_n)=1$ and the slope of $h_n$ is at most $2.3\e{-6}$, the number $\pi_n(1,0)$ is at most $1.05/D_n$ in modulus, up to an error of $2.3\e{-6}\abs{\pi_n^+}$. In particular $\abs{\pi_{30}(0,1)}\le500\,\abs{\pi_{30}(1,0)}$.
+
+So by \F{11} the terms with $1\le n\le28$ are computed on boxes of radius $10^{-9}$ around the points $c_n$. The parts of the terms with $28<n<j_0$ that do not contain $\pi_{n+1}^+$ are at most $2.9\e{-6}$ in sum. The parts with $\pi_{n+1}^+$ and the term $n=j_0$ are at most $4.2\cdot2.31\e{-7}<10^{-6}$ in sum.
+
+\step{The terms with $n>j_0$.} By \eqref{eq:h} and \eqref{eq:omega} the sum of $\abs{\pi_n}$ over one passage and the following time outside $Z$ is at most $8\e{-4}$. Indeed this sum has at most $431$ terms that are at most $10^{-6}$, and three terms at the ages $1,2,3$ that are at most $5.72^3$, $5.72^2$ and $5.72$ times $10^{-6}$. Outside $Z$ we add $10^{-6}\cdot7.5\cdot1.15^{-k}$ for $k\ge0$ by \F4, and this is less than $58\e{-6}$. (The terms of \eqref{eq:omega} that come from the next passages contain the factors $\tau\le10^{-4}$ of all steps up to this passage. They add less than $2\e{-6}$.) This bound decreases by the factor $43$ at each arrival. So the sum of $\abs{\pi_n}$ for $n>j_0$ is at most $10^{-3}$. As $\abs{\partial_cP}\le4.2$, these terms add at most $4.3\e{-3}$.
+
+\step{The terms with $n\le0$.} For $n=0$ the term is $\partial_cY-g_s'\,\partial_cU$ at a point very close to $\{y=C\}$. The form $\pi_0$ vanishes on the vector $(1,\varphi')$, and $\abs{\varphi'}\le5.7\e{-8}$ by \F2. So $\abs{\pi_0(1,0)}\le5.7\e{-8}\,\abs{\pi_0(0,1)}$, which is the hypothesis of \F{11} on $\pi_0$, and $\abs{\pi_0(0,1)}\le0.6$. The term $n=-1$ is contained in the interval of \F{11}. Here $y(x_{-1})<C$, because $x_{-1}$ is on a leaf over $A_0$. For $n<-1$ the forms are multiplied at each step by $\tau\le3\e{-10}$, and the sum is less than $10^{-8}$.
+
+By \F{11} the sum without the terms $n>j_0$ is in $[-0.6993,-0.6575]$. With the terms $n>j_0$ we obtain the interval of the lemma.
+\end{proof}
+
+\subsection{Tangencies of \texorpdfstring{$p$}{p}}
+\begin{proposition}\label{pr:homo}
+For a dense set of $c\in J$ the manifolds $W^s(p_c)$ and $W^u(p_c)$ have a quadratic tangency that unfolds with non-zero speed.
+\end{proposition}
+\begin{proof}
+Let $c_0\in J$, and let $\varphi$, $s$ be given by Proposition~\ref{pr:open} for $c_0$. Since $\Lambda$ contains $p$, there are leaves $\varphi_i\in\cL_B$ that are arcs of $W^u(p)$ and converge to $\varphi$ in the $C^2$ topology. By Lemma~\ref{le:dense} there are $s_i\in K_1\cap W^s(p)$ that converge to $s$, and $g_{s_i}\to g_s$ in the $C^2$ topology by Lemma~\ref{le:stable}. We need continuations of the leaves $g_{s_i}$ for $c$ in an interval that does not depend on $i$.
+
+\step{Step 1: uniform hyperbolicity along the stable leaves.} Let $z=z_1$ be a point of the union $\mathcal E$ of the graphs $g_s$, $s\in K_1$, and $z_n$ its orbit under $P_{c_0}$. Let $h_n$, $v_n$ be the vectors of Section~\ref{sec:stable} along this orbit, for all $n\ge1$, normalized to length~1. They have the following properties, with constants that do not depend on $z\in\mathcal E$.
+\begin{itemize}
+\item[(i)] There are $C_0$ and $m_0$ such that $\abs{DP^mh_n}\ge C_0^{-1}$ for all $m\ge0$ and $\abs{DP^mh_n}\ge2$ for $m\ge m_0$. This follows from \eqref{eq:h}, Lemma~\ref{le:pass}(b),(d) and \F4, because the depths are at least $H$ for all $z\in\mathcal E$, and a passage has at most $431$ steps.
+\item[(ii)] The angle of $h_n$ and $v_n$ is at least a constant $\alpha_0>0$. For the times in $\mathcal N$, \eqref{eq:omega} and (i) give $\abs{\omega_n(0,1)}\,\abs{h_n^y}\le\sum_k\bigl(\prod_{n\le l<k}\tau_l\bigr)5.72^4\,\abs{h_n^y/h_{k+1}^y}\le C'$, where $h_n$ is not normalized. As $\omega_n(h_n)=1$, the norm of $\omega_n$ is at most $C''/\abs{h_n}$, and the sine of the angle is $1/(\norm{\omega_n}\abs{h_n})$. At the other times, which are at most three steps after a time in $\mathcal N$, we use that $\norm{DP^{-1}}$ is bounded on $P(\Tu)$.
+\item[(iii)] As $h_n\wedge v_n$ is multiplied by $\det DP\le3.4\e{-7}$ at each step, (i) and (ii) give $\abs{DP^mv_n}\le\frac12$ for $m\ge m_0$, if $m_0$ is large enough.
+\end{itemize}
+
+\step{Step 2: continuation of the stable leaves.} On the Banach space of bounded sequences $\xi=(\xi_n)_{n\ge1}$ in $\R^2$ consider
+\[\Phi_z(\xi,c,\upsilon)=\bigl((z_{n+1}+\xi_{n+1}-P_c(z_n+\xi_n))_{n\ge1},\ u(\xi_1)-\upsilon\bigr).\]
+The map $\Phi_z$ is of class $C^3$, with derivatives bounded by a constant that does not depend on $z$, and $\Phi_z(0,c_0,0)=0$. Its derivative with respect to $\xi$ at this point is $\zeta\mapsto((\zeta_{n+1}-DP(z_n)\zeta_n)_n,u(\zeta_1))$. It is invertible. Indeed we have to solve $\zeta_{n+1}-DP(z_n)\zeta_n=r_n$ for a given bounded sequence $(r_n)$ and a given number $u(\zeta_1)$. The component of $\zeta_n$ along the expanded vector $h_n$ is a convergent series of terms with $r_k$, $k\ge n$. The component along the contracted vector $v_n$ is computed step by step, starting with $u(\zeta_1)$. Here we use that $u(h_1)=0$ and $u(v_1)\ne0$. By (i)--(iii) the norm of the inverse is bounded by a constant that depends only on $C_0$, $m_0$, $\alpha_0$ and $\sup\norm{DP}$.
+
+By the implicit function theorem there are $\varepsilon_0,\delta,h'>0$, the same for all $z\in\mathcal E$, such that for $\abs{c-c_0}<\varepsilon_0$ and $\abs\upsilon<h'$ there is exactly one $\xi$ with $\norm\xi<\delta$ and $\Phi_z(\xi,c,\upsilon)=0$. It is a $C^3$ function of $(c,\upsilon)$ with derivatives bounded independently of $z$. We apply this to all points $z$ of the leaf $g_{s_i}$. By uniqueness the points $z_1+\xi_1$ form a graph $y=g_{s_i,c}(u)$ over $\cY$, which is a $C^3$ function of $(c,u)$ with bounds that do not depend on $i$. The orbits of these points stay at distance at most $\delta$ from the orbit of a point of $W^s(p)$, so if $\delta$ is small they are in $W^s(p_c)$.
+
+\step{Step 3: continuation of the unstable leaves.} The leaves $\varphi_i$ have continuations $\varphi_{i,c}\subset W^u(p_c)$ with the same uniformity. Indeed $\Lambda$ is a hyperbolic set, and the same argument applies to the backward orbits of the points of its unstable leaves: in the frame of the tangent vector of the leaf and the vertical vector, $DP$ is triangular with diagonal entries $\abs A\ge1.21$ and $\tau\le3\e{-10}$ by \F{10}. In both cases the orbits are $C^3$ functions of the parameters with values in the space of bounded sequences, as Lemma~\ref{le:speed} requires.
+
+\step{Step 4: the tangencies.} Let $\Delta_i(t,c)$ be the function $\Delta$ that corresponds to $\varphi_{i,c}$ and $g_{s_i,c}$, and let $M_i(c)$ be its minimum over $t$. Then $M_i(c_0)\to M(s,\varphi)=0$. For $c=c_0$ we have $\partial_t^2\Delta_i\in[1.58,1.62]$ by Lemma~\ref{le:M}(a), and the minimum is at an interior point close to $t=0$. By Steps 2 and 3 the derivatives of $\Delta_i$ up to the order 3 are bounded independently of $i$. So there is a neighbourhood of $c_0$, independent of $i$, in which $\partial_t^2\Delta_i\in[1.5,1.7]$ and the minimum is still at an interior point. There $M_i$ is of class $C^1$, and $M_i'$ is Lipschitz with a constant that does not depend on $i$. For $i$ large $\abs{M_i(c_0)}\le10^{-60}$, and $M_i'(c_0)\in[-0.71,-0.64]$ by Lemma~\ref{le:speed}. So there is $\varepsilon_1>0$, independent of $i$, such that $M_i'(c)\in[-0.9,-0.4]$ for $\abs{c-c_0}<\varepsilon_1$ and $i$ large. Hence $M_i$ has a zero $c_i$, and $c_i\to c_0$. The tangency at $c_i$ is quadratic since $\partial_t^2\Delta_i>0$, and the speed is not zero.
+\end{proof}
+
+\subsection{Sinks near a tangency}\label{ss:sinks}
+It is well known that sinks appear near a tangency of a dissipative saddle. Gavrilov and Shilnikov \cite[II, Section~4]{GS} computed them for model maps, Newhouse \cite[Proposition~1]{NewhouseSinks} obtained them by a perturbation of the diffeomorphism, and Robinson \cite{Robinson} treated one-parameter families. A general theorem is in \cite[Theorem~2]{GST}. The usual proofs use linearizing coordinates or normal forms near the saddle. We give a short proof that uses only derivatives up to the second order. The idea is the following. We fix a large number $n$ and look at the periodic orbits that spend $n$ steps near $p$, for all parameters at the same time. They form a curve, and on this curve the trace of the derivative changes sign (Figure~\ref{fig:sinks}).
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\begin{scope}
+\draw[thick,unst,->] (0,0) -- (4.6,0) node[right]{\small $W^u(p)$};
+\draw[thick,stab] (0,-.4) -- (0,3.0) node[above]{\small $W^s(p)$};
+\filldraw (0,0) circle (.05) node[below left]{\small $p$};
+\filldraw (3.4,0) circle (.05) node[below]{\small $q^-$};
+\filldraw (0,2.0) circle (.05) node[left]{\small $q^+$};
+\draw[thick,unst] plot[domain=-.75:.75,samples=40] ({2.1*\x*\x},{2.0+.9*\x});
+\draw[->,densely dashed] (3.5,.25) to[out=80,in=10] node[midway,above right]{\small $f_\mu^N$} (.95,2.35);
+\draw[->,densely dashed] (.28,1.7) to[out=-80,in=170] node[midway,above right,xshift=2pt]{\small $f_\mu^n$} (2.9,.2);
+\draw[draw=black!60] (3.0,-.13) rectangle (3.8,.13);
+\end{scope}
+\begin{scope}[xshift=8.6cm,yshift=.2cm]
+\draw[->] (-2.1,0) -- (2.5,0) node[right]{\small $X$};
+\draw[->] (0,-.35) -- (0,3.0) node[above]{\small $\mu$};
+\draw[thick] plot[domain=-1.55:1.55,samples=40] ({\x},{.75+.75*\x*\x});
+\draw[thick,densely dashed,black!55] plot[domain=-1.75:1.75,samples=40] ({\x},{.75*\x*\x});
+\filldraw[gold,draw=black] (.03,.75) circle (.07);
+\draw[black!60] (.07,.66) -- (.42,-.2);
+\node[anchor=west,font=\footnotesize] at (.25,-.4) {trace $=0$: sink};
+\node[font=\small] at (-1.0,1.85) {$-$}; \node[font=\small] at (1.0,1.85) {$+$};
+\node[anchor=west,font=\footnotesize] at (1.5,2.65) {$\mu=m_n(X)$};
+\node[anchor=west,font=\footnotesize,black!60] at (1.68,1.9) {$n=\infty$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: an orbit that starts near $q^-$, follows the orbit of the tangency to $q^+$, and passes near $p$ during $n$ steps. Right: for each large $n$ the periodic points of this kind form a curve $\mu=m_n(X)$. The sign of the trace is different on the two sides.}\label{fig:sinks}
+\end{figure}
+
+\begin{lemma}\label{le:renorm}
+Let $c_*\in J$ be a parameter as in Proposition~\ref{pr:homo}. Every neighbourhood of $c_*$ contains, for every $k_0$, a parameter $c$ for which $P_c$ has a sink in $\Tu$ of period larger than $k_0$.
+\end{lemma}
+\begin{proof}
+Let $f_\mu=P^2_{c_*+\mu}$. The multipliers $\lambda$, $\sigma$ of $f_\mu$ at $p$ are the squares of those of $P$, so $0<\lambda<1<\sigma$. They depend smoothly on $\mu$. In this proof $C_1,C_2,\ldots$ are constants that do not depend on $n$.
+
+\step{Step 1: coordinates.} The local invariant manifolds of $p$ are smooth and depend smoothly on $\mu$. So there are smooth coordinates $(\xi,\eta)$ near $p$, which depend smoothly on $\mu$, such that $W^s_{loc}(p)=\{\xi=0\}$ and $W^u_{loc}(p)=\{\eta=0\}$ for all small $\mu$. In these coordinates
+\[f_\mu(\xi,\eta)=\bigl(\xi\,(\sigma+g_1(\xi,\eta,\mu)),\ \eta\,(\lambda+g_2(\xi,\eta,\mu))\bigr),\qquad g_i(0,0,\mu)=0,\]
+with smooth functions $g_1,g_2$. We fix numbers $\sigma'$, $\lambda'$ with $1<\sigma'<\sigma$ and $\lambda<\lambda'<1$ for all small $\mu$, and work in $V=\{\abs\xi\le r,\ \abs\eta\le r\}$ and for $\abs\mu\le r$ with a small number $r$.
+
+\step{Step 2: long orbits near $p$.} Let $n\ge1$ and $\abs X,\abs Y\le r$. We claim that there is exactly one orbit $(\xi_k,\eta_k)_{0\le k\le n}$ of $f_\mu$ in $V$ with $\xi_n=X$ and $\eta_0=Y$. Write $\xi_0=\varphi_n(X,Y,\mu)$ and $\eta_n=\psi_n(X,Y,\mu)$. We claim moreover that
+\begin{equation}\label{eq:cross}
+\varphi_n,\ \psi_n\ \text{and all their first partial derivatives are at most}\ C_1(\sigma'^{-n}+\lambda'^{\,n}),\qquad\partial_X\varphi_n\ne0.
+\end{equation}
+To see this, put $\xi_k=\sigma'^{-(n-k)}a_k$ and $\eta_k=\lambda'^{\,k}b_k$. The sequences $(a_k)$, $(b_k)$ correspond to an orbit with the given data if and only if
+\[a_n=X,\quad a_k=\frac{\sigma'}{\sigma+g_1(\xi_k,\eta_k,\mu)}\,a_{k+1}\ (k<n),\qquad b_0=Y,\quad b_{k+1}=\frac{\lambda+g_2(\xi_k,\eta_k,\mu)}{\lambda'}\,b_k\ (k<n).\]
+Consider the right-hand sides as a map of $(a,b)$ on the set of sequences with $\abs{a_k},\abs{b_k}\le r$, with the maximum norm. If $r$ is small, the two quotients are less than a constant $\theta<1$. So the map sends this set into itself. It is a contraction with a constant that does not depend on $n$, because the derivatives of the quotients are bounded and are multiplied by $\abs{a_{k+1}}\le r$ or $\abs{b_k}\le r$. Its derivatives with respect to $X$, $Y$ and $\mu$ are bounded by a constant that does not depend on $n$. Hence the fixed point is a $C^1$ function of $(X,Y,\mu)$ with derivatives bounded by a constant. This gives the bounds in \eqref{eq:cross}, since $\varphi_n=\sigma'^{-n}a_0$ and $\psi_n=\lambda'^{\,n}b_n$. The uniqueness in $V$ follows, because every orbit in $V$ satisfies $\abs{a_k},\abs{b_k}\le r$. Finally, if $\partial_X\varphi_n=0$, there is a variation of the orbit with $\delta\xi_0=\delta\eta_0=0$ and $\delta\xi_n\ne0$, which is impossible.
+
+\step{Step 3: the passage along the tangency.} For $\mu=0$ the orbit of tangency has a point $q^-=(X_*,0)$ and a point $q^+=(0,Y_*)=f_0^N(q^-)$ with $0<\abs{X_*},\abs{Y_*}<r$ and $N\ge1$. Near $(X_*,0)$ and for small $\mu$ we write $f_\mu^N(X,\eta)=(F(X,\eta,\mu),G(X,\eta,\mu))$. The curve $X\mapsto f_\mu^N(X,0)$ is an arc of $W^u(p)$, and $W^s_{loc}(p)$ is the line $\{\xi=0\}$ for all $\mu$. So the tangency at $\mu=0$, the fact that it is quadratic and the non-zero speed mean that at $(X_*,0,0)$
+\begin{equation}\label{eq:F}F=0,\qquad\partial_XF=0,\qquad\partial_X^2F\ne0,\qquad\partial_\mu F\ne0.\end{equation}
+
+\step{Step 4: the curve of periodic points.} A point $(X,\eta)$ close to $q^-$ is a fixed point of $f_\mu^{n+N}$, with an orbit that stays in $V$ during the last $n$ steps, if and only if
+\[F(X,\eta,\mu)=\varphi_n(X,G(X,\eta,\mu),\mu),\qquad\eta=\psi_n(X,G(X,\eta,\mu),\mu).\]
+By \eqref{eq:cross} the second equation has for large $n$ exactly one small solution $\eta=\eta_n(X,\mu)$, and $\eta_n\to0$ in the $C^1$ topology. We insert it into the first equation and obtain $E_n(X,\mu)=0$ with
+\[E_n(X,\mu)=F(X,\eta_n,\mu)-\varphi_n(X,G(X,\eta_n,\mu),\mu)\ \longrightarrow\ F(X,0,\mu)\quad\text{in the }C^1\text{ topology}.\]
+Let $m(X)$ be the solution of $F(X,0,m(X))=0$ with $m(X_*)=0$. It exists near $X_*$ since $\partial_\mu F\ne0$, and $m'(X_*)=0$. Hence there is $r_1>0$ such that for all large $n$ and $\abs{X-X_*}\le r_1$ the equation $E_n(X,\mu)=0$ has exactly one small solution $\mu=m_n(X)$. It is continuous in $X$, and $m_n\to m$ uniformly.
+
+\step{Step 5: the trace changes sign.} Let $(X,\eta)$ be such a periodic point, $\mu=m_n(X)$. We compute $L=Df_\mu^{n+N}$ at this point. For the last $n$ steps a variation satisfies
+\[\delta\xi_0=\partial_X\varphi_n\,\delta X'+\partial_Y\varphi_n\,\delta\eta_0,\qquad\delta\eta'=\partial_X\psi_n\,\delta X'+\partial_Y\psi_n\,\delta\eta_0,\]
+where $(\delta X',\delta\eta')$ is the variation at the end, and $(\delta\xi_0,\delta\eta_0)=(F_X\delta X+F_\eta\delta\eta,\ G_X\delta X+G_\eta\delta\eta)$. We solve for $(\delta X',\delta\eta')$ and obtain
+\begin{equation}\label{eq:trace}
+\partial_X\varphi_n\cdot\operatorname{tr}L=F_X-\partial_Y\varphi_n\,G_X+\partial_X\psi_n\,(F_\eta-\partial_Y\varphi_n\,G_\eta)+\partial_X\varphi_n\,\partial_Y\psi_n\,G_\eta .
+\end{equation}
+By \eqref{eq:cross} the right-hand side converges to $t(X)=\partial_XF(X,0,m(X))$, uniformly for $\abs{X-X_*}\le r_1$. The function $t$ is $C^1$, with $t(X_*)=0$ and $t'(X_*)=\partial_X^2F\ne0$, because $m'(X_*)=0$. So $t$ has opposite signs at $X_*-r'$ and $X_*+r'$ for each small $r'>0$. For $n$ large the right-hand side of \eqref{eq:trace} has the same signs. It is continuous in $X$, so it vanishes at some $X_n$ with $\abs{X_n-X_*}<r'$. As $\partial_X\varphi_n\ne0$, we have $\operatorname{tr}L=0$ there. The number $r'$ is arbitrary, so we can choose $X_n\to X_*$, and then $\mu_n=m_n(X_n)\to0$.
+
+\step{Step 6: these orbits are sinks.} The point $q^-$ is in $\inter\Tu$, since it is in $P(\Tu)$. So for large $n$ the periodic orbit is in $\Tu$, because $P(\Tu)\subset\inter\Tu$. By \F1 we have $0<\det L\le(3.4\e{-7})^{2(n+N)}<1$. The eigenvalues of $L$ have sum $0$ and product $\det L$, so both have modulus $(\det L)^{1/2}<1$. This is a sink of $f_{\mu_n}$, and hence its orbit under $P_c$, $c=c_*+\mu_n$, is a sink of $P_c$. The periodic points $(X_n,\eta_n)$ converge to $q^-$. If their periods were bounded for infinitely many $n$, then $q^-$ would be periodic. But its orbit converges to $p$ and is not constant. So the periods tend to infinity.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:main}}
+Parts (1) and (2) are Propositions~\ref{pr:open}, \ref{pr:nonhyp} and~\ref{pr:homo}. In (1)(a), if $P(\varphi)$ is tangent to $g_s$, then the unstable leaf $\varphi$ of $\Lambda$ is tangent to $P^{-1}(g_s)$. This is an arc of the stable manifold of $P^{-1}(s)$ and a limit of arcs of $W^s(p)$. So the point $s$ of the theorem is the point $P^{-1}(s)$ here, and the point of tangency is $P^{-1}(x^*)$ with $x^*$ as in Proposition~\ref{pr:nonhyp}. The chains from $x^*$ to $x^*$ in the proof of that proposition end with the backward orbit of $x^*$. So they pass through $P^{-1}(x^*)$, and this point is chain recurrent too.
+
+Let $\mathcal S_k$ be the set of $c\in J$ for which $P_c$ has at least $k$ sinks in $\Tu$. The set $\mathcal S_k$ is open, because sinks persist. We show by induction that it is dense in $J$; for $k=0$ there is nothing to prove. Let $k\ge1$, and let $J'\subset J$ be an open interval. By induction there is an open interval $J''\subset J'$ on which there are $k-1$ sinks that depend continuously on $c$, with constant periods. By Proposition~\ref{pr:homo} and Lemma~\ref{le:renorm} there is $c\in J''$ for which $P_c$ has a sink of larger period. So $J''$ meets $\mathcal S_k$. The case $k=1$ is (3). The set $\bigcap_k\mathcal S_k$ is residual in $J$, and this is (4).\qed
+
+\subsection{Proof of Corollary~\ref{co:srb}}\label{ss:srb}
+Strange attractors near a tangency go back to Mora and Viana \cite{MV}. Their SRB measures go back to Benedicks and Young \cite{BY}, who treated the H\'enon family, and to Wang and Young \cite{WY}. To pass from a tangency to a H\'enon-like map, \cite{MV} and \cite{WY} use smooth linearizing coordinates near the saddle, so they need a condition on the multipliers. We avoid this condition by a combination of two published theorems.
+
+\emph{Rescaling} (Gonchenko, Shilnikov and Turaev \cite[Lemma~1, case (1,1)]{GST}). Let $f_\mu$ be a smooth family of diffeomorphisms of a surface, and let $p$ be a saddle with real multipliers $\lambda,\sigma$, $\abs{\lambda\sigma}<1$, that has at $\mu=0$ a quadratic homoclinic tangency which unfolds with non-zero speed. Then for all large $n$ there are a set $\mathcal D_n$ of parameters, a function $M_n$ of class $C^2$ on $\mathcal D_n$, and coordinates $(x,y)$ in which the first return map near the orbit of the tangency is
+\[(x,y)\mapsto\bigl(o(1),\ M-y^2+o(1)\bigr),\qquad M=M_n(\mu).\]
+For $n\to\infty$ the sets $\mathcal D_n$ converge to $\{0\}$. If $n$ is large, $M_n(\mathcal D_n)$ contains a given bounded interval, and the domain of the coordinates $(x,y)$ contains a given bounded set. The terms $o(1)$ are functions of $(x,y,M)$. For a family of class $C^r$ they tend to $0$ with their derivatives up to the order $r$ in $(x,y)$ and $r-2$ in $M$, uniformly on bounded sets. We use this for $r=4$, so all derivatives up to the order 2 tend to $0$.
+
+\emph{H\'enon-like maps} (Berger \cite[Theorem~0.1]{Berger}). For every $\eta'>0$ there are $a_0>-2$ and $\varepsilon>0$ such that the following holds for every map $B\colon\R^3\to\R^2$ with $C^2$ norm less than $\varepsilon$. For all $a$ in a set $\Omega_B\subset[-2,a_0]$ of relative measure larger than $1-\eta'$, the map
+\[F_{a,B}(X,Y)=(X^2+a,0)+B(X,Y,a)\]
+has a physical SRB measure, which is ergodic by definition.
+
+\step{Step 1: the family.} By Proposition~\ref{pr:homo} it is enough to consider the parameters close to a parameter $c_*$ as in this proposition. We apply the first theorem to $f_\mu=P^2_{c_*+\mu}$. Put $X=-y$, $Y=x$ and $a=-M$. Then the return map is $F_{a,B_n}$ with $B_n\to0$ in the $C^2$ topology on $[-3,3]^3$. We multiply $B_n$ by a fixed cut-off function and obtain a map on $\R^3$ whose $C^2$ norm tends to $0$, and which is the same as before on $[-2,2]\times[-1,1]\times[-2,2]$.
+
+\step{Step 2: a trapping region.} For $a\in(-2,\frac14)$ the larger fixed point of $X^2+a$ is $\beta_a=\frac12(1+\sqrt{1-4a})\in(\frac12,2)$, and $\beta_a^2=\beta_a-a$. As $-a=\beta_a(\beta_a-1)<\beta_a$, the polynomial maps $[-\beta',\beta']$ into its interior if $\beta'<\beta_a$ is close to $\beta_a$. The same $\beta'>\frac12$ can be used for all parameters close to $a$. Hence for each compact interval $A\subset(-2,\frac14)$ there is a finite covering by compact intervals $A_i$ and there are numbers $\beta'_i$ such that for $n$ large
+\[F_{a,B_n}(R_i)\subset\inter R_i\quad(a\in A_i),\qquad R_i=[-\beta'_i,\beta'_i]\times[-1,1].\]
+We use the second theorem with $\eta'=\frac12$. For $B=0$ and $a>\frac14$ there is no invariant probability measure. So $\Omega_0\subset[-2,\frac14]$, and the part of $[-2,a_0]$ to the left of $\frac14$ has relative measure larger than $\frac12$. We choose $A\subset(-2,\frac14)\cap(-2,a_0)$ so large that its relative measure in $[-2,a_0]$ is still larger than $\frac12$. Then for $n$ large $\Omega_{B_n}\cap A$ has positive measure, and there is an $i$ such that $\Omega_{B_n}\cap A_i$ has positive measure.
+
+\step{Step 3: the measure lives in $R_i$.} Let $n$ be large, $a\in\Omega_{B_n}\cap A_i$, and let $\nu$ be the ergodic SRB measure. Almost every orbit is recurrent. Points with $\abs X\ge\frac52$ go to infinity, so almost every orbit is in $\{\abs X<\frac52,\ \abs Y<1\}$. Suppose that almost every orbit avoids $R_i$. For $a\in A_i$ we have $X^2+a\ge a>-\beta'_i$. So for $n$ large every image point has $X>-\beta'_i$, and if it is not in $R_i$, it has $X>\beta'_i$. Hence almost every orbit stays in $[\beta'_i,\frac52]\times[-1,1]$. There $F_{a,B_n}$ expands the direction of $X$ by a factor close to $2X\ge2\beta'_i>1$ and contracts the direction of $Y$. Hence its only orbit that stays in this rectangle for all times is a saddle fixed point, and $\nu$ is the Dirac measure at this point. This is not an SRB measure. So $\nu(R_i)>0$. As $R_i$ is mapped into its interior and $\nu$ is ergodic, $\nu(R_i)=1$, and $\nu$ is supported in $\bigcap_kF_{a,B_n}^k(R_i)$. On $R_i$ the map $F_{a,B_n}$ is injective, because it is a power of $P$ in other coordinates. So the definition of an SRB measure in \cite{Berger}, which is made for maps that need not be injective, agrees here with the usual one.
+
+\step{Step 4: the parameters.} On $R_i$ and for $a\in A_i$ the map $F_{a,B_n}$ is the return map of $f_\mu$ in the coordinates of Step~1, that is, a power $T$ of $P_c$, $c=c_*+\mu$. For $n$ large the set $R$ that corresponds to $R_i$ is close to the orbit of the tangency, so it is in $\Tu$. The function $M_n$ is of class $C^1$, and its image contains $-A_i$ for $n$ large. A function of class $C^1$ maps sets of measure zero to sets of measure zero. So the set of the $\mu\in\mathcal D_n$ with $-M_n(\mu)\in\Omega_{B_n}\cap A_i$ has positive measure. As $\mathcal D_n\to\{0\}$, this proves the corollary.\qed
+
+\section{Programs and formal verification}\label{sec:prog}
+
+\subsection{The programs}\label{ss:programs}
+All programs, with their outputs, are in the folder
+\begin{center}\url{https://github.com/Ruwad-io/papers/tree/main/rossler-newhouse-interval}\end{center}
+The computation has two parts. The first part encloses the return map and some of its orbits. This is the long part, and its results are stored in files. The second part reads these files and verifies the eleven facts. Table~\ref{tab:prog} says which program does what.
+
+\begin{table}[ht]\centering\small
+\caption{The programs.}\label{tab:prog}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.60\textwidth}}
+\toprule program&language&result\\ \midrule
+\multicolumn{3}{l}{\emph{First part: enclosures (Appendix~\ref{app:int})}}\\
+\texttt{cells}&C++, CAPD&$P$ and its derivatives up to order 2, on $15\,360$ cells that cover $\Tu$\\
+\texttt{det}&C++, CAPD&the determinant of $DP$, and $\partial_cP$, on the same cells\\
+\texttt{lines}&Rust&the $40$ critical orbits with their derivatives, up to $445$ returns, with $384$ binary digits\\
+\texttt{sep}&C++, CAPD&the distance $F(y)$ of the two branches in \F{10}\\[2pt]
+\multicolumn{3}{l}{\emph{Second part: verification of the facts}}\\
+\texttt{graph}&Rust&\F1, \F2, \F3, \F4\\
+\texttt{passages}&Rust&\F5, \F6, and the bound for $\abs{U''}$ in \F1\\
+\texttt{edges}&Rust&\F7, \F8, \F{11}\\
+\texttt{thin}&Rust&\F9, \F{10}\\[2pt]
+\multicolumn{3}{l}{\emph{Inequalities of the text}}\\
+\texttt{budget}&Python&the numerical inequalities in the proofs of Sections~\ref{sec:pass}--\ref{sec:open}, from the constants in the facts\\ \bottomrule
+\end{tabular}
+\end{table}
+
+CAPD \cite{CAPD} is a library for rigorous integration of differential equations. The programs in Rust use intervals in double precision with outward rounding. They assume that the four operations of the processor are rounded correctly, and that the functions $\exp$ and $\ln$ of the system library have a relative error less than $5\e{-16}$. Only \texttt{lines} needs more digits, and it uses its own arithmetic with integers of $384$ bits, see Appendix~\ref{app:int}.
+
+On a laptop with an Apple M4 Max processor, the second part and the inequalities take a few seconds. The complete computation from zero, with all tests, took $34$ minutes with $5$ processes, that is, two hours of processor time. It gave again exactly the published tables.
+
+\subsection{Input data}
+Three objects were found by experiments: the polynomial $\zeta_0$, the numbers $s_W$, and the partition of the half-line of depths. We do not have to trust the way in which they were found. The facts state exactly what is needed, and the programs prove it for the given data. For example, $s_W$ is only a number close to the fold, and \F5 contains the bound for the error.
+
+\subsection{Tests of the programs}
+A program that reports a success can still contain an error. We made two kinds of tests.
+\begin{itemize}
+\item \emph{Other computations.} Separate programs in Python compute parts of the same data with another integrator, with $36$ or more digits and without intervals. They compare $1260$ values of $P$ and of its derivatives at random points, five critical orbits, the multipliers of $p$, and the speed of \F{11}. The steps of all $40$ critical orbits are also compared with the enclosures on the cells. Finally $1.6$ million returns of orbits simulated in double precision are compared with \F3, \F4 and \F6. No contradiction was found.
+\item \emph{False statements.} We replaced constants by values for which a statement is false or cannot be proved, or we damaged a part of the data. We made 42 such changes for the facts and 22 for the inequalities of the text. The programs refuse all of them.
+\end{itemize}
+The table of cells is used for all facts, and the integrator in \texttt{lines} is used for \F5--\F8 and \F{11}. An error in one of these two places could affect many facts at the same time. This is why the first test concentrates on them.
+
+\subsection{Formal verification}\label{ss:lean}
+A part of the arguments is also checked with the proof assistant Lean~4 and its library Mathlib. We chose steps in which an error would be hard to see: the chain of estimates from the distortion to the tangency, and the change of sign that gives the sinks. The project is in the folder \texttt{lean}. It contains no unproved statement, and it uses only the three standard axioms of Lean.
+
+The return map $P$ is not defined in Lean. It is replaced by abstract data that satisfy the statements used in each step. In particular Lean does not verify the facts \F1--\F{11}. The facts, and the lemmas that are not formalized, are hypotheses there. Each hypothesis quotes the sentence of this paper that it represents. The parts in Table~\ref{tab:lean} are separate theorems: the conclusion of one part is a hypothesis of a later one, and Lean does not join them.
+
+\begin{table}[ht]\centering\small
+\caption{What is checked in Lean.}\label{tab:lean}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.42\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}}
+\toprule part&proved in Lean&hypotheses\\ \midrule
+Sections~\ref{sec:pass}, \ref{sec:thin}&Lemma~\ref{le:logdist}; the recursions for the slopes and the final constants in Lemma~\ref{le:strip} and in Step~2 of Lemma~\ref{le:thin}&the formula \eqref{eq:tc}, a common interval of abscissas for all $\Phi_\theta$, and the bounds of \F1, \F3, \F{10} for one step\\[2pt]
+Section~\ref{sec:thick}&Lemma~\ref{le:dense}; Steps~2 to~4 of Lemma~\ref{le:dist}&\F4, \F8, Lemmas~\ref{le:pass} and~\ref{le:hole}; for Lemma~\ref{le:dense}, the equality $\mathcal B_n\cap\mathcal B_{n+4}=\emptyset$ of Step~2 and the first part of Step~3\\[2pt]
+Section~\ref{sec:stable}&the formulas \eqref{eq:omega}, \eqref{eq:v}, \eqref{eq:sigma} and their bounds; Proposition~\ref{pr:thick}&Lemma~\ref{le:grow}; for the proposition, Lemmas~\ref{le:hole}, \ref{le:dist} and~\ref{le:stable}\\[2pt]
+Section~\ref{sec:tang}&Lemma~\ref{le:M} and Proposition~\ref{pr:tang}&\F1, \F5, Lemmas~\ref{le:stable} and~\ref{le:thin}, the hypotheses of Proposition~\ref{pr:thick}, and $\abs{\Delta'(0)}<5\e{-39}$\\[2pt]
+Section~\ref{sec:open}&Steps~4 to~6 of Lemma~\ref{le:renorm}; Theorem~\ref{th:main}(3),(4)&for the lemma, the return map in the coordinates of Step~1, \eqref{eq:cross}, \eqref{eq:F} and $0<\det L<1$; for the theorem, $P(\Tu)\subset\operatorname{int}\Tu$, Proposition~\ref{pr:homo} and Lemma~\ref{le:renorm}\\ \bottomrule
+\end{tabular}
+\end{table}
+
+The other steps are proved only by hand. These are in particular Lemmas~\ref{le:pass}, \ref{le:cone}, \ref{le:edge}, \ref{le:hole}, \ref{le:grow}, \ref{le:ell}, \ref{le:lip}, \ref{le:stable} and~\ref{le:speed}, Steps~1 and~3 of Lemma~\ref{le:thin}, Steps~1 to~3 of Lemma~\ref{le:renorm}, and Propositions~\ref{pr:nonhyp}, \ref{pr:open} and~\ref{pr:homo}. For most lists of hypotheses, Lean also checks an example that satisfies all of them, so these lists are not contradictory. The exceptions are described in the file \texttt{README.md} of the project.
+
+Two results of Newhouse have been formalized in Lean~4 by others: the gap lemma \cite{FormalPapers}, and the existence of open sets of diffeomorphisms with infinitely many sinks \cite{Delfin}. We do not use them.
+
+\section{Conclusion and open questions}\label{sec:concl}
+
+We have proved that the classical parameter $c=5.7$ of the R\"ossler system is inside a Newhouse interval. The proof follows the original idea of Newhouse: a thin and a thick Cantor set cannot avoid each other. For this flow the strong contraction makes one set extremely thin. The same contraction leaves only $40$ folds to follow, and so the other set can be made so thick that the product of the two thicknesses is larger than~1.
+
+For the classical attractor the theorem has two consequences. First, the dynamics in $\Tu$ is not hyperbolic, and this cannot be changed by a small change of $c$. Second, two opposite kinds of behaviour exist arbitrarily close to R\"ossler's choice: infinitely many attracting periodic orbits for a residual set of parameters in $J$, and strange attractors with an SRB measure for a set of parameters of positive measure. So the asymptotic behaviour at one parameter does not determine the behaviour at nearby parameters.
+
+The following questions remain open.
+\begin{enumerate}
+\item \emph{Is the attractor for $c=5.7$ chaotic, or is there an attracting periodic orbit?} Theorem~\ref{th:main} does not decide this. By part (3), the absence of sinks, if it is true for $c=5.7$, is not stable. So a proof cannot use only finitely many strict inequalities on the map.
+\item \emph{How long is $J$?} We prove no lower bound, and with the constants of this paper the method cannot give more than about $10^{-80}$. A proof for a visible interval needs much larger bands. The product of the thicknesses is about $2\e4$ and grows when $H$ decreases, so $H$ cannot be increased by more than about four powers of ten with the thin set that we use.
+\item \emph{Are $W^u(p)$ and $W^s(p)$ tangent for $c=5.7$ exactly?} The tangency that we find at $5.7$ is between limits of these manifolds.
+\item \emph{Does the method apply to other flows?} The facts \F1--\F{11} are statements about one map. The arguments of Sections~\ref{sec:pass}--\ref{sec:open} use the flow only through these facts. They should apply to other three-dimensional flows with a strong contraction whose return map is close to a map of an interval with one turning point.
+\item \emph{Can the whole proof be formalized?} The verification of the facts \F1--\F{11} inside a proof assistant would remove the need to trust the programs.
+\end{enumerate}
+
+\subsection*{Acknowledgments} The author used generative AI tools in the preparation of this work, including for proofs and code, and takes full responsibility for its content.
+
+\appendix
+\section{Integration of the flow}\label{app:int}
+
+\subsection{The coordinate \texorpdfstring{$u$}{u}}\label{app:zeta}
+Let $\mathsf T_k$ be the Chebyshev polynomials and $\theta(y)=(2y+13.67)/7.57$, which maps $[-10.62,-3.05]$ to $[-1,1]$. Then $\zeta_0(y)=\sum_{k=0}^{14}\gamma_k\mathsf T_k(\theta(y))$ with the coefficients of Table~\ref{tab:zeta}. They were found by a fit to a numerical orbit. The proof does not use how they were found: any smooth function can be used, and \F1 shows that this one is good enough.
+
+\begin{table}[ht]\centering\small
+\caption{The coefficients $\gamma_k$ of $\zeta_0$.}\label{tab:zeta}
+\begin{tabular}{rl@{\quad}rl@{\quad}rl}\toprule
+0 & $3.0465879470217755\e{-2}$ & 5 & $1.7186378774825996\e{-7}$ & 10 & $4.955031588055143\e{-10}$\\
+1 & $1.9488130321445487\e{-3}$ & 6 & $2.3780131218323226\e{-8}$ & 11 & $3.050439174446622\e{-10}$\\
+2 & $1.3789397461584952\e{-4}$ & 7 & $4.471751629724745\e{-9}$ & 12 & $1.937316501056424\e{-10}$\\
+3 & $1.2936851193427223\e{-5}$ & 8 & $1.5089839376153912\e{-9}$ & 13 & $1.0645374672511076\e{-10}$\\
+4 & $1.4140149023753197\e{-6}$ & 9 & $7.938629412251892\e{-10}$ & 14 & $5.977004329583705\e{-11}$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Enclosures of \texorpdfstring{$P$}{P} on cells}
+The program \texttt{cells} covers $\Tu$ by $15\,360$ cells of width $1/2048$ and height $2\eta$. On each cell it encloses $P$ and its first and second derivatives, with the $C^2$-Lohner algorithm of the library CAPD \cite{CAPD}. The determinant of $DP$ is as small as $10^{-17}$, so it cannot be computed as a difference of products. The program \texttt{det} uses Liouville's formula instead: $\det DP$ is the exponential of the integral of the divergence $\frac15+x-c$ along the orbit, multiplied by the quotient of the values of $x'$ at the two ends. It also encloses $\partial_cP$, with $c$ as an additional variable of the system.
+
+\subsection{The critical orbits}
+A critical orbit is followed for up to $445$ returns, and errors are multiplied by $10^{78}$ along it. The program \texttt{lines} computes with integers $N$ that stand for $N2^{-384}$. In one step of length $h$ the solution $X(s)$, $s\in[0,1]$, of $X'=hf(X)$ is approximated by a polynomial $\bar X(s)$ of degree $144$, whose coefficients come from the usual recursion and are rounded. The defect $\delta=\bar X'-hf(\bar X)$ is again a polynomial, because $f$ is quadratic. Its coefficients of low order are rounding errors, and those of high order are sums of products that are bounded in absolute value. The error $e=X-\bar X$ satisfies
+\[e'=h\,\bigl(Df(\bar X)\,e+(0,0,e_xe_z)\bigr)-\delta .\]
+Let $\mu\ge0$ be an upper bound along the step for the logarithmic norm of $Df(\bar X)$ in the maximum norm, increased so that it also covers the quadratic term $e_xe_z$. Then
+\[\abs{e(1)}\le e^{h\mu}\Bigl(\abs{e(0)}+\sum_k\abs{\delta_k}\Bigr).\]
+The variational equations are treated in the same way. At the section the program uses that $x$ is monotone near the crossing. It first checks that $x'$ has a definite sign there. The step length is chosen by a heuristic estimate of the radius of convergence. This choice needs no proof, since the defect is bounded afterwards.
+
+\subsection{The distance of two leaves}
+The number $F(y)$ in \F{10} is the distance of two points of $\Sigma$ with the same abscissa, whose orbits come from two different regions. It is only about $10^{-15}$, so it would be lost in a difference of two enclosures. The program \texttt{sep} uses that $f$ is quadratic. The difference $\delta$ of two solutions satisfies exactly the linear equation $\delta'=Df(m)\delta$, where $m$ is the midpoint of the two solutions. Let $l$ be the solution of the adjoint equation $l'=-Df(m)^{\mathsf T}l$ with $l=(0,0,1)$ at the time $-3$, where the two orbits reach the section at time $0$. The product $l\cdot\delta$ is constant, and at time $0$ only the third component of $\delta$ is not zero. So
+\[F(y)=\abs{\delta_z(-3)}/\abs{l_3(0)}.\]
+Here $\delta_z(-3)$ is not small, and no cancellation occurs.
+
+\begin{thebibliography}{30}
+\bibitem{BY} M. Benedicks and L.-S. Young, \emph{Sinai--Bowen--Ruelle measures for certain H\'enon maps}, Invent. Math. \textbf{112} (1993), 541--576.
+\bibitem{Berger} P. Berger, \emph{Abundance of non-uniformly hyperbolic H\'enon-like endomorphisms}, in: P. Berger and J.-C. Yoccoz, \emph{Strong regularity}, Ast\'erisque \textbf{410} (2019), arXiv:0903.1473.
+\bibitem{Caby} T. Caby, \emph{Existence of SRB measures for some R\"ossler systems}, preprint (2026), arXiv:2611.23279; programs: \url{https://github.com/cabytheo-cloud/Rossler_SRB}.
+\bibitem{CKP} B. Coomes, H. Ko\c cak and K. J. Palmer, \emph{A computable criterion for the existence of homoclinic tangencies}, J. Dynam. Differential Equations, published online 23 September 2026, doi:10.1007/s10884-026-10533-y.
+\bibitem{Delfin} M. Delfin, \emph{Diffeomorphisms with infinitely many sinks} (Lean~4 project, version 1.0.0), 26 December 2026, \url{https://github.com/marchonmarchon/newhouse-sinks-lean}.
+\bibitem{Galias} Z. Galias, \emph{Is the classical R\"ossler attractor periodic? A validated numerical study}, Chaos \textbf{36} (2026), 053121, doi:10.1063/5.0301581.
+\bibitem{GaliasB} Z. Galias, \emph{Symbolic dynamics approach to find periodic windows: the case study of the R\"ossler system}, Commun. Nonlinear Sci. Numer. Simul. \textbf{140} (2025), 108403.
+\bibitem{GMP} M. Garrido, P. Mart\'in and J. Paradela, \emph{Parabolic saddles and Newhouse domains in celestial mechanics}, Comm. Math. Phys. \textbf{406} (2025), 173, arXiv:2411.02761.
+\bibitem{GS} N. K. Gavrilov and L. P. Shilnikov, \emph{On three-dimensional dynamical systems close to systems with a structurally unstable homoclinic curve}, I, Math. USSR Sb. \textbf{17} (1972), 467--485; II, \textbf{19} (1973), 139--156.
+\bibitem{GST} S. V. Gonchenko, L. P. Shilnikov and D. V. Turaev, \emph{On dynamical properties of multidimensional diffeomorphisms from Newhouse regions: I}, Nonlinearity \textbf{21} (2008), 923--972.
+\bibitem{FormalPapers} Google DeepMind, \emph{Formal papers} (Lean library), 2026, \url{https://github.com/google-deepmind/formal-papers}, module \texttt{PaperLib.\allowbreak MeasureTheory.\allowbreak Geometric.\allowbreak CantorSumset.\allowbreak Thickness}.
+\bibitem{Igra1} E. Igra, \emph{Knots and chaos in the R\"ossler system}, J. Differential Equations \textbf{437} (2025), 113290, arXiv:2306.04772.
+\bibitem{Igra2} E. Igra, \emph{One dimensional dynamics and the R\"ossler attractor}, preprint (2023), arXiv:2312.13840.
+\bibitem{CAPD} T. Kapela, M. Mrozek, D. Wilczak and P. Zgliczy\'nski, \emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems}, Commun. Nonlinear Sci. Numer. Simul. \textbf{101} (2021), 105578.
+\bibitem{HenonN} S. Mohamed, \emph{The classical H\'enon parameter lies inside a Newhouse interval}, preprint, Zenodo, 30 December 2026, \url{https://doi.org/10.5281/zenodo.25791176}.
+\bibitem{MV} L. Mora and M. Viana, \emph{Abundance of strange attractors}, Acta Math. \textbf{171} (1993), 1--71.
+\bibitem{NewhouseSinks} S. Newhouse, \emph{Diffeomorphisms with infinitely many sinks}, Topology \textbf{13} (1974), 9--18.
+\bibitem{Newhouse} S. Newhouse, \emph{The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms}, Publ. Math. IH\'ES \textbf{50} (1979), 101--151.
+\bibitem{Robinson} C. Robinson, \emph{Bifurcation to infinitely many sinks}, Comm. Math. Phys. \textbf{90} (1983), 433--459.
+\bibitem{Rossler} O. E. R\"ossler, \emph{An equation for continuous chaos}, Phys. Lett. A \textbf{57} (1976), 397--398.
+\bibitem{WY} Q. Wang and L.-S. Young, \emph{Strange attractors with one direction of instability}, Comm. Math. Phys. \textbf{218} (2001), 1--97, arXiv:math/9909012.
+\bibitem{WZ} D. Wilczak and P. Zgliczy\'nski, \emph{Computer assisted proof of the existence of homoclinic tangency for the H\'enon map and for the forced damped pendulum}, SIAM J. Appl. Dyn. Syst. \textbf{8} (2009), 1632--1663.
+\bibitem{Zgl} P. Zgliczy\'nski, \emph{Computer assisted proof of chaos in the R\"ossler equations and in the H\'enon map}, Nonlinearity \textbf{10} (1997), 243--252.
+\end{thebibliography}
+
+\end{document}

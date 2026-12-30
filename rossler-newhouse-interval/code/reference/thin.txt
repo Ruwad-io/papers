@@ -1,0 +1,9 @@
+T1 fixed point p: y in [-8.380941902,-8.380941643]; on |y-p|<=0.01: A in [-2.4115,-2.3960], b in [1.9588,1.9755], det in I { l: 2.892539815965451e-14, r: 3.2782480921823476e-14 }
+   W^s_loc(p) is a graph y=h(u), |u|<=1e-7, with |h'| <= 0.8246; contraction <= 1.59e-7
+   multipliers: lambda_u in [-2.403961,-2.403946], lambda_s in [-1.2847e-14,-1.2808e-14]
+T2 p^ in [-4.670179,-4.670172], p1 in [-9.819105,-9.819098]; N=[-8.3909,-4.6602], A=[-9.8311,-8.3689], B=[-8.3859,-7.6712], D=[-5.6654,-4.6628]; covering relations: true
+   |A| >= 2.3946 on A, 1.5853 on B, 1.2145 on D; tc=det/|A| in [1.19e-14,2.94e-10] on A, [4.09e-16,1.32e-14] on B, [7.21e-18,8.39e-18] on D
+   separation of the two branches over A: in [3.999e-16,1.303e-14]; largest relative width of a cell 1.028
+   Lipschitz constant of ln tau on A <= 7.76e10; correction factor 1.004607
+T3 child/gap >= 6.7698e-29 (worst at y'=-8.3714, branch D); spread of the leaves over N <= 1.18e-25
+T4 spread of C_0 at C in [5.054e-55,5.209e-55]; b(C) in [0.5854,0.5857]; spread of the tips in [2.929e-55,3.082e-55]

@@ -1,0 +1,5 @@
+seed 1: 400000 returns, 40 words, 0 points with another word; growth outside Z: >= 0.1361 * 1.15^n, >= 1.7578 at an arrival; 3264 passages, exit ages <= 41, growth between arrivals >= 49.68: inside the bounds
+seed 2: 400000 returns, 40 words, 0 points with another word; growth outside Z: >= 0.1360 * 1.15^n, >= 1.7578 at an arrival; 3327 passages, exit ages <= 29, growth between arrivals >= 49.68: inside the bounds
+seed 3: 400000 returns, 40 words, 0 points with another word; growth outside Z: >= 0.1360 * 1.15^n, >= 1.7578 at an arrival; 3318 passages, exit ages <= 27, growth between arrivals >= 49.73: inside the bounds
+seed 4: 400000 returns, 40 words, 0 points with another word; growth outside Z: >= 0.1360 * 1.15^n, >= 1.7578 at an arrival; 3362 passages, exit ages <= 31, growth between arrivals >= 49.69: inside the bounds
+words that occur in the simulation: 40

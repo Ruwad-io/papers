@@ -1,0 +1,1 @@
+speed -0.678213, growth along 30 returns 2.85e+07: inside the interval [-0.6993, -0.6575]
